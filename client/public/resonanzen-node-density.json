@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T09:10:35.354Z",
+  "generatedAt": "2026-11-29T23:33:18.003Z",
   "perNode": {
     "resonanzvernunft": {
       "count": 40,
@@ -355,17 +355,17 @@
       }
     },
     "schatten": {
-      "count": 13,
+      "count": 14,
       "endpoints": {
+        "dialog": 7,
         "analyse": 6,
-        "dialog": 6,
         "path-analyse": 1
       }
     },
     "licht": {
-      "count": 12,
+      "count": 13,
       "endpoints": {
-        "dialog": 6,
+        "dialog": 7,
         "path-analyse": 1,
         "analyse": 5
       }
@@ -395,10 +395,10 @@
       }
     },
     "schattenlicht": {
-      "count": 27,
+      "count": 29,
       "endpoints": {
         "analyse": 13,
-        "dialog": 12,
+        "dialog": 14,
         "path-analyse": 2
       },
       "derived": true

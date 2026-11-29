@@ -1,7 +1,39 @@
 {
-  "generatedAt": "2026-11-28T09:10:35.335Z",
-  "count": 561,
+  "generatedAt": "2026-11-29T23:33:17.986Z",
+  "count": 562,
   "entries": [
+    {
+      "id": "MX2H4SYI-06ECF673",
+      "ts": "2026-11-29T23:32:17.178Z",
+      "endpoint": "dialog",
+      "anchor": "dialog:schatten+licht",
+      "nodeIds": [
+        "schatten",
+        "licht"
+      ],
+      "status": "raw",
+      "prompt": "Woran wird eine Gestalt erkennbar?",
+      "response": "Für Schatten: An dem Schatten welcher der Gestalt vorraus geht.",
+      "contextMeta": {
+        "kind": "duell",
+        "duelId": "schatten-licht",
+        "side": "a",
+        "author": "Ohne Namen",
+        "createdAt": "2026-11-29T23:32:16.870Z"
+      },
+      "related": [
+        "MOOKFUNF-7647B056",
+        "MWJ1FX7Q-0DC96540",
+        "MWP7KY81-FA276303",
+        "MWP7NPE0-8C7A9B99",
+        "MASTER-40033690"
+      ],
+      "novelty": true,
+      "werkVoiceScore": 0.6634632994608531,
+      "corpusVoiceScore": 0.6278520601001933,
+      "conceptVoiceScore": 0.760776231672715,
+      "conceptAnchor": "schatten"
+    },
     {
       "id": "MASTER-DB098542",
       "ts": "2026-11-28T09:10:25.185Z",

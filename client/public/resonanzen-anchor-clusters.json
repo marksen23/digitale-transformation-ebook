@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T09:10:38.763Z",
+  "generatedAt": "2026-11-29T23:33:19.170Z",
   "clusters": [
     {
       "anchor": "chapter:band3-kap4",
@@ -227,6 +227,18 @@
       "lastVariantTs": "2026-04-27T15:14:21.282Z",
       "masterId": "MASTER-556F1581",
       "masterTs": "2026-11-11T16:41:48.453Z",
+      "masterStale": false
+    },
+    {
+      "anchor": "dialog:schatten+licht",
+      "endpoint": "dialog",
+      "variantIds": [
+        "MX2H4SYI-06ECF673",
+        "MWG6JQJ5-54630303"
+      ],
+      "lastVariantTs": "2026-11-29T23:32:17.178Z",
+      "masterId": null,
+      "masterTs": null,
       "masterStale": false
     },
     {
@@ -556,7 +568,7 @@
   ],
   "stats": {
     "totalAnchors": 293,
-    "withMultipleVariants": 41,
+    "withMultipleVariants": 42,
     "withMaster": 41,
     "staleMasters": 2
   }

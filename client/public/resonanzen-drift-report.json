@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-11-28T09:06:13.740Z",
+  "generatedAt": "2026-11-29T23:33:25.942Z",
   "status": "stable",
   "previousSnapshot": {
-    "date": "2026-11-27",
-    "commit": "19b4e7883cbbf330c1b9c8097de99ba23d56e7ef",
-    "filesChecked": 542
-  },
-  "currentSnapshot": {
     "date": "2026-11-28",
     "commit": "c8c7b925338d738b0644ec059ccd394b2abc70d1",
     "filesChecked": 560
   },
+  "currentSnapshot": {
+    "date": "2026-11-29",
+    "commit": "b3b77bee9ca50f41d6c108b38dad6fe99c39560e",
+    "filesChecked": 571
+  },
   "delta": {
-    "files": 18
+    "files": 11
   },
   "issues": []
 }

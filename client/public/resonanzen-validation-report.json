@@ -1,12 +1,24 @@
 {
-  "generatedAt": "2026-11-28T09:05:56.815Z",
-  "filesChecked": 560,
+  "generatedAt": "2026-11-29T23:33:00.449Z",
+  "filesChecked": 571,
   "errors": 0,
-  "warnings": 92,
+  "warnings": 103,
   "issues": [
     {
       "level": "warning",
       "file": "content/resonanzen/master/analyse/analyse_antwort-resonanz.md",
+      "rule": "path-mismatch",
+      "detail": "file path doesn't match endpoint analyse"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/master/analyse/analyse_dazwischenintelligenz-schweigen.md",
+      "rule": "path-mismatch",
+      "detail": "file path doesn't match endpoint analyse"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/master/analyse/analyse_echo-kammer-transformatives-drittes.md",
       "rule": "path-mismatch",
       "detail": "file path doesn't match endpoint analyse"
     },
@@ -18,7 +30,19 @@
     },
     {
       "level": "warning",
+      "file": "content/resonanzen/master/analyse/analyse_echo-schweigen.md",
+      "rule": "path-mismatch",
+      "detail": "file path doesn't match endpoint analyse"
+    },
+    {
+      "level": "warning",
       "file": "content/resonanzen/master/analyse/analyse_erkenntnis-lm-verwandlung.md",
+      "rule": "path-mismatch",
+      "detail": "file path doesn't match endpoint analyse"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/master/analyse/analyse_lm-scheitern-moeglichkeit.md",
       "rule": "path-mismatch",
       "detail": "file path doesn't match endpoint analyse"
     },
@@ -36,6 +60,24 @@
     },
     {
       "level": "warning",
+      "file": "content/resonanzen/master/analyse/analyse_moeglichkeit-unverfuegbarkeit.md",
+      "rule": "path-mismatch",
+      "detail": "file path doesn't match endpoint analyse"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/master/analyse/analyse_schweigen-stimme.md",
+      "rule": "path-mismatch",
+      "detail": "file path doesn't match endpoint analyse"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/master/analyse/analyse_werden-zeit.md",
+      "rule": "path-mismatch",
+      "detail": "file path doesn't match endpoint analyse"
+    },
+    {
+      "level": "warning",
       "file": "content/resonanzen/master/chapter/chapter_band1-kap5.md",
       "rule": "orphan-nodeid",
       "detail": "nodeId 'band1-kap5' not found in conceptGraph NODES"
@@ -43,6 +85,18 @@
     {
       "level": "warning",
       "file": "content/resonanzen/master/chapter/chapter_band1-kap5.md",
+      "rule": "path-mismatch",
+      "detail": "file path doesn't match endpoint chapter"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/master/chapter/chapter_band2-kap2.md",
+      "rule": "orphan-nodeid",
+      "detail": "nodeId 'band2-kap2' not found in conceptGraph NODES"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/master/chapter/chapter_band2-kap2.md",
       "rule": "path-mismatch",
       "detail": "file path doesn't match endpoint chapter"
     },
@@ -270,7 +324,19 @@
     },
     {
       "level": "warning",
+      "file": "content/resonanzen/master/path-analyse/path-analyse_echo-erkenntnis.md",
+      "rule": "path-mismatch",
+      "detail": "file path doesn't match endpoint path-analyse"
+    },
+    {
+      "level": "warning",
       "file": "content/resonanzen/master/path-analyse/path-analyse_existenz-wesen.md",
+      "rule": "path-mismatch",
+      "detail": "file path doesn't match endpoint path-analyse"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/master/path-analyse/path-analyse_resonanzvernunft-spannung.md",
       "rule": "path-mismatch",
       "detail": "file path doesn't match endpoint path-analyse"
     },
@@ -559,23 +625,24 @@
   ],
   "aggregates": {
     "byEndpoint": {
-      "analyse": 149,
-      "chapter": 67,
-      "dialog": 115,
-      "path-analyse": 74,
+      "analyse": 156,
+      "chapter": 68,
+      "dialog": 116,
+      "path-analyse": 76,
       "enkidu": 70,
       "graph-chat": 56,
       "passage": 20,
       "translate": 9
     },
     "byStatus": {
-      "published": 175,
-      "raw": 303,
+      "published": 185,
+      "raw": 304,
       "rejected": 28,
       "approved": 54
     },
     "orphanNodeIds": [
       "band1-kap5",
+      "band2-kap2",
       "band2-kap3",
       "band2-kap4",
       "band3-kap3",
