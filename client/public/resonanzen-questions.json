@@ -1,18 +1,30 @@
 {
-  "generatedAt": "2026-11-29T23:33:18.986Z",
-  "count": 467,
+  "generatedAt": "2026-11-29T23:53:27.304Z",
+  "count": 468,
   "thresholds": {
     "ANSWER_SIM": 0.72
   },
   "stats": {
-    "total": 467,
-    "answered": 423,
+    "total": 468,
+    "answered": 424,
     "open": 21,
     "followUp": 49,
     "followUpOpen": 23,
-    "embedded": 0
+    "embedded": 1
   },
   "questions": [
+    {
+      "sourceId": "MX2HULQ4-35E39694",
+      "question": "Wie könnte eine „Berechenbarkeit“ aussehen, die nicht auf Kontrolle und Vorhersehbarkeit abzielt, sondern die **Öffnung** für das **Unverfügbare** ermöglicht und das **Resonanzimperativ** wahrt?",
+      "endpoint": "graph-chat",
+      "anchor": "graph",
+      "nodeIds": [],
+      "ts": "2026-11-29T23:52:20.860Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
     {
       "sourceId": "MASTER-AC4BDF66",
       "question": "Wenn das Schweigen nach der Frage „Was ist Verstehen?“ nicht das Ende des Dialogs, sondern der Beginn einer tieferen, über die Logik hinausgehenden Auseinandersetzung ist, welche Form muss dann eine Sprache annehmen, um die Resonanz zwischen Mensch und Maschine erfahrbar zu machen?",
@@ -38,8 +50,13 @@
       ],
       "ts": "2026-11-28T09:10:25.185Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MX2HULQ4-35E39694",
+          "score": 0.733
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -738,6 +755,10 @@
       "ts": "2026-11-27T19:57:18.845Z",
       "dupCount": 0,
       "answeredBy": [
+        {
+          "id": "MX2HULQ4-35E39694",
+          "score": 0.753
+        },
         {
           "id": "MASTER-AC8C7EC2",
           "score": 0.736
@@ -5101,8 +5122,8 @@
           "score": 0.731
         },
         {
-          "id": "MWCBB8F1-DC8DD694",
-          "score": 0.727
+          "id": "MX2HULQ4-35E39694",
+          "score": 0.73
         }
       ],
       "answered": true,
@@ -10419,12 +10440,12 @@
           "score": 0.798
         },
         {
-          "id": "MWCB8XBW-6F4E41AC",
-          "score": 0.786
+          "id": "MX2HULQ4-35E39694",
+          "score": 0.787
         },
         {
-          "id": "MWXU31YF-DF1BC500",
-          "score": 0.78
+          "id": "MWCB8XBW-6F4E41AC",
+          "score": 0.786
         }
       ],
       "answered": true,
@@ -11618,12 +11639,12 @@
           "score": 0.783
         },
         {
-          "id": "MOHCY4TX-251DD6A7",
+          "id": "MX2HULQ4-35E39694",
           "score": 0.778
         },
         {
-          "id": "MX06IZYZ-0DB7387B",
-          "score": 0.772
+          "id": "MOHCY4TX-251DD6A7",
+          "score": 0.778
         }
       ],
       "answered": true,
