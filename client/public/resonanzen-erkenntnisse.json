@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T09:10:25.185Z",
+  "generatedAt": "2026-11-29T13:54:14.999Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -945,6 +945,76 @@
       "conceptAnchor": "entfremdung",
       "distinctness": 0.222,
       "createdAt": "2026-11-28T09:07:54.699Z",
+      "actor": "auto"
+    },
+    {
+      "id": "ERK-16ZTXXQ",
+      "kernsatz": "Freundschaft wird zum Medium, in dem die digitale Transformation nicht nur erfahren, sondern existentiell gewertet und die kalte Logik der Maschine mit menschlicher Endlichkeit konfrontiert wird.",
+      "questionSourceId": "MWCAVIKZ-02025CD4",
+      "answerId": "MX06KXID-B1EB5C22",
+      "conceptAnchor": "lm-begegnung",
+      "distinctness": 0.201,
+      "createdAt": "2026-11-29T13:54:14.599Z",
+      "actor": "auto"
+    },
+    {
+      "id": "ERK-1A84TXA",
+      "kernsatz": "Wo Kausalketten unzurechenbar werden, wandert Verantwortung von der Ursache zur Eingriffsmöglichkeit – zur Pflicht, den Prozess zu beobachten, zum Recht, ihn zu unterbrechen, und zum Weg, zurückzumelden.",
+      "questionSourceId": "MASTER-0ACC14CB",
+      "answerId": "MWP942PV-96D0E9F1",
+      "conceptAnchor": "resonanzimperativ",
+      "distinctness": 0.208,
+      "createdAt": "2026-11-29T13:53:53.289Z",
+      "actor": "auto"
+    },
+    {
+      "id": "ERK-1ILMQTA",
+      "kernsatz": "Maschinelle Ausleuchtung erzeugt nicht Wissen, sondern Blendung, die den Schatten verdeckt, in dem allein Urteilskraft durch bewusste Übung im Unvollständigen wachsen kann.",
+      "questionSourceId": "MASTER-0DDDD54A",
+      "answerId": "MWP942Q1-AC6D25E4",
+      "conceptAnchor": "schatten",
+      "distinctness": 0.213,
+      "createdAt": "2026-11-29T13:53:42.516Z",
+      "actor": "auto"
+    },
+    {
+      "id": "ERK-1JDQP20",
+      "kernsatz": "Resonanzfähigkeit wird vom abstrakten Ideal zum operationalisierbaren Prüfstein technologischer Entwicklung, der Architektur nicht nach Effizienz, sondern nach ihrer Fähigkeit zur Verdichtung oder Verdrängung von Begegnungen beurteilt.",
+      "questionSourceId": "MWP85762-03FEE922",
+      "answerId": "MWZEGQYC-567A529E",
+      "conceptAnchor": "resonanzimperativ",
+      "distinctness": 0.212,
+      "createdAt": "2026-11-29T13:53:47.056Z",
+      "actor": "auto"
+    },
+    {
+      "id": "ERK-36HW95",
+      "kernsatz": "Produktive Reibung ist kein Designfehler, sondern die gestaltete Bedingung der Möglichkeit von Resonanz, die ökonomische Effizienz durchbricht und dem Unverfügbaren einen Raum zur Antwort eröffnet.",
+      "questionSourceId": "MWHLXGMK-4832FECC",
+      "answerId": "MWHLYYWS-7B7C3E63",
+      "conceptAnchor": "echo-kammer",
+      "distinctness": 0.203,
+      "createdAt": "2026-11-29T13:54:04.485Z",
+      "actor": "auto"
+    },
+    {
+      "id": "ERK-MZWD4R",
+      "kernsatz": "Die Maschine dient der Tiefe, solange sie uns weiter hinausführt, aber sie ersetzt die Tiefe, sobald sie das Verweilen, das Ringen und das Gewichten gleich mit übernimmt.",
+      "questionSourceId": "MWP7O1LR-9E27750E",
+      "answerId": "MWP89KE3-1A78C2BB",
+      "conceptAnchor": "raumfaltung",
+      "distinctness": 0.204,
+      "createdAt": "2026-11-29T13:53:59.012Z",
+      "actor": "auto"
+    },
+    {
+      "id": "ERK-PVPJY0",
+      "kernsatz": "Freiheit ist nicht die Leere des Raumes, sondern die ethische Verantwortung für die Architektur des Möglichen, die in jeder Begegnung den Raum neu faltet und seine Resonanzfähigkeit bewahrt.",
+      "questionSourceId": "MWP7LTBE-E4F406FE",
+      "answerId": "MWP80FKW-BE8B476E",
+      "conceptAnchor": "lm-begegnung",
+      "distinctness": 0.202,
+      "createdAt": "2026-11-29T13:54:09.851Z",
       "actor": "auto"
     }
   ]

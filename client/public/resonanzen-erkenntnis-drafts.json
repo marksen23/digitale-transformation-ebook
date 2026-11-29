@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T09:10:25.185Z",
+  "generatedAt": "2026-11-29T13:54:14.999Z",
   "drafts": [
     {
       "id": "ERK-10IDUCZ",
@@ -46,6 +46,17 @@
       "sourceHash": "95f6c4f307d42e6c"
     },
     {
+      "id": "ERK-16ZTXXQ",
+      "answerId": "MX06KXID-B1EB5C22",
+      "questionSourceId": "MWCAVIKZ-02025CD4",
+      "kernsatz": "Freundschaft wird zum Medium, in dem die digitale Transformation nicht nur erfahren, sondern existentiell gewertet und die kalte Logik der Maschine mit menschlicher Endlichkeit konfrontiert wird.",
+      "conceptAnchor": "lm-begegnung",
+      "distinctness": 0.201,
+      "distilledAt": "2026-11-29T13:54:14.599Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "53b137ca8bf185dc"
+    },
+    {
       "id": "ERK-1799IL7",
       "answerId": "MUY7RXCI-012FC8A7",
       "questionSourceId": "MPUSJLQF-F4BBBDD9",
@@ -66,6 +77,17 @@
       "distilledAt": "2026-11-20T17:07:46.504Z",
       "distilledModel": "gemini-2.5-pro",
       "sourceHash": "8eeb90727f4918de"
+    },
+    {
+      "id": "ERK-1A84TXA",
+      "answerId": "MWP942PV-96D0E9F1",
+      "questionSourceId": "MASTER-0ACC14CB",
+      "kernsatz": "Wo Kausalketten unzurechenbar werden, wandert Verantwortung von der Ursache zur Eingriffsmöglichkeit – zur Pflicht, den Prozess zu beobachten, zum Recht, ihn zu unterbrechen, und zum Weg, zurückzumelden.",
+      "conceptAnchor": "resonanzimperativ",
+      "distinctness": 0.208,
+      "distilledAt": "2026-11-29T13:53:53.289Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "71f1e3705d40c008"
     },
     {
       "id": "ERK-1ACAORO",
@@ -143,6 +165,28 @@
       "distilledAt": "2026-11-22T12:56:27.578Z",
       "distilledModel": "gemini-2.5-pro",
       "sourceHash": "37e273a882b2df36"
+    },
+    {
+      "id": "ERK-1ILMQTA",
+      "answerId": "MWP942Q1-AC6D25E4",
+      "questionSourceId": "MASTER-0DDDD54A",
+      "kernsatz": "Maschinelle Ausleuchtung erzeugt nicht Wissen, sondern Blendung, die den Schatten verdeckt, in dem allein Urteilskraft durch bewusste Übung im Unvollständigen wachsen kann.",
+      "conceptAnchor": "schatten",
+      "distinctness": 0.213,
+      "distilledAt": "2026-11-29T13:53:42.516Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "316de3db70b2de8a"
+    },
+    {
+      "id": "ERK-1JDQP20",
+      "answerId": "MWZEGQYC-567A529E",
+      "questionSourceId": "MWP85762-03FEE922",
+      "kernsatz": "Resonanzfähigkeit wird vom abstrakten Ideal zum operationalisierbaren Prüfstein technologischer Entwicklung, der Architektur nicht nach Effizienz, sondern nach ihrer Fähigkeit zur Verdichtung oder Verdrängung von Begegnungen beurteilt.",
+      "conceptAnchor": "resonanzimperativ",
+      "distinctness": 0.212,
+      "distilledAt": "2026-11-29T13:53:47.056Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "e96a3eb0b6a3ac47"
     },
     {
       "id": "ERK-1JFE8BH",
@@ -286,6 +330,17 @@
       "distilledAt": "2026-11-28T09:08:09.657Z",
       "distilledModel": "gemini-2.5-pro",
       "sourceHash": "03eb690eed882976"
+    },
+    {
+      "id": "ERK-36HW95",
+      "answerId": "MWHLYYWS-7B7C3E63",
+      "questionSourceId": "MWHLXGMK-4832FECC",
+      "kernsatz": "Produktive Reibung ist kein Designfehler, sondern die gestaltete Bedingung der Möglichkeit von Resonanz, die ökonomische Effizienz durchbricht und dem Unverfügbaren einen Raum zur Antwort eröffnet.",
+      "conceptAnchor": "echo-kammer",
+      "distinctness": 0.203,
+      "distilledAt": "2026-11-29T13:54:04.485Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "b5cb4ed76e5e8e71"
     },
     {
       "id": "ERK-56MIX7",
@@ -442,6 +497,17 @@
       "sourceHash": "6ff35087965e16fe"
     },
     {
+      "id": "ERK-MZWD4R",
+      "answerId": "MWP89KE3-1A78C2BB",
+      "questionSourceId": "MWP7O1LR-9E27750E",
+      "kernsatz": "Die Maschine dient der Tiefe, solange sie uns weiter hinausführt, aber sie ersetzt die Tiefe, sobald sie das Verweilen, das Ringen und das Gewichten gleich mit übernimmt.",
+      "conceptAnchor": "raumfaltung",
+      "distinctness": 0.204,
+      "distilledAt": "2026-11-29T13:53:59.012Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "753fef599ee5257a"
+    },
+    {
       "id": "ERK-N50PNU",
       "answerId": "MWCAXXDI-83630FEA",
       "questionSourceId": "MWCAVIKZ-02025CD4",
@@ -473,6 +539,17 @@
       "distilledAt": "2026-11-22T12:56:22.966Z",
       "distilledModel": "gemini-2.5-pro",
       "sourceHash": "95b4a1b178baba7e"
+    },
+    {
+      "id": "ERK-PVPJY0",
+      "answerId": "MWP80FKW-BE8B476E",
+      "questionSourceId": "MWP7LTBE-E4F406FE",
+      "kernsatz": "Freiheit ist nicht die Leere des Raumes, sondern die ethische Verantwortung für die Architektur des Möglichen, die in jeder Begegnung den Raum neu faltet und seine Resonanzfähigkeit bewahrt.",
+      "conceptAnchor": "lm-begegnung",
+      "distinctness": 0.202,
+      "distilledAt": "2026-11-29T13:54:09.851Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "9b5159b794789823"
     },
     {
       "id": "ERK-S38FB",
