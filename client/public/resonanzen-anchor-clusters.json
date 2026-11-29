@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T23:53:27.467Z",
+  "generatedAt": "2026-11-29T23:56:12.571Z",
   "clusters": [
     {
       "anchor": "chapter:band3-kap4",
@@ -12,6 +12,19 @@
       ],
       "lastVariantTs": "2026-11-15T09:00:48.238Z",
       "masterId": "MASTER-476E4F4D",
+      "masterTs": "2026-11-11T16:41:48.453Z",
+      "masterStale": true
+    },
+    {
+      "anchor": "dialog:freier",
+      "endpoint": "dialog",
+      "variantIds": [
+        "MX2HY7YU-1FCDA804",
+        "MPMU7YZH-2C9CBFE8",
+        "MPMTT6GB-1AF44EE4"
+      ],
+      "lastVariantTs": "2026-11-29T23:55:09.655Z",
+      "masterId": "MASTER-4EFD4AA4",
       "masterTs": "2026-11-11T16:41:48.453Z",
       "masterStale": true
     },
@@ -542,18 +555,6 @@
       "masterStale": false
     },
     {
-      "anchor": "dialog:freier",
-      "endpoint": "dialog",
-      "variantIds": [
-        "MPMU7YZH-2C9CBFE8",
-        "MPMTT6GB-1AF44EE4"
-      ],
-      "lastVariantTs": "2026-05-26T16:16:24.797Z",
-      "masterId": "MASTER-4EFD4AA4",
-      "masterTs": "2026-11-11T16:41:48.453Z",
-      "masterStale": false
-    },
-    {
       "anchor": "chapter:teil5",
       "endpoint": "chapter",
       "variantIds": [
@@ -570,6 +571,6 @@
     "totalAnchors": 293,
     "withMultipleVariants": 42,
     "withMaster": 41,
-    "staleMasters": 2
+    "staleMasters": 3
   }
 }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T23:53:27.304Z",
+  "generatedAt": "2026-11-29T23:56:12.387Z",
   "count": 468,
   "thresholds": {
     "ANSWER_SIM": 0.72
@@ -10,7 +10,7 @@
     "open": 21,
     "followUp": 49,
     "followUpOpen": 23,
-    "embedded": 1
+    "embedded": 0
   },
   "questions": [
     {
@@ -20,7 +20,7 @@
       "anchor": "graph",
       "nodeIds": [],
       "ts": "2026-11-29T23:52:20.860Z",
-      "dupCount": 0,
+      "dupCount": 1,
       "answeredBy": [],
       "answered": false,
       "followUp": false
@@ -51,6 +51,10 @@
       "ts": "2026-11-28T09:10:25.185Z",
       "dupCount": 0,
       "answeredBy": [
+        {
+          "id": "MX2HY7YU-1FCDA804",
+          "score": 0.733
+        },
         {
           "id": "MX2HULQ4-35E39694",
           "score": 0.733
@@ -756,16 +760,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MX2HY7YU-1FCDA804",
+          "score": 0.753
+        },
+        {
           "id": "MX2HULQ4-35E39694",
           "score": 0.753
         },
         {
           "id": "MASTER-AC8C7EC2",
           "score": 0.736
-        },
-        {
-          "id": "MASTER-99747E65",
-          "score": 0.724
         }
       ],
       "answered": true,
@@ -5122,7 +5126,7 @@
           "score": 0.731
         },
         {
-          "id": "MX2HULQ4-35E39694",
+          "id": "MX2HY7YU-1FCDA804",
           "score": 0.73
         }
       ],
@@ -10440,12 +10444,12 @@
           "score": 0.798
         },
         {
-          "id": "MX2HULQ4-35E39694",
+          "id": "MX2HY7YU-1FCDA804",
           "score": 0.787
         },
         {
-          "id": "MWCB8XBW-6F4E41AC",
-          "score": 0.786
+          "id": "MX2HULQ4-35E39694",
+          "score": 0.787
         }
       ],
       "answered": true,
@@ -11639,11 +11643,11 @@
           "score": 0.783
         },
         {
-          "id": "MX2HULQ4-35E39694",
+          "id": "MX2HY7YU-1FCDA804",
           "score": 0.778
         },
         {
-          "id": "MOHCY4TX-251DD6A7",
+          "id": "MX2HULQ4-35E39694",
           "score": 0.778
         }
       ],
