@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T08:18:12.517Z",
+  "generatedAt": "2026-11-30T08:23:59.677Z",
   "minCooccurrence": 2,
   "candidates": [
     {
@@ -180,6 +180,36 @@
         "MUZTGAEK-432FB6BC",
         "MTL33KWJ-642DD246",
         "MP0QMSOR-C6EC1B5A"
+      ]
+    },
+    {
+      "source": "moeglichkeit",
+      "target": "schatten",
+      "cooccurrence": 4,
+      "endpoints": {
+        "dialog": 3,
+        "analyse": 1
+      },
+      "sampleEntryIds": [
+        "MX3045IC-0CDBEB6A",
+        "MX303EE4-62020582",
+        "MX2ZOJGG-E712BC4B",
+        "MX2ZN933-934FD7F1"
+      ]
+    },
+    {
+      "source": "raumfaltung",
+      "target": "schatten",
+      "cooccurrence": 4,
+      "endpoints": {
+        "dialog": 3,
+        "analyse": 1
+      },
+      "sampleEntryIds": [
+        "MX3045IC-0CDBEB6A",
+        "MX303EE4-62020582",
+        "MX2ZOJGG-E712BC4B",
+        "MX2ZN933-934FD7F1"
       ]
     },
     {
@@ -764,32 +794,6 @@
         "MPBI57AL-76627781",
         "MOQ7OBNT-57882C8D",
         "MOP0LEAL-E2568DCC"
-      ]
-    },
-    {
-      "source": "moeglichkeit",
-      "target": "schatten",
-      "cooccurrence": 2,
-      "endpoints": {
-        "dialog": 1,
-        "analyse": 1
-      },
-      "sampleEntryIds": [
-        "MX2ZOJGG-E712BC4B",
-        "MX2ZN933-934FD7F1"
-      ]
-    },
-    {
-      "source": "raumfaltung",
-      "target": "schatten",
-      "cooccurrence": 2,
-      "endpoints": {
-        "dialog": 1,
-        "analyse": 1
-      },
-      "sampleEntryIds": [
-        "MX2ZOJGG-E712BC4B",
-        "MX2ZN933-934FD7F1"
       ]
     },
     {

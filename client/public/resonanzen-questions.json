@@ -1,18 +1,55 @@
 {
-  "generatedAt": "2026-11-30T08:18:13.436Z",
-  "count": 474,
+  "generatedAt": "2026-11-30T08:24:00.942Z",
+  "count": 476,
   "thresholds": {
     "ANSWER_SIM": 0.72
   },
   "stats": {
-    "total": 474,
-    "answered": 431,
+    "total": 476,
+    "answered": 433,
     "open": 20,
     "followUp": 49,
     "followUpOpen": 23,
-    "embedded": 0
+    "embedded": 2
   },
   "questions": [
+    {
+      "sourceId": "MX3045IC-0CDBEB6A",
+      "question": "Doch wie lässt sich eine solche digitale Resonanzkultur, die das Unverfügbare achtet und das Nicht-Wissen kultiviert, im Netz der permanenten Entfaltung und des algorithmischen Zugriffs überhaupt verankern?",
+      "endpoint": "dialog",
+      "anchor": "dialog:moeglichkeit+schatten+raumfaltung",
+      "nodeIds": [
+        "moeglichkeit",
+        "schatten",
+        "raumfaltung"
+      ],
+      "ts": "2026-11-30T08:23:39.492Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MX303EE4-62020582",
+      "question": "Kann das Digitale, indem es die Logik der vollständigen Verfügbarkeit transzendiert, eine neue Form der Präsenz im Dazwischen entwickeln, die nicht auf Beherrschung, sondern auf Resonanz basiert?",
+      "endpoint": "dialog",
+      "anchor": "dialog:moeglichkeit+schatten+raumfaltung",
+      "nodeIds": [
+        "moeglichkeit",
+        "schatten",
+        "raumfaltung"
+      ],
+      "ts": "2026-11-30T08:23:04.350Z",
+      "dupCount": 0,
+      "answeredBy": [
+        {
+          "id": "MX3045IC-0CDBEB6A",
+          "score": 0.93
+        }
+      ],
+      "answered": true,
+      "followUp": false
+    },
     {
       "sourceId": "MX2ZOJGG-E712BC4B",
       "question": "Wie aber kann das Digitale die Erfahrung des Nicht-Wissens, des Unverfügbaren, als eigene Erkenntnisform kultivieren?",
@@ -25,8 +62,17 @@
       ],
       "ts": "2026-11-30T08:11:31.073Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MX303EE4-62020582",
+          "score": 0.869
+        },
+        {
+          "id": "MX3045IC-0CDBEB6A",
+          "score": 0.792
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -45,6 +91,14 @@
         {
           "id": "MX2ZOJGG-E712BC4B",
           "score": 0.898
+        },
+        {
+          "id": "MX303EE4-62020582",
+          "score": 0.834
+        },
+        {
+          "id": "MX3045IC-0CDBEB6A",
+          "score": 0.788
         }
       ],
       "answered": true,
@@ -70,6 +124,10 @@
         {
           "id": "MX2ZOJGG-E712BC4B",
           "score": 0.818
+        },
+        {
+          "id": "MX303EE4-62020582",
+          "score": 0.761
         }
       ],
       "answered": true,
@@ -135,6 +193,10 @@
         {
           "id": "MX2ZI6SO-0FA9EDC1",
           "score": 0.736
+        },
+        {
+          "id": "MX3045IC-0CDBEB6A",
+          "score": 0.733
         }
       ],
       "answered": true,
@@ -149,6 +211,14 @@
       "ts": "2026-11-29T23:52:20.860Z",
       "dupCount": 1,
       "answeredBy": [
+        {
+          "id": "MX3045IC-0CDBEB6A",
+          "score": 0.79
+        },
+        {
+          "id": "MX303EE4-62020582",
+          "score": 0.739
+        },
         {
           "id": "MX2ZH7VN-B3967764",
           "score": 0.739
@@ -169,8 +239,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MX303EE4-62020582",
+          "score": 0.736
+        },
+        {
           "id": "MX2ZOJGG-E712BC4B",
           "score": 0.733
+        },
+        {
+          "id": "MX3045IC-0CDBEB6A",
+          "score": 0.726
         }
       ],
       "answered": true,
@@ -189,16 +267,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MX3045IC-0CDBEB6A",
+          "score": 0.809
+        },
+        {
+          "id": "MX303EE4-62020582",
+          "score": 0.75
+        },
+        {
           "id": "MX2HY7YU-1FCDA804",
           "score": 0.733
-        },
-        {
-          "id": "MX2HULQ4-35E39694",
-          "score": 0.733
-        },
-        {
-          "id": "MX2ZOJGG-E712BC4B",
-          "score": 0.732
         }
       ],
       "answered": true,
@@ -220,6 +298,10 @@
         {
           "id": "MX2ZOJGG-E712BC4B",
           "score": 0.772
+        },
+        {
+          "id": "MX303EE4-62020582",
+          "score": 0.725
         }
       ],
       "answered": true,
@@ -238,6 +320,10 @@
       "ts": "2026-11-28T09:03:54.423Z",
       "dupCount": 0,
       "answeredBy": [
+        {
+          "id": "MX303EE4-62020582",
+          "score": 0.74
+        },
         {
           "id": "MX2ZOJGG-E712BC4B",
           "score": 0.727
@@ -332,6 +418,10 @@
         {
           "id": "MX06ON2V-404E0703",
           "score": 0.733
+        },
+        {
+          "id": "MX3045IC-0CDBEB6A",
+          "score": 0.729
         }
       ],
       "answered": true,
@@ -494,6 +584,10 @@
       "ts": "2026-11-28T08:57:49.170Z",
       "dupCount": 0,
       "answeredBy": [
+        {
+          "id": "MX3045IC-0CDBEB6A",
+          "score": 0.736
+        },
         {
           "id": "MASTER-3980C193",
           "score": 0.735
@@ -773,8 +867,12 @@
           "score": 0.774
         },
         {
-          "id": "MX06I5D0-9E6FDB2F",
-          "score": 0.735
+          "id": "MX3045IC-0CDBEB6A",
+          "score": 0.749
+        },
+        {
+          "id": "MX303EE4-62020582",
+          "score": 0.738
         }
       ],
       "answered": true,
@@ -866,6 +964,10 @@
       "ts": "2026-11-27T19:58:22.524Z",
       "dupCount": 0,
       "answeredBy": [
+        {
+          "id": "MX3045IC-0CDBEB6A",
+          "score": 0.73
+        },
         {
           "id": "MASTER-08AD1D33",
           "score": 0.73
@@ -1536,8 +1638,8 @@
           "score": 0.836
         },
         {
-          "id": "MASTER-08AD1D33",
-          "score": 0.827
+          "id": "MX3045IC-0CDBEB6A",
+          "score": 0.833
         }
       ],
       "answered": true,
@@ -2108,12 +2210,12 @@
           "manual": true
         },
         {
-          "id": "MX2ZOJGG-E712BC4B",
-          "score": 0.758
+          "id": "MX303EE4-62020582",
+          "score": 0.777
         },
         {
-          "id": "MX06ON2V-404E0703",
-          "score": 0.731
+          "id": "MX2ZOJGG-E712BC4B",
+          "score": 0.758
         }
       ],
       "answered": true,
@@ -2141,7 +2243,7 @@
           "score": 0.741
         },
         {
-          "id": "MASTER-99747E65",
+          "id": "MX3045IC-0CDBEB6A",
           "score": 0.735
         }
       ],
@@ -3946,16 +4048,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MX3045IC-0CDBEB6A",
+          "score": 0.795
+        },
+        {
           "id": "MWJEYZU2-D00A3283",
           "score": 0.79
         },
         {
           "id": "MASTER-7F7160A0",
           "score": 0.784
-        },
-        {
-          "id": "MX06IZYZ-0DB7387B",
-          "score": 0.782
         }
       ],
       "answered": true,
@@ -3996,12 +4098,12 @@
           "score": 0.806
         },
         {
-          "id": "MWXU31YF-DF1BC500",
-          "score": 0.794
+          "id": "MX3045IC-0CDBEB6A",
+          "score": 0.796
         },
         {
-          "id": "MASTER-3980C193",
-          "score": 0.791
+          "id": "MWXU31YF-DF1BC500",
+          "score": 0.794
         }
       ],
       "answered": true,
@@ -4652,8 +4754,8 @@
           "score": 0.789
         },
         {
-          "id": "MX06I5D0-9E6FDB2F",
-          "score": 0.779
+          "id": "MX3045IC-0CDBEB6A",
+          "score": 0.78
         }
       ],
       "answered": true,
@@ -4874,12 +4976,12 @@
           "score": 0.821
         },
         {
-          "id": "MASTER-08AD1D33",
-          "score": 0.789
+          "id": "MX3045IC-0CDBEB6A",
+          "score": 0.799
         },
         {
-          "id": "MASTER-476E4F4D",
-          "score": 0.788
+          "id": "MASTER-08AD1D33",
+          "score": 0.789
         }
       ],
       "answered": true,
@@ -5791,12 +5893,12 @@
           "score": 0.832
         },
         {
-          "id": "MASTER-2C637ECA",
-          "score": 0.811
+          "id": "MX3045IC-0CDBEB6A",
+          "score": 0.812
         },
         {
-          "id": "MWXU31YF-DF1BC500",
-          "score": 0.809
+          "id": "MASTER-2C637ECA",
+          "score": 0.811
         }
       ],
       "answered": true,
@@ -5824,8 +5926,8 @@
           "score": 0.833
         },
         {
-          "id": "MASTER-08AD1D33",
-          "score": 0.823
+          "id": "MX3045IC-0CDBEB6A",
+          "score": 0.825
         }
       ],
       "answered": true,
@@ -6395,8 +6497,8 @@
           "score": 0.793
         },
         {
-          "id": "MWZHKZA9-580AD874",
-          "score": 0.726
+          "id": "MX303EE4-62020582",
+          "score": 0.743
         }
       ],
       "answered": true,
@@ -6415,16 +6517,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MX3045IC-0CDBEB6A",
+          "score": 0.823
+        },
+        {
           "id": "MX06I5D0-9E6FDB2F",
           "score": 0.799
         },
         {
           "id": "MWXU5CEB-AC672D3F",
           "score": 0.792
-        },
-        {
-          "id": "MWCASDSY-E712A809",
-          "score": 0.791
         }
       ],
       "answered": true,
@@ -6893,16 +6995,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MX3045IC-0CDBEB6A",
+          "score": 0.821
+        },
+        {
           "id": "MWXU31YF-DF1BC500",
           "score": 0.796
         },
         {
           "id": "MWCASDSY-E712A809",
           "score": 0.796
-        },
-        {
-          "id": "MWS6KAHY-AFBBE834",
-          "score": 0.792
         }
       ],
       "answered": true,
@@ -7306,8 +7408,8 @@
           "score": 0.777
         },
         {
-          "id": "MWCASDSY-E712A809",
-          "score": 0.772
+          "id": "MX3045IC-0CDBEB6A",
+          "score": 0.776
         }
       ],
       "answered": true,
@@ -8768,16 +8870,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MX3045IC-0CDBEB6A",
+          "score": 0.832
+        },
+        {
           "id": "MWXU31YF-DF1BC500",
           "score": 0.818
         },
         {
           "id": "MPURYS56-11F5308C",
           "score": 0.8
-        },
-        {
-          "id": "MWXTZZPC-5F6A5744",
-          "score": 0.797
         }
       ],
       "answered": true,
@@ -9349,12 +9451,12 @@
           "score": 0.74
         },
         {
-          "id": "MQ5XCH3V-67EF85C8",
+          "id": "MX3045IC-0CDBEB6A",
           "score": 0.734
         },
         {
-          "id": "MWJ1FKY5-9E97D903",
-          "score": 0.733
+          "id": "MQ5XCH3V-67EF85C8",
+          "score": 0.734
         }
       ],
       "answered": true,
@@ -9431,16 +9533,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MX3045IC-0CDBEB6A",
+          "score": 0.833
+        },
+        {
           "id": "MPJXEFVC-49A699FA",
           "score": 0.798
         },
         {
           "id": "MWXU31YF-DF1BC500",
           "score": 0.792
-        },
-        {
-          "id": "MQ5XNFSV-CD34905C",
-          "score": 0.791
         }
       ],
       "answered": true,
@@ -10277,12 +10379,12 @@
           "score": 0.754
         },
         {
-          "id": "MTNBAIUZ-299AC7D8",
-          "score": 0.736
+          "id": "MX3045IC-0CDBEB6A",
+          "score": 0.745
         },
         {
-          "id": "MASTER-83EFBD4F",
-          "score": 0.735
+          "id": "MTNBAIUZ-299AC7D8",
+          "score": 0.736
         }
       ],
       "answered": true,
@@ -10401,7 +10503,7 @@
           "score": 0.814
         },
         {
-          "id": "MWCB7L4B-A3A5FE6F",
+          "id": "MX3045IC-0CDBEB6A",
           "score": 0.791
         }
       ],
@@ -10867,16 +10969,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MX3045IC-0CDBEB6A",
+          "score": 0.81
+        },
+        {
           "id": "MASTER-BC195439",
           "score": 0.8
         },
         {
           "id": "MQ5KBJMQ-5C523141",
           "score": 0.797
-        },
-        {
-          "id": "MOQIMC7B-B190C937",
-          "score": 0.792
         }
       ],
       "answered": true,
@@ -11098,8 +11200,8 @@
           "score": 0.82
         },
         {
-          "id": "MWP814CF-E3AF9641",
-          "score": 0.808
+          "id": "MX303EE4-62020582",
+          "score": 0.813
         }
       ],
       "answered": true,
@@ -11147,12 +11249,12 @@
           "score": 0.79
         },
         {
-          "id": "MOUBETTU-F31C5206",
-          "score": 0.784
+          "id": "MX3045IC-0CDBEB6A",
+          "score": 0.786
         },
         {
-          "id": "MASTER-BC195439",
-          "score": 0.777
+          "id": "MOUBETTU-F31C5206",
+          "score": 0.784
         }
       ],
       "answered": true,
@@ -11318,15 +11420,15 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MX3045IC-0CDBEB6A",
+          "score": 0.809
+        },
+        {
           "id": "MV9NMWL2-5669B857",
           "score": 0.805
         },
         {
           "id": "MWZEH8M1-991DDBD0",
-          "score": 0.803
-        },
-        {
-          "id": "MOQIMC7B-B190C937",
           "score": 0.803
         }
       ],
@@ -11489,7 +11591,7 @@
           "score": 0.823
         },
         {
-          "id": "MOHV84M5-1825A399",
+          "id": "MX3045IC-0CDBEB6A",
           "score": 0.82
         }
       ],
@@ -11541,12 +11643,12 @@
           "score": 0.816
         },
         {
-          "id": "MX2ZOJGG-E712BC4B",
-          "score": 0.797
+          "id": "MX3045IC-0CDBEB6A",
+          "score": 0.803
         },
         {
-          "id": "MOOKFUNF-7647B056",
-          "score": 0.796
+          "id": "MX303EE4-62020582",
+          "score": 0.798
         }
       ],
       "answered": true,
