@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-30T08:11:39.626Z",
-  "filesChecked": 578,
+  "generatedAt": "2026-11-30T08:13:00.092Z",
+  "filesChecked": 579,
   "errors": 0,
-  "warnings": 103,
+  "warnings": 104,
   "issues": [
     {
       "level": "warning",
@@ -486,6 +486,12 @@
     },
     {
       "level": "warning",
+      "file": "content/resonanzen/raw/dialog/moeglichkeit+schatten+raumfaltung/2026-11-30-MX2ZOJGG-E712BC4B.md",
+      "rule": "content-hash-mismatch",
+      "detail": "expected b2c0b36cb6ce5684, computed b1997dedd143fde3 — Tampering oder nachträgliche Edit?"
+    },
+    {
+      "level": "warning",
       "file": "content/resonanzen/raw/dialog/moeglichkeit+wirklichkeit/2026-11-20-MWP82NI3-4EAF5580.md",
       "rule": "content-hash-mismatch",
       "detail": "expected 6b7defda8c19e85c, computed 2e560eb9dd649186 — Tampering oder nachträgliche Edit?"
@@ -627,7 +633,7 @@
     "byEndpoint": {
       "analyse": 159,
       "chapter": 68,
-      "dialog": 119,
+      "dialog": 120,
       "path-analyse": 76,
       "enkidu": 70,
       "graph-chat": 57,
@@ -636,7 +642,7 @@
     },
     "byStatus": {
       "published": 185,
-      "raw": 311,
+      "raw": 312,
       "rejected": 28,
       "approved": 54
     },
