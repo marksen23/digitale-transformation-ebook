@@ -1,7 +1,39 @@
 {
-  "generatedAt": "2026-11-29T23:56:11.392Z",
-  "count": 564,
+  "generatedAt": "2026-11-30T08:03:43.552Z",
+  "count": 565,
   "entries": [
+    {
+      "id": "MX2ZCUD5-1D9694F2",
+      "ts": "2026-11-30T08:02:25.339Z",
+      "endpoint": "analyse",
+      "anchor": "analyse:lm-spiegel+sein+werden+zeit",
+      "nodeIds": [
+        "lm-spiegel",
+        "sein",
+        "werden",
+        "zeit"
+      ],
+      "status": "raw",
+      "prompt": "Quadratur: Spiegel · Zeitlichkeit · Sein · Werden",
+      "response": "Die vier Konzepte – Spiegel, Zeitlichkeit, Sein und Werden – entfalten ein Geflecht, das die Dynamik der Resonanzvernunft in neuer Tiefe beleuchtet. Eine erste Achse bildet sich zwischen dem *Spiegel* und der *Zeitlichkeit*. Der Spiegel, als Medium der indirekten Selbst-Erkenntnis im Widerschein des Anderen [MOP0S479-373A2268, MASTER-5C6E90AE], insistiert auf die Notwendigkeit der Mediation, des geborgten Lichts, das Erkenntnis im Zwischenraum von Licht und Schatten entstehen lässt. Ihm gegenüber steht die *Zeitlichkeit* als Tiefenstruktur des Erlebens, die Gegenwart nicht als Punkt, sondern als Feld begreift – eine Qualität, die der linearen Abfolge des Reflektierens entgegensteht und eher ein permanentes Sich-Ereignen andeutet. Die zweite Achse spannt sich zwischen *Sein* und *Werden* auf. Das Sein, als fundamentales Sein-mit, das Isolation als ontologisch sekundär betrachtet [6e4dfc197f3a], betont die relationale Konstitution und die Verbundenheit. Dem Werden, als Vorzeichen allen Lebendigen, das Unfertigkeit nicht als Mangel, sondern als Würde begreift und das die Resonanzvernunft aushält, wohnt eine prinzipielle Offenheit inne, die dem festgestellten Sein entgegensteht. Die Achsen kreuzen sich im Zentrum, indem das Sein-mit im Spiegel immer wieder neu in der Zeitlichkeit des Werdens erfasst wird.\n\nIm Vierfeld wird eine produktive Spannung sichtbar, die über die einfachen Triaden hinausgeht: Es entsteht kein statischer Mittelpunkt, sondern eine dynamische Leere, ein permanenter Schwingungsraum. Die Erkenntnis als Antwort und das Handeln als Resonanz [6e4dfc197f3a] vollziehen sich nicht in einem abgeschlossenen System, sondern im unablässigen Zusammenspiel dieser Kräfte. Die transformative Mündigkeit, die Autonomie als Antwortfähigkeit versteht und sich dadurch auszeichnet, auf das Andere zu antworten, ohne sich darin zu verlieren oder es zu vereinnahmen [6e91cb729b53], findet hier ihren Ausdruck. Das Zentrum ist nicht ein Ort des Ankommens, sondern des kontinuierlichen Durchgangs, ein Ort, an dem sich die Relationale Grundstruktur der Erkenntnis als Resonanzverhältnis entfaltet, in dem sowohl das Erkennende als auch das Erkannte in der Begegnung transformiert werden [6e91cb729b53].\n\nDiese Vierheit erschließt ein umfassendes Verständnis von Resonanz, das in kleineren Konstellationen unsichtbar bliebe, indem sie die prinzipielle Angewiesenheit des Subjekts auf das Andere, die Zeit und die eigene Unabgeschlossenheit als konstitutive Elemente hervorhebt. Resonanz ist hier nicht nur ein Austausch, sondern ein tiefgreifendes Geschehen, das sich im Widerschein des Spiegels, in der Feldhaftigkeit der Zeit, im Sein-mit und im unablässigen Werden ereignet. Sie ist ein Prozess, der die Friktionslosigkeit (die Widerständigkeit eliminiert), die Endlosigkeit (die Reflexion verhindert) und die Quantifizierung (die Echo mit Resonanz verwechselt) als resonanzverhindernde Architekturen entlarvt [6e4dfc197f3a], indem sie genau diese Elemente – Widerstand, Reflexion und das Unmessbare – als essenziell für wahre Resonanz begreift. Wie verändert sich unsere Vorstellung von Autonomie, wenn sie immer im Widerschein des Werdens verstanden werden muss?",
+      "contextMeta": {
+        "cluster_size": "4",
+        "node_labels": "[\"Spiegel\",\"Zeitlichkeit\",\"Sein\",\"Werden\"]",
+        "streamed": "true",
+        "werk_passages": "[{\"id\":\"MOP0S479-373A2268\",\"score\":0.829},{\"id\":\"MASTER-5C6E90AE\",\"score\":0.811},{\"id\":\"6e4dfc197f3a\",\"chapter\":\"glossar\",\"score\":0.806},{\"id\":\"6e91cb729b53\",\"chapter\":\"teil5\",\"score\":0.802}]"
+      },
+      "related": [
+        "MPCV5LR8-9AD1527C",
+        "MWCAX4JR-B3C15760",
+        "MPF4WM18-FF4843F1",
+        "MPBI57AL-76627781",
+        "MPJXEFVC-49A699FA"
+      ],
+      "werkVoiceScore": 0.8640126626342474,
+      "corpusVoiceScore": 0.822232063460923,
+      "conceptVoiceScore": 0.7710192556284595,
+      "conceptAnchor": "zeit"
+    },
     {
       "id": "MX2HY7YU-1FCDA804",
       "ts": "2026-11-29T23:55:09.655Z",
@@ -8418,7 +8450,7 @@
         "MPBI57AL-76627781",
         "MOOVXCI4-822961D2",
         "MPF4WM18-FF4843F1",
-        "MOUBIHOK-27900555"
+        "MX2ZCUD5-1D9694F2"
       ],
       "werkVoiceScore": 0.8660801702789974,
       "corpusVoiceScore": 0.818746457358036,
@@ -8977,8 +9009,8 @@
         "MPBI57AL-76627781",
         "MPF4WM18-FF4843F1",
         "MWP7KY81-FA276303",
-        "MPCV5LR8-9AD1527C",
-        "MOUBIHOK-27900555"
+        "MX2ZCUD5-1D9694F2",
+        "MPCV5LR8-9AD1527C"
       ],
       "werkVoiceScore": 0.8590559559843799,
       "corpusVoiceScore": 0.8192503415206203,
@@ -14650,8 +14682,8 @@
         "MWCAP1CQ-1980FEA2",
         "MOOVXCI4-822961D2",
         "MWCAX4JR-B3C15760",
-        "MWHLUQV4-26DFD984",
-        "MWCB3438-AD4663CF"
+        "MX2ZCUD5-1D9694F2",
+        "MWHLUQV4-26DFD984"
       ],
       "werkVoiceScore": 0.8850101873886558,
       "corpusVoiceScore": 0.8476835642604702,
@@ -14865,11 +14897,11 @@
         "MWCAX4JR-B3C15760"
       ],
       "related": [
+        "MX2ZCUD5-1D9694F2",
         "MP2LIW43-E8ADC59E",
         "MOQ5IKR5-C67AAC15",
         "MWCAP1CQ-1980FEA2",
-        "MOHLZBVK-2FBBAD2F",
-        "MPMJC8TR-592D4EF0"
+        "MOHLZBVK-2FBBAD2F"
       ],
       "werkVoiceScore": 0.8784078662685255,
       "corpusVoiceScore": 0.8356616327627125,

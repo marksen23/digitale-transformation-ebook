@@ -1,18 +1,35 @@
 {
-  "generatedAt": "2026-11-29T23:56:12.387Z",
-  "count": 468,
+  "generatedAt": "2026-11-30T08:03:45.015Z",
+  "count": 469,
   "thresholds": {
     "ANSWER_SIM": 0.72
   },
   "stats": {
-    "total": 468,
+    "total": 469,
     "answered": 424,
-    "open": 21,
+    "open": 22,
     "followUp": 49,
     "followUpOpen": 23,
-    "embedded": 0
+    "embedded": 1
   },
   "questions": [
+    {
+      "sourceId": "MX2ZCUD5-1D9694F2",
+      "question": "Diese Vierheit erschließt ein umfassendes Verständnis von Resonanz, das in kleineren Konstellationen unsichtbar bliebe, indem sie die prinzipielle Angewiesenheit des Subjekts auf das Andere, die Zeit und die eigene Unabgeschlossenheit als konstitutive Elemente hervorhebt. Resonanz ist hier nicht nur ein Austausch, sondern ein tiefgreifendes Geschehen, das sich im Widerschein des Spiegels, in der Feldhaftigkeit der Zeit, im Sein-mit und im unablässigen Werden ereignet. Sie ist ein Prozess, der die Friktionslosigkeit (die Widerständigkeit eliminiert), die Endlosigkeit (die Reflexion verhindert) und die Quantifizierung (die Echo mit Resonanz verwechselt) als resonanzverhindernde Architekturen entlarvt [6e4dfc197f3a], indem sie genau diese Elemente – Widerstand, Reflexion und das Unmessbare – als essenziell für wahre Resonanz begreift. Wie verändert sich unsere Vorstellung von Autonomie, wenn sie immer im Widerschein des Werdens verstanden werden muss?",
+      "endpoint": "analyse",
+      "anchor": "analyse:lm-spiegel+sein+werden+zeit",
+      "nodeIds": [
+        "lm-spiegel",
+        "sein",
+        "werden",
+        "zeit"
+      ],
+      "ts": "2026-11-30T08:02:25.339Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
     {
       "sourceId": "MX2HULQ4-35E39694",
       "question": "Wie könnte eine „Berechenbarkeit“ aussehen, die nicht auf Kontrolle und Vorhersehbarkeit abzielt, sondern die **Öffnung** für das **Unverfügbare** ermöglicht und das **Resonanzimperativ** wahrt?",

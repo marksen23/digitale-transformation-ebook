@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T23:56:11.410Z",
+  "generatedAt": "2026-11-30T08:03:43.570Z",
   "minCooccurrence": 2,
   "candidates": [
     {
@@ -164,6 +164,20 @@
         "MUZTGAEK-432FB6BC",
         "MTL33KWJ-642DD246",
         "MP0QMSOR-C6EC1B5A"
+      ]
+    },
+    {
+      "source": "werden",
+      "target": "zeit",
+      "cooccurrence": 4,
+      "endpoints": {
+        "analyse": 4
+      },
+      "sampleEntryIds": [
+        "MX2ZCUD5-1D9694F2",
+        "MASTER-649038AE",
+        "MWZHKZAI-3B30A91E",
+        "MWPA16NY-3D5DD901"
       ]
     },
     {
@@ -392,19 +406,6 @@
         "MASTER-C2AEB5BF",
         "MWZHKZAC-93FEB903",
         "MWP7PHM6-789F4B23"
-      ]
-    },
-    {
-      "source": "werden",
-      "target": "zeit",
-      "cooccurrence": 3,
-      "endpoints": {
-        "analyse": 3
-      },
-      "sampleEntryIds": [
-        "MASTER-649038AE",
-        "MWZHKZAI-3B30A91E",
-        "MWPA16NY-3D5DD901"
       ]
     },
     {
@@ -703,6 +704,19 @@
         "MPBI57AL-76627781",
         "MOQ7OBNT-57882C8D",
         "MOP0LEAL-E2568DCC"
+      ]
+    },
+    {
+      "source": "sein",
+      "target": "zeit",
+      "cooccurrence": 2,
+      "endpoints": {
+        "analyse": 1,
+        "path-analyse": 1
+      },
+      "sampleEntryIds": [
+        "MX2ZCUD5-1D9694F2",
+        "MWCB3NW4-F13A863B"
       ]
     },
     {
@@ -1501,8 +1515,8 @@
     }
   ],
   "stats": {
-    "totalPairs": 470,
-    "candidatesCount": 113,
+    "totalPairs": 474,
+    "candidatesCount": 114,
     "existingEdges": 134,
     "maxCooccurrence": 26
   }
