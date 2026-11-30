@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T08:10:16.572Z",
+  "generatedAt": "2026-11-30T08:11:53.078Z",
   "minCooccurrence": 2,
   "candidates": [
     {
@@ -764,6 +764,32 @@
         "MPBI57AL-76627781",
         "MOQ7OBNT-57882C8D",
         "MOP0LEAL-E2568DCC"
+      ]
+    },
+    {
+      "source": "moeglichkeit",
+      "target": "schatten",
+      "cooccurrence": 2,
+      "endpoints": {
+        "dialog": 1,
+        "analyse": 1
+      },
+      "sampleEntryIds": [
+        "MX2ZOJGG-E712BC4B",
+        "MX2ZN933-934FD7F1"
+      ]
+    },
+    {
+      "source": "raumfaltung",
+      "target": "schatten",
+      "cooccurrence": 2,
+      "endpoints": {
+        "dialog": 1,
+        "analyse": 1
+      },
+      "sampleEntryIds": [
+        "MX2ZOJGG-E712BC4B",
+        "MX2ZN933-934FD7F1"
       ]
     },
     {
@@ -1562,8 +1588,8 @@
     }
   ],
   "stats": {
-    "totalPairs": 476,
-    "candidatesCount": 117,
+    "totalPairs": 478,
+    "candidatesCount": 119,
     "existingEdges": 134,
     "maxCooccurrence": 26
   }

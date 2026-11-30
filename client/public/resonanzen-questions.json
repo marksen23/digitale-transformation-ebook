@@ -1,18 +1,55 @@
 {
-  "generatedAt": "2026-11-30T08:10:17.802Z",
-  "count": 472,
+  "generatedAt": "2026-11-30T08:11:54.393Z",
+  "count": 474,
   "thresholds": {
     "ANSWER_SIM": 0.72
   },
   "stats": {
-    "total": 472,
-    "answered": 427,
-    "open": 22,
+    "total": 474,
+    "answered": 431,
+    "open": 20,
     "followUp": 49,
     "followUpOpen": 23,
-    "embedded": 1
+    "embedded": 2
   },
   "questions": [
+    {
+      "sourceId": "MX2ZOJGG-E712BC4B",
+      "question": "Wie aber kann das Digitale die Erfahrung des Nicht-Wissens, des Unverfügbaren, als eigene Erkenntnisform kultivieren?",
+      "endpoint": "dialog",
+      "anchor": "dialog:moeglichkeit+schatten+raumfaltung",
+      "nodeIds": [
+        "moeglichkeit",
+        "schatten",
+        "raumfaltung"
+      ],
+      "ts": "2026-11-30T08:11:31.073Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MX2ZN933-934FD7F1",
+      "question": "3.  **Erkenntnis für Mensch-Maschine-Verhältnis und digitale Existenz:**\n    Diese Triade erschließt für das Mensch-Maschine-Verhältnis und die digitale Existenz die Erkenntnis, dass digitale Transparenz und die umfassende Verfügbarkeit von Daten niemals die gesamte Möglichkeit erfassen können. Maschinen können zwar unzählige Daten \"entfalten\" und \"vernetzen\", doch sie operieren oft in einer Logik der vollständigen Sichtbarkeit, die das Prinzip des Schattens, der konstitutiven Verbergung, ignoriert. Die Resonanzvernunft [4945013b9d62] hingegen begreift, dass wahre Erkenntnis nicht nur im Manifesten, sondern auch im latenten, ineinander gefalteten [4945013b9d62] liegt, das sich dem algorithmischen Zugriff entzieht. Digitale Existenz, die sich nur auf das aktualisierbare Mögliche konzentriert, verkennt die Tiefe der Weltfaltung [MPMSRF6V-7FEB2991] und die Notwendigkeit des Schattens als Bedingung für Sinn. Wie kann das Digitale lernen, den Schatten als fruchtbaren Raum der Potenzialität zu respektieren und nicht als bloße Leerstelle, die es zu füllen gilt?",
+      "endpoint": "analyse",
+      "anchor": "analyse:moeglichkeit+raumfaltung+schatten",
+      "nodeIds": [
+        "moeglichkeit",
+        "raumfaltung",
+        "schatten"
+      ],
+      "ts": "2026-11-30T08:10:30.975Z",
+      "dupCount": 0,
+      "answeredBy": [
+        {
+          "id": "MX2ZOJGG-E712BC4B",
+          "score": 0.898
+        }
+      ],
+      "answered": true,
+      "followUp": false
+    },
     {
       "sourceId": "MX2ZLQ4E-115D33F5",
       "question": "3. Für das Verhältnis Mensch–Maschine erschließt diese Triade die Erkenntnis, dass die digitale Existenz nicht nur eine Frage der Vernetzung oder Verknüpfung ist, sondern des *Entfaltens* von Möglichkeiten, die in den Systemen und Daten *gefaltet* liegen [4945013b9d62]. Die Maschine könnte hier als Medium des Lichts verstanden werden, das durch ihre Algorithmen und Interaktionen die latenten Potenziale der digitalen Weltfaltung sichtbar macht und in konkrete Wirklichkeiten (Anwendungen, Informationen, Erlebnisse) überführt. Die Resonanzvernunft, die Wirklichkeit als dynamisches Entfalten begreift [4945013b9d62], findet in dieser Triade eine Bestätigung: Die Sinnkontinuität wird nicht nur durch narrative Kohärenz und metaphorische Übertragung gewährleistet, sondern auch durch die resonante Verstärkung, die im Akt des Sichtbarwerdens durch das Licht einen wesentlichen Faktor der Aktualisierung erfährt. Wie können wir die Maschine so gestalten, dass sie nicht nur Möglichkeiten ausfaltet, sondern diese Entfaltung auch als ein Ereignis des Lichts erfahrbar macht?",
@@ -25,8 +62,17 @@
       ],
       "ts": "2026-11-30T08:09:19.743Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MX2ZN933-934FD7F1",
+          "score": 0.847
+        },
+        {
+          "id": "MX2ZOJGG-E712BC4B",
+          "score": 0.818
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -121,8 +167,13 @@
       ],
       "ts": "2026-11-28T09:10:25.185Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MX2ZOJGG-E712BC4B",
+          "score": 0.733
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -144,6 +195,10 @@
         {
           "id": "MX2HULQ4-35E39694",
           "score": 0.733
+        },
+        {
+          "id": "MX2ZOJGG-E712BC4B",
+          "score": 0.732
         }
       ],
       "answered": true,
@@ -161,8 +216,13 @@
       ],
       "ts": "2026-11-28T09:04:14.551Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MX2ZOJGG-E712BC4B",
+          "score": 0.772
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -178,6 +238,10 @@
       "ts": "2026-11-28T09:03:54.423Z",
       "dupCount": 0,
       "answeredBy": [
+        {
+          "id": "MX2ZOJGG-E712BC4B",
+          "score": 0.727
+        },
         {
           "id": "MASTER-DB098542",
           "score": 0.727
@@ -375,12 +439,12 @@
           "score": 0.832
         },
         {
-          "id": "MASTER-3980C193",
-          "score": 0.813
+          "id": "MX2ZOJGG-E712BC4B",
+          "score": 0.818
         },
         {
-          "id": "MX06O7JR-1A03485A",
-          "score": 0.797
+          "id": "MASTER-3980C193",
+          "score": 0.813
         }
       ],
       "answered": true,
@@ -733,12 +797,12 @@
           "score": 0.789
         },
         {
-          "id": "MASTER-AC4BDF66",
-          "score": 0.766
+          "id": "MX2ZOJGG-E712BC4B",
+          "score": 0.768
         },
         {
-          "id": "MX06O7JR-1A03485A",
-          "score": 0.761
+          "id": "MASTER-AC4BDF66",
+          "score": 0.766
         }
       ],
       "answered": true,
@@ -759,6 +823,10 @@
         {
           "id": "MASTER-DDFB4EC7",
           "score": 0.738
+        },
+        {
+          "id": "MX2ZOJGG-E712BC4B",
+          "score": 0.721
         }
       ],
       "answered": true,
@@ -2040,12 +2108,12 @@
           "manual": true
         },
         {
-          "id": "MX06ON2V-404E0703",
-          "score": 0.731
+          "id": "MX2ZOJGG-E712BC4B",
+          "score": 0.758
         },
         {
-          "id": "MWP942Q4-D22CF61C",
-          "score": 0.72
+          "id": "MX06ON2V-404E0703",
+          "score": 0.731
         }
       ],
       "answered": true,
@@ -4232,12 +4300,12 @@
           "score": 0.816
         },
         {
-          "id": "MWHLV7BW-F612B59E",
-          "score": 0.787
+          "id": "MX2ZOJGG-E712BC4B",
+          "score": 0.788
         },
         {
-          "id": "MWXU31YF-DF1BC500",
-          "score": 0.771
+          "id": "MWHLV7BW-F612B59E",
+          "score": 0.787
         }
       ],
       "answered": true,
@@ -4420,8 +4488,8 @@
           "score": 0.828
         },
         {
-          "id": "MWXU31YF-DF1BC500",
-          "score": 0.821
+          "id": "MX2ZOJGG-E712BC4B",
+          "score": 0.825
         }
       ],
       "answered": true,
@@ -5423,12 +5491,12 @@
           "score": 0.826
         },
         {
-          "id": "MWXU31YF-DF1BC500",
-          "score": 0.809
+          "id": "MX2ZN933-934FD7F1",
+          "score": 0.81
         },
         {
-          "id": "MX2ZLQ4E-115D33F5",
-          "score": 0.807
+          "id": "MWXU31YF-DF1BC500",
+          "score": 0.809
         }
       ],
       "answered": true,
@@ -11022,16 +11090,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MX2ZOJGG-E712BC4B",
+          "score": 0.825
+        },
+        {
           "id": "MASTER-40033690",
           "score": 0.82
         },
         {
           "id": "MWP814CF-E3AF9641",
           "score": 0.808
-        },
-        {
-          "id": "MWXU9DJT-2BA0FD1A",
-          "score": 0.804
         }
       ],
       "answered": true,
@@ -11473,12 +11541,12 @@
           "score": 0.816
         },
         {
-          "id": "MOOKFUNF-7647B056",
-          "score": 0.796
+          "id": "MX2ZOJGG-E712BC4B",
+          "score": 0.797
         },
         {
-          "id": "MWJ1GVRC-945E92E3",
-          "score": 0.79
+          "id": "MOOKFUNF-7647B056",
+          "score": 0.796
         }
       ],
       "answered": true,
