@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T08:03:45.794Z",
+  "generatedAt": "2026-11-30T08:06:54.519Z",
   "buckets": [
     {
       "date": "2026-05-03",
@@ -760,33 +760,33 @@
     },
     {
       "date": "2026-11-30",
-      "totalEntries": 565,
+      "totalEntries": 567,
       "byStatus": {
-        "raw": 302,
+        "raw": 304,
         "published": 182,
         "rejected": 28,
         "approved": 53
       },
       "byEndpoint": {
+        "dialog": 119,
         "analyse": 157,
-        "dialog": 117,
         "graph-chat": 57,
         "chapter": 68,
         "path-analyse": 76,
         "enkidu": 70,
         "passage": 20
       },
-      "publishedRatio": 0.32212389380530976,
+      "publishedRatio": 0.32098765432098764,
       "medianWerkVoice": 0.8453273619727715,
-      "medianCorpusVoice": 0.8102513068177379,
-      "echoRatio": 0.4283185840707965,
-      "noveltyRatio": 0.0017699115044247787
+      "medianCorpusVoice": 0.8089074987885929,
+      "echoRatio": 0.42680776014109345,
+      "noveltyRatio": 0.001763668430335097
     }
   ],
   "stats": {
     "totalSnapshots": 40,
-    "avgGrowthPerDay": 2.24,
-    "latestEchoRatio": 0.4283185840707965,
-    "latestNoveltyRatio": 0.0017699115044247787
+    "avgGrowthPerDay": 2.25,
+    "latestEchoRatio": 0.42680776014109345,
+    "latestNoveltyRatio": 0.001763668430335097
   }
 }

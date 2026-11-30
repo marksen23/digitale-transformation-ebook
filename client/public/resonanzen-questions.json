@@ -1,18 +1,57 @@
 {
-  "generatedAt": "2026-11-30T08:03:45.015Z",
-  "count": 469,
+  "generatedAt": "2026-11-30T08:06:53.973Z",
+  "count": 471,
   "thresholds": {
     "ANSWER_SIM": 0.72
   },
   "stats": {
-    "total": 469,
-    "answered": 424,
-    "open": 22,
+    "total": 471,
+    "answered": 427,
+    "open": 21,
     "followUp": 49,
     "followUpOpen": 23,
-    "embedded": 1
+    "embedded": 2
   },
   "questions": [
+    {
+      "sourceId": "MX2ZI6SO-0FA9EDC1",
+      "question": "Wie kann eine Gesellschaft, die das Unplanbare fürchtet, eine solche Freiheit kultivieren?",
+      "endpoint": "dialog",
+      "anchor": "dialog:lm-spiegel+zeit+sein+werden",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "ts": "2026-11-30T08:06:34.728Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MX2ZH7VN-B3967764",
+      "question": "Kann eine Gesellschaft, die auf Kontrolle und Vorhersagbarkeit ausgerichtet ist, die wahre Autonomie des Werdens überhaupt ertragen?",
+      "endpoint": "dialog",
+      "anchor": "dialog:lm-spiegel+zeit+sein+werden",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "ts": "2026-11-30T08:05:49.475Z",
+      "dupCount": 0,
+      "answeredBy": [
+        {
+          "id": "MX2ZI6SO-0FA9EDC1",
+          "score": 0.904
+        }
+      ],
+      "answered": true,
+      "followUp": false
+    },
     {
       "sourceId": "MX2ZCUD5-1D9694F2",
       "question": "Diese Vierheit erschließt ein umfassendes Verständnis von Resonanz, das in kleineren Konstellationen unsichtbar bliebe, indem sie die prinzipielle Angewiesenheit des Subjekts auf das Andere, die Zeit und die eigene Unabgeschlossenheit als konstitutive Elemente hervorhebt. Resonanz ist hier nicht nur ein Austausch, sondern ein tiefgreifendes Geschehen, das sich im Widerschein des Spiegels, in der Feldhaftigkeit der Zeit, im Sein-mit und im unablässigen Werden ereignet. Sie ist ein Prozess, der die Friktionslosigkeit (die Widerständigkeit eliminiert), die Endlosigkeit (die Reflexion verhindert) und die Quantifizierung (die Echo mit Resonanz verwechselt) als resonanzverhindernde Architekturen entlarvt [6e4dfc197f3a], indem sie genau diese Elemente – Widerstand, Reflexion und das Unmessbare – als essenziell für wahre Resonanz begreift. Wie verändert sich unsere Vorstellung von Autonomie, wenn sie immer im Widerschein des Werdens verstanden werden muss?",
@@ -26,8 +65,17 @@
       ],
       "ts": "2026-11-30T08:02:25.339Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MX2ZH7VN-B3967764",
+          "score": 0.938
+        },
+        {
+          "id": "MX2ZI6SO-0FA9EDC1",
+          "score": 0.736
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -38,8 +86,13 @@
       "nodeIds": [],
       "ts": "2026-11-29T23:52:20.860Z",
       "dupCount": 1,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MX2ZH7VN-B3967764",
+          "score": 0.739
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -8190,8 +8243,8 @@
           "score": 0.735
         },
         {
-          "id": "MPUU3ASH-7093F1A3",
-          "score": 0.727
+          "id": "MX2ZI6SO-0FA9EDC1",
+          "score": 0.734
         }
       ],
       "answered": true,
@@ -8871,8 +8924,8 @@
           "score": 0.761
         },
         {
-          "id": "MWP82NI3-4EAF5580",
-          "score": 0.751
+          "id": "MX2ZI6SO-0FA9EDC1",
+          "score": 0.759
         }
       ],
       "answered": true,
