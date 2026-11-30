@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-30T08:08:03.695Z",
-  "filesChecked": 576,
+  "generatedAt": "2026-11-30T08:09:58.775Z",
+  "filesChecked": 577,
   "errors": 0,
   "warnings": 103,
   "issues": [
@@ -625,7 +625,7 @@
   ],
   "aggregates": {
     "byEndpoint": {
-      "analyse": 157,
+      "analyse": 158,
       "chapter": 68,
       "dialog": 119,
       "path-analyse": 76,
@@ -636,7 +636,7 @@
     },
     "byStatus": {
       "published": 185,
-      "raw": 309,
+      "raw": 310,
       "rejected": 28,
       "approved": 54
     },

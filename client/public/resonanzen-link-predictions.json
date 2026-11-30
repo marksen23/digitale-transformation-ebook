@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T08:08:21.150Z",
+  "generatedAt": "2026-11-30T08:10:16.572Z",
   "minCooccurrence": 2,
   "candidates": [
     {
@@ -1562,7 +1562,7 @@
     }
   ],
   "stats": {
-    "totalPairs": 474,
+    "totalPairs": 476,
     "candidatesCount": 117,
     "existingEdges": 134,
     "maxCooccurrence": 26

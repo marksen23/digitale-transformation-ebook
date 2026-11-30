@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T08:08:21.148Z",
+  "generatedAt": "2026-11-30T08:10:16.570Z",
   "perNode": {
     "resonanzvernunft": {
       "count": 40,
@@ -348,10 +348,10 @@
       }
     },
     "weltfaltung": {
-      "count": 13,
+      "count": 14,
       "endpoints": {
+        "analyse": 8,
         "dialog": 5,
-        "analyse": 7,
         "path-analyse": 1
       }
     },
@@ -364,11 +364,11 @@
       }
     },
     "licht": {
-      "count": 13,
+      "count": 14,
       "endpoints": {
+        "analyse": 6,
         "dialog": 7,
-        "path-analyse": 1,
-        "analyse": 5
+        "path-analyse": 1
       }
     },
     "raumfaltung": {
@@ -380,9 +380,9 @@
       }
     },
     "wirklichkeit": {
-      "count": 12,
+      "count": 13,
       "endpoints": {
-        "analyse": 9,
+        "analyse": 10,
         "dialog": 2,
         "path-analyse": 1
       }
@@ -396,18 +396,18 @@
       }
     },
     "schattenlicht": {
-      "count": 29,
+      "count": 30,
       "endpoints": {
-        "analyse": 13,
+        "analyse": 14,
         "dialog": 14,
         "path-analyse": 2
       },
       "derived": true
     },
     "wirklichkeit-moeglichkeit": {
-      "count": 26,
+      "count": 27,
       "endpoints": {
-        "analyse": 19,
+        "analyse": 20,
         "dialog": 5,
         "path-analyse": 2
       },
