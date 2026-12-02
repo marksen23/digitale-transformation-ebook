@@ -12,7 +12,8 @@
 import type { Response } from "express";
 import { geminiAuthHeaders, geminiStreamUrl, redactSecrets } from "./geminiHttp.js";
 import { classifyError, type EmbedErrorClass } from "./embeddingClient.js";
-import { generateFlashContent, spliceContinuation } from "./geminiText.js";
+import { generateFlashContent, spliceContinuation, USER_FLASH_MODEL } from "./geminiText.js";
+import { claudeRescue, contentsToPrompt, vitalFallbackEnabled } from "./vitalFallback.js";
 
 interface StreamOpts {
   /** Alle verfügbaren Keys (getKeys()) — für Failover VOR dem Header-Flush. */
@@ -21,13 +22,25 @@ interface StreamOpts {
   contents: unknown;
   generationConfig: Record<string, unknown>;
   model?: string;
+  /** Lebensnotwendige Fläche: bei erschöpftem Gemini-Kontingent springt Claude
+   *  ein, statt dem Leser einen Fehler zu zeigen. Nur `analyse` und `dialog`
+   *  setzen das — siehe vitalFallback.ts. */
+  vital?: boolean;
+}
+
+/** Ergebnis eines SSE-Laufs. `servedBy` benennt das Modell, das tatsächlich
+ *  geantwortet hat; der Aufrufer schreibt es so in den Korpus-Log. */
+export interface StreamResult {
+  text: string;
+  servedBy: string;
+  rescued: boolean;
 }
 
 export function sseSend(res: Response, obj: unknown): void {
   res.write(`data: ${JSON.stringify(obj)}\n\n`);
 }
 
-export async function streamGeminiSSE(res: Response, opts: StreamOpts): Promise<string | null> {
+export async function streamGeminiSSE(res: Response, opts: StreamOpts): Promise<StreamResult | null> {
   // Thinking-Tokens zählen bei Gemini gegen maxOutputTokens. Liegt ein
   // thinkingBudget im generationConfig, wird es auf das sichtbare Budget
   // addiert, damit die Prosa nicht vom Reasoning aufgefressen wird.
@@ -76,6 +89,21 @@ export async function streamGeminiSSE(res: Response, opts: StreamOpts): Promise<
   res.flushHeaders();
 
   if (!upstream || !upstream.body) {
+    // Notnagel: hier ist noch KEIN Token geflossen, ein Anbieterwechsel
+    // erzeugt also keine halb-Gemini/halb-Claude-Antwort. Nach dem ersten
+    // Delta wird bewusst nicht mehr gewechselt.
+    if (opts.vital && vitalFallbackEnabled() && (lastCls === "billing" || lastCls === "quota")) {
+      const rescue = await claudeRescue({
+        system: opts.system,
+        user: contentsToPrompt(opts.contents),
+        maxTokens: typeof opts.generationConfig?.maxOutputTokens === "number"
+          ? (opts.generationConfig.maxOutputTokens as number) : undefined,
+      });
+      if (rescue) {
+        sseSend(res, { delta: rescue.text });
+        return { text: rescue.text, servedBy: rescue.model, rescued: true };
+      }
+    }
     sseSend(res, {
       error: lastCls === "billing" ? "KI-Kontingent derzeit aufgebraucht — bitte später erneut versuchen."
         : lastStatus === 429 ? "Zu viele Anfragen — bitte kurz warten."
@@ -130,7 +158,7 @@ export async function streamGeminiSSE(res: Response, opts: StreamOpts): Promise<
         if (extra) { full = merged; sseSend(res, { delta: extra }); }
       }
     }
-    return full;
+    return { text: full, servedBy: opts.model?.trim() || USER_FLASH_MODEL, rescued: false };
   } catch (err) {
     try { sseSend(res, { error: `API-Fehler: ${redactSecrets(err instanceof Error ? err.message : String(err)).slice(0, 300)}` }); res.end(); } catch { /* schon geschlossen */ }
     return null;

@@ -7,7 +7,8 @@ import { loadDynamicConceptSources, resolveClusterNodes } from "../lib/clusterNo
 import { recordCitations } from "../lib/citationTracker.js";
 import { getKeys } from "../lib/embeddingClient.js";
 import { streamGeminiSSE, sseSend } from "../lib/geminiStream.js";
-import { endsComplete, generateFlashContent } from "../lib/geminiText.js";
+import { endsComplete } from "../lib/geminiText.js";
+import { generateVitalContent } from "../lib/vitalFallback.js";
 import { nodeSrv } from "../lib/graphContext.js";
 import { flashErrorDetail, FLASH_THINKING_BUDGET, PROSE_MAX_TOKENS, withWerkContext } from "../lib/proseAssist.js";
 import { OUTPUT_VOICE_RULE } from "../lib/promptSafety.js";
@@ -68,7 +69,7 @@ export function createAnalyseRouter(): Router {
     const { enrichedPrompt, passages } = await withWerkContext(rawPrompt, ragQuery, 4);
 
     try {
-      const r = await generateFlashContent({
+      const r = await generateVitalContent({
         contents: [{ role: "user", parts: [{ text: enrichedPrompt }] }],
         temperature: 0.75,
         maxTokens: PROSE_MAX_TOKENS,
@@ -94,7 +95,7 @@ export function createAnalyseRouter(): Router {
         nodeIds: [...ids].sort(),
         prompt: clusterDescriptor(nodes),
         response: analysis,
-        model: "gemini-2.5-flash",
+        model: r.servedBy,
         contextMeta: {
           cluster_size: nodes.length,
           node_labels: nodes.map(n => n.fullLabel),
@@ -231,7 +232,7 @@ ${OUTPUT_VOICE_RULE}`;
     const { enrichedPrompt, passages } = await withWerkContext(rawPrompt, ragQuery, 4);
 
     try {
-      const r = await generateFlashContent({
+      const r = await generateVitalContent({
         contents: [{ role: "user", parts: [{ text: enrichedPrompt }] }],
         temperature: 0.75,
         maxTokens: PROSE_MAX_TOKENS,
@@ -256,7 +257,7 @@ ${OUTPUT_VOICE_RULE}`;
         nodeIds: [...allIds].sort(),
         prompt: descriptor,
         response: analysis,
-        model: "gemini-2.5-flash",
+        model: r.servedBy,
         contextMeta: {
           from,
           to,
@@ -298,9 +299,10 @@ ${OUTPUT_VOICE_RULE}`;
       apiKeys,
       contents: [{ role: "user", parts: [{ text: enrichedPrompt }] }],
       generationConfig: { temperature: 0.75, maxOutputTokens: PROSE_MAX_TOKENS, ...(typeof FLASH_THINKING_BUDGET === "number" ? { thinkingConfig: { thinkingBudget: FLASH_THINKING_BUDGET } } : {}) },
+      vital: true,
     });
     if (full === null) return;
-    const analysis = full.trim() || "Keine Antwort erhalten.";
+    const analysis = full.text.trim() || "Keine Antwort erhalten.";
     if (!endsComplete(analysis)) {
       sseSend(res, { error: "Die Antwort wurde unvollständig abgeschnitten. Bitte erneut versuchen." });
       res.end();
@@ -311,7 +313,7 @@ ${OUTPUT_VOICE_RULE}`;
     res.end();
     void logResonanz({
       endpoint: "analyse", anchor: clusterAnchor(ids), nodeIds: [...ids].sort(),
-      prompt: clusterDescriptor(safeNodes), response: analysis, model: "gemini-2.5-flash",
+      prompt: clusterDescriptor(safeNodes), response: analysis, model: full.servedBy,
       contextMeta: { cluster_size: safeNodes.length, node_labels: safeNodes.map(n => n.fullLabel), streamed: true, werk_passages: passages.map(p => ({ id: p.id, chapter: p.chapter, score: Number(p.score.toFixed(3)) })) },
     });
   });
@@ -339,9 +341,10 @@ ${OUTPUT_VOICE_RULE}`;
       apiKeys,
       contents: [{ role: "user", parts: [{ text: enrichedPrompt }] }],
       generationConfig: { temperature: 0.75, maxOutputTokens: PROSE_MAX_TOKENS, ...(typeof FLASH_THINKING_BUDGET === "number" ? { thinkingConfig: { thinkingBudget: FLASH_THINKING_BUDGET } } : {}) },
+      vital: true,
     });
     if (full === null) return;
-    const analysis = full.trim() || "Keine Antwort erhalten.";
+    const analysis = full.text.trim() || "Keine Antwort erhalten.";
     if (!endsComplete(analysis)) {
       sseSend(res, { error: "Die Antwort wurde unvollständig abgeschnitten. Bitte erneut versuchen." });
       res.end();
@@ -353,7 +356,7 @@ ${OUTPUT_VOICE_RULE}`;
     const sortedEndpoints = [from, to].sort();
     void logResonanz({
       endpoint: "path-analyse", anchor: `path-analyse:${sortedEndpoints[0]}+${sortedEndpoints[1]}`,
-      nodeIds: [...allIds].sort(), prompt: descriptor, response: analysis, model: "gemini-2.5-flash",
+      nodeIds: [...allIds].sort(), prompt: descriptor, response: analysis, model: full.servedBy,
       contextMeta: { from, to, shortest_path: shortest, surprising_path: surprising ?? null, shortest_length: shortest.length, surprising_length: surprising?.length ?? null, variant: useCompare ? "compare" : "single", paths_identical: samePath ?? false, streamed: true, werk_passages: passages.map(p => ({ id: p.id, chapter: p.chapter, score: Number(p.score.toFixed(3)) })) },
     });
   });

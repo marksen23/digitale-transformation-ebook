@@ -1,75 +1,97 @@
-# Tote Dublette beseitigen — und die Ursache, die sie erzeugt hat
+# Claude als Notnagel für die lebensnotwendigen KI-Funktionen
 
-## Korrektur einer eigenen Fehlannahme
+**Auftrag (Markus):** Claude bleibt Notnagel, damit die Seite bei Gemini-
+Engpässen weiterläuft — aber **nicht** für alle KI-Funktionen, nur für die
+lebensnotwendigen. Gewählter Umfang: **`ask`, `enkidu`, `analyse`, `dialog`**.
+Ohne Notnagel bleiben bewusst `passage`, `translate` und der interne
+`werkRetrieval`-Pfad.
 
-Ich habe zweimal behauptet, `freiheit ↔ lm-grenze` aus `concept-edges.json`
-per Commit zu entfernen könne „mit Server-State kollidieren". **Das ist
-falsch**, und der Code zeigt es:
+## Ausgangslage (geprüft, nicht erinnert)
 
-- `conceptEdges.ts:fetchEdges` holt die Datei bei **jedem** Aufruf frisch von
-  GitHub (`GET …/contents/…?ref=main`).
-- Der Server hält **keinen** eigenen Zustand der Kantenliste.
-- `promoteEdge` **hängt nur an** (`[...file.edges, edge]`), es schreibt die
-  Liste nie aus einer anderen Quelle neu.
+| Gruppe | Claude-Notnagel heute |
+|---|---|
+| Leser-KI (ask, enkidu, analyse, dialog, passage, translate) | **keiner** |
+| Admin-Kuratierung (Pre-Scoring, Synthese) | ja, via `*_BACKEND=claude` |
+| `rerankWithClaude` | optional, hinter `RAG_RERANK=1`, degradiert sauber |
 
-Ein Commit, der einen Eintrag entfernt, kollidiert also mit nichts.
+Die Lage ist also invers zur Absicht: Claude kann nur dort einspringen, wo es
+die Seite **nicht** rettet. `_claudeFailLogged` in `geminiText.ts` sieht wie ein
+Failover aus, ist aber ein Namensrest — nur ein Log-Zähler.
 
-## Die eigentliche Ursache
+## Zwei Engstellen
 
-`promoteEdge` dedupliziert **nur gegen `concept-edges.json`**, nicht gegen den
-statischen Kanon in `conceptGraph.ts`. Genau so konnte `freiheit ↔ lm-grenze`
-erhoben werden, obwohl die Kante in `LEITMOTIV_EDGES:727` längst stand. Ohne
-Fix passiert das beim nächsten Promote wieder.
+- `generateFlashContent` (`geminiText.ts`) — von allen vier genutzt, **aber auch**
+  von `passage`, `translate`, `werkRetrieval`. Der Notnagel darf deshalb nicht
+  pauschal hinein, sondern muss pro Aufrufstelle gewählt werden.
+- `streamGeminiSSE` (`geminiStream.ts`) — nur `analyse` + `dialog`.
 
-Serverseitig ist der Kanon verfügbar: `graphContext.ts` importiert `NODES` und
-`EDGES` bereits.
+## Entwurfsentscheidungen
+
+1. **Auslöser nur Erschöpfung, nicht jeder Fehler.** `classifyError` liefert
+   bereits `billing | quota | auth | transient`. Der Notnagel greift nur bei
+   `billing`/`quota` — sonst zahlt man Anthropic für jeden Netzwerkhänger.
+2. **Beim Streaming nur VOR dem ersten Token.** `streamGeminiSSE` scheitert
+   genau an einer Stelle vor dem Flush (`if (!upstream)`), dort liegt `lastCls`
+   schon vor. Nach dem ersten Delta wird **nicht** gewechselt — sonst entstünde
+   eine halb-Gemini/halb-Claude-Antwort.
+3. **Wahrheit im Korpus.** Die Routen loggen `model: "gemini-2.5-flash"` fest
+   verdrahtet. Antwortet Claude, muss das im Eintrag stehen — der Korpus fließt
+   über RAG zurück und in die Voice-Scores; eine Falschzuschreibung würde das
+   Werk verfälschen. Darum trägt das Ergebnis `servedBy`, und die Routen loggen
+   dieses Feld.
+4. **`temperature` geht verloren.** Die Leser-Routen setzen bewusst hohe Werte
+   (Enkidu 0.9, Dialog 0.85). Die Anthropic-API nimmt `temperature` seit
+   2026-10-21 nicht mehr an. Notnagel-Antworten klingen also etwas anders —
+   besser als eine tote Seite, aber kein stiller Ersatz. Wird dokumentiert.
+5. **Default an.** Ein Notnagel, der erst eingeschaltet werden muss, hilft im
+   Ernstfall nicht. Abschaltbar via `VITAL_CLAUDE_FALLBACK=0`.
 
 ## Plan
 
-- [x] `graphContext.ts`: `canonicalEdgeKeys` exportieren (EDGES ∪ LEITMOTIV_EDGES)
-- [x] `conceptEdges.ts`: `promoteEdge` nimmt `canonicalKeys`, erkennt Kanon-Treffer
-- [x] `admin.ts`: Set durchreichen, `canonical` in der Antwort ausweisen
-- [x] Die tote Dublette aus `concept-edges.json` entfernen
-- [x] Tests für beide Dedup-Wege (JSON-Dublette + Kanon-Dublette)
-- [x] `check:graph` muss **ohne jede Warnung** durchlaufen
-- [x] `pnpm check` + `pnpm test`
-
-## Entwurfsentscheidung
-
-Kanon-Treffer ist **kein Fehler**, sondern ein No-op-Erfolg mit `already: true`
-— genauso wie eine bereits erhobene Kante. Begründung: die Verbindung, die der
-Admin will, existiert ja. Ein 400 wäre irreführend. Zusätzlich `canonical: true`,
-damit die Oberfläche „steht schon im Kanon" von „schon erhoben" unterscheiden kann.
+- [ ] `server/lib/vitalFallback.ts` — Schalter, Erschöpfungs-Erkennung,
+      contents→Claude-Prompt, `generateVitalContent`
+- [ ] `geminiStream.ts` — `vital`-Opt-in, Rettung vor dem ersten Token,
+      Rückgabe um `servedBy` erweitern
+- [ ] `ask`, `enkidu`, `analyse`, `dialog` umstellen + `servedBy` loggen
+- [ ] Tests (Auslöser, Nicht-Auslöser, Modell-Zuschreibung, Streaming)
+- [ ] `pnpm check` + `pnpm test`
+- [ ] CLAUDE.md: ENV + Politik dokumentieren
 
 ## Review
 
-### Ergebnis
+### Umgesetzt
 
-`check-concept-graph.ts` meldet erstmals **`status: ok`** — 50 Knoten,
-138 Kanten, 1 Komponente, 0 isolierte Knoten, **keine einzige Warnung**.
+| Datei | Änderung |
+|---|---|
+| `server/lib/vitalFallback.ts` (neu) | Schalter, Erschöpfungs-Erkennung, `contentsToPrompt`, `claudeRescue`, `generateVitalContent`, Statistik |
+| `server/lib/geminiStream.ts` | `vital`-Opt-in; Rettung im Zweig `if (!upstream)`; Rückgabe jetzt `StreamResult {text, servedBy, rescued}` |
+| `ask`, `enkidu`, `analyse`, `dialog` | nutzen `generateVitalContent` / `vital: true` und loggen `servedBy` |
+| `server/__tests__/vitalFallback.test.ts` (neu) | 16 Tests |
+| `CLAUDE.md` | ENV-Zeile, Abschnitt „Notnagel-Politik“, Fallstrick #9 korrigiert |
 
-| | vorher | nachher |
-|---|---|---|
-| Erhobene Kanten (`concept-edges.json`) | 7 | **6** |
-| Warnungen im Wächter | 1 | **0** |
-| Tests | 350 | **362** (12 neue) |
+### Was die Tests zusichern
 
-### Sichtbare Folge
+- Gemini antwortet → **kein** Claude-Call (`expect(callClaudeMock).not.toHaveBeenCalled()`)
+- 500er/400er → **kein** Claude-Call (kein Geld ohne Engpass)
+- 402 → Claude antwortet, `servedBy` ist das Claude-Modell, **nicht** `gemini-2.5-flash`
+- `temperature` wird Claude **nicht** übergeben (die API lehnt sie ab)
+- abgeschaltet oder ohne Anthropic-Key → ursprünglicher Gemini-Fehler bleibt stehen
+- Streaming mit `vital` → Claude-Text als Delta; **ohne** `vital` weiterhin der
+  Kontingent-Hinweis (Beleg, dass `passage`/`translate` außen vor bleiben)
 
-`freiheit ↔ lm-grenze` wurde bisher **zweimal** gezeichnet: als gestrichelte
-statische Leitmotiv-Kurve und zusätzlich als solide Akzent-Kurve der
-Wachstums-Schicht. Jetzt nur noch als statische. Die Verbindung bleibt also
-sichtbar — sie gibt sich nur nicht mehr als „gewachsen" aus, was sie nie war.
-Im Browser gegengeprüft: 138 `<path>`, keine Konsolenfehler.
+### Verifikation
 
-### Was der Fix verhindert
+- `pnpm check` grün
+- `pnpm vitest run` → 458 bestanden, **1 vorbestehender Fehlschlag**:
+  `kernsatzI18n` meldet `ERK-14FGSC7: expected undefined to be true` — ein
+  veröffentlichter Kernsatz ohne englische Übersetzung. Per `git stash` gegen
+  unveränderten `main` gegengeprüft: identisch. Inhaltslücke, kein Codefehler;
+  die Übersetzung ist Autorenarbeit und bleibt bei Markus.
 
-Ohne die Kanon-Prüfung hätte der nächste Promote derselben Verbindung die
-Dublette sofort wieder erzeugt. `promoteEdge` bricht jetzt **vor** dem ersten
-Netzwerk-Aufruf ab, wenn die Kante statisch existiert — kein GET, kein PUT.
-Die Tests prüfen genau das (`expect(calls).toEqual([])`), in beiden
-Richtungen, und dass eine echte neue Kante weiterhin durchgeht.
+### Bewusst nicht getan
 
-### Offen
-
-Nichts mehr aus dieser Kette. Der Wächter läuft sauber durch.
+- `/api/dialog/persist` loggt weiter fest `gemini-2.5-flash`. Dort liefert der
+  **Client** die Antwort; der Server weiß nicht, wer sie erzeugt hat. Das
+  sauber zu lösen hieße, das Modell im Client mitzuführen — eigener Umbau.
+- Keine Admin-Health-Kachel. `getVitalFallbackStats()` ist vorbereitet, aber
+  nicht angebunden — wäre eigener Scope.

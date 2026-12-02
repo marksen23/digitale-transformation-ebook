@@ -7,7 +7,8 @@ import { recordCitations } from "../lib/citationTracker.js";
 import { prepareGraphChat } from "../lib/conversationPrompt.js";
 import { getKeys } from "../lib/embeddingClient.js";
 import { streamGeminiSSE, sseSend } from "../lib/geminiStream.js";
-import { endsComplete, generateFlashContent } from "../lib/geminiText.js";
+import { endsComplete } from "../lib/geminiText.js";
+import { generateVitalContent } from "../lib/vitalFallback.js";
 import { GRAPH_SYSTEM_PROMPT } from "../lib/graphContext.js";
 import { flashErrorDetail, FLASH_THINKING_BUDGET, PROSE_MAX_TOKENS } from "../lib/proseAssist.js";
 import { OUTPUT_VOICE_RULE } from "../lib/promptSafety.js";
@@ -42,7 +43,7 @@ export function createDialogRouter(): Router {
       : GRAPH_SYSTEM_PROMPT + langAddition;
 
     try {
-      const r = await generateFlashContent({
+      const r = await generateVitalContent({
         system: enrichedSystem,
         contents,
         temperature: 0.85,
@@ -64,7 +65,7 @@ export function createDialogRouter(): Router {
         anchor: "graph",
         prompt: lastUserText,
         response: reply,
-        model: "gemini-2.5-flash",
+        model: r.servedBy,
         contextMeta: {
           historyLength: Math.max(0, turns.length - 1),
           werk_passages: chatPassages.map(p => ({ id: p.id, chapter: p.chapter, score: Number(p.score.toFixed(3)) })),
@@ -102,9 +103,10 @@ export function createDialogRouter(): Router {
       system: enrichedSystem,
       contents,
       generationConfig: { temperature: 0.85, maxOutputTokens: PROSE_MAX_TOKENS, ...(typeof FLASH_THINKING_BUDGET === "number" ? { thinkingConfig: { thinkingBudget: FLASH_THINKING_BUDGET } } : {}) },
+      vital: true,
     });
     if (full === null) return;  // Fehler-Event wurde bereits gesendet + res beendet
-    const reply = full.trim() || "Keine Antwort erhalten.";
+    const reply = full.text.trim() || "Keine Antwort erhalten.";
     if (!endsComplete(reply)) {
       sseSend(res, { error: "Die Antwort wurde unvollständig abgeschnitten. Bitte erneut versuchen." });
       res.end();
@@ -115,7 +117,7 @@ export function createDialogRouter(): Router {
     res.end();
     void logResonanz({
       endpoint: "graph-chat", anchor: "graph", prompt: lastUserText, response: reply,
-      model: "gemini-2.5-flash",
+      model: full.servedBy,
       contextMeta: {
         historyLength: Math.max(0, turns.length - 1), streamed: true,
         werk_passages: chatPassages.map(p => ({ id: p.id, chapter: p.chapter, score: Number(p.score.toFixed(3)) })),
@@ -208,7 +210,7 @@ ${OUTPUT_VOICE_RULE}`;
   function logWeiterdenken(
     focus: unknown,
     focusedNodeIds: unknown,
-    entry: { prompt: string; response: string; contextMeta: Record<string, unknown> },
+    entry: { prompt: string; response: string; contextMeta: Record<string, unknown>; model: string },
   ): void {
     const logged = resolveDialogAnchor(focus, focusedNodeIds, "weiterdenken");
     if (!logged) {
@@ -221,7 +223,7 @@ ${OUTPUT_VOICE_RULE}`;
       nodeIds: logged.nodeIds,
       prompt: entry.prompt,
       response: entry.response,
-      model: "gemini-2.5-flash",
+      model: entry.model,
       contextMeta: entry.contextMeta,
     });
   }
@@ -248,7 +250,7 @@ ${OUTPUT_VOICE_RULE}`;
     const system = weiterdenkenSystem(contextBlock, langAddition);
 
     try {
-      const r = await generateFlashContent({
+      const r = await generateVitalContent({
         system,
         contents,
         temperature: 0.85,
@@ -274,6 +276,7 @@ ${OUTPUT_VOICE_RULE}`;
       logWeiterdenken(focus, focusedNodeIds, {
         prompt: logPrompt,
         response: full,
+        model: r.servedBy,
         contextMeta: {
           kind: "weiterdenken",
           thread: safeThread.map(t => ({ role: t.role, text: t.text.slice(0, 800) })),
@@ -313,9 +316,10 @@ ${OUTPUT_VOICE_RULE}`;
       system,
       contents,
       generationConfig: { temperature: 0.85, maxOutputTokens: PROSE_MAX_TOKENS, ...(typeof FLASH_THINKING_BUDGET === "number" ? { thinkingConfig: { thinkingBudget: FLASH_THINKING_BUDGET } } : {}) },
+      vital: true,
     });
     if (streamedFull === null) return;  // Fehler-Event wurde bereits gesendet + res beendet
-    const full = streamedFull.trim() || "(keine Reflexion)";
+    const full = streamedFull.text.trim() || "(keine Reflexion)";
     if (!endsComplete(full)) {
       sseSend(res, { error: "Die Antwort wurde unvollständig abgeschnitten. Bitte erneut versuchen." });
       res.end();
@@ -326,6 +330,7 @@ ${OUTPUT_VOICE_RULE}`;
     logWeiterdenken(focus, focusedNodeIds, {
       prompt: logPrompt,
       response: full,
+      model: streamedFull.servedBy,
       contextMeta: {
         kind: "weiterdenken", streamed: true,
         thread: safeThread.map(t => ({ role: t.role, text: t.text.slice(0, 800) })),
