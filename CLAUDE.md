@@ -44,10 +44,16 @@ pnpm build:resonanzen-index   # Nur Index-Rebuild
 
 ### Tests
 
-Vitest ist in Betrieb: `pnpm test` (= `vitest run`) deckt Stand 2026-11-20
-**46 Test-Files mit 372 Tests** ab (`client/src/**/__tests__`, `scripts/__tests__`,
-`server/__tests__` — Include-Liste in `vitest.config.ts`). Reine Logik gehört
+Vitest ist in Betrieb: `pnpm test` (= `vitest run`) läuft über
+`client/src/**/__tests__`, `scripts/__tests__` und `server/__tests__` —
+maßgeblich ist die Include-Liste in `vitest.config.ts`. Reine Logik gehört
 nach `scripts/lib/*-utils.ts`, damit sie ohne IO testbar bleibt.
+
+**Bewusst ohne Zahlenangabe.** Hier stand zweimal eine konkrete Anzahl von
+Test-Files und Tests, und sie war beide Male nach wenigen Wochen falsch
+(zuletzt „46 Files / 372 Tests", während es 71 / 443 waren). Die Zahl sagt
+niemandem etwas, was `pnpm test` nicht in zwei Sekunden genauer sagt — sie
+erzeugt nur den Eindruck von Aktualität, den dieses Dokument dann nicht hält.
 
 Zusammen mit `pnpm check` (= `tsc --noEmit`) bilden die Tests das Quality-Gate:
 `.github/workflows/ci.yml` führt bei **jedem** Pull Request beide aus, und ein
