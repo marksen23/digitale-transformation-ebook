@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-03",
+  "generatedAt": "2026-12-03T09:11:00.961Z",
+  "commit": "cbf110248e890feeeaf26d536fc9e36bcfc3c74f",
+  "triggeredBy": "cbf110248e890feeeaf26d536fc9e36bcfc3c74f",
+  "filesChecked": 600,
+  "aggregates": {
+    "byEndpoint": {
+      "analyse": 163,
+      "chapter": 69,
+      "dialog": 128,
+      "path-analyse": 79,
+      "enkidu": 72,
+      "graph-chat": 59,
+      "passage": 21,
+      "translate": 9
+    },
+    "byStatus": {
+      "published": 185,
+      "raw": 333,
+      "rejected": 28,
+      "approved": 54
+    },
+    "orphanNodeIds": [
+      "band1-kap5",
+      "band2-kap2",
+      "band2-kap3",
+      "band2-kap4",
+      "band3-kap3",
+      "band3-kap4",
+      "band3-kap5",
+      "freier",
+      "schlussreflexion",
+      "teil4",
+      "teil5",
+      "teil6",
+      "teil7",
+      "vorwort",
+      "weiterdenken"
+    ],
+    "danglingLinks": 0,
+    "redundantDuplicates": 2
+  },
+  "errors": 0,
+  "warnings": 109,
+  "recovery": false
+}

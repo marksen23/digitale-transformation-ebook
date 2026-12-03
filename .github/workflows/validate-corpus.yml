@@ -20,6 +20,14 @@ on:
       - "scripts/build-search-index.ts"
       - "scripts/check-corpus-drift.ts"
       - "scripts/check-concept-graph.ts"
+      - "scripts/build-kernsatz-en.ts"
+      # Kernsatz-Übersetzungen: die deutsche Quelle wird von der Admin-API
+      # direkt nach client/public/ geschrieben, die englische von Hand in
+      # content/i18n/. Ohne diese beiden Pfade lief bei einem neu
+      # veröffentlichten Kernsatz GAR KEIN Workflow — der Übersetzungs-
+      # rückstand wuchs so unbemerkt auf 15 (Stand 2026-12-02).
+      - "client/public/resonanzen-erkenntnisse.json"
+      - "content/i18n/**"
       - "scripts/lib/concept-graph-utils.ts"
       - "client/src/data/conceptGraph.ts"
       - "client/src/data/philosophyMap.ts"
@@ -130,6 +138,13 @@ jobs:
           cat graph-output.txt
           rm -f graph-output.txt
           exit $EXIT
+
+      # ─── Kernsatz-Übersetzungen: meldend, nicht blockierend. Ein frisch
+      # veröffentlichter Kernsatz ohne englische Entsprechung darf den
+      # Tages-Snapshot und den Live-Append-Rebuild nicht anhalten — sichtbar
+      # werden muss er trotzdem (::warning:: + Job-Summary).
+      - name: Kernsatz-Übersetzungen prüfen
+        run: pnpm tsx scripts/build-kernsatz-en.ts --report-only
 
       - name: Open issue on validation failure
         if: failure() && steps.validate.outputs.exit_code != '0'
@@ -406,6 +421,7 @@ jobs:
                 client/public/resonanzen-holdout-baseline.json \
                 client/public/resonanzen-holdout-report.json \
                 client/public/resonanzen-drift-report.json \
+                client/public/resonanzen-erkenntnisse-en.json \
                 client/public/concept-graph-report.json \
                 client/public/resonanzen-validation-report.json \
                 client/public/resonanzen-chapter-hashes.json \
