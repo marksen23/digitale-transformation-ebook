@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T09:02:38.652Z",
+  "generatedAt": "2026-12-03T09:04:55.935Z",
   "clusters": [
     {
       "anchor": "chapter:band3-kap4",
@@ -253,6 +253,54 @@
       "lastVariantTs": "2026-04-27T15:14:21.282Z",
       "masterId": "MASTER-556F1581",
       "masterTs": "2026-11-11T16:41:48.453Z",
+      "masterStale": false
+    },
+    {
+      "anchor": "path-analyse:lm-begegnung+lm-verwandlung",
+      "endpoint": "path-analyse",
+      "variantIds": [
+        "MX7BVXP5-0DD79817",
+        "MPMSSG1X-8451DE38"
+      ],
+      "lastVariantTs": "2026-12-03T09:04:16.217Z",
+      "masterId": null,
+      "masterTs": null,
+      "masterStale": false
+    },
+    {
+      "anchor": "dialog:werden+spannung",
+      "endpoint": "dialog",
+      "variantIds": [
+        "MX7BVG9P-08196A82",
+        "MX06ON2V-404E0703"
+      ],
+      "lastVariantTs": "2026-12-03T09:03:53.629Z",
+      "masterId": null,
+      "masterTs": null,
+      "masterStale": false
+    },
+    {
+      "anchor": "path-analyse:transaufklaerung+unverfuegbarkeit",
+      "endpoint": "path-analyse",
+      "variantIds": [
+        "MX7BUSGU-B5300F89",
+        "MOOMECFT-66F43077"
+      ],
+      "lastVariantTs": "2026-12-03T09:03:22.782Z",
+      "masterId": null,
+      "masterTs": null,
+      "masterStale": false
+    },
+    {
+      "anchor": "dialog:dialog+lm-spiegel",
+      "endpoint": "dialog",
+      "variantIds": [
+        "MX7BU2GD-6F44F153",
+        "MX06O7JR-1A03485A"
+      ],
+      "lastVariantTs": "2026-12-03T09:02:49.069Z",
+      "masterId": null,
+      "masterTs": null,
       "masterStale": false
     },
     {
@@ -593,8 +641,8 @@
     }
   ],
   "stats": {
-    "totalAnchors": 302,
-    "withMultipleVariants": 44,
+    "totalAnchors": 304,
+    "withMultipleVariants": 48,
     "withMaster": 41,
     "staleMasters": 3
   }

@@ -1,23 +1,23 @@
 {
   "date": "2026-12-03",
-  "generatedAt": "2026-12-03T09:02:44.154Z",
-  "commit": "bbeba1792bc21f00d26310e565c0eb58b5456533",
-  "triggeredBy": "14e099828c82bcf08d6772513f20599a65515c55",
-  "filesChecked": 584,
+  "generatedAt": "2026-12-03T09:05:02.296Z",
+  "commit": "574e91d84c054e38776e6e2622302cf14eb3cce4",
+  "triggeredBy": "a992e3d5ad8c169d8b7a690aaab443fdfdae7d7c",
+  "filesChecked": 592,
   "aggregates": {
     "byEndpoint": {
-      "analyse": 160,
+      "analyse": 162,
       "chapter": 68,
-      "dialog": 124,
-      "path-analyse": 76,
+      "dialog": 127,
+      "path-analyse": 78,
       "enkidu": 70,
-      "graph-chat": 57,
+      "graph-chat": 58,
       "passage": 20,
       "translate": 9
     },
     "byStatus": {
       "published": 185,
-      "raw": 317,
+      "raw": 325,
       "rejected": 28,
       "approved": 54
     },
@@ -42,6 +42,6 @@
     "redundantDuplicates": 2
   },
   "errors": 0,
-  "warnings": 105,
+  "warnings": 108,
   "recovery": false
 }

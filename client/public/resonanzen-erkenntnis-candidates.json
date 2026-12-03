@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T09:02:38.651Z",
+  "generatedAt": "2026-12-03T09:04:55.934Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -50,7 +50,7 @@
         "unverfuegbarkeit",
         "transaufklaerung"
       ],
-      "resolveCount": 9,
+      "resolveCount": 7,
       "resolves": [
         {
           "sourceId": "MWZEKN7H-4C0CB707",
@@ -78,10 +78,117 @@
           "score": 0.752
         }
       ]
+    },
+    {
+      "id": "ERK-12X34M",
+      "answerId": "MX7BU2GD-6F44F153",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Wenn die Architektur digitaler Systeme nicht länger auf die glatte Bestätigung des Vertrauten ausgerichtet wird, wandelt sich die Natur der Mensch-Maschine-Beziehung grundlegend. Der Algorithmus hört auf, ein gefälliger Spiegel zu sein, der das eigene Denken im immergleichen Echo verstärkt, und wird zu einer Instanz der Reibung, die das ungesicherte Terrain des Fremden betritt. An die Stelle von F",
+      "distinctness": 0.217,
+      "conceptAnchor": "dialog",
+      "nodeIds": [
+        "dialog",
+        "lm-spiegel",
+        "lm-begegnung"
+      ],
+      "resolveCount": 12,
+      "resolves": [
+        {
+          "sourceId": "MX06O7JR-1A03485A",
+          "question": "Wie können wir aber die Architektur digitaler Systeme so gestalten, dass sie uns als echte Dialogpartner dienen, die unsere blinden Flecken aufdecken, anstatt unsere Vorurteile zu bestätigen?",
+          "score": 0.885
+        },
+        {
+          "sourceId": "MWHLUQV4-26DFD984",
+          "question": "Wie können wir in einer zunehmend algorithmisch vermittelten Welt den Widerstand des Anderen bewahren und die Entstehung von Echo-Kammern verhindern?",
+          "score": 0.793
+        },
+        {
+          "sourceId": "MWHLXGMK-4832FECC",
+          "question": "Wie können algorithmische Systeme so gestaltet werden, dass sie zwar personalisierte Unterstützung bieten, aber gleichzeitig die notwendige \"Öffnung\" für das \"Andere\" bewahren und die Entstehung von \"Echo-Kammern\" verhindern?",
+          "score": 0.771
+        },
+        {
+          "sourceId": "MASTER-2C637ECA",
+          "question": "Wie gestalten wir digitale Räume, die das Scheitern, die Begegnung mit dem Andersartigen und die daraus folgende Verwandlung nicht nur zulassen, sondern aktiv befördern?",
+          "score": 0.757
+        },
+        {
+          "sourceId": "MSWULSTQ-38C6FFF3",
+          "question": "Wie kann ein System – ob menschlich oder maschinell – die Bereitschaft zur Selbstinfragestellung kultivieren, wenn die Logik der Effizienz oft die Vorhersagbarkeit von Ergebnissen priorisiert?",
+          "score": 0.75
+        }
+      ]
+    },
+    {
+      "id": "ERK-AZEBZ7",
+      "answerId": "MX7BV53D-B7150069",
+      "answerEndpoint": "graph-chat",
+      "answerStatus": "raw",
+      "answerExcerpt": "Im Begriffsnetz der Trilogie wird das Bewusstsein als ein Lichtkegel beschrieben, der erhellt, indem er beschränkt. Es ist kein neutraler Spiegel der Welt, sondern eine begrenzende Instanz, während das Denken in seinem tiefsten Kern nicht als monologischer Vollzug eines isolierten Geistes verstanden wird [MOHLZBVK-2FBBAD2F]. Das Werk wendet sich entschieden von der cartesianischen Prämisse ab, die",
+      "distinctness": 0.205,
+      "conceptAnchor": "bewusstsein",
+      "nodeIds": [],
+      "resolveCount": 2,
+      "resolves": [
+        {
+          "sourceId": "MOQIGG2B-2F0C3F5D",
+          "question": "Wie kann aber ein Bewusstsein, das die Welt notwendigerweise durch Beschränkung erhellt, die umfassende Tiefe und Offenheit der Resonanzvernunft vollends verwirklichen?",
+          "score": 0.745
+        },
+        {
+          "sourceId": "MOPEYJKU-C4711B5F",
+          "question": "Wenn das Sein-mit durch die beschränkende Illumination des Bewusstseins überhaupt erst erfahrbar wird, wie unterscheiden wir dann eine notwendige Fokussierung von einer ethisch fragwürdigen Ausblendung im unendlichen Netz des Mit-Seins?",
+          "score": 0.727
+        }
+      ]
+    },
+    {
+      "id": "ERK-12C7ELG",
+      "answerId": "MX7BVG9P-08196A82",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Genau in dieser scharfen Grenzziehung bewährt sich das Schattenlicht-Prinzip als Werkzeug der Selbsterkenntnis [1f4008e5ed86]. Wenn das Maschinelle uns seine makellose oder simulierte Spur zeigt, drängt sich das Eigene nicht als Echo, sondern als Reibung in den Vordergrund. Das ungedeckte Einstehen für den eigenen Irrtum entzieht sich jeder algorithmischen Bereitstellung und wird erst durch den ka",
+      "distinctness": 0.204,
+      "conceptAnchor": "lm-spiegel",
+      "nodeIds": [
+        "werden",
+        "spannung",
+        "wesen"
+      ],
+      "resolveCount": 6,
+      "resolves": [
+        {
+          "sourceId": "MX06ON2V-404E0703",
+          "question": "Doch könnte nicht gerade in der maschinellen Abbildung dieser Spannung eine neue Form des \"Schattenlichts\" entstehen, das uns das Wesen unseres eigenen Werdens noch deutlicher offenbart?",
+          "score": 0.877
+        },
+        {
+          "sourceId": "MPUU3ASH-7093F1A3",
+          "question": "Was wäre, wenn die größte Erkenntnis darüber, \"welcher Teil man ist\", nicht durch die Mitteilung eines Systems, sondern durch das *Ringen* mit dem eigenen Scheitern (Reflexion zu Band I), der eigenen Unvollkommenheit und der Notwendigkeit der Selbstbestimmung entsteht? Und wenn das \"Whiten der Blackbox\" bedeutet, dass uns die Maschine die Wahrheit *zeigt*, anstatt uns den Weg zu *lehren*, wie wir selbst Licht hineintragen können – ist das dann noch \"Aufklärung\" im Kantischen Sinne (Band II, Prolog), oder eine neue Form der algorithmischen Vormundschaft, die uns zwar informiert, aber nicht mündig macht?",
+          "score": 0.775
+        },
+        {
+          "sourceId": "MWP7PHM3-67AB165C",
+          "question": "Wenn sich das Selbst erst an der Brechung zeigt, kann eine Maschine, die bewusst widerspricht, uns wirklich brechen, oder lernen wir auch ihren Widerspruch bald so vorherzusehen, dass er nur ein raffinierterer Spiegel wird?",
+          "score": 0.764
+        },
+        {
+          "sourceId": "MWS6Q97I-46A6ABEA",
+          "question": "Kann eine solche maschinelle \"Unvollkommenheit\" dann nicht gerade eine tiefere Form der Resonanz mit dem Unvollkommenen, dem Menschlichen, erzeugen?",
+          "score": 0.756
+        },
+        {
+          "sourceId": "MWS6OW2K-1F6927AD",
+          "question": "Doch wie würde sich ein solches maschinelles Bewusstsein von Unvollkommenheit manifestieren, wenn es sich unserer menschlichen Vulnerabilität entzieht?",
+          "score": 0.743
+        }
+      ]
     }
   ],
   "stats": {
-    "total": 2,
+    "total": 5,
     "confirmedFiltered": 97,
     "curatedRef": 235
   }

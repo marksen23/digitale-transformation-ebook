@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T09:02:37.112Z",
+  "generatedAt": "2026-12-03T09:04:52.246Z",
   "minCooccurrence": 2,
   "candidates": [
     {
@@ -180,6 +180,20 @@
         "MUZTGAEK-432FB6BC",
         "MTL33KWJ-642DD246",
         "MP0QMSOR-C6EC1B5A"
+      ]
+    },
+    {
+      "source": "resonanzvernunft",
+      "target": "sein",
+      "cooccurrence": 4,
+      "endpoints": {
+        "path-analyse": 4
+      },
+      "sampleEntryIds": [
+        "MX7BUSGU-B5300F89",
+        "MWCB0LFQ-99B6D838",
+        "MPUQSMLJ-1B726CC4",
+        "MOQ7OBNT-57882C8D"
       ]
     },
     {
@@ -417,6 +431,74 @@
         "MQ5B6CTT-AB0A3D97",
         "MPURYS56-11F5308C",
         "MPUQSMLJ-1B726CC4"
+      ]
+    },
+    {
+      "source": "spannung",
+      "target": "werden",
+      "cooccurrence": 3,
+      "endpoints": {
+        "dialog": 2,
+        "analyse": 1
+      },
+      "sampleEntryIds": [
+        "MX7BVG9P-08196A82",
+        "MX06ON2V-404E0703",
+        "MX06HBI1-8CC15174"
+      ]
+    },
+    {
+      "source": "werden",
+      "target": "wesen",
+      "cooccurrence": 3,
+      "endpoints": {
+        "dialog": 2,
+        "path-analyse": 1
+      },
+      "sampleEntryIds": [
+        "MX7BVG9P-08196A82",
+        "MWJ1FKY5-9E97D903",
+        "MWCATA4K-58BFC31C"
+      ]
+    },
+    {
+      "source": "resonanzvernunft",
+      "target": "unverfuegbarkeit",
+      "cooccurrence": 3,
+      "endpoints": {
+        "path-analyse": 3
+      },
+      "sampleEntryIds": [
+        "MX7BUSGU-B5300F89",
+        "MPUQSMLJ-1B726CC4",
+        "MOQ7OBNT-57882C8D"
+      ]
+    },
+    {
+      "source": "resonanzvernunft",
+      "target": "wahrheit",
+      "cooccurrence": 3,
+      "endpoints": {
+        "path-analyse": 3
+      },
+      "sampleEntryIds": [
+        "MX7BUSGU-B5300F89",
+        "MWCB0LFQ-99B6D838",
+        "MOQ7OBNT-57882C8D"
+      ]
+    },
+    {
+      "source": "dialog",
+      "target": "lm-spiegel",
+      "cooccurrence": 3,
+      "endpoints": {
+        "dialog": 2,
+        "analyse": 1
+      },
+      "sampleEntryIds": [
+        "MX7BU2GD-6F44F153",
+        "MX06O7JR-1A03485A",
+        "MX06FL0A-7ED152CF"
       ]
     },
     {
@@ -744,19 +826,6 @@
       ]
     },
     {
-      "source": "resonanzvernunft",
-      "target": "sein",
-      "cooccurrence": 3,
-      "endpoints": {
-        "path-analyse": 3
-      },
-      "sampleEntryIds": [
-        "MWCB0LFQ-99B6D838",
-        "MPUQSMLJ-1B726CC4",
-        "MOQ7OBNT-57882C8D"
-      ]
-    },
-    {
       "source": "freiheit",
       "target": "welt",
       "cooccurrence": 3,
@@ -812,6 +881,116 @@
       ]
     },
     {
+      "source": "lm-begegnung",
+      "target": "lm-verwandlung",
+      "cooccurrence": 2,
+      "endpoints": {
+        "path-analyse": 2
+      },
+      "sampleEntryIds": [
+        "MX7BVXP5-0DD79817",
+        "MPMSSG1X-8451DE38"
+      ]
+    },
+    {
+      "source": "spannung",
+      "target": "wesen",
+      "cooccurrence": 2,
+      "endpoints": {
+        "dialog": 1,
+        "path-analyse": 1
+      },
+      "sampleEntryIds": [
+        "MX7BVG9P-08196A82",
+        "MP8UIMZW-BADE77E5"
+      ]
+    },
+    {
+      "source": "erkenntnis",
+      "target": "sein",
+      "cooccurrence": 2,
+      "endpoints": {
+        "path-analyse": 2
+      },
+      "sampleEntryIds": [
+        "MX7BUSGU-B5300F89",
+        "MWCB0LFQ-99B6D838"
+      ]
+    },
+    {
+      "source": "resonanzvernunft",
+      "target": "transaufklaerung",
+      "cooccurrence": 2,
+      "endpoints": {
+        "path-analyse": 2
+      },
+      "sampleEntryIds": [
+        "MX7BUSGU-B5300F89",
+        "MWJ1E1XH-1F94AC9B"
+      ]
+    },
+    {
+      "source": "sein",
+      "target": "zwischen",
+      "cooccurrence": 2,
+      "endpoints": {
+        "path-analyse": 2
+      },
+      "sampleEntryIds": [
+        "MX7BUSGU-B5300F89",
+        "MOQ7OBNT-57882C8D"
+      ]
+    },
+    {
+      "source": "transaufklaerung",
+      "target": "unverfuegbarkeit",
+      "cooccurrence": 2,
+      "endpoints": {
+        "path-analyse": 1,
+        "dialog": 1
+      },
+      "sampleEntryIds": [
+        "MX7BUSGU-B5300F89",
+        "MX7BTEVI-0131AC47"
+      ]
+    },
+    {
+      "source": "unverfuegbarkeit",
+      "target": "wahrheit",
+      "cooccurrence": 2,
+      "endpoints": {
+        "path-analyse": 2
+      },
+      "sampleEntryIds": [
+        "MX7BUSGU-B5300F89",
+        "MOQ7OBNT-57882C8D"
+      ]
+    },
+    {
+      "source": "wahrheit",
+      "target": "zwischen",
+      "cooccurrence": 2,
+      "endpoints": {
+        "path-analyse": 2
+      },
+      "sampleEntryIds": [
+        "MX7BUSGU-B5300F89",
+        "MOQ7OBNT-57882C8D"
+      ]
+    },
+    {
+      "source": "entfremdung",
+      "target": "transaufklaerung",
+      "cooccurrence": 2,
+      "endpoints": {
+        "analyse": 2
+      },
+      "sampleEntryIds": [
+        "MX7BUFCW-1A9101E8",
+        "MWJ1DNAN-2193A848"
+      ]
+    },
+    {
       "source": "gegenwart",
       "target": "spannung",
       "cooccurrence": 2,
@@ -822,32 +1001,6 @@
       "sampleEntryIds": [
         "MX06ON2V-404E0703",
         "MX06HBI1-8CC15174"
-      ]
-    },
-    {
-      "source": "spannung",
-      "target": "werden",
-      "cooccurrence": 2,
-      "endpoints": {
-        "dialog": 1,
-        "analyse": 1
-      },
-      "sampleEntryIds": [
-        "MX06ON2V-404E0703",
-        "MX06HBI1-8CC15174"
-      ]
-    },
-    {
-      "source": "dialog",
-      "target": "lm-spiegel",
-      "cooccurrence": 2,
-      "endpoints": {
-        "dialog": 1,
-        "analyse": 1
-      },
-      "sampleEntryIds": [
-        "MX06O7JR-1A03485A",
-        "MX06FL0A-7ED152CF"
       ]
     },
     {
@@ -1149,19 +1302,6 @@
       ]
     },
     {
-      "source": "werden",
-      "target": "wesen",
-      "cooccurrence": 2,
-      "endpoints": {
-        "dialog": 1,
-        "path-analyse": 1
-      },
-      "sampleEntryIds": [
-        "MWJ1FKY5-9E97D903",
-        "MWCATA4K-58BFC31C"
-      ]
-    },
-    {
       "source": "bewusstsein",
       "target": "erkenntnis",
       "cooccurrence": 2,
@@ -1346,18 +1486,6 @@
       ]
     },
     {
-      "source": "resonanzvernunft",
-      "target": "wahrheit",
-      "cooccurrence": 2,
-      "endpoints": {
-        "path-analyse": 2
-      },
-      "sampleEntryIds": [
-        "MWCB0LFQ-99B6D838",
-        "MOQ7OBNT-57882C8D"
-      ]
-    },
-    {
       "source": "selbst",
       "target": "welt",
       "cooccurrence": 2,
@@ -1429,18 +1557,6 @@
       "sampleEntryIds": [
         "MQ5B6CTT-AB0A3D97",
         "MPURYS56-11F5308C"
-      ]
-    },
-    {
-      "source": "resonanzvernunft",
-      "target": "unverfuegbarkeit",
-      "cooccurrence": 2,
-      "endpoints": {
-        "path-analyse": 2
-      },
-      "sampleEntryIds": [
-        "MPUQSMLJ-1B726CC4",
-        "MOQ7OBNT-57882C8D"
       ]
     },
     {
@@ -1594,8 +1710,8 @@
     }
   ],
   "stats": {
-    "totalPairs": 483,
-    "candidatesCount": 119,
+    "totalPairs": 494,
+    "candidatesCount": 128,
     "existingEdges": 134,
     "maxCooccurrence": 26
   }
