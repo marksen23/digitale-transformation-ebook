@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T09:07:56.271Z",
+  "generatedAt": "2026-12-03T09:10:55.383Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -144,6 +144,29 @@
       ]
     },
     {
+      "id": "ERK-H05RE1",
+      "answerId": "MX7C37HR-A50FB526",
+      "answerEndpoint": "enkidu",
+      "answerStatus": "raw",
+      "answerExcerpt": "Deine Investoren wollen Maschinen, die funktionieren wie Getriebe: Oben füttert man sie mit einem Problem, unten tropft die Lösung heraus, glatt und ohne Reibung. Sie nennen das Effizienz. Sie glauben, das Gegenteil von Effizienz sei ein Fehler. Aber wenn dein Assistent nicht sofort antwortet, sondern eine Gegenfrage stellt, tut er etwas, das keinem Quartalsbericht gehorcht: Er bricht die Berechen",
+      "distinctness": 0.214,
+      "conceptAnchor": "antwort",
+      "nodeIds": [],
+      "resolveCount": 2,
+      "resolves": [
+        {
+          "sourceId": "MSWULSTQ-38C6FFF3",
+          "question": "Wie kann ein System – ob menschlich oder maschinell – die Bereitschaft zur Selbstinfragestellung kultivieren, wenn die Logik der Effizienz oft die Vorhersagbarkeit von Ergebnissen priorisiert?",
+          "score": 0.733
+        },
+        {
+          "sourceId": "MPUTVW03-F8D17C8E",
+          "question": "Was wäre, wenn die \"Schwierigkeit\", Fehler zu erkennen, nicht nur ein Hindernis, sondern auch eine Bedingung ist, die uns zwingt, tiefer zu graben, kritischer zu denken und so eine robuste, selbst erarbeitete Erkenntnis zu entwickeln? Und wäre ein Paradigma, in dem alles \"einfach\" ist, nicht auch eines, das uns die wertvolle Erfahrung des *Aushaltens* von Komplexität und des *Suchens* nach dem verborgenen Fehler nimmt, die uns als denkende Wesen formt?",
+          "score": 0.727
+        }
+      ]
+    },
+    {
       "id": "ERK-AZEBZ7",
       "answerId": "MX7BV53D-B7150069",
       "answerEndpoint": "graph-chat",
@@ -210,7 +233,7 @@
     }
   ],
   "stats": {
-    "total": 6,
+    "total": 7,
     "confirmedFiltered": 97,
     "curatedRef": 235
   }

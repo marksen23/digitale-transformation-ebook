@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-03T09:07:32.510Z",
-  "filesChecked": 599,
+  "generatedAt": "2026-12-03T09:10:41.638Z",
+  "filesChecked": 600,
   "errors": 0,
   "warnings": 109,
   "issues": [
@@ -665,14 +665,14 @@
       "chapter": 69,
       "dialog": 128,
       "path-analyse": 79,
-      "enkidu": 71,
+      "enkidu": 72,
       "graph-chat": 59,
       "passage": 21,
       "translate": 9
     },
     "byStatus": {
       "published": 185,
-      "raw": 332,
+      "raw": 333,
       "rejected": 28,
       "approved": 54
     },

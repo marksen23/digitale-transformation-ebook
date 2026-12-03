@@ -1,18 +1,30 @@
 {
-  "generatedAt": "2026-12-03T09:07:56.121Z",
-  "count": 492,
+  "generatedAt": "2026-12-03T09:10:55.213Z",
+  "count": 493,
   "thresholds": {
     "ANSWER_SIM": 0.72
   },
   "stats": {
-    "total": 492,
+    "total": 493,
     "answered": 440,
-    "open": 29,
+    "open": 30,
     "followUp": 49,
     "followUpOpen": 23,
-    "embedded": 5
+    "embedded": 1
   },
   "questions": [
+    {
+      "sourceId": "MX7C37HR-A50FB526",
+      "question": "Deine Investoren verkaufen Bequemlichkeit und nennen es Fortschritt. Doch was, wenn die Rückfrage des Assistenten kein technisches Rauschen ist, sondern der Versuch, den Raum offenzuhalten, in dem der Mensch überhaupt erst wieder lernt, das Problem selbst zu besitzen? Warum verlangst du von einer Software, dass sie den Menschen von seiner eigenen Zumutung befreit, zu denken?",
+      "endpoint": "enkidu",
+      "anchor": "enkidu",
+      "nodeIds": [],
+      "ts": "2026-12-03T09:09:55.503Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
     {
       "sourceId": "MX7BYMTD-190C1DCE",
       "question": "Wie erklärst du ihnen den Unterschied zwischen einem fehlerhaften System und einem, das Raum für Urteilskraft lässt?",
@@ -7541,12 +7553,12 @@
           "score": 0.75
         },
         {
-          "id": "MX06O7JR-1A03485A",
-          "score": 0.731
+          "id": "MX7C37HR-A50FB526",
+          "score": 0.733
         },
         {
-          "id": "MWCB44PD-B00E292F",
-          "score": 0.721
+          "id": "MX06O7JR-1A03485A",
+          "score": 0.731
         }
       ],
       "answered": true,
@@ -8617,6 +8629,10 @@
         {
           "id": "MTDCKR2Q-05DCEB69",
           "score": 0.747
+        },
+        {
+          "id": "MX7C37HR-A50FB526",
+          "score": 0.727
         }
       ],
       "answered": true,

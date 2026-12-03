@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-03T09:07:53.168Z",
+  "generatedAt": "2026-12-03T09:10:53.946Z",
   "checked": 71,
-  "stable": 22,
-  "shifted": 28,
+  "stable": 21,
+  "shifted": 29,
   "drifted": 21,
   "details": [
     {
@@ -13,11 +13,11 @@
         "MWP7PN8N-3498F800"
       ],
       "current": [
+        "MX7C37HR-A50FB526",
         "MWZEMKVK-BC44C005",
-        "MX06NBGO-2CCB3021",
-        "MWP7PN8N-3498F800"
+        "MX06NBGO-2CCB3021"
       ],
-      "overlap": 3
+      "overlap": 2
     },
     {
       "id": "MX7BYC9K-0453074E",
