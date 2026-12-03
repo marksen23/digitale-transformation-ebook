@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-30T08:25:13.757Z",
-  "filesChecked": 582,
+  "generatedAt": "2026-12-03T09:02:21.439Z",
+  "filesChecked": 584,
   "errors": 0,
-  "warnings": 104,
+  "warnings": 105,
   "issues": [
     {
       "level": "warning",
@@ -558,6 +558,12 @@
     },
     {
       "level": "warning",
+      "file": "content/resonanzen/raw/dialog/stimme+klang/2026-12-03-MX7BSPJZ-3DB7DBBE.md",
+      "rule": "content-hash-mismatch",
+      "detail": "expected aa200618137375b5, computed 5ecead32aee0ea4b — Tampering oder nachträgliche Edit?"
+    },
+    {
+      "level": "warning",
       "file": "content/resonanzen/raw/dialog/transformatives-drittes/2026-11-20-MWP7OI4B-71BADB55.md",
       "rule": "content-hash-mismatch",
       "detail": "expected 9312281d57a1492d, computed 0f2af57c4bce9a2c — Tampering oder nachträgliche Edit?"
@@ -631,9 +637,9 @@
   ],
   "aggregates": {
     "byEndpoint": {
-      "analyse": 159,
+      "analyse": 160,
       "chapter": 68,
-      "dialog": 123,
+      "dialog": 124,
       "path-analyse": 76,
       "enkidu": 70,
       "graph-chat": 57,
@@ -642,7 +648,7 @@
     },
     "byStatus": {
       "published": 185,
-      "raw": 315,
+      "raw": 317,
       "rejected": 28,
       "approved": 54
     },

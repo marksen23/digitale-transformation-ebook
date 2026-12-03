@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T08:25:24.262Z",
+  "generatedAt": "2026-12-03T09:02:37.111Z",
   "perNode": {
     "resonanzvernunft": {
       "count": 40,
@@ -33,10 +33,10 @@
       }
     },
     "sprache": {
-      "count": 19,
+      "count": 20,
       "endpoints": {
+        "analyse": 6,
         "path-analyse": 5,
-        "analyse": 5,
         "dialog": 9
       }
     },
@@ -49,10 +49,10 @@
       }
     },
     "stimme": {
-      "count": 15,
+      "count": 16,
       "endpoints": {
+        "dialog": 5,
         "analyse": 7,
-        "dialog": 4,
         "path-analyse": 4
       }
     },
@@ -72,9 +72,9 @@
       }
     },
     "klang": {
-      "count": 20,
+      "count": 21,
       "endpoints": {
-        "dialog": 9,
+        "dialog": 10,
         "analyse": 6,
         "path-analyse": 5
       }
@@ -96,11 +96,11 @@
       }
     },
     "denken": {
-      "count": 13,
+      "count": 14,
       "endpoints": {
+        "analyse": 9,
         "dialog": 1,
-        "path-analyse": 4,
-        "analyse": 8
+        "path-analyse": 4
       }
     },
     "bewusstsein": {
@@ -191,10 +191,10 @@
       }
     },
     "wesen": {
-      "count": 11,
+      "count": 12,
       "endpoints": {
+        "analyse": 4,
         "path-analyse": 7,
-        "analyse": 3,
         "dialog": 1
       }
     },
@@ -229,9 +229,9 @@
       }
     },
     "öffnung": {
-      "count": 14,
+      "count": 15,
       "endpoints": {
-        "dialog": 6,
+        "dialog": 7,
         "path-analyse": 6,
         "analyse": 2
       }
@@ -292,10 +292,10 @@
       }
     },
     "transformatives-drittes": {
-      "count": 13,
+      "count": 14,
       "endpoints": {
+        "dialog": 4,
         "analyse": 7,
-        "dialog": 3,
         "path-analyse": 3
       }
     },
@@ -324,11 +324,11 @@
       }
     },
     "transaufklaerung": {
-      "count": 10,
+      "count": 11,
       "endpoints": {
+        "dialog": 3,
         "analyse": 5,
-        "path-analyse": 3,
-        "dialog": 2
+        "path-analyse": 3
       }
     },
     "resonanzimperativ": {
@@ -340,11 +340,11 @@
       }
     },
     "unverfuegbarkeit": {
-      "count": 37,
+      "count": 38,
       "endpoints": {
+        "dialog": 16,
         "analyse": 13,
-        "path-analyse": 9,
-        "dialog": 15
+        "path-analyse": 9
       }
     },
     "weltfaltung": {
@@ -415,7 +415,7 @@
     }
   },
   "stats": {
-    "minCount": 10,
+    "minCount": 11,
     "maxCount": 47,
     "median": 16,
     "totalNodes": 50,

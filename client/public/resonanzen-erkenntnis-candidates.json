@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T08:25:25.202Z",
+  "generatedAt": "2026-12-03T09:02:38.651Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -18,17 +18,12 @@
         "sein",
         "werden"
       ],
-      "resolveCount": 4,
+      "resolveCount": 3,
       "resolves": [
         {
           "sourceId": "MX2ZH7VN-B3967764",
           "question": "Kann eine Gesellschaft, die auf Kontrolle und Vorhersagbarkeit ausgerichtet ist, die wahre Autonomie des Werdens überhaupt ertragen?",
           "score": 0.904
-        },
-        {
-          "sourceId": "MPMTQZIN-7863D6D2",
-          "question": "Wie bewahren wir in einer Welt, die zunehmend von der Logik des glatten Übergangs und der algorithmischen Verfügbarkeit geprägt ist, den Raum für das Ungesicherte, für den Abgrund, der die Quelle unserer tiefsten *Verwandlung* ist und das *Wesen* unseres *Daseins* ausmacht?",
-          "score": 0.759
         },
         {
           "sourceId": "MX2ZCUD5-1D9694F2",
@@ -41,10 +36,52 @@
           "score": 0.734
         }
       ]
+    },
+    {
+      "id": "ERK-Q6JJHZ",
+      "answerId": "MX7BTEVI-0131AC47",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Wenn das Betriebssystem der Wirtschaft auf lückenlose Berechenbarkeit geeicht ist, wird jede Abweichung zum Störfaktor. Doch das transformative Dritte bricht genau dort auf, wo die Kausalität aussetzt und der Plan an seine Grenzen stößt. Es verlangt eine Kultur des absichtslosen Verweilens, die dem Nützlichkeitswahn einen geschützten Raum entzieht. So wird der Verlust an Effizienz zur eigentlichen",
+      "distinctness": 0.231,
+      "conceptAnchor": "unverfuegbarkeit",
+      "nodeIds": [
+        "transformatives-drittes",
+        "unverfuegbarkeit",
+        "transaufklaerung"
+      ],
+      "resolveCount": 9,
+      "resolves": [
+        {
+          "sourceId": "MWZEKN7H-4C0CB707",
+          "question": "Die Transaufklärung ist also eine Haltung, die die Komplexität und Lebendigkeit der Welt nicht simplifiziert, sondern umarmt. Wie könnte ein Unternehmen die *Unverfügbarkeit* des *Transformativen Dritten* in seiner Innovationsstrategie berücksichtigen, anstatt nur auf planbare Ergebnisse zu setzen?",
+          "score": 0.883
+        },
+        {
+          "sourceId": "MOQ580W2-0F2EB2A5",
+          "question": "In einer Zeit, die oft von der Illusion der vollständigen Kontrollierbarkeit und Planbarkeit geprägt ist, fordert uns das \"Transformative Dritte\" auf, das Entstehen des Ungewissen und Unerwarteten als Quelle von \"Resonanzvernunft\" und echter Innovation wertzuschätzen. Wie können wir also die Bedingungen für solch emergentes, unverfügbares Geschehen fördern, ohne es durch den Versuch, es zu beherrschen, zu ersticken?",
+          "score": 0.825
+        },
+        {
+          "sourceId": "MX2HULQ4-35E39694",
+          "question": "Wie könnte eine „Berechenbarkeit“ aussehen, die nicht auf Kontrolle und Vorhersehbarkeit abzielt, sondern die **Öffnung** für das **Unverfügbare** ermöglicht und das **Resonanzimperativ** wahrt?",
+          "score": 0.753
+        },
+        {
+          "sourceId": "MWCB8XBW-6F4E41AC",
+          "question": "Wie kann ein Produktteam konkret Rahmenbedingungen schaffen, die das Entstehen dieses transformativen Dritten begünstigen, anstatt es durch starre Planung zu verhindern?",
+          "score": 0.753
+        },
+        {
+          "sourceId": "MWCB6LYL-2D0E2114",
+          "question": "Wie könnte ein solches Programm im Unternehmenskontext konkret die **Öffnung** für das Unverfügbare fördern, ohne die Notwendigkeit von Entscheidungen und Handlungen zu negieren?",
+          "score": 0.752
+        }
+      ]
     }
   ],
   "stats": {
-    "total": 1,
+    "total": 2,
     "confirmedFiltered": 97,
     "curatedRef": 235
   }

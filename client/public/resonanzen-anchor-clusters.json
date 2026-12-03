@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T08:25:25.203Z",
+  "generatedAt": "2026-12-03T09:02:38.652Z",
   "clusters": [
     {
       "anchor": "chapter:band3-kap4",
@@ -593,7 +593,7 @@
     }
   ],
   "stats": {
-    "totalAnchors": 299,
+    "totalAnchors": 302,
     "withMultipleVariants": 44,
     "withMaster": 41,
     "staleMasters": 3
