@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-03T09:04:34.855Z",
-  "filesChecked": 592,
+  "generatedAt": "2026-12-03T09:07:32.510Z",
+  "filesChecked": 599,
   "errors": 0,
-  "warnings": 108,
+  "warnings": 109,
   "issues": [
     {
       "level": "warning",
@@ -432,6 +432,12 @@
     },
     {
       "level": "warning",
+      "file": "content/resonanzen/raw/dialog/existenz+welt/2026-12-03-MX7BWMYZ-E0819B9E.md",
+      "rule": "content-hash-mismatch",
+      "detail": "expected 19c9bbc20af1d66d, computed c49a666a6623b102 — Tampering oder nachträgliche Edit?"
+    },
+    {
+      "level": "warning",
       "file": "content/resonanzen/raw/dialog/gelassenheit/2026-11-20-MWP86WNM-ADEDD949.md",
       "rule": "content-hash-mismatch",
       "detail": "expected a55b006fdaef5d3e, computed d12babe0cd22b651 — Tampering oder nachträgliche Edit?"
@@ -655,18 +661,18 @@
   ],
   "aggregates": {
     "byEndpoint": {
-      "analyse": 162,
-      "chapter": 68,
-      "dialog": 127,
-      "path-analyse": 78,
-      "enkidu": 70,
-      "graph-chat": 58,
-      "passage": 20,
+      "analyse": 163,
+      "chapter": 69,
+      "dialog": 128,
+      "path-analyse": 79,
+      "enkidu": 71,
+      "graph-chat": 59,
+      "passage": 21,
       "translate": 9
     },
     "byStatus": {
       "published": 185,
-      "raw": 325,
+      "raw": 332,
       "rejected": 28,
       "approved": 54
     },

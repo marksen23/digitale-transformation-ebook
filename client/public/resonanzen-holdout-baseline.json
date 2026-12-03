@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T09:10:35.334Z",
+  "generatedAt": "2026-12-03T09:07:53.168Z",
   "baseline": {
     "MPF4FISZ-67000E01": {
       "neighbors": [
@@ -608,6 +608,22 @@
         "MASTER-BC195439"
       ],
       "computedAt": "2026-11-28T09:10:35.146Z"
+    },
+    "MX7BYMTD-190C1DCE": {
+      "neighbors": [
+        "MWZEMKVK-BC44C005",
+        "MX06NBGO-2CCB3021",
+        "MWP7PN8N-3498F800"
+      ],
+      "computedAt": "2026-12-03T09:07:53.055Z"
+    },
+    "MX7BYC9K-0453074E": {
+      "neighbors": [
+        "MWCAYLHK-2C8B7B73",
+        "MWCAN1TI-4CF2326D",
+        "MWG6EXJ2-158BEB76"
+      ],
+      "computedAt": "2026-12-03T09:07:53.059Z"
     }
   }
 }

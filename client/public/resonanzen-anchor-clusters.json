@@ -1,16 +1,17 @@
 {
-  "generatedAt": "2026-12-03T09:04:55.935Z",
+  "generatedAt": "2026-12-03T09:07:56.272Z",
   "clusters": [
     {
       "anchor": "chapter:band3-kap4",
       "endpoint": "chapter",
       "variantIds": [
+        "MX7BXJ2R-DBDB4226",
         "MWHLU57W-140FB983",
         "MP756UV9-FF3838F7",
         "MP74X3EJ-72CDDB9F",
         "MP74VXSM-5DEA06F3"
       ],
-      "lastVariantTs": "2026-11-15T09:00:48.238Z",
+      "lastVariantTs": "2026-12-03T09:05:30.579Z",
       "masterId": "MASTER-476E4F4D",
       "masterTs": "2026-11-11T16:41:48.453Z",
       "masterStale": true
@@ -641,7 +642,7 @@
     }
   ],
   "stats": {
-    "totalAnchors": 304,
+    "totalAnchors": 308,
     "withMultipleVariants": 48,
     "withMaster": 41,
     "staleMasters": 3

@@ -1,10 +1,38 @@
 {
-  "generatedAt": "2026-12-03T09:04:52.226Z",
-  "checked": 69,
-  "stable": 20,
+  "generatedAt": "2026-12-03T09:07:53.168Z",
+  "checked": 71,
+  "stable": 22,
   "shifted": 28,
   "drifted": 21,
   "details": [
+    {
+      "id": "MX7BYMTD-190C1DCE",
+      "baseline": [
+        "MWZEMKVK-BC44C005",
+        "MX06NBGO-2CCB3021",
+        "MWP7PN8N-3498F800"
+      ],
+      "current": [
+        "MWZEMKVK-BC44C005",
+        "MX06NBGO-2CCB3021",
+        "MWP7PN8N-3498F800"
+      ],
+      "overlap": 3
+    },
+    {
+      "id": "MX7BYC9K-0453074E",
+      "baseline": [
+        "MWCAYLHK-2C8B7B73",
+        "MWCAN1TI-4CF2326D",
+        "MWG6EXJ2-158BEB76"
+      ],
+      "current": [
+        "MWCAYLHK-2C8B7B73",
+        "MWCAN1TI-4CF2326D",
+        "MWG6EXJ2-158BEB76"
+      ],
+      "overlap": 3
+    },
     {
       "id": "MASTER-649038AE",
       "baseline": [

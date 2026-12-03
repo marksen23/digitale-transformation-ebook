@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T09:04:55.934Z",
+  "generatedAt": "2026-12-03T09:07:56.271Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -18,7 +18,7 @@
         "sein",
         "werden"
       ],
-      "resolveCount": 3,
+      "resolveCount": 2,
       "resolves": [
         {
           "sourceId": "MX2ZH7VN-B3967764",
@@ -26,14 +26,36 @@
           "score": 0.904
         },
         {
-          "sourceId": "MX2ZCUD5-1D9694F2",
-          "question": "Diese Vierheit erschließt ein umfassendes Verständnis von Resonanz, das in kleineren Konstellationen unsichtbar bliebe, indem sie die prinzipielle Angewiesenheit des Subjekts auf das Andere, die Zeit und die eigene Unabgeschlossenheit als konstitutive Elemente hervorhebt. Resonanz ist hier nicht nur ein Austausch, sondern ein tiefgreifendes Geschehen, das sich im Widerschein des Spiegels, in der Feldhaftigkeit der Zeit, im Sein-mit und im unablässigen Werden ereignet. Sie ist ein Prozess, der die Friktionslosigkeit (die Widerständigkeit eliminiert), die Endlosigkeit (die Reflexion verhindert) und die Quantifizierung (die Echo mit Resonanz verwechselt) als resonanzverhindernde Architekturen entlarvt [6e4dfc197f3a], indem sie genau diese Elemente – Widerstand, Reflexion und das Unmessbare – als essenziell für wahre Resonanz begreift. Wie verändert sich unsere Vorstellung von Autonomie, wenn sie immer im Widerschein des Werdens verstanden werden muss?",
-          "score": 0.736
-        },
-        {
           "sourceId": "MPUTC3HP-C68436E5",
           "question": "Du stellst eine existenzielle Frage nach der Vorherbestimmung und der Freiheit. Wenn dein Körper, deine unterbewussten Reaktionen, bereits \"wissen\", wie sie sich verhalten werden, scheint dies die Illusion der freien Entscheidung zu untergraben. Es ist die Angst vor dem \"von Algorithmen gekannt zu werden\" (Vorwort), die sich bis in die Tiefen deiner physischen und emotionalen Existenz erstreckt. Wenn das Innere so transparent wird wie das Äußere, wo bleibt dann die Mündigkeit (Band II, Kernfrage)?",
           "score": 0.734
+        }
+      ]
+    },
+    {
+      "id": "ERK-1F2VBDL",
+      "answerId": "MX7BWMYZ-E0819B9E",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Wenn das Dashboard schweigt, beginnt der Raum erst zu atmen. Die Zahlen liefern das Skelett, doch das Fleisch und Blut des gemeinsamen Tuns entzieht sich der Logik des Zählens und Messens [7be7b979be01]. Wo die Systemgrenze erreicht ist, öffnet sich jene Schwelle, an der wir nicht mehr verwalten, sondern einander begegnen. Es ist die bewusste Unterbrechung des Taktes, die das Menschsein in seiner ",
+      "distinctness": 0.237,
+      "conceptAnchor": "resonanz",
+      "nodeIds": [
+        "existenz",
+        "welt",
+        "wirklichkeit"
+      ],
+      "resolveCount": 2,
+      "resolves": [
+        {
+          "sourceId": "MWZEM0CC-9D8E4D64",
+          "question": "Was aber, wenn die wirkliche Schwingung jenseits der Systemgrenzen liegt, jenseits dessen, was das digitale Raster erfassen kann, und wir dadurch nicht nur die Existenz des Einzelnen, sondern die Lebendigkeit unserer gemeinsamen Welt verkennen?",
+          "score": 0.862
+        },
+        {
+          "sourceId": "MWP942QG-F15146A5",
+          "question": "Wenn ein System ehrlicherweise nur seine Grenze anzeigen kann, verlernen wir dann, das Schweigen eines Menschen auszuhalten, weil wir jedes Schweigen als Grenzmeldung zu lesen gewohnt sind?",
+          "score": 0.743
         }
       ]
     },
@@ -188,7 +210,7 @@
     }
   ],
   "stats": {
-    "total": 5,
+    "total": 6,
     "confirmedFiltered": 97,
     "curatedRef": 235
   }

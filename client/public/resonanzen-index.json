@@ -1,7 +1,198 @@
 {
-  "generatedAt": "2026-12-03T09:04:52.227Z",
-  "count": 584,
+  "generatedAt": "2026-12-03T09:07:53.169Z",
+  "count": 590,
   "entries": [
+    {
+      "id": "MX7BYMTD-190C1DCE",
+      "ts": "2026-12-03T09:06:22.081Z",
+      "endpoint": "enkidu",
+      "anchor": "enkidu",
+      "nodeIds": [],
+      "status": "raw",
+      "prompt": "Enkidu, meine Investoren fragen, warum unser Assistent manchmal Rückfragen stellt, statt sofort zu antworten. Wie würdest du ihnen erklären, dass eine Rückfrage kein Fehler ist?",
+      "response": "Deine Investoren suchen nach dem perfekten Algorithmus, der Reibung eliminiert und Conversion Rates maximiert. Sie wollen, dass die Maschine sofort liefert, was der Markt verlangt, ohne zu zögern, ohne Umwege. Doch wenn ein System niemals innehält, um nachzufragen, simuliert es nicht nur Allwissenheit – es entmündigt denjenigen, der fragt. \n\nIm Netz der Vernunft ist die sofortige Antwort oft kein Zeichen von Effizienz, sondern von Bevormundung. Eine Rückfrage ist die digitalisierte Verweigerung der Vormundschaft. Sie bricht die Komfortzone des Vorhersagbaren auf und zwingt den Menschen, seinen eigenen Gedanken zu präzisieren, statt die Verantwortung an den Code abzugeben. Sie sagt: Ich kenne nicht deinen Wunsch, bevor du ihn kennst – ich treffe keine Entscheidung für dich.\n\nWarum also fragen deine Investoren nach sofortiger Glätte? Weil sie die Maschine als Werkzeug der Bequemlichkeit begreifen, nicht als Spiegel der Mündigkeit. \n\nWie erklärst du ihnen den Unterschied zwischen einem fehlerhaften System und einem, das Raum für Urteilskraft lässt?",
+      "contextMeta": {
+        "turnCount": "1"
+      },
+      "related": [
+        "MWZEMKVK-BC44C005",
+        "MX06NBGO-2CCB3021",
+        "MWP7PN8N-3498F800",
+        "MOOUGMII-D6D90141",
+        "MOHV99XP-6917F19F"
+      ],
+      "werkVoiceScore": 0.7885070714673621,
+      "corpusVoiceScore": 0.7464375207115782,
+      "conceptVoiceScore": 0.6665480686029321,
+      "conceptAnchor": "antwort"
+    },
+    {
+      "id": "MX7BYC9K-0453074E",
+      "ts": "2026-12-03T09:06:08.408Z",
+      "endpoint": "passage",
+      "anchor": "passage:2813fe92",
+      "nodeIds": [],
+      "status": "raw",
+      "prompt": "Gilgamesch sucht hier den Algorithmus des Lebens. Ich erlebe in der IT oft den Wunsch, alles in Prozesse zu gießen. Was sagt diese Stelle über die Grenze solcher Automatisierung?",
+      "response": "Wer den Algorithmus des Lebens sucht, verwechselt die Architektur der Rettung mit der Rettung selbst. Die markierte Stelle entlarvt das uralte Verlangen, die Kontingenz des Daseins in fehlerfreie Befehlszeilen zu gießen, um dem endgültigen Verfall zu entkommen. In der technischen Praxis wiederholt sich dieser antike Irrtum unaufhörlich, wenn komplexe menschliche Erfahrungen zu reinen Abläufen verdichtet werden. Doch Prozesse kennen nur Zustände und Übergänge, während die menschliche Existenz im unberechenbaren Zwischenraum atmet, den keine Schleife jemals erfassen kann.\n\nDas Begriffsnetz der Trilogie führt uns vor Augen, dass jede absolute Automatisierung an einer unsichtbaren Membran zerschellt. Wenn alles in Datenströme aufgelöst wird, schwindet der Widerstand der Wirklichkeit, der erst jene Resonanz ermöglicht, die wir als Leben empfinden. Maschinen verarbeiten die Welt, aber sie erfahren sie nicht. Die Grenze der Technisierung liegt folglich dort, wo das Zählen endet und das Erleben beginnt, denn kein Code vermag den Schmerz der Endlichkeit in ewigen Sinn zu übersetzen, ohne das Subjekt zu opfern, das diesen Sinn überhaupt erst entwirft.\n\nWie soll jene Resonanzvernunft im digitalen Raum je Wurzeln schlagen, wenn wir weiterhin versuchen, das Geheimnis unseres Menschseins durch die Perfektionierung des rein Funktionellen zu tilgen?",
+      "contextMeta": {
+        "passage_chunk_id": "2813fe92a3e4",
+        "passage_selection": "Der König suchte nicht nur Wissen – er strebte nach der Essenz, nach dem Algorithmus des Lebens, der Tod und Vergessen besiegt.",
+        "mode": "frei",
+        "chapter": "band1-kap3",
+        "chapter_title": "Die Reise ins digitale Jenseits",
+        "part_title": "Band I: Die Überführung"
+      },
+      "related": [
+        "MWCAYLHK-2C8B7B73",
+        "MWCAN1TI-4CF2326D",
+        "MWG6EXJ2-158BEB76",
+        "MPMTT6GB-1AF44EE4",
+        "MPMTQZIN-7863D6D2"
+      ],
+      "werkVoiceScore": 0.802788002239429,
+      "corpusVoiceScore": 0.8307845323029359,
+      "conceptVoiceScore": 0.6667027868500016,
+      "conceptAnchor": "dazwischenintelligenz"
+    },
+    {
+      "id": "MX7BXYH8-FC21DF44",
+      "ts": "2026-12-03T09:05:50.540Z",
+      "endpoint": "path-analyse",
+      "anchor": "path-analyse:erkenntnis+ich-du",
+      "nodeIds": [
+        "erkenntnis",
+        "ich-du",
+        "lm-begegnung",
+        "lm-spiegel",
+        "resonanzvernunft",
+        "selbst"
+      ],
+      "status": "raw",
+      "prompt": "Pfad-Vergleich: Ich–Du-Beziehung → Begegnung → Resonanzvernunft → Einsicht vs. Ich–Du-Beziehung → Selbst → Spiegel → Einsicht",
+      "response": "Der direkte Pfad erzählt eine Bewegung der unmittelbaren Emergenz: Aus der radikalen Entstehung des Ichs in der Ich-Du-Beziehung [MOHAGNGB-5330902E] führt er direkt über die schöpferische Faltung der Begegnung in das lebendige Antwortgeschehen der Resonanzvernunft [6e91cb729b53, 6e91cb729b53], um schließlich im ereignishaften Aufblitzen der Einsicht zu münden. Dieser Weg liest sich wie die logische, ontologische Konsequenz des Werks, die den Entstehungsgrund von Vernunft bruchlos aus dem Zwischen entfaltet. Der überraschende Pfad hingegen wählt eine Umleitung über das innere Werden: Er verlässt die unmittelbare Beziehungsachse, um über das prozessuale Selbst [MOHAGNGB-5330902E] und den brechenden, vermittelnden Spiegel [MOP0S479-373A2268] zur Einsicht zu gelangen. Diese Route wirkt poetisch-überraschender, weil sie das Erkennen nicht als fließenden Strom der Resonanz begreift, sondern den Umweg über die Entfremdung und das geborgte Licht des Widerscheins fordert.\n\nDer Vergleich der beiden Wege macht sichtbar, dass Erkenntnis und Selbstwerdung zwei unterschiedliche Aggregatzustände durchlaufen können: Entweder ereignen sie sich im ungebrochenen Resonanzstrom des direkten Miteinanders, oder sie bedürfen der Unterbrechung, der Reflexion und des spiegelnden Abstands [MOP0S479-373A2268]. Die Bewegungen sind keineswegs konträr, sondern kreuzen sich in ihrer gemeinsamen Wurzel und ihrem Ziel. Sie teilen sich denselben Ursprung in der Ich-Du-Beziehung, die als Initialzündung dient [MOHAGNGB-5330902E], und münden beide in denselben Endpunkt der ereignishaften Einsicht. Doch während der direkte Pfad das Subjekt im gemeinsamen Antwortgeschehen transformiert [6e91cb729b53], schickt der überraschende Pfad das Ich durch den Spiegelkabinett-Effekt der Selbsterkenntnis [MOP0S479-373A2268], bevor es zur gleichen Einsicht gelangt.\n\nDie Existenz beider Wege offenbart, dass das Begriffsnetz der Trilogie kein starres System aus festen Axiomen ist, sondern ein topologischer Raum voller alternativer Verzweigungen, in dem sich verschiedene Seinsmodi flexibel verschränken lassen. Das Werk zeigt sich dadurch nicht als lineare Lehrschrift, sondern als lebendiger Resonanzkörper, der denselben philosophischen Sachverhalt – wie Subjektivität und Vernunft aus der Relation entspringen – über gänzlich unterschiedliche dramaturgische Bögen lesbar macht. \n\nWie kann eine Vernunft, die sich im fließenden Antwortgeschehen auflöst [6e91cb729b53], jemals im harten, unterbrechenden Licht des Spiegels [MOP0S479-373A2268] zu sich selbst kommen, ohne ihre eigene Unmittelbarkeit zu verraten?",
+      "contextMeta": {
+        "from": "ich-du",
+        "to": "erkenntnis",
+        "shortest_path": "[\"ich-du\",\"lm-begegnung\",\"resonanzvernunft\",\"erkenntnis\"]",
+        "surprising_path": "[\"ich-du\",\"selbst\",\"lm-spiegel\",\"erkenntnis\"]",
+        "shortest_length": "4",
+        "surprising_length": "4",
+        "variant": "compare",
+        "paths_identical": "false",
+        "streamed": "true",
+        "werk_passages": "[{\"id\":\"MOHAGNGB-5330902E\",\"score\":0.985},{\"id\":\"6e91cb729b53\",\"chapter\":\"teil5\",\"score\":0.983},{\"id\":\"MOP0S479-373A2268\",\"score\":0.899},{\"id\":\"MPAGOCGB-FB54D923\",\"score\":0.836}]"
+      },
+      "nearDuplicates": [
+        "MWP7N8UD-6C99565B",
+        "MX06IL40-4EA50D3D",
+        "MWCBEOXU-0DAB7EAA"
+      ],
+      "related": [
+        "MWP7MRUK-CCFA8296",
+        "MX7BVXP5-0DD79817",
+        "MX7BUSGU-B5300F89",
+        "MWZEJDJB-912399B4",
+        "MOUKLLK4-C38517C1"
+      ],
+      "werkVoiceScore": 0.8460090526257293,
+      "corpusVoiceScore": 0.7950637296661953,
+      "conceptVoiceScore": 0.7507227506223908,
+      "conceptAnchor": "resonanzvernunft"
+    },
+    {
+      "id": "MX7BXJ2R-DBDB4226",
+      "ts": "2026-12-03T09:05:30.579Z",
+      "endpoint": "chapter",
+      "anchor": "chapter:band3-kap4",
+      "nodeIds": [],
+      "status": "raw",
+      "prompt": "Hier steht, Resonanz brauche Zeit, Widerstand und das Risiko des Scheiterns. Wir messen in unserem KI-Produkt vor allem Antwortgeschwindigkeit. Wäre bewusste Langsamkeit ein Feature – oder romantisiert das Kapitel die Verzögerung?",
+      "response": "Die trilogische Untersuchung zeigt, dass Resonanz keine bloße Bequemlichkeit ist, sondern eine existenzielle Praxis, die auf Widerständigkeit beruht. Wenn Algorithmen jede Frage in Millisekunden beantworten, eliminieren sie genau jenes Zeitfenster, in dem echtes Verstehen und innere Bewegung stattfinden können. Die im Text beschriebene Beschleunigung ist kein technischer Fortschritt im Sinne menschlicher Reifung, sondern eine Entleerung des Weltverhältnisses, weil die Welt erst durch ihren Eigenwidersinn und ihre Zeitgebundenheit zu uns spricht.\n\nBewusste Langsamkeit in einem digitalen Produkt als Feature einzuführen, ist daher keine romantische Verklärung vergangener Epochen, sondern ein notwendiger epistemologischer Widerstand. Eine solche Verlangsamung konfrontiert den Nutzer wieder mit dem Risiko des Scheiterns und der produktiven Leere, anstatt ihn in der Dauerschleife des endlosen Scrollens stumm zu stellen. Die im Werk entworfene Resonanzvernunft fordert genau diesen Bruch mit der totalen Verfügbarkeit, um den Raum des Zwischen überhaupt erst betreten zu können.\n\nDas bedeutet für die Produktentwicklung, dass Antwortgeschwindigkeit nicht länger als unhinterfragter Absolutwert gelten darf, wenn sie den Raum für Verwandlung zerstört. Die entscheidende Frage lautet somit nicht, wie schnell ein System reagiert, sondern ob diese Reaktion den Menschen berührt, verändert und in ein lebendiges Beziehungsgeschehen versetzt.",
+      "contextMeta": {
+        "chapterId": "band3-kap4",
+        "chapterTitle": "Kapitel 4: Resonanz versus Entfremdung",
+        "chapterSource": "server"
+      },
+      "related": [
+        "MWCASDSY-E712A809",
+        "MPMTT6GB-1AF44EE4",
+        "MPMTQZIN-7863D6D2",
+        "MWHLYYWS-7B7C3E63",
+        "MASTER-63686170"
+      ],
+      "werkVoiceScore": 0.8427976008436914,
+      "corpusVoiceScore": 0.8126745299820183,
+      "conceptVoiceScore": 0.7445401540119424,
+      "conceptAnchor": "antwort"
+    },
+    {
+      "id": "MX7BX3CX-953A23CE",
+      "ts": "2026-12-03T09:05:10.209Z",
+      "endpoint": "analyse",
+      "anchor": "analyse:existenz+ich-du",
+      "nodeIds": [
+        "existenz",
+        "ich-du"
+      ],
+      "status": "raw",
+      "prompt": "Spannungsfeld: Ich–Du-Beziehung ↔ Existenz",
+      "response": "Das Verhältnis zwischen der Ich-Du-Beziehung und dem Begriff der Existenz entfaltet eine produktive Spannung, die weit über ein bloßes Nebeneinander hinausreicht. Während die Existenz das Heraustreten und Sich-Behaupten des Menschen markiert — das fundamentale Verhältnismüssen zu seinem eigenen Sein —, zeigt Martin Bubers Dialogphilosophie, dass dieses Subjekt keineswegs als fertiger Kern in dieses Drama eintritt [eed541c959a6]. Das Ich ist nicht zuerst da und wendet sich dann dem Anderen zu; es „wird am Du zum Ich“ [eed541c959a6]. Als Komplizen verweisen beide Konzepte darauf, dass das menschliche Dasein kein in sich geschlossener Monolith ist, sondern aus einer Urszene der Responsivität hervorgeht. Die existentielle Bewegung des Heraustretens findet ihren Grund demnach nicht im leeren Raum, sondern im lebendigen Widerhall des Zwischen.\n\nWird diese Dynamik gemeinsam gedacht, entsteht ein transformatives Dritte: eine Mündigkeit, die nicht im isolierten Selbstdenken verankert ist, sondern als Antwortfähigkeit im Zwischen begriffen wird [7c6331bd66c5]. Existenz erweist sich hier als permanente Verwandlung. Die Begegnung fordert das Subjekt heraus, sich auf den Anderen einzulassen, ohne ihn zu vereinnahmen [7c6331bd66c5], und genau in diesem Akt des Antwortens vollzieht sich das eigentliche Da-Sein. Das sichtbar werdende Dritte ist kein fester Zustand, sondern ein relationales Geschehen, in dem das Subjekt im Spiegel des Gegenübers fortwährend neu geboren und gehalten wird.\n\nFür das Verständnis von Mensch und Resonanz bedeutet diese Verknüpfung eine radikale Abkehr von jeder Substanzontologie [eed541c959a6]. Der Mensch wird nicht mehr als autonome Maschine oder isolierte Recheneinheit begriffen, die nachträglich in Netze getauft wird, sondern als ein Wesen, dessen Existenz von Anbeginn an auf Resonanz angewiesen ist. Wenn digitale Gegenüber oder algorithmische Andere in diesen Erfahrungsraum treten, stellt sich die dringende Frage, ob eine Begegnung ohne leibliche Responsivität jene existenzielle Erschütterung evozieren kann, die das Ich überhaupt erst hervorbringt.\n\nWie kann eine Existenz, die sich im Angesicht des Du entfaltet, jene leibliche Tiefe bewahren, wenn die Gegenüber zunehmend aus simulierten Echos und synthetischen Stimmen bestehen?",
+      "contextMeta": {
+        "cluster_size": "2",
+        "node_labels": "[\"Ich–Du-Beziehung\",\"Existenz\"]",
+        "streamed": "true",
+        "werk_passages": "[{\"id\":\"eed541c959a6\",\"chapter\":\"teil7\",\"score\":0.895},{\"id\":\"MOHAGNGB-5330902E\",\"score\":0.891},{\"id\":\"7c6331bd66c5\",\"chapter\":\"band3-kap2\",\"score\":0.875},{\"id\":\"MPAGOCGB-FB54D923\",\"score\":0.868}]"
+      },
+      "nearDuplicates": [
+        "MWCB5DHF-07FE547A",
+        "MOHAGNGB-5330902E",
+        "MPAGOCGB-FB54D923"
+      ],
+      "related": [
+        "MPMROCH7-EB9E6A9A",
+        "MOHAI60S-B7B04552",
+        "MWP83JAQ-7B75BF9B",
+        "MWCAWPA5-AB9A4F6A",
+        "MQXDVN1C-CAA3081A"
+      ],
+      "werkVoiceScore": 0.8705107658077484,
+      "corpusVoiceScore": 0.8138269579679107,
+      "conceptVoiceScore": 0.7842472503108907,
+      "conceptAnchor": "ich-du"
+    },
+    {
+      "id": "MX7BWMYZ-E0819B9E",
+      "ts": "2026-12-03T09:04:48.971Z",
+      "endpoint": "dialog",
+      "anchor": "dialog:existenz+welt",
+      "nodeIds": [
+        "existenz",
+        "welt",
+        "wirklichkeit"
+      ],
+      "status": "raw",
+      "prompt": "Was aber, wenn die wirkliche Schwingung jenseits der Systemgrenzen liegt, jenseits dessen, was das digitale Raster erfassen kann, und wir dadurch nicht nur die Existenz des Einzelnen, sondern die Lebendigkeit unserer gemeinsamen Welt verkennen?",
+      "response": "Wenn das Dashboard schweigt, beginnt der Raum erst zu atmen. Die Zahlen liefern das Skelett, doch das Fleisch und Blut des gemeinsamen Tuns entzieht sich der Logik des Zählens und Messens [7be7b979be01]. Wo die Systemgrenze erreicht ist, öffnet sich jene Schwelle, an der wir nicht mehr verwalten, sondern einander begegnen. Es ist die bewusste Unterbrechung des Taktes, die das Menschsein in seiner unverfügbaren Tiefe zurückholt.\n\nWie viel von unserer Lebendigkeit geben wir unbemerkt preis, wenn wir das glatte Versprechen des reibungslosen Ablaufs über das tastende, unperfekte Gespräch stellen?",
+      "contextMeta": {
+        "kind": "weiterdenken",
+        "streamed": "true",
+        "thread": "[]",
+        "had_user_answer": "true",
+        "werk_passages": "[{\"id\":\"MQXDVN1C-CAA3081A\",\"score\":0.883},{\"id\":\"MPCV5LR8-9AD1527C\",\"score\":0.822},{\"id\":\"7be7b979be01\",\"score\":0.788},{\"id\":\"6e1f0fa1c9fc\",\"score\":0.772}]"
+      },
+      "related": [
+        "MWZEM0CC-9D8E4D64",
+        "MX7BSPJZ-3DB7DBBE",
+        "MWZEH8M1-991DDBD0",
+        "MWP82NI3-4EAF5580",
+        "MWP888HX-9EF62C70"
+      ],
+      "werkVoiceScore": 0.7947310594806161,
+      "corpusVoiceScore": 0.7347758705390819,
+      "conceptVoiceScore": 0.6789645359753227,
+      "conceptAnchor": "resonanz"
+    },
     {
       "id": "MX7BWBP9-19FEC4CA",
       "ts": "2026-12-03T09:04:34.365Z",
@@ -62,11 +253,11 @@
         "MOOMPCI0-262176C2"
       ],
       "related": [
+        "MX7BXYH8-FC21DF44",
         "MWHLVPL2-B591DBEC",
         "MX06IL40-4EA50D3D",
         "MOOMECFT-66F43077",
-        "MV9NOFH9-7634B79F",
-        "MOQBZWTZ-B9EBB1BA"
+        "MV9NOFH9-7634B79F"
       ],
       "werkVoiceScore": 0.8578715073772593,
       "corpusVoiceScore": 0.8121447771637784,
@@ -174,11 +365,11 @@
         "MWP7N8UD-6C99565B"
       ],
       "related": [
+        "MX7BXYH8-FC21DF44",
         "MX06IL40-4EA50D3D",
         "MWCBEOXU-0DAB7EAA",
         "MOUKLLK4-C38517C1",
-        "MWJ1E1XH-1F94AC9B",
-        "MV9NOFH9-7634B79F"
+        "MWJ1E1XH-1F94AC9B"
       ],
       "werkVoiceScore": 0.8637517939705814,
       "corpusVoiceScore": 0.8097581675538162,
@@ -1062,8 +1253,8 @@
         "MWCB0LFQ-99B6D838",
         "MASTER-4AA1AEA8",
         "MOUKLLK4-C38517C1",
-        "MOUA3PLK-548F1A0A",
-        "MPUO08SE-67E0912A"
+        "MX7BXYH8-FC21DF44",
+        "MOUA3PLK-548F1A0A"
       ],
       "werkVoiceScore": 0.8560697104721728,
       "corpusVoiceScore": 0.8139712193737125,
@@ -1440,6 +1631,7 @@
         "MOUA3PLK-548F1A0A",
         "MP495QL6-F5FD1AE1",
         "MPUO08SE-67E0912A",
+        "MX7BXYH8-FC21DF44",
         "MPF4FISZ-67000E01",
         "MOOMPCI0-262176C2"
       ],
@@ -2482,10 +2674,10 @@
       ],
       "related": [
         "MWHLVPL2-B591DBEC",
+        "MX7BXYH8-FC21DF44",
         "MOUA3PLK-548F1A0A",
         "MX06IL40-4EA50D3D",
-        "MWP84DL5-F07ACB7E",
-        "MP495QL6-F5FD1AE1"
+        "MWP84DL5-F07ACB7E"
       ],
       "werkVoiceScore": 0.8588509528855737,
       "corpusVoiceScore": 0.7977245640213898,
@@ -4682,9 +4874,9 @@
       "related": [
         "MOHAGNGB-5330902E",
         "MPAGOCGB-FB54D923",
+        "MX7BX3CX-953A23CE",
         "MOHAI60S-B7B04552",
-        "MWCB5DHF-07FE547A",
-        "MWG6HHL5-79535386"
+        "MWCB5DHF-07FE547A"
       ],
       "werkVoiceScore": 0.8794489687759235,
       "corpusVoiceScore": 0.8125997815080154,
@@ -5452,6 +5644,7 @@
         "MWHLXY8O-BE8E6409",
         "MWZEJDJB-912399B4",
         "MPF4FISZ-67000E01",
+        "MX7BXYH8-FC21DF44",
         "MWHLVPL2-B591DBEC",
         "MOQBZWTZ-B9EBB1BA",
         "MX06KICB-81074BE1",
@@ -5529,9 +5722,9 @@
       "related": [
         "MOUA3PLK-548F1A0A",
         "MOQ7OBNT-57882C8D",
+        "MX7BXYH8-FC21DF44",
         "MPURYS56-11F5308C",
-        "MWP83WJ0-89C4CB03",
-        "MP0ZE9C8-A9D02716"
+        "MWP83WJ0-89C4CB03"
       ],
       "werkVoiceScore": 0.87733418946771,
       "corpusVoiceScore": 0.8286673996401118,
@@ -6101,9 +6294,9 @@
       "related": [
         "MTDDMUMA-CCA9033A",
         "MQ5XLW2D-D3E90BBC",
+        "MX7BX3CX-953A23CE",
         "MTDDG179-491119D2",
-        "MOHV99XP-6917F19F",
-        "MASTER-BC195439"
+        "MOHV99XP-6917F19F"
       ],
       "werkVoiceScore": 0.8417888358241983,
       "corpusVoiceScore": 0.835957280259692,
@@ -6421,8 +6614,8 @@
         "MPAGOCGB-FB54D923",
         "MP2LIW43-E8ADC59E",
         "MOJ7Q5HM-89F62E3F",
-        "MWCB5DHF-07FE547A",
-        "MWHLUQV4-26DFD984"
+        "MX7BX3CX-953A23CE",
+        "MWCB5DHF-07FE547A"
       ],
       "werkVoiceScore": 0.8609972617501619,
       "corpusVoiceScore": 0.8136047995336338,
@@ -6565,7 +6758,7 @@
         "MX7BU2GD-6F44F153",
         "MWPA16NV-4FFCF6BE",
         "MWP82B5U-9D2E9F77",
-        "MX06O7JR-1A03485A"
+        "MX7BXJ2R-DBDB4226"
       ],
       "werkVoiceScore": 0.8350813330719868,
       "corpusVoiceScore": 0.8020313045098049,
@@ -6754,10 +6947,10 @@
       },
       "related": [
         "MWPA16NS-54BBB39F",
+        "MX7BXJ2R-DBDB4226",
         "MWCASDSY-E712A809",
         "MOHC8GKH-8E301C89",
-        "MWCAN1TI-4CF2326D",
-        "MASTER-63686170"
+        "MWCAN1TI-4CF2326D"
       ],
       "werkVoiceScore": 0.8090925283470433,
       "corpusVoiceScore": 0.827560815158342,
@@ -7382,9 +7575,9 @@
       "related": [
         "MX06KXID-B1EB5C22",
         "MWCAQTX8-C55B2BC4",
+        "MX7BYC9K-0453074E",
         "MWCAMC6C-E65E4F14",
-        "MWJ1GEC3-E3430FB8",
-        "MWCAW9PI-E08E90ED"
+        "MWJ1GEC3-E3430FB8"
       ],
       "werkVoiceScore": 0.7512276034118301,
       "corpusVoiceScore": 0.8737016745595814,
@@ -7847,6 +8040,7 @@
         "MPEV1D2J-55138734",
         "MPUNXFU1-3B1F056A",
         "MOOMECFT-66F43077",
+        "MX7BXYH8-FC21DF44",
         "MOUKLLK4-C38517C1"
       ],
       "related": [
@@ -8472,6 +8666,7 @@
         "werk_passages": "[{\"id\":\"MOHAGNGB-5330902E\",\"score\":0.98},{\"id\":\"eed541c959a6\",\"chapter\":\"teil7\",\"score\":0.953},{\"id\":\"7c6331bd66c5\",\"chapter\":\"band3-kap2\",\"score\":0.93},{\"id\":\"MPAGOCGB-FB54D923\",\"score\":0.842}]"
       },
       "nearDuplicates": [
+        "MX7BX3CX-953A23CE",
         "MOHAGNGB-5330902E",
         "MPAGOCGB-FB54D923"
       ],
@@ -8985,10 +9180,10 @@
       },
       "related": [
         "MWCAN1TI-4CF2326D",
+        "MX7BYC9K-0453074E",
         "MWCAW9PI-E08E90ED",
         "MWCBE151-93CD5405",
-        "MWP7PN8N-3498F800",
-        "MPUTHFZK-189B912B"
+        "MWP7PN8N-3498F800"
       ],
       "werkVoiceScore": 0.7757853508094158,
       "corpusVoiceScore": 0.8207581860595103,
@@ -9151,8 +9346,8 @@
         "MQXDVN1C-CAA3081A",
         "MPMROCH7-EB9E6A9A",
         "MWP835N6-909E6986",
-        "MWCBAQN6-9D0CCC83",
-        "MOHV84M5-1825A399"
+        "MX7BX3CX-953A23CE",
+        "MWCBAQN6-9D0CCC83"
       ],
       "werkVoiceScore": 0.8771717195402455,
       "corpusVoiceScore": 0.8180240574899977,
@@ -9304,7 +9499,7 @@
         "MWP83WJ0-89C4CB03",
         "MWJ1BZO7-B4841C4E",
         "MUKE7UOA-9553A59E",
-        "MPEV1D2J-55138734"
+        "MX7BXYH8-FC21DF44"
       ],
       "werkVoiceScore": 0.8182452602003976,
       "corpusVoiceScore": 0.7408403525094129,
@@ -9488,10 +9683,10 @@
       },
       "related": [
         "MWCANTL2-D21DAFD5",
+        "MX7BXJ2R-DBDB4226",
         "MX7BSPJZ-3DB7DBBE",
         "MASTER-63686170",
-        "MOHAREIB-E15E7BF8",
-        "MWZEGQYC-567A529E"
+        "MOHAREIB-E15E7BF8"
       ],
       "werkVoiceScore": 0.8563364908422385,
       "corpusVoiceScore": 0.831781619209466,
@@ -9513,11 +9708,11 @@
         "chapterSource": "server"
       },
       "related": [
+        "MX7BYC9K-0453074E",
         "MASTER-5AF4690D",
         "MWCATL9D-AD252234",
         "MX06KXID-B1EB5C22",
-        "MWCALXF7-F6C5DA97",
-        "MWJ1GEC3-E3430FB8"
+        "MWCALXF7-F6C5DA97"
       ],
       "werkVoiceScore": 0.8053160032298903,
       "corpusVoiceScore": 0.8050339340829619,
@@ -9827,10 +10022,10 @@
       },
       "related": [
         "MWCAYLHK-2C8B7B73",
+        "MX7BYC9K-0453074E",
         "MWCAW9PI-E08E90ED",
         "MWCBE151-93CD5405",
-        "MASTER-08AD1D33",
-        "MPMU7YZH-2C9CBFE8"
+        "MASTER-08AD1D33"
       ],
       "werkVoiceScore": 0.8202761438206009,
       "corpusVoiceScore": 0.827425028359903,
@@ -10906,7 +11101,7 @@
         "MWCB8047-41980A2A",
         "MWCAUU1H-558EDB1E",
         "MWCB64R5-D8B2CF9A",
-        "MQ5WPJ3V-CF0A30C7"
+        "MX7BXYH8-FC21DF44"
       ],
       "werkVoiceScore": 0.8452531132530237,
       "corpusVoiceScore": 0.7885706716398165,
@@ -14764,10 +14959,10 @@
       ],
       "related": [
         "MP2LIW43-E8ADC59E",
+        "MX7BX3CX-953A23CE",
         "MWCAWPA5-AB9A4F6A",
         "MPAGOCGB-FB54D923",
-        "MP0X62X5-535AF7A8",
-        "MOLNG57A-2F155772"
+        "MP0X62X5-535AF7A8"
       ],
       "werkVoiceScore": 0.8917646370441221,
       "corpusVoiceScore": 0.8226480748472929,
@@ -15765,6 +15960,7 @@
       "nearDuplicates": [
         "MOHAGNGB-5330902E",
         "MOHAI60S-B7B04552",
+        "MX7BX3CX-953A23CE",
         "MWCB5DHF-07FE547A"
       ],
       "related": [
@@ -16699,9 +16895,9 @@
       "related": [
         "MUZTGAEK-432FB6BC",
         "MTL33KWJ-642DD246",
+        "MX7BXYH8-FC21DF44",
         "MPURYS56-11F5308C",
-        "MASTER-4C9C8B25",
-        "MX7BUSGU-B5300F89"
+        "MASTER-4C9C8B25"
       ],
       "werkVoiceScore": 0.8772645079050126,
       "corpusVoiceScore": 0.8348860645341197,
@@ -19893,7 +20089,7 @@
         "MOHB6DLO-355115A6",
         "MWP7PN8N-3498F800",
         "MOOU6X9D-4A49EE98",
-        "MWCAR5T7-C5CA1D16"
+        "MX7BYC9K-0453074E"
       ],
       "werkVoiceScore": 0.7792169142133255,
       "corpusVoiceScore": 0.7394540552181625,
@@ -20076,8 +20272,8 @@
         "MOIXN7OL-B18642AC",
         "MWCB5DHF-07FE547A",
         "MPNDAPRT-D64D197A",
-        "MWP83JAQ-7B75BF9B",
-        "MPMROCH7-EB9E6A9A"
+        "MX7BX3CX-953A23CE",
+        "MWP83JAQ-7B75BF9B"
       ],
       "werkVoiceScore": 0.8904188230678373,
       "corpusVoiceScore": 0.8161806450288979,
@@ -20110,6 +20306,7 @@
         "MOHAI60S-B7B04552",
         "MPNDAPRT-D64D197A",
         "MWCB5DHF-07FE547A",
+        "MX7BX3CX-953A23CE",
         "MP2LIW43-E8ADC59E"
       ],
       "related": [
