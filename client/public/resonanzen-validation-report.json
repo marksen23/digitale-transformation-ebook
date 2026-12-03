@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-30T08:25:13.757Z",
-  "filesChecked": 582,
+  "generatedAt": "2026-12-03T09:10:41.638Z",
+  "filesChecked": 600,
   "errors": 0,
-  "warnings": 104,
+  "warnings": 109,
   "issues": [
     {
       "level": "warning",
@@ -420,9 +420,21 @@
     },
     {
       "level": "warning",
+      "file": "content/resonanzen/raw/dialog/dialog+lm-spiegel/2026-12-03-MX7BU2GD-6F44F153.md",
+      "rule": "content-hash-mismatch",
+      "detail": "expected 0045fadfb8e8ac73, computed 066de1e01b9a3ff2 — Tampering oder nachträgliche Edit?"
+    },
+    {
+      "level": "warning",
       "file": "content/resonanzen/raw/dialog/echo+echo-kammer/2026-11-15-MWHLYYWS-7B7C3E63.md",
       "rule": "content-hash-mismatch",
       "detail": "expected a355cc7ac8496151, computed b5cb4ed76e5e8e71 — Tampering oder nachträgliche Edit?"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/raw/dialog/existenz+welt/2026-12-03-MX7BWMYZ-E0819B9E.md",
+      "rule": "content-hash-mismatch",
+      "detail": "expected 19c9bbc20af1d66d, computed c49a666a6623b102 — Tampering oder nachträgliche Edit?"
     },
     {
       "level": "warning",
@@ -558,6 +570,12 @@
     },
     {
       "level": "warning",
+      "file": "content/resonanzen/raw/dialog/stimme+klang/2026-12-03-MX7BSPJZ-3DB7DBBE.md",
+      "rule": "content-hash-mismatch",
+      "detail": "expected aa200618137375b5, computed 5ecead32aee0ea4b — Tampering oder nachträgliche Edit?"
+    },
+    {
+      "level": "warning",
       "file": "content/resonanzen/raw/dialog/transformatives-drittes/2026-11-20-MWP7OI4B-71BADB55.md",
       "rule": "content-hash-mismatch",
       "detail": "expected 9312281d57a1492d, computed 0f2af57c4bce9a2c — Tampering oder nachträgliche Edit?"
@@ -567,6 +585,12 @@
       "file": "content/resonanzen/raw/dialog/transformatives-drittes/2026-11-20-MWP81IWI-5311D00B.md",
       "rule": "content-hash-mismatch",
       "detail": "expected 61aa36f8408c62d1, computed 15eda2a27b631004 — Tampering oder nachträgliche Edit?"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/raw/dialog/transformatives-drittes+unverfuegbarkeit/2026-12-03-MX7BTEVI-0131AC47.md",
+      "rule": "content-hash-mismatch",
+      "detail": "expected 2d56ce5926e370a5, computed c678f6789268534c — Tampering oder nachträgliche Edit?"
     },
     {
       "level": "warning",
@@ -585,6 +609,12 @@
       "file": "content/resonanzen/raw/dialog/werden+spannung/2026-11-28-MX06ON2V-404E0703.md",
       "rule": "content-hash-mismatch",
       "detail": "expected f471202a2b6b2283, computed b6f8a80cde27ec56 — Tampering oder nachträgliche Edit?"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/raw/dialog/werden+spannung/2026-12-03-MX7BVG9P-08196A82.md",
+      "rule": "content-hash-mismatch",
+      "detail": "expected 33e9721a70181538, computed 7d2cb1156c263bb7 — Tampering oder nachträgliche Edit?"
     },
     {
       "level": "warning",
@@ -631,18 +661,18 @@
   ],
   "aggregates": {
     "byEndpoint": {
-      "analyse": 159,
-      "chapter": 68,
-      "dialog": 123,
-      "path-analyse": 76,
-      "enkidu": 70,
-      "graph-chat": 57,
-      "passage": 20,
+      "analyse": 163,
+      "chapter": 69,
+      "dialog": 128,
+      "path-analyse": 79,
+      "enkidu": 72,
+      "graph-chat": 59,
+      "passage": 21,
       "translate": 9
     },
     "byStatus": {
       "published": 185,
-      "raw": 315,
+      "raw": 333,
       "rejected": 28,
       "approved": 54
     },
