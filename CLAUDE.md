@@ -100,6 +100,7 @@ Browser (Netlify)                  Render-Server (Express)
 | `QUESTIONS_ANSWER_SIM` | optional (Build/CI Env) | nein | Cosine-Schwelle (Default 0.72), ab der ein *späterer* Eintrag als „Antwort" auf die Schlussfrage eines früheren gilt (`build-resonanzen-index.ts:writeQuestions` → `resonanzen-questions.json`, Fragenansicht `/fragen`, Erkenntnisse-Phase 1). Höher = strenger (weniger „beantwortet"). |
 | `ERKENNTNIS_CAND_DISTINCT_MIN` | optional (Build/CI Env) | nein | Distinktheits-Schwelle (Default 0.20; `1−maxCosine` der Antwort zum kuratierten Kanon) für **Erkenntnis-Kandidaten** (`build-resonanzen-index.ts:writeErkenntnisCandidates` → `resonanzen-erkenntnis-candidates.json`, Erkenntnisse-Phase 2). Antwort-zentrisch: eine Antwort, die offene Fragen löst + distinkt ist. Admin destilliert Kernsatz + bestätigt (`/api/admin/{distill,confirm}-erkenntnis` → `resonanzen-erkenntnisse.json`). Höher = selektiver. |
 | `PRESCORE_*` / `SYNTHESIS_*` | optional Render Env | nein | **LLM-Anbieter** für Pre-Scoring bzw. Master-Synthese. `_BACKEND` = `gemini` (Default) \| `claude`. `PRESCORE_MODEL` (Default `gemini-2.5-pro`) / `SYNTHESIS_MODEL` (Default `gemini-2.5-pro`) wählt das Gemini-Modell. **Bewusst `pro` (nicht `flash`):** die Resonanzen erzeugt `gemini-2.5-flash` — ein stärkeres, anderes Modell als Richter vermeidet Selbst-Bewertungs-Bias. `GEMINI_TEXT_MODEL` setzt den globalen `callGemini`-Default. Provider-Wechsel deploy-frei via ENV (`server/lib/geminiText.ts`, `claudeClient.ts`). |
+| `VITAL_CLAUDE_FALLBACK` | optional Render Env | nein | **Claude als Notnagel für die lebensnotwendigen Leser-Flächen** (`ask`, `enkidu`, `analyse`, `dialog`). Default **an**; `0` schaltet ab. Greift NUR bei erschöpftem Gemini-Kontingent (`classifyError` → `billing`/`quota`, nachdem alle Gemini-Keys rotiert wurden), nicht bei transienten Fehlern. `passage`, `translate` und `werkRetrieval` bleiben bewusst ohne — siehe „Notnagel-Politik“. |
 
 ---
 
@@ -234,7 +235,10 @@ Fallback. Diagnose-Call zeigt jetzt Gemini-Fehler (`[callGemini] failed …`).
 - **`402 Payment Required`**, `RESOURCE_EXHAUSTED`, „Your prepayment credits are
   depleted“ → **Gemini-Prepaid-Guthaben leer.** In AI Studio
   (https://ai.studio/projects) aufladen. Trifft CI **und** Live-App (Render nutzt
-  denselben Key): Leser-KI (Fragen, Enkidu, Weiterdenken) fällt gleichzeitig aus.
+  denselben Key): die Leser-KI ist betroffen. **Seit 2026-12-02 fällt sie nicht
+  mehr komplett aus** — `ask`, `enkidu`, `analyse` und `dialog` holen die Antwort
+  dann von Claude (siehe `VITAL_CLAUDE_FALLBACK` + „Notnagel-Politik“). `passage`
+  und `translate` zeigen weiterhin den Kontingent-Hinweis.
   (Aufgetreten 2026-11-06.)
 - **`403` dunning/PERMISSION_DENIED** → GCP-Billing gesperrt, Billing begleichen.
 - **`429`** ohne Prepaid-Hinweis → normales Rate-Limit (wird am selben Key wiederholt).
@@ -449,6 +453,50 @@ Embeddings-Prune auch aus Embeddings/RAG/Voice-Scores/Begriffs-Kandidaten. Die
 Übersetzungs-Fundus für ein späteres Übersetzungs-Feature (Gesamttext-Übersetzung).
 `translate` bleibt ein gültiger `validate-resonanzen`-Endpoint (die Archiv-MDs sind
 valide). ENV muss in CI + Server gleich gesetzt sein (Default reicht).
+
+### Notnagel-Politik: wann Claude einspringt (Entscheidung Markus, 2026-11-30)
+
+Claude ist **kein zweiter Pfad für alles**, sondern ein Notnagel für die Flächen,
+ohne die die Seite nicht benutzbar ist. Jeder zusätzliche Pfad kostet
+Anthropic-Guthaben, und der ganze Sinn der Gemini-Umstellung war eine Rechnung.
+
+| Fläche | Notnagel | Begründung |
+|---|---|---|
+| `ask`, `enkidu` | **ja** | Daran merkt ein Besucher sofort, ob die Seite lebt |
+| `analyse`, `dialog` | **ja** | Erkunden bleibt bei einem Ausfall benutzbar |
+| `passage`, `translate` | nein | Komfort; Ausfall macht die Seite nicht unbrauchbar |
+| `werkRetrieval` (RAG-Rerank) | nein | Optional hinter `RAG_RERANK=1`, degradiert ohnehin sauber |
+| Admin-Kuratierung | unverändert via `*_BACKEND=claude` | Keine Leser-Fläche |
+
+Umsetzung in `server/lib/vitalFallback.ts`. Der Notnagel liegt **nicht** in
+`generateFlashContent` — daran hängen auch die nicht-lebensnotwendigen Routen —
+sondern in `generateVitalContent` bzw. dem `vital: true`-Flag von
+`streamGeminiSSE`. Wer den Notnagel hat, ist damit greppbar.
+
+Drei Eigenschaften, die beim Ändern erhalten bleiben müssen:
+
+1. **Auslöser ist nur Erschöpfung.** `billing`/`quota` nach Rotation aller
+   Gemini-Keys. Bei einem 500er oder Netzwerkhänger wird *nicht* gewechselt,
+   sonst entstehen Anthropic-Kosten ohne Engpass.
+2. **Beim Streaming nur vor dem ersten Token.** `streamGeminiSSE` wechselt im
+   Zweig `if (!upstream)` — danach nie, sonst entstünde eine halb-Gemini/
+   halb-Claude-Antwort.
+3. **Wahrheit im Korpus.** Antwortet Claude, trägt das Ergebnis `servedBy`, und
+   die Routen loggen dieses Feld statt der früher fest verdrahteten Zeichenkette
+   `"gemini-2.5-flash"`. Eine Falschzuschreibung würde über RAG und die
+   Voice-Scores ins Werk zurückwirken. **Ausnahme:** `/api/dialog/persist` loggt
+   weiterhin fest — dort liefert der Client die Antwort, der Server weiß nicht,
+   wer sie erzeugt hat.
+
+**Bekannte Einschränkung:** `temperature` geht im Notnagel verloren. Die
+Leser-Routen setzen bewusst hohe Werte für den Ton (Enkidu 0.9, Dialog 0.85,
+Analyse 0.75); die Anthropic-Messages-API lehnt den Parameter seit API-Version
+2026-10-21 ab. Notnagel-Antworten klingen also nüchterner. Mehr-Runden-Verläufe
+werden zu einem Transkript verflacht (`contentsToPrompt`). Beides ist für den
+Notbetrieb akzeptiert, aber kein stiller Ersatz.
+
+`getVitalFallbackStats()` liefert Zähler + Zeitpunkt der letzten Rettung
+(für eine Admin-Health-Kachel, noch nicht angebunden).
 
 ### Selbst-Erweiterung (RAG-Rückkopplung + Auto-Kuratierung)
 

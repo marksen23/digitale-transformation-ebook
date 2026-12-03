@@ -4,7 +4,8 @@
  */
 import { Router } from "express";
 import { getKeys } from "../lib/embeddingClient.js";
-import { endsComplete, generateFlashContent } from "../lib/geminiText.js";
+import { endsComplete } from "../lib/geminiText.js";
+import { generateVitalContent } from "../lib/vitalFallback.js";
 import { prepareConversation } from "../lib/conversationPrompt.js";
 import { flashErrorDetail, FLASH_THINKING_BUDGET, PROSE_MAX_TOKENS } from "../lib/proseAssist.js";
 import { OUTPUT_VOICE_RULE, UNTRUSTED_RULE } from "../lib/promptSafety.js";
@@ -126,7 +127,7 @@ export function createEnkiduRouter(getEbookContent: () => string): Router {
     const conversationContents = prepared.contents;
 
     try {
-      const r = await generateFlashContent({
+      const r = await generateVitalContent({
         system: systemText,
         contents: conversationContents,
         temperature: 0.9,
@@ -147,7 +148,7 @@ export function createEnkiduRouter(getEbookContent: () => string): Router {
         anchor: "enkidu",
         prompt: prepared.lastUserText,
         response: text,
-        model: "gemini-2.5-flash",
+        model: r.servedBy,
         contextMeta: { turnCount: prepared.turns.length },
       });
       return;

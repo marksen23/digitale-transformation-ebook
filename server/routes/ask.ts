@@ -5,7 +5,8 @@
 import { Router } from "express";
 import { resolveAskChapter, type AskChapterSource } from "../lib/askChapter.js";
 import { getKeys } from "../lib/embeddingClient.js";
-import { endsComplete, generateFlashContent } from "../lib/geminiText.js";
+import { endsComplete } from "../lib/geminiText.js";
+import { generateVitalContent } from "../lib/vitalFallback.js";
 import { flashErrorDetail, FLASH_THINKING_BUDGET, PROSE_MAX_TOKENS } from "../lib/proseAssist.js";
 import { OUTPUT_VOICE_RULE, UNTRUSTED_RULE, wrapUntrusted } from "../lib/promptSafety.js";
 import { logResonanz } from "../lib/resonanzLog.js";
@@ -68,7 +69,7 @@ ${UNTRUSTED_RULE}`;
     ].join("\n");
 
     try {
-      const r = await generateFlashContent({
+      const r = await generateVitalContent({
         system: systemPrompt,
         contents: [{ role: "user", parts: [{ text: userMessage }] }],
         temperature: 0.7,
@@ -89,7 +90,7 @@ ${UNTRUSTED_RULE}`;
         anchor: chapterId ? `chapter:${chapterId}` : "chapter:unknown",
         prompt: question,
         response: answer,
-        model: "gemini-2.5-flash",
+        model: r.servedBy,
         contextMeta: {
           chapterId: chapterId || null,
           chapterTitle: chapter.title || null,
