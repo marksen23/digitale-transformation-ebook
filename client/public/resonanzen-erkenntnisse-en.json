@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T12:21:05.485Z",
+  "generatedAt": "2026-12-03T12:25:07.351Z",
   "kind": "translation",
   "sourceLang": "de",
   "note": "Englische Übersetzungen der Kernsätze. Nicht die Stimme des Werks.",
@@ -558,7 +558,7 @@
     },
     {
       "id": "ERK-1ILMQTA",
-      "text": "Machine illumination produces not knowledge but glare, which covers over the shadow in which alone the power of judgement can grow through conscious practice in the incomplete.",
+      "text": "Machine illumination produces not knowledge but glare, which covers over the shadow in which alone the power of judgment can grow through conscious practice in the incomplete.",
       "translated": true,
       "sourceLang": "de"
     },
@@ -583,6 +583,48 @@
     {
       "id": "ERK-PVPJY0",
       "text": "Freedom is not the emptiness of space, but the ethical responsibility for the architecture of the possible, which refolds space in every encounter and preserves its capacity for resonance.",
+      "translated": true,
+      "sourceLang": "de"
+    },
+    {
+      "id": "ERK-12C7ELG",
+      "text": "Only against the flawless coldness of the apparatus does uncovered, fallible standing-up-for gain its human contour, as long as the simulation does not drown its mirroring fracture in seamless glare.",
+      "translated": true,
+      "sourceLang": "de"
+    },
+    {
+      "id": "ERK-12X34M",
+      "text": "Where digital friction is raised to a principle of design, the machine turns from an optimizing mirror of confirmation into a resistant medium that kindles human power of judgment only against the productive imposition of the foreign.",
+      "translated": true,
+      "sourceLang": "de"
+    },
+    {
+      "id": "ERK-1F2VBDL",
+      "text": "Only at the limit of metric administration does the silence of systems open that rhythmic in-between space in which encounter regains the living beyond functional timing.",
+      "translated": true,
+      "sourceLang": "de"
+    },
+    {
+      "id": "ERK-AZEBZ7",
+      "text": "While consciousness illuminates as a limiting cone of light, thinking does not spring from isolated autonomy but takes place as a responsive event of answering only in contact with the unavailable other.",
+      "translated": true,
+      "sourceLang": "de"
+    },
+    {
+      "id": "ERK-H05RE1",
+      "text": "The frictionless solution incapacitates thinking into mere consumption, while the machine's refusing counter-question is what first creates that salutary friction in which human power of judgment awakens at all.",
+      "translated": true,
+      "sourceLang": "de"
+    },
+    {
+      "id": "ERK-Q6JJHZ",
+      "text": "In that the transformative third interrupts efficiency, purposeless dwelling turns the economic disruptive factor into the very condition of living renewal.",
+      "translated": true,
+      "sourceLang": "de"
+    },
+    {
+      "id": "ERK-ZTHDVW",
+      "text": "True autonomy realizes itself only as unavailable becoming in the transformative in-between, whose incalculable openness necessarily bursts the claim to control of an order fixated on predictability.",
       "translated": true,
       "sourceLang": "de"
     }
