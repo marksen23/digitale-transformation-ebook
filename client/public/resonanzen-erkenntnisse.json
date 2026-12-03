@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T13:54:14.999Z",
+  "generatedAt": "2026-12-03T09:17:49.603Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1015,6 +1015,76 @@
       "conceptAnchor": "lm-begegnung",
       "distinctness": 0.202,
       "createdAt": "2026-11-29T13:54:09.851Z",
+      "actor": "auto"
+    },
+    {
+      "id": "ERK-12C7ELG",
+      "kernsatz": "Erst an der makellosen Kälte des Apparats gewinnt das ungedeckte, fehlsame Einstehen seine menschliche Kontur, solange die Simulation ihren spiegelnden Bruch nicht in lückenloser Blendung ertränkt.",
+      "questionSourceId": "MX06ON2V-404E0703",
+      "answerId": "MX7BVG9P-08196A82",
+      "conceptAnchor": "lm-spiegel",
+      "distinctness": 0.204,
+      "createdAt": "2026-12-03T09:16:48.619Z",
+      "actor": "auto"
+    },
+    {
+      "id": "ERK-12X34M",
+      "kernsatz": "Wird digitale Reibung zum Gestaltungsprinzip erhoben, wandelt sich die Maschine vom optimierenden Bestätigungsspiegel zum widerständigen Medium, das menschliche Urteilskraft erst an der produktiven Zumutung des Fremden entzündet.",
+      "questionSourceId": "MX06O7JR-1A03485A",
+      "answerId": "MX7BU2GD-6F44F153",
+      "conceptAnchor": "dialog",
+      "distinctness": 0.217,
+      "createdAt": "2026-12-03T09:16:35.664Z",
+      "actor": "auto"
+    },
+    {
+      "id": "ERK-1F2VBDL",
+      "kernsatz": "Erst an der Grenze metrischer Verwaltung eröffnet das Schweigen der Systeme jenen rhythmischen Zwischenraum, in dem Begegnung das Lebendige jenseits funktionaler Taktung wiedererlangt.",
+      "questionSourceId": "MWZEM0CC-9D8E4D64",
+      "answerId": "MX7BWMYZ-E0819B9E",
+      "conceptAnchor": "resonanz",
+      "distinctness": 0.237,
+      "createdAt": "2026-12-03T09:16:25.778Z",
+      "actor": "auto"
+    },
+    {
+      "id": "ERK-AZEBZ7",
+      "kernsatz": "Während Bewusstsein als begrenzender Lichtkegel erhellt, entspringt Denken nicht isolierter Autonomie, sondern vollzieht sich als responsives Antwortgeschehen erst in der Berührung mit dem unverfügbaren Anderen.",
+      "questionSourceId": "MOQIGG2B-2F0C3F5D",
+      "answerId": "MX7BV53D-B7150069",
+      "conceptAnchor": "bewusstsein",
+      "distinctness": 0.205,
+      "createdAt": "2026-12-03T09:16:43.542Z",
+      "actor": "auto"
+    },
+    {
+      "id": "ERK-H05RE1",
+      "kernsatz": "Die reibungslose Lösung entmündigt das Denken zum bloßen Konsum, während die verweigernde Rückfrage der Maschine erst jene heilsame Reibung stiftet, in der menschliche Urteilskraft überhaupt erwacht.",
+      "questionSourceId": "MSWULSTQ-38C6FFF3",
+      "answerId": "MX7C37HR-A50FB526",
+      "conceptAnchor": "antwort",
+      "distinctness": 0.214,
+      "createdAt": "2026-12-03T09:16:39.024Z",
+      "actor": "auto"
+    },
+    {
+      "id": "ERK-Q6JJHZ",
+      "kernsatz": "Indem das transformative Dritte die Effizienz unterbricht, wandelt absichtsloses Verweilen den betriebswirtschaftlichen Störfaktor in die eigentliche Bedingung lebendiger Erneuerung.",
+      "questionSourceId": "MWZEKN7H-4C0CB707",
+      "answerId": "MX7BTEVI-0131AC47",
+      "conceptAnchor": "unverfuegbarkeit",
+      "distinctness": 0.231,
+      "createdAt": "2026-12-03T09:16:28.916Z",
+      "actor": "auto"
+    },
+    {
+      "id": "ERK-ZTHDVW",
+      "kernsatz": "Wahre Autonomie verwirklicht sich erst als unverfügbares Werden im transformativen Zwischen, dessen unkalkulierbare Offenheit den Kontrollanspruch einer auf Vorhersagbarkeit fixierten Ordnung notwendig sprengt.",
+      "questionSourceId": "MX2ZH7VN-B3967764",
+      "answerId": "MX2ZI6SO-0FA9EDC1",
+      "conceptAnchor": "werden",
+      "distinctness": 0.242,
+      "createdAt": "2026-12-03T09:16:23.133Z",
       "actor": "auto"
     }
   ]

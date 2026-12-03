@@ -1,18 +1,94 @@
 {
-  "generatedAt": "2026-12-03T09:10:55.213Z",
-  "count": 493,
+  "generatedAt": "2026-12-03T09:18:02.769Z",
+  "count": 497,
   "thresholds": {
     "ANSWER_SIM": 0.72
   },
   "stats": {
-    "total": 493,
-    "answered": 440,
-    "open": 30,
+    "total": 497,
+    "answered": 447,
+    "open": 27,
     "followUp": 49,
     "followUpOpen": 23,
-    "embedded": 1
+    "embedded": 7
   },
   "questions": [
+    {
+      "sourceId": "MASTER-476E4F4D",
+      "question": "Wie lässt sich eine digitale Architektur entwerfen, die den produktiven Widerstand und das Risiko des Scheiterns strukturell bewahrt, ohne dabei in funktionale Unbrauchbarkeit oder künstliche Schikane abzugleiten?",
+      "endpoint": "chapter",
+      "anchor": "chapter:band3-kap4",
+      "nodeIds": [
+        "band3-kap4"
+      ],
+      "ts": "2026-12-03T09:17:49.603Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MASTER-66481FCB",
+      "question": "Wie lässt sich eine solche Kultur des produktiven Widerstands und der konstruktiven Irritation strukturell verankern, ohne dass das menschliche Bedürfnis nach Entlastung in Momenten kognitiver Erschöpfung unweigerlich in die Echokammern der reinen Bestätigung zurückweicht?",
+      "endpoint": "dialog",
+      "anchor": "dialog:dialog+lm-spiegel",
+      "nodeIds": [
+        "dialog",
+        "lm-spiegel"
+      ],
+      "ts": "2026-12-03T09:17:49.603Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MASTER-58131297",
+      "question": "Wie vermögen Institutionen beschaffen zu sein, die das Unberechenbare des Werdens nicht als Störung abwehren, sondern die Reibung des Anderen als eigentlichen Ursprung von Freiheit bewahren?",
+      "endpoint": "dialog",
+      "anchor": "dialog:lm-spiegel+zeit+sein+werden",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "ts": "2026-12-03T09:17:49.603Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MASTER-8FDA3AE3",
+      "question": "Erweist sich der vorausgeworfene Schatten der Dazwischenintelligenz als Ankündigung einer Befreiung in ein erweitertes relationales Bewusstsein, oder zeichnet sich darin bereits die Kontur einer schleichenden Selbstauflösung des menschlichen Geistes im algorithmischen Widerhall ab?",
+      "endpoint": "dialog",
+      "anchor": "dialog:schatten+licht",
+      "nodeIds": [
+        "schatten",
+        "licht"
+      ],
+      "ts": "2026-12-03T09:17:49.603Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MASTER-5D8D2D31",
+      "question": "Wie kann eine Vernunft, die selbst erst im Vollzug der Weltfaltung und im resonanten Zwischen erwacht, die Latenzen des Möglichen bergen, ohne sie im Vollzug der Verwandlung bereits unwiederbringlich festzulegen?",
+      "endpoint": "path-analyse",
+      "anchor": "path-analyse:lm-begegnung+lm-verwandlung",
+      "nodeIds": [
+        "lm-begegnung",
+        "lm-verwandlung"
+      ],
+      "ts": "2026-12-03T09:17:49.603Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
     {
       "sourceId": "MX7C37HR-A50FB526",
       "question": "Deine Investoren verkaufen Bequemlichkeit und nennen es Fortschritt. Doch was, wenn die Rückfrage des Assistenten kein technisches Rauschen ist, sondern der Versuch, den Raum offenzuhalten, in dem der Mensch überhaupt erst wieder lernt, das Problem selbst zu besitzen? Warum verlangst du von einer Software, dass sie den Menschen von seiner eigenen Zumutung befreit, zu denken?",
@@ -45,8 +121,21 @@
       "nodeIds": [],
       "ts": "2026-12-03T09:06:08.408Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MASTER-476E4F4D",
+          "score": 0.774
+        },
+        {
+          "id": "MASTER-2ED05C0A",
+          "score": 0.76
+        },
+        {
+          "id": "MASTER-66481FCB",
+          "score": 0.729
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -79,8 +168,17 @@
       ],
       "ts": "2026-12-03T09:05:10.209Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MASTER-1D1E7872",
+          "score": 0.749
+        },
+        {
+          "id": "MASTER-58131297",
+          "score": 0.729
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -95,8 +193,13 @@
       ],
       "ts": "2026-12-03T09:04:48.971Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MASTER-1D1E7872",
+          "score": 0.721
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -139,9 +242,22 @@
         "wesen"
       ],
       "ts": "2026-12-03T09:03:53.629Z",
-      "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "dupCount": 1,
+      "answeredBy": [
+        {
+          "id": "MASTER-476E4F4D",
+          "score": 0.742
+        },
+        {
+          "id": "MASTER-66481FCB",
+          "score": 0.734
+        },
+        {
+          "id": "MASTER-2ED05C0A",
+          "score": 0.726
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -171,7 +287,7 @@
         "zwischen"
       ],
       "ts": "2026-12-03T09:03:22.782Z",
-      "dupCount": 0,
+      "dupCount": 1,
       "answeredBy": [],
       "answered": false,
       "followUp": false
@@ -225,12 +341,12 @@
           "score": 0.736
         },
         {
-          "id": "MX7BX3CX-953A23CE",
-          "score": 0.724
+          "id": "MASTER-1D1E7872",
+          "score": 0.728
         },
         {
-          "id": "MX7BYC9K-0453074E",
-          "score": 0.722
+          "id": "MX7BX3CX-953A23CE",
+          "score": 0.724
         }
       ],
       "answered": true,
@@ -264,8 +380,13 @@
       ],
       "ts": "2026-12-03T09:02:00.790Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MASTER-2ED05C0A",
+          "score": 0.726
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -300,7 +421,7 @@
         "raumfaltung"
       ],
       "ts": "2026-11-30T08:23:39.492Z",
-      "dupCount": 0,
+      "dupCount": 1,
       "answeredBy": [
         {
           "id": "MX7BSPJZ-3DB7DBBE",
@@ -311,8 +432,8 @@
           "score": 0.765
         },
         {
-          "id": "MX7BU2GD-6F44F153",
-          "score": 0.745
+          "id": "MASTER-476E4F4D",
+          "score": 0.752
         }
       ],
       "answered": true,
@@ -336,12 +457,12 @@
           "score": 0.93
         },
         {
-          "id": "MX7BSPJZ-3DB7DBBE",
-          "score": 0.747
+          "id": "MASTER-476E4F4D",
+          "score": 0.767
         },
         {
-          "id": "MX7BXJ2R-DBDB4226",
-          "score": 0.727
+          "id": "MX7BSPJZ-3DB7DBBE",
+          "score": 0.747
         }
       ],
       "answered": true,
@@ -369,8 +490,8 @@
           "score": 0.792
         },
         {
-          "id": "MX7BTEVI-0131AC47",
-          "score": 0.726
+          "id": "MASTER-476E4F4D",
+          "score": 0.73
         }
       ],
       "answered": true,
@@ -394,12 +515,12 @@
           "score": 0.898
         },
         {
-          "id": "MX303EE4-62020582",
-          "score": 0.834
+          "id": "MASTER-2ED05C0A",
+          "score": 0.858
         },
         {
-          "id": "MX7BTP5K-8ECB19AF",
-          "score": 0.803
+          "id": "MX303EE4-62020582",
+          "score": 0.834
         }
       ],
       "answered": true,
@@ -427,8 +548,8 @@
           "score": 0.818
         },
         {
-          "id": "MX7BTP5K-8ECB19AF",
-          "score": 0.781
+          "id": "MASTER-2ED05C0A",
+          "score": 0.795
         }
       ],
       "answered": true,
@@ -492,12 +613,12 @@
           "score": 0.938
         },
         {
-          "id": "MX7BX3CX-953A23CE",
-          "score": 0.754
+          "id": "MASTER-58131297",
+          "score": 0.84
         },
         {
-          "id": "MX7BTP5K-8ECB19AF",
-          "score": 0.746
+          "id": "MASTER-476E4F4D",
+          "score": 0.777
         }
       ],
       "answered": true,
@@ -517,12 +638,12 @@
           "score": 0.79
         },
         {
-          "id": "MX7BTEVI-0131AC47",
-          "score": 0.753
+          "id": "MASTER-2ED05C0A",
+          "score": 0.763
         },
         {
-          "id": "MX7BWBP9-19FEC4CA",
-          "score": 0.75
+          "id": "MX7BTEVI-0131AC47",
+          "score": 0.753
         }
       ],
       "answered": true,
@@ -540,16 +661,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MASTER-476E4F4D",
+          "score": 0.745
+        },
+        {
+          "id": "MASTER-66481FCB",
+          "score": 0.745
+        },
+        {
           "id": "MX303EE4-62020582",
           "score": 0.736
-        },
-        {
-          "id": "MX7BT179-B1CAB37B",
-          "score": 0.735
-        },
-        {
-          "id": "MX2ZOJGG-E712BC4B",
-          "score": 0.733
         }
       ],
       "answered": true,
@@ -572,12 +693,12 @@
           "score": 0.809
         },
         {
-          "id": "MX7BSPJZ-3DB7DBBE",
-          "score": 0.774
+          "id": "MASTER-476E4F4D",
+          "score": 0.779
         },
         {
-          "id": "MX303EE4-62020582",
-          "score": 0.75
+          "id": "MX7BSPJZ-3DB7DBBE",
+          "score": 0.774
         }
       ],
       "answered": true,
@@ -605,8 +726,8 @@
           "score": 0.772
         },
         {
-          "id": "MX303EE4-62020582",
-          "score": 0.725
+          "id": "MASTER-2ED05C0A",
+          "score": 0.751
         }
       ],
       "answered": true,
@@ -659,8 +780,8 @@
           "score": 0.79
         },
         {
-          "id": "MX7BUFCW-1A9101E8",
-          "score": 0.729
+          "id": "MASTER-66481FCB",
+          "score": 0.783
         }
       ],
       "answered": true,
@@ -707,8 +828,13 @@
       ],
       "ts": "2026-11-28T09:00:27.173Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MASTER-66481FCB",
+          "score": 0.744
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -729,8 +855,8 @@
           "score": 0.729
         },
         {
-          "id": "MX7BSPJZ-3DB7DBBE",
-          "score": 0.724
+          "id": "MASTER-1D1E7872",
+          "score": 0.726
         }
       ],
       "answered": true,
@@ -823,12 +949,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
-          "id": "MASTER-DB098542",
-          "score": 0.741
+          "id": "MASTER-58131297",
+          "score": 0.743
         },
         {
-          "id": "MX06IZYZ-0DB7387B",
-          "score": 0.722
+          "id": "MASTER-2ED05C0A",
+          "score": 0.743
+        },
+        {
+          "id": "MASTER-8FDA3AE3",
+          "score": 0.743
         }
       ],
       "answered": true,
@@ -879,16 +1009,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MASTER-B83180DB",
+          "score": 0.853
+        },
+        {
           "id": "MX7BUSGU-B5300F89",
           "score": 0.846
         },
         {
           "id": "MX06KICB-81074BE1",
           "score": 0.804
-        },
-        {
-          "id": "MX7BVXP5-0DD79817",
-          "score": 0.795
         }
       ],
       "answered": true,
@@ -907,6 +1037,10 @@
       "ts": "2026-11-28T08:57:49.170Z",
       "dupCount": 0,
       "answeredBy": [
+        {
+          "id": "MASTER-476E4F4D",
+          "score": 0.754
+        },
         {
           "id": "MX3045IC-0CDBEB6A",
           "score": 0.736
@@ -961,12 +1095,12 @@
           "score": 0.84
         },
         {
-          "id": "MASTER-AC4BDF66",
-          "score": 0.826
+          "id": "MASTER-66481FCB",
+          "score": 0.829
         },
         {
-          "id": "MX06ON2V-404E0703",
-          "score": 0.796
+          "id": "MASTER-AC4BDF66",
+          "score": 0.826
         }
       ],
       "answered": true,
@@ -1227,12 +1361,12 @@
           "score": 0.789
         },
         {
-          "id": "MX2ZOJGG-E712BC4B",
-          "score": 0.768
+          "id": "MASTER-1D1E7872",
+          "score": 0.771
         },
         {
-          "id": "MASTER-AC4BDF66",
-          "score": 0.766
+          "id": "MX2ZOJGG-E712BC4B",
+          "score": 0.768
         }
       ],
       "answered": true,
@@ -1335,12 +1469,12 @@
           "score": 0.805
         },
         {
-          "id": "MX7BVXP5-0DD79817",
+          "id": "MASTER-B83180DB",
           "score": 0.788
         },
         {
-          "id": "MX7BUSGU-B5300F89",
-          "score": 0.787
+          "id": "MX7BVXP5-0DD79817",
+          "score": 0.788
         }
       ],
       "answered": true,
@@ -3307,7 +3441,7 @@
           "score": 0.75
         },
         {
-          "id": "MASTER-0A1659B7",
+          "id": "MASTER-2ED05C0A",
           "score": 0.746
         }
       ],
@@ -3350,8 +3484,13 @@
       "nodeIds": [],
       "ts": "2026-11-20T16:47:33.095Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MASTER-1D1E7872",
+          "score": 0.724
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -4273,8 +4412,8 @@
           "score": 0.748
         },
         {
-          "id": "MASTER-DB098542",
-          "score": 0.741
+          "id": "MASTER-66481FCB",
+          "score": 0.743
         }
       ],
       "answered": true,
@@ -4299,8 +4438,8 @@
           "score": 0.751
         },
         {
-          "id": "MX7BSPJZ-3DB7DBBE",
-          "score": 0.748
+          "id": "MASTER-1D1E7872",
+          "score": 0.75
         }
       ],
       "answered": true,
@@ -4436,6 +4575,10 @@
           "id": "MWPA16NV-4FFCF6BE",
           "score": 0.859,
           "manual": true
+        },
+        {
+          "id": "MASTER-66481FCB",
+          "score": 0.725
         }
       ],
       "answered": true,
@@ -4455,12 +4598,12 @@
           "score": 0.806
         },
         {
-          "id": "MX3045IC-0CDBEB6A",
-          "score": 0.796
+          "id": "MASTER-476E4F4D",
+          "score": 0.8
         },
         {
-          "id": "MWXU31YF-DF1BC500",
-          "score": 0.794
+          "id": "MX3045IC-0CDBEB6A",
+          "score": 0.796
         }
       ],
       "answered": true,
@@ -4814,12 +4957,12 @@
           "score": 0.933
         },
         {
-          "id": "MWS6IJ29-DD378DC7",
-          "score": 0.794
+          "id": "MASTER-8FDA3AE3",
+          "score": 0.819
         },
         {
-          "id": "MWZEJQG6-E45FC6E3",
-          "score": 0.763
+          "id": "MWS6IJ29-DD378DC7",
+          "score": 0.794
         }
       ],
       "answered": true,
@@ -5092,33 +5235,6 @@
       "followUp": false
     },
     {
-      "sourceId": "MASTER-476E4F4D",
-      "question": "Wenn Wahrheit sich erst im Widerhall einer transformativen Antwort ereignet, wie können wir dann Räume und Praktiken kultivieren, die dem Digitalen die Stummheit nehmen und es zum Schwingen bringen?",
-      "endpoint": "chapter",
-      "anchor": "chapter:band3-kap4",
-      "nodeIds": [
-        "band3-kap4"
-      ],
-      "ts": "2026-11-11T16:41:48.453Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MWXU31YF-DF1BC500",
-          "score": 0.796
-        },
-        {
-          "id": "MX06F24A-8E9E95EB",
-          "score": 0.789
-        },
-        {
-          "id": "MX3045IC-0CDBEB6A",
-          "score": 0.78
-        }
-      ],
-      "answered": true,
-      "followUp": false
-    },
-    {
       "sourceId": "MASTER-556F1581",
       "question": "Wie aber lässt sich die Integrität des „Zwischen“ wahren, wenn die Technologie selbst beginnt, die Bedingungen der Resonanz nicht nur zu ermöglichen, sondern sie autonom und unmerklich vorzuformen?",
       "endpoint": "chapter",
@@ -5337,8 +5453,8 @@
           "score": 0.799
         },
         {
-          "id": "MASTER-08AD1D33",
-          "score": 0.789
+          "id": "MASTER-476E4F4D",
+          "score": 0.79
         }
       ],
       "answered": true,
@@ -5760,16 +5876,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MASTER-66481FCB",
+          "score": 0.755
+        },
+        {
           "id": "MX06O7JR-1A03485A",
           "score": 0.755
         },
         {
           "id": "MX7BU2GD-6F44F153",
           "score": 0.749
-        },
-        {
-          "id": "MWXU5CEB-AC672D3F",
-          "score": 0.738
         }
       ],
       "answered": true,
@@ -6148,8 +6264,8 @@
           "score": 0.818
         },
         {
-          "id": "MASTER-3980C193",
-          "score": 0.805
+          "id": "MASTER-476E4F4D",
+          "score": 0.808
         }
       ],
       "answered": true,
@@ -6433,16 +6549,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MASTER-66481FCB",
+          "score": 0.768
+        },
+        {
           "id": "MWHLYYWS-7B7C3E63",
           "score": 0.768
         },
         {
           "id": "MX7BU2GD-6F44F153",
           "score": 0.749
-        },
-        {
-          "id": "MX06O7JR-1A03485A",
-          "score": 0.739
         }
       ],
       "answered": true,
@@ -6958,12 +7074,12 @@
           "manual": true
         },
         {
-          "id": "MX06ON2V-404E0703",
-          "score": 0.737
+          "id": "MASTER-66481FCB",
+          "score": 0.741
         },
         {
-          "id": "MX7BU2GD-6F44F153",
-          "score": 0.726
+          "id": "MX06ON2V-404E0703",
+          "score": 0.737
         }
       ],
       "answered": true,
@@ -7532,8 +7648,13 @@
       "nodeIds": [],
       "ts": "2026-08-28T19:31:21.746Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MASTER-1D1E7872",
+          "score": 0.735
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -7612,12 +7733,12 @@
           "manual": true
         },
         {
-          "id": "MASTER-476E4F4D",
-          "score": 0.779
-        },
-        {
           "id": "MX06O7JR-1A03485A",
           "score": 0.774
+        },
+        {
+          "id": "MWG6JQJ5-54630303",
+          "score": 0.769
         }
       ],
       "answered": true,
@@ -8209,7 +8330,7 @@
           "score": 0.73
         },
         {
-          "id": "MX06ON2V-404E0703",
+          "id": "MASTER-1D1E7872",
           "score": 0.723
         }
       ],
@@ -8460,12 +8581,12 @@
           "score": 0.741
         },
         {
-          "id": "MASTER-476E4F4D",
-          "score": 0.738
-        },
-        {
           "id": "MWZEGBTK-5C3DF512",
           "score": 0.73
+        },
+        {
+          "id": "MASTER-4EFD4AA4",
+          "score": 0.729
         }
       ],
       "answered": true,
@@ -8527,12 +8648,12 @@
           "score": 0.791
         },
         {
-          "id": "MX7BVG9P-08196A82",
-          "score": 0.775
+          "id": "MASTER-1D1E7872",
+          "score": 0.778
         },
         {
-          "id": "MWP7PN8N-3498F800",
-          "score": 0.766
+          "id": "MX7BVG9P-08196A82",
+          "score": 0.775
         }
       ],
       "answered": true,
@@ -9053,7 +9174,7 @@
       "answeredBy": [
         {
           "id": "MASTER-476E4F4D",
-          "score": 0.74
+          "score": 0.738
         },
         {
           "id": "MTNB68RF-CFF570D9",
@@ -10387,12 +10508,12 @@
           "score": 0.774
         },
         {
-          "id": "MPAS5OM5-A1F522F4",
-          "score": 0.769
+          "id": "MASTER-2ED05C0A",
+          "score": 0.77
         },
         {
-          "id": "MPMSSG1X-8451DE38",
-          "score": 0.767
+          "id": "MPAS5OM5-A1F522F4",
+          "score": 0.769
         }
       ],
       "answered": true,
@@ -10502,12 +10623,12 @@
       "dupCount": 0,
       "answeredBy": [
         {
-          "id": "MASTER-476E4F4D",
-          "score": 0.825
-        },
-        {
           "id": "MP74X3EJ-72CDDB9F",
           "score": 0.812
+        },
+        {
+          "id": "MASTER-476E4F4D",
+          "score": 0.798
         },
         {
           "id": "MQ5KBJMQ-5C523141",
@@ -10934,16 +11055,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
-          "id": "MASTER-476E4F4D",
-          "score": 0.811
-        },
-        {
           "id": "MTDD82FW-BAE0F4B4",
           "score": 0.807
         },
         {
           "id": "MTDDG179-491119D2",
           "score": 0.803
+        },
+        {
+          "id": "MP74X3EJ-72CDDB9F",
+          "score": 0.801
         }
       ],
       "answered": true,
@@ -11056,8 +11177,8 @@
           "score": 0.776
         },
         {
-          "id": "MASTER-476E4F4D",
-          "score": 0.775
+          "id": "MPMTT6GB-1AF44EE4",
+          "score": 0.773
         }
       ],
       "answered": true,
@@ -11358,8 +11479,8 @@
           "score": 0.8
         },
         {
-          "id": "MQ5KBJMQ-5C523141",
-          "score": 0.797
+          "id": "MASTER-476E4F4D",
+          "score": 0.799
         }
       ],
       "answered": true,
@@ -11581,8 +11702,8 @@
           "score": 0.82
         },
         {
-          "id": "MX303EE4-62020582",
-          "score": 0.813
+          "id": "MASTER-2ED05C0A",
+          "score": 0.819
         }
       ],
       "answered": true,
@@ -11865,8 +11986,8 @@
           "score": 0.774
         },
         {
-          "id": "MASTER-476E4F4D",
-          "score": 0.773
+          "id": "MASTER-70E7430C",
+          "score": 0.76
         }
       ],
       "answered": true,
@@ -12024,12 +12145,12 @@
           "score": 0.816
         },
         {
-          "id": "MX3045IC-0CDBEB6A",
-          "score": 0.803
+          "id": "MASTER-2ED05C0A",
+          "score": 0.814
         },
         {
-          "id": "MX303EE4-62020582",
-          "score": 0.798
+          "id": "MX3045IC-0CDBEB6A",
+          "score": 0.803
         }
       ],
       "answered": true,
