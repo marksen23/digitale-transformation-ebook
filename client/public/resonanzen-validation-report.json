@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-03T09:10:41.638Z",
-  "filesChecked": 600,
+  "generatedAt": "2026-12-03T13:37:17.516Z",
+  "filesChecked": 607,
   "errors": 0,
-  "warnings": 109,
+  "warnings": 117,
   "issues": [
     {
       "level": "warning",
@@ -240,6 +240,12 @@
     },
     {
       "level": "warning",
+      "file": "content/resonanzen/master/dialog/dialog_dialog-lm-spiegel.md",
+      "rule": "path-mismatch",
+      "detail": "file path doesn't match endpoint dialog"
+    },
+    {
+      "level": "warning",
       "file": "content/resonanzen/master/dialog/dialog_echo-kammer-unverfuegbarkeit.md",
       "rule": "path-mismatch",
       "detail": "file path doesn't match endpoint dialog"
@@ -282,6 +288,18 @@
     },
     {
       "level": "warning",
+      "file": "content/resonanzen/master/dialog/dialog_lm-spiegel-zeit-sein-werden.md",
+      "rule": "path-mismatch",
+      "detail": "file path doesn't match endpoint dialog"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/master/dialog/dialog_moeglichkeit-schatten-raumfaltung.md",
+      "rule": "path-mismatch",
+      "detail": "file path doesn't match endpoint dialog"
+    },
+    {
+      "level": "warning",
       "file": "content/resonanzen/master/dialog/dialog_raum-erkenntnis-sprache.md",
       "rule": "path-mismatch",
       "detail": "file path doesn't match endpoint dialog"
@@ -289,6 +307,12 @@
     {
       "level": "warning",
       "file": "content/resonanzen/master/dialog/dialog_raumfaltung-weltfaltung.md",
+      "rule": "path-mismatch",
+      "detail": "file path doesn't match endpoint dialog"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/master/dialog/dialog_schatten-licht.md",
       "rule": "path-mismatch",
       "detail": "file path doesn't match endpoint dialog"
     },
@@ -318,6 +342,12 @@
     },
     {
       "level": "warning",
+      "file": "content/resonanzen/master/dialog/dialog_werden-spannung.md",
+      "rule": "path-mismatch",
+      "detail": "file path doesn't match endpoint dialog"
+    },
+    {
+      "level": "warning",
       "file": "content/resonanzen/master/path-analyse/path-analyse_antwort-zwischen.md",
       "rule": "path-mismatch",
       "detail": "file path doesn't match endpoint path-analyse"
@@ -336,7 +366,19 @@
     },
     {
       "level": "warning",
+      "file": "content/resonanzen/master/path-analyse/path-analyse_lm-begegnung-lm-verwandlung.md",
+      "rule": "path-mismatch",
+      "detail": "file path doesn't match endpoint path-analyse"
+    },
+    {
+      "level": "warning",
       "file": "content/resonanzen/master/path-analyse/path-analyse_resonanzvernunft-spannung.md",
+      "rule": "path-mismatch",
+      "detail": "file path doesn't match endpoint path-analyse"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/master/path-analyse/path-analyse_transaufklaerung-unverfuegbarkeit.md",
       "rule": "path-mismatch",
       "detail": "file path doesn't match endpoint path-analyse"
     },
@@ -648,6 +690,12 @@
     },
     {
       "level": "warning",
+      "file": "index:MX7C37HR-A50FB526",
+      "rule": "duplicate-entries",
+      "detail": "2× identische Begegnung (endpoint+anchor+Frage) — Bereinigung via dedup-corpus.ts"
+    },
+    {
+      "level": "warning",
       "file": "index:MWP86K27-E36FC029",
       "rule": "duplicate-entries",
       "detail": "2× identische Begegnung (endpoint+anchor+Frage) — Bereinigung via dedup-corpus.ts"
@@ -663,15 +711,15 @@
     "byEndpoint": {
       "analyse": 163,
       "chapter": 69,
-      "dialog": 128,
-      "path-analyse": 79,
+      "dialog": 133,
+      "path-analyse": 81,
       "enkidu": 72,
       "graph-chat": 59,
       "passage": 21,
       "translate": 9
     },
     "byStatus": {
-      "published": 185,
+      "published": 192,
       "raw": 333,
       "rejected": 28,
       "approved": 54
@@ -694,6 +742,6 @@
       "weiterdenken"
     ],
     "danglingLinks": 0,
-    "redundantDuplicates": 2
+    "redundantDuplicates": 3
   }
 }
