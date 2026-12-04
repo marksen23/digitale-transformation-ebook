@@ -45,7 +45,7 @@ describe("SEO-Route-Meta", () => {
       { path: "/erkunden", title: "Erkunden — Ein Begriffsraum, drei Linsen · Resonanzvernunft – Digitale Transformation" },
       { path: "/en/erkunden", title: "Erkunden — Ein Begriffsraum, drei Linsen · Resonanzvernunft – Digitale Transformation", canonical: `${SITE_URL}/en/erkunden` },
       { path: "/mein-werk", title: "Mein Werk — Resonanzvernunft – Digitale Transformation" },
-      { path: "/werk/band1-intro", title: "Das Werk lesen — Resonanzvernunft – Digitale Transformation", canonical: `${SITE_URL}/werk/band1-intro` },
+      { path: "/werk/band1-intro", title: "Band I: Die Überführung — Resonanzvernunft – Digitale Transformation", canonical: `${SITE_URL}/werk/band1-intro` },
       { path: "/404", title: "Seite nicht gefunden — Resonanzvernunft – Digitale Transformation" },
       { path: "/status", title: "Status — Resonanzvernunft – Digitale Transformation" },
     ];
@@ -80,7 +80,20 @@ describe("SEO-Route-Meta", () => {
     for (const route of ["/datenschutz", "/erkunden", "/mein-werk", "/status", "/impressum"]) {
       expect(xml).toContain(`${SITE_URL}${route}`);
     }
+    expect(xml).toContain(`${SITE_URL}/werk/vorwort`);
+    expect(xml).toContain(`${SITE_URL}/begriff/resonanz`);
+    expect(xml).not.toContain(`${SITE_URL}/werk/gibt-es-nicht`);
     expect(xml).not.toContain(`${SITE_URL}/404`);
+    const chapter = await renderSeoHtml(TEMPLATE, "/werk/vorwort");
+    expect(titleOf(chapter)).toContain("Vorwort —");
+    expect(chapter).toContain('href="/werk/');
+    expect(chapter).toContain('href="/begriffe"');
+    const concept = await renderSeoHtml(TEMPLATE, "/begriff/resonanz");
+    expect(titleOf(concept)).toContain("Resonanz — Begriff");
+    expect(concept).toContain('href="/begriff/');
+    expect(concept).toContain('href="/landkarte?begriff=resonanz"');
+    const missing = await renderSeoHtml(TEMPLATE, "/begriff/gibt-es-nicht");
+    expect(missing).toContain("noindex");
     expect(xml).not.toContain(`${SITE_URL}/admin`);
   });
 });

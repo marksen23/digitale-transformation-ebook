@@ -50,6 +50,7 @@ export const SITE_NAV_CLUSTERS: SiteNavCluster[] = [
       { href: "/suche",        label: "Suche",        i18nKey: "nav.suche",             match: /^\/suche/,        mobileSub: "STELLEN" },
       { href: "/begriffsnetz", label: "Begriffsnetz", i18nKey: "nav.begriffsnetz",      match: /^\/begriffsnetz/, mobileSub: "KARTE" },
       { href: "/landkarte",    label: "Landkarte",    i18nKey: "nav.landkarte",         match: /^\/landkarte/,    mobileSub: "WISSEN" },
+      { href: "/begriffe",     label: "Begriffe",     i18nKey: "nav.begriffe",          match: /^\/begriff/,      mobileSub: "WORT" },
       { href: "/duelle",       label: "Duelle",       i18nKey: "nav.duelle",            match: /^\/duelle/,       mobileSub: "STIMME" },
       { href: "/philosophie",  label: "Philosophie",  i18nKey: "nav.philosophie",       match: /^\/philosophie/,  mobileSub: "VERORTUNG" },
     ],
