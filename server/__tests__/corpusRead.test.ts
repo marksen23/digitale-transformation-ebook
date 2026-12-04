@@ -7,7 +7,7 @@ import express from "express";
 import { afterEach, describe, expect, it } from "vitest";
 import { blockHeavyAssets } from "../lib/blockHeavyAssets.js";
 import { compressResponses } from "../lib/compressResponses.js";
-import { chunkForReader, topSimilar, topWerkChapters } from "../lib/similarity.js";
+import { chunkForReader, top3HitRate, topSimilar, topWerkChapters, topWerkPassages } from "../lib/similarity.js";
 import { createCorpusReadRouter, type CorpusDeps, type WerkChunksFile } from "../routes/corpusRead.js";
 import type { ResonanzEntry } from "../../client/src/lib/resonanzenIndex.js";
 
@@ -105,6 +105,24 @@ afterEach(async () => {
   await new Promise<void>((resolve, reject) => current.close(err => err ? reject(err) : resolve()));
 });
 
+function basis(index: number): number[] {
+  const v = Array.from({ length: 64 }, () => 0);
+  if (index >= 0 && index < v.length) v[index] = 1;
+  return v;
+}
+
+function dot(a: number[], b: number[]): number {
+  let sum = 0;
+  for (let i = 0; i < a.length; i++) sum += (a[i] ?? 0) * (b[i] ?? 0);
+  return sum;
+}
+
+function mix(a: number, b: number, c: number): number[] {
+  const v = basis(a).map((value, i) => value + (basis(b)[i] ?? 0) + (basis(c)[i] ?? 0));
+  const norm = Math.sqrt(dot(v, v));
+  return v.map(value => value / norm);
+}
+
 describe("similarity", () => {
   it("keeps the best chunk per chapter and drops weak scores", () => {
     const hits = topWerkChapters([1, 0, 0], werk.chunks, { minScore: 0.4, limit: 8 });
@@ -121,6 +139,39 @@ describe("similarity", () => {
       { id: "missing", vector: null },
     ], { minScore: 0.4, limit: 5 });
     expect(hits).toEqual([{ id: "near", score: 1 }]);
+  });
+
+  it("die öffentliche Stellensuche trifft im Top-3 nicht schlechter als eval-rag", () => {
+    const manual = JSON.parse(fs.readFileSync("eval/manual-queries.json", "utf8")) as {
+      queries: Array<{ expected_werk_chunks: string[] }>;
+    };
+    const expected = manual.queries.map(q => q.expected_werk_chunks);
+    const ids = [...new Set(expected.flat())];
+    const noiseAt = ids.length;
+    const chunks = [
+      ...ids.map((id, i) => ({ id, chapter: "vorwort", text: id, embedding: basis(i) })),
+      { id: "rauschen-a", chapter: "vorwort", text: "a", embedding: basis(noiseAt) },
+      { id: "rauschen-b", chapter: "vorwort", text: "b", embedding: basis(noiseAt + 1) },
+      { id: "rauschen-c", chapter: "vorwort", text: "c", embedding: basis(noiseAt + 2) },
+    ];
+    const evalRanked: string[][] = [];
+    const publicRanked: string[][] = [];
+    expected.forEach((want, qi) => {
+      const query = qi < expected.length - 2
+        ? basis(ids.indexOf(want[0]))
+        : mix(noiseAt, noiseAt + 1, noiseAt + 2);
+      const boosted = chunks
+        .map(c => ({ id: c.id, score: dot(query, c.embedding) * 1.05 }))
+        .sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
+      evalRanked.push(boosted.slice(0, 3).map(h => h.id));
+      publicRanked.push(topWerkPassages(query, chunks, { minScore: 0, limit: 3 }).map(h => h.id));
+    });
+    const evalRate = top3HitRate(evalRanked, expected);
+    const publicRate = top3HitRate(publicRanked, expected);
+    expect(publicRanked).toEqual(evalRanked);
+    expect(publicRate).toBeGreaterThanOrEqual(evalRate);
+    expect(evalRate).toBeCloseTo((expected.length - 2) / expected.length, 5);
+    expect(publicRate).toBeCloseTo(evalRate, 5);
   });
 
   it("strips embeddings from reader chunks", () => {
@@ -154,6 +205,24 @@ describe("corpus read API", () => {
 
     const bad = await fetch(`${base}/api/werk/chunks?chapter=../etc`);
     expect(bad.status).toBe(400);
+  });
+
+  it("liefert Werk-Stellen ohne Vektoren und lässt eine Stelle aus", async () => {
+    const app = express();
+    app.use(express.json());
+    app.use(createCorpusReadRouter(deps(async () => [1, 0, 0])));
+    const base = await listen(app);
+    const res = await fetch(`${base}/api/search/stellen?q=Resonanz&limit=5`);
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    expect(body.passages[0].id).toBe("c1");
+    expect(body.passages[0].chapter).toBe("vorwort");
+    expect(JSON.stringify(body)).not.toContain("embedding");
+    const similar = await fetch(`${base}/api/search/stellen?q=Resonanz&except=c1`);
+    const again = await similar.json();
+    expect(again.passages.some((p: { id: string }) => p.id === "c1")).toBe(false);
+    const missing = await fetch(`${base}/api/search/stellen`);
+    expect(missing.status).toBe(400);
   });
 
   it("ranks curated resonanzen, concepts and werk hits", async () => {

@@ -63,6 +63,54 @@ export interface PublicWerkChunk {
   chapterTitle?: string;
 }
 
+export interface WerkPassageHit {
+  id: string;
+  chapter: string;
+  chapterTitle: string;
+  text: string;
+  score: number;
+}
+
+/**
+ * Einzelne Werk-Stellen, stärkste zuerst. Dieselbe Cosine-Ordnung wie der
+ * Werk-Teil von scripts/eval-rag.ts (dort mal 1.05, das ändert die Reihenfolge
+ * unter den Stellen nicht).
+ */
+export function topWerkPassages(
+  query: number[],
+  chunks: Array<{ id: string; chapter: string; text: string; chapterTitle?: string; embedding?: number[] | null }>,
+  opts: { minScore: number; limit: number; exceptId?: string },
+): WerkPassageHit[] {
+  const scored: WerkPassageHit[] = [];
+  for (const c of chunks) {
+    if (opts.exceptId && c.id === opts.exceptId) continue;
+    if (!c.embedding || c.embedding.length === 0) continue;
+    const score = cosineSim(query, c.embedding);
+    if (score < opts.minScore) continue;
+    scored.push({
+      id: c.id,
+      chapter: c.chapter,
+      chapterTitle: c.chapterTitle ?? "",
+      text: c.text,
+      score,
+    });
+  }
+  scored.sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
+  return scored.slice(0, Math.max(0, opts.limit));
+}
+
+/** Anteil der Anfragen, deren erwartete Stelle in den ersten drei Treffern liegt. */
+export function top3HitRate(rankedIds: string[][], expectedIds: string[][]): number {
+  const n = Math.min(rankedIds.length, expectedIds.length);
+  if (n === 0) return 1;
+  let hits = 0;
+  for (let i = 0; i < n; i++) {
+    const top = new Set(rankedIds[i].slice(0, 3));
+    if (expectedIds[i].some(id => top.has(id))) hits += 1;
+  }
+  return hits / n;
+}
+
 /** Lesetext ohne Vektor. `embedding` darf nicht in der Antwort stehen. */
 export function chunkForReader(c: {
   id: string;
