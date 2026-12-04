@@ -164,6 +164,10 @@ const ROUTE_META: Record<string, Meta> = {
   },
   "/lizenz": { title: `Lizenz — ${WORK_TITLE}`, description: "Lizenz und Nutzungsrechte." },
   "/status": { title: `Status — ${WORK_TITLE}`, description: "Betriebs- und Korpus-Status." },
+  "/herkunft": {
+    title: `Herkunft — ${WORK_TITLE}`,
+    description: "Was an den Texten von einem Modell stammt, was ein Mensch freigegeben hat, und dass die täglichen Leser synthetisch sind.",
+  },
   "/erkunden": {
     title: `Erkunden — Ein Begriffsraum, drei Linsen · ${WORK_TITLE}`,
     description:

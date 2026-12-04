@@ -29,6 +29,7 @@ import {
   buildSynthesisUserPrompt,
 } from "../server/lib/insightPrompts.js";
 import { parseFrontmatter, extractFrageAntwort } from "./lib/frontmatter.js";
+import { evalPublishBatch } from "./lib/insightEval.js";
 import {
   cleanKernsatz,
   contentHashFor,
@@ -327,9 +328,10 @@ async function main(): Promise<void> {
     }
   }
 
-  const withdrawn = readJson<{ answerIds?: string[]; masterIds?: string[] }>(WITHDRAWN, {});
+  const withdrawn = readJson<{ answerIds?: string[]; masterIds?: string[]; kernsaetze?: Array<{ id?: string }> }>(WITHDRAWN, {});
   const withdrawnAnswerIds = new Set(withdrawn.answerIds ?? []);
   const withdrawnMasterIds = new Set(withdrawn.masterIds ?? []);
+  const withdrawnKernsatzIds = (withdrawn.kernsaetze ?? []).map(e => e.id).filter((id): id is string => Boolean(id));
 
   const keys = new Set<string>([...variantsByAnchor.keys(), ...masterByAnchor.keys()]);
   const masterPlans = [...keys].map(key => {
@@ -382,6 +384,7 @@ async function main(): Promise<void> {
     model: string;
     variantIds: string[];
     action: "create" | "update";
+    sourceText: string;
   }> = [];
 
   if (kernPlans.length === 0 && dueMasters.length === 0) {
@@ -451,6 +454,7 @@ async function main(): Promise<void> {
           model: text.model,
           variantIds: item.plan.variantIds,
           action,
+          sourceText: variants.map(v => v.response).join("\n\n"),
         });
         console.log(`[synth ${i + 1}/${dueMasters.length}] ${item.anchor} ${text.text.length} Zeichen`);
       } catch (err) {
@@ -472,10 +476,16 @@ async function main(): Promise<void> {
       generatedAt: now,
       drafts: mergedDrafts,
     }, null, 2) + "\n");
+    const sourceByAnswerId = new Map<string, string>();
+    for (const doc of corpus) {
+      if (!doc.isMaster && doc.response.trim()) sourceByAnswerId.set(doc.id, doc.response);
+    }
     const published = autoKernsaetzeToPublish({
       drafts: mergedDrafts,
       existing: erkFile.erkenntnisse ?? [],
       withdrawnAnswerIds,
+      withdrawnKernsatzIds,
+      sourceByAnswerId,
     });
     if (published.length > 0) {
       fs.writeFileSync(ERKENNTNISSE, JSON.stringify({
@@ -484,7 +494,14 @@ async function main(): Promise<void> {
       }, null, 2) + "\n");
     }
   }
-  for (const s of synthesized) {
+  const masterGate = evalPublishBatch(synthesized.map(s => ({ id: s.id, text: s.text, sourceText: s.sourceText })));
+  const mastersOut = masterGate.pass
+    ? synthesized.filter(s => !masterGate.failures.some(f => f.id === s.id))
+    : [];
+  if (synthesized.length > 0 && !masterGate.pass) {
+    console.log(`[regenerate-erkenntnisse] Master nicht veröffentlicht, Score ${masterGate.score.toFixed(2)}`);
+  }
+  for (const s of mastersOut) {
     const md = renderMasterMarkdown({
       fmRaw: s.fmRaw,
       now,
@@ -499,19 +516,19 @@ async function main(): Promise<void> {
 
   const report: Report = {
     ...emptyReport(failures, masterPlans.filter(p => p.plan.action === "skip").length),
-    changed: distilled.length > 0 || synthesized.length > 0,
-    needsIndexRebuild: synthesized.length > 0,
+    changed: distilled.length > 0 || mastersOut.length > 0,
+    needsIndexRebuild: mastersOut.length > 0,
     distillModel: distilled[0]?.distilledModel ?? DISTILL_MODEL,
     synthesisModel: synthesized[0]?.model ?? SYNTH_MODEL,
     distilled: distilled.length,
-    synthesized: synthesized.length,
-    embeddingsDropped: synthesized.length > 0 ? dropMasterEmbeddings(synthesized.map(s => s.id)) : 0,
+    synthesized: mastersOut.length,
+    embeddingsDropped: mastersOut.length > 0 ? dropMasterEmbeddings(mastersOut.map(s => s.id)) : 0,
     kernsatz: distilled.map(d => ({
       id: d.id,
       words: d.kernsatz.split(/\s+/).filter(Boolean).length,
       text: d.kernsatz,
     })),
-    masters: synthesized.map(s => ({
+    masters: mastersOut.map(s => ({
       id: s.id,
       anchor: s.anchor,
       action: s.action,
@@ -520,7 +537,7 @@ async function main(): Promise<void> {
     })),
   };
   fs.writeFileSync(REPORT, JSON.stringify(report, null, 2));
-  console.log(`[regenerate-erkenntnisse] geschrieben: ${distilled.length} Entwürfe, ${synthesized.length} Master, geändert=${report.changed}`);
+  console.log(`[regenerate-erkenntnisse] geschrieben: ${distilled.length} Entwürfe, ${mastersOut.length} Master, geändert=${report.changed}`);
   if (billing && distilled.length === 0 && synthesized.length === 0) {
     throw new Error(`LLM-Guthaben oder Berechtigung, nichts geschrieben. ${failures.length} Fehler.`);
   }
