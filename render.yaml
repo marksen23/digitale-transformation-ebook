@@ -102,3 +102,8 @@ services:
         sync: false
       - key: AI_KILL_SWITCH
         value: "0"
+      # Wurzel der privaten Dateien (Newsletter, Werkstatt, Duelle,
+      # Vorschläge, Aufrufe). Auf eine Persistent Disk zeigen, sonst
+      # sind sie nach einem Redeploy weg. Leer = data/ im Arbeitsverzeichnis.
+      - key: DATA_DIR
+        sync: false
