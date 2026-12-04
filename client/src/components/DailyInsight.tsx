@@ -53,6 +53,12 @@ export default function DailyInsight({ compact = false }: { compact?: boolean })
         color: "#f59e0b",
       }}>
         {tr("daily.label")}
+        {item.actor === "auto" && (
+          <>
+            {" · "}
+            <Link href="/herkunft" style={{ color: "#fbbf24", textDecoration: "none" }}>automatisch</Link>
+          </>
+        )}
       </div>
       <p style={{
         fontFamily: "Georgia, serif",

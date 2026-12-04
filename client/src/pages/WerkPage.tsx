@@ -20,6 +20,13 @@ import { useTheme } from "@/contexts/ThemeContext";
 import SectionLabel from "@/components/SectionLabel";
 import SiteFooter from "@/components/SiteFooter";
 import { loadResonanzenIndexLazy, broadcastIndexStale, type ResonanzEntry } from "@/lib/resonanzenIndex";
+import { loadErkenntnisse, type Erkenntnis } from "@/lib/erkenntnisse";
+import {
+  citeStelle, erkenntnisseByChunk, fallbackParagraphId, paragraphAnchor, paragraphPermalink, threadsByChunk,
+  type MarginErkenntnis, type MarginThread,
+} from "@/lib/marginNotes";
+import WerkMargin, { type MarginRow } from "@/components/WerkMargin";
+import { useIsMobile } from "@/hooks/useMobile";
 import { track as trackTrajectory } from "@/lib/trajectory";
 import WeiterdenkenThread from "@/components/WeiterdenkenThread";
 import { extractClosingQuestion } from "@/lib/closingQuestion";
@@ -69,6 +76,9 @@ export default function WerkPage() {
   const [ebook, setEbook] = useState<EbookFile | null>(null);
   const [chunkState, setChunkState] = useState<{ id: string; chunks: WerkChunk[] } | null>(null);
   const [resonanzen, setResonanzen] = useState<ResonanzEntry[] | null>(null);
+  const [erkenntnisse, setErkenntnisse] = useState<Erkenntnis[]>([]);
+  const [marginOpen, setMarginOpen] = useState(false);
+  const isMobile = useIsMobile();
   const [selection, setSelection] = useState<CitedSelection | null>(null);
   const [expandedChunk, setExpandedChunk] = useState<string | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
@@ -80,6 +90,7 @@ export default function WerkPage() {
   useEffect(() => {
     fetch("/ebook_structured.json").then(r => r.json()).then(setEbook).catch(() => null);
     loadResonanzenIndexLazy().then(idx => idx && setResonanzen(idx.entries));
+    loadErkenntnisse().then(setErkenntnisse);
     // S1: Auto-Refresh nach Admin-Mutationen (z.B. Passage-Resonanz wurde
     // im selben Browser-Window erzeugt oder gelöscht).
     const onStale = () => {
@@ -119,6 +130,9 @@ export default function WerkPage() {
     }
     return map;
   }, [resonanzen]);
+
+  const marginErkenntnisse = useMemo(() => erkenntnisseByChunk(resonanzen ?? [], erkenntnisse), [resonanzen, erkenntnisse]);
+  const marginThreads = useMemo(() => threadsByChunk(resonanzen ?? []), [resonanzen]);
 
   // Aktuelles Kapitel — Default: letztes gelesenes (localStorage) oder erstes mit Inhalt.
   const currentChapter = useMemo(() => {
@@ -164,19 +178,24 @@ export default function WerkPage() {
     [chapterChunks],
   );
 
-  // Deep-Link von der Begriffsnetz-Knotenkarte: ?chunk=<id>&fromConcept=<label>
-  // — URL-Parameter werden bereinigt; Scroll-to-chunk ist noch nicht implementiert.
+  // ?chunk= aus älteren Links wird zum Absatz-Permalink. Der Hash bleibt.
   useEffect(() => {
     const sp = new URLSearchParams(window.location.search);
     const chunk = sp.get("chunk");
     const from = sp.get("fromConcept");
-    if (chunk || from) {
-      sp.delete("chunk"); sp.delete("fromConcept");
-      const qs = sp.toString();
-      window.history.replaceState({}, "", window.location.pathname + (qs ? `?${qs}` : ""));
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    if (!chunk && !from) return;
+    sp.delete("chunk"); sp.delete("fromConcept");
+    const qs = sp.toString();
+    const hash = chunk ? `#${paragraphAnchor(chunk)}` : window.location.hash;
+    window.history.replaceState({}, "", window.location.pathname + (qs ? `?${qs}` : "") + hash);
   }, []);
+
+  useEffect(() => {
+    if (chapterChunks.length === 0) return;
+    const id = window.location.hash.replace(/^#/, "");
+    if (!id.startsWith("absatz-")) return;
+    document.getElementById(id)?.scrollIntoView({ block: "start" });
+  }, [chapterChunks.length, currentChapter?.id]);
 
   // Auto-Resume: letztes gelesenes Kapitel in localStorage merken und beim
   // nächsten Öffnen von /werk (ohne explizite Chapter-ID) wiederherstellen.
@@ -237,6 +256,25 @@ export default function WerkPage() {
     if (chapterChunks.length > 0 || !currentChapter) return [];
     return paragraphsForChapter(currentChapter.content);
   }, [chapterChunks, currentChapter]);
+
+  const marginRows = useMemo((): MarginRow[] => {
+    if (!currentChapter) return [];
+    const paras = chapterChunks.length > 0
+      ? chapterChunks.map((chunk, index) => ({ id: chunk.id, text: chapterDisplay[index] ?? chunk.text }))
+      : fallbackParagraphs.map(text => ({ id: fallbackParagraphId(currentChapter.id, text), text }));
+    return paras.filter(para => para.text.trim()).map(para => ({
+      anchor: paragraphAnchor(para.id),
+      text: para.text,
+      cite: citeStelle({
+        text: para.text,
+        chapterTitle: currentChapter.title,
+        url: paragraphPermalink(currentChapter.id, para.id, typeof window !== "undefined" ? window.location.origin : ""),
+      }),
+      resonanzCount: resonanzenByChunk.get(para.id)?.length ?? 0,
+      erkenntnisse: marginErkenntnisse.get(para.id) ?? [],
+      threads: marginThreads.get(para.id) ?? [],
+    }));
+  }, [currentChapter, chapterChunks, chapterDisplay, fallbackParagraphs, resonanzenByChunk, marginErkenntnisse, marginThreads]);
 
   // Selection-Handler: nach mouseup im Lesebereich prüfen
   useEffect(() => {
@@ -408,6 +446,11 @@ export default function WerkPage() {
                 PDF, Quer-Links, Sprache. Reading bleibt ruhig. */}
             <WerkzeugeDropdown C={C} isDark={isDark} />
             <ReadingControls C={C} settings={reading} update={updateReading} reset={resetReading} />
+            {isMobile && (
+              <button type="button" onClick={() => setMarginOpen(true)} style={{ marginTop: "0.6rem", fontFamily: MONO, fontSize: "0.62rem", letterSpacing: "0.08em", textTransform: "uppercase", color: C.accentText, background: "none", border: `1px solid ${C.border}`, borderRadius: 4, padding: "0.35rem 0.6rem", cursor: "pointer" }}>
+                Rand
+              </button>
+            )}
           </header>
 
           {/* Lesebereich */}
@@ -425,6 +468,11 @@ export default function WerkPage() {
                     chunkId={chunk.id}
                     text={displayText}
                     resonanzen={reso}
+                    erkenntnisse={marginErkenntnisse.get(chunk.id)}
+                    threads={marginThreads.get(chunk.id)}
+                    chapterId={currentChapter?.id ?? ""}
+                    chapterTitle={currentChapter?.title ?? ""}
+                    showMarks={!isMobile}
                     isExpanded={isExpanded}
                     onToggle={() => setExpandedChunk(isExpanded ? null : chunk.id)}
                     fontScale={reading.fontScale}
@@ -433,13 +481,24 @@ export default function WerkPage() {
                 );
               })
             ) : (
-              // Fallback ohne werk-chunks.json — Paragraphs ohne IDs, kein
-              // Resonanz-Hook möglich (Selection bricht stumm ab)
-              fallbackParagraphs.map((para, i) => (
-                <p key={i} style={{ fontFamily: readBodyFont, fontSize: `${1.05 * reading.fontScale}rem`, lineHeight: 1.65, color: C.text, margin: "0 0 1rem" }}>
-                  {para}
-                </p>
-              ))
+              fallbackParagraphs.map(para => {
+                const id = fallbackParagraphId(currentChapter?.id ?? "werk", para);
+                return (
+                  <ParagraphBlock
+                    key={id}
+                    C={C}
+                    chunkId={id}
+                    text={para}
+                    chapterId={currentChapter?.id ?? ""}
+                    chapterTitle={currentChapter?.title ?? ""}
+                    showMarks={!isMobile}
+                    isExpanded={expandedChunk === id}
+                    onToggle={() => setExpandedChunk(expandedChunk === id ? null : id)}
+                    fontScale={reading.fontScale}
+                    bodyFont={readBodyFont}
+                  />
+                );
+              })
             )}
 
             {chapterChunks.length === 0 && fallbackParagraphs.length === 0 && (
@@ -546,6 +605,7 @@ export default function WerkPage() {
     {desktopSearchOpen && (
       <MobileSearchOverlay C={C} navigate={navigate} onClose={() => setDesktopSearchOpen(false)} />
     )}
+    <WerkMargin C={C} open={marginOpen} onClose={() => setMarginOpen(false)} rows={marginRows} />
     <ChapterChatSheet
       C={C} chapterTitle={currentChapter?.title ?? ""}
       history={chatHistory} question={chatQuestion} setQuestion={setChatQuestion}
@@ -567,10 +627,17 @@ function chapterNavBtn(C: Palette, dir: "prev" | "next"): React.CSSProperties {
 }
 
 export function ParagraphBlock({
-  C, chunkId, text, resonanzen, isExpanded, onToggle, fontScale = 1, bodyFont = SERIF_BODY, isActive = false,
+  C, chunkId, text, resonanzen, erkenntnisse = [], threads = [], chapterId = "", chapterTitle = "",
+  showMarks = true, isExpanded, onToggle, fontScale = 1, bodyFont = SERIF_BODY, isActive = false,
 }: {
   C: Palette; chunkId: string; text: string;
-  resonanzen?: ResonanzEntry[]; isExpanded: boolean; onToggle: () => void;
+  resonanzen?: ResonanzEntry[];
+  erkenntnisse?: MarginErkenntnis[];
+  threads?: MarginThread[];
+  chapterId?: string;
+  chapterTitle?: string;
+  showMarks?: boolean;
+  isExpanded: boolean; onToggle: () => void;
   fontScale?: number; bodyFont?: string;
   /** Aktuell vorgelesener Absatz (Hörfassung) — dezente Mitlese-Markierung. */
   isActive?: boolean;
@@ -583,6 +650,15 @@ export function ParagraphBlock({
   const others = all.filter(r => r.status !== "approved" && r.status !== "published");
   const count = all.length;
   const hasCurated = curated.length > 0;
+  const [cited, setCited] = useState(false);
+  const permalink = chapterId ? paragraphPermalink(chapterId, chunkId, typeof window !== "undefined" ? window.location.origin : "") : `#${paragraphAnchor(chunkId)}`;
+  const cite = () => {
+    const line = citeStelle({ text, chapterTitle: chapterTitle || "Werk", url: permalink });
+    void navigator.clipboard.writeText(line).then(() => {
+      setCited(true);
+      window.setTimeout(() => setCited(false), 1600);
+    }).catch(() => undefined);
+  };
 
   function renderEntry(r: ResonanzEntry, emphasized: boolean) {
     return (
@@ -607,8 +683,9 @@ export function ParagraphBlock({
 
   return (
     <div
+      id={paragraphAnchor(chunkId)}
       style={{
-        position: "relative", marginBottom: "1.2rem",
+        position: "relative", marginBottom: "1.2rem", scrollMarginTop: "5rem",
         paddingLeft: isActive ? "0.7rem" : 0,
         borderLeft: isActive ? `2px solid ${C.accentText}` : "2px solid transparent",
         transition: "padding-left 0.2s, border-color 0.2s",
@@ -628,7 +705,7 @@ export function ParagraphBlock({
       {/* W1: Reverse-Lookup-Indikator subtiler — kein Border-Pill mehr,
           nur ein Italic-Mini-Hinweis im Margin. Liest sich wie eine
           klassische Fußnoten-Markierung statt wie ein Filter-Button. */}
-      {count > 0 && (
+      {showMarks && count > 0 && (
         <button
           onClick={onToggle}
           title={hasCurated
@@ -652,9 +729,19 @@ export function ParagraphBlock({
           {(isExpanded || hasCurated) ? "◆" : "◇"} {count}
         </button>
       )}
+      {showMarks && erkenntnisse.length > 0 && (
+        <button type="button" onClick={onToggle} aria-expanded={isExpanded} title={`${erkenntnisse.length} Erkenntnis${erkenntnisse.length === 1 ? "" : "se"} an dieser Stelle`} style={markStyle(C, isExpanded, "2rem")}>
+          E {erkenntnisse.length}
+        </button>
+      )}
+      {showMarks && threads.length > 0 && (
+        <button type="button" onClick={onToggle} aria-expanded={isExpanded} title={`${threads.length} Dialog${threads.length === 1 ? "" : "e"} an dieser Stelle`} style={markStyle(C, isExpanded, erkenntnisse.length > 0 ? "4.2rem" : "2rem")}>
+          D {threads.length}
+        </button>
+      )}
       {/* W1: Expanded-Block als Fußnoten-Italic statt Mono-Caps-Label.
           Konsistent mit D3 „QUELLEN IM WERK"-Pattern. */}
-      <div inert={!(isExpanded && all.length > 0)} style={{ display: "grid", gridTemplateRows: (isExpanded && all.length > 0) ? "1fr" : "0fr", transition: "grid-template-rows 0.22s ease" }}>
+      <div inert={!(isExpanded && (all.length > 0 || erkenntnisse.length > 0 || threads.length > 0))} style={{ display: "grid", gridTemplateRows: (isExpanded && (all.length > 0 || erkenntnisse.length > 0 || threads.length > 0)) ? "1fr" : "0fr", transition: "grid-template-rows 0.22s ease" }}>
         <div style={{ overflow: "hidden" }}>
           <div style={{ marginTop: "0.6rem", paddingLeft: "0.9rem", borderLeft: `2px solid ${C.accent}66` }}>
             {curated.length > 0 && (
@@ -675,11 +762,48 @@ export function ParagraphBlock({
                 {others.map(r => renderEntry(r, false))}
               </>
             )}
+            {erkenntnisse.length > 0 && (
+              <>
+                <div style={{ fontFamily: MONO, fontSize: "0.46rem", letterSpacing: "0.14em", textTransform: "uppercase", color: C.accentText, margin: "0.6rem 0 0.4rem" }}>Erkenntnisse</div>
+                {erkenntnisse.map(item => (
+                  <p key={item.id} style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: "0.85rem", margin: "0 0 0.45rem" }}>
+                    <a href={`/erkenntnisse/${item.id}`} style={{ color: C.text, textDecoration: "none" }}>{item.kernsatz}</a>
+                    {item.actor === "auto" ? <span style={{ fontStyle: "normal", fontFamily: MONO, fontSize: "0.6rem", color: C.muted }}> · automatisch</span> : null}
+                  </p>
+                ))}
+              </>
+            )}
+            {threads.length > 0 && (
+              <>
+                <div style={{ fontFamily: MONO, fontSize: "0.46rem", letterSpacing: "0.14em", textTransform: "uppercase", color: C.accentText, margin: "0.6rem 0 0.4rem" }}>Dialoge</div>
+                {threads.map(thread => (
+                  <p key={thread.id} style={{ fontFamily: SERIF, fontSize: "0.85rem", margin: "0 0 0.45rem" }}>
+                    <a href={`/dialoge/${encodeURIComponent(thread.conceptId)}`} style={{ color: C.accentText }}>{thread.question}</a>
+                    <span style={{ color: C.muted }}> · {thread.steps}</span>
+                  </p>
+                ))}
+              </>
+            )}
           </div>
         </div>
       </div>
+      <div style={{ display: "flex", gap: "0.8rem", marginTop: "0.35rem" }}>
+        <a href={`#${paragraphAnchor(chunkId)}`} style={{ fontFamily: MONO, fontSize: "0.62rem", color: C.muted, textDecoration: "none" }} aria-label="Permalink dieses Absatzes">¶</a>
+        <button type="button" onClick={cite} style={{ fontFamily: MONO, fontSize: "0.62rem", color: C.accentText, background: "none", border: "none", padding: 0, cursor: "pointer" }}>
+          {cited ? "kopiert" : "Stelle zitieren"}
+        </button>
+      </div>
     </div>
   );
+}
+
+function markStyle(C: Palette, active: boolean, top: string): React.CSSProperties {
+  return {
+    position: "absolute", top, right: 0,
+    fontFamily: SERIF, fontStyle: "italic", fontSize: "0.72rem",
+    color: active ? C.accent : C.muted,
+    background: "none", border: "none", padding: "0.1rem 0.25rem", cursor: "pointer",
+  };
 }
 
 // ─── Passage-Resonanz-Modal ─────────────────────────────────────────────

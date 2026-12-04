@@ -6,7 +6,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { checkProse, checkVorbemerkung, countVorlaeufigkeit, sentences, hasFehler } from "../metawerk/lib/guardrails";
+import { checkProse, checkVorbemerkung, countVorlaeufigkeit, sentences, hasFehler, befundeAlsKorrektur } from "../metawerk/lib/guardrails";
+import path from "node:path";
+import { loadSpec, bewegungenFor } from "../metawerk/lib/spec";
 
 const GOOD = fs.readFileSync(path.join(__dirname, "fixtures/metawerk/gute-resonanz.txt"), "utf8");
 const KW = { "relationale-ontologie-asymmetrie": ["Asymmetrie", "Zwischen"] };
@@ -121,5 +123,70 @@ describe("Asymmetrie, Stimme, Destruktion, System", () => {
 describe("Spannungen sichtbar", () => {
   it("deklarierte Spannung ohne Spur im Text ist ein Fehler", () => {
     expect(regeln(GOOD, { "schattenlicht-weltfaltung": ["Schattenlicht", "Kontrast"] })).toContain("spannung-unsichtbar");
+  });
+});
+
+
+const ROSA = "epistemologische-wendung-rosa";
+const rosaBew = bewegungenFor(loadSpec(path.resolve(__dirname, "../..")).spannungen, [ROSA]);
+const rosaCheck = (t: string) => checkProse(t, "resonanz", { [ROSA]: ["Rosa"] }, { bewegungen: rosaBew });
+
+describe("Unverneintes „dialektisch“ ist eine Warnung, kein Fehler", () => {
+  it("meldet „dialektischen Gegenhalt“ als Warnung", () => {
+    const b = checkProse(inject("ihren dialektischen Gegenhalt"), "resonanz", KW);
+    const d = b.filter(x => x.regel === "dialektik");
+    expect(d).toHaveLength(1);
+    expect(d[0].schwere).toBe("warnung");
+    expect(d[0].detail).toMatch(/Aufhebung/);
+    expect(hasFehler(b)).toBe(false);
+  });
+  it("verneint ist erlaubt: „nicht dialektisch“, „ohne dialektische“, „nicht-dialektisch“", () => {
+    for (const s of ["nicht dialektische Bewegung", "ohne dialektische Glättung", "eine nicht-dialektische Offenheit"]) {
+      const b = checkProse(inject(s), "resonanz", KW).filter(x => x.regel === "dialektik");
+      expect(b, s).toEqual([]);
+    }
+  });
+});
+
+describe("Zusammengezogene Wörter", () => {
+  it("erkennt „dasEcho“ als Fehler", () => {
+    const b = checkProse(GOOD.replace("das Zwischen", "dasEcho"), "resonanz", KW);
+    expect(b.filter(x => x.regel === "fugenwort").map(x => x.detail).join(" ")).toMatch(/dasEcho/);
+    expect(hasFehler(b)).toBe(true);
+  });
+  it("lässt Tokens aus dem Begriffsnetz unbeanstandet", () => {
+    const b = checkProse(inject("ein bekanntes dasEcho im Netz"), "resonanz", KW, { fugenAusnahmen: ["dasEcho"] });
+    expect(b.filter(x => x.regel === "fugenwort")).toEqual([]);
+  });
+});
+
+describe("Epistemologische Wendung: Bewegungen hörbar", () => {
+  it("„Rosa“ allein genügt nicht", () => {
+    const b = rosaCheck(inject("im Ausgang von Rosa"));
+    expect(b.filter(x => x.regel === "spannung-bewegung").length).toBe(1);
+    expect(hasFehler(b)).toBe(true);
+  });
+  it("eine typische Bewegung (Resonanzachsen) macht die Wendung hörbar", () => {
+    const b = rosaCheck(inject("neue Resonanzachsen, die so nicht zugänglich waren"));
+    expect(b.filter(x => x.regel === "spannung-bewegung")).toEqual([]);
+  });
+  it("Rosa darf höchstens einmal genannt werden", () => {
+    const b = checkProse(inject("mit Rosa und gegen Rosa"), "resonanz", KW);
+    expect(b.filter(x => x.regel === "rosa-genealogie").length).toBe(1);
+  });
+});
+
+describe("Korrekturlauf nimmt Warnungen mit, lässt sie aber nicht scheitern", () => {
+  it("nur Warnungen erzeugen keinen Korrekturblock (kein Retry)", () => {
+    const w = checkProse(inject("ihren dialektischen Gegenhalt"), "resonanz", KW);
+    expect(hasFehler(w)).toBe(false);
+    expect(befundeAlsKorrektur(w)).toBe("");
+  });
+  it("bei Fehlern stehen Warnungen im Korrekturprompt", () => {
+    const b = checkProse(GOOD.replace("das Zwischen", "dasEcho").replace("und doch zeigt sich", "ihren dialektischen Gegenhalt, und doch zeigt sich"), "resonanz", KW);
+    const k = befundeAlsKorrektur(b);
+    expect(k).toMatch(/fugenwort/);
+    expect(k).toMatch(/Warnungen/);
+    expect(k).toMatch(/dialektik/);
   });
 });

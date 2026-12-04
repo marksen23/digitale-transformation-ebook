@@ -4,7 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { loadSpec, keywordsFor } from "./spec.js";
+import { loadSpec, keywordsFor, bewegungenFor } from "./spec.js";
 import { checkProse, LIMITS, type TextArt } from "./guardrails.js";
 import {
   compareRevision, tensionCoverage, validateBestimmung, validateImpuls, validateResonanz, validateVersionChain,
@@ -32,8 +32,12 @@ export function validateAll(base?: string): Problem[] {
     probs.push(...validateImpuls(r.rec));
     if (path.basename(r.file, ".md") !== r.rec.id) probs.push({ id: r.rec.id, schwere: "fehler", regel: "pfad", detail: `Datei ${rel(r.file)} ≠ id` });
   }
+  const fugen = k.begriffe.flatMap(b => [b.id, b.label, ...b.label.split(/[^A-Za-zÄÖÜäöüß]+/).filter(Boolean)]);
   const proseCheck = (id: string, text: string, art: TextArt, sp: string[], version: number) => {
-    const b = checkProse(text, art, keywordsFor(spec.spannungen, sp));
+    const b = checkProse(text, art, keywordsFor(spec.spannungen, sp), {
+      bewegungen: bewegungenFor(spec.spannungen, sp),
+      fugenAusnahmen: fugen,
+    });
     for (const x of b) probs.push({ id, regel: `form:${x.regel}`, detail: `[${x.prinzip}] ${x.detail}`, schwere: version === spec.formprinzipienVersion ? x.schwere : "warnung" });
   };
   for (const r of recs.resonanzen) {

@@ -1,0 +1,26 @@
+name: Docker-Volume
+
+# Schreibt nach /data, startet den Container neu und prüft die Datei.
+# Nur wenn sich Image oder Compose ändern. Der Render-Deploy bleibt unberührt.
+
+on:
+  pull_request:
+    paths:
+      - "Dockerfile"
+      - "docker-compose.yml"
+      - "docker/**"
+      - "scripts/check-volume-persistence.sh"
+      - ".github/workflows/docker-persist.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  persist:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v5
+      - name: Volume überlebt einen Redeploy
+        run: bash scripts/check-volume-persistence.sh

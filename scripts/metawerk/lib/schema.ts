@@ -69,7 +69,7 @@ export const HERKUNFT_FUER: Record<Art, Herkunft[]> = {
 // ─── Audit ──────────────────────────────────────────────────────────────────
 
 export interface AuditEvent {
-  event: "created" | "status-changed";
+  event: "created" | "status-changed" | "korrektur";
   ts: string;
   actor: string;
   content_hash?: string;
@@ -265,9 +265,16 @@ function checkAudit(out: Problem[], id: string, status: Status, hash: string, tr
   if (!Array.isArray(trail) || trail.length === 0) { prob(out, id, "audit", "audit_trail fehlt"); return; }
   const first = trail[0];
   if (first.event !== "created") prob(out, id, "audit", "erstes Audit-Event ist nicht „created“");
-  if (first.content_hash !== hash) prob(out, id, "audit", `created.content_hash ${first.content_hash} ≠ content_hash ${hash}`);
   let cur: Status = "raw";
+  let curHash = first.content_hash;
   for (const ev of trail.slice(1)) {
+    if (ev.event === "korrektur") {
+      if (!ev.actor) prob(out, id, "audit", "korrektur braucht einen actor");
+      if (!ev.content_hash) prob(out, id, "audit", "korrektur braucht den neuen content_hash");
+      if (!ev.notiz) prob(out, id, "audit", "korrektur braucht eine notiz");
+      curHash = ev.content_hash;
+      continue;
+    }
     if (ev.event !== "status-changed") { prob(out, id, "audit", `unbekanntes Audit-Event ${ev.event}`); continue; }
     if (ev.from !== cur) prob(out, id, "audit", `status-changed.from ${ev.from} ≠ vorheriger Status ${cur}`);
     if (!ev.to || !canTransition(cur, ev.to)) prob(out, id, "status-gate", `Übergang ${cur} → ${ev.to} ist nicht erlaubt`);
@@ -275,6 +282,7 @@ function checkAudit(out: Problem[], id: string, status: Status, hash: string, tr
     cur = (ev.to ?? cur) as Status;
   }
   if (cur !== status) prob(out, id, "audit", `status ${status} ≠ letzter Audit-Status ${cur}`);
+  if (curHash !== hash) prob(out, id, "audit", `content_hash ${hash} ≠ letzter Audit-Hash ${curHash}`);
 }
 
 function checkCommon(out: Problem[], r: ResonanzRecord | BestimmungRecord, art: Art, spec: SpannungenSpec, ctx: AnkerKontext, maxAnker: number): void {

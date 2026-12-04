@@ -103,17 +103,17 @@ liegt in `scripts/metawerk/lib/guardrails.ts` (Text) und
 
 | Festlegung | Prompt | Maschinelle Prüfung | Datenfeld | Menschlich |
 |---|---|---|---|---|
-| 1 Gefaltete Prosa | Schreibregeln: Nebensätze, Einschübe, kein Merksatz | Ø Wörter/Satz ≥ 22 (Bestimmung 24), höchstens 15 % (12 %) Sätze unter 10 Wörtern, kein Einzelsatz-Absatz unter 18 Wörtern, 2–6 (3–8) Absätze, 1200–4800 (1800–6500) Zeichen | — | Ob sich der Satz wirklich faltet und wieder öffnet |
+| 1 Gefaltete Prosa | Schreibregeln: Nebensätze, Einschübe, kein Merksatz | Ø Wörter/Satz ≥ 22 (Bestimmung 24), höchstens 15 % (12 %) Sätze unter 10 Wörtern, kein Einzelsatz-Absatz unter 18 Wörtern; zusammengezogene Wörter („dasEcho“) verboten, 2–6 (3–8) Absätze, 1200–4800 (1800–6500) Zeichen | — | Ob sich der Satz wirklich faltet und wieder öffnet |
 | 2 Sichtbare Vorläufigkeit | „hier zeigt sich“, „bleibt offen“, „was sich entzieht“ | mindestens 2 (3) Vorläufigkeitsmarker; Gewissheitsfloskeln („zweifellos“, „offensichtlich“) verboten | `offene_fragen` nur als Metadaten | Offenheit lebt in der Prosa |
-| 3 Bewegung ohne Aufhebung | keine Synthese, keine Vollendung | „Synthese“, „aufgehoben“, „Aufhebung“, „Vollendung“ verboten (außer verneint: „ohne Aufhebung“); letzter Absatz ohne Schlussgeste („So …“, „Damit …“) und mit Öffnung | Status ohne Endzustand | — |
-| 4 Sparsame Genealogie | Anker nur als Spannungsmoment | kein „wie X zeigt“, „vgl.“, „siehe“, Abschnitts-/Teil-/Seitenverweis, keine Kennungen im Text; höchstens 3 (4) Namen der Tradition; höchstens 6 (8) Anker; nur Anker aus der erlaubten Liste | `anker` | — |
+| 3 Bewegung ohne Aufhebung | keine Synthese, keine Vollendung | „Synthese“, „aufgehoben“, „Aufhebung“, „Vollendung“ verboten (außer verneint: „ohne Aufhebung“); unverneintes „dialektisch/Dialektik“ nur Warnung (Hinweis auf Aufhebung); letzter Absatz ohne Schlussgeste („So …“, „Damit …“), außer er öffnet selbst | Status ohne Endzustand | — |
+| 4 Sparsame Genealogie | Anker nur als Spannungsmoment | kein „wie X zeigt“, „vgl.“, „siehe“, Abschnitts-/Teil-/Seitenverweis, keine Kennungen im Text; höchstens 3 (4) Namen der Tradition; Rosa höchstens einmal; höchstens 6 (8) Anker; nur Anker aus der erlaubten Liste | `anker` | — |
 | 5 Begrenzte Herkunftsmarkierung | Herkunft nur in der Vorbemerkung | im Fließtext verboten: „KI“, „künstliche Intelligenz“, „Modell“, „Sprachmodell“, „Gemini“, „Claude“, „LLM“, „Prompt“, „generiert“, „Verfahren“; Vorbemerkung Pflicht, ≤ 320 Zeichen, benennt die maschinelle Herkunft | `vorbemerkung` (eigener Abschnitt), `herkunft`, `model` | — |
 | 6 Verzicht auf Schließungsformen | keine Listen, Merksätze, Fazit | keine Listenzeilen, Überschriften, Fett-Etiketten, Zählwörter („Erstens“); „Fazit“, „Kernaussage“, „Merke“, „zusammenfassend“, „letztlich“, „somit ist“ u. a. verboten | — | — |
 | Nie vollendet | „Das Metawerk ist nie vollendet“ | Status nur `raw/geprueft/aufgenommen/verworfen`; „final“ u. ä. abgewiesen; `vorlaeufig: true` Pflicht | `status`, `vorlaeufig` | `aufgenommen` bleibt vorläufig, neue Fassungen jederzeit |
 | Humaner Input bleibt human | Impuls in `<USER_INPUT>` gerahmt | Impuls-Hash; Resonanz trägt den Impuls wörtlich; Impuls-Dateien dürfen sich nie ändern (`validate --base`) | `herkunft: human-impuls`, `eingereicht_von`, `ausgewaehlt_von`, `quelle` | Wer den Impuls gab |
 | Human Made vs. Meta-Verarbeitung | in beiden Prompts benannt | `herkunft` passt zur Art (Resonanz → `human-made-resonanz`, Bestimmung → `meta-verarbeitung`) | `herkunft` | — |
 | Kopplung über das Begriffsnetz | erlaubte Begriffe im Prompt | mindestens ein `begriff:`- und ein `werk:`-Anker, jeder Anker muss auflösen (Begriffsnetz `conceptGraph.ts`, `werk-chunks.json`, Korpus-Index) | `anker` | — |
-| Fünf bestimmende Spannungen | Register im System-Prompt; Werkfortschreibung mit Fokus-Spannung | mindestens eine Spannung; jede deklarierte Spannung ist im Text sichtbar (Schlüsselwörter) **und** über ihre Begriffe/Werkstellen angebunden; `status`/`validate` melden, welche noch von keiner Bestimmung abgedeckt ist; die Fortschreibung wählt ohne Angabe die am wenigsten abgedeckte | `spannungen` | Ob die Spannung bewegt oder nur genannt wird |
+| Fünf bestimmende Spannungen | Register im System-Prompt; Werkfortschreibung mit Fokus-Spannung | mindestens eine Spannung; jede deklarierte Spannung ist im Text sichtbar (Schlüsselwörter bzw. bei der epistemologischen Wendung mindestens eine der vier Bewegungen) **und** über ihre Begriffe/Werkstellen angebunden; `status`/`validate` melden, welche noch von keiner Bestimmung abgedeckt ist; die Fortschreibung wählt ohne Angabe die am wenigsten abgedeckte | `spannungen` | Ob die Spannung bewegt oder nur genannt wird |
 | Asymmetrie (Mensch erlebt, Maschine prozessiert) | Schreibregel | der Maschine kein Erleben/Fühlen/Wollen/Verstehen/Absicht (außer nah verneint: „versteht nicht“) | — | — |
 | Keine Destruktion, keine Systemarchitektur, keine Autorenstimme | Begründung über Kant, Hegel, Heidegger, Nietzsche | „widerlegt“, „Destruktion“, „Architektonik“, „Lehrsatz“, „ich behaupte“, „meines Erachtens“, Autorname verboten | — | — |
 | Versionierung und Offenheit | Vorgängerregel: fortschreiben, nicht ersetzen | Versionskette lückenlos, `vorgaenger` korrekt, bestehende Fassungen und `audit_trail` unveränderlich (`validate --base`), Fortschreibung nur von geprüfter Vorfassung | `version`, `vorgaenger`, `content_hash`, `audit_trail` | Prüfung jeder Fassung |
@@ -190,7 +190,16 @@ echten Bestand.
   alle Spannungsanker erlaubt, fehlende Pflichtanker werden ergänzt).
   Die Entwürfe des ersten Laufs liegen nicht im Repo; künftige Fehlschläge
   sichern `tmp/metawerk/` als Workflow-Artefakt. Mehrere Läufe dürfen sich
-  nicht mehr gegenseitig in der Warteschlange abbrechen.
+  nicht mehr gegenseitig in der Warteschlange abbrechen. Der zweite Lauf
+  (nach #127) hat drei Resonanzen und eine Bestimmung als `raw` erzeugt
+  (#128–#131). Daraus folgen zwei weitere Schutzwälle: unverneintes
+  „dialektisch*“ als Warnung (etwa „dialektischen Gegenhalt“ in #130) und
+  ein Fehler für zusammengezogene Wörter („dasEcho“ in #128). Die
+  epistemologische Wendung gegenüber Rosa muss als eine ihrer vier
+  Bewegungen hörbar sein, nicht nur durch den Namen; Rosa höchstens einmal.
+  Die vier Entwürfe selbst bleiben unverändert; die neuen Prüfungen gelten
+  für künftige Läufe. Warnungen allein lehnen einen Entwurf nicht ab, stehen
+  aber im Korrekturprompt, wenn ein Fehler einen erneuten Versuch auslöst.
 - Das Verbot von „KI“ und „Modell“ im Fließtext ist streng: Es zwingt, über
   die Maschine als Gegenüber zu sprechen. Wenn das zu eng ist, ist das eine
   Entscheidung für eine neue Fassung der Formprinzipien.

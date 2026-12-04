@@ -1,0 +1,70 @@
+name: Image
+
+# Baut das Produktions-Image auf GitHub (linux/amd64) und schiebt es nach GHCR.
+# Der ASUS (2 Kerne, WSL mit 6 GB) zieht es nur. Kein Build in Coolify.
+# Läuft bei jedem Push auf main und von Hand. Nicht bei Pull Requests.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v5
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069  # v4.4.1
+
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550  # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Kurz-SHA
+        id: sha
+        run: echo "short=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+      - name: Image bauen und nach GHCR schieben
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
+        with:
+          context: .
+          file: Dockerfile
+          platforms: linux/amd64
+          push: true
+          provenance: false
+          tags: |
+            ghcr.io/marksen23/digitale-transformation-ebook:latest
+            ghcr.io/marksen23/digitale-transformation-ebook:sha-${{ steps.sha.outputs.short }}
+          # Repository-Variablen. Leer, wenn sie nicht gesetzt sind.
+          build-args: |
+            VITE_ANALYTICS_ENDPOINT=${{ vars.VITE_ANALYTICS_ENDPOINT }}
+            VITE_ANALYTICS_WEBSITE_ID=${{ vars.VITE_ANALYTICS_WEBSITE_ID }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      # Erst erreichbar, wenn der Cloudflare-Tunnel steht. Fehlen die
+      # Secrets, passiert nichts. Ein unerreichbarer ASUS färbt den Lauf
+      # nicht rot: das Image liegt dann trotzdem auf GHCR.
+      - name: Coolify anstoßen
+        env:
+          COOLIFY_WEBHOOK_URL: ${{ secrets.COOLIFY_WEBHOOK_URL }}
+          COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${COOLIFY_WEBHOOK_URL}" ] || [ -z "${COOLIFY_TOKEN}" ]; then
+            echo "Coolify-Webhook nicht gesetzt, übersprungen."
+            exit 0
+          fi
+          if ! curl -fsS --max-time 20 \
+            -H "Authorization: Bearer ${COOLIFY_TOKEN}" \
+            "${COOLIFY_WEBHOOK_URL}"; then
+            echo "::warning::Coolify nicht erreicht. Image liegt auf GHCR. In Coolify von Hand neu starten, sobald der Tunnel steht."
+          fi

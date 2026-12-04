@@ -56,30 +56,197 @@ docker run --rm -p 127.0.0.1:3000:3000 \
 
 ---
 
-## Coolify
+## Coolify auf dem ASUS
 
-1. Neues Projekt → **Resource** → **Private Repository (with GitHub App)** oder
-   das öffentliche Repo. Branch `main`.
-2. Build Pack **Dockerfile**. Dockerfile-Pfad: `/Dockerfile`. Port **3000**.
-   Alternativ Build Pack **Docker Compose** und `docker-compose.yml`.
-3. Domain setzen (eigene Domain oder die Coolify-Subdomain). TLS lässt Coolify
-   über den Proxy ausstellen. Den Container nicht zusätzlich auf `0.0.0.0`
-   veröffentlichen, wenn der Proxy ihn schon über das Docker-Netz erreicht.
-4. Umgebungsvariablen in der Coolify-UI eintragen (Tabellen unten).
-   Variablen, die mit `VITE_` beginnen, als **Build-Variable** markieren
-   (Coolify übergibt sie als `--build-arg`, das Dockerfile deklariert sie als
-   `ARG`). `SITE_URL` und die API-Keys sind Laufzeitvariablen; ein Neustart
-   reicht, ein Rebuild nicht — außer du änderst `VITE_SITE_URL`.
-5. Healthcheck: Pfad `/api/health`, Port `3000`. Das Image bringt denselben
-   Check als `HEALTHCHECK` mit (Node-`fetch`, kein curl im Slim-Image).
-   Der Endpunkt bleibt HTTP 200, auch wenn Gemini fehlt oder degradiert.
-   Mit gesetztem Key dauert der Check einen Embedding-Probe; Timeout im Image
-   ist 10 Sekunden, `start_period` 25 Sekunden.
-6. Deploy. Der erste Build zieht das Node-Image und installiert das Lockfile.
-   Danach reicht ein Redeploy bei Code-Änderungen. Korpus-JSONs, die die
-   GitHub-Action nach `client/public/` schreibt, liest der laufende Server
-   live von GitHub-Raw (wie auf Render) und fällt auf die ins Image kopierte
-   Fassung zurück.
+Coolify läuft schon auf dem Rechner (Intel i7-7500U, 2 Kerne, 16 GB, WSL
+bekommt davon etwa 6 GB), Oberfläche `http://localhost:8080`, unter WSL oder
+unter Windows. **Der Rechner baut das Image nicht.** Ein Build hat dort den
+Speicher aufgebraucht. GitHub Actions baut bei jedem Push auf `main`
+`linux/amd64` und schiebt es nach GHCR:
+
+- `ghcr.io/marksen23/digitale-transformation-ebook:latest`
+- `ghcr.io/marksen23/digitale-transformation-ebook:sha-<kurz>` (sieben Zeichen)
+
+Coolify zieht nur `:latest` und startet es. Compose-Datei dafür:
+`/docker-compose.coolify.yml`. `docker-compose.yml` bleibt der lokale Build.
+Der Container bekommt höchstens 1 GB RAM. `restart: unless-stopped` holt den
+Prozess nach einem Neustart des Laptops wieder hoch.
+
+Die privaten Dateien (Newsletter, Werkstatt, Duelle, Vorschläge, Aufrufe)
+liegen auf dem benannten Volume `ebook-data`, eingehängt bei `/data`, mit
+`DATA_DIR=/data`. Ein Redeploy löscht den Container, nicht dieses Volume.
+Das Einstiegsskript gibt `/data` an UID 1001, weil Docker den Mount als root
+anlegt und der Server nicht als root läuft.
+
+`render.yaml` bleibt. Render ist der Fallback, bis die Domain vom Tunnel
+antwortet. Nichts an Render löschen, um hier zu deployen.
+
+### 1. Repo in Coolify
+
+1. `http://localhost:8080` öffnen.
+2. Neues Projekt → **+ New** → **Resource** → **Public Repository**
+   (oder Private, wenn die GitHub-App schon hängt).
+3. Repository `https://github.com/marksen23/digitale-transformation-ebook`,
+   Branch `main`.
+4. Build Pack **Docker Compose**. Compose-Datei: **`/docker-compose.coolify.yml`**.
+   Nicht `/docker-compose.yml` und nicht das Dockerfile: beides würde auf dem
+   ASUS bauen. Die Datei setzt `image:` auf
+   `ghcr.io/marksen23/digitale-transformation-ebook:latest` und hängt Volume,
+   `DATA_DIR`, Healthcheck, Neustart und das 1-GB-Limit daran.
+   Port des Dienstes: **3000**. Coolify spricht den Container im Docker-Netz
+   an. `HOST_BIND` nicht auf `0.0.0.0` stellen.
+5. Das GHCR-Paket einmal auf **public** stellen
+   (GitHub → Packages → `digitale-transformation-ebook` → Package settings →
+   Change visibility → Public). Sonst kann Coolify es nicht ziehen, es sei
+   denn, unter Coolify ein Registry-Credential für `ghcr.io` liegt
+   (Benutzer, Token mit `read:packages`).
+
+### 2. Domain in Coolify
+
+Beim Dienst die Domain `https://digitale-transformation-ebook.de` eintragen
+(und `www`, wenn sie mitlaufen soll). Das ist der Name, den der Coolify-Proxy
+erwartet. Die Oberfläche auf Port 8080 ist nicht die öffentliche Adresse.
+
+Healthcheck, falls Coolify einen eigenen verlangt: Pfad `/api/health`, Port
+`3000`. Das Image prüft denselben Pfad (Node-`fetch`, kein curl). HTTP 200
+auch ohne Gemini-Key (`status: "degraded"`). Mit Key dauert der Check einen
+Embedding-Probe. Timeout 10 Sekunden, `start_period` 25 Sekunden.
+
+### 3. Umgebungsvariablen
+
+Dieselbe Tabelle wie im README, Abschnitt „Umgebungsvariablen“. In Coolify
+nur Laufzeitwerte. `VITE_ANALYTICS_*` brennt der Image-Workflow aus
+Repository-Variablen ein, nicht Coolify. Ein leerer Wert überschreibt den
+Default im Code.
+Was man nicht setzt, lässt man weg, statt ein leeres Feld zu speichern.
+
+Zur Laufzeit setzen:
+
+| Variable | Wert |
+|----------|------|
+| `DATA_DIR` | `/data` (steht schon im Compose; in der UI denselben Wert, damit nichts ihn leert) |
+| `SITE_URL` | `https://digitale-transformation-ebook.de` |
+| `CANONICAL_REDIRECT` | `0`, bis die Domain vom Tunnel antwortet. Danach auf **Render** auf `1`, damit `*.onrender.com` auf die Domain geht. Auf dem ASUS bleibt es `0`. |
+| `ADMIN_TOKEN` | dasselbe Geheimnis wie das GitHub-Actions-Secret |
+| `GITHUB_TOKEN` | PAT, Scope `repo`, wenn der Korpus von hier geschrieben werden soll |
+| `GEMINI_API_KEY` | AI Studio |
+| `GEMINI_API_KEY_FALLBACK` | optional, zweiter Key, dasselbe Embedding-Modell |
+| `ANTHROPIC_API_KEY` | Notnagel für ask, enkidu, analyse, dialog |
+| `VITE_ANALYTICS_ENDPOINT` | nur mit Umami, **auch zur Laufzeit** (Content-Security-Policy) |
+
+Ins Image gebrannt, nicht in Coolify. `VITE_SITE_URL` hat im Dockerfile
+schon den Default `https://digitale-transformation-ebook.de`. Die beiden
+Umami-Werte sind Repository-Variablen der Action; ungesetzt bleiben sie leer
+und es entsteht kein Script:
+
+| Variable | Wo |
+|----------|----|
+| `VITE_ANALYTICS_ENDPOINT` | GitHub → Actions → Variables. Nur zusammen mit der ID. |
+| `VITE_ANALYTICS_WEBSITE_ID` | dieselbe Stelle. Keine ID steht im Repo. |
+
+Optional, Defaults aus dem README reichen: `AI_DAILY_BUDGET_REQUESTS`,
+`AI_DAILY_TOKEN_BUDGET`, `AI_KILL_SWITCH` (`0`), `VITAL_CLAUDE_FALLBACK`,
+`GEMINI_EMBED_MODEL`, `GEMINI_USER_MODEL`, `GEMINI_TEXT_MODEL`. Newsletter
+(`NEWSLETTER_PROVIDER` und der Rest) bleibt leer, bis Brevo steht. Ohne
+diese Keys startet die Seite, KI und Live-Append bleiben aus.
+
+### 4. Deploy
+
+Coolify startet, es baut nicht. Der erste Start zieht
+`ghcr.io/marksen23/digitale-transformation-ebook:latest`. Danach liegt ein
+neues Image nach jedem Push auf `main` auf GHCR. Coolify merkt das nicht von
+selbst. Zwei Wege:
+
+- In Coolify am Dienst **Redeploy** (von Hand).
+- Webhook: am Dienst die Deploy-Webhook-URL kopieren. Im Repo zwei Secrets
+  setzen, beide oder keins: `COOLIFY_WEBHOOK_URL` und `COOLIFY_TOKEN`.
+  Der Image-Workflow ruft die URL mit `Authorization: Bearer` auf, wenn
+  beide da sind, und überspringt den Schritt sonst. Solange der Tunnel
+  nicht steht, erreicht GitHub den ASUS nicht. Der Lauf bleibt trotzdem
+  grün und schreibt eine Warnung. Dann in Coolify von Hand neu starten.
+
+Der Korpus kommt weiter live von GitHub-Raw, die Kopie im Image ist der
+Fallback. Prüfen: `https://digitale-transformation-ebook.de/api/health`,
+sobald der Tunnel steht. Vorher nur über den Coolify-Proxy im LAN, nicht
+über eine offene Router-Freigabe.
+
+### 5. Rechner öffentlich, ohne Ports zu öffnen
+
+Am Router nichts weiterleiten. Der kostenlose Cloudflare Tunnel reicht.
+
+1. Domain bei Cloudflare anlegen (Nameserver auf Cloudflare). Das ist der
+   Schritt, der `digitale-transformation-ebook.de` auf diesen Rechner zeigt.
+   Vorher keine `CANONICAL_REDIRECT=1` auf Render.
+2. In WSL: `cloudflared` installieren
+   (`https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/`).
+3. `cloudflared tunnel login`, dann `cloudflared tunnel create ebook`.
+4. DNS-Route, kein A-Record auf die Wohnungs-IP:
+   `cloudflared tunnel route dns ebook digitale-transformation-ebook.de`.
+   `www` genauso, oder in Cloudflare ein CNAME auf dieselbe Tunnel-ID.
+5. Konfiguration (`~/.cloudflared/config.yml`), Ziel ist der **Coolify-Proxy
+   auf Port 80**, nicht die Oberfläche auf 8080:
+
+   ```yaml
+   tunnel: ebook
+   ingress:
+     - hostname: digitale-transformation-ebook.de
+       service: http://127.0.0.1:80
+     - hostname: www.digitale-transformation-ebook.de
+       service: http://127.0.0.1:80
+     - service: http_status:404
+   ```
+
+   Lauscht der Proxy auf einem anderen Port, diesen nehmen (Coolify →
+   Proxy). `cloudflared tunnel run ebook`, und als Dienst einrichten, damit
+   er nach dem Aufwachen des Laptops wieder läuft.
+6. SSL: in Cloudflare **SSL/TLS → Full** (nicht Flexible). Der Tunnel ist
+   die Verschlüsselung bis zum Rechner. Port 443 am Router bleibt zu.
+   Full (strict) erst, wenn der Coolify-Proxy ein Zertifikat hat, dem
+   Cloudflare vertraut (Origin Certificate). Für den Anfang reicht Full.
+7. In Coolify die Domain aus Schritt 2 muss exakt
+   `digitale-transformation-ebook.de` sein, sonst antwortet der Proxy mit
+   der falschen Site.
+
+### 6. Bestehende Daten von Render holen
+
+Der Korpus liegt im Git. Den muss man nicht kopieren. Was nur auf der
+Render-Platte liegt, sind die fünf privaten Dateien. Ohne Persistent Disk
+auf Render sind sie nach dem letzten Redeploy schon weg. Dann gibt es hier
+nichts zu übertragen.
+
+Wenn eine Disk hängt: Render-Shell, Verzeichnis aus `DATA_DIR` oder sonst
+`data/` neben dem Start:
+
+```text
+newsletter/subscribers.json
+werkstatt/sessions.json
+duelle/votes.json
+vorschlaege/proposals.json
+views/erkenntnisse.json
+```
+
+Als tar herunterladen und auf dem ASUS, nachdem der Container läuft:
+
+```bash
+docker compose exec -T -u 1001 app sh -c 'tar -x -C /data' < render-data.tar
+```
+
+Die Dateien müssen UID 1001 gehören. Ein tar, das man als dieser User
+auspackt, tut das. Nicht beide Seiten mit demselben `GITHUB_TOKEN`
+gleichzeitig schreiben lassen, solange Render noch der öffentliche Dienst
+ist. Erst den Tunnel prüfen, dann Render als Fallback behalten und die
+Schreibzugriffe dort abschalten (`GITHUB_TOKEN` auf Render leeren), wenn
+nur noch der ASUS schreiben soll.
+
+Ob das Volume einen Redeploy überlebt, prüft lokal und in GitHub Actions:
+
+```bash
+bash scripts/check-volume-persistence.sh
+```
+
+Der Lauf baut das Image, schreibt `/data/probe/keep.txt`, startet neu,
+erzeugt den Container neu und liest die Datei. Das Volume heißt dabei nicht
+`ebook-data`, der Test räumt es ab.
 
 ### Raspberry Pi 400
 
@@ -226,3 +393,4 @@ Server nicht.
   React-Packages bleiben in der Build-Stage.
 
 Der Prozess läuft als User `appuser` (UID 1001), nicht als root.
+`/data` liegt nicht im Image. Compose hängt das Volume `ebook-data` dort ein.
