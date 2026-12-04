@@ -1,18 +1,33 @@
 {
-  "generatedAt": "2026-12-04T16:04:38.625Z",
-  "count": 513,
+  "generatedAt": "2026-12-04T16:07:50.413Z",
+  "count": 514,
   "thresholds": {
     "ANSWER_SIM": 0.72
   },
   "stats": {
-    "total": 513,
+    "total": 514,
     "answered": 462,
-    "open": 28,
+    "open": 29,
     "followUp": 49,
     "followUpOpen": 23,
-    "embedded": 4
+    "embedded": 1
   },
   "questions": [
+    {
+      "sourceId": "MASTER-280F1380",
+      "question": "Wie können Institutionen und Menschen die Zumutungen der totalen Verfügbarkeit so unterbrechen, dass jene unverfügbare Zeit verteidigt wird, ohne die der Resonanzimperativ im stummen Rauschen der Beschleunigung ungehört verhallt?",
+      "endpoint": "analyse",
+      "anchor": "analyse:entfremdung+resonanzimperativ",
+      "nodeIds": [
+        "entfremdung",
+        "resonanzimperativ"
+      ],
+      "ts": "2026-12-04T16:07:45.013Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
     {
       "sourceId": "MX96AFVV-2EC176FB",
       "question": "Worauf wartest du, wenn du nach einem echten Gegenüber verlangst – auf einen Riss im System oder auf die Bestätigung, dass du so klug fragst, wie du vermutest?",
@@ -142,6 +157,10 @@
           "score": 0.741
         },
         {
+          "id": "MASTER-280F1380",
+          "score": 0.732
+        },
+        {
           "id": "MX967I71-57685838",
           "score": 0.728
         }
@@ -265,8 +284,8 @@
           "score": 0.759
         },
         {
-          "id": "MX967I71-57685838",
-          "score": 0.747
+          "id": "MASTER-280F1380",
+          "score": 0.756
         }
       ],
       "answered": true,
@@ -583,7 +602,7 @@
           "score": 0.742
         },
         {
-          "id": "MASTER-66481FCB",
+          "id": "MASTER-280F1380",
           "score": 0.734
         }
       ],
@@ -813,8 +832,8 @@
           "score": 0.767
         },
         {
-          "id": "MX967I71-57685838",
-          "score": 0.749
+          "id": "MASTER-280F1380",
+          "score": 0.751
         }
       ],
       "answered": true,
@@ -7035,12 +7054,12 @@
           "score": 0.923
         },
         {
-          "id": "MX968HRC-F28FDFF8",
-          "score": 0.843
+          "id": "MASTER-280F1380",
+          "score": 0.848
         },
         {
-          "id": "MX964NW2-A971F636",
-          "score": 0.828
+          "id": "MX968HRC-F28FDFF8",
+          "score": 0.843
         }
       ],
       "answered": true,
@@ -8829,8 +8848,8 @@
           "score": 0.803
         },
         {
-          "id": "MWCB3438-AD4663CF",
-          "score": 0.792
+          "id": "MASTER-280F1380",
+          "score": 0.8
         }
       ],
       "answered": true,
@@ -8854,8 +8873,8 @@
           "score": 0.829
         },
         {
-          "id": "MX968HRC-F28FDFF8",
-          "score": 0.798
+          "id": "MASTER-280F1380",
+          "score": 0.82
         }
       ],
       "answered": true,

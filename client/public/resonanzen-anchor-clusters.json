@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T16:04:38.839Z",
+  "generatedAt": "2026-12-04T16:07:50.575Z",
   "clusters": [
     {
       "anchor": "dialog:freier",
@@ -264,8 +264,8 @@
         "MWP85762-03FEE922"
       ],
       "lastVariantTs": "2026-12-04T16:01:36.744Z",
-      "masterId": null,
-      "masterTs": null,
+      "masterId": "MASTER-280F1380",
+      "masterTs": "2026-12-04T16:07:45.013Z",
       "masterStale": false
     },
     {
@@ -656,7 +656,7 @@
   "stats": {
     "totalAnchors": 320,
     "withMultipleVariants": 49,
-    "withMaster": 48,
+    "withMaster": 49,
     "staleMasters": 2
   }
 }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T16:04:36.900Z",
+  "generatedAt": "2026-12-04T16:07:49.293Z",
   "perNode": {
     "resonanzvernunft": {
       "count": 45,
@@ -303,9 +303,9 @@
       }
     },
     "entfremdung": {
-      "count": 15,
+      "count": 16,
       "endpoints": {
-        "analyse": 9,
+        "analyse": 10,
         "dialog": 4,
         "path-analyse": 2
       }
@@ -335,9 +335,9 @@
       }
     },
     "resonanzimperativ": {
-      "count": 16,
+      "count": 17,
       "endpoints": {
-        "analyse": 8,
+        "analyse": 9,
         "path-analyse": 4,
         "dialog": 4
       }

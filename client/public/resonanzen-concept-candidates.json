@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T16:04:36.957Z",
+  "generatedAt": "2026-12-04T16:07:49.338Z",
   "thresholds": {
     "DISTINCT_MIN": 0.1,
     "EVIDENCE_MIN": 3,
@@ -85,41 +85,41 @@
       ]
     },
     {
-      "suggestedLabel": "freiheit",
+      "suggestedLabel": "verantwortung",
       "keywords": [
         {
-          "word": "freiheit",
-          "count": 3
-        },
-        {
-          "word": "neuen",
+          "word": "verantwortung",
           "count": 1
         },
         {
-          "word": "verantwortlichkeiten",
+          "word": "beherrschung",
           "count": 1
         },
         {
-          "word": "erwachsen",
+          "word": "bindung",
           "count": 1
         },
         {
-          "word": "perfektion",
+          "word": "erwächst",
           "count": 1
         },
         {
-          "word": "strebt",
+          "word": "ethischen",
+          "count": 1
+        },
+        {
+          "word": "implikationen",
           "count": 1
         }
       ],
       "evidence": 3,
-      "distinctness": 0.263,
-      "nearestConcept": "freiheit",
-      "nearestSim": 0.737,
+      "distinctness": 0.257,
+      "nearestConcept": "antwort",
+      "nearestSim": 0.743,
       "sampleEntryIds": [
+        "MQ5X6P2M-52F9B16D",
         "MQ5X56G4-537343C8",
-        "MQ5X3C75-D543C13F",
-        "MQ5X1ZYV-9D7A29CC"
+        "MON646UY-E4326634"
       ]
     },
     {
@@ -161,6 +161,44 @@
       ]
     },
     {
+      "suggestedLabel": "freiheit",
+      "keywords": [
+        {
+          "word": "freiheit",
+          "count": 2
+        },
+        {
+          "word": "verändert",
+          "count": 1
+        },
+        {
+          "word": "unvollkommene",
+          "count": 1
+        },
+        {
+          "word": "umarmt",
+          "count": 1
+        },
+        {
+          "word": "unsere",
+          "count": 1
+        },
+        {
+          "word": "vorstellung",
+          "count": 1
+        }
+      ],
+      "evidence": 3,
+      "distinctness": 0.238,
+      "nearestConcept": "werden",
+      "nearestSim": 0.762,
+      "sampleEntryIds": [
+        "MQ5X3C75-D543C13F",
+        "MQ5X1ZYV-9D7A29CC",
+        "MQ5WZZPN-8051E5FF"
+      ]
+    },
+    {
       "suggestedLabel": "erkenntnis",
       "keywords": [
         {
@@ -172,26 +210,26 @@
           "count": 4
         },
         {
+          "word": "optimierung",
+          "count": 3
+        },
+        {
           "word": "grenze",
           "count": 3
         },
         {
-          "word": "entsteht",
-          "count": 2
+          "word": "mensch",
+          "count": 3
         },
         {
-          "word": "delegiert",
-          "count": 2
-        },
-        {
-          "word": "wäre",
-          "count": 2
+          "word": "erst",
+          "count": 3
         }
       ],
-      "evidence": 5,
-      "distinctness": 0.244,
+      "evidence": 7,
+      "distinctness": 0.227,
       "nearestConcept": "dazwischenintelligenz",
-      "nearestSim": 0.756,
+      "nearestSim": 0.773,
       "sampleEntryIds": [
         "MTDCKR2Q-05DCEB69",
         "MPUTYL5L-4C0B344F",
@@ -201,16 +239,48 @@
       ]
     },
     {
-      "suggestedLabel": "maschine",
+      "suggestedLabel": "können",
       "keywords": [
         {
-          "word": "maschine",
+          "word": "können",
+          "count": 5
+        },
+        {
+          "word": "logos",
+          "count": 4
+        },
+        {
+          "word": "denken",
+          "count": 4
+        },
+        {
+          "word": "begrenzt",
+          "count": 4
+        },
+        {
+          "word": "bloßen",
           "count": 3
         },
         {
-          "word": "bedeutet",
-          "count": 3
-        },
+          "word": "resonanz",
+          "count": 2
+        }
+      ],
+      "evidence": 6,
+      "distinctness": 0.226,
+      "nearestConcept": "antwort",
+      "nearestSim": 0.774,
+      "sampleEntryIds": [
+        "MV9NMWL2-5669B857",
+        "MTNB77VP-6A85F255",
+        "MTNB6SUG-2922AE66",
+        "MQ5XNFSV-CD34905C",
+        "MPMKE3CC-4E75CE39"
+      ]
+    },
+    {
+      "suggestedLabel": "neue",
+      "keywords": [
         {
           "word": "neue",
           "count": 2
@@ -220,115 +290,78 @@
           "count": 2
         },
         {
-          "word": "digitalen",
+          "word": "maschine",
           "count": 2
         },
         {
-          "word": "resonanten",
-          "count": 2
+          "word": "vereinzelung",
+          "count": 1
+        },
+        {
+          "word": "überwinden",
+          "count": 1
+        },
+        {
+          "word": "digitale",
+          "count": 1
         }
       ],
-      "evidence": 6,
-      "distinctness": 0.223,
-      "nearestConcept": "resonanzvernunft",
-      "nearestSim": 0.777,
+      "evidence": 4,
+      "distinctness": 0.22,
+      "nearestConcept": "sein",
+      "nearestSim": 0.78,
       "sampleEntryIds": [
         "MQ5XLW2D-D3E90BBC",
         "MQ5XK9H2-8A6837CC",
         "MQ5XFLFO-F0DBB89E",
-        "MQ5XE42V-D185B8D7",
-        "MQ5JL9TM-83E39C42"
+        "MOPEYJKU-C4711B5F"
       ]
     },
     {
-      "suggestedLabel": "alle",
+      "suggestedLabel": "maschine",
       "keywords": [
         {
-          "word": "alle",
+          "word": "maschine",
+          "count": 5
+        },
+        {
+          "word": "bedeutet",
           "count": 3
         },
         {
-          "word": "mich",
+          "word": "zeitalter",
           "count": 2
         },
         {
-          "word": "verhalten",
+          "word": "antworten",
           "count": 2
         },
         {
-          "word": "perfekten",
+          "word": "resonanz",
           "count": 2
         },
         {
-          "word": "vorwerfen",
+          "word": "system",
           "count": 2
-        },
-        {
-          "word": "eigentlich",
-          "count": 1
         }
       ],
-      "evidence": 3,
-      "distinctness": 0.223,
-      "nearestConcept": "resonanzvernunft",
-      "nearestSim": 0.777,
+      "evidence": 10,
+      "distinctness": 0.21,
+      "nearestConcept": "antwort",
+      "nearestSim": 0.79,
       "sampleEntryIds": [
-        "MOHDLJ25-7A6B620C",
-        "MOHDAOFD-2C20D4F5",
-        "MOHCSO2P-2D88785B"
+        "MQ67R74M-A1AA4B53",
+        "MQ5XE42V-D185B8D7",
+        "MQ5XCH3V-67EF85C8",
+        "MQ5JL9TM-83E39C42",
+        "MQ5C1KZ4-D6D52E94"
       ]
     },
     {
-      "suggestedLabel": "vernunft",
+      "suggestedLabel": "hello",
       "keywords": [
         {
-          "word": "vernunft",
-          "count": 2
-        },
-        {
-          "word": "unruhe",
-          "count": 2
-        },
-        {
-          "word": "kraft",
-          "count": 2
-        },
-        {
-          "word": "widerstehen",
-          "count": 2
-        },
-        {
-          "word": "erschrecken",
-          "count": 2
-        },
-        {
-          "word": "ringen",
-          "count": 1
-        }
-      ],
-      "evidence": 3,
-      "distinctness": 0.211,
-      "nearestConcept": "spannung",
-      "nearestSim": 0.789,
-      "sampleEntryIds": [
-        "MQ5WZZPN-8051E5FF",
-        "MQ5WYJFU-60EB210E",
-        "MQ5WX52Q-442369F2"
-      ]
-    },
-    {
-      "suggestedLabel": "spannungsfeld",
-      "keywords": [
-        {
-          "word": "spannungsfeld",
-          "count": 2
-        },
-        {
-          "word": "weltfaltung",
-          "count": 1
-        },
-        {
-          "word": "wirklichkeit",
+          "word": "hello",
           "count": 1
         },
         {
@@ -336,30 +369,273 @@
           "count": 1
         },
         {
+          "word": "welt",
+          "count": 1
+        },
+        {
+          "word": "logos",
+          "count": 1
+        },
+        {
+          "word": "denken",
+          "count": 1
+        },
+        {
+          "word": "besser",
+          "count": 1
+        }
+      ],
+      "evidence": 5,
+      "distinctness": 0.21,
+      "nearestConcept": "resonanzvernunft",
+      "nearestSim": 0.79,
+      "sampleEntryIds": [
+        "MPVCLR8S-F523777E",
+        "MOOK5A30-F596F31D",
+        "MOJVF4PL-7474909F",
+        "MOHC8GKH-8E301C89",
+        "MOHAI60S-B7B04552"
+      ]
+    },
+    {
+      "suggestedLabel": "pfad",
+      "keywords": [
+        {
+          "word": "pfad",
+          "count": 26
+        },
+        {
+          "word": "resonanzvernunft",
+          "count": 21
+        },
+        {
+          "word": "vergleich",
+          "count": 19
+        },
+        {
+          "word": "verwandlung",
+          "count": 15
+        },
+        {
+          "word": "resonanz",
+          "count": 13
+        },
+        {
+          "word": "vernunft",
+          "count": 13
+        }
+      ],
+      "evidence": 41,
+      "distinctness": 0.197,
+      "nearestConcept": "resonanzvernunft",
+      "nearestSim": 0.803,
+      "sampleEntryIds": [
+        "MASTER-B83180DB",
+        "MASTER-4C9C8B25",
+        "MASTER-EE31D20B",
+        "MASTER-31CE5C0B",
+        "MUZTGAEK-432FB6BC"
+      ]
+    },
+    {
+      "suggestedLabel": "einsicht",
+      "keywords": [
+        {
+          "word": "einsicht",
+          "count": 3
+        },
+        {
+          "word": "verwandlung",
+          "count": 3
+        },
+        {
+          "word": "spannungsfeld",
+          "count": 2
+        },
+        {
+          "word": "lässt",
+          "count": 1
+        },
+        {
+          "word": "erschrecken",
+          "count": 1
+        },
+        {
+          "word": "konstitutiver",
+          "count": 1
+        }
+      ],
+      "evidence": 3,
+      "distinctness": 0.193,
+      "nearestConcept": "erkenntnis",
+      "nearestSim": 0.807,
+      "sampleEntryIds": [
+        "MQ5WV5PP-6209C749",
+        "MQ5WUD1G-0976C016",
+        "MOIXN7OL-B18642AC"
+      ]
+    },
+    {
+      "suggestedLabel": "triade",
+      "keywords": [
+        {
+          "word": "triade",
+          "count": 2
+        },
+        {
+          "word": "wirklichkeit",
+          "count": 2
+        },
+        {
           "word": "raumfaltung",
+          "count": 2
+        },
+        {
+          "word": "grenze",
           "count": 1
         },
         {
           "word": "licht",
           "count": 1
+        },
+        {
+          "word": "quadratur",
+          "count": 1
+        }
+      ],
+      "evidence": 4,
+      "distinctness": 0.184,
+      "nearestConcept": "raumfaltung",
+      "nearestSim": 0.816,
+      "sampleEntryIds": [
+        "MPH4R3SE-C224ACED",
+        "MOQ7HGW3-608EA4FA",
+        "MOOVXCI4-822961D2",
+        "MOOKFUNF-7647B056"
+      ]
+    },
+    {
+      "suggestedLabel": "intelligenten",
+      "keywords": [
+        {
+          "word": "intelligenten",
+          "count": 1
+        },
+        {
+          "word": "aliens",
+          "count": 1
+        },
+        {
+          "word": "besser",
+          "count": 1
+        },
+        {
+          "word": "wahrzunehmen",
+          "count": 1
+        },
+        {
+          "word": "kannst",
+          "count": 1
+        },
+        {
+          "word": "einfacher",
+          "count": 1
+        }
+      ],
+      "evidence": 4,
+      "distinctness": 0.184,
+      "nearestConcept": "resonanzvernunft",
+      "nearestSim": 0.816,
+      "sampleEntryIds": [
+        "MOQIQ8WD-D41AC1B6",
+        "MOQ580W2-0F2EB2A5",
+        "MOOK96F0-C8AEFE68",
+        "MOHCSO2P-2D88785B"
+      ]
+    },
+    {
+      "suggestedLabel": "beherrschen",
+      "keywords": [
+        {
+          "word": "beherrschen",
+          "count": 2
+        },
+        {
+          "word": "dinge",
+          "count": 2
+        },
+        {
+          "word": "lassen",
+          "count": 2
+        },
+        {
+          "word": "synthese",
+          "count": 1
+        },
+        {
+          "word": "varianten",
+          "count": 1
+        },
+        {
+          "word": "dialog",
+          "count": 1
         }
       ],
       "evidence": 3,
-      "distinctness": 0.176,
-      "nearestConcept": "raumfaltung",
-      "nearestSim": 0.824,
+      "distinctness": 0.168,
+      "nearestConcept": "gelassenheit",
+      "nearestSim": 0.832,
       "sampleEntryIds": [
+        "MASTER-83EFBD4F",
+        "MPUFP1VW-298D0A73",
+        "MPUFM0YN-83C71BAB"
+      ]
+    },
+    {
+      "suggestedLabel": "wirklichkeit",
+      "keywords": [
+        {
+          "word": "wirklichkeit",
+          "count": 2
+        },
+        {
+          "word": "scheint",
+          "count": 2
+        },
+        {
+          "word": "realität",
+          "count": 1
+        },
+        {
+          "word": "sozial",
+          "count": 1
+        },
+        {
+          "word": "konstruiert",
+          "count": 1
+        },
+        {
+          "word": "spannungsfeld",
+          "count": 1
+        }
+      ],
+      "evidence": 4,
+      "distinctness": 0.161,
+      "nearestConcept": "resonanzvernunft",
+      "nearestSim": 0.839,
+      "sampleEntryIds": [
+        "MPMLQX6D-E6B61F8E",
         "MP8OB1IU-F6C31DC7",
-        "MOQ7HGW3-608EA4FA",
-        "MOOKFUNF-7647B056"
+        "MOPHXJNW-020BA7D3",
+        "MOHCY4TX-251DD6A7"
       ]
     }
   ],
   "stats": {
-    "curated": 242,
-    "uncovered": 242,
-    "candidatesCount": 9,
+    "curated": 243,
+    "uncovered": 243,
+    "candidatesCount": 16,
     "concepts": 50,
-    "maxEvidence": 6
+    "maxEvidence": 41
   }
 }

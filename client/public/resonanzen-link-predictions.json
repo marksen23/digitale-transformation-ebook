@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T16:04:36.903Z",
+  "generatedAt": "2026-12-04T16:07:49.295Z",
   "minCooccurrence": 2,
   "candidates": [
     {
@@ -120,6 +120,23 @@
       ]
     },
     {
+      "source": "entfremdung",
+      "target": "resonanzimperativ",
+      "cooccurrence": 7,
+      "endpoints": {
+        "analyse": 4,
+        "path-analyse": 1,
+        "dialog": 2
+      },
+      "sampleEntryIds": [
+        "MASTER-280F1380",
+        "MX968HRC-F28FDFF8",
+        "MWZEJDJB-912399B4",
+        "MWZEGQYC-567A529E",
+        "MWP85762-03FEE922"
+      ]
+    },
+    {
       "source": "werden",
       "target": "zeit",
       "cooccurrence": 7,
@@ -133,23 +150,6 @@
         "MX2ZH7VN-B3967764",
         "MX2ZCUD5-1D9694F2",
         "MASTER-649038AE"
-      ]
-    },
-    {
-      "source": "entfremdung",
-      "target": "resonanzimperativ",
-      "cooccurrence": 6,
-      "endpoints": {
-        "analyse": 3,
-        "path-analyse": 1,
-        "dialog": 2
-      },
-      "sampleEntryIds": [
-        "MX968HRC-F28FDFF8",
-        "MWZEJDJB-912399B4",
-        "MWZEGQYC-567A529E",
-        "MWP85762-03FEE922",
-        "MWCASDSY-E712A809"
       ]
     },
     {
