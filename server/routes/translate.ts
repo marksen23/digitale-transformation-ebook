@@ -9,12 +9,13 @@ import { flashErrorDetail, FLASH_THINKING_BUDGET, TRANSLATE_MAX_TOKENS } from ".
 import { OUTPUT_VOICE_RULE_EN, wrapUntrusted } from "../lib/promptSafety.js";
 import { logResonanz } from "../lib/resonanzLog.js";
 import { resolveTranslateRequest } from "../lib/translateRequest.js";
+import { aiCostGuard } from "../middleware/aiCostGuard.js";
 import { rateLimiter, scrub } from "../middleware/rateLimit.js";
 
 export function createTranslateRouter(): Router {
   const router = Router();
   // ─── Gemini Translation API ──────────────────────────────────────
-  router.post("/api/translate", rateLimiter('translate', 20, 10 * 60_000), async (req, res) => {
+  router.post("/api/translate", rateLimiter('translate', 20, 10 * 60_000), aiCostGuard("translate"), async (req, res) => {
     if (getKeys().length === 0) {
       return res.status(500).json({ error: "GEMINI_API_KEY ist nicht konfiguriert." });
     }

@@ -10,12 +10,13 @@ import { generateVitalContent } from "../lib/vitalFallback.js";
 import { flashErrorDetail, FLASH_THINKING_BUDGET, PROSE_MAX_TOKENS } from "../lib/proseAssist.js";
 import { OUTPUT_VOICE_RULE, UNTRUSTED_RULE, wrapUntrusted } from "../lib/promptSafety.js";
 import { logResonanz } from "../lib/resonanzLog.js";
+import { aiCostGuard } from "../middleware/aiCostGuard.js";
 import { rateLimiter, scrub } from "../middleware/rateLimit.js";
 
 export function createAskRouter(getAskChapters: () => Map<string, AskChapterSource> | null): Router {
   const router = Router();
   // ─── Gemini Q&A API ──────────────────────────────────────────────
-  router.post("/api/ask", rateLimiter('ask', 30, 60_000), async (req, res) => {
+  router.post("/api/ask", rateLimiter('ask', 30, 60_000), aiCostGuard("ask"), async (req, res) => {
     if (getKeys().length === 0) {
       return res.status(500).json({ error: "GEMINI_API_KEY ist nicht konfiguriert." });
     }

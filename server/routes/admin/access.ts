@@ -2,6 +2,7 @@
  * Admin-Teil „access". Dieselben Routen, nur aus der einen Datei gelöst.
  */
 import { type Router } from "express";
+import { aiBudgetSnapshot } from "../../lib/aiBudget.js";
 import { recordAdminAction } from "../../lib/adminActionLog.js";
 import { getResonanzLogHealth } from "../../lib/resonanzLog.js";
 import { checkAdminToken } from "./helpers.js";
@@ -160,5 +161,11 @@ router.get("/api/admin/workflow-runs", async (req, res) => {
       error: err instanceof Error ? err.message : "Verbindungsfehler",
     });
   }
+});
+
+router.get("/api/admin/ai-budget", (req, res) => {
+  if (!checkAdminToken(req)) return res.status(401).json({ error: "Nicht autorisiert" });
+  res.setHeader("Cache-Control", "no-store");
+  return res.json(aiBudgetSnapshot());
 });
 }

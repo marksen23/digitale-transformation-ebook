@@ -261,6 +261,15 @@ Erkenntnisse am häufigsten geöffnet wurden. Der Zähler speichert nur
 `id → Zahl` in `data/views/erkenntnisse.json` (gitignoriert). Keine Adressen,
 keine Namen. Ohne Token antwortet die Schnittstelle mit 401.
 
+## KI-Kostenwache
+
+`AI_DAILY_BUDGET_REQUESTS` und `AI_DAILY_TOKEN_BUDGET` begrenzen die Leser-KI
+(ask, analyse, passage-resonanz, graph-chat, weiterdenken, enkidu, translate)
+pro UTC-Tag. Leer oder `0` heißt ohne Limit. `AI_KILL_SWITCH=1` schaltet
+dieselben Endpunkte sofort ab (503). Ist das Kontingent voll, antwortet der
+Server mit 429 und einem deutschen Hinweis. Die Zähler stehen unter `/admin`
+und leben nur im Prozess: ein Neustart setzt sie zurück.
+
 ## Leser-Vorschläge
 
 Auf der Landkarte kann ein Leser eine Verbindung oder einen neuen Begriff

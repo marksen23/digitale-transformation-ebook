@@ -16,12 +16,13 @@ import { prepareDialogPersist, resolveDialogAnchor } from "../lib/dialogAnchor.j
 import { logResonanz } from "../lib/resonanzLog.js";
 import { prepareWeiterdenken, weiterdenkenSafetySuffix } from "../lib/weiterdenkenPrompt.js";
 import { buildWerkContext } from "../lib/werkRetrieval.js";
+import { aiCostGuard } from "../middleware/aiCostGuard.js";
 import { rateLimiter, scrub } from "../middleware/rateLimit.js";
 
 export function createDialogRouter(): Router {
   const router = Router();
   // ─── Graph-Chat: freier Gemini-Dialog über das gesamte Begriffsnetz ──
-  router.post("/api/graph-chat", rateLimiter('graph-chat', 30, 60 * 60_000), async (req, res) => {
+  router.post("/api/graph-chat", rateLimiter('graph-chat', 30, 60 * 60_000), aiCostGuard("graph-chat"), async (req, res) => {
     if (getKeys().length === 0) return res.status(503).json({ error: "Gemini API nicht konfiguriert." });
 
     const prepared = prepareGraphChat(req.body ?? {});
@@ -83,7 +84,7 @@ export function createDialogRouter(): Router {
   // aber Gemini streamGenerateContent → Text erscheint token-weise. Der
   // bestehende JSON-Endpoint bleibt unberührt (Fallback im Client). Schlussfrage-
   // /Citation-Verarbeitung läuft NACH Stream-Ende auf dem vollständigen Text.
-  router.post("/api/graph-chat/stream", rateLimiter('graph-chat', 30, 60 * 60_000), async (req, res) => {
+  router.post("/api/graph-chat/stream", rateLimiter('graph-chat', 30, 60 * 60_000), aiCostGuard("graph-chat"), async (req, res) => {
     const apiKeys = getKeys();
     if (apiKeys.length === 0) return res.status(503).json({ error: "Gemini API nicht konfiguriert." });
     const prepared = prepareGraphChat(req.body ?? {});
@@ -228,7 +229,7 @@ ${OUTPUT_VOICE_RULE}`;
     });
   }
 
-  router.post("/api/weiterdenken", rateLimiter('weiterdenken', 30, 60 * 60_000), async (req, res) => {
+  router.post("/api/weiterdenken", rateLimiter('weiterdenken', 30, 60 * 60_000), aiCostGuard("weiterdenken"), async (req, res) => {
     if (getKeys().length === 0) return res.status(503).json({ error: "Gemini API nicht konfiguriert." });
 
     const { focus, focusedNodeIds } = (req.body ?? {}) as {
@@ -295,7 +296,7 @@ ${OUTPUT_VOICE_RULE}`;
   // Additive Streaming-Variante von /api/weiterdenken. Streamt den rohen Text
   // token-weise; der Client spaltet am Stream-Ende in reflection + nextQuestion
   // (lib/closingQuestion.splitClosing, spiegelt splitClosingQuestion hier).
-  router.post("/api/weiterdenken/stream", rateLimiter('weiterdenken', 30, 60 * 60_000), async (req, res) => {
+  router.post("/api/weiterdenken/stream", rateLimiter('weiterdenken', 30, 60 * 60_000), aiCostGuard("weiterdenken"), async (req, res) => {
     const apiKeys = getKeys();
     if (apiKeys.length === 0) return res.status(503).json({ error: "Gemini API nicht konfiguriert." });
     const { focus, focusedNodeIds } = (req.body ?? {}) as {

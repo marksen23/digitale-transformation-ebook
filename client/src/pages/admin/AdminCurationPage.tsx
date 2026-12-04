@@ -35,6 +35,7 @@ import NewsletterPanel from "@/components/admin/NewsletterPanel";
 import WorkshopPanel from "@/components/admin/WorkshopPanel";
 import DuellPanel from "@/components/admin/DuellPanel";
 import VorschlagPanel from "@/components/admin/VorschlagPanel";
+import AiBudgetPanel from "@/components/admin/AiBudgetPanel";
 import DedupCorpusPanel from "@/components/admin/DedupCorpusPanel";
 import WerkstattEpigraph from "@/components/admin/WerkstattEpigraph";
 import Skeleton from "@/components/Skeleton";
@@ -715,6 +716,7 @@ export default function AdminCurationPage() {
       <WorkshopPanel C={C} />
       <DuellPanel C={C} />
       <VorschlagPanel C={C} />
+      <AiBudgetPanel C={C} />
 
       {/* Exakte Dubletten (Batch 5): Nachzügler aus der Zeit vor dem Ingest-Dedup */}
       <DedupCorpusPanel C={C} />

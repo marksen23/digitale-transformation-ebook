@@ -13,6 +13,7 @@ import { nodeSrv } from "../lib/graphContext.js";
 import { flashErrorDetail, FLASH_THINKING_BUDGET, PROSE_MAX_TOKENS, withWerkContext } from "../lib/proseAssist.js";
 import { OUTPUT_VOICE_RULE } from "../lib/promptSafety.js";
 import { logResonanz } from "../lib/resonanzLog.js";
+import { aiCostGuard } from "../middleware/aiCostGuard.js";
 import { rateLimiter, scrub } from "../middleware/rateLimit.js";
 
 export function createAnalyseRouter(): Router {
@@ -110,7 +111,7 @@ export function createAnalyseRouter(): Router {
   }
 
   // Neuer Cluster-Endpoint — primärer Eingang für 2-5 Knoten
-  router.post("/api/analyse-cluster", rateLimiter('analyse-cluster', 15, 60 * 60_000), async (req, res) => {
+  router.post("/api/analyse-cluster", rateLimiter('analyse-cluster', 15, 60 * 60_000), aiCostGuard("analyse-cluster"), async (req, res) => {
     const { nodes } = req.body as { nodes: NodeMeta[] };
     if (!Array.isArray(nodes)) {
       return res.status(400).json({ error: "nodes-Array ist erforderlich." });
@@ -119,7 +120,7 @@ export function createAnalyseRouter(): Router {
   });
 
   // Backward-compat: alter /api/analyse-pair leitet auf cluster-Logik um
-  router.post("/api/analyse-pair", rateLimiter('analyse-pair', 15, 60 * 60_000), async (req, res) => {
+  router.post("/api/analyse-pair", rateLimiter('analyse-pair', 15, 60 * 60_000), aiCostGuard("analyse-pair"), async (req, res) => {
     const { nodeA, nodeB } = req.body as { nodeA: NodeMeta; nodeB: NodeMeta };
     if (!nodeA?.id || !nodeB?.id) {
       return res.status(400).json({ error: "nodeA und nodeB sind erforderlich." });
@@ -186,7 +187,7 @@ Falls die beiden Pfade fast identisch verlaufen oder die "Überraschung" konstru
 ${OUTPUT_VOICE_RULE}`;
   }
 
-  router.post("/api/analyse-path", rateLimiter('analyse-path', 15, 60 * 60_000), async (req, res) => {
+  router.post("/api/analyse-path", rateLimiter('analyse-path', 15, 60 * 60_000), aiCostGuard("analyse-path"), async (req, res) => {
     if (getKeys().length === 0) {
       return res.status(500).json({ error: "GEMINI_API_KEY ist nicht konfiguriert." });
     }
@@ -282,7 +283,7 @@ ${OUTPUT_VOICE_RULE}`;
   // Additive Streaming-Varianten — gleiche Prompts/RAG/Logging wie die
   // JSON-Endpoints, aber token-weise via streamGeminiSSE. JSON-Pfade bleiben
   // unberührt (Client-Fallback).
-  router.post("/api/analyse-cluster/stream", rateLimiter('analyse-cluster', 15, 60 * 60_000), async (req, res) => {
+  router.post("/api/analyse-cluster/stream", rateLimiter('analyse-cluster', 15, 60 * 60_000), aiCostGuard("analyse-cluster"), async (req, res) => {
     const apiKeys = getKeys();
     if (apiKeys.length === 0) return res.status(500).json({ error: "GEMINI_API_KEY ist nicht konfiguriert." });
     const { nodes } = req.body as { nodes: NodeMeta[] };
@@ -318,7 +319,7 @@ ${OUTPUT_VOICE_RULE}`;
     });
   });
 
-  router.post("/api/analyse-path/stream", rateLimiter('analyse-path', 15, 60 * 60_000), async (req, res) => {
+  router.post("/api/analyse-path/stream", rateLimiter('analyse-path', 15, 60 * 60_000), aiCostGuard("analyse-path"), async (req, res) => {
     const apiKeys = getKeys();
     if (apiKeys.length === 0) return res.status(500).json({ error: "GEMINI_API_KEY ist nicht konfiguriert." });
     const { shortest, surprising, from, to } = req.body as { shortest: string[]; surprising?: string[]; from: string; to: string };
