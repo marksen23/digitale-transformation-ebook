@@ -9,6 +9,7 @@ import { PASSAGE_PROMPT_MAX, PASSAGE_SELECTION_MAX, selectionInSource } from "..
 import { flashErrorDetail, FLASH_THINKING_BUDGET, PROSE_MAX_TOKENS } from "../lib/proseAssist.js";
 import { OUTPUT_VOICE_RULE, UNTRUSTED_RULE, wrapUntrusted } from "../lib/promptSafety.js";
 import { logResonanz } from "../lib/resonanzLog.js";
+import { aiCostGuard } from "../middleware/aiCostGuard.js";
 import { rateLimiter, scrub } from "../middleware/rateLimit.js";
 
 export function createPassageRouter(): Router {
@@ -37,7 +38,7 @@ export function createPassageRouter(): Router {
     return intro + `\n\nDer Leser hat folgenden Impuls / folgende Frage formuliert:\n\n${wrapUntrusted(userPrompt ?? "")}\n\nBeantworte ihn in 2-4 prosaischen Absätzen, ausgehend von der markierten Passage. Bleibe im Duktus des Werks — kein Schulbuch-Ton, keine Aufzählungen. Schließe mit einer offenen Frage.`;
   }
 
-  router.post("/api/passage-resonanz", rateLimiter('passage', 15, 60 * 60_000), async (req, res) => {
+  router.post("/api/passage-resonanz", rateLimiter('passage', 15, 60 * 60_000), aiCostGuard("passage-resonanz"), async (req, res) => {
     if (getKeys().length === 0) return res.status(503).json({ error: "GEMINI_API_KEY ist nicht konfiguriert." });
 
     const body = (req.body ?? {}) as Record<string, unknown>;

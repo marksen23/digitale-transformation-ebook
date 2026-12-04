@@ -33,6 +33,7 @@ const ROUTES = [
   "GET /api/admin/resonanz-health",
   "POST /api/admin/trigger-rebuild",
   "GET /api/admin/workflow-runs",
+  "GET /api/admin/ai-budget",
   "POST /api/admin/curate",
   "POST /api/admin/curate-bulk",
   "POST /api/admin/promote-edge",
