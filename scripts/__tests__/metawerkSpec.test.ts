@@ -33,6 +33,16 @@ describe("Spezifikation", () => {
   it("parseFormprinzipien liest Version aus dem Frontmatter", () => {
     expect(parseFormprinzipien("---\nversion: 7\n---\n## Prinzipien\n\nx").version).toBe(7);
   });
+  it("die epistemologische Wendung hat vier charakteristische Bewegungen", () => {
+    const s = spec.spannungen.spannungen.find(x => x.id === "epistemologische-wendung-rosa");
+    expect(s?.bewegungen?.map(b => b.id)).toEqual([
+      "beziehungsgeschehen-vor-trennung",
+      "neue-achsen-intentionslos",
+      "unverfuegbarkeit-gestaltung",
+      "wahrheit-zu-antwortfrage",
+    ]);
+    for (const b of s?.bewegungen ?? []) expect(b.woerter.length).toBeGreaterThan(0);
+  });
   it("fünf Spannungen, jede mit Begriffsnetz- und Werk-Anker", () => {
     expect(spec.spannungen.spannungen.map(s => s.nummer)).toEqual([1, 2, 3, 4, 5]);
     const begriffe = new Set(k.begriffe.map(b => b.id));
