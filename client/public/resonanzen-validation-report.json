@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-04T16:04:17.666Z",
-  "filesChecked": 623,
+  "generatedAt": "2026-12-04T16:12:28.430Z",
+  "filesChecked": 624,
   "errors": 0,
-  "warnings": 122,
+  "warnings": 123,
   "issues": [
     {
       "level": "warning",
@@ -31,6 +31,12 @@
     {
       "level": "warning",
       "file": "content/resonanzen/master/analyse/analyse_echo-schweigen.md",
+      "rule": "path-mismatch",
+      "detail": "file path doesn't match endpoint analyse"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/master/analyse/analyse_entfremdung-resonanzimperativ.md",
       "rule": "path-mismatch",
       "detail": "file path doesn't match endpoint analyse"
     },
@@ -739,7 +745,7 @@
   ],
   "aggregates": {
     "byEndpoint": {
-      "analyse": 166,
+      "analyse": 167,
       "chapter": 70,
       "dialog": 138,
       "path-analyse": 84,
@@ -749,7 +755,7 @@
       "translate": 9
     },
     "byStatus": {
-      "published": 192,
+      "published": 193,
       "raw": 349,
       "rejected": 28,
       "approved": 54
