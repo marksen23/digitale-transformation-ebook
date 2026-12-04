@@ -11,6 +11,7 @@
  * Key-Failover via getKeys()/classifyError() aus embeddingClient — Keys der
  * Reihe nach, Rotation bei billing/quota/auth. Wirft nie; null bei Fehler.
  */
+import { noteAiTokens, tokensFromGemini } from "./aiBudget.js";
 import { getKeys, classifyError } from "./embeddingClient.js";
 import { geminiAuthHeaders, geminiGenerateUrl, redactSecrets } from "./geminiHttp.js";
 
@@ -235,6 +236,7 @@ async function geminiOnce(opts: {
       // vor dem eigentlichen Text stehen — alle Text-Parts joinen statt parts[0].
       const parts: Array<{ text?: string }> = cand?.content?.parts ?? [];
       const text = parts.map(p => (typeof p?.text === "string" ? p.text : "")).join("").trim();
+      noteAiTokens(tokensFromGemini(data, `${text}\n${body}`));
       const finishReason: string | null = cand?.finishReason ?? null;
       if (text) return { ok: true, text, finishReason, status: res.status, errorDetail: null };
       // Häufigste Ursache: finishReason=MAX_TOKENS → maxOutputTokens zu niedrig,

@@ -93,3 +93,23 @@ services:
         sync: false
       - key: NEWSLETTER_SCHEDULE
         value: "0"
+      # Kostenwache der Leser-KI. Leer = kein Limit. AI_KILL_SWITCH=1
+      # schaltet ask, analyse, passage, graph-chat, weiterdenken, enkidu
+      # und translate ab. Zähler sitzen im Prozess und beginnen täglich neu.
+      - key: AI_DAILY_BUDGET_REQUESTS
+        sync: false
+      - key: AI_DAILY_TOKEN_BUDGET
+        sync: false
+      - key: AI_KILL_SWITCH
+        value: "0"
+      # Wurzel der privaten Dateien (Newsletter, Werkstatt, Duelle,
+      # Vorschläge, Aufrufe). Auf eine Persistent Disk zeigen, sonst
+      # sind sie nach einem Redeploy weg. Leer = data/ im Arbeitsverzeichnis.
+      - key: DATA_DIR
+        sync: false
+      # Umami nur, wenn BEIDE zum Frontend-Build gesetzt sind. Keine ID
+      # im Repo. Ohne die Werte bleibt das Script aus dem HTML draußen.
+      - key: VITE_ANALYTICS_ENDPOINT
+        sync: false
+      - key: VITE_ANALYTICS_WEBSITE_ID
+        sync: false

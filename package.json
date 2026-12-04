@@ -21,6 +21,7 @@
     "check": "tsc --noEmit",
     "check:graph": "tsx scripts/check-concept-graph.ts",
     "test": "vitest run",
+    "test:e2e": "playwright test",
     "test:watch": "vitest",
     "format": "prettier --write .",
     "icons": "node scripts/generate-icons.mjs",
@@ -86,6 +87,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/react": "^16.3.3",

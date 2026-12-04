@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T09:17:49.603Z",
+  "generatedAt": "2026-12-04T16:07:45.013Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1085,6 +1085,56 @@
       "conceptAnchor": "werden",
       "distinctness": 0.242,
       "createdAt": "2026-12-03T09:16:23.133Z",
+      "actor": "auto"
+    },
+    {
+      "id": "ERK-129GU6Q",
+      "kernsatz": "Indem der geschützte Freiraum das Unverfügbare nicht als Defizit, sondern als unhintergehbaren Nährboden begreift, entzieht er die menschliche Begegnung der Verwertungslogik und bricht das Primat funktionaler Skalierbarkeit auf.",
+      "questionSourceId": "MX7BWBP9-19FEC4CA",
+      "answerId": "MX965WD4-9EE33DB6",
+      "conceptAnchor": "unverfuegbarkeit",
+      "distinctness": 0.224,
+      "createdAt": "2026-12-04T16:07:33.927Z",
+      "actor": "auto"
+    },
+    {
+      "id": "ERK-142WMBD",
+      "kernsatz": "Widerstand vollzieht sich nicht als bloße Verweigerung, sondern als rhythmischer Taktwechsel, der die programmierte Reibungslosigkeit durch das Einweben fruchtbaren Widerspruchs in tragfähige Resonanz überführt.",
+      "questionSourceId": "MX7BU2GD-6F44F153",
+      "answerId": "MX9653FQ-19DDB788",
+      "conceptAnchor": "spannung",
+      "distinctness": 0.239,
+      "createdAt": "2026-12-04T16:07:25.353Z",
+      "actor": "auto"
+    },
+    {
+      "id": "ERK-1D79J4Q",
+      "kernsatz": "Wahre Mündigkeit bewahrt sich erst im bewusst eingeräumten Zögern, indem eine resonante Systemarchitektur der Verführung reibungsloser Optimierung widersteht und dem Subjekt den Raum des unvorhersehbaren Irrtums offenlässt.",
+      "questionSourceId": "MX7C37HR-A50FB526",
+      "answerId": "MX96A230-A03BEA8A",
+      "conceptAnchor": "gelassenheit",
+      "distinctness": 0.235,
+      "createdAt": "2026-12-04T16:07:28.629Z",
+      "actor": "auto"
+    },
+    {
+      "id": "ERK-1HX5YRA",
+      "kernsatz": "Das erzählende Zeugnis widersteht seiner Zurichtung als bloße Währung nur, indem es sich der institutionellen Verrechnung entzieht und dem unvorhersehbaren Ereignis seine ungeborgte, unverwertbare Eigensinnigkeit im Vollzug belässt.",
+      "questionSourceId": "MX7BTEVI-0131AC47",
+      "answerId": "MX96458Q-65EDEDF4",
+      "conceptAnchor": "resonanzimperativ",
+      "distinctness": 0.267,
+      "createdAt": "2026-12-04T16:07:23.212Z",
+      "actor": "auto"
+    },
+    {
+      "id": "ERK-1UBBVO",
+      "kernsatz": "Das bewusste Aushalten des Unvollkommenen unterscheidet sich von bequemer Nachlässigkeit als ethischer Widerstand gegen algorithmische Perfektionierung: Es ist kein Verzicht, sondern das wache Ringen im Unabgeschlossenen.",
+      "questionSourceId": "MQ5X3C75-D543C13F",
+      "answerId": "MX969QZH-18D175B5",
+      "conceptAnchor": "lm-scheitern",
+      "distinctness": 0.207,
+      "createdAt": "2026-12-04T16:07:37.605Z",
       "actor": "auto"
     }
   ]

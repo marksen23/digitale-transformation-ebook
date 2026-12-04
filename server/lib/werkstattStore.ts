@@ -1,11 +1,10 @@
 /**
  * Gruppen-Werkstätten. Liegen nur auf dem Server, nicht im öffentlichen
  * Korpus und nicht unter client/public. Pfad über WERKSTATT_STORE_PATH,
- * sonst data/werkstatt/sessions.json (gitignoriert).
+ * sonst DATA_DIR/werkstatt/sessions.json (gitignoriert).
  */
 import { randomBytes } from "node:crypto";
-import fs from "node:fs";
-import path from "node:path";
+import { defaultStorePath, getStorage, resolveStorePath } from "./storage.js";
 
 const ALPHABET = "abcdefghjkmnpqrstuvwxyz23456789";
 
@@ -31,12 +30,11 @@ interface WorkshopFile {
 }
 
 export function defaultWerkstattStorePath(): string {
-  return path.join(process.cwd(), "data", "werkstatt", "sessions.json");
+  return defaultStorePath("werkstatt");
 }
 
 export function werkstattStorePath(): string {
-  const configured = (process.env.WERKSTATT_STORE_PATH ?? "").trim();
-  return configured || defaultWerkstattStorePath();
+  return resolveStorePath("werkstatt");
 }
 
 function emptyFile(): WorkshopFile {
@@ -72,27 +70,23 @@ function normalize(raw: unknown): WorkshopFile {
   return { workshops };
 }
 
-function readFile(): WorkshopFile {
-  const file = werkstattStorePath();
-  if (!fs.existsSync(file)) return emptyFile();
-  return normalize(JSON.parse(fs.readFileSync(file, "utf8")));
+async function readFile(): Promise<WorkshopFile> {
+  const raw = await getStorage().open("werkstatt").read();
+  if (raw === null) return emptyFile();
+  return normalize(JSON.parse(raw));
 }
 
-function writeFile(data: WorkshopFile): void {
-  const file = werkstattStorePath();
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  const tmp = `${file}.${process.pid}.tmp`;
-  fs.writeFileSync(tmp, JSON.stringify(data, null, 2), { encoding: "utf8", mode: 0o600 });
-  fs.renameSync(tmp, file);
+async function writeFile(data: WorkshopFile): Promise<void> {
+  await getStorage().open("werkstatt").write(JSON.stringify(data, null, 2));
 }
 
 let chain: Promise<unknown> = Promise.resolve();
 
 export function withWorkshops<T>(fn: (data: WorkshopFile) => T | Promise<T>): Promise<T> {
   const run = chain.then(async () => {
-    const data = readFile();
+    const data = await readFile();
     const result = await fn(data);
-    writeFile(data);
+    await writeFile(data);
     return result;
   });
   chain = run.then(() => undefined, () => undefined);

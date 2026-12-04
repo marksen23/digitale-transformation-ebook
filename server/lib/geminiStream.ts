@@ -10,6 +10,7 @@
  * die endpoint-spezifische Logik (RAG, Citations, Korpus-Append) beim Aufrufer.
  */
 import type { Response } from "express";
+import { noteAiTokens, tokensFromGemini } from "./aiBudget.js";
 import { geminiAuthHeaders, geminiStreamUrl, redactSecrets } from "./geminiHttp.js";
 import { classifyError, type EmbedErrorClass } from "./embeddingClient.js";
 import { generateFlashContent, spliceContinuation, USER_FLASH_MODEL } from "./geminiText.js";
@@ -119,6 +120,7 @@ export async function streamGeminiSSE(res: Response, opts: StreamOpts): Promise<
     const decoder = new TextDecoder();
     let buffer = "", full = "";
     let finishReason: string | null = null;
+    let reportedTokens = 0;
     for (;;) {
       const { done, value } = await reader.read();
       if (done) break;
@@ -131,7 +133,9 @@ export async function streamGeminiSSE(res: Response, opts: StreamOpts): Promise<
         const json = t.slice(5).trim();
         if (!json || json === "[DONE]") continue;
         try {
-          const chunk = JSON.parse(json) as { candidates?: Array<{ finishReason?: string; content?: { parts?: Array<{ text?: string }> } }> };
+          const chunk = JSON.parse(json) as { usageMetadata?: { totalTokenCount?: number }; candidates?: Array<{ finishReason?: string; content?: { parts?: Array<{ text?: string }> } }> };
+          const reported = tokensFromGemini(chunk, "");
+          if (reported > reportedTokens) reportedTokens = reported;
           const cand = chunk?.candidates?.[0];
           if (cand?.finishReason) finishReason = cand.finishReason;
           // ALLE Text-Parts joinen (nicht nur parts[0]) — Thinking-Modelle
@@ -158,6 +162,7 @@ export async function streamGeminiSSE(res: Response, opts: StreamOpts): Promise<
         if (extra) { full = merged; sseSend(res, { delta: extra }); }
       }
     }
+    noteAiTokens(reportedTokens > 0 ? reportedTokens : tokensFromGemini(null, full + body));
     return { text: full, servedBy: opts.model?.trim() || USER_FLASH_MODEL, rescued: false };
   } catch (err) {
     try { sseSend(res, { error: `API-Fehler: ${redactSecrets(err instanceof Error ? err.message : String(err)).slice(0, 300)}` }); res.end(); } catch { /* schon geschlossen */ }

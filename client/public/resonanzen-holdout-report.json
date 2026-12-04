@@ -1,10 +1,38 @@
 {
-  "generatedAt": "2026-12-04T06:34:00.515Z",
-  "checked": 72,
-  "stable": 23,
-  "shifted": 28,
-  "drifted": 21,
+  "generatedAt": "2026-12-04T16:12:41.311Z",
+  "checked": 74,
+  "stable": 25,
+  "shifted": 27,
+  "drifted": 22,
   "details": [
+    {
+      "id": "MX967Z23-9A06A4B9",
+      "baseline": [
+        "MX06IL40-4EA50D3D",
+        "MX7BUSGU-B5300F89",
+        "MOUA3PLK-548F1A0A"
+      ],
+      "current": [
+        "MX06IL40-4EA50D3D",
+        "MX7BUSGU-B5300F89",
+        "MOUA3PLK-548F1A0A"
+      ],
+      "overlap": 3
+    },
+    {
+      "id": "MX9653FQ-19DDB788",
+      "baseline": [
+        "MX7BU2GD-6F44F153",
+        "MX7BSPJZ-3DB7DBBE",
+        "MX966KKB-340AFE7D"
+      ],
+      "current": [
+        "MX7BU2GD-6F44F153",
+        "MX7BSPJZ-3DB7DBBE",
+        "MX966KKB-340AFE7D"
+      ],
+      "overlap": 3
+    },
     {
       "id": "MASTER-66481FCB",
       "baseline": [
@@ -392,10 +420,10 @@
       ],
       "current": [
         "MWJ1BIHJ-2DFCE3F3",
-        "MWZEI2GM-59D470EB",
-        "MQ66ZWYC-52DE2DF2"
+        "MX964NW2-A971F636",
+        "MWZEI2GM-59D470EB"
       ],
-      "overlap": 2
+      "overlap": 1
     },
     {
       "id": "MWHLZBS7-7AEB476D",
@@ -560,10 +588,10 @@
       ],
       "current": [
         "MWP83JAQ-7B75BF9B",
-        "MASTER-63686170",
-        "MSWULSTQ-38C6FFF3"
+        "MX964NW2-A971F636",
+        "MASTER-63686170"
       ],
-      "overlap": 1
+      "overlap": 0
     },
     {
       "id": "MWCAVIKZ-02025CD4",

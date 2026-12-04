@@ -261,6 +261,41 @@ Erkenntnisse am häufigsten geöffnet wurden. Der Zähler speichert nur
 `id → Zahl` in `data/views/erkenntnisse.json` (gitignoriert). Keine Adressen,
 keine Namen. Ohne Token antwortet die Schnittstelle mit 401.
 
+## Umami
+
+Im ausgelieferten HTML steht kein Umami-Script, solange beim Frontend-Build
+nicht beide Variablen gesetzt sind. Vite lässt das Script sonst weg, damit
+kein kaputter Platzhalter im HTML bleibt. Die Werte gehören in die
+Render-Umgebung, bevor `pnpm build:frontend` läuft. Es gibt keine
+voreingestellte Website-ID.
+
+| Variable | Bedeutung |
+|---|---|
+| `VITE_ANALYTICS_ENDPOINT` | Basis-URL der Umami-Instanz, mit `https://`, ohne abschließenden Schrägstrich. Das Script wird `{endpoint}/umami`. |
+| `VITE_ANALYTICS_WEBSITE_ID` | Die Website-ID aus Umami. |
+
+Ohne Script tun die Ereignisse nichts: `newsletter-signup`, `erkenntnis-share`,
+`lesepfad-start`, `duell-vote`.
+
+## Private Speicher
+
+Newsletter, Werkstatt, Duelle, Leser-Vorschläge und die Aufrufzähler laufen
+über eine Schnittstelle (`server/lib/storage.ts`). Der Default ist ein
+Datei-Adapter. `DATA_DIR` setzt das Wurzelverzeichnis, zum Beispiel auf eine
+Persistent Disk von Render. Die bisherigen Pfade (`NEWSLETTER_STORE_PATH`,
+`WERKSTATT_STORE_PATH`, `DUELL_STORE_PATH`, `VORSCHLAG_STORE_PATH`,
+`VIEW_COUNT_PATH`) gewinnen, wenn sie gesetzt sind. Eine Datenbank ist nicht
+angebunden. Der Adapter ist nur die Form, in die sie später passen würde.
+
+## KI-Kostenwache
+
+`AI_DAILY_BUDGET_REQUESTS` und `AI_DAILY_TOKEN_BUDGET` begrenzen die Leser-KI
+(ask, analyse, passage-resonanz, graph-chat, weiterdenken, enkidu, translate)
+pro UTC-Tag. Leer oder `0` heißt ohne Limit. `AI_KILL_SWITCH=1` schaltet
+dieselben Endpunkte sofort ab (503). Ist das Kontingent voll, antwortet der
+Server mit 429 und einem deutschen Hinweis. Die Zähler stehen unter `/admin`
+und leben nur im Prozess: ein Neustart setzt sie zurück.
+
 ## Leser-Vorschläge
 
 Auf der Landkarte kann ein Leser eine Verbindung oder einen neuen Begriff

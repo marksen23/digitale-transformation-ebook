@@ -10,6 +10,7 @@ import { prepareConversation } from "../lib/conversationPrompt.js";
 import { flashErrorDetail, FLASH_THINKING_BUDGET, PROSE_MAX_TOKENS } from "../lib/proseAssist.js";
 import { OUTPUT_VOICE_RULE, UNTRUSTED_RULE } from "../lib/promptSafety.js";
 import { logResonanz } from "../lib/resonanzLog.js";
+import { aiCostGuard } from "../middleware/aiCostGuard.js";
 import { rateLimiter, scrub } from "../middleware/rateLimit.js";
 
 // ─── Enkidu KI API (Gemini) ──────────────────────────────────────
@@ -80,7 +81,7 @@ ${UNTRUSTED_RULE}`;
 export function createEnkiduRouter(getEbookContent: () => string): Router {
   const router = Router();
 
-  router.post("/api/enkidu", rateLimiter('enkidu', 100, 60 * 60_000), async (req, res) => {
+  router.post("/api/enkidu", rateLimiter('enkidu', 100, 60 * 60_000), aiCostGuard("enkidu"), async (req, res) => {
     if (getKeys().length === 0) {
       return res.status(500).json({ error: "GEMINI_API_KEY ist nicht konfiguriert." });
     }
