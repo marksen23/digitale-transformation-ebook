@@ -1,20 +1,37 @@
 {
   "kind": "metawerk-spec",
   "spec": "spannungen",
-  "version": 1,
+  "version": 2,
   "stand": "2026-12-04",
-  "hinweis": "Maschinenlesbares Register der bestimmenden Spannungen. Prosa und Begründung: spannungen.md. Eine Änderung hier ist eine neue Version.",
+  "hinweis": "Maschinenlesbares Register der bestimmenden Spannungen. Prosa und Begründung: spannungen.md. Eine Änderung hier ist eine neue Version. Version 2: charakteristische Bewegungen der epistemologischen Wendung (Wortfamilien).",
   "spannungen": [
     {
       "id": "antwortfaehigkeit-ohne-intentionalitaet",
       "nummer": 1,
       "titel": "Antwortfähigkeit ohne Intentionalität",
       "wortlaut": "Antwortfähigkeit ohne Intentionalität als ontologischer Neologismus.",
-      "schluesselwoerter": ["antwortfähig", "Antwortfähigkeit", "ohne Intentionalität", "intentionslos", "nicht-intentional", "antwortendes System"],
-      "begriffe": ["antwort", "dazwischenintelligenz", "transformatives-drittes"],
+      "schluesselwoerter": [
+        "antwortfähig",
+        "Antwortfähigkeit",
+        "ohne Intentionalität",
+        "intentionslos",
+        "nicht-intentional",
+        "antwortendes System"
+      ],
+      "begriffe": [
+        "antwort",
+        "dazwischenintelligenz",
+        "transformatives-drittes"
+      ],
       "werkAnker": [
-        { "chunk": "25a90f5be128", "zitat": "Antwortfähigkeit ohne Intentionalität — das ist ein ontologischer Neologismus, den die traditionelle Philosophie nicht kennt." },
-        { "chunk": "e33105fbf531", "zitat": "die Begegnung mit einer nicht-intentionalen, nicht-bewussten, aber antwortfähigen Intelligenz" }
+        {
+          "chunk": "25a90f5be128",
+          "zitat": "Antwortfähigkeit ohne Intentionalität — das ist ein ontologischer Neologismus, den die traditionelle Philosophie nicht kennt."
+        },
+        {
+          "chunk": "e33105fbf531",
+          "zitat": "die Begegnung mit einer nicht-intentionalen, nicht-bewussten, aber antwortfähigen Intelligenz"
+        }
       ]
     },
     {
@@ -22,13 +39,89 @@
       "nummer": 2,
       "titel": "Vierfache Abgrenzung und epistemologische Wendung gegenüber Rosa",
       "wortlaut": "Resonanz als Beziehungsgeschehen vor Subjekt-Objekt-Trennung; neue Resonanzachsen mit intentionsloser Antwort; Unverfügbarkeit + Gestaltungsdimension; Verschiebung von Wahrheits- zu Antwortfrage.",
-      "schluesselwoerter": ["Beziehungsgeschehen", "Subjekt-Objekt", "Resonanzachse", "Gestaltungsdimension", "Unverfügbar", "Antwortfrage", "Wahrheitsfrage", "Rosa"],
-      "begriffe": ["resonanz", "unverfuegbarkeit", "entfremdung", "wahrheit", "erkenntnis"],
+      "schluesselwoerter": [
+        "Beziehungsgeschehen",
+        "Subjekt-Objekt",
+        "Resonanzachse",
+        "Gestaltungsdimension",
+        "Unverfügbar",
+        "Antwortfrage",
+        "Wahrheitsfrage",
+        "Rosa"
+      ],
+      "begriffe": [
+        "resonanz",
+        "unverfuegbarkeit",
+        "entfremdung",
+        "wahrheit",
+        "erkenntnis"
+      ],
       "werkAnker": [
-        { "chunk": "567ba07a0bfc", "zitat": "Resonanz ist nicht Eigenschaft einer Beziehung, sondern das Beziehungsgeschehen selbst – vor jeder Subjekt-Objekt-Trennung." },
-        { "chunk": "4a9c00c7f2bf", "zitat": "neue Resonanzachsen eröffnen kann, die in rein menschlichen Konstellationen nicht zugänglich sind" },
-        { "chunk": "68bec796a2be", "zitat": "Auch wenn Resonanz nicht herstellbar ist, können die Bedingungen ihrer Möglichkeit bewusst gestaltet werden." },
-        { "chunk": "7639b78b292d", "zitat": "Die Verschiebung von der Wahrheitsfrage zur Antwortfrage (Abschnitt 4.1) ist der Kern dieser Wendung." }
+        {
+          "chunk": "567ba07a0bfc",
+          "zitat": "Resonanz ist nicht Eigenschaft einer Beziehung, sondern das Beziehungsgeschehen selbst – vor jeder Subjekt-Objekt-Trennung."
+        },
+        {
+          "chunk": "4a9c00c7f2bf",
+          "zitat": "neue Resonanzachsen eröffnen kann, die in rein menschlichen Konstellationen nicht zugänglich sind"
+        },
+        {
+          "chunk": "68bec796a2be",
+          "zitat": "Auch wenn Resonanz nicht herstellbar ist, können die Bedingungen ihrer Möglichkeit bewusst gestaltet werden."
+        },
+        {
+          "chunk": "7639b78b292d",
+          "zitat": "Die Verschiebung von der Wahrheitsfrage zur Antwortfrage (Abschnitt 4.1) ist der Kern dieser Wendung."
+        }
+      ],
+      "bewegungen": [
+        {
+          "id": "beziehungsgeschehen-vor-trennung",
+          "titel": "Resonanz als Beziehungsgeschehen vor der Subjekt-Objekt-Trennung",
+          "woerter": [
+            "Beziehungsgeschehen",
+            "Subjekt-Objekt",
+            "Subjekt und Objekt",
+            "vor jeder Trennung",
+            "vor der Trennung",
+            "vor jeder Subjekt-Objekt"
+          ]
+        },
+        {
+          "id": "neue-achsen-intentionslos",
+          "titel": "neue Resonanzachsen mit intentionsloser Antwort",
+          "woerter": [
+            "Resonanzachse",
+            "Resonanzachsen",
+            "intentionslos",
+            "ohne Intentionalität",
+            "nicht-intentional",
+            "nicht intentional"
+          ]
+        },
+        {
+          "id": "unverfuegbarkeit-gestaltung",
+          "titel": "Unverfügbarkeit und Gestaltungsdimension",
+          "woerter": [
+            "Unverfügbarkeit",
+            "Unverfügbar",
+            "Gestaltungsdimension",
+            "bewusst gestaltet",
+            "gestaltet werden",
+            "Bedingungen ihrer Möglichkeit"
+          ]
+        },
+        {
+          "id": "wahrheit-zu-antwortfrage",
+          "titel": "Verschiebung von der Wahrheits- zur Antwortfrage",
+          "woerter": [
+            "Wahrheitsfrage",
+            "Antwortfrage",
+            "von der Wahrheit zur Antwort",
+            "epistemologische Wendung",
+            "epistemologische Verschiebung"
+          ]
+        }
       ]
     },
     {
@@ -36,12 +129,36 @@
       "nummer": 3,
       "titel": "Schattenlicht-Prinzip und Weltfaltung",
       "wortlaut": "Schattenlicht-Prinzip und Weltfaltung.",
-      "schluesselwoerter": ["Schattenlicht", "Schatten", "Kontrast", "Weltfaltung", "Faltung", "gefaltet", "entfaltet", "Latent"],
-      "begriffe": ["schattenlicht", "schatten", "licht", "weltfaltung", "raumfaltung"],
+      "schluesselwoerter": [
+        "Schattenlicht",
+        "Schatten",
+        "Kontrast",
+        "Weltfaltung",
+        "Faltung",
+        "gefaltet",
+        "entfaltet",
+        "Latent"
+      ],
+      "begriffe": [
+        "schattenlicht",
+        "schatten",
+        "licht",
+        "weltfaltung",
+        "raumfaltung"
+      ],
       "werkAnker": [
-        { "chunk": "e33105fbf531", "zitat": "Die Resonanzvernunft operiert nach dem Schattenlicht-Prinzip: Sie macht sichtbar, was zuvor im Verborgenen lag, nicht durch direkte Beleuchtung, sondern durch die Erzeugung von Kontrasten und Differenzen." },
-        { "chunk": "11091fc39de3", "zitat": "Schattenlicht kann auch Projektion sein" },
-        { "chunk": "05db68205d94", "zitat": "nicht Addition von Wissen, sondern Explikation von Latentem" }
+        {
+          "chunk": "e33105fbf531",
+          "zitat": "Die Resonanzvernunft operiert nach dem Schattenlicht-Prinzip: Sie macht sichtbar, was zuvor im Verborgenen lag, nicht durch direkte Beleuchtung, sondern durch die Erzeugung von Kontrasten und Differenzen."
+        },
+        {
+          "chunk": "11091fc39de3",
+          "zitat": "Schattenlicht kann auch Projektion sein"
+        },
+        {
+          "chunk": "05db68205d94",
+          "zitat": "nicht Addition von Wissen, sondern Explikation von Latentem"
+        }
       ]
     },
     {
@@ -49,11 +166,29 @@
       "nummer": 4,
       "titel": "Resonanzimperativ und Kritik resonanzverhindernder Strukturen",
       "wortlaut": "Resonanzimperativ und Kritik resonanzverhindernder Strukturen.",
-      "schluesselwoerter": ["Resonanzimperativ", "Handle so", "resonanzverhindernd", "Bedingungen der Möglichkeit von Resonanz", "Struktur", "Geschäftsmodell"],
-      "begriffe": ["resonanzimperativ", "echo-kammer", "entfremdung", "freiheit"],
+      "schluesselwoerter": [
+        "Resonanzimperativ",
+        "Handle so",
+        "resonanzverhindernd",
+        "Bedingungen der Möglichkeit von Resonanz",
+        "Struktur",
+        "Geschäftsmodell"
+      ],
+      "begriffe": [
+        "resonanzimperativ",
+        "echo-kammer",
+        "entfremdung",
+        "freiheit"
+      ],
       "werkAnker": [
-        { "chunk": "c95223bf5115", "zitat": "Handle so, dass dein Handeln die Bedingungen der Möglichkeit von Resonanz bewahrt." },
-        { "chunk": "c1bf410111ab", "zitat": "eine Kritik der resonanzverhindernden Strukturen (was Resonanz systematisch blockiert)" }
+        {
+          "chunk": "c95223bf5115",
+          "zitat": "Handle so, dass dein Handeln die Bedingungen der Möglichkeit von Resonanz bewahrt."
+        },
+        {
+          "chunk": "c1bf410111ab",
+          "zitat": "eine Kritik der resonanzverhindernden Strukturen (was Resonanz systematisch blockiert)"
+        }
       ]
     },
     {
@@ -61,12 +196,35 @@
       "nummer": 5,
       "titel": "Relationale Ontologie mit expliziter Asymmetrie",
       "wortlaut": "Relationale Ontologie mit expliziter Asymmetrie (Mensch erlebt, Maschine prozessiert).",
-      "schluesselwoerter": ["Asymmetrie", "asymmetrisch", "erlebt", "prozessiert", "relational", "Zwischen", "Substanz"],
-      "begriffe": ["zwischen", "sein", "andere", "ich-du", "wesen"],
+      "schluesselwoerter": [
+        "Asymmetrie",
+        "asymmetrisch",
+        "erlebt",
+        "prozessiert",
+        "relational",
+        "Zwischen",
+        "Substanz"
+      ],
+      "begriffe": [
+        "zwischen",
+        "sein",
+        "andere",
+        "ich-du",
+        "wesen"
+      ],
       "werkAnker": [
-        { "chunk": "06c921c0f134", "zitat": "Der Mensch erlebt die Begegnung; die Maschine prozessiert sie." },
-        { "chunk": "c2f4a3b49f45", "zitat": "Diese Asymmetrie ist kein Mangel der Theorie, sondern ein ontologisches Datum." },
-        { "chunk": "847edf701a46", "zitat": "Kritik der Substanzontologie" }
+        {
+          "chunk": "06c921c0f134",
+          "zitat": "Der Mensch erlebt die Begegnung; die Maschine prozessiert sie."
+        },
+        {
+          "chunk": "c2f4a3b49f45",
+          "zitat": "Diese Asymmetrie ist kein Mangel der Theorie, sondern ein ontologisches Datum."
+        },
+        {
+          "chunk": "847edf701a46",
+          "zitat": "Kritik der Substanzontologie"
+        }
       ]
     }
   ]

@@ -1,7 +1,7 @@
 ---
 kind: metawerk-prompt
 dienst: werkfortschreibung
-version: 2
+version: 3
 stand: 2026-12-04
 benutzt: [formprinzipien.md, spannungen.json]
 ---
@@ -39,6 +39,8 @@ ANKER. Nur Anker aus der erlaubten Liste; höchstens {{MAX_ANKER}}, mindestens
 ein Begriff (`begriff:`) und eine Werkstelle (`werk:`). Im Fließtext nie als
 Kennung oder Beleg.
 Nennst du eine Spannung unter SPANNUNGEN, setze mindestens einen ihrer Anker aus der erlaubten Liste.
+Ist die Spannung epistemologische-wendung-rosa deklariert, muss mindestens eine der vier Bewegungen im Text vollzogen sein, nicht nur angeleuchtet: Beziehungsgeschehen vor der Subjekt-Objekt-Trennung; neue Resonanzachsen mit intentionsloser Antwort; Unverfügbarkeit zusammen mit der Gestaltungsdimension; Verschiebung von der Wahrheits- zur Antwortfrage. Rosa darf höchstens einmal genannt werden.
+Keine zusammengezogenen Wörter (wie „dasEcho“).
 
 {{UNTRUSTED_RULE}}
 

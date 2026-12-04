@@ -197,12 +197,29 @@ describe("autoKernsaetzeToPublish", () => {
 
   it("veröffentlicht einen stimmigen Entwurf und lässt Bestehendes stehen", () => {
     const published = autoKernsaetzeToPublish({
-      drafts: [draft, { ...draft, id: "ERK-2", answerId: "B", kernsatz: "Markus schreibt unvollständig" }],
+      drafts: [draft],
       existing: [{ id: "ERK-ALT", answerId: "Z", actor: "admin" }],
       withdrawnAnswerIds: [],
     });
     expect(published.map(e => e.answerId)).toEqual(["A"]);
     expect(published[0].actor).toBe("auto");
+  });
+
+  it("hält den ganzen Schwung zurück, wenn die Eval unter der Schwelle liegt", () => {
+    expect(autoKernsaetzeToPublish({
+      drafts: [draft, { ...draft, id: "ERK-2", answerId: "B", kernsatz: "Markus schreibt unvollständig" }],
+      existing: [],
+      withdrawnAnswerIds: [],
+    })).toEqual([]);
+  });
+
+  it("veröffentlicht einen zurückgenommenen Satz nicht wieder", () => {
+    expect(autoKernsaetzeToPublish({
+      drafts: [draft],
+      existing: [],
+      withdrawnAnswerIds: [],
+      withdrawnKernsatzIds: ["ERK-1"],
+    })).toEqual([]);
   });
 
   it("überschreibt weder Bestätigtes noch Zurückgenommenes", () => {
@@ -240,6 +257,7 @@ describe("Workflow Erkenntnisse neu erzeugen", () => {
     expect(yml).toContain("git push origin HEAD:main");
     expect(yml).toContain("scripts/validate-resonanzen.ts");
     expect(yml).toContain("insightVoice.test.ts");
+    expect(yml).toContain("insightEval.test.ts");
     expect(yml).not.toContain("gh pr create");
     expect(fs.existsSync(".github/triggers/regenerate-erkenntnisse")).toBe(true);
   });

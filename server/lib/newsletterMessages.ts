@@ -17,6 +17,7 @@ export interface FeedSnippet {
   title: string;
   summary: string;
   link: string;
+  auto: boolean;
 }
 
 function unescapeXml(s: string): string {
@@ -42,7 +43,8 @@ export function parseFeedEntries(xml: string): FeedSnippet[] {
     const linkMatch = block.match(/<link\s+href="([^"]+)"/);
     const date = (updated || title).slice(0, 10);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !summary) continue;
-    out.push({ date, title, summary, link: linkMatch ? unescapeXml(linkMatch[1]) : "" });
+    const auto = /<category\s+term="automatisch"\s*\/>/.test(block) || title.includes("(automatisch)");
+    out.push({ date, title, summary, link: linkMatch ? unescapeXml(linkMatch[1]) : "", auto });
   }
   return out;
 }
@@ -97,7 +99,14 @@ export function digestMail(sub: Subscriber, snippets: FeedSnippet[], cadence: Ca
   const subject = cadence === "daily"
     ? snippets[0].title || `Erkenntnis des Tages — ${snippets[0].date}`
     : "Erkenntnisse der Woche";
-  const textParts = snippets.map(s => [s.title, "", s.summary, s.link ? `\n${s.link}` : ""].filter(Boolean).join("\n"));
+  const textParts = snippets.map(s => [
+    s.title,
+    s.auto ? "automatisch" : "",
+    "",
+    s.summary,
+    s.link ? `\n${s.link}` : "",
+    s.auto ? `\nHerkunft: ${site}/herkunft` : "",
+  ].filter(Boolean).join("\n"));
   const text = [
     ...textParts,
     "",
@@ -109,7 +118,8 @@ export function digestMail(sub: Subscriber, snippets: FeedSnippet[], cadence: Ca
   ].join("\n\n");
   const htmlParts = snippets.map(s => {
     const link = s.link ? ` <a href="${escapeHtml(s.link)}">Zum Begriff</a>` : "";
-    return `<h2>${escapeHtml(s.title)}</h2><p>${escapeHtml(s.summary)}</p><p>${link}</p>`;
+    const origin = s.auto ? `<p>automatisch · <a href="${escapeHtml(site)}/herkunft">Herkunft</a></p>` : "";
+    return `<h2>${escapeHtml(s.title)}</h2>${origin}<p>${escapeHtml(s.summary)}</p><p>${link}</p>`;
   });
   const html = [
     ...htmlParts,

@@ -118,7 +118,7 @@ export const VORLAEUFIGKEIT: RegExp[] = [
 ];
 
 /** Schließungs- und Aufhebungsvokabular (Prinzip 3 und 6). */
-const SCHLIESSUNG: Array<{ re: RegExp; prinzip: string; negierbar?: boolean }> = [
+const SCHLIESSUNG: Array<{ re: RegExp; prinzip: string; negierbar?: boolean; schwere?: Schwere; regel?: string }> = [
   { re: /\bSynthes\w*/i, prinzip: P.ohneAufhebung, negierbar: true },
   { re: /\bsynthetisier\w*/i, prinzip: P.ohneAufhebung, negierbar: true },
   { re: /\baufgehoben\b/i, prinzip: P.ohneAufhebung, negierbar: true },
@@ -156,9 +156,12 @@ const SCHLIESSUNG: Array<{ re: RegExp; prinzip: string; negierbar?: boolean }> =
   // Stimm-Floskeln aus OUTPUT_VOICE_RULE (server/lib/promptSafety.ts)
   { re: /\btiefgründig\w*/i, prinzip: P.falte },
   { re: /\bBegriffsraum\w*/i, prinzip: P.falte },
+  // unverneintes „dialektisch*“ tendiert zur Aufhebung (nur Warnung)
+  { re: /\bDialektik\b/i, prinzip: P.ohneAufhebung, negierbar: true, schwere: "warnung", regel: "dialektik" },
+  { re: /\bdialektisch\w*/i, prinzip: P.ohneAufhebung, negierbar: true, schwere: "warnung", regel: "dialektik" },
 ];
 
-const NEGATION_VOR = /(?:\bohne|\bnicht|\bkein\w*|\bnie|\bniemals|\bweder|\bnoch)\s+(?:\S+\s+){0,3}$/i;
+const NEGATION_VOR = /(?:\bohne|\bnicht|\bkein\w*|\bnie|\bniemals|\bweder|\bnoch)(?:\s+(?:\S+\s+){0,3}|-)$/i;
 
 /** Belegstil statt Spannungsmoment (Prinzip 4). */
 const BELEG: RegExp[] = [
@@ -223,6 +226,16 @@ export function opensAtEnd(paragraph: string): boolean {
   return /\?\s*$/.test(paragraph.trim()) || countVorlaeufigkeit(paragraph) > 0;
 }
 
+/** Eine charakteristische Bewegung einer Spannung (Wortfamilie). */
+export interface SpannungBewegung { id: string; titel: string; woerter: string[] }
+
+export interface ProseOptions {
+  /** Wenn gesetzt, ersetzt die Bewegungsprüfung die flache Schlüsselwortliste für diese Spannung. */
+  bewegungen?: Record<string, SpannungBewegung[]>;
+  /** Tokens, die als Fugenwort (Klein+Groß) erlaubt sind, etwa Begriffsnetz-Bezeichnungen. */
+  fugenAusnahmen?: Iterable<string>;
+}
+
 /**
  * Prüft den Fließtext (TEXT-Abschnitt) gegen die Formprinzipien.
  * `spannungKeywords`: pro deklarierter Spannung die Schlüsselwörter.
@@ -231,6 +244,7 @@ export function checkProse(
   text: string,
   art: TextArt,
   spannungKeywords: Record<string, string[]> = {},
+  opts: ProseOptions = {},
 ): Befund[] {
   const L = LIMITS[art];
   const out: Befund[] = [];
@@ -262,12 +276,15 @@ export function checkProse(
   if (marker < L.minVorlaeufigkeit) push(out, "vorlaeufigkeit", P.vorlaeufig, `${marker} Vorläufigkeitsmarker < ${L.minVorlaeufigkeit}`);
 
   // Prinzip 3 + 6: Schließungsvokabular
-  for (const { re, prinzip, negierbar } of SCHLIESSUNG) {
+  for (const { re, prinzip, negierbar, schwere, regel } of SCHLIESSUNG) {
     const g = new RegExp(re.source, re.flags.includes("g") ? re.flags : re.flags + "g");
     for (const m of t.matchAll(g)) {
       const idx = m.index ?? 0;
       if (negierbar && NEGATION_VOR.test(t.slice(Math.max(0, idx - 40), idx))) continue;
-      push(out, "schliessung", prinzip, `„${m[0]}“ in „${excerpt(t, idx)}“`);
+      const hinweis = regel === "dialektik"
+        ? " — unverneint weist das auf eine Aufhebung hin; verneinen oder die Spannung offen halten"
+        : "";
+      push(out, regel ?? "schliessung", prinzip, `„${m[0]}“ in „${excerpt(t, idx)}“${hinweis}`, schwere ?? "fehler");
     }
   }
 
@@ -323,9 +340,30 @@ export function checkProse(
   for (const re of DESTRUKTION) { const m = t.match(re); if (m) push(out, "destruktion", P.destruktion, `„${m[0]}“`); }
   for (const re of SYSTEM) { const m = t.match(re); if (m) push(out, "systemarchitektur", P.system, `„${m[0]}“`); }
 
+  // Zusammengezogene Wörter (dasEcho): Kleinbuchstabe unmittelbar vor Großbuchstabe im Token
+  const ausnahmen = new Set(opts.fugenAusnahmen ?? []);
+  for (const m of t.matchAll(/[A-Za-zÄÖÜäöüß]*[a-zäöü][A-ZÄÖÜ][A-Za-zÄÖÜäöüß]*/g)) {
+    if (ausnahmen.has(m[0])) continue;
+    push(out, "fugenwort", P.falte, `zusammengezogenes Wort „${m[0]}“ in „${excerpt(t, m.index ?? 0)}“ (Worttrennung fehlt)`);
+  }
+
+  // Rosa höchstens einmal (sparsame Genealogie der Wendung)
+  const rosa = t.match(/\bRosas?\b/g) ?? [];
+  if (rosa.length > 1) {
+    push(out, "rosa-genealogie", P.genealogie, `Rosa ${rosa.length}× genannt, höchstens einmal (sparsame Genealogie)`);
+  }
+
   // Bestimmende Spannungen im Text sichtbar
   const lower = t.toLowerCase();
   for (const [id, kws] of Object.entries(spannungKeywords)) {
+    const fams = opts.bewegungen?.[id];
+    if (fams && fams.length) {
+      const hit = fams.some(f => f.woerter.some(w => lower.includes(w.toLowerCase())));
+      if (!hit) {
+        push(out, "spannung-bewegung", P.spannungen, `Spannung „${id}“ deklariert, aber keine ihrer charakteristischen Bewegungen hörbar (${fams.map(f => f.titel).join(" / ")})`);
+      }
+      continue;
+    }
     if (!kws.some(k => lower.includes(k.toLowerCase()))) {
       push(out, "spannung-unsichtbar", P.spannungen, `Spannung „${id}“ deklariert, im Text aber nicht sichtbar (keins von: ${kws.slice(0, 4).join(", ")} …)`);
     }
@@ -353,9 +391,15 @@ export function hasFehler(b: Befund[]): boolean {
 /** Kompakte Rückmeldung für den Korrekturlauf im Prompt. */
 export function befundeAlsKorrektur(b: Befund[]): string {
   const f = b.filter(x => x.schwere === "fehler");
+  const w = b.filter(x => x.schwere === "warnung");
   if (!f.length) return "";
-  return [
+  const lines = [
     "KORREKTUR: Der vorige Entwurf verletzte die Formprinzipien. Schreibe ihn neu und vermeide genau diese Befunde:",
     ...f.map(x => `- [${x.prinzip}] ${x.regel}: ${x.detail}`),
-  ].join("\n");
+  ];
+  if (w.length) {
+    lines.push("Außerdem lagen Warnungen vor (allein kein Ablehnungsgrund, bitte trotzdem beheben):");
+    lines.push(...w.map(x => `- [${x.prinzip}] ${x.regel}: ${x.detail}`));
+  }
+  return lines.join("\n");
 }
