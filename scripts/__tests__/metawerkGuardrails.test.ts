@@ -1,0 +1,114 @@
+/**
+ * Schutzwälle der Formprinzipien (prompts/metawerk/formprinzipien.md).
+ * Jede Regel: ein Text, der sie verletzt, wird erkannt; der Referenztext
+ * (Testfixture, von Hand geschrieben, kein Modell-Output) besteht.
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { checkProse, checkVorbemerkung, countVorlaeufigkeit, sentences, hasFehler } from "../metawerk/lib/guardrails";
+
+const GOOD = fs.readFileSync(path.join(__dirname, "fixtures/metawerk/gute-resonanz.txt"), "utf8");
+const KW = { "relationale-ontologie-asymmetrie": ["Asymmetrie", "Zwischen"] };
+const regeln = (t: string, kw: Record<string, string[]> = KW) => checkProse(t, "resonanz", kw).filter(b => b.schwere === "fehler").map(b => b.regel);
+const paras = GOOD.trim().split(/\n\s*\n/);
+const withLast = (last: string) => [...paras.slice(0, -1), last].join("\n\n");
+const inject = (s: string) => GOOD.replace("und doch zeigt sich", `${s}, und doch zeigt sich`);
+
+describe("Referenztext", () => {
+  it("besteht alle Formprüfungen", () => {
+    const b = checkProse(GOOD, "resonanz", KW);
+    expect(b.filter(x => x.schwere === "fehler")).toEqual([]);
+  });
+  it("Satzzerlegung schützt Abkürzungen", () => {
+    expect(sentences("Das ist z. B. ein Satz mit Einschub. Und hier der zweite.")).toHaveLength(2);
+  });
+});
+
+describe("Prinzip 1: gefaltete Prosa", () => {
+  it("kurze Sätze und Aphorismen fallen auf", () => {
+    const kurz = "Resonanz ist offen. Sie zeigt sich. Das Zwischen bleibt offen. Asymmetrie trägt. ".repeat(12);
+    expect(regeln(kurz)).toEqual(expect.arrayContaining(["satzlaenge", "kurzsaetze"]));
+  });
+  it("ein Einzelsatz-Absatz ist ein Merksatz", () => {
+    expect(regeln(GOOD.replace(paras[1], "Das Zwischen trägt uns.\n\n" + paras[1]))).toContain("aphorismus");
+  });
+});
+
+describe("Prinzip 2: sichtbare Vorläufigkeit", () => {
+  it("zählt Marker", () => { expect(countVorlaeufigkeit(GOOD)).toBeGreaterThanOrEqual(2); });
+  it("Gewissheitsfloskeln glätten", () => { expect(regeln(inject("zweifellos"))).toContain("schliessung"); });
+});
+
+describe("Prinzip 3: Bewegung ohne Aufhebung", () => {
+  it("„Synthese“ und „aufgehoben“ sind verboten", () => {
+    expect(regeln(inject("in einer höheren Synthese"))).toContain("schliessung");
+    expect(regeln(inject("darin aufgehoben"))).toContain("schliessung");
+  });
+  it("verneint ist erlaubt: „ohne Aufhebung“, „keine Synthese“", () => {
+    expect(regeln(inject("eine Bewegung ohne Aufhebung, keine Synthese"))).not.toContain("schliessung");
+  });
+  it("letzter Absatz darf nicht schließen", () => {
+    const zu = "So wird deutlich, dass das Subjekt aus der Beziehung hervorgeht und ihr gegenüber seinen Stand im erinnerten Abstand gewinnt, den die Asymmetrie zwischen Mensch und Maschine eröffnet und der das Zwischen trägt.";
+    expect(regeln(withLast(zu))).toContain("schlussabsatz");
+  });
+});
+
+describe("Prinzip 4: sparsame Genealogie", () => {
+  it("Belegstil wird erkannt", () => {
+    expect(regeln(inject("wie Teil VII zeigt"))).toContain("beleg");
+    expect(regeln(inject("(vgl. Abschnitt 5.1)"))).toContain("beleg");
+    expect(regeln(inject("werk:06c921c0f134"))).toContain("beleg");
+  });
+  it("zu viele Namen der Tradition", () => {
+    expect(regeln(inject("mit Kant, Hegel, Heidegger und Nietzsche"))).toContain("genealogie");
+  });
+});
+
+describe("Prinzip 5: begrenzte Herkunftsmarkierung", () => {
+  it("Selbstbezug auf das Verfahren gehört nicht in den Fließtext", () => {
+    expect(regeln(inject("wie dieses Sprachmodell"))).toContain("herkunft-im-text");
+    expect(regeln(inject("die KI"))).toContain("herkunft-im-text");
+    expect(regeln(inject("der generierte Gedanke"))).toContain("herkunft-im-text");
+  });
+  it("Vorbemerkung: knapp und benennt die maschinelle Herkunft", () => {
+    expect(hasFehler(checkVorbemerkung("Maschinelle Resonanz auf einen humanen Impuls, ungeprüft.", "resonanz"))).toBe(false);
+    expect(hasFehler(checkVorbemerkung("", "resonanz"))).toBe(true);
+    expect(hasFehler(checkVorbemerkung("Ein Text.", "resonanz"))).toBe(true);
+    expect(hasFehler(checkVorbemerkung("maschinell ".repeat(60), "resonanz"))).toBe(true);
+  });
+});
+
+describe("Prinzip 6: Verzicht auf Schließungsformen", () => {
+  it("Listen, Überschriften, Etiketten, Zählwörter, Fazit", () => {
+    expect(regeln(GOOD + "\n\n- erster Punkt\n- zweiter Punkt")).toContain("aufzaehlung");
+    expect(regeln("## Kernaussage\n\n" + GOOD)).toEqual(expect.arrayContaining(["ueberschrift", "schliessung"]));
+    expect(regeln(inject("**Merke:** dies"))).toContain("ueberschrift");
+    expect(regeln(inject("Erstens"))).toContain("aufzaehlung");
+    expect(regeln(inject("zusammenfassend"))).toContain("schliessung");
+  });
+});
+
+describe("Asymmetrie, Stimme, Destruktion, System", () => {
+  it("der Maschine wird kein Erleben zugeschrieben", () => {
+    expect(regeln(GOOD.replace("Der Mensch erlebt die Begegnung,", "Die Maschine erlebt die Begegnung,"))).toContain("asymmetrie");
+    expect(regeln(inject("im maschinellen Erleben"))).toContain("asymmetrie");
+  });
+  it("verneinte Zuschreibung ist erlaubt", () => {
+    expect(regeln(GOOD)).not.toContain("asymmetrie"); // „weil sie nicht weiß“
+  });
+  it("keine Autorenstimme, keine Destruktion, keine Architektonik", () => {
+    expect(regeln(inject("ich behaupte"))).toContain("autorenstimme");
+    expect(regeln(inject("widerlegt"))).toContain("destruktion");
+    expect(regeln(inject("eine Architektonik"))).toContain("systemarchitektur");
+  });
+  it("„das Ich“ als Begriff ist keine Autorenstimme", () => {
+    expect(regeln(inject("das Ich und das Du"))).not.toContain("autorenstimme");
+  });
+});
+
+describe("Spannungen sichtbar", () => {
+  it("deklarierte Spannung ohne Spur im Text ist ein Fehler", () => {
+    expect(regeln(GOOD, { "schattenlicht-weltfaltung": ["Schattenlicht", "Kontrast"] })).toContain("spannung-unsichtbar");
+  });
+});

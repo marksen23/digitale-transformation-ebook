@@ -1,0 +1,74 @@
+/**
+ * validate.ts — Gesamtprüfung von content/metawerk (CLI `validate`, CI, Test).
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+import { loadSpec, keywordsFor } from "./spec.js";
+import { checkProse, LIMITS, type TextArt } from "./guardrails.js";
+import {
+  compareRevision, tensionCoverage, validateBestimmung, validateImpuls, validateResonanz, validateVersionChain,
+  type Art, type Problem,
+} from "./schema.js";
+import { ROOT, ankerKontext, loadKontext, loadRecords } from "./store.js";
+
+const rel = (p: string) => path.relative(ROOT, p);
+
+function artForFile(f: string): Art | null {
+  if (f.startsWith("content/metawerk/impulse/")) return "impuls";
+  if (f.startsWith("content/metawerk/resonanzen/")) return "resonanz";
+  if (f.startsWith("content/metawerk/bestimmungen/")) return "bestimmung";
+  return null;
+}
+
+/** Prüft den ganzen Bereich content/metawerk; optional die Unveränderlichkeit gegenüber `base`. */
+export function validateAll(base?: string): Problem[] {
+  const spec = loadSpec(ROOT);
+  const k = loadKontext();
+  const recs = loadRecords();
+  const ctx = ankerKontext(k, recs);
+  const probs: Problem[] = [];
+  for (const r of recs.impulse) {
+    probs.push(...validateImpuls(r.rec));
+    if (path.basename(r.file, ".md") !== r.rec.id) probs.push({ id: r.rec.id, schwere: "fehler", regel: "pfad", detail: `Datei ${rel(r.file)} ≠ id` });
+  }
+  const proseCheck = (id: string, text: string, art: TextArt, sp: string[], version: number) => {
+    const b = checkProse(text, art, keywordsFor(spec.spannungen, sp));
+    for (const x of b) probs.push({ id, regel: `form:${x.regel}`, detail: `[${x.prinzip}] ${x.detail}`, schwere: version === spec.formprinzipienVersion ? x.schwere : "warnung" });
+  };
+  for (const r of recs.resonanzen) {
+    probs.push(...validateResonanz(r.rec, spec.spannungen, ctx, LIMITS.resonanz.maxAnker));
+    proseCheck(r.rec.id, r.rec.text, "resonanz", r.rec.spannungen ?? [], r.rec.schutzwall?.formprinzipien_version);
+  }
+  const slugs = new Map<string, number[]>();
+  for (const r of recs.bestimmungen) {
+    const parts = rel(r.file).split(path.sep);
+    const pfadSlug = parts[parts.length - 2];
+    const pfadVersion = Number(path.basename(r.file, ".md").replace(/^v/, ""));
+    probs.push(...validateBestimmung(r.rec, spec.spannungen, ctx, LIMITS.bestimmung.maxAnker, pfadSlug, pfadVersion));
+    proseCheck(`${r.rec.id}@v${r.rec.version}`, r.rec.text, "bestimmung", r.rec.spannungen ?? [], r.rec.schutzwall?.formprinzipien_version);
+    slugs.set(pfadSlug, [...(slugs.get(pfadSlug) ?? []), pfadVersion]);
+  }
+  for (const [slug, vs] of slugs) probs.push(...validateVersionChain(slug, vs));
+  // Abdeckung der Spannungen über die Zeit (Warnung, kein Fehler)
+  if (recs.bestimmungen.length) {
+    const cov = tensionCoverage(spec.spannungen, recs.bestimmungen.map(b => b.rec));
+    const offen = [...cov.entries()].filter(([, n]) => n === 0).map(([id]) => id);
+    if (offen.length) probs.push({ id: "metawerk", schwere: "warnung", regel: "abdeckung", detail: `noch keine Bestimmung bewegt sich in: ${offen.join(", ")}` });
+  }
+  // Unveränderlichkeit gegenüber der Basis
+  if (base) {
+    const out = execFileSync("git", ["diff", "--name-status", "--no-renames", base, "--", "content/metawerk"], { cwd: ROOT, encoding: "utf8" });
+    for (const line of out.split("\n").filter(Boolean)) {
+      const [st, f] = line.split("\t");
+      const art = artForFile(f);
+      if (!art) continue;
+      if (st === "D") { probs.push({ id: f, schwere: "fehler", regel: "unveraendert", detail: "bestehende Fassung gelöscht (Fassungen bleiben erhalten; verwerfen per review)" }); continue; }
+      if (st !== "M") continue;
+      const oldMd = execFileSync("git", ["show", `${base}:${f}`], { cwd: ROOT, encoding: "utf8" });
+      const newMd = fs.readFileSync(path.join(ROOT, f), "utf8");
+      for (const e of compareRevision(art, oldMd, newMd)) probs.push({ id: f, schwere: "fehler", regel: "unveraendert", detail: e });
+    }
+  }
+  return probs;
+}
