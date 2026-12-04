@@ -1,5 +1,9 @@
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { fillTemplate, parseModelOutput } from "../metawerk/lib/output";
+import type { ParsedOutput } from "../metawerk/lib/output";
+import { loadSpec } from "../metawerk/lib/spec";
+import { ergaenzeSpannungsanker } from "../metawerk/lib/pipeline";
 
 describe("Marker-Ausgabe", () => {
   it("liest alle Abschnitte", () => {
@@ -16,5 +20,30 @@ describe("Marker-Ausgabe", () => {
   });
   it("Vorlage: offene Platzhalter werden gemeldet", () => {
     expect(fillTemplate("{{A}} {{B}}", { A: 1 }).offen).toEqual(["B"]);
+  });
+});
+
+describe("ergaenzeSpannungsanker", () => {
+  it("setzt den ersten erlaubten Pflichtanker, wenn eine Spannung ohne Anker genannt ist", () => {
+    const spec = loadSpec(path.resolve(__dirname, "../.."));
+    const parsed: ParsedOutput = {
+      titel: "",
+      vorbemerkung: "",
+      text: "",
+      spannungen: ["antwortfaehigkeit-ohne-intentionalitaet"],
+      anker: ["werk:df2f03586995", "begriff:denken"],
+      offeneFragen: [],
+      fehlend: [],
+    };
+    const erlaubt = [
+      "werk:df2f03586995",
+      "begriff:denken",
+      "begriff:antwort",
+      "werk:25a90f5be128",
+    ];
+    const added = ergaenzeSpannungsanker(parsed, erlaubt, spec);
+    expect(added.length).toBe(1);
+    expect(parsed.anker).toContain(added[0]);
+    expect(["begriff:antwort", "werk:25a90f5be128"].some(a => parsed.anker.includes(a))).toBe(true);
   });
 });

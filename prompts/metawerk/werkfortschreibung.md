@@ -1,7 +1,7 @@
 ---
 kind: metawerk-prompt
 dienst: werkfortschreibung
-version: 1
+version: 2
 stand: 2026-12-04
 benutzt: [formprinzipien.md, spannungen.json]
 ---
@@ -38,6 +38,7 @@ sich in mindestens einer davon, vorrangig in: {{FOKUS_SPANNUNG}}.
 ANKER. Nur Anker aus der erlaubten Liste; höchstens {{MAX_ANKER}}, mindestens
 ein Begriff (`begriff:`) und eine Werkstelle (`werk:`). Im Fließtext nie als
 Kennung oder Beleg.
+Nennst du eine Spannung unter SPANNUNGEN, setze mindestens einen ihrer Anker aus der erlaubten Liste.
 
 {{UNTRUSTED_RULE}}
 
@@ -47,7 +48,7 @@ Ein offener Titel, keine These, höchstens 90 Zeichen, ohne Doppelpunkt-Etikett.
 === VORBEMERKUNG ===
 Ein bis zwei knappe Sätze zur Herkunft (Meta-Verarbeitung geprüfter Resonanzen), höchstens {{MAX_VORBEMERKUNG}} Zeichen.
 === TEXT ===
-{{MIN_ABSAETZE}} bis {{MAX_ABSAETZE}} Absätze gefaltete Prosa, zusammen {{MIN_ZEICHEN}} bis {{MAX_ZEICHEN}} Zeichen. Keine Überschriften, keine Listen. Der letzte Absatz öffnet.
+{{MIN_ABSAETZE}} bis {{MAX_ABSAETZE}} Absätze gefaltete Prosa, zusammen {{MIN_ZEICHEN}} bis {{MAX_ZEICHEN}} Zeichen. Keine Überschriften, keine Listen. Der letzte Absatz öffnet (Vorläufigkeitsmarker oder Frage). Beginnt er mit So, Damit, Somit oder Also, muss er selbst sichtbar offen bleiben; eine Schlussgeste ohne Öffnung ist ausgeschlossen.
 === SPANNUNGEN ===
 Komma-getrennte IDs der Spannungen.
 === ANKER ===

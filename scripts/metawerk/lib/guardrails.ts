@@ -111,7 +111,7 @@ export function wordCount(s: string): number {
 
 /** Marker sichtbarer Vorläufigkeit (Prinzip 2). Case-insensitiv. */
 export const VORLAEUFIGKEIT: RegExp[] = [
-  /zeigt sich/i, /bleibt offen/i, /offen bleibt/i, /offen\s+(?:zu\s+)?halten/i, /entzieht sich/i, /was sich entzieht/i,
+  /zeigt sich/i, /bleibt offen/i, /bleibt (?:die |eine |diese )?Bestimmung offen/i, /offen bleibt/i, /offen\s+(?:zu\s+)?halten/i, /entzieht sich/i, /was sich entzieht/i,
   /sich (?:noch )?nicht (?:ab)?schließ/i, /vorläufig/i, /noch nicht/i, /unabgeschlossen/i, /unentschieden/i,
   /in der schwebe/i, /ließe sich/i, /wäre zu fragen/i, /bleibt zu (?:denken|fragen)/i, /nicht (?:ganz|restlos|vollständig) (?:fassen|einholen|bestimmen)/i,
   /tastend/i, /andeutet/i, /deutet sich an/i, /öffnet sich/i, /wieder öffnet/i, /offen lässt/i, /lässt offen/i,
@@ -124,7 +124,11 @@ const SCHLIESSUNG: Array<{ re: RegExp; prinzip: string; negierbar?: boolean }> =
   { re: /\baufgehoben\b/i, prinzip: P.ohneAufhebung, negierbar: true },
   { re: /\bAufhebung\b/i, prinzip: P.ohneAufhebung, negierbar: true },
   { re: /\bVollendung\b/i, prinzip: P.ohneAufhebung, negierbar: true },
-  { re: /\bvollende[tn]?\w*/i, prinzip: P.ohneAufhebung, negierbar: true },
+  // nur architektonisches Vollenden, nicht z. B. „vollendete Entitäten“ in einer Abgrenzung
+  { re: /\bist vollendet\b/i, prinzip: P.ohneAufhebung, negierbar: true },
+  { re: /\bwird vollendet\b/i, prinzip: P.ohneAufhebung, negierbar: true },
+  { re: /\bvollendet (?:die|das|unsere|ein|eine)\b/i, prinzip: P.ohneAufhebung, negierbar: true },
+  { re: /\bvollendete[sn]? (?:Werk|System|Bestimmung|Architektur|Lehre)\b/i, prinzip: P.ohneAufhebung, negierbar: true },
   { re: /\babschließend\w*/i, prinzip: P.schliessung, negierbar: true },
   { re: /\bzusammenfassend\b/i, prinzip: P.schliessung },
   { re: /\bzusammengefasst\b/i, prinzip: P.schliessung },
@@ -267,10 +271,15 @@ export function checkProse(
     }
   }
 
-  // Prinzip 3: der letzte Absatz schließt nicht
+  // Prinzip 3: der letzte Absatz schließt nicht.
+  // „Damit bleibt die Bestimmung offen…“ beginnt mit So/Damit, öffnet aber; nur
+  // Schlussgesten ohne Öffnung (oder harte Schließer) sind ein Fehler.
   const last = paras[paras.length - 1] ?? "";
-  if (SCHLUSSGESTE.test(last)) push(out, "schlussabsatz", P.ohneAufhebung, `letzter Absatz beginnt mit Schlussgeste: „${excerpt(last, 0, 40)}“`);
-  if (last && !opensAtEnd(last)) push(out, "schlussabsatz", P.ohneAufhebung, "letzter Absatz trägt keine Öffnung (kein Vorläufigkeitsmarker, keine Frage)");
+  const lastOpens = last ? opensAtEnd(last) : false;
+  if (SCHLUSSGESTE.test(last) && !lastOpens) {
+    push(out, "schlussabsatz", P.ohneAufhebung, `letzter Absatz beginnt mit Schlussgeste: „${excerpt(last, 0, 40)}“`);
+  }
+  if (last && !lastOpens) push(out, "schlussabsatz", P.ohneAufhebung, "letzter Absatz trägt keine Öffnung (kein Vorläufigkeitsmarker, keine Frage)");
 
   // Prinzip 6: Aufzählungen, Überschriften, Etiketten
   if (LISTE_ZEILE.test(t)) push(out, "aufzaehlung", P.schliessung, "Listen- oder Nummerierungszeile im Fließtext");
