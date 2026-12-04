@@ -2,8 +2,7 @@
  * Stimmen der Begriffs-Duelle. Nur auf dem Server, gitignoriert.
  */
 import { randomBytes } from "node:crypto";
-import fs from "node:fs";
-import path from "node:path";
+import { defaultStorePath, getStorage, resolveStorePath } from "./storage.js";
 
 export type DuelSideId = "a" | "b";
 
@@ -21,39 +20,34 @@ interface DuelFile {
 }
 
 export function defaultDuellStorePath(): string {
-  return path.join(process.cwd(), "data", "duelle", "votes.json");
+  return defaultStorePath("duelle");
 }
 
 export function duellStorePath(): string {
-  const configured = (process.env.DUELL_STORE_PATH ?? "").trim();
-  return configured || defaultDuellStorePath();
+  return resolveStorePath("duelle");
 }
 
-function readFile(): DuelFile {
-  const file = duellStorePath();
-  if (!fs.existsSync(file)) return { votes: [] };
-  const raw = JSON.parse(fs.readFileSync(file, "utf8")) as { votes?: DuelVote[] };
+async function readFile(): Promise<DuelFile> {
+  const text = await getStorage().open("duelle").read();
+  if (text === null) return { votes: [] };
+  const raw = JSON.parse(text) as { votes?: DuelVote[] };
   if (!raw || !Array.isArray(raw.votes)) throw new Error("Duell-Speicher unlesbar");
   return {
     votes: raw.votes.filter(vote => vote && vote.id && vote.duelId && (vote.side === "a" || vote.side === "b") && vote.reason),
   };
 }
 
-function writeFile(data: DuelFile): void {
-  const file = duellStorePath();
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  const tmp = `${file}.${process.pid}.tmp`;
-  fs.writeFileSync(tmp, JSON.stringify(data, null, 2), { encoding: "utf8", mode: 0o600 });
-  fs.renameSync(tmp, file);
+async function writeFile(data: DuelFile): Promise<void> {
+  await getStorage().open("duelle").write(JSON.stringify(data, null, 2));
 }
 
 let chain: Promise<unknown> = Promise.resolve();
 
 export function withVotes<T>(fn: (data: DuelFile) => T | Promise<T>): Promise<T> {
   const run = chain.then(async () => {
-    const data = readFile();
+    const data = await readFile();
     const result = await fn(data);
-    writeFile(data);
+    await writeFile(data);
     return result;
   });
   chain = run.then(() => undefined, () => undefined);

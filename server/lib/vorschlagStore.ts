@@ -4,8 +4,7 @@
  * Nie in den öffentlichen Korpus-Dateien.
  */
 import { randomBytes } from "node:crypto";
-import fs from "node:fs";
-import path from "node:path";
+import { defaultStorePath, getStorage, resolveStorePath } from "./storage.js";
 
 export type ProposalKind = "concept" | "edge";
 export type ProposalStatus = "pending" | "promoted" | "withdrawn";
@@ -30,37 +29,32 @@ interface ProposalFile {
 }
 
 export function defaultVorschlagStorePath(): string {
-  return path.join(process.cwd(), "data", "vorschlaege", "proposals.json");
+  return defaultStorePath("vorschlaege");
 }
 
 export function vorschlagStorePath(): string {
-  const configured = (process.env.VORSCHLAG_STORE_PATH ?? "").trim();
-  return configured || defaultVorschlagStorePath();
+  return resolveStorePath("vorschlaege");
 }
 
-function readFile(): ProposalFile {
-  const file = vorschlagStorePath();
-  if (!fs.existsSync(file)) return { proposals: [] };
-  const raw = JSON.parse(fs.readFileSync(file, "utf8")) as { proposals?: Proposal[] };
+async function readFile(): Promise<ProposalFile> {
+  const text = await getStorage().open("vorschlaege").read();
+  if (text === null) return { proposals: [] };
+  const raw = JSON.parse(text) as { proposals?: Proposal[] };
   if (!raw || !Array.isArray(raw.proposals)) throw new Error("Vorschlags-Speicher unlesbar");
   return { proposals: raw.proposals.filter(item => item && item.id && item.kind && item.reason) };
 }
 
-function writeFile(data: ProposalFile): void {
-  const file = vorschlagStorePath();
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  const tmp = `${file}.${process.pid}.tmp`;
-  fs.writeFileSync(tmp, JSON.stringify(data, null, 2), { encoding: "utf8", mode: 0o600 });
-  fs.renameSync(tmp, file);
+async function writeFile(data: ProposalFile): Promise<void> {
+  await getStorage().open("vorschlaege").write(JSON.stringify(data, null, 2));
 }
 
 let chain: Promise<unknown> = Promise.resolve();
 
 export function withProposals<T>(fn: (data: ProposalFile) => T | Promise<T>): Promise<T> {
   const run = chain.then(async () => {
-    const data = readFile();
+    const data = await readFile();
     const result = await fn(data);
-    writeFile(data);
+    await writeFile(data);
     return result;
   });
   chain = run.then(() => undefined, () => undefined);

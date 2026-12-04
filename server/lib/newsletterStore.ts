@@ -1,11 +1,10 @@
 /**
  * Newsletter-Adressen. Liegen nur auf dem Server, nie im öffentlichen
  * Korpus und nie unter client/public. Pfad über NEWSLETTER_STORE_PATH,
- * sonst data/newsletter/subscribers.json (gitignoriert).
+ * sonst DATA_DIR/newsletter/subscribers.json (gitignoriert).
  */
 import { randomBytes } from "node:crypto";
-import fs from "node:fs";
-import path from "node:path";
+import { defaultStorePath, getStorage, resolveStorePath } from "./storage.js";
 
 export type Cadence = "daily" | "weekly";
 export type SubscriberStatus = "pending" | "confirmed";
@@ -36,12 +35,11 @@ export interface NewsletterState {
 }
 
 export function defaultNewsletterStorePath(): string {
-  return path.join(process.cwd(), "data", "newsletter", "subscribers.json");
+  return defaultStorePath("newsletter");
 }
 
 export function newsletterStorePath(): string {
-  const configured = (process.env.NEWSLETTER_STORE_PATH ?? "").trim();
-  return configured || defaultNewsletterStorePath();
+  return resolveStorePath("newsletter");
 }
 
 function emptyMarks(): DigestMarks {
@@ -97,27 +95,23 @@ function normalize(raw: unknown): NewsletterState {
   };
 }
 
-function readState(): NewsletterState {
-  const file = newsletterStorePath();
-  if (!fs.existsSync(file)) return emptyState();
-  return normalize(JSON.parse(fs.readFileSync(file, "utf8")));
+async function readState(): Promise<NewsletterState> {
+  const raw = await getStorage().open("newsletter").read();
+  if (raw === null) return emptyState();
+  return normalize(JSON.parse(raw));
 }
 
-function writeState(state: NewsletterState): void {
-  const file = newsletterStorePath();
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  const tmp = `${file}.${process.pid}.tmp`;
-  fs.writeFileSync(tmp, JSON.stringify(state, null, 2), { encoding: "utf8", mode: 0o600 });
-  fs.renameSync(tmp, file);
+async function writeState(state: NewsletterState): Promise<void> {
+  await getStorage().open("newsletter").write(JSON.stringify(state, null, 2));
 }
 
 let chain: Promise<unknown> = Promise.resolve();
 
 export function withNewsletterState<T>(fn: (state: NewsletterState) => T | Promise<T>): Promise<T> {
   const run = chain.then(async () => {
-    const state = readState();
+    const state = await readState();
     const result = await fn(state);
-    writeState(state);
+    await writeState(state);
     return result;
   });
   chain = run.then(() => undefined, () => undefined);
