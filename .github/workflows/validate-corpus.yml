@@ -20,6 +20,7 @@ on:
       - "scripts/build-search-index.ts"
       - "scripts/check-corpus-drift.ts"
       - "scripts/check-concept-graph.ts"
+      - "scripts/verify-concept-voice.mjs"
       - "scripts/build-kernsatz-en.ts"
       # Kernsatz-Übersetzungen: die deutsche Quelle wird von der Admin-API
       # direkt nach client/public/ geschrieben, die englische von Hand in
@@ -301,6 +302,19 @@ jobs:
           # rot färben (sonst sah man bisher grünen Haken bei leerem Index).
           # Netlify-Builds setzen das Flag NICHT → dort soft-fail.
           EMBEDDINGS_REQUIRED: "1"
+
+      # Begriffs-Anker kalibrieren. Rein messend (liest die gerade gebauten
+      # Embeddings, schreibt nichts). CLAUDE.md hält als Befund "null divergente
+      # Fälle" fest und sagt, dass der Anker von korroborierend (AND) auf
+      # liberalisierend (OR) umgestellt werden kann, SOBALD solche Einträge
+      # auftauchen. Dieses Script ist die Instrumentierung dafür — es lief bis
+      # 2026-12-04 in keinem Workflow, und der Moment war längst eingetreten
+      # (3 divergente Einträge), ohne dass es jemand sah. Advisory:
+      # continue-on-error, damit eine Messung nie den Korpus-Build rot färbt.
+      - name: Begriffs-Anker kalibrieren (conceptVoiceScore)
+        if: success()
+        continue-on-error: true
+        run: node scripts/verify-concept-voice.mjs
 
       # M4: Wenn ein Embedding-Build-Step fehlschlug, eine prominente
       # ::error::-Annotation mit der wahrscheinlichen Ursache + Remedy
