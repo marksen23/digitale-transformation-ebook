@@ -4,6 +4,7 @@
  */
 import crypto from "node:crypto";
 import { endsComplete } from "../../server/lib/geminiText.js";
+import { evalPublishBatch, type EvalItem } from "./insightEval.js";
 
 const FORBIDDEN: Array<{ re: RegExp; label: string }> = [
   { re: /\bOehring\b/i, label: "Oehring" },
@@ -251,6 +252,10 @@ export function autoKernsaetzeToPublish(opts: {
   }>;
   existing: ExistingErkenntnisRef[];
   withdrawnAnswerIds: Iterable<string>;
+  /** Satz-Ids, die ein Mensch von der Seite genommen hat. */
+  withdrawnKernsatzIds?: Iterable<string>;
+  /** Antworttext je answerId, für die Quelltreue. */
+  sourceByAnswerId?: Map<string, string>;
 }): AutoKernsatz[] {
   const taken = new Set<string>();
   for (const e of opts.existing) {
@@ -258,11 +263,24 @@ export function autoKernsaetzeToPublish(opts: {
     taken.add(e.answerId);
   }
   const withdrawn = new Set(opts.withdrawnAnswerIds);
+  const withdrawnSentences = new Set(opts.withdrawnKernsatzIds ?? []);
+  const eligible = opts.drafts.filter(d => {
+    if (!d.answerId || !d.kernsatz.trim() || !d.questionSourceId) return false;
+    if (taken.has(d.id) || taken.has(d.answerId) || withdrawn.has(d.answerId)) return false;
+    if (withdrawnSentences.has(d.id)) return false;
+    return true;
+  });
+  const judged: EvalItem[] = eligible.map(d => ({
+    id: d.id,
+    text: d.kernsatz,
+    sourceText: opts.sourceByAnswerId?.get(d.answerId),
+  }));
+  const gate = evalPublishBatch(judged);
+  if (!gate.pass) return [];
+  const failed = new Set(gate.failures.map(f => f.id));
   const out: AutoKernsatz[] = [];
-  for (const d of opts.drafts) {
-    if (!d.answerId || !d.kernsatz.trim() || !d.questionSourceId) continue;
-    if (taken.has(d.id) || taken.has(d.answerId) || withdrawn.has(d.answerId)) continue;
-    if (voiceViolations(d.kernsatz).length > 0) continue;
+  for (const d of eligible) {
+    if (failed.has(d.id)) continue;
     taken.add(d.id);
     taken.add(d.answerId);
     out.push({

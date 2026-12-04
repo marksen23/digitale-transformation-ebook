@@ -11,7 +11,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import express from "express";
 import { buildErkenntnisFeedXml, renderDailyFeedXml } from "../lib/erkenntnisFeed.js";
 import { deliverMail } from "../lib/newsletterMail.js";
-import { parseFeedEntries, selectDigestSnippets } from "../lib/newsletterMessages.js";
+import { digestMail, parseFeedEntries, selectDigestSnippets } from "../lib/newsletterMessages.js";
 import { sendDigest } from "../lib/newsletterDigest.js";
 import { buildMime, dotStuff, smtpTransaction } from "../lib/newsletterSmtp.js";
 import { defaultNewsletterStorePath } from "../lib/newsletterStore.js";
@@ -298,8 +298,15 @@ describe("Newsletter-Routen", () => {
     ], [], now, "https://example.test");
     const snippet = selectDigestSnippets(parseFeedEntries(xml), "daily", now)[0];
     expect(snippet.summary).toBe("Der Tag trägt einen Satz.");
+    expect(snippet.auto).toBe(false);
     expect(snippet.link).toContain("/landkarte?begriff=freiheit");
     expect(selectDigestSnippets(parseFeedEntries(xml), "weekly", now)).toHaveLength(7);
+    const auto = digestMail({
+      email: "a@b.test", status: "confirmed", cadence: "daily",
+      confirmToken: "c", unsubscribeToken: "u", createdAt: "", consentAt: "", confirmedAt: "",
+    }, [{ date: "2026-11-20", title: "Erkenntnis (automatisch)", summary: "Satz.", link: "https://example.test/x", auto: true }], "daily", "https://example.test");
+    expect(auto?.text).toContain("automatisch");
+    expect(auto?.html).toContain("/herkunft");
 
     process.env.NEWSLETTER_PROVIDER = "smtp";
     process.env.NEWSLETTER_SMTP_HOST = "127.0.0.1";
