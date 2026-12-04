@@ -84,6 +84,7 @@ const ROUTES = [
   "GET /api/corpus/meta",
   "GET /api/werk/chunks",
   "GET /api/werk/chunk-map",
+  "GET /api/search/stellen",
   "POST /api/corpus/similar",
   "GET /api/corpus/tensions",
   "GET /api/corpus/clusters",

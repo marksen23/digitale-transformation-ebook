@@ -15,7 +15,7 @@ import {
   RESONANZ_INDEX_PATH, RESONANZ_INDEX_URL, RESONANZ_TTL_MS,
   loadJsonCached,
 } from "../lib/corpusFiles.js";
-import { chunkForReader, topSimilar, topWerkChapters, type ScoredHit } from "../lib/similarity.js";
+import { chunkForReader, topSimilar, topWerkChapters, topWerkPassages, type ScoredHit } from "../lib/similarity.js";
 import { analyzeClusters, type ClusterAnalysis } from "../../client/src/lib/clusterAnalysis.js";
 import { detectAnchorTensions, type TensionResult } from "../../client/src/lib/widerspruchs.js";
 import type { ResonanzEntry } from "../../client/src/lib/resonanzenIndex.js";
@@ -113,6 +113,7 @@ const productionDeps: CorpusDeps = {
 export function createCorpusReadRouter(deps: CorpusDeps = productionDeps): Router {
   const router = Router();
   const similarLimit = rateLimiter("corpus-similar", 120, 60_000);
+  const stellenLimit = rateLimiter("search-stellen", 60, 60_000);
   const embedCache = new Map<string, { vec: number[]; at: number }>();
   const embedInflight = new Map<string, Promise<number[] | null>>();
   let tensionsCache: { at: number; body: TensionResult } | null = null;
@@ -218,6 +219,48 @@ export function createCorpusReadRouter(deps: CorpusDeps = productionDeps): Route
     res.json({
       generatedAt: file.generatedAt ?? null,
       chunks: file.chunks.map(c => ({ id: c.id, chapter: c.chapter })),
+    });
+  });
+
+  router.get("/api/search/stellen", stellenLimit, async (req, res) => {
+    const q = typeof req.query.q === "string" ? req.query.q.trim() : "";
+    if (!q) {
+      noStore(res);
+      res.status(400).json({ error: "q ist erforderlich." });
+      return;
+    }
+    if (q.length > 8000) {
+      noStore(res);
+      res.status(400).json({ error: "q zu lang (max 8000 Zeichen)." });
+      return;
+    }
+    const except = typeof req.query.except === "string" ? req.query.except.trim() : "";
+    if (except && !CHAPTER_ID.test(except)) {
+      noStore(res);
+      res.status(400).json({ error: "except ist keine Stellen-Id." });
+      return;
+    }
+    const limit = clampInt(req.query.limit, 8, 1, 20);
+    const vec = await embedQuery(q);
+    if (!vec) {
+      noStore(res);
+      res.status(503).json({ error: "Die Suche ist gerade nicht erreichbar." });
+      return;
+    }
+    const file = await deps.werkChunks();
+    const passages = file?.chunks
+      ? topWerkPassages(vec, file.chunks, { minScore: 0, limit, exceptId: except || undefined })
+      : [];
+    noStore(res);
+    res.json({
+      query: q,
+      passages: passages.map(p => ({
+        id: p.id,
+        chapter: p.chapter,
+        chapterTitle: p.chapterTitle,
+        text: p.text,
+        score: Number(p.score.toFixed(4)),
+      })),
     });
   });
 

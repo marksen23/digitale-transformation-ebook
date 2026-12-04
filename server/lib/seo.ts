@@ -168,6 +168,10 @@ const ROUTE_META: Record<string, Meta> = {
     title: `Herkunft — ${WORK_TITLE}`,
     description: "Was an den Texten von einem Modell stammt, was ein Mensch freigegeben hat, und dass die täglichen Leser synthetisch sind.",
   },
+  "/suche": {
+    title: `Suche im Werk — ${WORK_TITLE}`,
+    description: "Stellen im Werk, semantisch gesucht. Jeder Treffer springt zum Absatz.",
+  },
   "/erkunden": {
     title: `Erkunden — Ein Begriffsraum, drei Linsen · ${WORK_TITLE}`,
     description:

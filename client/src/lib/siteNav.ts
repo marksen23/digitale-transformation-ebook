@@ -47,6 +47,7 @@ export const SITE_NAV_CLUSTERS: SiteNavCluster[] = [
     i18nKey: "nav.cluster.erkunden",
     items: [
       { href: "/erkunden",     label: "Übersicht",    i18nKey: "nav.erkunden.overview", match: /^\/erkunden/,     mobileSub: "DREI LINSEN" },
+      { href: "/suche",        label: "Suche",        i18nKey: "nav.suche",             match: /^\/suche/,        mobileSub: "STELLEN" },
       { href: "/begriffsnetz", label: "Begriffsnetz", i18nKey: "nav.begriffsnetz",      match: /^\/begriffsnetz/, mobileSub: "KARTE" },
       { href: "/landkarte",    label: "Landkarte",    i18nKey: "nav.landkarte",         match: /^\/landkarte/,    mobileSub: "WISSEN" },
       { href: "/duelle",       label: "Duelle",       i18nKey: "nav.duelle",            match: /^\/duelle/,       mobileSub: "STIMME" },

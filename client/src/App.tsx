@@ -25,7 +25,8 @@ const AdminMetricsPage = lazy(() => import("./pages/admin/AdminMetricsPage"));
 const AdminHealthPage = lazy(() => import("./pages/admin/AdminHealthPage"));
 const AdminMonatPage = lazy(() => import("./pages/admin/AdminMonatPage"));
 const AdminSettingsPage = lazy(() => import("./pages/admin/AdminSettingsPage"));
-const DevSearchPage = lazy(() => import("./pages/DevSearchPage"));
+const SuchePage = lazy(() => import("./pages/SuchePage"));
+const DevSearchRedirect = lazy(() => import("./pages/SuchePage").then(m => ({ default: m.DevSearchRedirect })));
 const FragenPage = lazy(() => import("./pages/FragenPage"));
 const ErkenntnissePage = lazy(() => import("./pages/ErkenntnissePage"));
 const ErkenntnisCitePage = lazy(() => import("./pages/ErkenntnisCitePage"));
@@ -150,8 +151,11 @@ function Router() {
       <Route path={"/admin"}>
         <Framed><Suspense fallback={fallback}><AdminLayout><AdminCurationPage /></AdminLayout></Suspense></Framed>
       </Route>
+      <Route path={"/suche"}>
+        <Framed><Suspense fallback={fallback}><SuchePage /></Suspense></Framed>
+      </Route>
       <Route path={"/dev/search"}>
-        <Framed><Suspense fallback={fallback}><DevSearchPage /></Suspense></Framed>
+        <Framed><Suspense fallback={fallback}><DevSearchRedirect /></Suspense></Framed>
       </Route>
       <Route path={"/fragen"}>
         <Framed><Suspense fallback={fallback}><FragenPage /></Suspense></Framed>

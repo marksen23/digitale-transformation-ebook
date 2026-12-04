@@ -31,6 +31,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { geminiAuthHeaders, geminiEmbedUrl, redactSecrets } from "../server/lib/geminiHttp.js";
+import { topWerkPassages } from "../server/lib/similarity.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const ROOT = path.resolve(path.dirname(__filename), "..");
@@ -146,11 +147,13 @@ function retrieveTopK(pool: Pool, qVec: number[], topK: number): RankItem[] {
   const topKWerk = Math.max(1, Math.round(topK * 0.6));
   const topKReso = Math.max(1, topK - topKWerk);
 
-  const werkScored: RankItem[] = [];
-  for (const c of pool.werkChunks) {
-    werkScored.push({ source: "werk", id: c.id, score: cosine(qVec, c.embedding) * 1.05, meta: c });
-  }
-  werkScored.sort((a, b) => b.score - a.score);
+  // Dieselbe Ordnung wie die öffentliche Stellensuche. 1.05 lässt die
+  // Stellen untereinander stehen und hebt sie nur gegenüber Resonanzen.
+  const werkRanked = topWerkPassages(qVec, pool.werkChunks, { minScore: -1, limit: pool.werkChunks.length });
+  const werkScored: RankItem[] = werkRanked.map(hit => {
+    const meta = pool.werkChunks.find(c => c.id === hit.id);
+    return { source: "werk" as const, id: hit.id, score: hit.score * 1.05, meta };
+  });
 
   const resoScored: RankItem[] = [];
   for (const e of pool.resoEntries) {
