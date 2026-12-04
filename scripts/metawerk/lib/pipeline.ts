@@ -8,7 +8,7 @@ import { UNTRUSTED_RULE, wrapUntrusted } from "../../../server/lib/promptSafety.
 import { LIMITS, checkProse, checkVorbemerkung, type Befund } from "./guardrails.js";
 import { Bm25, dedupeOverlapping, hybridSearch, type Hit } from "./retrieval.js";
 import { fillTemplate, type ParsedOutput } from "./output.js";
-import { keywordsFor, spannungAnker, type MetawerkSpec, type SpannungSpec } from "./spec.js";
+import { bewegungenFor, keywordsFor, spannungAnker, type MetawerkSpec, type SpannungSpec } from "./spec.js";
 import {
   GEPRUEFT, bestimmungId, hashBestimmung, hashResonanz, resonanzId, validateBestimmung, validateResonanz,
   type AnkerKontext, type BestimmungRecord, type ImpulsRecord, type Problem, type ResonanzRecord,
@@ -16,6 +16,16 @@ import {
 import { begriffDocs, erkDocs, korpusDocs, werkDocs, type Kontext, type loadRecords } from "./store.js";
 
 type Records = ReturnType<typeof loadRecords>;
+
+function fugenAusnahmenFrom(k: Kontext): string[] {
+  const out: string[] = [];
+  for (const b of k.begriffe) {
+    out.push(b.id, b.label);
+    for (const tok of b.label.split(/[^A-Za-zÄÖÜäöüß]+/)) if (tok) out.push(tok);
+  }
+  return out;
+}
+
 
 export interface Assembly {
   dienst: "resonanzstelle" | "werkfortschreibung";
@@ -27,6 +37,7 @@ export interface Assembly {
   werkHits: Hit[];
   begriffHits: Hit[];
   korpusHits: Hit[];
+  fugenAusnahmen: string[];
 }
 
 function clip(s: string, n: number): string {
@@ -114,7 +125,7 @@ export function assembleResonanz(spec: MetawerkSpec, k: Kontext, impuls: ImpulsR
   };
   const sys = fillTemplate(tpl.system, vars), usr = fillTemplate(tpl.user, vars);
   if (sys.offen.length || usr.offen.length) throw new Error(`Platzhalter offen: ${[...sys.offen, ...usr.offen].join(", ")}`);
-  return { dienst: "resonanzstelle", system: sys.text, user: usr.text.trim(), erlaubteAnker, fokusSpannungen: fokus.map(s => s.id), grundlage: [], werkHits, begriffHits, korpusHits };
+  return { dienst: "resonanzstelle", system: sys.text, user: usr.text.trim(), erlaubteAnker, fokusSpannungen: fokus.map(s => s.id), grundlage: [], werkHits, begriffHits, korpusHits, fugenAusnahmen: fugenAusnahmenFrom(k) };
 }
 
 // ─── Werkfortschreibung ─────────────────────────────────────────────────────
@@ -180,7 +191,7 @@ export function assembleFortschreibung(spec: MetawerkSpec, k: Kontext, recs: Rec
   };
   const sys = fillTemplate(tpl.system, vars), usr = fillTemplate(tpl.user, vars);
   if (sys.offen.length || usr.offen.length) throw new Error(`Platzhalter offen: ${[...sys.offen, ...usr.offen].join(", ")}`);
-  return { dienst: "werkfortschreibung", system: sys.text, user: usr.text.trim(), erlaubteAnker, fokusSpannungen: [fokus.id], grundlage: grundHits.map(h => h.id), werkHits, begriffHits, korpusHits: grundHits };
+  return { dienst: "werkfortschreibung", system: sys.text, user: usr.text.trim(), erlaubteAnker, fokusSpannungen: [fokus.id], grundlage: grundHits.map(h => h.id), werkHits, begriffHits, korpusHits: grundHits, fugenAusnahmen: fugenAusnahmenFrom(k) };
 }
 
 // ─── Prüfung der Modellantwort ──────────────────────────────────────────────
@@ -203,10 +214,13 @@ export function ergaenzeSpannungsanker(parsed: ParsedOutput, erlaubt: string[], 
 
 export interface GuardResult<T> { record: T; befunde: Befund[]; probleme: Problem[]; ok: boolean }
 
-function formBefunde(spec: MetawerkSpec, parsed: ParsedOutput, art: "resonanz" | "bestimmung", erlaubt: string[]): Befund[] {
+function formBefunde(spec: MetawerkSpec, parsed: ParsedOutput, art: "resonanz" | "bestimmung", erlaubt: string[], fugenAusnahmen: string[] = []): Befund[] {
   const b: Befund[] = [];
   for (const f of parsed.fehlend) b.push({ regel: "format", prinzip: "Ausgabeformat", schwere: "fehler", detail: `Abschnitt ${f} fehlt` });
-  b.push(...checkProse(parsed.text, art, keywordsFor(spec.spannungen, parsed.spannungen)));
+  b.push(...checkProse(parsed.text, art, keywordsFor(spec.spannungen, parsed.spannungen), {
+    bewegungen: bewegungenFor(spec.spannungen, parsed.spannungen),
+    fugenAusnahmen,
+  }));
   b.push(...checkVorbemerkung(parsed.vorbemerkung, art));
   for (const a of parsed.anker) if (!erlaubt.includes(a)) b.push({ regel: "anker-nicht-erlaubt", prinzip: "4 sparsame Genealogie", schwere: "fehler", detail: `${a} stand nicht in der erlaubten Liste` });
   return b;
@@ -218,7 +232,7 @@ function schutzwall(spec: MetawerkSpec, promptVersion: number, versuche: number,
 
 export function guardResonanz(spec: MetawerkSpec, parsed: ParsedOutput, asm: Assembly, ctx: AnkerKontext, impuls: ImpulsRecord, model: string, ts: string, versuche: number): GuardResult<ResonanzRecord> {
   ergaenzeSpannungsanker(parsed, asm.erlaubteAnker, spec);
-  const befunde = formBefunde(spec, parsed, "resonanz", asm.erlaubteAnker);
+  const befunde = formBefunde(spec, parsed, "resonanz", asm.erlaubteAnker, asm.fugenAusnahmen);
   const hash = hashResonanz(impuls.text, parsed.vorbemerkung, parsed.text);
   const record: ResonanzRecord = {
     art: "resonanz", id: resonanzId(ts, impuls.id, parsed.text), ts, impuls_id: impuls.id, herkunft: "human-made-resonanz",
@@ -234,7 +248,7 @@ export function guardResonanz(spec: MetawerkSpec, parsed: ParsedOutput, asm: Ass
 
 export function guardBestimmung(spec: MetawerkSpec, parsed: ParsedOutput, asm: Assembly, ctx: AnkerKontext, plan: FortschreibungPlan, model: string, ts: string, versuche: number): GuardResult<BestimmungRecord> {
   ergaenzeSpannungsanker(parsed, asm.erlaubteAnker, spec);
-  const befunde = formBefunde(spec, parsed, "bestimmung", asm.erlaubteAnker);
+  const befunde = formBefunde(spec, parsed, "bestimmung", asm.erlaubteAnker, asm.fugenAusnahmen);
   if (!parsed.titel) befunde.push({ regel: "format", prinzip: "Ausgabeformat", schwere: "fehler", detail: "TITEL fehlt" });
   const hash = hashBestimmung(parsed.titel, parsed.vorbemerkung, parsed.text);
   const id = bestimmungId(plan.slug);
