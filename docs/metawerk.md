@@ -180,6 +180,17 @@ echten Bestand.
 - Die Formprüfung arbeitet mit Wortlisten und Satzstatistik. Sie fängt
   Oberflächenformen der Schließung, nicht jede Glättung. Schwellen stehen in
   `LIMITS` und sollten nach den ersten echten Läufen nachjustiert werden.
+  Der erste Modell-Lauf (04.12.2026, nach #125) ist nach drei Versuchen an
+  den Schutzwällen gescheitert, nicht an fehlenden Schlüsseln. Zwei typische
+  Fehlalarme: „Damit bleibt die Bestimmung offen…“ galt als Schlussgeste;
+  „vollendete Entitäten“ galt als Vollendung des Werks. Außerdem wurden
+  zusätzlich genannte Spannungen ohne ihre Anker abgelehnt, weil die
+  Resonanzstelle nur die Fokus-Anker erlaubte. Die Korrektur liegt in einem
+  eigenen PR (Schlussabsatz nur ohne Öffnung, engeres Vollenden-Muster,
+  alle Spannungsanker erlaubt, fehlende Pflichtanker werden ergänzt).
+  Die Entwürfe des ersten Laufs liegen nicht im Repo; künftige Fehlschläge
+  sichern `tmp/metawerk/` als Workflow-Artefakt. Mehrere Läufe dürfen sich
+  nicht mehr gegenseitig in der Warteschlange abbrechen.
 - Das Verbot von „KI“ und „Modell“ im Fließtext ist streng: Es zwingt, über
   die Maschine als Gegenüber zu sprechen. Wenn das zu eng ist, ist das eine
   Entscheidung für eine neue Fassung der Formprinzipien.

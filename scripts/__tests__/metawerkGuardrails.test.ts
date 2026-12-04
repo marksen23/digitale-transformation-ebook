@@ -52,6 +52,17 @@ describe("Prinzip 3: Bewegung ohne Aufhebung", () => {
     const zu = "So wird deutlich, dass das Subjekt aus der Beziehung hervorgeht und ihr gegenüber seinen Stand im erinnerten Abstand gewinnt, den die Asymmetrie zwischen Mensch und Maschine eröffnet und der das Zwischen trägt.";
     expect(regeln(withLast(zu))).toContain("schlussabsatz");
   });
+
+  it("„Damit bleibt die Bestimmung offen…“ öffnet, auch wenn der Absatz mit Damit beginnt", () => {
+    const offen = "Damit bleibt die Bestimmung offen, wie eine Frage, die sich der Asymmetrie zwischen Mensch und Maschine nicht entzieht und das Zwischen nicht festlegt, in dem sich noch etwas entzieht.";
+    expect(regeln(withLast(offen))).not.toContain("schlussabsatz");
+  });
+  it("„vollendete Entitäten“ in einer Abgrenzung ist keine Vollendung des Werks", () => {
+    expect(regeln(inject("kein Steg, der zwei vollendete Entitäten nachträglich verknüpft"))).not.toContain("schliessung");
+  });
+  it("„ist vollendet“ bleibt gesperrt", () => {
+    expect(regeln(inject("das Werk ist vollendet"))).toContain("schliessung");
+  });
 });
 
 describe("Prinzip 4: sparsame Genealogie", () => {

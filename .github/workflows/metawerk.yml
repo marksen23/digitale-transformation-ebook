@@ -43,7 +43,9 @@ permissions:
   pull-requests: write
 
 concurrency:
-  group: metawerk
+  # Pro Impuls/Spannung eigene Gruppe, damit mehrere Läufe nicht die
+  # wartenden der jeweils anderen abbrechen.
+  group: metawerk-${{ inputs.dienst }}-${{ inputs.impuls_id || inputs.spannung || inputs.slug || github.run_id }}
   cancel-in-progress: false
 
 jobs:
@@ -94,6 +96,14 @@ jobs:
             [ -n "$IN_SLUG" ] && ARGS+=(--slug "$IN_SLUG")
             pnpm metawerk fortschreibung "${ARGS[@]}"
           fi
+
+      - name: Entwürfe sichern (bei Fehlschlag)
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: metawerk-entwuerfe-${{ github.run_id }}
+          path: tmp/metawerk/
+          if-no-files-found: ignore
 
       - name: Schutzwälle (gesamter Bereich, gegen main)
         run: pnpm metawerk validate --base origin/main

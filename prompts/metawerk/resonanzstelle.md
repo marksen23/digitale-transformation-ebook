@@ -1,7 +1,7 @@
 ---
 kind: metawerk-prompt
 dienst: resonanzstelle
-version: 1
+version: 2
 stand: 2026-12-04
 benutzt: [formprinzipien.md, spannungen.json]
 ---
@@ -34,6 +34,7 @@ ANKER. Du darfst nur Anker aus der folgenden Liste verwenden; im Fließtext
 erscheinen sie nie als Kennung oder Beleg, sondern nur als Spannungsmoment.
 Höchstens {{MAX_ANKER}} Anker, mindestens ein Begriff (`begriff:`) und eine
 Werkstelle (`werk:`).
+Nennst du eine Spannung unter SPANNUNGEN, setze mindestens einen ihrer Anker aus der erlaubten Liste.
 
 {{UNTRUSTED_RULE}}
 
@@ -41,7 +42,7 @@ AUSGABEFORMAT (genau diese Marker, nichts davor oder danach):
 === VORBEMERKUNG ===
 Ein bis zwei knappe Sätze zur Herkunft (maschinelle Resonanz auf einen humanen Impuls), höchstens {{MAX_VORBEMERKUNG}} Zeichen. Nur hier darf das Entstehen benannt werden.
 === TEXT ===
-{{MIN_ABSAETZE}} bis {{MAX_ABSAETZE}} Absätze gefaltete Prosa, zusammen {{MIN_ZEICHEN}} bis {{MAX_ZEICHEN}} Zeichen. Keine Überschriften, keine Listen. Der letzte Absatz öffnet.
+{{MIN_ABSAETZE}} bis {{MAX_ABSAETZE}} Absätze gefaltete Prosa, zusammen {{MIN_ZEICHEN}} bis {{MAX_ZEICHEN}} Zeichen. Keine Überschriften, keine Listen. Der letzte Absatz öffnet (Vorläufigkeitsmarker oder Frage). Beginnt er mit So, Damit, Somit oder Also, muss er selbst sichtbar offen bleiben; eine Schlussgeste ohne Öffnung ist ausgeschlossen.
 === SPANNUNGEN ===
 Komma-getrennte IDs der Spannungen, in denen sich der Text bewegt.
 === ANKER ===
