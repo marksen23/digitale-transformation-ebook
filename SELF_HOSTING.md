@@ -58,12 +58,19 @@ docker run --rm -p 127.0.0.1:3000:3000 \
 
 ## Coolify auf dem ASUS
 
-Coolify läuft schon auf dem Rechner (Intel i7-7500U, 16 GB), Oberfläche
-`http://localhost:8080`, unter WSL oder unter Windows. Der Container bekommt
-höchstens 1 GB RAM (`mem_limit` in `docker-compose.yml`). Der Build liegt
-außerhalb dieses Limits. In WSL mindestens 4 GB für den ersten Build lassen,
-sonst bricht Vite ab. `restart: unless-stopped` holt den Prozess nach einem
-Neustart des Laptops wieder hoch.
+Coolify läuft schon auf dem Rechner (Intel i7-7500U, 2 Kerne, 16 GB, WSL
+bekommt davon etwa 6 GB), Oberfläche `http://localhost:8080`, unter WSL oder
+unter Windows. **Der Rechner baut das Image nicht.** Ein Build hat dort den
+Speicher aufgebraucht. GitHub Actions baut bei jedem Push auf `main`
+`linux/amd64` und schiebt es nach GHCR:
+
+- `ghcr.io/marksen23/digitale-transformation-ebook:latest`
+- `ghcr.io/marksen23/digitale-transformation-ebook:sha-<kurz>` (sieben Zeichen)
+
+Coolify zieht nur `:latest` und startet es. Compose-Datei dafür:
+`/docker-compose.coolify.yml`. `docker-compose.yml` bleibt der lokale Build.
+Der Container bekommt höchstens 1 GB RAM. `restart: unless-stopped` holt den
+Prozess nach einem Neustart des Laptops wieder hoch.
 
 Die privaten Dateien (Newsletter, Werkstatt, Duelle, Vorschläge, Aufrufe)
 liegen auf dem benannten Volume `ebook-data`, eingehängt bei `/data`, mit
@@ -81,14 +88,18 @@ antwortet. Nichts an Render löschen, um hier zu deployen.
    (oder Private, wenn die GitHub-App schon hängt).
 3. Repository `https://github.com/marksen23/digitale-transformation-ebook`,
    Branch `main`.
-4. Build Pack **Docker Compose**. Compose-Datei: `/docker-compose.yml`.
-   Damit gelten Volume, `DATA_DIR`, Healthcheck, Neustart und das 1-GB-Limit.
+4. Build Pack **Docker Compose**. Compose-Datei: **`/docker-compose.coolify.yml`**.
+   Nicht `/docker-compose.yml` und nicht das Dockerfile: beides würde auf dem
+   ASUS bauen. Die Datei setzt `image:` auf
+   `ghcr.io/marksen23/digitale-transformation-ebook:latest` und hängt Volume,
+   `DATA_DIR`, Healthcheck, Neustart und das 1-GB-Limit daran.
    Port des Dienstes: **3000**. Coolify spricht den Container im Docker-Netz
    an. `HOST_BIND` nicht auf `0.0.0.0` stellen.
-5. Wer stattdessen Build Pack **Dockerfile** nimmt (`/Dockerfile`, Port 3000),
-   muss das Volume von Hand anlegen: **Storages** → Volume `ebook-data`,
-   Mount `/data`, und `DATA_DIR=/data` als Laufzeitvariable. Dieselben Limits
-   in der Coolify-UI auf 1024 MB setzen.
+5. Das GHCR-Paket einmal auf **public** stellen
+   (GitHub → Packages → `digitale-transformation-ebook` → Package settings →
+   Change visibility → Public). Sonst kann Coolify es nicht ziehen, es sei
+   denn, unter Coolify ein Registry-Credential für `ghcr.io` liegt
+   (Benutzer, Token mit `read:packages`).
 
 ### 2. Domain in Coolify
 
@@ -104,8 +115,9 @@ Embedding-Probe. Timeout 10 Sekunden, `start_period` 25 Sekunden.
 ### 3. Umgebungsvariablen
 
 Dieselbe Tabelle wie im README, Abschnitt „Umgebungsvariablen“. In Coolify
-sind `VITE_*` **Build-Variablen** (das Dockerfile deklariert sie als `ARG`).
-Alles andere ist Laufzeit. Ein leerer Wert überschreibt den Default im Code.
+nur Laufzeitwerte. `VITE_ANALYTICS_*` brennt der Image-Workflow aus
+Repository-Variablen ein, nicht Coolify. Ein leerer Wert überschreibt den
+Default im Code.
 Was man nicht setzt, lässt man weg, statt ein leeres Feld zu speichern.
 
 Zur Laufzeit setzen:
@@ -122,13 +134,15 @@ Zur Laufzeit setzen:
 | `ANTHROPIC_API_KEY` | Notnagel für ask, enkidu, analyse, dialog |
 | `VITE_ANALYTICS_ENDPOINT` | nur mit Umami, **auch zur Laufzeit** (Content-Security-Policy) |
 
-Beim Build setzen (danach neu bauen, ein Neustart reicht nicht):
+Ins Image gebrannt, nicht in Coolify. `VITE_SITE_URL` hat im Dockerfile
+schon den Default `https://digitale-transformation-ebook.de`. Die beiden
+Umami-Werte sind Repository-Variablen der Action; ungesetzt bleiben sie leer
+und es entsteht kein Script:
 
-| Variable | Wert |
-|----------|------|
-| `VITE_SITE_URL` | `https://digitale-transformation-ebook.de` |
-| `VITE_ANALYTICS_ENDPOINT` | Umami-Origin, nur zusammen mit der ID |
-| `VITE_ANALYTICS_WEBSITE_ID` | Umami-Website-ID. Keine ID steht im Repo. |
+| Variable | Wo |
+|----------|----|
+| `VITE_ANALYTICS_ENDPOINT` | GitHub → Actions → Variables. Nur zusammen mit der ID. |
+| `VITE_ANALYTICS_WEBSITE_ID` | dieselbe Stelle. Keine ID steht im Repo. |
 
 Optional, Defaults aus dem README reichen: `AI_DAILY_BUDGET_REQUESTS`,
 `AI_DAILY_TOKEN_BUDGET`, `AI_KILL_SWITCH` (`0`), `VITAL_CLAUDE_FALLBACK`,
@@ -138,12 +152,23 @@ diese Keys startet die Seite, KI und Live-Append bleiben aus.
 
 ### 4. Deploy
 
-Deploy. Der erste Build zieht `node:22.13.0-bookworm-slim` und installiert
-das Lockfile. Danach reicht ein Redeploy bei Code-Änderungen. Der Korpus
-kommt weiter live von GitHub-Raw, die Kopie im Image ist der Fallback.
-Prüfen: `https://digitale-transformation-ebook.de/api/health`, sobald der
-Tunnel steht. Vorher nur über den Coolify-Proxy im LAN, nicht über eine
-offene Router-Freigabe.
+Coolify startet, es baut nicht. Der erste Start zieht
+`ghcr.io/marksen23/digitale-transformation-ebook:latest`. Danach liegt ein
+neues Image nach jedem Push auf `main` auf GHCR. Coolify merkt das nicht von
+selbst. Zwei Wege:
+
+- In Coolify am Dienst **Redeploy** (von Hand).
+- Webhook: am Dienst die Deploy-Webhook-URL kopieren. Im Repo zwei Secrets
+  setzen, beide oder keins: `COOLIFY_WEBHOOK_URL` und `COOLIFY_TOKEN`.
+  Der Image-Workflow ruft die URL mit `Authorization: Bearer` auf, wenn
+  beide da sind, und überspringt den Schritt sonst. Solange der Tunnel
+  nicht steht, erreicht GitHub den ASUS nicht. Der Lauf bleibt trotzdem
+  grün und schreibt eine Warnung. Dann in Coolify von Hand neu starten.
+
+Der Korpus kommt weiter live von GitHub-Raw, die Kopie im Image ist der
+Fallback. Prüfen: `https://digitale-transformation-ebook.de/api/health`,
+sobald der Tunnel steht. Vorher nur über den Coolify-Proxy im LAN, nicht
+über eine offene Router-Freigabe.
 
 ### 5. Rechner öffentlich, ohne Ports zu öffnen
 
