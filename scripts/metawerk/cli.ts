@@ -16,7 +16,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { loadSpec, keywordsFor } from "./lib/spec.js";
+import { loadSpec, keywordsFor, bewegungenFor, splitFrontmatter } from "./lib/spec.js";
 import { checkProse, befundeAlsKorrektur, type Befund, type TextArt } from "./lib/guardrails.js";
 import { parseModelOutput } from "./lib/output.js";
 import {
@@ -257,12 +257,19 @@ function cmdStatus(): void {
 function cmdPruefeText(): void {
   const spec = loadSpec(ROOT);
   const f = pos[0] ?? die("Datei fehlt");
-  const art = (flag("art") ?? "resonanz") as TextArt;
-  const sp = (flag("spannungen") ?? "").split(",").filter(Boolean);
-  const b = checkProse(fs.readFileSync(f, "utf8"), art, keywordsFor(spec.spannungen, sp));
+  const raw = fs.readFileSync(f, "utf8");
+  const { fm, body } = splitFrontmatter(raw);
+  const art = (flag("art") ?? (fm.art === "bestimmung" || /bestimmungen\//.test(f) ? "bestimmung" : "resonanz")) as TextArt;
+  const sp = (flag("spannungen") ?? (Array.isArray(fm.spannungen) ? (fm.spannungen as string[]).join(",") : "")).split(",").filter(Boolean);
+  const text = (body.match(/## (?:Resonanz|Bestimmung)\s*\n([\s\S]*?)(?=\n## |$)/) ?? [, body])[1]?.trim() ?? body.trim();
+  const k = loadKontext();
+  const fugen = k.begriffe.flatMap(b => [b.id, b.label, ...b.label.split(/[^A-Za-zÄÖÜäöüß]+/).filter(Boolean)]);
+  const b = checkProse(text, art, keywordsFor(spec.spannungen, sp), { bewegungen: bewegungenFor(spec.spannungen, sp), fugenAusnahmen: fugen });
   printBefunde(b);
-  console.log(b.some(x => x.schwere === "fehler") ? "✗ Formprinzipien verletzt" : "✓ Formprinzipien eingehalten (maschinell prüfbarer Teil)");
-  if (b.some(x => x.schwere === "fehler")) process.exit(1);
+  const fehler = b.some(x => x.schwere === "fehler");
+  const warn = b.filter(x => x.schwere === "warnung");
+  console.log(fehler ? "✗ Formprinzipien verletzt" : (warn.length ? "✓ Formprinzipien eingehalten (Warnungen, kein Fehler)" : "✓ Formprinzipien eingehalten (maschinell prüfbarer Teil)"));
+  if (fehler) process.exit(1);
 }
 
 async function main(): Promise<void> {

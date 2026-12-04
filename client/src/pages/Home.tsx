@@ -315,6 +315,8 @@ export default function Home() {
     if (typeof window === 'undefined') return;
     let cancelled = false;
     let swIntervalId: ReturnType<typeof setInterval> | undefined;
+    const onRefresh = () => { if (!cancelled) setSwNeedsRefresh(true); };
+    window.addEventListener("pwa-need-refresh", onRefresh);
     import('virtual:pwa-register')
       .then(({ registerSW }) => {
         const updateSW = registerSW({
@@ -335,6 +337,7 @@ export default function Home() {
       });
     return () => {
       cancelled = true;
+      window.removeEventListener("pwa-need-refresh", onRefresh);
       clearInterval(swIntervalId); // Memory-Leak-Fix: Interval beim Unmount aufräumen
     };
   }, []);

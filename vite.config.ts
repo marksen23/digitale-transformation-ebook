@@ -119,7 +119,7 @@ const plugins = [
       ],
     },
     workbox: {
-      globPatterns: ["**/*.{js,css,html,woff2,svg,png,ico,md}"],
+      globPatterns: ["**/*.{js,css,html,woff2,svg,png,ico,md}", "ebook_structured.json"],
       navigateFallback: "/index.html",
       navigateFallbackDenylist: [/^\/api\//],
       cleanupOutdatedCaches: true,

@@ -169,6 +169,26 @@ export default function MobileLandkarte({
         ))}
       </div>
 
+      <details style={{ flexShrink: 0, borderBottom: `1px solid ${C.border}`, padding: "0.35rem 0.9rem" }}>
+        <summary style={{ fontFamily: MONO, fontSize: 10, letterSpacing: "0.08em", textTransform: "uppercase", color: C.accentText, cursor: "pointer" }}>
+          Begriffe als Liste
+        </summary>
+        <ul style={{ listStyle: "none", padding: "0.4rem 0 0", margin: 0, maxHeight: "40vh", overflow: "auto" }}>
+          {allNodes.map(node => (
+            <li key={node.id}>
+              <button
+                type="button"
+                onClick={() => setSelected(node.id)}
+                style={{ fontFamily: SERIF, fontSize: "0.95rem", color: C.text, background: "none", border: "none", padding: "0.35rem 0", cursor: "pointer", textAlign: "left", minHeight: 44 }}
+              >
+                {node.fullLabel}
+                <span style={{ fontFamily: MONO, fontSize: "0.65rem", color: C.muted }}> · {engagement.get(node.id) ?? 0}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </details>
+
       {/* ── Karte ── */}
       <div style={{ flex: 1, minHeight: 0, position: "relative", background: C.deep }}>
         <svg

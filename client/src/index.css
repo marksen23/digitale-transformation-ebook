@@ -262,7 +262,9 @@
    focus-visible-Styling haben. Außerhalb @layer base, damit Tailwind
    die Regel nicht entfernt. */
 *:focus-visible {
-  outline: 2px solid #f59e0b;
+  /* !important schlägt Inline-Styles `outline: none` auf den Begriffsnetz-
+     und Werk-Buttons. Ohne das bleibt der Ring bei Tastaturfokus unsichtbar. */
+  outline: 2px solid #b45309 !important;
   outline-offset: 2px;
   border-radius: 2px;
 }

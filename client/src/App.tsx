@@ -1,13 +1,14 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import AppFrame from "./components/AppFrame";
 import InstallBanner from "./components/InstallBanner";
+import OfflineNotice from "./components/OfflineNotice";
 import { SERIF_BODY } from "@/lib/theme";
 
 // Resonanzen-Seite lazy laden — eigener Bundle-Chunk, FAQ-spezifisch.
@@ -28,6 +29,7 @@ const DevSearchPage = lazy(() => import("./pages/DevSearchPage"));
 const FragenPage = lazy(() => import("./pages/FragenPage"));
 const ErkenntnissePage = lazy(() => import("./pages/ErkenntnissePage"));
 const ErkenntnisCitePage = lazy(() => import("./pages/ErkenntnisCitePage"));
+const HerkunftPage = lazy(() => import("./pages/HerkunftPage"));
 const LivePage = lazy(() => import("./pages/LivePage"));
 const BlogPage = lazy(() => import("./pages/BlogPage"));
 const StatusPage = lazy(() => import("./pages/StatusPage"));
@@ -163,6 +165,9 @@ function Router() {
       <Route path={"/en/erkenntnisse"}>
         <Framed><Suspense fallback={fallback}><ErkenntnissePage /></Suspense></Framed>
       </Route>
+      <Route path={"/herkunft"}>
+        <Framed><Suspense fallback={fallback}><HerkunftPage /></Suspense></Framed>
+      </Route>
       <Route path={"/erkenntnisse"}>
         <Framed><Suspense fallback={fallback}><ErkenntnissePage /></Suspense></Framed>
       </Route>
@@ -209,6 +214,17 @@ function Router() {
 // - If you want to make theme switchable, pass `switchable` ThemeProvider and use `useTheme` hook
 
 function App() {
+  useEffect(() => {
+    import("virtual:pwa-register")
+      .then(({ registerSW }) => {
+        registerSW({
+          onNeedRefresh() {
+            window.dispatchEvent(new Event("pwa-need-refresh"));
+          },
+        });
+      })
+      .catch(() => { /* nur im Build mit Service Worker */ });
+  }, []);
   return (
     <ErrorBoundary>
       <ThemeProvider
@@ -216,6 +232,7 @@ function App() {
       >
         <TooltipProvider>
           <Toaster />
+          <OfflineNotice />
           <InstallBanner />
           <Router />
         </TooltipProvider>
