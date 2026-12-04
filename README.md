@@ -119,6 +119,9 @@ Nichts davon ins Repo. Leer oder nicht gesetzt heißt der Default in der letzten
 | `VIEW_COUNT_PATH` | optional | Aufrufe der Erkenntnisse, nur `id → Zahl` | `DATA_DIR/views/erkenntnisse.json` |
 | `VITE_ANALYTICS_ENDPOINT` | Render, **zur Build-Zeit** | Basis-URL von Umami, mit `https://`. Script: `{endpoint}/umami` | Kein Script im HTML |
 | `VITE_ANALYTICS_WEBSITE_ID` | Render, **zur Build-Zeit** | Website-ID aus Umami. Keine ID im Repo | Kein Script, solange nicht beide gesetzt sind |
+| `UMAMI_API_URL` | Render oder Coolify, optional | Basis der Umami-API, mit `https://`, ohne `/api` am Ende | `/admin/monat` zeigt keine Besuche |
+| `UMAMI_API_TOKEN` | dasselbe, optional | Bearer-Token der Umami-API. Nicht die Website-ID | Keine Besuche |
+| `UMAMI_WEBSITE_ID` | dasselbe, optional | Website-ID, dieselbe wie `VITE_ANALYTICS_WEBSITE_ID` | Keine Besuche |
 
 Ohne Script tun `newsletter-signup`, `erkenntnis-share`, `lesepfad-start`
 und `duell-vote` nichts.
