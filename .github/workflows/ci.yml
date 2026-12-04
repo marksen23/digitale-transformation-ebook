@@ -15,6 +15,8 @@ on:
       - "server/**"
       - "scripts/**"
       - "shared/**"
+      - "content/metawerk/**"
+      - "prompts/metawerk/**"
       - "package.json"
       - "pnpm-lock.yaml"
       - "tsconfig.json"
@@ -37,6 +39,10 @@ jobs:
       # Action-SHAs gepinnt (Repo-Policy: keine Tag-Refs). Gleiche Versionen
       # wie validate-corpus.yml.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v5
+        with:
+          # Tiefe 2: beim pull_request ist HEAD der Merge-Commit, HEAD^1 die
+          # Basis. Der Metawerk-Schritt vergleicht dagegen.
+          fetch-depth: 2
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115  # v6.1.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
         with:
@@ -47,3 +53,13 @@ jobs:
         run: pnpm check
       - name: Unit-Tests (vitest)
         run: pnpm test
+      # Metawerk (content/metawerk): Formprinzipien, Anker, Status-Gate und
+      # Unveränderlichkeit — keine bestehende Fassung, kein humaner Impuls
+      # darf im PR überschrieben werden. Ohne Gemini, rein verifizierend.
+      - name: Metawerk-Schutzwälle
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            pnpm metawerk validate --base HEAD^1
+          else
+            pnpm metawerk validate
+          fi

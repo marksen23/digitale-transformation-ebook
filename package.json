@@ -11,7 +11,7 @@
     "build:server": "esbuild server/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist",
     "build:werk-chunks": "tsx scripts/build-werk-chunks.ts",
     "build:resonanzen-index": "tsx scripts/build-resonanzen-index.ts",
-  "build:kernsatz-en": "tsx scripts/build-kernsatz-en.ts",
+    "build:kernsatz-en": "tsx scripts/build-kernsatz-en.ts",
     "dedup:corpus": "tsx scripts/dedup-corpus.ts",
     "sync:corpus": "tsx scripts/sync-corpus.ts",
     "sync:corpus:dry": "tsx scripts/sync-corpus.ts --dry-run",
@@ -19,7 +19,7 @@
     "preview": "vite preview --host",
     "verify:concept-voice": "node scripts/verify-concept-voice.mjs",
     "check": "tsc --noEmit",
-  "check:graph": "tsx scripts/check-concept-graph.ts",
+    "check:graph": "tsx scripts/check-concept-graph.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "format": "prettier --write .",
@@ -27,7 +27,9 @@
     "audio": "node scripts/prepare-audio.mjs",
     "timestamps": "node scripts/generate-timestamps.mjs",
     "snapshot:history": "tsx scripts/snapshot-history.ts",
-    "eval:rag": "tsx scripts/eval-rag.ts"
+    "eval:rag": "tsx scripts/eval-rag.ts",
+    "metawerk": "tsx scripts/metawerk/cli.ts",
+    "metawerk:validate": "tsx scripts/metawerk/cli.ts validate"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",

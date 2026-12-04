@@ -1,0 +1,104 @@
+/**
+ * Status-Gate, Herkunft, Unveränderlichkeit und Versionierung des Metawerks.
+ */
+import { describe, expect, it } from "vitest";
+import {
+  STATUS, canTransition, compareRevision, hashImpuls, impulsId, nextTension, renderBestimmung, renderImpuls,
+  resolveGrundlage, tensionCoverage, validateImpuls, validateVersionChain, type AnkerKontext, type BestimmungRecord, type ImpulsRecord,
+} from "../metawerk/lib/schema";
+import { changeStatus } from "../metawerk/lib/store";
+import type { SpannungenSpec } from "../metawerk/lib/spec";
+
+const TS = "2026-12-04T12:00:00.000Z";
+function impuls(text = "Woher nimmt das Subjekt die Autorität zur Kritik?"): ImpulsRecord {
+  return { art: "impuls", id: impulsId(TS, text), ts: TS, impuls_art: "frage", herkunft: "human-impuls", eingereicht_von: "Test", content_hash: hashImpuls(text), text };
+}
+function bestimmung(over: Partial<BestimmungRecord> = {}): BestimmungRecord {
+  return {
+    art: "bestimmung", id: "BST-test", slug: "test", version: 1, vorgaenger: null, vorlaeufig: true, ts: TS, herkunft: "meta-verarbeitung",
+    model: "test", status: "raw", thema: "Test", spannungen: ["a"], anker: [], grundlage: [], offene_fragen: [], content_hash: "x",
+    schutzwall: { formprinzipien_version: 1, spannungen_version: 1, prompt_version: 1, versuche: 1, befunde: [] },
+    audit_trail: [{ event: "created", ts: TS, actor: "metawerk-pipeline", content_hash: "x" }],
+    titel: "Titel", vorbemerkung: "Maschinell.", text: "Text.", ...over,
+  };
+}
+
+describe("Status-Gate: nie vollendet", () => {
+  it("kennt keinen Endstatus", () => {
+    expect(STATUS).not.toContain("final");
+    expect(STATUS.some(s => /final|abgeschlossen|vollendet/.test(s))).toBe(false);
+  });
+  it("raw → geprueft → aufgenommen, kein Sprung", () => {
+    expect(canTransition("raw", "geprueft")).toBe(true);
+    expect(canTransition("geprueft", "aufgenommen")).toBe(true);
+    expect(canTransition("raw", "aufgenommen")).toBe(false);
+  });
+  it("Statuswechsel ändert nur Frontmatter und braucht einen Menschen", () => {
+    const md = renderBestimmung(bestimmung());
+    const next = changeStatus(md, "geprueft", "markus", "gelesen", TS);
+    expect(compareRevision("bestimmung", md, next)).toEqual([]);
+    expect(next).toContain("status: geprueft");
+    expect(() => changeStatus(md, "geprueft", "system", undefined, TS)).toThrow();
+    expect(() => changeStatus(md, "aufgenommen", "markus", undefined, TS)).toThrow();
+  });
+});
+
+describe("Humaner Impuls bleibt unverändert", () => {
+  it("Hash schützt den Text", () => {
+    const r = impuls();
+    expect(validateImpuls(r)).toEqual([]);
+    expect(validateImpuls({ ...r, text: r.text + " (geglättet)" }).map(p => p.regel)).toContain("unveraendert");
+  });
+  it("Herkunft ist human-impuls", () => {
+    expect(validateImpuls({ ...impuls(), herkunft: "meta-verarbeitung" }).map(p => p.regel)).toContain("herkunft");
+  });
+  it("jede Änderung an einer Impuls-Datei ist ein Fehler", () => {
+    const md = renderImpuls(impuls());
+    expect(compareRevision("impuls", md, md)).toEqual([]);
+    expect(compareRevision("impuls", md, md.replace("Kritik?", "Kritik."))).not.toEqual([]);
+  });
+});
+
+describe("Fassungen werden nicht überschrieben", () => {
+  it("Textänderung an bestehender Fassung wird erkannt", () => {
+    const md = renderBestimmung(bestimmung());
+    expect(compareRevision("bestimmung", md, md.replace("Text.", "Anderer Text."))[0]).toMatch(/überschrieben/);
+  });
+  it("audit_trail darf nur wachsen", () => {
+    const md = changeStatus(renderBestimmung(bestimmung()), "geprueft", "markus", undefined, TS);
+    const rewound = renderBestimmung(bestimmung());
+    expect(compareRevision("bestimmung", md, rewound).join(" ")).toMatch(/audit_trail/);
+  });
+  it("Versionskette ist lückenlos", () => {
+    expect(validateVersionChain("x", [1, 2, 3])).toEqual([]);
+    expect(validateVersionChain("x", [1, 3])).toHaveLength(1);
+  });
+});
+
+describe("Grundlage der Werkfortschreibung ist geprüft", () => {
+  const ctx: AnkerKontext = {
+    werkChunks: new Set(), begriffe: new Set(), erkenntnisse: new Set(["ERK-1"]), impulse: new Map(),
+    korpus: new Map([["A", "published"], ["B", "raw"]]), metawerkResonanzen: new Map([["RST-1", "raw"], ["RST-2", "geprueft"]]),
+  };
+  it("raw wird abgewiesen, approved/published/geprueft angenommen", () => {
+    expect(resolveGrundlage("korpus:A", ctx)).toBeNull();
+    expect(resolveGrundlage("korpus:B", ctx)).toMatch(/nicht geprüft/);
+    expect(resolveGrundlage("rst:RST-1", ctx)).toMatch(/nicht geprüft/);
+    expect(resolveGrundlage("rst:RST-2", ctx)).toBeNull();
+    expect(resolveGrundlage("erk:ERK-1", ctx)).toBeNull();
+    expect(resolveGrundlage("werk:abc", ctx)).toMatch(/muss korpus/);
+  });
+});
+
+describe("Abdeckung der Spannungen", () => {
+  const spec = { version: 1, spannungen: [
+    { id: "a", nummer: 1, titel: "A", wortlaut: "", schluesselwoerter: [], begriffe: [], werkAnker: [] },
+    { id: "b", nummer: 2, titel: "B", wortlaut: "", schluesselwoerter: [], begriffe: [], werkAnker: [] },
+  ] } as SpannungenSpec;
+  it("zählt nur die jüngste Fassung und nicht verworfene", () => {
+    const cov = tensionCoverage(spec, [bestimmung({ version: 1, spannungen: ["b"] }), bestimmung({ version: 2, spannungen: ["a"] })]);
+    expect(cov.get("a")).toBe(1);
+    expect(cov.get("b")).toBe(0);
+    expect(nextTension(spec, cov)).toBe("b");
+  });
+});

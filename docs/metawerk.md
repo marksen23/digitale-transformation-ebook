@@ -1,0 +1,191 @@
+# Metawerk: Resonanzstelle und Werkfortschreibung
+
+Stand: 04.12.2026 · Prototyp · Bereich: `content/metawerk/`, `prompts/metawerk/`, `scripts/metawerk/`
+
+Das Metawerk ist das Grundwerk der Resonanzvernunft, das sich aus der
+Trilogie und ihren drei Kritiken fortschreibt und **nie vollendet** wird.
+Dieser Prototyp macht die Fortschreibung zu einem wiederholbaren Prozess mit
+zwei Diensten:
+
+- **Resonanzstelle:** Ein humaner Impuls (Frage, Passage, Beobachtung) wird
+  gegen Grundwerk, Begriffsnetz und geprüften Korpus gelegt und erzeugt eine
+  vorläufige Resonanz: vorläufig, rückgebunden, öffnend.
+- **Werkfortschreibung:** Aus geprüften Resonanzen entstehen schrittweise
+  vorläufige Bestimmungen: versioniert, offen, formprinzipientreu.
+
+Nichts davon ist an die öffentliche Seite angeschlossen. Alles Erzeugte
+beginnt als `raw` und wird erst durch einen Menschen `geprueft` und
+`aufgenommen`.
+
+## Ablauf
+
+```mermaid
+flowchart TD
+  H["Humaner Impuls<br/>(Frage · Passage · Beobachtung)<br/>herkunft: human-impuls<br/>unverändert gespeichert"] --> R
+  subgraph RS["Resonanzstelle"]
+    R["Rückbindung (deterministisch)<br/>BM25 über Werk-Chunks, Begriffsnetz,<br/>geprüften Korpus · optional Embeddings"] --> P1["Prompt: formprinzipien.md + spannungen.json<br/>+ resonanzstelle.md"]
+    P1 --> M1["Modell (Gemini, Claude als Notnagel)<br/>oder --dry-run ohne Modell"]
+    M1 --> G1{"Schutzwälle<br/>Form · Anker · Spannungen · Asymmetrie"}
+    G1 -- "verletzt (bis 3 Versuche,<br/>Befunde als Korrektur)" --> M1
+  end
+  G1 -- "bestanden" --> RES["Resonanz RST-…<br/>herkunft: human-made-resonanz<br/>status: raw"]
+  RES --> REV1{"Mensch prüft<br/>pnpm metawerk review"}
+  REV1 -- verworfen --> X1["verworfen (bleibt erhalten)"]
+  REV1 -- geprueft --> POOL
+  K["Korpus approved/published<br/>+ bestätigte Erkenntnisse"] --> POOL["Geprüfter Pool"]
+  subgraph WF["Werkfortschreibung"]
+    POOL --> P2["Prompt: werkfortschreibung.md<br/>Fokus = am wenigsten abgedeckte Spannung"]
+    P2 --> M2["Modell / --dry-run"]
+    M2 --> G2{"Schutzwälle<br/>+ Grundlage geprüft<br/>+ Versionskette"}
+    G2 -- verletzt --> M2
+  end
+  G2 -- bestanden --> B["Bestimmung BST-slug@vN<br/>herkunft: meta-verarbeitung<br/>vorlaeufig: true · status: raw"]
+  B --> REV2{"Mensch prüft"}
+  REV2 -- "geprueft / aufgenommen" --> NEXT["nächste Fassung vN+1<br/>(vN bleibt unverändert)"]
+  NEXT --> P2
+```
+
+## Befehle
+
+```bash
+pnpm metawerk impuls --art frage --text "…" --von "Name"          # humaner Impuls, unverändert
+pnpm metawerk impuls --aus-korpus <ID>                            # Leserfrage aus dem Korpus übernehmen
+pnpm metawerk impuls --aus-werk <chunkId> --zitat "…"             # Passage aus dem Grundwerk (wörtlich geprüft)
+pnpm metawerk resonanz --impuls IMP-… --dry-run                   # Prompt-Montage ohne Modell → tmp/metawerk/
+pnpm metawerk resonanz --impuls IMP-… [--embed] [--backend auto|gemini|claude]
+pnpm metawerk fortschreibung [--spannung <id>] [--thema "…"] [--slug <slug>] [--dry-run]
+pnpm metawerk review RST-… --status geprueft --actor markus [--notiz "…"]
+pnpm metawerk review BST-<slug>@v1 --status aufgenommen --actor markus
+pnpm metawerk validate [--base origin/main]                       # alle Schutzwälle, auch Unveränderlichkeit
+pnpm metawerk status                                              # Bestand, Prüf-Warteschlange, Spannungs-Abdeckung
+pnpm metawerk pruefe-text <datei> --art resonanz --spannungen a,b # Formprüfung eines beliebigen Textes
+```
+
+Ohne Schlüssel läuft alles außer dem Modell-Aufruf: `--dry-run` schreibt den
+vollständigen System- und User-Prompt samt erlaubten Ankern und Grundlage
+nach `tmp/metawerk/` (git-ignoriert). Mit Schlüssel nutzt die Pipeline die
+vorhandenen Wrapper `server/lib/geminiText.ts` (Default `gemini-2.5-pro`,
+überschreibbar mit `METAWERK_MODEL`) und `server/lib/claudeClient.ts` als
+Notnagel. `--embed` mischt die vorhandenen Gemini-Embeddings
+(`werk-chunks.json`, `resonanzen-embeddings.json`) in die Rückbindung.
+
+Auf GitHub: Workflow **Metawerk** (`.github/workflows/metawerk.yml`,
+manuell). Er erzeugt einen Entwurf mit den Repo-Secrets, prüft ihn und legt
+einen **Draft-PR** an. Er schreibt nie nach `main`, veröffentlicht und merged
+nichts. Starten lässt er sich erst, wenn die Datei auf `main` liegt.
+
+## Formate
+
+| Art | Pfad | herkunft | Status | content_hash |
+|---|---|---|---|---|
+| Impuls | `content/metawerk/impulse/IMP-YYYYMMDD-XXXXXX.md` | `human-impuls` | keiner (unveränderlich) | `sha256("" + "\n---\n" + text)` |
+| Resonanz | `content/metawerk/resonanzen/RST-YYYYMMDD-XXXXXX.md` | `human-made-resonanz` | `raw → geprueft → aufgenommen`, `verworfen` | `sha256(impuls + "\n---\n" + vorbemerkung + "\n\n" + text)` |
+| Bestimmung | `content/metawerk/bestimmungen/<slug>/vN.md` | `meta-verarbeitung` (oder `human-redaktion`) | wie oben, dazu immer `vorlaeufig: true` | `sha256(titel + "\n---\n" + vorbemerkung + "\n\n" + text)` |
+
+Der Hash folgt der Korpus-Konvention (`sha256(prompt + "\n---\n" + response)`, 16 Hex).
+Jede Datei trägt `audit_trail` wie der Korpus (`created` mit Hash, dann
+`status-changed` mit `from`/`to`/`actor`). Dazu kommen:
+
+- `spannungen`: IDs der bestimmenden Spannungen, in denen sich der Text bewegt (mindestens eine).
+- `anker`: `werk:<chunkId>` und `begriff:<nodeId>` (bei Resonanzen auch `korpus:<id>`), höchstens 6 bzw. 8.
+- `grundlage` (nur Bestimmungen): die geprüften Resonanzen, aus denen die Fassung entstand (`korpus:`, `erk:`, `rst:`).
+- `offene_fragen`: Metadaten für die Kuratierung, nie im Fließtext.
+- `schutzwall`: Fassung von Formprinzipien, Spannungen und Prompt, Zahl der Versuche, verbleibende Warnungen.
+- `vorgaenger` (Bestimmungen ab v2): `BST-<slug>@v(N-1)`.
+
+## Wie die Festlegungen umgesetzt sind
+
+Die verbindlichen Texte stehen wörtlich in
+`prompts/metawerk/formprinzipien.md` und `prompts/metawerk/spannungen.md`
+(+ Register `spannungen.json`). Beide Prompts betten sie ein. Die Prüfung
+liegt in `scripts/metawerk/lib/guardrails.ts` (Text) und
+`scripts/metawerk/lib/schema.ts` (Datensatz).
+
+| Festlegung | Prompt | Maschinelle Prüfung | Datenfeld | Menschlich |
+|---|---|---|---|---|
+| 1 Gefaltete Prosa | Schreibregeln: Nebensätze, Einschübe, kein Merksatz | Ø Wörter/Satz ≥ 22 (Bestimmung 24), höchstens 15 % (12 %) Sätze unter 10 Wörtern, kein Einzelsatz-Absatz unter 18 Wörtern, 2–6 (3–8) Absätze, 1200–4800 (1800–6500) Zeichen | — | Ob sich der Satz wirklich faltet und wieder öffnet |
+| 2 Sichtbare Vorläufigkeit | „hier zeigt sich“, „bleibt offen“, „was sich entzieht“ | mindestens 2 (3) Vorläufigkeitsmarker; Gewissheitsfloskeln („zweifellos“, „offensichtlich“) verboten | `offene_fragen` nur als Metadaten | Offenheit lebt in der Prosa |
+| 3 Bewegung ohne Aufhebung | keine Synthese, keine Vollendung | „Synthese“, „aufgehoben“, „Aufhebung“, „Vollendung“ verboten (außer verneint: „ohne Aufhebung“); letzter Absatz ohne Schlussgeste („So …“, „Damit …“) und mit Öffnung | Status ohne Endzustand | — |
+| 4 Sparsame Genealogie | Anker nur als Spannungsmoment | kein „wie X zeigt“, „vgl.“, „siehe“, Abschnitts-/Teil-/Seitenverweis, keine Kennungen im Text; höchstens 3 (4) Namen der Tradition; höchstens 6 (8) Anker; nur Anker aus der erlaubten Liste | `anker` | — |
+| 5 Begrenzte Herkunftsmarkierung | Herkunft nur in der Vorbemerkung | im Fließtext verboten: „KI“, „künstliche Intelligenz“, „Modell“, „Sprachmodell“, „Gemini“, „Claude“, „LLM“, „Prompt“, „generiert“, „Verfahren“; Vorbemerkung Pflicht, ≤ 320 Zeichen, benennt die maschinelle Herkunft | `vorbemerkung` (eigener Abschnitt), `herkunft`, `model` | — |
+| 6 Verzicht auf Schließungsformen | keine Listen, Merksätze, Fazit | keine Listenzeilen, Überschriften, Fett-Etiketten, Zählwörter („Erstens“); „Fazit“, „Kernaussage“, „Merke“, „zusammenfassend“, „letztlich“, „somit ist“ u. a. verboten | — | — |
+| Nie vollendet | „Das Metawerk ist nie vollendet“ | Status nur `raw/geprueft/aufgenommen/verworfen`; „final“ u. ä. abgewiesen; `vorlaeufig: true` Pflicht | `status`, `vorlaeufig` | `aufgenommen` bleibt vorläufig, neue Fassungen jederzeit |
+| Humaner Input bleibt human | Impuls in `<USER_INPUT>` gerahmt | Impuls-Hash; Resonanz trägt den Impuls wörtlich; Impuls-Dateien dürfen sich nie ändern (`validate --base`) | `herkunft: human-impuls`, `eingereicht_von`, `ausgewaehlt_von`, `quelle` | Wer den Impuls gab |
+| Human Made vs. Meta-Verarbeitung | in beiden Prompts benannt | `herkunft` passt zur Art (Resonanz → `human-made-resonanz`, Bestimmung → `meta-verarbeitung`) | `herkunft` | — |
+| Kopplung über das Begriffsnetz | erlaubte Begriffe im Prompt | mindestens ein `begriff:`- und ein `werk:`-Anker, jeder Anker muss auflösen (Begriffsnetz `conceptGraph.ts`, `werk-chunks.json`, Korpus-Index) | `anker` | — |
+| Fünf bestimmende Spannungen | Register im System-Prompt; Werkfortschreibung mit Fokus-Spannung | mindestens eine Spannung; jede deklarierte Spannung ist im Text sichtbar (Schlüsselwörter) **und** über ihre Begriffe/Werkstellen angebunden; `status`/`validate` melden, welche noch von keiner Bestimmung abgedeckt ist; die Fortschreibung wählt ohne Angabe die am wenigsten abgedeckte | `spannungen` | Ob die Spannung bewegt oder nur genannt wird |
+| Asymmetrie (Mensch erlebt, Maschine prozessiert) | Schreibregel | der Maschine kein Erleben/Fühlen/Wollen/Verstehen/Absicht (außer nah verneint: „versteht nicht“) | — | — |
+| Keine Destruktion, keine Systemarchitektur, keine Autorenstimme | Begründung über Kant, Hegel, Heidegger, Nietzsche | „widerlegt“, „Destruktion“, „Architektonik“, „Lehrsatz“, „ich behaupte“, „meines Erachtens“, Autorname verboten | — | — |
+| Versionierung und Offenheit | Vorgängerregel: fortschreiben, nicht ersetzen | Versionskette lückenlos, `vorgaenger` korrekt, bestehende Fassungen und `audit_trail` unveränderlich (`validate --base`), Fortschreibung nur von geprüfter Vorfassung | `version`, `vorgaenger`, `content_hash`, `audit_trail` | Prüfung jeder Fassung |
+| Nur Geprüftes wird fortgeschrieben | Grundlage ausdrücklich „geprüft“ | Grundlage nur Korpus `approved/published`, bestätigte Erkenntnisse, Metawerk-Resonanzen `geprueft/aufgenommen` | `grundlage` | — |
+
+Was die Maschine nicht prüfen kann, bleibt dem Review: ob ein Satz sich
+faltet statt nur lang zu sein, ob eine Spannung bewegt statt bloß erwähnt
+wird, ob die Vorläufigkeit echt ist oder zur Floskel wird.
+
+## Warum die Form anders sein muss
+
+Die klassischen Begründungsversuche zeigen, wogegen sich die Form des
+Metawerks richtet. Kant baut eine Architektonik der reinen Vernunft, Hegel
+ein System, in dem jede Bewegung aufgehoben wird, Heidegger eine Destruktion
+der Tradition, Nietzsche philosophiert mit dem Hammer und spricht als
+unverwechselbare Autorenstimme. Das Metawerk übernimmt keine dieser Gesten:
+keine Destruktion (Abgrenzungen bleiben Spannung, nichts wird „widerlegt“),
+keine Systemarchitektur (keine Gliederung, keine Vollendung, kein
+Endstatus), keine reine Autorenstimme (es spricht aus dem Zwischen von
+humanem Impuls und maschineller Antwort, nicht als „ich behaupte“). Das
+Grundwerk selbst trägt diese Spannung: Teil VII sagt, die dritte Kritik
+„vollende die Architektur“, und nennt im selben Atemzug die offene Aufgabe
+einer vierten Kritik. Das Metawerk setzt bei der Aufgabe an, nicht bei der
+Vollendung.
+
+## Prüfen und Aufnehmen
+
+1. Ein Entwurf kommt als `raw` (lokal oder als Draft-PR aus dem Workflow).
+2. Lesen. Dann `pnpm metawerk review <ID> --status geprueft --actor <Name>`
+   oder `--status verworfen`. Der Befehl ändert nur `status` und hängt ein
+   Audit-Event an; der Text bleibt Byte für Byte.
+3. Geprüfte Resonanzen fließen in den Pool der Werkfortschreibung.
+4. Eine geprüfte Bestimmung kann `aufgenommen` werden. Sie bleibt vorläufig:
+   die nächste Fortschreibung legt `vN+1` an, `vN` bleibt unverändert.
+5. Wer selbst eine Fassung schreibt, legt sie als neue Version mit
+   `herkunft: human-redaktion` an (Prototyp: von Hand, gleicher Validator).
+
+CI (`ci.yml`) führt bei jedem PR `pnpm metawerk validate --base HEAD^1` aus:
+Formprinzipien, Anker, Status-Gate, Hashes und die Unveränderlichkeit aller
+bestehenden Dateien. Dazu prüfen fünf Vitest-Dateien
+(`scripts/__tests__/metawerk*.test.ts`) die Schutzwälle, die Spezifikation
+(jedes Zitat steht im Grundwerk, jeder Begriff im Begriffsnetz) und den
+echten Bestand.
+
+## Anschluss an das Vorhandene
+
+- **Erkenntnisse / Fortschreibung (#95):** Bestätigte Kernsätze
+  (`resonanzen-erkenntnisse.json`) gehören zum geprüften Pool der
+  Werkfortschreibung (`erk:<id>`). Die Druckseite `/fortschreibung` bleibt,
+  wie sie ist.
+- **RAG-Politik:** Wie `werkRetrieval.ts` zieht die Rückbindung nur
+  kuratierte Einträge (`approved`/`published`), ohne Übersetzungen. `raw`
+  fließt nie zurück (Schutz vor Echo-Verstärkung).
+- **Auto-Kuratierung / Erkenntnis-Regeneration:** bleiben unberührt. Das
+  Metawerk schreibt nicht in `content/resonanzen/` und nicht in
+  `client/public/`.
+- **Prompt-Safety:** `wrapUntrusted` und `UNTRUSTED_RULE` aus
+  `server/lib/promptSafety.ts` rahmen Impuls und Korpus-Text.
+
+## Grenzen des Prototyps und offene Punkte
+
+- Die Rückbindung ist ohne Schlüssel rein lexikalisch (BM25 mit leichtem
+  Stemming). Mit `--embed` kommt die semantische Nähe dazu.
+- Die Formprüfung arbeitet mit Wortlisten und Satzstatistik. Sie fängt
+  Oberflächenformen der Schließung, nicht jede Glättung. Schwellen stehen in
+  `LIMITS` und sollten nach den ersten echten Läufen nachjustiert werden.
+- Das Verbot von „KI“ und „Modell“ im Fließtext ist streng: Es zwingt, über
+  die Maschine als Gegenüber zu sprechen. Wenn das zu eng ist, ist das eine
+  Entscheidung für eine neue Fassung der Formprinzipien.
+- Werk-Anker sind Chunk-IDs (`sha1(text)`); ändert sich der Buchtext, ändern
+  sich die IDs, und der Spezifikations-Test schlägt an.
+- Nicht an die Seite angeschlossen. Vorschlag: eine Leseseite `/metawerk`,
+  die nur `aufgenommen`e Bestimmungen mit Vorbemerkung und Versionsverlauf
+  zeigt, sowie Leser-Impulse nach dem Muster des bestehenden Vorschlags-Wegs
+  (`/api/vorschlag`, #109: einreichen, ablegen, menschlich prüfen).

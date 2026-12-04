@@ -1,0 +1,117 @@
+name: Metawerk (Resonanzstelle / Werkfortschreibung)
+
+# Manuell gestartet. Erzeugt eine Resonanz oder eine Bestimmungs-Fassung mit
+# Status `raw`, prüft sie gegen alle Schutzwälle und legt sie als Draft-PR
+# zur menschlichen Prüfung vor. Schreibt NIE direkt nach main, veröffentlicht
+# nichts, merged nichts. Siehe docs/metawerk.md.
+#
+# workflow_dispatch funktioniert erst, wenn diese Datei auf main liegt.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dienst:
+        description: "resonanzstelle oder werkfortschreibung"
+        type: choice
+        options: [resonanzstelle, werkfortschreibung]
+        required: true
+      impuls_id:
+        description: "Resonanzstelle: vorhandener Impuls (IMP-…)"
+        required: false
+      impuls_text:
+        description: "Resonanzstelle: neuer humaner Impuls (wird unverändert gespeichert)"
+        required: false
+      impuls_art:
+        description: "frage | passage | beobachtung"
+        required: false
+        default: frage
+      impuls_von:
+        description: "Wer gibt den Impuls? (Pflicht bei impuls_text)"
+        required: false
+      spannung:
+        description: "Werkfortschreibung: Spannungs-ID (leer = am wenigsten abgedeckte)"
+        required: false
+      thema:
+        description: "Werkfortschreibung: Thema (leer = Titel der Spannung)"
+        required: false
+      slug:
+        description: "Werkfortschreibung: bestehende Bestimmung fortschreiben (slug)"
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: metawerk
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v5
+        with:
+          ref: main
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115  # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        with:
+          node-version: "24"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Erzeugen (Status raw)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_FALLBACK: ${{ secrets.GEMINI_API_KEY_FALLBACK }}
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          IN_DIENST: ${{ inputs.dienst }}
+          IN_IMPULS_ID: ${{ inputs.impuls_id }}
+          IN_IMPULS_TEXT: ${{ inputs.impuls_text }}
+          IN_IMPULS_ART: ${{ inputs.impuls_art }}
+          IN_IMPULS_VON: ${{ inputs.impuls_von }}
+          IN_SPANNUNG: ${{ inputs.spannung }}
+          IN_THEMA: ${{ inputs.thema }}
+          IN_SLUG: ${{ inputs.slug }}
+        run: |
+          set -euo pipefail
+          if [ "$IN_DIENST" = "resonanzstelle" ]; then
+            ID="$IN_IMPULS_ID"
+            if [ -n "$IN_IMPULS_TEXT" ]; then
+              [ -n "$IN_IMPULS_VON" ] || { echo "::error::impuls_von fehlt"; exit 1; }
+              OUT=$(pnpm -s metawerk impuls --art "$IN_IMPULS_ART" --text "$IN_IMPULS_TEXT" --von "$IN_IMPULS_VON")
+              echo "$OUT"
+              ID=$(echo "$OUT" | grep -o 'IMP-[0-9]*-[0-9A-F]*' | head -1)
+            fi
+            [ -n "$ID" ] || { echo "::error::impuls_id oder impuls_text angeben"; exit 1; }
+            pnpm metawerk resonanz --impuls "$ID" --embed
+          else
+            ARGS=()
+            [ -n "$IN_SPANNUNG" ] && ARGS+=(--spannung "$IN_SPANNUNG")
+            [ -n "$IN_THEMA" ] && ARGS+=(--thema "$IN_THEMA")
+            [ -n "$IN_SLUG" ] && ARGS+=(--slug "$IN_SLUG")
+            pnpm metawerk fortschreibung "${ARGS[@]}"
+          fi
+
+      - name: Schutzwälle (gesamter Bereich, gegen main)
+        run: pnpm metawerk validate --base origin/main
+
+      - name: Draft-PR zur Prüfung
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git config user.name "metawerk-bot"
+          git config user.email "metawerk-bot@users.noreply.github.com"
+          BR="metawerk/${{ inputs.dienst }}-${{ github.run_id }}"
+          git switch -c "$BR"
+          git add content/metawerk
+          git diff --cached --quiet && { echo "Nichts erzeugt."; exit 0; }
+          git commit -m "metawerk(${{ inputs.dienst }}): neuer Entwurf (raw, ungeprüft)"
+          git push origin "$BR"
+          gh pr create --draft --base main --head "$BR" \
+            --title "metawerk(${{ inputs.dienst }}): Entwurf zur Prüfung (raw)" \
+            --body "Maschinell erzeugt, Status raw, nicht geprüft. Lesen, dann mit \`pnpm metawerk review <ID> --status geprueft|verworfen --actor <Name>\` entscheiden. Lauf: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            || echo "::warning::PR konnte nicht angelegt werden (Actions dürfen evtl. keine PRs erstellen). Branch $BR ist gepusht."

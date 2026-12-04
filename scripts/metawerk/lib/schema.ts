@@ -1,0 +1,404 @@
+/**
+ * schema.ts — Datensätze, Status-Gate, Anker-Auflösung, Versionierung und
+ * Herkunft des Metawerks. Reine Funktionen (IO liegt in store.ts).
+ *
+ * Drei Arten:
+ *  - Impuls      (content/metawerk/impulse/IMP-….md)        herkunft: human-impuls
+ *  - Resonanz    (content/metawerk/resonanzen/RST-….md)     herkunft: human-made-resonanz
+ *  - Bestimmung  (content/metawerk/bestimmungen/<slug>/vN.md) herkunft: meta-verarbeitung
+ *                (oder human-redaktion, wenn ein Mensch eine neue Fassung schreibt)
+ *
+ * Das Metawerk ist nie vollendet: es gibt keinen Status „final“, und jede
+ * Bestimmung trägt `vorlaeufig: true`.
+ */
+import crypto from "node:crypto";
+import { stringify as stringifyYaml } from "yaml";
+import { splitFrontmatter, section, type SpannungenSpec, spannungAnker } from "./spec.js";
+import type { Befund } from "./guardrails.js";
+
+// ─── Hash (gleiche Konvention wie der Resonanz-Korpus) ──────────────────────
+
+/** sha256(prompt + "\n---\n" + response), 16 Hex — wie scripts/lib/resonanzen-utils.ts. */
+export function contentHashFor(prompt: string, response: string): string {
+  return crypto.createHash("sha256").update(prompt).update("\n---\n").update(response).digest("hex").slice(0, 16);
+}
+
+export function hashImpuls(text: string): string { return contentHashFor("", text.trim()); }
+export function hashResonanz(impulsText: string, vorbemerkung: string, text: string): string {
+  return contentHashFor(impulsText.trim(), `${vorbemerkung.trim()}\n\n${text.trim()}`);
+}
+export function hashBestimmung(titel: string, vorbemerkung: string, text: string): string {
+  return contentHashFor(titel.trim(), `${vorbemerkung.trim()}\n\n${text.trim()}`);
+}
+
+// ─── Status-Gate ────────────────────────────────────────────────────────────
+
+export const STATUS = ["raw", "geprueft", "aufgenommen", "verworfen"] as const;
+export type Status = typeof STATUS[number];
+
+/** Erlaubte Übergänge. Es gibt keinen Endzustand „final“ — aufgenommen bleibt vorläufig. */
+export const TRANSITIONS: Record<Status, Status[]> = {
+  raw: ["geprueft", "verworfen"],
+  geprueft: ["aufgenommen", "verworfen", "raw"],
+  aufgenommen: ["verworfen"],
+  verworfen: ["raw"],
+};
+
+/** Status, die als „geprüft“ gelten und in die Werkfortschreibung dürfen. */
+export const GEPRUEFT: Status[] = ["geprueft", "aufgenommen"];
+
+export function canTransition(from: Status, to: Status): boolean {
+  return TRANSITIONS[from]?.includes(to) ?? false;
+}
+
+const VERBOTENE_STATUS = /^(final|fertig|abgeschlossen|vollendet|kanonisch|endgueltig|endgültig)$/i;
+
+// ─── Herkunft ───────────────────────────────────────────────────────────────
+
+export const HERKUNFT = ["human-impuls", "human-made-resonanz", "meta-verarbeitung", "human-redaktion"] as const;
+export type Herkunft = typeof HERKUNFT[number];
+
+export type Art = "impuls" | "resonanz" | "bestimmung";
+
+export const HERKUNFT_FUER: Record<Art, Herkunft[]> = {
+  impuls: ["human-impuls"],
+  resonanz: ["human-made-resonanz"],
+  bestimmung: ["meta-verarbeitung", "human-redaktion"],
+};
+
+// ─── Audit ──────────────────────────────────────────────────────────────────
+
+export interface AuditEvent {
+  event: "created" | "status-changed";
+  ts: string;
+  actor: string;
+  content_hash?: string;
+  from?: Status;
+  to?: Status;
+  notiz?: string;
+}
+
+// ─── Datensätze ─────────────────────────────────────────────────────────────
+
+export interface ImpulsRecord {
+  art: "impuls";
+  id: string;
+  ts: string;
+  impuls_art: "frage" | "passage" | "beobachtung";
+  herkunft: Herkunft;
+  eingereicht_von: string;
+  /** Wer den Impuls ausgewählt hat, wenn nicht der Mensch selbst (Transparenz). */
+  ausgewaehlt_von?: string;
+  quelle?: string;
+  content_hash: string;
+  text: string;
+}
+
+export interface Schutzwall {
+  formprinzipien_version: number;
+  spannungen_version: number;
+  prompt_version: number;
+  versuche: number;
+  befunde: Befund[];
+}
+
+export interface ResonanzRecord {
+  art: "resonanz";
+  id: string;
+  ts: string;
+  impuls_id: string;
+  herkunft: Herkunft;
+  model: string;
+  status: Status;
+  spannungen: string[];
+  anker: string[];
+  offene_fragen: string[];
+  content_hash: string;
+  schutzwall: Schutzwall;
+  audit_trail: AuditEvent[];
+  impuls_text: string;
+  vorbemerkung: string;
+  text: string;
+}
+
+export interface BestimmungRecord {
+  art: "bestimmung";
+  id: string; // BST-<slug>
+  slug: string;
+  version: number;
+  vorgaenger: string | null; // BST-<slug>@v<N-1>
+  vorlaeufig: true;
+  ts: string;
+  herkunft: Herkunft;
+  model: string;
+  status: Status;
+  thema: string;
+  spannungen: string[];
+  anker: string[];
+  grundlage: string[];
+  offene_fragen: string[];
+  content_hash: string;
+  schutzwall: Schutzwall;
+  audit_trail: AuditEvent[];
+  titel: string;
+  vorbemerkung: string;
+  text: string;
+}
+
+export type AnyRecord = ImpulsRecord | ResonanzRecord | BestimmungRecord;
+
+// ─── IDs ────────────────────────────────────────────────────────────────────
+
+export function ymd(ts: string): string { return ts.slice(0, 10).replace(/-/g, ""); }
+export function shortHash(s: string, n = 6): string {
+  return crypto.createHash("sha1").update(s).digest("hex").slice(0, n).toUpperCase();
+}
+export function impulsId(ts: string, text: string): string { return `IMP-${ymd(ts)}-${shortHash(text)}`; }
+export function resonanzId(ts: string, impulsId: string, text: string): string { return `RST-${ymd(ts)}-${shortHash(impulsId + text)}`; }
+export function bestimmungId(slug: string): string { return `BST-${slug}`; }
+
+export function slugify(s: string): string {
+  return s.toLowerCase()
+    .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60).replace(/-+$/g, "");
+}
+
+// ─── Markdown-Serialisierung ────────────────────────────────────────────────
+
+function fmBlock(obj: Record<string, unknown>): string {
+  return `---\n${stringifyYaml(obj, { lineWidth: 0 }).trimEnd()}\n---\n`;
+}
+
+export function renderImpuls(r: ImpulsRecord): string {
+  const { text, art: _a, ...fm } = r;
+  return `${fmBlock(fm)}\n## Impuls\n\n${text.trim()}\n`;
+}
+
+export function renderResonanz(r: ResonanzRecord): string {
+  const { impuls_text, vorbemerkung, text, art: _a, ...fm } = r;
+  return `${fmBlock(fm)}\n## Impuls\n\n${impuls_text.trim()}\n\n## Vorbemerkung\n\n${vorbemerkung.trim()}\n\n## Resonanz\n\n${text.trim()}\n`;
+}
+
+export function renderBestimmung(r: BestimmungRecord): string {
+  const { titel, vorbemerkung, text, art: _a, ...fm } = r;
+  return `${fmBlock(fm)}\n# ${titel.trim()}\n\n## Vorbemerkung\n\n${vorbemerkung.trim()}\n\n## Bestimmung\n\n${text.trim()}\n`;
+}
+
+export function parseRecord(art: Art, md: string): AnyRecord {
+  const { fm, body } = splitFrontmatter(md);
+  const base = fm as Record<string, unknown>;
+  if (art === "impuls") return { ...(base as object), art, text: section(body, "Impuls") } as ImpulsRecord;
+  if (art === "resonanz") {
+    return {
+      ...(base as object), art,
+      impuls_text: section(body, "Impuls"), vorbemerkung: section(body, "Vorbemerkung"), text: section(body, "Resonanz"),
+    } as ResonanzRecord;
+  }
+  const titel = (body.match(/^# (.+)$/m)?.[1] ?? "").trim();
+  return { ...(base as object), art, titel, vorbemerkung: section(body, "Vorbemerkung"), text: section(body, "Bestimmung") } as BestimmungRecord;
+}
+
+/** Der Teil der Datei, der nach der Erzeugung nie mehr geändert werden darf. */
+export function immutableBody(md: string): string {
+  return splitFrontmatter(md).body.trim();
+}
+
+// ─── Anker ──────────────────────────────────────────────────────────────────
+
+export interface AnkerKontext {
+  werkChunks: Set<string>;
+  begriffe: Set<string>;
+  /** id → status für den Resonanz-Korpus (resonanzen-index.json) */
+  korpus: Map<string, string>;
+  erkenntnisse: Set<string>;
+  /** id → status für Metawerk-Resonanzen */
+  metawerkResonanzen: Map<string, Status>;
+  impulse: Map<string, ImpulsRecord>;
+}
+
+const ANKER_RE = /^(werk|begriff|korpus|erk|rst):([A-Za-zÄÖÜäöüß0-9_-]+)$/;
+
+export function parseAnker(a: string): { typ: string; id: string } | null {
+  const m = a.trim().match(ANKER_RE);
+  return m ? { typ: m[1], id: m[2] } : null;
+}
+
+export function resolveAnker(a: string, ctx: AnkerKontext): string | null {
+  const p = parseAnker(a);
+  if (!p) return `Anker „${a}“ hat kein gültiges Format (werk:|begriff:|korpus:|erk:|rst:)`;
+  switch (p.typ) {
+    case "werk": return ctx.werkChunks.has(p.id) ? null : `Werkstelle ${p.id} existiert nicht in werk-chunks.json`;
+    case "begriff": return ctx.begriffe.has(p.id) ? null : `Begriff ${p.id} existiert nicht im Begriffsnetz`;
+    case "korpus": return ctx.korpus.has(p.id) ? null : `Korpus-Eintrag ${p.id} existiert nicht im Index`;
+    case "erk": return ctx.erkenntnisse.has(p.id) ? null : `Erkenntnis ${p.id} existiert nicht`;
+    case "rst": return ctx.metawerkResonanzen.has(p.id) ? null : `Metawerk-Resonanz ${p.id} existiert nicht`;
+  }
+  return `Anker „${a}“ unbekannt`;
+}
+
+/** Grundlage einer Bestimmung muss menschlich geprüft sein. */
+export function resolveGrundlage(g: string, ctx: AnkerKontext): string | null {
+  const p = parseAnker(g);
+  if (!p || !["korpus", "erk", "rst"].includes(p.typ)) return `Grundlage „${g}“ muss korpus:, erk: oder rst: sein`;
+  const missing = resolveAnker(g, ctx);
+  if (missing) return missing;
+  if (p.typ === "korpus") {
+    const st = ctx.korpus.get(p.id);
+    return st === "approved" || st === "published" ? null : `Korpus-Eintrag ${p.id} ist „${st}“, nicht geprüft (approved/published)`;
+  }
+  if (p.typ === "rst") {
+    const st = ctx.metawerkResonanzen.get(p.id)!;
+    return GEPRUEFT.includes(st) ? null : `Metawerk-Resonanz ${p.id} ist „${st}“, nicht geprüft`;
+  }
+  return null; // Erkenntnisse sind bestätigte Kernsätze
+}
+
+// ─── Validierung eines Datensatzes ──────────────────────────────────────────
+
+export interface Problem { id: string; schwere: "fehler" | "warnung"; regel: string; detail: string }
+
+function prob(out: Problem[], id: string, regel: string, detail: string, schwere: "fehler" | "warnung" = "fehler"): void {
+  out.push({ id, regel, detail, schwere });
+}
+
+function checkAudit(out: Problem[], id: string, status: Status, hash: string, trail: AuditEvent[] | undefined): void {
+  if (!Array.isArray(trail) || trail.length === 0) { prob(out, id, "audit", "audit_trail fehlt"); return; }
+  const first = trail[0];
+  if (first.event !== "created") prob(out, id, "audit", "erstes Audit-Event ist nicht „created“");
+  if (first.content_hash !== hash) prob(out, id, "audit", `created.content_hash ${first.content_hash} ≠ content_hash ${hash}`);
+  let cur: Status = "raw";
+  for (const ev of trail.slice(1)) {
+    if (ev.event !== "status-changed") { prob(out, id, "audit", `unbekanntes Audit-Event ${ev.event}`); continue; }
+    if (ev.from !== cur) prob(out, id, "audit", `status-changed.from ${ev.from} ≠ vorheriger Status ${cur}`);
+    if (!ev.to || !canTransition(cur, ev.to)) prob(out, id, "status-gate", `Übergang ${cur} → ${ev.to} ist nicht erlaubt`);
+    if (!ev.actor || ev.actor === "system") prob(out, id, "status-gate", "Statuswechsel braucht einen menschlichen actor");
+    cur = (ev.to ?? cur) as Status;
+  }
+  if (cur !== status) prob(out, id, "audit", `status ${status} ≠ letzter Audit-Status ${cur}`);
+}
+
+function checkCommon(out: Problem[], r: ResonanzRecord | BestimmungRecord, art: Art, spec: SpannungenSpec, ctx: AnkerKontext, maxAnker: number): void {
+  if (VERBOTENE_STATUS.test(String(r.status)) || !STATUS.includes(r.status)) prob(out, r.id, "status", `Status „${r.status}“ nicht erlaubt (nie vollendet: ${STATUS.join("/")})`);
+  if (!HERKUNFT_FUER[art].includes(r.herkunft)) prob(out, r.id, "herkunft", `herkunft „${r.herkunft}“ passt nicht zu ${art} (${HERKUNFT_FUER[art].join("|")})`);
+  if (!r.model) prob(out, r.id, "herkunft", "model fehlt");
+  // Spannungen
+  const ids = new Set(spec.spannungen.map(s => s.id));
+  if (!Array.isArray(r.spannungen) || r.spannungen.length === 0) prob(out, r.id, "spannungen", "mindestens eine bestimmende Spannung nennen");
+  for (const s of r.spannungen ?? []) if (!ids.has(s)) prob(out, r.id, "spannungen", `unbekannte Spannung ${s}`);
+  // Anker
+  const anker = r.anker ?? [];
+  if (anker.length > maxAnker) prob(out, r.id, "genealogie", `${anker.length} Anker > ${maxAnker} (sparsame Genealogie)`);
+  if (!anker.some(a => a.startsWith("begriff:"))) prob(out, r.id, "kopplung", "kein Begriffsnetz-Anker (Kopplung ans Grundwerk)");
+  if (!anker.some(a => a.startsWith("werk:"))) prob(out, r.id, "kopplung", "keine Werkstelle als Anker");
+  for (const a of anker) { const e = resolveAnker(a, ctx); if (e) prob(out, r.id, "anker", e); }
+  // Jede deklarierte Spannung ist über ihre Begriffe/Werkstellen angebunden
+  for (const sid of r.spannungen ?? []) {
+    const s = spec.spannungen.find(x => x.id === sid);
+    if (s && !spannungAnker(s).some(a => anker.includes(a))) prob(out, r.id, "spannung-anker", `Spannung ${sid} hat keinen ihrer Anker (${spannungAnker(s).slice(0, 3).join(", ")} …)`);
+  }
+  if (!Array.isArray(r.offene_fragen)) prob(out, r.id, "schema", "offene_fragen fehlt (darf leer sein)");
+  if (!r.schutzwall || typeof r.schutzwall.formprinzipien_version !== "number") prob(out, r.id, "schema", "schutzwall-Metadaten fehlen");
+}
+
+export function validateImpuls(r: ImpulsRecord): Problem[] {
+  const out: Problem[] = [];
+  if (!/^IMP-\d{8}-[0-9A-F]{6}$/.test(r.id)) prob(out, r.id, "schema", "id-Format IMP-YYYYMMDD-XXXXXX");
+  if (r.herkunft !== "human-impuls") prob(out, r.id, "herkunft", "Impuls muss herkunft human-impuls tragen");
+  if (!["frage", "passage", "beobachtung"].includes(r.impuls_art)) prob(out, r.id, "schema", `impuls_art ${r.impuls_art}`);
+  if (!r.eingereicht_von) prob(out, r.id, "herkunft", "eingereicht_von fehlt (wer ist der Mensch hinter dem Impuls?)");
+  if (!r.text.trim()) prob(out, r.id, "schema", "Impuls-Text leer");
+  if (hashImpuls(r.text) !== r.content_hash) prob(out, r.id, "unveraendert", "content_hash passt nicht zum Impuls-Text (humaner Input verändert?)");
+  return out;
+}
+
+export function validateResonanz(r: ResonanzRecord, spec: SpannungenSpec, ctx: AnkerKontext, maxAnker: number): Problem[] {
+  const out: Problem[] = [];
+  if (!/^RST-\d{8}-[0-9A-F]{6}$/.test(r.id)) prob(out, r.id, "schema", "id-Format RST-YYYYMMDD-XXXXXX");
+  const imp = ctx.impulse.get(r.impuls_id);
+  if (!imp) prob(out, r.id, "impuls", `Impuls ${r.impuls_id} existiert nicht`);
+  else if (imp.text.trim() !== r.impuls_text.trim()) prob(out, r.id, "unveraendert", "Impuls-Text in der Resonanz weicht vom gespeicherten Impuls ab");
+  const h = hashResonanz(r.impuls_text, r.vorbemerkung, r.text);
+  if (h !== r.content_hash) prob(out, r.id, "hash", `content_hash ${r.content_hash} ≠ berechnet ${h} (Text nach Erzeugung verändert?)`);
+  checkCommon(out, r, "resonanz", spec, ctx, maxAnker);
+  checkAudit(out, r.id, r.status, r.content_hash, r.audit_trail);
+  return out;
+}
+
+export function validateBestimmung(r: BestimmungRecord, spec: SpannungenSpec, ctx: AnkerKontext, maxAnker: number, pfadSlug?: string, pfadVersion?: number): Problem[] {
+  const out: Problem[] = [];
+  const key = `${r.id}@v${r.version}`;
+  if (r.id !== bestimmungId(r.slug)) prob(out, key, "schema", `id ${r.id} ≠ BST-${r.slug}`);
+  if (pfadSlug && pfadSlug !== r.slug) prob(out, key, "schema", `Ordner ${pfadSlug} ≠ slug ${r.slug}`);
+  if (pfadVersion !== undefined && pfadVersion !== r.version) prob(out, key, "version", `Datei v${pfadVersion} ≠ version ${r.version}`);
+  if (r.vorlaeufig !== true) prob(out, key, "nie-vollendet", "vorlaeufig muss true sein");
+  if (!Number.isInteger(r.version) || r.version < 1) prob(out, key, "version", "version muss ganze Zahl ≥ 1 sein");
+  if (r.version === 1 && r.vorgaenger) prob(out, key, "version", "v1 hat keinen Vorgänger");
+  if (r.version > 1 && r.vorgaenger !== `${r.id}@v${r.version - 1}`) prob(out, key, "version", `vorgaenger muss ${r.id}@v${r.version - 1} sein`);
+  if (!r.titel) prob(out, key, "schema", "Titel fehlt");
+  if (/:/.test(r.titel)) prob(out, key, "form", "Titel trägt ein Doppelpunkt-Etikett");
+  const h = hashBestimmung(r.titel, r.vorbemerkung, r.text);
+  if (h !== r.content_hash) prob(out, key, "hash", `content_hash ${r.content_hash} ≠ berechnet ${h}`);
+  if (r.herkunft === "meta-verarbeitung") {
+    if (!Array.isArray(r.grundlage) || r.grundlage.length === 0) prob(out, key, "grundlage", "Meta-Verarbeitung braucht geprüfte Grundlage");
+    for (const g of r.grundlage ?? []) { const e = resolveGrundlage(g, ctx); if (e) prob(out, key, "grundlage", e); }
+  }
+  checkCommon(out, { ...r, id: key }, "bestimmung", spec, ctx, maxAnker);
+  checkAudit(out, key, r.status, r.content_hash, r.audit_trail);
+  return out;
+}
+
+/** Versionskette pro slug: v1..vN lückenlos. */
+export function validateVersionChain(slug: string, versions: number[]): Problem[] {
+  const out: Problem[] = [];
+  const sorted = [...versions].sort((a, b) => a - b);
+  sorted.forEach((v, i) => { if (v !== i + 1) prob(out, `BST-${slug}`, "version", `Versionskette lückenhaft: ${sorted.join(",")}`); });
+  return out.slice(0, 1);
+}
+
+// ─── Unveränderlichkeit gegenüber einem Basis-Stand ─────────────────────────
+
+/** Frontmatter-Felder, die sich nach der Erzeugung ändern dürfen (Review). */
+const MUTABLE_FM = new Set(["status", "audit_trail"]);
+
+/**
+ * Vergleicht eine Datei mit ihrem Stand auf der Basis (z. B. origin/main).
+ * Impulse: byte-identisch. Resonanzen/Bestimmungen: Body identisch, nur
+ * status/audit_trail dürfen sich ändern, audit_trail nur anhängen.
+ */
+export function compareRevision(art: Art, oldMd: string, newMd: string): string[] {
+  const errs: string[] = [];
+  if (art === "impuls") {
+    if (oldMd.replace(/\r\n?/g, "\n") !== newMd.replace(/\r\n?/g, "\n")) errs.push("humaner Impuls wurde verändert (Impulse sind unveränderlich)");
+    return errs;
+  }
+  if (immutableBody(oldMd) !== immutableBody(newMd)) errs.push("Text einer bestehenden Fassung wurde überschrieben (neue Fassung als neue Version anlegen)");
+  const a = splitFrontmatter(oldMd).fm, b = splitFrontmatter(newMd).fm;
+  for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
+    if (MUTABLE_FM.has(k)) continue;
+    if (JSON.stringify(a[k]) !== JSON.stringify(b[k])) errs.push(`Feld „${k}“ einer bestehenden Fassung geändert`);
+  }
+  const ta = (a.audit_trail as unknown[]) ?? [], tb = (b.audit_trail as unknown[]) ?? [];
+  if (tb.length < ta.length || ta.some((e, i) => JSON.stringify(e) !== JSON.stringify(tb[i]))) errs.push("audit_trail wurde umgeschrieben statt ergänzt");
+  return errs;
+}
+
+// ─── Abdeckung der Spannungen ───────────────────────────────────────────────
+
+export function tensionCoverage(spec: SpannungenSpec, bestimmungen: BestimmungRecord[]): Map<string, number> {
+  const latest = new Map<string, BestimmungRecord>();
+  for (const b of bestimmungen) {
+    const cur = latest.get(b.slug);
+    if (!cur || b.version > cur.version) latest.set(b.slug, b);
+  }
+  const cov = new Map(spec.spannungen.map(s => [s.id, 0]));
+  for (const b of latest.values()) {
+    if (b.status === "verworfen") continue;
+    for (const s of b.spannungen) cov.set(s, (cov.get(s) ?? 0) + 1);
+  }
+  return cov;
+}
+
+/** Nächste Spannung für die Werkfortschreibung: die am wenigsten abgedeckte (stabil nach Nummer). */
+export function nextTension(spec: SpannungenSpec, cov: Map<string, number>): string {
+  return [...spec.spannungen].sort((a, b) => (cov.get(a.id) ?? 0) - (cov.get(b.id) ?? 0) || a.nummer - b.nummer)[0].id;
+}

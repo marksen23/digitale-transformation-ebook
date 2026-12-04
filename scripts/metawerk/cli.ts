@@ -1,0 +1,283 @@
+/**
+ * Metawerk-CLI — Resonanzstelle und Werkfortschreibung.
+ *
+ *   pnpm metawerk impuls --art frage --text "…" --von "Name"
+ *   pnpm metawerk impuls --aus-korpus <ID>            (Leserfrage unverändert übernehmen)
+ *   pnpm metawerk impuls --aus-werk <chunk> --zitat "…" (Passage aus dem Grundwerk)
+ *   pnpm metawerk resonanz --impuls <IMP-…> [--dry-run] [--embed] [--backend auto|gemini|claude]
+ *   pnpm metawerk fortschreibung [--spannung <id>] [--thema "…"] [--slug <slug>] [--dry-run]
+ *   pnpm metawerk review <RST-…|BST-slug@vN|IMP-…> --status geprueft|aufgenommen|verworfen|raw --actor <Name> [--notiz "…"]
+ *   pnpm metawerk validate [--base origin/main]
+ *   pnpm metawerk status
+ *   pnpm metawerk pruefe-text <datei> [--art resonanz|bestimmung] [--spannungen a,b]
+ *
+ * Schreibt nie über bestehende Fassungen, veröffentlicht nichts. Alles
+ * Erzeugte beginnt als `raw` und wartet auf menschliche Prüfung.
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { loadSpec, keywordsFor } from "./lib/spec.js";
+import { checkProse, befundeAlsKorrektur, type Befund, type TextArt } from "./lib/guardrails.js";
+import { parseModelOutput } from "./lib/output.js";
+import {
+  hashImpuls, impulsId, renderBestimmung, renderImpuls, renderResonanz, slugify, tensionCoverage,
+  nextTension, validateImpuls, type ImpulsRecord, type Problem, type Status, STATUS,
+} from "./lib/schema.js";
+import { DIRS, MW, ROOT, ankerKontext, changeStatus, corpusHumanQuestion, loadKontext, loadRecords, writeNew } from "./lib/store.js";
+import { validateAll } from "./lib/validate.js";
+import { assembleFortschreibung, assembleResonanz, guardBestimmung, guardResonanz, planFortschreibung, type Assembly } from "./lib/pipeline.js";
+
+// ─── Argumente ──────────────────────────────────────────────────────────────
+
+const argv = process.argv.slice(2);
+const cmd = argv[0];
+const pos: string[] = [];
+const flags: Record<string, string | true> = {};
+for (let i = 1; i < argv.length; i++) {
+  const a = argv[i];
+  if (a.startsWith("--")) {
+    const k = a.slice(2);
+    const v = argv[i + 1];
+    if (v !== undefined && !v.startsWith("--")) { flags[k] = v; i++; } else flags[k] = true;
+  } else pos.push(a);
+}
+const flag = (k: string): string | undefined => (typeof flags[k] === "string" ? (flags[k] as string) : undefined);
+const has = (k: string): boolean => k in flags;
+const now = () => new Date().toISOString();
+const rel = (p: string) => path.relative(ROOT, p);
+
+function die(msg: string, code = 1): never { console.error(`✗ ${msg}`); process.exit(code); }
+
+function printBefunde(b: Befund[]): void {
+  for (const x of b) console.log(`  ${x.schwere === "fehler" ? "✗" : "!"} [${x.prinzip}] ${x.regel}: ${x.detail}`);
+}
+function printProbleme(p: Problem[]): void {
+  for (const x of p) console.log(`  ${x.schwere === "fehler" ? "✗" : "!"} ${x.id} ${x.regel}: ${x.detail}`);
+}
+
+function writeDryRun(asm: Assembly, label: string): string {
+  const dir = path.join(ROOT, "tmp/metawerk");
+  fs.mkdirSync(dir, { recursive: true });
+  const file = path.join(dir, `${now().replace(/[:.]/g, "-")}-${asm.dienst}-${label}.md`);
+  const md = [
+    `# Dry-Run ${asm.dienst} (${label})`, "",
+    `Fokus-Spannungen: ${asm.fokusSpannungen.join(", ")}`,
+    `Erlaubte Anker (${asm.erlaubteAnker.length}): ${asm.erlaubteAnker.join(", ")}`,
+    asm.grundlage.length ? `Grundlage (geprüft): ${asm.grundlage.join(", ")}` : "",
+    "", "## SYSTEM", "", "```text", asm.system, "```", "", "## USER", "", "```text", asm.user, "```", "",
+  ].join("\n");
+  fs.writeFileSync(file, md, "utf8");
+  return file;
+}
+
+// ─── impuls ─────────────────────────────────────────────────────────────────
+
+function cmdImpuls(): void {
+  const ts = now();
+  let text = flag("text") ?? "";
+  let art = (flag("art") ?? "frage") as ImpulsRecord["impuls_art"];
+  let quelle = flag("quelle");
+  let von = flag("von") ?? "";
+  if (flag("datei")) text = fs.readFileSync(flag("datei")!, "utf8");
+  if (flag("aus-korpus")) {
+    const id = flag("aus-korpus")!;
+    const q = corpusHumanQuestion(id);
+    text = q.text; quelle = `korpus:${id}`;
+    if (!has("art")) art = "frage";
+    if (!von) von = `Leser:in (anonym, über /${q.endpoint})`;
+  }
+  if (flag("aus-werk")) {
+    const chunk = flag("aus-werk")!;
+    const zitat = flag("zitat") ?? die("--aus-werk braucht --zitat \"wörtlicher Ausschnitt\"");
+    const k = loadKontext();
+    const c = k.werk.find(x => x.id === chunk) ?? die(`Werkstelle ${chunk} unbekannt`);
+    const norm = (s: string) => s.replace(/\s+/g, " ").trim();
+    if (!norm(c.text).includes(norm(zitat))) die("Zitat steht nicht wörtlich in dieser Werkstelle");
+    text = norm(zitat); quelle = `werk:${chunk}`; art = "passage";
+    if (!von) von = "Markus Oehring (Grundwerk, Passage)";
+  }
+  if (!text.trim()) die("Impuls-Text fehlt (--text, --datei, --aus-korpus oder --aus-werk)");
+  if (!von) die("--von fehlt: wer ist der Mensch hinter dem Impuls?");
+  const rec: ImpulsRecord = {
+    art: "impuls", id: impulsId(ts, text), ts, impuls_art: art, herkunft: "human-impuls", eingereicht_von: von,
+    ...(flag("ausgewaehlt-von") ? { ausgewaehlt_von: flag("ausgewaehlt-von") } : {}),
+    ...(quelle ? { quelle } : {}), content_hash: hashImpuls(text), text,
+  } as ImpulsRecord;
+  const probs = validateImpuls(rec);
+  if (probs.some(p => p.schwere === "fehler")) { printProbleme(probs); die("Impuls ungültig"); }
+  const existing = loadRecords().impulse.find(r => r.rec.content_hash === rec.content_hash);
+  if (existing) { console.log(`= Impuls existiert bereits: ${existing.rec.id} (${rel(existing.file)})`); return; }
+  const file = path.join(DIRS.impulse, `${rec.id}.md`);
+  writeNew(file, renderImpuls(rec));
+  console.log(`✓ Impuls ${rec.id} → ${rel(file)}`);
+}
+
+// ─── resonanz ───────────────────────────────────────────────────────────────
+
+async function cmdResonanz(): Promise<void> {
+  const spec = loadSpec(ROOT);
+  const id = flag("impuls") ?? die("--impuls <IMP-…> fehlt");
+  const useEmbed = has("embed");
+  const k = loadKontext({ embeddings: useEmbed });
+  const recs = loadRecords();
+  const impuls = recs.impulse.find(r => r.rec.id === id)?.rec ?? die(`Impuls ${id} nicht gefunden`);
+  let qEmb: number[] | null = null;
+  if (useEmbed) {
+    const { embedQuery } = await import("./lib/llm.js");
+    qEmb = await embedQuery(impuls.text);
+    console.log(qEmb ? "· Embedding für den Impuls berechnet (hybride Rückbindung)" : "· kein Embedding verfügbar — rein lexikalische Rückbindung");
+  }
+  let asm = assembleResonanz(spec, k, impuls, { queryEmbedding: qEmb });
+  console.log(`· Fokus-Spannungen: ${asm.fokusSpannungen.join(", ")}`);
+  console.log(`· Werkstellen: ${asm.werkHits.map(h => h.id).join(", ")} · Begriffe: ${asm.begriffHits.map(h => h.id).join(", ")} · Korpus: ${asm.korpusHits.map(h => h.id).join(", ")}`);
+  if (has("dry-run")) { console.log(`✓ Dry-Run (kein Modell-Aufruf): ${rel(writeDryRun(asm, id))}`); return; }
+
+  const ctx = ankerKontext(k, recs);
+  const { callModel } = await import("./lib/llm.js");
+  const max = Number(flag("versuche") ?? 3);
+  for (let v = 1; v <= max; v++) {
+    const res = await callModel(asm.system, asm.user, (flag("backend") ?? "auto") as "auto");
+    if ("error" in res) die(res.error, 3);
+    const parsed = parseModelOutput(res.text);
+    const ts = now();
+    const g = guardResonanz(spec, parsed, asm, ctx, impuls, res.model, ts, v);
+    console.log(`· Versuch ${v}: ${g.ok ? "Schutzwälle bestanden" : "Schutzwälle verletzt"}`);
+    printBefunde(g.befunde); printProbleme(g.probleme);
+    if (g.ok) {
+      const file = path.join(DIRS.resonanzen, `${g.record.id}.md`);
+      writeNew(file, renderResonanz(g.record));
+      console.log(`✓ Resonanz ${g.record.id} (status raw) → ${rel(file)}`);
+      return;
+    }
+    const failDir = path.join(ROOT, "tmp/metawerk"); fs.mkdirSync(failDir, { recursive: true });
+    fs.writeFileSync(path.join(failDir, `${ts.replace(/[:.]/g, "-")}-verworfen-${id}-v${v}.md`), res.text, "utf8");
+    const korr = befundeAlsKorrektur([...g.befunde, ...g.probleme.filter(p => p.schwere === "fehler").map(p => ({ regel: p.regel, prinzip: "Schema", schwere: "fehler" as const, detail: p.detail }))]);
+    asm = assembleResonanz(spec, k, impuls, { queryEmbedding: qEmb, korrektur: korr });
+  }
+  die(`Nach ${max} Versuchen keine formprinzipientreue Resonanz. Entwürfe liegen in tmp/metawerk/ (nicht im Repo).`, 2);
+}
+
+// ─── fortschreibung ─────────────────────────────────────────────────────────
+
+async function cmdFortschreibung(): Promise<void> {
+  const spec = loadSpec(ROOT);
+  const k = loadKontext();
+  const recs = loadRecords();
+  const cov = tensionCoverage(spec.spannungen, recs.bestimmungen.map(b => b.rec));
+  const spannung = flag("spannung") ?? nextTension(spec.spannungen, cov);
+  const sp = spec.spannungen.spannungen.find(s => s.id === spannung) ?? die(`Spannung ${spannung} unbekannt`);
+  const thema = flag("thema") ?? sp.titel;
+  const slug = flag("slug") ?? slugify(thema);
+  const plan = (() => { try { return planFortschreibung(recs, slug, spannung, flag("thema") ?? (recs.bestimmungen.some(b => b.rec.slug === slug) ? "" : thema)); } catch (e) { return die((e as Error).message); } })();
+  let asm = assembleFortschreibung(spec, k, recs, plan);
+  console.log(`· Bestimmung ${slug} v${plan.version} · Spannung ${spannung} · Thema „${plan.thema}“`);
+  console.log(`· Grundlage (geprüft): ${asm.grundlage.join(", ")}`);
+  if (has("dry-run")) { console.log(`✓ Dry-Run (kein Modell-Aufruf): ${rel(writeDryRun(asm, `${slug}-v${plan.version}`))}`); return; }
+
+  const ctx = ankerKontext(k, recs);
+  const { callModel } = await import("./lib/llm.js");
+  const max = Number(flag("versuche") ?? 3);
+  for (let v = 1; v <= max; v++) {
+    const res = await callModel(asm.system, asm.user, (flag("backend") ?? "auto") as "auto");
+    if ("error" in res) die(res.error, 3);
+    const parsed = parseModelOutput(res.text, ["TITEL", "VORBEMERKUNG", "TEXT", "SPANNUNGEN", "ANKER"]);
+    const ts = now();
+    const g = guardBestimmung(spec, parsed, asm, ctx, plan, res.model, ts, v);
+    console.log(`· Versuch ${v}: ${g.ok ? "Schutzwälle bestanden" : "Schutzwälle verletzt"}`);
+    printBefunde(g.befunde); printProbleme(g.probleme);
+    if (g.ok) {
+      const file = path.join(DIRS.bestimmungen, slug, `v${plan.version}.md`);
+      writeNew(file, renderBestimmung(g.record));
+      console.log(`✓ Bestimmung ${g.record.id}@v${plan.version} (status raw, vorläufig) → ${rel(file)}`);
+      return;
+    }
+    const failDir = path.join(ROOT, "tmp/metawerk"); fs.mkdirSync(failDir, { recursive: true });
+    fs.writeFileSync(path.join(failDir, `${ts.replace(/[:.]/g, "-")}-verworfen-${slug}-v${plan.version}-${v}.md`), res.text, "utf8");
+    const korr = befundeAlsKorrektur([...g.befunde, ...g.probleme.filter(p => p.schwere === "fehler").map(p => ({ regel: p.regel, prinzip: "Schema", schwere: "fehler" as const, detail: p.detail }))]);
+    asm = assembleFortschreibung(spec, k, recs, plan, { korrektur: korr });
+  }
+  die(`Nach ${max} Versuchen keine formprinzipientreue Bestimmung. Entwürfe liegen in tmp/metawerk/.`, 2);
+}
+
+// ─── review ─────────────────────────────────────────────────────────────────
+
+function cmdReview(): void {
+  const target = pos[0] ?? die("ID fehlt (RST-… oder BST-slug@vN)");
+  const to = (flag("status") ?? die("--status fehlt")) as Status;
+  if (!STATUS.includes(to)) die(`Status ${to} unbekannt (${STATUS.join("/")}). Einen Endstatus gibt es nicht.`);
+  const actor = flag("actor") ?? die("--actor fehlt (wer prüft?)");
+  const recs = loadRecords();
+  let file: string | undefined;
+  if (target.startsWith("RST-")) file = recs.resonanzen.find(r => r.rec.id === target)?.file;
+  else if (target.startsWith("BST-")) {
+    const [id, v] = target.split("@v");
+    const cand = recs.bestimmungen.filter(b => b.rec.id === id).sort((a, b) => b.rec.version - a.rec.version);
+    file = (v ? cand.find(b => b.rec.version === Number(v)) : cand[0])?.file;
+  } else if (target.startsWith("IMP-")) die("Impulse haben keinen Status: humaner Input bleibt unverändert.");
+  if (!file) die(`${target} nicht gefunden`);
+  const md = fs.readFileSync(file, "utf8");
+  let next: string;
+  try { next = changeStatus(md, to, actor, flag("notiz"), now()); } catch (e) { die((e as Error).message); }
+  fs.writeFileSync(file, next, "utf8");
+  console.log(`✓ ${target} → ${to} (${actor}) · ${rel(file)}`);
+}
+
+// ─── validate ───────────────────────────────────────────────────────────────
+
+function runValidate(base?: string): { fehler: number; warnungen: number } {
+  const recs = loadRecords();
+  const probs = validateAll(base);
+  printProbleme(probs);
+  const fehler = probs.filter(p => p.schwere === "fehler").length;
+  const warnungen = probs.length - fehler;
+  console.log(`${fehler ? "✗" : "✓"} Metawerk: ${recs.impulse.length} Impulse, ${recs.resonanzen.length} Resonanzen, ${recs.bestimmungen.length} Bestimmungs-Fassungen · ${fehler} Fehler, ${warnungen} Warnungen${base ? ` · Basis ${base}` : ""}`);
+  return { fehler, warnungen };
+}
+
+// ─── status ─────────────────────────────────────────────────────────────────
+
+function cmdStatus(): void {
+  const spec = loadSpec(ROOT);
+  const recs = loadRecords();
+  const count = (xs: Array<{ rec: { status: Status } }>) => STATUS.map(s => `${s} ${xs.filter(x => x.rec.status === s).length}`).join(" · ");
+  console.log(`Metawerk (${rel(MW)}) — nie vollendet`);
+  console.log(`  Impulse (human):            ${recs.impulse.length}`);
+  console.log(`  Resonanzen (human made):    ${recs.resonanzen.length}  [${count(recs.resonanzen)}]`);
+  console.log(`  Bestimmungen (meta):        ${new Set(recs.bestimmungen.map(b => b.rec.slug)).size} Themen, ${recs.bestimmungen.length} Fassungen  [${count(recs.bestimmungen)}]`);
+  const cov = tensionCoverage(spec.spannungen, recs.bestimmungen.map(b => b.rec));
+  console.log("  Abdeckung der Spannungen (jüngste Fassung je Thema, ohne verworfene):");
+  for (const s of spec.spannungen.spannungen) console.log(`    ${String(cov.get(s.id) ?? 0).padStart(2)} · ${s.nummer} ${s.titel}`);
+  console.log(`  Nächste Werkfortschreibung: ${nextTension(spec.spannungen, cov)}`);
+  const offen = recs.impulse.filter(i => !recs.resonanzen.some(r => r.rec.impuls_id === i.rec.id));
+  if (offen.length) console.log(`  Impulse ohne Resonanz: ${offen.map(i => i.rec.id).join(", ")}`);
+  const queue = [...recs.resonanzen.filter(r => r.rec.status === "raw").map(r => r.rec.id), ...recs.bestimmungen.filter(b => b.rec.status === "raw").map(b => `${b.rec.id}@v${b.rec.version}`)];
+  if (queue.length) console.log(`  Warten auf Prüfung: ${queue.join(", ")}`);
+}
+
+function cmdPruefeText(): void {
+  const spec = loadSpec(ROOT);
+  const f = pos[0] ?? die("Datei fehlt");
+  const art = (flag("art") ?? "resonanz") as TextArt;
+  const sp = (flag("spannungen") ?? "").split(",").filter(Boolean);
+  const b = checkProse(fs.readFileSync(f, "utf8"), art, keywordsFor(spec.spannungen, sp));
+  printBefunde(b);
+  console.log(b.some(x => x.schwere === "fehler") ? "✗ Formprinzipien verletzt" : "✓ Formprinzipien eingehalten (maschinell prüfbarer Teil)");
+  if (b.some(x => x.schwere === "fehler")) process.exit(1);
+}
+
+async function main(): Promise<void> {
+  switch (cmd) {
+    case "impuls": return cmdImpuls();
+    case "resonanz": return cmdResonanz();
+    case "fortschreibung": return cmdFortschreibung();
+    case "review": return cmdReview();
+    case "validate": { const r = runValidate(flag("base")); if (r.fehler) process.exit(1); return; }
+    case "status": return cmdStatus();
+    case "pruefe-text": return cmdPruefeText();
+    default:
+      console.log(fs.readFileSync(new URL(import.meta.url), "utf8").split("*/")[0]);
+      process.exit(cmd ? 1 : 0);
+  }
+}
+
+main().catch(e => die(e instanceof Error ? e.stack ?? e.message : String(e)));

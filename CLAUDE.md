@@ -394,6 +394,23 @@ Settings → Secrets and variables → Actions gesetzt werden muss, identisch zu
 Render-Wert. `scripts/auto-curate.ts` bricht ohne Token ebenfalls mit Exit 1
 ab.
 
+### 15. „Metawerk-CI rot: Text einer bestehenden Fassung überschrieben“
+
+`content/metawerk/` (Resonanzstelle + Werkfortschreibung, siehe
+`docs/metawerk.md`) ist append-only. Humane Impulse (`impulse/`) ändern sich
+nie, bei Resonanzen und Bestimmungen dürfen sich nach der Erzeugung nur
+`status` und `audit_trail` ändern, und das nur über
+`pnpm metawerk review <ID> --status … --actor …`. Eine neue Fassung ist eine
+neue Datei `bestimmungen/<slug>/v(N+1).md`. `ci.yml` prüft das bei jedem PR
+mit `pnpm metawerk validate --base HEAD^1`.
+
+Weitere Regeln: kein Status `final` (das Metawerk ist nie vollendet);
+Fortgeschrieben wird nur aus geprüftem Material (Korpus `approved`/`published`,
+bestätigte Erkenntnisse, Metawerk-Resonanzen `geprueft`/`aufgenommen`). Die
+Formprinzipien und Spannungen stehen versioniert in `prompts/metawerk/`;
+wer sie ändert, zählt `version` hoch. Ältere Texte werden dann nur noch mit
+Warnungen statt Fehlern gemessen.
+
 ---
 
 ## Korpus-Datenfluss
