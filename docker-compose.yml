@@ -16,6 +16,10 @@ services:
         VITE_APP_ID: ${VITE_APP_ID:-}
     image: digitale-transformation-ebook:local
     restart: unless-stopped
+    # Laufzeit auf dem ASUS (16 GB, davon WSL). Der Build liegt außerhalb
+    # dieses Limits. Anheben, wenn der Prozess mit OOM stirbt.
+    mem_limit: 1g
+    memswap_limit: 1g
     ports:
       # Loopback, damit der Dienst nicht versehentlich im LAN hängt.
       # Coolify erreicht den Container über das Docker-Netz auf Port 3000.
@@ -26,6 +30,11 @@ services:
       PORT: ${PORT:-3000}
       SITE_URL: ${SITE_URL:-https://digitale-transformation-ebook.de}
       CANONICAL_REDIRECT: ${CANONICAL_REDIRECT:-0}
+      # Privater Speicher (Newsletter, Werkstatt, Duelle, Vorschläge, Aufrufe).
+      # Liegt auf dem benannten Volume, nicht im Container-Dateisystem.
+      DATA_DIR: /data
+    volumes:
+      - ebook-data:/data
     env_file:
       - path: .env
         required: false
@@ -41,3 +50,9 @@ services:
       timeout: 10s
       retries: 3
       start_period: 25s
+
+# Fester Name, damit ein Coolify-Redeploy das Volume nicht verwirft.
+# Der Persistenz-Test setzt DATA_VOLUME_NAME auf einen Wegwerf-Namen.
+volumes:
+  ebook-data:
+    name: ${DATA_VOLUME_NAME:-ebook-data}
