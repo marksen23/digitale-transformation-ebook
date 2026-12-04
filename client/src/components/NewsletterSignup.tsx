@@ -6,6 +6,7 @@
 import { useEffect, useState } from "react";
 import type { Palette } from "@/lib/theme";
 import { useT } from "@/i18n";
+import { trackNewsletterSignup } from "@/lib/track";
 
 type Tone = "cover" | "plain";
 
@@ -57,7 +58,10 @@ export default function NewsletterSignup({
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) setError(typeof data.error === "string" ? data.error : "Die Anmeldung hat nicht geklappt.");
-      else setMessage(typeof data.message === "string" ? data.message : "Angemeldet.");
+      else {
+        setMessage(typeof data.message === "string" ? data.message : "Angemeldet.");
+        trackNewsletterSignup();
+      }
     } catch {
       setError("Die Anmeldung ist gerade nicht erreichbar.");
     } finally {

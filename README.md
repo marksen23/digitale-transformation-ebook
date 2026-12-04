@@ -261,6 +261,22 @@ Erkenntnisse am häufigsten geöffnet wurden. Der Zähler speichert nur
 `id → Zahl` in `data/views/erkenntnisse.json` (gitignoriert). Keine Adressen,
 keine Namen. Ohne Token antwortet die Schnittstelle mit 401.
 
+## Umami
+
+Im ausgelieferten HTML steht kein Umami-Script, solange beim Frontend-Build
+nicht beide Variablen gesetzt sind. Vite lässt das Script sonst weg, damit
+kein kaputter Platzhalter im HTML bleibt. Die Werte gehören in die
+Render-Umgebung, bevor `pnpm build:frontend` läuft. Es gibt keine
+voreingestellte Website-ID.
+
+| Variable | Bedeutung |
+|---|---|
+| `VITE_ANALYTICS_ENDPOINT` | Basis-URL der Umami-Instanz, mit `https://`, ohne abschließenden Schrägstrich. Das Script wird `{endpoint}/umami`. |
+| `VITE_ANALYTICS_WEBSITE_ID` | Die Website-ID aus Umami. |
+
+Ohne Script tun die Ereignisse nichts: `newsletter-signup`, `erkenntnis-share`,
+`lesepfad-start`, `duell-vote`.
+
 ## Private Speicher
 
 Newsletter, Werkstatt, Duelle, Leser-Vorschläge und die Aufrufzähler laufen

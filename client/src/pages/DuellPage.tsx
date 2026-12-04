@@ -6,6 +6,7 @@ import { useTheme } from "@/contexts/ThemeContext";
 import { C_DARK, C_LIGHT, DISPLAY, MONO, SERIF, type Palette } from "@/lib/theme";
 import type { Duel } from "@shared/duelle";
 import SiteFooter from "@/components/SiteFooter";
+import { trackDuellVote } from "@/lib/track";
 
 interface Vote { id: string; side: "a" | "b"; reason: string; author: string; createdAt: string }
 interface DuelView extends Duel { aCount: number; bCount: number; reasons: Vote[] }
@@ -68,7 +69,7 @@ function DuelCard({ C, duel, onVoted, onError }: { C: Palette; duel: DuelView; o
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) onError(typeof data.error === "string" ? data.error : "Die Stimme hat nicht geklappt.");
-      else { setReason(""); onVoted(); }
+      else { setReason(""); trackDuellVote(duel.id); onVoted(); }
     } catch {
       onError("Die Stimme hat nicht geklappt.");
     } finally {

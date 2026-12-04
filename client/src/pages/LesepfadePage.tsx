@@ -9,6 +9,7 @@ import { C_DARK, C_LIGHT, DISPLAY, MONO, SERIF, type Palette } from "@/lib/theme
 import { NODES } from "@/data/conceptGraph";
 import { READING_PATHS, readingPathBySlug } from "@/data/readingPaths";
 import { loadResonanzenIndexLazy, type ResonanzEntry } from "@/lib/resonanzenIndex";
+import { trackLesepfadStart } from "@/lib/track";
 import SiteFooter from "@/components/SiteFooter";
 
 const CURATED = new Set(["approved", "published"]);
@@ -53,6 +54,9 @@ function PathDetail({ C, slug }: { C: Palette; slug: string }) {
   useEffect(() => {
     loadResonanzenIndexLazy().then(idx => setEntries(idx?.entries ?? []));
   }, []);
+  useEffect(() => {
+    if (path) trackLesepfadStart(path.slug);
+  }, [path]);
   const stations = useMemo(() => path?.stations ?? [], [path]);
   if (!path) {
     return <p style={{ fontFamily: SERIF, fontStyle: "italic", color: C.muted }}>Diesen Pfad gibt es nicht. <Link href="/lesepfade">Zur Übersicht</Link></p>;
