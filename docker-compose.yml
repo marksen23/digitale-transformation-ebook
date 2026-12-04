@@ -1,4 +1,5 @@
-# Optionaler Stack für lokal und für Coolify (Dockerfile bleibt die Quelle).
+# Lokaler Stack: baut das Image auf diesem Rechner. Coolify zieht das
+# fertige Image aus GHCR über docker-compose.coolify.yml.
 # Secrets nicht hier eintragen. Laufzeitwerte kommen aus einer gitignorierten
 # .env neben dieser Datei oder aus der Coolify-UI. Leere Platzhalter würden
 # Code-Defaults (??) überschreiben — deshalb nur Variablen mit echtem Default.

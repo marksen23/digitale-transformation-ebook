@@ -1,0 +1,44 @@
+# Coolify auf dem ASUS. Kein Build: das Image kommt von GHCR
+# (Workflow „Image“, ghcr.io/marksen23/digitale-transformation-ebook:latest).
+# Lokale Builds bleiben in docker-compose.yml.
+# Secrets nicht hier eintragen. Laufzeitwerte aus der Coolify-UI oder aus
+# einer gitignorierten .env. Leere Platzhalter würden Code-Defaults
+# überschreiben — deshalb nur Variablen mit echtem Default.
+
+services:
+  app:
+    image: ghcr.io/marksen23/digitale-transformation-ebook:latest
+    restart: unless-stopped
+    # Laufzeit. Der Build passiert nicht auf diesem Rechner.
+    mem_limit: 1g
+    memswap_limit: 1g
+    ports:
+      # Loopback. Coolify erreicht den Container über das Docker-Netz auf 3000.
+      - "${HOST_BIND:-127.0.0.1}:${HOST_PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      PORT: ${PORT:-3000}
+      SITE_URL: ${SITE_URL:-https://digitale-transformation-ebook.de}
+      CANONICAL_REDIRECT: ${CANONICAL_REDIRECT:-0}
+      DATA_DIR: /data
+    volumes:
+      - ebook-data:/data
+    env_file:
+      - path: .env
+        required: false
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:'+(process.env.PORT||3000)+'/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 25s
+
+volumes:
+  ebook-data:
+    name: ${DATA_VOLUME_NAME:-ebook-data}

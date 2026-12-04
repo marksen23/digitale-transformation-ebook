@@ -28,8 +28,9 @@ RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
 
 # --- Frontend + Server, analog zum Render-Build ---
 FROM deps AS build
-# Vite brennt diese Werte ins Frontend. Coolify übergibt gleichnamige
-# Build-Variablen als --build-arg. Leer = kein Analytics-Script.
+# Vite brennt diese Werte ins Frontend. Der Image-Workflow übergibt
+# VITE_ANALYTICS_* aus Repository-Variablen als --build-arg. Leer = kein
+# Analytics-Script. Coolify baut nicht, es zieht das fertige Image.
 ARG VITE_SITE_URL=https://digitale-transformation-ebook.de
 ARG VITE_ANALYTICS_ENDPOINT=
 ARG VITE_ANALYTICS_WEBSITE_ID=
