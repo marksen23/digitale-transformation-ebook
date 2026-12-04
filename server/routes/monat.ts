@@ -7,6 +7,7 @@ import { Router } from "express";
 import { isAdminRequest } from "../lib/adminToken.js";
 import { findPublicErkenntnis } from "../lib/erkenntnisPublic.js";
 import { conceptGrowth, mostRead, openFollowUps, utcMonth, type GrowthEntry, type OpenQuestion } from "../lib/monatsbericht.js";
+import { loadUmamiReport } from "../lib/umamiStats.js";
 import { withViewCounts } from "../lib/viewCounts.js";
 import { rateLimiter } from "../middleware/rateLimit.js";
 
@@ -42,12 +43,14 @@ export function createMonatRouter(): Router {
     const labels = new Map((erk?.erkenntnisse ?? []).map(item => [item.id, item.kernsatz]));
     try {
       const counts = await withViewCounts(current => ({ ...current }));
+      const umami = await loadUmamiReport();
       return res.json({
         ok: true,
         month,
         concepts: conceptGrowth(index?.entries ?? [], month).slice(0, 12),
         questions: openFollowUps(questionsFile?.questions ?? []),
         reads: mostRead(counts, labels),
+        umami,
       });
     } catch {
       return res.status(500).json({ error: "Monatsbericht nicht lesbar" });

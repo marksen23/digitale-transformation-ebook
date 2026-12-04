@@ -9,11 +9,23 @@ import { NODES } from "@/data/conceptGraph";
 import { callAdminGet } from "@/lib/adminAuth";
 import AdminLayout from "@/pages/admin/AdminLayout";
 
+interface UmamiReport {
+  configured: boolean;
+  ok?: boolean;
+  error?: string;
+  pageviews?: number;
+  visitors?: number;
+  visits?: number;
+  pages?: Array<{ path: string; views: number }>;
+  events?: Array<{ name: string; count: number }>;
+}
+
 interface Report {
   month: string;
   concepts: Array<{ id: string; count: number }>;
   questions: Array<{ sourceId: string; question: string; ts: string; followUp?: boolean }>;
   reads: Array<{ id: string; count: number; text: string }>;
+  umami?: UmamiReport;
 }
 
 const labels = new Map(NODES.map(node => [node.id, node.fullLabel]));
@@ -35,11 +47,14 @@ function MonatBody() {
     <div style={{ maxWidth: 860, margin: "0 auto", padding: "1.2rem 1rem 2rem", color: C.text }}>
       <h1 style={{ fontFamily: DISPLAY, fontSize: "1.7rem", margin: "0.2rem 0" }}>Monatsbericht</h1>
       <p style={{ fontFamily: SERIF, fontStyle: "italic", color: C.textDim }}>
-        {report ? report.month : "lädt …"} · Aufrufe sind Summen, ohne Namen und ohne Adressen.
+        {report ? report.month : "lädt …"} · Aufrufe und Besuche sind Summen, ohne Namen und ohne Adressen.
       </p>
       {error && <p style={{ fontFamily: SERIF, color: "#b91c1c" }}>{error}</p>}
       {report && (
         <>
+          <Section C={C} title="Besuche">
+            <UmamiBlock C={C} report={report.umami} />
+          </Section>
           <Section C={C} title="Begriffe, die in diesem Monat wuchsen">
             {report.concepts.length === 0 && <Empty C={C} text="In diesem Monat noch kein gesicherter Zuwachs." />}
             {report.concepts.map(item => (
@@ -61,6 +76,26 @@ function MonatBody() {
         </>
       )}
     </div>
+  );
+}
+
+function UmamiBlock({ C, report }: { C: Palette; report?: UmamiReport }) {
+  if (!report || report.configured === false) {
+    return <Empty C={C} text="Umami ist nicht angebunden. Dafür fehlen UMAMI_API_URL, UMAMI_API_TOKEN oder UMAMI_WEBSITE_ID." />;
+  }
+  if (!report.ok) return <Empty C={C} text={report.error ?? "Umami ist nicht erreichbar."} />;
+  return (
+    <>
+      <Row C={C} label="Seitenaufrufe" meta={String(report.pageviews ?? 0)} />
+      <Row C={C} label="Besucher" meta={String(report.visitors ?? 0)} />
+      <Row C={C} label="Besuche" meta={String(report.visits ?? 0)} />
+      {(report.pages ?? []).map(page => (
+        <Row key={page.path} C={C} label={page.path} meta={`${page.views} Aufrufe`} />
+      ))}
+      {(report.events ?? []).map(event => (
+        <Row key={event.name} C={C} label={event.name} meta={`${event.count} Ereignisse`} />
+      ))}
+    </>
   );
 }
 
