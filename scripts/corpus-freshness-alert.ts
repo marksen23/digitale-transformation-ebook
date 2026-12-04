@@ -6,15 +6,15 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { assessFreshness } from "./lib/corpusFreshness.js";
+import { assessFreshness, readerTimestamps, type FreshnessIndexEntry } from "./lib/corpusFreshness.js";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const INDEX = path.join(ROOT, "client/public/resonanzen-index.json");
 
 function indexTimestamps(): string[] {
   if (!fs.existsSync(INDEX)) return [];
-  const raw = JSON.parse(fs.readFileSync(INDEX, "utf8")) as { entries?: Array<{ ts?: string }> };
-  return (raw.entries ?? []).map(entry => entry.ts ?? "");
+  const raw = JSON.parse(fs.readFileSync(INDEX, "utf8")) as { entries?: FreshnessIndexEntry[] };
+  return readerTimestamps(raw.entries ?? []);
 }
 
 function lastReaderCommit(): { at: string | null; subject: string | null } {
