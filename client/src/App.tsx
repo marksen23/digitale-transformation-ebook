@@ -18,6 +18,7 @@ const ConceptGraphPage = lazy(() => import("./pages/ConceptGraphPage"));
 const WerkPage = lazy(() => import("./pages/WerkPage"));
 const MeinWerkPage = lazy(() => import("./pages/MeinWerkPage"));
 const LandkartePage = lazy(() => import("./pages/LandkartePage"));
+const BegriffePage = lazy(() => import("./pages/BegriffePage"));
 const ResonanzDetailPage = lazy(() => import("./pages/ResonanzDetailPage"));
 const AdminLayout = lazy(() => import("./pages/admin/AdminLayout"));
 const AdminCurationPage = lazy(() => import("./pages/admin/AdminCurationPage"));
@@ -126,6 +127,12 @@ function Router() {
       </Route>
       <Route path={"/duelle"}>
         <Framed><Suspense fallback={fallback}><DuellPage /></Suspense></Framed>
+      </Route>
+      <Route path={"/begriff/:id"}>
+        <Framed><Suspense fallback={fallback}><BegriffePage /></Suspense></Framed>
+      </Route>
+      <Route path={"/begriffe"}>
+        <Framed><Suspense fallback={fallback}><BegriffePage /></Suspense></Framed>
       </Route>
       <Route path={"/landkarte"}>
         <Framed><Suspense fallback={fallback}><LandkartePage /></Suspense></Framed>

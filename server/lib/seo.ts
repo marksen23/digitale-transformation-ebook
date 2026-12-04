@@ -17,6 +17,7 @@
  */
 import { loadIndex, type IndexEntry } from "./indexUpdater.js";
 import { findPublicErkenntnis } from "./erkenntnisPublic.js";
+import { chapterLanding, conceptLanding, listChapters, listConcepts } from "./landings.js";
 
 export const SITE_URL = (
   process.env.SITE_URL ?? "https://digitale-transformation-ebook.de"
@@ -171,6 +172,10 @@ const ROUTE_META: Record<string, Meta> = {
   "/suche": {
     title: `Suche im Werk — ${WORK_TITLE}`,
     description: "Stellen im Werk, semantisch gesucht. Jeder Treffer springt zum Absatz.",
+  },
+  "/begriffe": {
+    title: `Begriffe — ${WORK_TITLE}`,
+    description: "Jeder Begriff des Werks auf einer eigenen Seite, mit seinen Verbindungen.",
   },
   "/erkunden": {
     title: `Erkunden — Ein Begriffsraum, drei Linsen · ${WORK_TITLE}`,
@@ -356,6 +361,26 @@ function navSnapshot(): string {
   ).join("");
   return `<nav aria-label="Hauptbereiche"><ul>${items}</ul></nav>`;
 }
+function chapterSnapshot(ch: NonNullable<ReturnType<typeof chapterLanding>>): string {
+  const neighbors = [ch.prev, ch.next].filter((n): n is { id: string; title: string } => Boolean(n));
+  const links = [
+    `<li><a href="/werk">Das Werk</a></li>`,
+    `<li><a href="/begriffe">Begriffe</a></li>`,
+    ...neighbors.map(n => `<li><a href="/werk/${encodeURIComponent(n.id)}">${escapeHtml(n.title)}</a></li>`),
+  ].join("");
+  return `<article><h1>${escapeHtml(ch.title)}</h1><p>${escapeHtml(ch.description)}</p><nav aria-label="Im Werk"><ul>${links}</ul></nav></article>`;
+}
+
+function conceptSnapshot(concept: NonNullable<ReturnType<typeof conceptLanding>>): string {
+  const links = [
+    `<li><a href="/begriffe">Alle Begriffe</a></li>`,
+    `<li><a href="/landkarte?begriff=${encodeURIComponent(concept.id)}">In der Landkarte</a></li>`,
+    `<li><a href="/begriffsnetz">Begriffsnetz</a></li>`,
+    ...concept.related.slice(0, 8).map(rel => `<li><a href="/begriff/${encodeURIComponent(rel.id)}">${escapeHtml(rel.fullLabel)}</a></li>`),
+  ].join("");
+  return `<article><h1>${escapeHtml(concept.fullLabel)}</h1><p>${escapeHtml(concept.description)}</p><nav aria-label="Verbindungen"><ul>${links}</ul></nav></article>`;
+}
+
 function pageSnapshot(meta: Meta): string {
   const heading = meta.title.split(" — ")[0].split(" · ")[0];
   return `<article><h1>${escapeHtml(heading)}</h1><p>${escapeHtml(
@@ -453,6 +478,30 @@ export async function renderSeoHtml(template: string, rawPath: string): Promise<
     jsonLd = path === "/" || path === "/en" ? [websiteJsonLd(), workJsonLd()] : [websiteJsonLd()];
     snapshot = pageSnapshot(meta);
     if (/^\/werkstatt\/[a-z0-9]{8}$/.test(path)) robots = "noindex, nofollow";
+    const chapterId = path.match(/^\/werk\/([A-Za-z0-9][A-Za-z0-9_-]*)$/)?.[1];
+    const chapter = chapterId ? chapterLanding(chapterId) : null;
+    const conceptId = path.match(/^\/begriff\/([a-z0-9-]+)$/)?.[1];
+    const concept = conceptId ? conceptLanding(conceptId) : null;
+    if (chapter) {
+      meta = { title: `${chapter.title} — ${WORK_TITLE}`, description: chapter.description };
+      jsonLd = [breadcrumbJsonLd([
+        { name: "Werk", url: `${SITE_URL}/werk` },
+        { name: chapter.title, url: canonical },
+      ])];
+      snapshot = chapterSnapshot(chapter);
+    } else if (concept) {
+      meta = { title: `${concept.fullLabel} — Begriff · ${WORK_TITLE}`, description: concept.description };
+      jsonLd = [breadcrumbJsonLd([
+        { name: "Begriffe", url: `${SITE_URL}/begriffe` },
+        { name: concept.fullLabel, url: canonical },
+      ])];
+      snapshot = conceptSnapshot(concept);
+    } else if (conceptId) {
+      meta = { title: `Begriff nicht gefunden — ${WORK_TITLE}`, description: "Diesen Begriff gibt es im Werk nicht." };
+      jsonLd = [];
+      snapshot = pageSnapshot(meta);
+      robots = "noindex, nofollow";
+    }
   }
 
   const head = headTags({ canonical, path, title: meta.title, description: meta.description, type, jsonLd, robots, ogImage });
@@ -515,6 +564,12 @@ export async function buildSitemap(): Promise<string> {
     loc: `${SITE_URL}${r === "/" ? "/" : r}`,
     priority: r === "/" ? "1.0" : "0.7",
   }));
+  for (const chapter of listChapters()) {
+    urls.push({ loc: `${SITE_URL}/werk/${encodeURIComponent(chapter.id)}`, priority: "0.6" });
+  }
+  for (const concept of listConcepts()) {
+    urls.push({ loc: `${SITE_URL}/begriff/${encodeURIComponent(concept.id)}`, priority: "0.6" });
+  }
   for (const e of entries) {
     if (e.status === "rejected") continue;
     urls.push({
