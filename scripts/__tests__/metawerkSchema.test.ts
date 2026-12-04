@@ -3,8 +3,8 @@
  */
 import { describe, expect, it } from "vitest";
 import {
-  STATUS, canTransition, compareRevision, hashImpuls, impulsId, nextTension, renderBestimmung, renderImpuls,
-  resolveGrundlage, tensionCoverage, validateImpuls, validateVersionChain, type AnkerKontext, type BestimmungRecord, type ImpulsRecord,
+  STATUS, canTransition, compareRevision, hashBestimmung, hashImpuls, impulsId, nextTension, renderBestimmung, renderImpuls,
+  resolveGrundlage, tensionCoverage, validateBestimmung, validateImpuls, validateVersionChain, type AnkerKontext, type BestimmungRecord, type ImpulsRecord,
 } from "../metawerk/lib/schema";
 import { changeStatus } from "../metawerk/lib/store";
 import type { SpannungenSpec } from "../metawerk/lib/spec";
@@ -100,5 +100,35 @@ describe("Abdeckung der Spannungen", () => {
     expect(cov.get("a")).toBe(1);
     expect(cov.get("b")).toBe(0);
     expect(nextTension(spec, cov)).toBe("b");
+  });
+});
+
+describe("Korrektur am Text (Tippfehler)", () => {
+  const ctx: AnkerKontext = {
+    werkChunks: new Set(["w1"]), begriffe: new Set(["b1"]), erkenntnisse: new Set(), impulse: new Map(),
+    korpus: new Map(), metawerkResonanzen: new Map(),
+  };
+  const spec: SpannungenSpec = { version: 1, spannungen: [{ id: "a", nummer: 1, titel: "A", wortlaut: "", schluesselwoerter: [], begriffe: ["b1"], werkAnker: [{ chunk: "w1", zitat: "x" }] }] };
+  it("ein korrektur-Event trägt den neuen Hash, created bleibt der alte", () => {
+    const orig = bestimmung({ anker: ["werk:w1", "begriff:b1"], spannungen: ["a"], grundlage: ["korpus:A"] });
+    const text = orig.text.replace("Text.", "Text, der korrigiert wurde.");
+    const hash = hashBestimmung(orig.titel, orig.vorbemerkung, text);
+    const rec = {
+      ...orig,
+      text,
+      content_hash: hash,
+      audit_trail: [
+        ...orig.audit_trail,
+        { event: "korrektur" as const, ts: TS, actor: "grokbot-curation", content_hash: hash, notiz: "Tippfehler korrigiert" },
+      ],
+    };
+    const ctx2 = { ...ctx, korpus: new Map([["A", "published"]]) };
+    expect(validateBestimmung(rec, spec, ctx2, 8).filter(p => p.regel === "audit" || p.regel === "hash")).toEqual([]);
+  });
+  it("ohne korrektur-Event passt der neue Hash nicht zum created-Hash", () => {
+    const orig = bestimmung({ anker: ["werk:w1", "begriff:b1"], spannungen: ["a"], grundlage: ["korpus:A"] });
+    const rec = { ...orig, content_hash: "anders" };
+    const ctx2 = { ...ctx, korpus: new Map([["A", "published"]]) };
+    expect(validateBestimmung(rec, spec, ctx2, 8).map(p => p.regel)).toContain("audit");
   });
 });

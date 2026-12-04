@@ -61,6 +61,7 @@ export const SITE_NAV_CLUSTERS: SiteNavCluster[] = [
       { href: "/enkidu",       label: "Enkidu",       i18nKey: "nav.enkidu",       match: /^\/enkidu/,       mobileSub: "BEGEGNUNG" },
       { href: "/fragen",       label: "Fragen",       i18nKey: "nav.fragen",       match: /^\/fragen/,       mobileSub: "OFFEN" },
       { href: "/erkenntnisse", label: "Erkenntnisse", i18nKey: "nav.erkenntnisse", match: /^\/erkenntnisse/ },
+      { href: "/herkunft", label: "Herkunft", i18nKey: "nav.herkunft", match: /^\/herkunft/, mobileSub: "MODELL" },
       { href: "/resonanzen",   label: "Wissen",       i18nKey: "nav.resonanzen",   match: /^\/resonanzen/,   mobileSub: "BEGEGNUNGEN" },
       { href: "/live",         label: "Live",         i18nKey: "nav.live",         match: /^\/live/,         mobileSub: "STROM" },
       { href: "/statistik",    label: "Statistik",    i18nKey: "nav.statistik",    match: /^\/statistik/,    mobileSub: "ZAHLEN" },

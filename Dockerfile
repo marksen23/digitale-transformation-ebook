@@ -28,8 +28,9 @@ RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
 
 # --- Frontend + Server, analog zum Render-Build ---
 FROM deps AS build
-# Vite brennt diese Werte ins Frontend. Coolify übergibt gleichnamige
-# Build-Variablen als --build-arg. Leer = kein Analytics-Script.
+# Vite brennt diese Werte ins Frontend. Der Image-Workflow übergibt
+# VITE_ANALYTICS_* aus Repository-Variablen als --build-arg. Leer = kein
+# Analytics-Script. Coolify baut nicht, es zieht das fertige Image.
 ARG VITE_SITE_URL=https://digitale-transformation-ebook.de
 ARG VITE_ANALYTICS_ENDPOINT=
 ARG VITE_ANALYTICS_WEBSITE_ID=
@@ -80,11 +81,13 @@ COPY --from=build --link --chown=1001:1001 /app/dist ./dist
 RUN mkdir -p /app/client \
  && ln -s ../dist/public /app/client/public \
  && chown 1001:1001 /app/client
-USER 1001
+COPY docker/entrypoint.sh /entrypoint.sh
+RUN chmod 0755 /entrypoint.sh && command -v setpriv >/dev/null
+USER root
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=10s --start-period=25s --retries=3 \
   CMD ["node", "-e", "fetch('http://127.0.0.1:'+(process.env.PORT||3000)+'/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
 LABEL org.opencontainers.image.source="https://github.com/marksen23/digitale-transformation-ebook" \
       org.opencontainers.image.title="Resonanzvernunft — Digitale Transformation" \
       org.opencontainers.image.description="Self-hosted Express server for the Resonanzvernunft ebook"
-ENTRYPOINT ["node", "dist/index.js"]
+ENTRYPOINT ["/entrypoint.sh"]

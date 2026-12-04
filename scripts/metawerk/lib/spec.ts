@@ -8,12 +8,16 @@ import { parse as parseYaml } from "yaml";
 
 export interface WerkAnkerSpec { chunk: string; zitat: string }
 
+export interface SpannungBewegungSpec { id: string; titel: string; woerter: string[] }
+
 export interface SpannungSpec {
   id: string;
   nummer: number;
   titel: string;
   wortlaut: string;
   schluesselwoerter: string[];
+  /** Charakteristische Bewegungen; wenn gesetzt, prüft der Schutzwall diese statt nur der flachen Schlüsselwörter. */
+  bewegungen?: SpannungBewegungSpec[];
   begriffe: string[];
   werkAnker: WerkAnkerSpec[];
 }
@@ -80,6 +84,16 @@ export function keywordsFor(spec: SpannungenSpec, ids: string[]): Record<string,
   for (const id of ids) {
     const s = spec.spannungen.find(x => x.id === id);
     if (s) out[id] = s.schluesselwoerter;
+  }
+  return out;
+}
+
+/** Bewegungsfamilien der deklarierten Spannungen (leer, wo keine hinterlegt sind). */
+export function bewegungenFor(spec: SpannungenSpec, ids: string[]): Record<string, SpannungBewegungSpec[]> {
+  const out: Record<string, SpannungBewegungSpec[]> = {};
+  for (const id of ids) {
+    const s = spec.spannungen.find(x => x.id === id);
+    if (s?.bewegungen?.length) out[id] = s.bewegungen;
   }
   return out;
 }

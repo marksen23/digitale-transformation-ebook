@@ -1,7 +1,7 @@
 ---
 kind: metawerk-spec
 spec: spannungen
-version: 1
+version: 2
 stand: 2026-12-04
 quelle: Festlegung Markus Oehring (Chat, 04.12.2026); Anker im Grundwerk Teil V–VII
 register: prompts/metawerk/spannungen.json
@@ -43,6 +43,9 @@ Wahrheitsfrage zur Antwortfrage. Rosa bleibt „ein entscheidender
 Ausgangspunkt, aber nicht der Horizont“.
 Begriffsnetz: `resonanz`, `unverfuegbarkeit`, `entfremdung`, `wahrheit`,
 `erkenntnis`.
+Die Schutzwälle prüfen ab Fassung 2, dass mindestens eine der vier Bewegungen
+im Text hörbar ist (Wortfamilien in `spannungen.json`), nicht nur der Name
+Rosas. Rosa darf höchstens einmal genannt werden.
 
 ## 3. Schattenlicht-Prinzip und Weltfaltung
 

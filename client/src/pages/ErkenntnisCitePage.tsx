@@ -74,6 +74,7 @@ export default function ErkenntnisCitePage() {
               {item.createdAt.slice(0, 10)}
               {item.conceptAnchor ? <> · <Link href={`/landkarte?begriff=${encodeURIComponent(item.conceptAnchor)}`} style={{ color: C.accentText }}>{labels.get(item.conceptAnchor) ?? item.conceptAnchor}</Link></> : null}
               {item.kind === "master" ? " · Synthese" : ""}
+              {item.auto ? <> · <Link href="/herkunft" style={{ color: C.accentText }}>automatisch</Link></> : null}
             </p>
             <h2 style={{ fontFamily: DISPLAY, fontSize: "1.2rem", color: C.textBright }}>Zitieren</h2>
             <Quote C={C} label="APA" text={apa} copied={copied === "apa"} onCopy={() => copy("apa", apa)} />
