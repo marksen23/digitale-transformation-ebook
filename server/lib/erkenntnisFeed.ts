@@ -33,15 +33,17 @@ export function buildErkenntnisFeedXml(
     const landkarte = item.conceptAnchor
       ? `${siteUrl}/landkarte?begriff=${encodeURIComponent(item.conceptAnchor)}`
       : `${siteUrl}/erkenntnisse`;
+    const auto = item.actor === "auto";
     return [
       "  <entry>",
-      `    <title>Erkenntnis des Tages — ${date}</title>`,
+      `    <title>Erkenntnis des Tages — ${date}${auto ? " (automatisch)" : ""}</title>`,
       `    <id>${escapeXml(self)}#${date}</id>`,
       `    <updated>${date}T00:00:00Z</updated>`,
       `    <link href="${escapeXml(landkarte)}"/>`,
+      auto ? `    <category term="automatisch"/>` : "",
       `    <summary>${escapeXml(item.kernsatz)}</summary>`,
       "  </entry>",
-    ].join("\n");
+    ].filter(line => line !== "").join("\n");
   }).join("\n");
   return [
     `<?xml version="1.0" encoding="UTF-8"?>`,

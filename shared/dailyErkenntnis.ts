@@ -9,6 +9,8 @@ export interface DailyErkenntnis {
   answerId: string;
   conceptAnchor: string | null;
   createdAt: string;
+  /** "auto" = der Wochenlauf hat den Satz ohne menschliche Bestätigung gesetzt. */
+  actor?: string;
 }
 
 export function utcDayIndex(date: Date): number {

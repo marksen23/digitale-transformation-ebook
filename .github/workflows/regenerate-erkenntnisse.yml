@@ -86,6 +86,10 @@ jobs:
         if: steps.regen.outputs.changed == 'true'
         run: pnpm exec vitest run scripts/__tests__/insightVoice.test.ts
 
+      - name: Eval vor der Veröffentlichung
+        if: steps.regen.outputs.changed == 'true'
+        run: pnpm exec vitest run scripts/__tests__/insightEval.test.ts
+
       - name: Validator
         if: steps.regen.outputs.changed == 'true'
         run: pnpm tsx scripts/validate-resonanzen.ts

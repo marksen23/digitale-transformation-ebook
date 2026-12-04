@@ -40,4 +40,15 @@ describe("Erkenntnis-Feed", () => {
     expect(xml).toContain("https://example.test/landkarte?begriff=");
     expect(recentDailyErkenntnisse(pool, new Date("2026-11-20T00:00:00Z"), 3, []).length).toBe(3);
   });
+
+  it("nennt automatische Sätze im Feed", () => {
+    const xml = buildErkenntnisFeedXml(
+      [{ id: "A", kernsatz: "Erster Satz bleibt stehen.", answerId: "a1", conceptAnchor: null, createdAt: "2026-01-02", actor: "auto" }],
+      [],
+      new Date("2026-11-20T12:00:00Z"),
+      "https://example.test",
+    );
+    expect(xml).toContain("(automatisch)");
+    expect(xml).toContain("<category term=\"automatisch\"/>");
+  });
 });
