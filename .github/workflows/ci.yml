@@ -1,6 +1,6 @@
 name: CI (check + test)
 
-# Schneller Code-Quality-Gate: tsc (pnpm check) + vitest (pnpm test).
+# Code-Quality-Gate: tsc (pnpm check) + vitest (pnpm test) + Playwright-Smoke.
 # KEINE Gemini-Calls, keine Schreibrechte — rein verifizierend, ~1-2 min.
 #
 # Läuft NUR bei echten CODE-Änderungen. Bewusst client/src/** statt client/**:
@@ -20,6 +20,8 @@ on:
       - "tsconfig.json"
       - "vitest.config.ts"
       - "vite.config.ts"
+      - "playwright.config.ts"
+      - "e2e/**"
   pull_request:
   workflow_dispatch:
 
@@ -47,3 +49,5 @@ jobs:
         run: pnpm check
       - name: Unit-Tests (vitest)
         run: pnpm test
+      - name: Playwright (Smoke)
+        run: pnpm exec playwright install --with-deps chromium && pnpm exec playwright test
