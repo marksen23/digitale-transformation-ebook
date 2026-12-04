@@ -530,13 +530,23 @@ Relationen* (nicht nur den Wortlaut)? Berechnet im CI-Rebuild
 (`build-resonanzen-index.ts:computeCrossLinks`, analog corpusVoiceScore),
 `conceptAnchor` = nächstliegender Begriff. Im Gate ist er **korroborierend**
 (härtet den Wall — Eintrag muss Prosa- UND Begriffs-Nähe zeigen), graceful bei
-Abwesenheit. **Ehrlicher Befund** (`scripts/verify-concept-voice.mjs`, lokal
-gegen die committeten Embeddings): aktuell korreliert er mit `corpusVoiceScore`
-(Median-Differenz −0.06, **null** divergente begriffs-nah/prosa-fern-Fälle) —
-er liberalisiert also (noch) nicht, sondern bestätigt. Die „unverfügbare
-Entwicklung" (begriffs-nah, prosa-fern) ist damit **instrumentiert**: sobald
-solche Einträge auftauchen, zeigt das Verify-Script sie, und der Anker kann von
-korroborierend (AND) auf liberalisierend (OR) umgestellt werden.
+Abwesenheit. **Ehrlicher Befund** (`scripts/verify-concept-voice.mjs`): er
+korreliert weiterhin stark mit `corpusVoiceScore` (Median-Differenz −0.064 über
+598 Einträge), aber **nicht mehr deckungsgleich**: Stand 2026-12-04 gibt es
+**3 divergente Fälle** (begriffs-nah, prosa-fern, `cn − cv > 0.1`) — die der
+reine Prosa-Anker als Drift abtun würde:
+`[schatten] Woran wird eine Gestalt erkennbar?` (cn 0.76 / cv 0.63),
+`[raumfaltung] Raumfaltung und Weltfaltung – das klingt nach Feuilleton…`
+(0.84 / 0.74), `[gelassenheit] Was lässt das Unverfügbare sein: der Griff oder
+das Lassen?` (0.78 / 0.67). Bis 2026-12-04 stand hier „**null** divergente
+Fälle" — das war die Lage bei der Messung von damals, und **niemand bemerkte die
+Änderung, weil das Verify-Script in keinem Workflow lief**. Seit 2026-12-04 läuft
+es im `validate-corpus`-Rebuild (Step „Begriffs-Anker kalibrieren", advisory per
+`continue-on-error`) und meldet divergente Fälle als `::notice::` + Step-Summary;
+die wahre Anzahl steht im Log (die Detail-Anzeige bleibt auf 5 Zeilen gekappt).
+Die Umstellung des Gates von korroborierend (AND) auf liberalisierend (OR) ist
+damit **messbar begründbar, aber noch nicht begründet**: drei Fälle sind dünn,
+und es ist eine Autoren-Entscheidung, keine automatische Folge der Zahl.
 
 **Wachsendes Netz (Phase 5b/5c):** Das Begriffsnetz selbst wächst durch
 **Anlagerung**, nie durch Überschreiben — `conceptGraph.ts` (`NODES`/`EDGES`)
@@ -594,6 +604,12 @@ JSON-Schichten lagern sich an:
   einen schwächeren, nur morphologischen Beleg und ist im Code so markiert.
   `promoteEdge` dedupliziert seitdem auch gegen den statischen Kanon
   (`graphContext.canonicalEdgeKeys`), damit keine Kante doppelt erhoben wird.
+- `scripts/verify-concept-voice.mjs` — Kalibrierung des Begriffs-Ankers
+  (`pnpm verify:concept-voice`): Verteilung von `conceptVoiceScore` + die
+  divergenten Fälle (begriffs-nah/prosa-fern). Rein messend. Läuft im
+  `validate-corpus`-Rebuild; in Actions `::notice::` + Step-Summary, sobald
+  divergente Einträge existieren — das ist das Signal, auf das der
+  Schutzwall-Abschnitt wartet, kein Fehler.
 - `scripts/netlify-ignore.sh` — Build-Ignore-Hook (überspringt Netlify-Deploys
   ohne Frontend-Relevanz — siehe Fallstrick #6)
 

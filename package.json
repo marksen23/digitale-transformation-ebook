@@ -17,6 +17,7 @@
     "sync:corpus:dry": "tsx scripts/sync-corpus.ts --dry-run",
     "start": "node dist/index.js",
     "preview": "vite preview --host",
+    "verify:concept-voice": "node scripts/verify-concept-voice.mjs",
     "check": "tsc --noEmit",
   "check:graph": "tsx scripts/check-concept-graph.ts",
     "test": "vitest run",

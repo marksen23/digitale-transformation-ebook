@@ -12,7 +12,7 @@
  *
  * Lauf: node scripts/verify-concept-voice.mjs
  */
-import { readFileSync } from "node:fs";
+import { appendFileSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
@@ -58,9 +58,40 @@ if (withCv.length > 5) {
   console.log(`\nconcept vs corpus (n=${withCv.length}): median(conceptVoice - corpusVoice) = ${md.toFixed(3)}`);
   // Einträge, wo die Anker DIVERGIEREN (concept-nah aber buch-fern) — genau die,
   // die der reine Buch-Anker fälschlich als Drift abtun würde.
-  const divergent = withCv.filter((r) => r.cn - r.cv > 0.1).sort((a, b) => (b.cn - b.cv) - (a.cn - a.cv)).slice(0, 5);
-  console.log(`\nDivergente (begriffs-nah, prosa-ferner) — die der Begriffs-Anker rettet:`);
+  // ALLE divergenten zaehlen, nicht nur die angezeigten — sonst meldet das
+  // Script bei >5 Faellen weiterhin "5".
+  const allDivergent = withCv.filter((r) => r.cn - r.cv > 0.1).sort((a, b) => (b.cn - b.cv) - (a.cn - a.cv));
+  const divergent = allDivergent.slice(0, 5);
+  console.log(`\nDivergente (begriffs-nah, prosa-ferner) — die der Begriffs-Anker rettet: ${allDivergent.length}`);
   for (const r of divergent) console.log(`  cn ${r.cn.toFixed(2)} cv ${(r.cv ?? 0).toFixed(2)} [${r.anchor}] ${r.prompt}`);
+  if (allDivergent.length > 5) console.log(`  … und ${allDivergent.length - 5} weitere`);
+
+  // Genau darauf wartet die Instrumentierung: solange es NULL divergente gibt,
+  // bestaetigt der Begriffs-Anker nur den Prosa-Anker und darf im Gate
+  // korroborierend (AND) bleiben. Sobald welche auftauchen, ist die
+  // "unverfuegbare Entwicklung" messbar — und die Umstellung auf
+  // liberalisierend (OR) wird zur Entscheidung des Autors. Ohne Signal an
+  // dieser Stelle bemerkt den Moment niemand: das Script lief bis 2026-12-04
+  // in keinem Workflow.
+  if (process.env.GITHUB_ACTIONS && allDivergent.length > 0) {
+    console.log(`::notice title=Begriffs-Anker divergiert::${allDivergent.length} Eintraege sind begriffs-nah, aber prosa-fern (cn-cv > 0.1). Der Anker bestaetigt den Prosa-Anker nicht mehr nur — ob er im Gate von korroborierend (AND) auf liberalisierend (OR) umgestellt wird, ist eine Autoren-Entscheidung.`);
+  }
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    const lines = [
+      `### Begriffs-Anker (conceptVoiceScore)`,
+      ``,
+      `median(concept − corpus) = **${md.toFixed(3)}** · divergent (cn−cv > 0.1): **${allDivergent.length}**`,
+      ``,
+    ];
+    if (allDivergent.length) {
+      lines.push(`| cn | cv | Anker | Frage |`, `|---|---|---|---|`);
+      for (const r of divergent) {
+        lines.push(`| ${r.cn.toFixed(2)} | ${(r.cv ?? 0).toFixed(2)} | \`${r.anchor}\` | ${String(r.prompt).slice(0, 80)} |`);
+      }
+      lines.push(``);
+    }
+    appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
+  }
 }
 
 console.log(`\nTop 5 begriffs-nah:`);
