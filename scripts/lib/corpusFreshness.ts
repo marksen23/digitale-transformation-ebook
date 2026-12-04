@@ -26,6 +26,31 @@ export interface FreshnessReport {
   body: string;
 }
 
+/** Ausschnitt eines Index-Eintrags, soweit die Frische ihn braucht. */
+export interface FreshnessIndexEntry {
+  id?: string;
+  ts?: string;
+  is_master?: boolean;
+  contextMeta?: { origin?: string } | null;
+}
+
+/**
+ * Zeitstempel der Einträge, die ein Leser-Lauf erzeugt.
+ *
+ * Master-Synthesen (Auto-Kuratierung, Erkenntnisse-Lauf) und redaktionelle
+ * Einträge (`contextMeta.origin: editorial`) tragen den Zeitpunkt ihrer
+ * Erzeugung, nicht den eines Leser-Beitrags. Zählten sie mit, hielte ein
+ * Sonntags-Erkenntnisse-Lauf den Alarm bis zu 48 Stunden still, obwohl kein
+ * Leser-Lauf stattfand. Am 3.12.2026 lagen acht Master um 09:17 UTC zeitlich
+ * hinter dem letzten Leser-Eintrag (09:09 UTC).
+ */
+export function readerTimestamps(entries: FreshnessIndexEntry[]): string[] {
+  return entries
+    .filter(entry => entry.is_master !== true && !String(entry.id ?? "").startsWith("MASTER-"))
+    .filter(entry => entry.contextMeta?.origin !== "editorial")
+    .map(entry => entry.ts ?? "");
+}
+
 function parseTs(value: string | null | undefined): number | null {
   if (!value || !TS_RE.test(value)) return null;
   const t = Date.parse(value);
