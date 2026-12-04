@@ -11,6 +11,7 @@ import { loadErkenntnisse } from "@/lib/erkenntnisse";
 import { buildErkenntnisFeed, type FeedItem } from "@/lib/erkenntnisFeed";
 import { loadResonanzenIndexLazy } from "@/lib/resonanzenIndex";
 import { citeApa, citePlain } from "@shared/erkenntnisCite";
+import { trackErkenntnisShare } from "@/lib/track";
 import SiteFooter from "@/components/SiteFooter";
 
 const labels = new Map(NODES.map(node => [node.id, node.fullLabel]));
@@ -47,6 +48,7 @@ export default function ErkenntnisCitePage() {
     try {
       await navigator.clipboard.writeText(text);
       setCopied(kind);
+      if (id) trackErkenntnisShare(id);
     } catch {
       setCopied(null);
     }

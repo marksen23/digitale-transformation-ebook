@@ -107,3 +107,9 @@ services:
       # sind sie nach einem Redeploy weg. Leer = data/ im Arbeitsverzeichnis.
       - key: DATA_DIR
         sync: false
+      # Umami nur, wenn BEIDE zum Frontend-Build gesetzt sind. Keine ID
+      # im Repo. Ohne die Werte bleibt das Script aus dem HTML draußen.
+      - key: VITE_ANALYTICS_ENDPOINT
+        sync: false
+      - key: VITE_ANALYTICS_WEBSITE_ID
+        sync: false
