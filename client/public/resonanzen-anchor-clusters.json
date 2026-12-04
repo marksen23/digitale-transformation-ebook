@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T16:02:29.965Z",
+  "generatedAt": "2026-12-04T16:04:38.839Z",
   "clusters": [
     {
       "anchor": "dialog:freier",
@@ -654,7 +654,7 @@
     }
   ],
   "stats": {
-    "totalAnchors": 318,
+    "totalAnchors": 320,
     "withMultipleVariants": 49,
     "withMaster": 48,
     "staleMasters": 2

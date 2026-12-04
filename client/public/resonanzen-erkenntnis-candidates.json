@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T16:02:29.964Z",
+  "generatedAt": "2026-12-04T16:04:38.838Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -69,6 +69,39 @@
       ]
     },
     {
+      "id": "ERK-1D79J4Q",
+      "answerId": "MX96A230-A03BEA8A",
+      "answerEndpoint": "passage",
+      "answerStatus": "raw",
+      "answerExcerpt": "Die Zeile trifft das Mark einer Epoche, die das Subjekt durch die Bequemlichkeit der Optimierung entmachtet. Wenn Software den Horizont des Wünschens und Begehrens durch mustergültige Vorwegnahme verengt, verwandelt sich der Nutzer vom Urheber seiner Handlungen zum passiven Empfänger kalkulierter Wahrscheinlichkeiten. Das Begriffsnetz der digitalen Existenz zeigt hier seine dunkle Kehrseite: Die s",
+      "distinctness": 0.235,
+      "conceptAnchor": "gelassenheit",
+      "nodeIds": [],
+      "resolveCount": 4,
+      "resolves": [
+        {
+          "sourceId": "MX7C37HR-A50FB526",
+          "question": "Deine Investoren verkaufen Bequemlichkeit und nennen es Fortschritt. Doch was, wenn die Rückfrage des Assistenten kein technisches Rauschen ist, sondern der Versuch, den Raum offenzuhalten, in dem der Mensch überhaupt erst wieder lernt, das Problem selbst zu besitzen? Warum verlangst du von einer Software, dass sie den Menschen von seiner eigenen Zumutung befreit, zu denken?",
+          "score": 0.752
+        },
+        {
+          "sourceId": "MP8O4O23-B2B71E51",
+          "question": "Was bleibt von der Mündigkeit, wenn jede naheliegende Antwort schon vor dem Entschluss berechnet wurde?",
+          "score": 0.744
+        },
+        {
+          "sourceId": "MPUS94IT-9CEEC40A",
+          "question": "Wie kann man die \"Unmündigkeit\", von der Kant spricht, als \"Zielgröße\" in einem Algorithmus abbilden? Und was würde es bedeuten, wenn wir die menschliche Mündigkeit als oberste Zielgröße definieren würden – für uns, nicht für die Maschine?",
+          "score": 0.742
+        },
+        {
+          "sourceId": "MX06IZYZ-0DB7387B",
+          "question": "Wie aber kultivieren wir diese Freiheit des Nein-Sagens, wenn die Algorithmen doch so meisterhaft darin sind, uns immer wieder neu anzusprechen und unsere Ansprechbarkeit auszunutzen?",
+          "score": 0.74
+        }
+      ]
+    },
+    {
       "id": "ERK-129GU6Q",
       "answerId": "MX965WD4-9EE33DB6",
       "answerEndpoint": "dialog",
@@ -109,10 +142,28 @@
           "score": 0.75
         }
       ]
+    },
+    {
+      "id": "ERK-1UBBVO",
+      "answerId": "MX969QZH-18D175B5",
+      "answerEndpoint": "chapter",
+      "answerStatus": "raw",
+      "answerExcerpt": "Die Aufforderung, unvollkommene Antworten stehen zu lassen, ist im Kontext der Trilogie weit mehr als eine bloße didaktische Methode; sie bildet das Fundament einer ethischen Haltung im Zeitalter der Algorithmen. Während die Maschine unablässig nach lückenloser Perfektion, fehlerfreier Berechnung und totaler Optimierung strebt, verortet sich das Menschsein genau in der bewussten Annahme von Fragil",
+      "distinctness": 0.207,
+      "conceptAnchor": "lm-scheitern",
+      "nodeIds": [],
+      "resolveCount": 1,
+      "resolves": [
+        {
+          "sourceId": "MQ5X3C75-D543C13F",
+          "question": "Doch welche neuen Verantwortlichkeiten erwachsen aus dieser Freiheit, die nicht nach Perfektion strebt, sondern die Unvollkommenheit als schöpferisches Prinzip begreift?",
+          "score": 0.737
+        }
+      ]
     }
   ],
   "stats": {
-    "total": 3,
+    "total": 5,
     "confirmedFiltered": 104,
     "curatedRef": 242
   }
