@@ -431,6 +431,26 @@ export default function LandkartePage() {
           )}
         </div>
       </div>
+      <section aria-label="Begriffe als Liste" style={{ marginTop: "1.5rem" }}>
+        <h2 style={{ fontFamily: DISPLAY, fontSize: "1.15rem", color: C.textBright }}>Begriffe als Liste</h2>
+        <p style={{ fontFamily: SERIF, fontStyle: "italic", color: C.textDim, fontSize: "0.9rem" }}>
+          Dieselbe Karte, ohne Grafik. Ein Begriff öffnet seine Erkenntnisse.
+        </p>
+        <ul style={{ listStyle: "none", padding: 0, display: "grid", gap: "0.25rem" }}>
+          {allNodes.map(node => (
+            <li key={node.id}>
+              <button
+                type="button"
+                onClick={() => setSelected(node.id)}
+                style={{ fontFamily: SERIF, fontSize: "0.95rem", color: C.text, background: "none", border: "none", padding: "0.15rem 0", cursor: "pointer", textAlign: "left" }}
+              >
+                {node.fullLabel}
+                <span style={{ fontFamily: MONO, fontSize: "0.65rem", color: C.muted }}> · {engagement.get(node.id) ?? 0}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
       <SiteFooter c={C} />
     </div>
     </div>

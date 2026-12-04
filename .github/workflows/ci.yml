@@ -65,5 +65,8 @@ jobs:
           else
             pnpm metawerk validate
           fi
-      - name: Playwright (Smoke)
-        run: pnpm exec playwright install --with-deps chromium && pnpm exec playwright test
+      - name: Playwright (Smoke, axe, offline)
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm build:frontend
+          PW_PREVIEW=1 pnpm exec playwright test
