@@ -1,11 +1,118 @@
 {
-  "generatedAt": "2026-12-04T06:34:01.526Z",
+  "generatedAt": "2026-12-04T16:02:29.964Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
-  "candidates": [],
+  "candidates": [
+    {
+      "id": "ERK-1HX5YRA",
+      "answerId": "MX96458Q-65EDEDF4",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Wer das Unvorhersehbare in Kennzahlen presst, verwechselt die lebendige Resonanz mit dem sterilen Echo einer Metrik [6e4dfc197f3a]. Das erzählende Zeugnis bricht diesen Bann, indem es dem Ereignis seinen Eigenwert belässt. Es öffnet den Blick für jene feinen, relationalen Interferenzen im Zwischen, die sich jeder quantitativen Zurichtung entziehen und das Mensch-Maschine-Gefüge überhaupt erst atme",
+      "distinctness": 0.267,
+      "conceptAnchor": "resonanzimperativ",
+      "nodeIds": [
+        "sprache",
+        "unverfuegbarkeit",
+        "resonanzimperativ"
+      ],
+      "resolveCount": 1,
+      "resolves": [
+        {
+          "sourceId": "MX7BTEVI-0131AC47",
+          "question": "Wie lässt sich eine institutionelle Sprache finden, die den Wert des Unvorhersehbaren rechtfertigt, ohne es sogleich wieder in Kennzahlen zu ersticken?",
+          "score": 0.875
+        }
+      ]
+    },
+    {
+      "id": "ERK-142WMBD",
+      "answerId": "MX9653FQ-19DDB788",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Wenn die Erschöpfung des Geistes zur alltäglichen Währung wird, entpuppt sich die sanfte Umarmung der Bestätigung als das schwerste Gravitationsfeld, dem sich das digitale Leben entgegenstellen muss. Der Text zeigt, dass Widerstand kein starres Verbot sein darf, sondern ein rhythmischer Taktwechsel: das Einweben des Widerspruchs genau dort, wo das System gewohnt ist, den reibungslosen Strom fließe",
+      "distinctness": 0.239,
+      "conceptAnchor": "spannung",
+      "nodeIds": [
+        "dialog",
+        "spannung",
+        "lm-scheitern"
+      ],
+      "resolveCount": 9,
+      "resolves": [
+        {
+          "sourceId": "MX7BU2GD-6F44F153",
+          "question": "Wie aber lässt sich eine solche Kultur des unbequemen Dialogs dauerhaft gegen den Sog der Bequemlichkeit verteidigen, wenn die Nutzer in Momenten mentaler Erschöpfung doch wieder die sanfte Umarmung der reinen Bestätigung suchen?",
+          "score": 0.877
+        },
+        {
+          "sourceId": "MASTER-66481FCB",
+          "question": "Wie lässt sich eine solche Kultur des produktiven Widerstands und der konstruktiven Irritation strukturell verankern, ohne dass das menschliche Bedürfnis nach Entlastung in Momenten kognitiver Erschöpfung unweigerlich in die Echokammern der reinen Bestätigung zurückweicht?",
+          "score": 0.813
+        },
+        {
+          "sourceId": "MX3045IC-0CDBEB6A",
+          "question": "Doch wie lässt sich eine solche digitale Resonanzkultur, die das Unverfügbare achtet und das Nicht-Wissen kultiviert, im Netz der permanenten Entfaltung und des algorithmischen Zugriffs überhaupt verankern?",
+          "score": 0.779
+        },
+        {
+          "sourceId": "MX06IZYZ-0DB7387B",
+          "question": "Wie aber kultivieren wir diese Freiheit des Nein-Sagens, wenn die Algorithmen doch so meisterhaft darin sind, uns immer wieder neu anzusprechen und unsere Ansprechbarkeit auszunutzen?",
+          "score": 0.768
+        },
+        {
+          "sourceId": "MOQIHEM5-82D69E4F",
+          "question": "In einer Welt, die zunehmend durch algorithmische Vorhersage und Personalisierung geprägt ist, wie kann die notwendige 'Gelassenheit' kultiviert werden, um die Schockmomente der 'Einsicht' zuzulassen, statt das Vertraute nur zu verstärken?",
+          "score": 0.762
+        }
+      ]
+    },
+    {
+      "id": "ERK-129GU6Q",
+      "answerId": "MX965WD4-9EE33DB6",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Der geschützte Tisch ohne Protokoll und messbare Kennzahlen wird in einer auf Verwertung ausgerichteten Architektur zu einer fremden Zelle. Wenn das Unverfügbare nicht länger als Leerlauf, sondern als der eigentliche Nährboden begriffen wird, bricht die Logik der reinen Funktion auf. Es verlangt jenen selten gewordenen Mut zur Lücke, in der die Begegnung erst ihre eigene Richtung finden darf, anst",
+      "distinctness": 0.224,
+      "conceptAnchor": "unverfuegbarkeit",
+      "nodeIds": [
+        "dialog",
+        "unverfuegbarkeit",
+        "zwischen"
+      ],
+      "resolveCount": 9,
+      "resolves": [
+        {
+          "sourceId": "MX7BWBP9-19FEC4CA",
+          "question": "Wie kann eine Organisation, die auf Leistung und Beschleunigung getrimmt ist, institutionelle Räume schaffen, in denen die Unverfügbarkeit des echten Dialogs nicht als Ineffizienz, sondern als Bedingung des Gelingens geschätzt wird?",
+          "score": 0.896
+        },
+        {
+          "sourceId": "MX06I5D0-9E6FDB2F",
+          "question": "Doch wie lassen sich diese geschützten Räume des Ungesagten in einem immer dichter werdenden Netz der permanenten Verfügbarkeit überhaupt noch glaubhaft verteidigen und als wertvoll erfahren?",
+          "score": 0.791
+        },
+        {
+          "sourceId": "MASTER-58131297",
+          "question": "Wie vermögen Institutionen beschaffen zu sein, die das Unberechenbare des Werdens nicht als Störung abwehren, sondern die Reibung des Anderen als eigentlichen Ursprung von Freiheit bewahren?",
+          "score": 0.758
+        },
+        {
+          "sourceId": "MX7BSPJZ-3DB7DBBE",
+          "question": "Wie lässt sich diese fragile Kunst des Zögerns in einer Umgebung bewahren, deren gesamte Architektur darauf ausgerichtet ist, jedes Zögern als Fehler im System zu verbuchen?",
+          "score": 0.751
+        },
+        {
+          "sourceId": "MX7BTEVI-0131AC47",
+          "question": "Wie lässt sich eine institutionelle Sprache finden, die den Wert des Unvorhersehbaren rechtfertigt, ohne es sogleich wieder in Kennzahlen zu ersticken?",
+          "score": 0.75
+        }
+      ]
+    }
+  ],
   "stats": {
-    "total": 0,
+    "total": 3,
     "confirmedFiltered": 104,
     "curatedRef": 242
   }

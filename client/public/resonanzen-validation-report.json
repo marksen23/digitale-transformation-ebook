@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-04T06:33:44.470Z",
-  "filesChecked": 607,
+  "generatedAt": "2026-12-04T16:02:05.786Z",
+  "filesChecked": 618,
   "errors": 0,
-  "warnings": 117,
+  "warnings": 122,
   "issues": [
     {
       "level": "warning",
@@ -468,6 +468,18 @@
     },
     {
       "level": "warning",
+      "file": "content/resonanzen/raw/dialog/dialog+spannung/2026-12-04-MX9653FQ-19DDB788.md",
+      "rule": "content-hash-mismatch",
+      "detail": "expected bd89fc2891bb26f0, computed 9889d87c5e937c70 — Tampering oder nachträgliche Edit?"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/raw/dialog/dialog+unverfuegbarkeit/2026-12-04-MX965WD4-9EE33DB6.md",
+      "rule": "content-hash-mismatch",
+      "detail": "expected 337063ddda8ba727, computed 19ee94cbf43899ce — Tampering oder nachträgliche Edit?"
+    },
+    {
+      "level": "warning",
       "file": "content/resonanzen/raw/dialog/echo+echo-kammer/2026-11-15-MWHLYYWS-7B7C3E63.md",
       "rule": "content-hash-mismatch",
       "detail": "expected a355cc7ac8496151, computed b5cb4ed76e5e8e71 — Tampering oder nachträgliche Edit?"
@@ -501,6 +513,12 @@
       "file": "content/resonanzen/raw/dialog/ich-du+dialog/2026-11-14-MWG6HW56-B5802350.md",
       "rule": "content-hash-mismatch",
       "detail": "expected e9fed378ee220340, computed 4b132d2214c3d9da — Tampering oder nachträgliche Edit?"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/raw/dialog/ich-du+existenz/2026-12-04-MX967I71-57685838.md",
+      "rule": "content-hash-mismatch",
+      "detail": "expected f0cc325810247222, computed a9506270a76422e0 — Tampering oder nachträgliche Edit?"
     },
     {
       "level": "warning",
@@ -600,6 +618,12 @@
     },
     {
       "level": "warning",
+      "file": "content/resonanzen/raw/dialog/sprache+unverfuegbarkeit/2026-12-04-MX96458Q-65EDEDF4.md",
+      "rule": "content-hash-mismatch",
+      "detail": "expected 02d9330211008597, computed c488f48fd3951894 — Tampering oder nachträgliche Edit?"
+    },
+    {
+      "level": "warning",
       "file": "content/resonanzen/raw/dialog/stimme/2026-11-27-MWZEHNJM-EDB65CFA.md",
       "rule": "content-hash-mismatch",
       "detail": "expected 2ce6b2204ecd3fc9, computed ff83c5c3e29302f8 — Tampering oder nachträgliche Edit?"
@@ -666,6 +690,12 @@
     },
     {
       "level": "warning",
+      "file": "content/resonanzen/raw/dialog/zeit+schweigen/2026-12-04-MX966KKB-340AFE7D.md",
+      "rule": "content-hash-mismatch",
+      "detail": "expected 1a6bfaa610ce36b7, computed 327d7cd6fccbbca4 — Tampering oder nachträgliche Edit?"
+    },
+    {
+      "level": "warning",
       "file": "content/resonanzen/raw/enkidu/2026-04-27-MOHBFIBQ-A6678A87.md",
       "rule": "content-hash-mismatch",
       "detail": "expected e48a72c68ccd4265, computed 0271ad49cdc26452 — Tampering oder nachträgliche Edit?"
@@ -709,18 +739,18 @@
   ],
   "aggregates": {
     "byEndpoint": {
-      "analyse": 163,
+      "analyse": 166,
       "chapter": 69,
-      "dialog": 133,
-      "path-analyse": 81,
+      "dialog": 138,
+      "path-analyse": 83,
       "enkidu": 72,
-      "graph-chat": 59,
+      "graph-chat": 60,
       "passage": 21,
       "translate": 9
     },
     "byStatus": {
       "published": 192,
-      "raw": 333,
+      "raw": 344,
       "rejected": 28,
       "approved": 54
     },

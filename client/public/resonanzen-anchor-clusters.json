@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T06:34:01.527Z",
+  "generatedAt": "2026-12-04T16:02:29.965Z",
   "clusters": [
     {
       "anchor": "dialog:freier",
@@ -254,6 +254,18 @@
       "lastVariantTs": "2026-04-27T15:14:21.282Z",
       "masterId": "MASTER-556F1581",
       "masterTs": "2026-11-11T16:41:48.453Z",
+      "masterStale": false
+    },
+    {
+      "anchor": "analyse:entfremdung+resonanzimperativ",
+      "endpoint": "analyse",
+      "variantIds": [
+        "MX968HRC-F28FDFF8",
+        "MWP85762-03FEE922"
+      ],
+      "lastVariantTs": "2026-12-04T16:01:36.744Z",
+      "masterId": null,
+      "masterTs": null,
       "masterStale": false
     },
     {
@@ -642,8 +654,8 @@
     }
   ],
   "stats": {
-    "totalAnchors": 308,
-    "withMultipleVariants": 48,
+    "totalAnchors": 318,
+    "withMultipleVariants": 49,
     "withMaster": 48,
     "staleMasters": 2
   }
