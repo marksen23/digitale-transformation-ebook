@@ -5,7 +5,7 @@ created_at: 2026-12-03T09:01:45.696Z
 endpoint: dialog
 model: gemini-2.5-flash
 anchor: dialog:stimme+klang
-nodeIds: [stimme, klang, "öffnung"]
+nodeIds: [ stimme, klang, "öffnung" ]
 status: raw
 content_hash: aa200618137375b5
 copyright: "© 2026 Markus Oehring. Alle Rechte vorbehalten."
@@ -21,7 +21,19 @@ context_meta:
   streamed: true
   thread: []
   had_user_answer: true
-  werk_passages: [{"id":"0c06195efe06","score":0.814},{"id":"MQ5JM1HD-9047C82F","score":0.803},{"id":"6fbd5b424474","score":0.801},{"id":"MUY7RXCI-E899056E","score":0.796}]
+  werk_passages:
+    [
+      { "id": "0c06195efe06", "score": 0.814 },
+      { "id": "MQ5JM1HD-9047C82F", "score": 0.803 },
+      { "id": "6fbd5b424474", "score": 0.801 },
+      { "id": "MUY7RXCI-E899056E", "score": 0.796 }
+    ]
+ai_score: 3
+ai_score_reason: Die Antwort paraphrasiert das Motiv der Unterbrechung kompetent, verharrt
+  jedoch im typischen synthetischen Duktus ohne eigenständige philosophische
+  Tiefenschärfe.
+ai_score_at: 2026-12-05T22:25:23.186Z
+ai_score_model: gemini-2.5-pro
 ---
 
 ## Frage
