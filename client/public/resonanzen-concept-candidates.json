@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T23:11:06.090Z",
+  "generatedAt": "2026-12-05T23:16:27.744Z",
   "thresholds": {
     "DISTINCT_MIN": 0.1,
     "EVIDENCE_MIN": 3,
@@ -85,45 +85,6 @@
       ]
     },
     {
-      "suggestedLabel": "erkenntnis",
-      "keywords": [
-        {
-          "word": "erkenntnis",
-          "count": 4
-        },
-        {
-          "word": "andere",
-          "count": 4
-        },
-        {
-          "word": "entsteht",
-          "count": 2
-        },
-        {
-          "word": "grenze",
-          "count": 2
-        },
-        {
-          "word": "delegiert",
-          "count": 2
-        },
-        {
-          "word": "können",
-          "count": 2
-        }
-      ],
-      "evidence": 4,
-      "distinctness": 0.269,
-      "nearestConcept": "dazwischenintelligenz",
-      "nearestSim": 0.731,
-      "sampleEntryIds": [
-        "MTDCKR2Q-05DCEB69",
-        "MPUTYL5L-4C0B344F",
-        "MPUTT58G-25E5A1AC",
-        "MPUTKZI1-F10F9444"
-      ]
-    },
-    {
       "suggestedLabel": "frage",
       "keywords": [
         {
@@ -159,6 +120,46 @@
         "MOOUGMII-D6D90141",
         "MOOUF9G2-17673BD9",
         "MOOU6X9D-4A49EE98"
+      ]
+    },
+    {
+      "suggestedLabel": "gilgamesch",
+      "keywords": [
+        {
+          "word": "gilgamesch",
+          "count": 3
+        },
+        {
+          "word": "algorithmus",
+          "count": 3
+        },
+        {
+          "word": "tiefe",
+          "count": 3
+        },
+        {
+          "word": "mensch",
+          "count": 3
+        },
+        {
+          "word": "über",
+          "count": 2
+        },
+        {
+          "word": "enkidu",
+          "count": 2
+        }
+      ],
+      "evidence": 6,
+      "distinctness": 0.264,
+      "nearestConcept": "dazwischenintelligenz",
+      "nearestSim": 0.736,
+      "sampleEntryIds": [
+        "MX7BYC9K-0453074E",
+        "MX06KXID-B1EB5C22",
+        "MWG6EXJ2-158BEB76",
+        "MWCAQTX8-C55B2BC4",
+        "MPMTT6GB-1AF44EE4"
       ]
     },
     {
@@ -276,85 +277,6 @@
       ]
     },
     {
-      "suggestedLabel": "frage",
-      "keywords": [
-        {
-          "word": "frage",
-          "count": 2
-        },
-        {
-          "word": "neue",
-          "count": 2
-        },
-        {
-          "word": "über",
-          "count": 2
-        },
-        {
-          "word": "bildschirme",
-          "count": 2
-        },
-        {
-          "word": "system",
-          "count": 2
-        },
-        {
-          "word": "stürzt",
-          "count": 2
-        }
-      ],
-      "evidence": 4,
-      "distinctness": 0.251,
-      "nearestConcept": "antwort",
-      "nearestSim": 0.749,
-      "sampleEntryIds": [
-        "MWJ1FKY5-9E97D903",
-        "MQ5XLW2D-D3E90BBC",
-        "MPMU7YZH-2C9CBFE8",
-        "MPMU67V4-938B932C"
-      ]
-    },
-    {
-      "suggestedLabel": "gilgamesch",
-      "keywords": [
-        {
-          "word": "gilgamesch",
-          "count": 3
-        },
-        {
-          "word": "enkidu",
-          "count": 3
-        },
-        {
-          "word": "begegnung",
-          "count": 2
-        },
-        {
-          "word": "beiden",
-          "count": 2
-        },
-        {
-          "word": "könnte",
-          "count": 2
-        },
-        {
-          "word": "über",
-          "count": 2
-        }
-      ],
-      "evidence": 7,
-      "distinctness": 0.25,
-      "nearestConcept": "lm-begegnung",
-      "nearestSim": 0.75,
-      "sampleEntryIds": [
-        "MX06KXID-B1EB5C22",
-        "MWG6EXJ2-158BEB76",
-        "MWCAVIKZ-02025CD4",
-        "MWCAQTX8-C55B2BC4",
-        "MPUSXGC6-CD078CEA"
-      ]
-    },
-    {
       "suggestedLabel": "würde",
       "keywords": [
         {
@@ -394,24 +316,8 @@
       ]
     },
     {
-      "suggestedLabel": "triade",
+      "suggestedLabel": "besser",
       "keywords": [
-        {
-          "word": "triade",
-          "count": 1
-        },
-        {
-          "word": "welt",
-          "count": 1
-        },
-        {
-          "word": "logos",
-          "count": 1
-        },
-        {
-          "word": "denken",
-          "count": 1
-        },
         {
           "word": "besser",
           "count": 1
@@ -419,17 +325,112 @@
         {
           "word": "hätte",
           "count": 1
+        },
+        {
+          "word": "wirklich",
+          "count": 1
+        },
+        {
+          "word": "ausdrücken",
+          "count": 1
+        },
+        {
+          "word": "können",
+          "count": 1
+        },
+        {
+          "word": "super",
+          "count": 1
         }
       ],
-      "evidence": 4,
-      "distinctness": 0.235,
-      "nearestConcept": "resonanzvernunft",
-      "nearestSim": 0.765,
+      "evidence": 3,
+      "distinctness": 0.248,
+      "nearestConcept": "zeit",
+      "nearestSim": 0.752,
       "sampleEntryIds": [
-        "MPVCLR8S-F523777E",
-        "MOJVF4PL-7474909F",
         "MOHC8GKH-8E301C89",
+        "MOHC5VWC-1EB0E6AA",
         "MOHAN4AO-7A201C56"
+      ]
+    },
+    {
+      "suggestedLabel": "erkenntnis",
+      "keywords": [
+        {
+          "word": "erkenntnis",
+          "count": 4
+        },
+        {
+          "word": "andere",
+          "count": 4
+        },
+        {
+          "word": "grenze",
+          "count": 3
+        },
+        {
+          "word": "entsteht",
+          "count": 2
+        },
+        {
+          "word": "delegiert",
+          "count": 2
+        },
+        {
+          "word": "wäre",
+          "count": 2
+        }
+      ],
+      "evidence": 5,
+      "distinctness": 0.244,
+      "nearestConcept": "dazwischenintelligenz",
+      "nearestSim": 0.756,
+      "sampleEntryIds": [
+        "MTDCKR2Q-05DCEB69",
+        "MPUTYL5L-4C0B344F",
+        "MPUTT58G-25E5A1AC",
+        "MPUTKZI1-F10F9444",
+        "MPUSXGC6-CD078CEA"
+      ]
+    },
+    {
+      "suggestedLabel": "frage",
+      "keywords": [
+        {
+          "word": "frage",
+          "count": 3
+        },
+        {
+          "word": "begegnung",
+          "count": 2
+        },
+        {
+          "word": "verwundbarkeit",
+          "count": 2
+        },
+        {
+          "word": "unsichtbar",
+          "count": 2
+        },
+        {
+          "word": "neue",
+          "count": 2
+        },
+        {
+          "word": "über",
+          "count": 2
+        }
+      ],
+      "evidence": 6,
+      "distinctness": 0.239,
+      "nearestConcept": "antwort",
+      "nearestSim": 0.761,
+      "sampleEntryIds": [
+        "MWJ1FKY5-9E97D903",
+        "MWJ1EIER-0DB4F1CF",
+        "MQ5XLW2D-D3E90BBC",
+        "MPMU7YZH-2C9CBFE8",
+        "MPMU67V4-938B932C"
       ]
     },
     {
@@ -471,6 +472,85 @@
       ]
     },
     {
+      "suggestedLabel": "digitalen",
+      "keywords": [
+        {
+          "word": "digitalen",
+          "count": 7
+        },
+        {
+          "word": "existenz",
+          "count": 5
+        },
+        {
+          "word": "spannungsfeld",
+          "count": 5
+        },
+        {
+          "word": "einsicht",
+          "count": 5
+        },
+        {
+          "word": "mensch",
+          "count": 4
+        },
+        {
+          "word": "maschine",
+          "count": 4
+        }
+      ],
+      "evidence": 12,
+      "distinctness": 0.207,
+      "nearestConcept": "lm-verwandlung",
+      "nearestSim": 0.793,
+      "sampleEntryIds": [
+        "MX2ZOJGG-E712BC4B",
+        "MWP7OV7G-727AB5E9",
+        "MWP7NPE0-8C7A9B99",
+        "MWP7KY81-FA276303",
+        "MWCBCP5M-8C02E420"
+      ]
+    },
+    {
+      "suggestedLabel": "perfekten",
+      "keywords": [
+        {
+          "word": "perfekten",
+          "count": 2
+        },
+        {
+          "word": "vorwerfen",
+          "count": 2
+        },
+        {
+          "word": "intelligenten",
+          "count": 1
+        },
+        {
+          "word": "aliens",
+          "count": 1
+        },
+        {
+          "word": "besser",
+          "count": 1
+        },
+        {
+          "word": "wahrzunehmen",
+          "count": 1
+        }
+      ],
+      "evidence": 4,
+      "distinctness": 0.202,
+      "nearestConcept": "resonanzvernunft",
+      "nearestSim": 0.798,
+      "sampleEntryIds": [
+        "MOQIQ8WD-D41AC1B6",
+        "MOQ580W2-0F2EB2A5",
+        "MOHDAOFD-2C20D4F5",
+        "MOHCSO2P-2D88785B"
+      ]
+    },
+    {
       "suggestedLabel": "bewusstsein",
       "keywords": [
         {
@@ -498,56 +578,56 @@
           "count": 1
         }
       ],
-      "evidence": 6,
-      "distinctness": 0.203,
+      "evidence": 5,
+      "distinctness": 0.2,
       "nearestConcept": "resonanzvernunft",
-      "nearestSim": 0.797,
+      "nearestSim": 0.8,
       "sampleEntryIds": [
         "MUAD2ZEF-BF1C7E18",
         "MOQIGG2B-2F0C3F5D",
         "MOPEYJKU-C4711B5F",
         "MON6GME8-A2CB2CF7",
-        "MON69DI9-D63A7910"
+        "MOHAI60S-B7B04552"
       ]
     },
     {
-      "suggestedLabel": "mensch",
+      "suggestedLabel": "deine",
       "keywords": [
         {
-          "word": "mensch",
-          "count": 5
+          "word": "deine",
+          "count": 2
         },
         {
-          "word": "spannungsfeld",
-          "count": 5
+          "word": "schlussreflexion",
+          "count": 1
         },
         {
-          "word": "einsicht",
-          "count": 5
+          "word": "lese",
+          "count": 1
         },
         {
-          "word": "verwandlung",
-          "count": 4
+          "word": "zentrale",
+          "count": 1
         },
         {
-          "word": "maschine",
-          "count": 3
+          "word": "behauptung",
+          "count": 1
         },
         {
-          "word": "existenz",
-          "count": 3
+          "word": "müsste",
+          "count": 1
         }
       ],
-      "evidence": 12,
-      "distinctness": 0.198,
-      "nearestConcept": "lm-verwandlung",
-      "nearestSim": 0.802,
+      "evidence": 5,
+      "distinctness": 0.195,
+      "nearestConcept": "resonanzvernunft",
+      "nearestSim": 0.805,
       "sampleEntryIds": [
-        "MX2ZOJGG-E712BC4B",
-        "MWP7NPE0-8C7A9B99",
-        "MWP7KY81-FA276303",
-        "MTNB68RF-CFF570D9",
-        "MSWULSTQ-38C6FFF3"
+        "MWCAQIIX-183F0908",
+        "MPVCLR8S-F523777E",
+        "MPMU9JV9-A43849A9",
+        "MOOK96F0-C8AEFE68",
+        "MON69DI9-D63A7910"
       ]
     },
     {
@@ -631,45 +711,6 @@
       ]
     },
     {
-      "suggestedLabel": "intelligenten",
-      "keywords": [
-        {
-          "word": "intelligenten",
-          "count": 1
-        },
-        {
-          "word": "aliens",
-          "count": 1
-        },
-        {
-          "word": "besser",
-          "count": 1
-        },
-        {
-          "word": "wahrzunehmen",
-          "count": 1
-        },
-        {
-          "word": "kannst",
-          "count": 1
-        },
-        {
-          "word": "einfacher",
-          "count": 1
-        }
-      ],
-      "evidence": 4,
-      "distinctness": 0.184,
-      "nearestConcept": "resonanzvernunft",
-      "nearestSim": 0.816,
-      "sampleEntryIds": [
-        "MOQIQ8WD-D41AC1B6",
-        "MOQ580W2-0F2EB2A5",
-        "MOOK96F0-C8AEFE68",
-        "MOHCSO2P-2D88785B"
-      ]
-    },
-    {
       "suggestedLabel": "wirklichkeit",
       "keywords": [
         {
@@ -697,14 +738,15 @@
           "count": 1
         }
       ],
-      "evidence": 4,
-      "distinctness": 0.161,
+      "evidence": 5,
+      "distinctness": 0.16,
       "nearestConcept": "resonanzvernunft",
-      "nearestSim": 0.839,
+      "nearestSim": 0.84,
       "sampleEntryIds": [
         "MPMLQX6D-E6B61F8E",
         "MP8OB1IU-F6C31DC7",
         "MOPHXJNW-020BA7D3",
+        "MOJVF4PL-7474909F",
         "MOHCY4TX-251DD6A7"
       ]
     },
@@ -748,9 +790,9 @@
     }
   ],
   "stats": {
-    "curated": 293,
-    "uncovered": 293,
-    "candidatesCount": 19,
+    "curated": 303,
+    "uncovered": 303,
+    "candidatesCount": 20,
     "concepts": 50,
     "maxEvidence": 51
   }
