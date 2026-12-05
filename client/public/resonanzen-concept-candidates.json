@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T23:09:33.336Z",
+  "generatedAt": "2026-12-05T23:11:06.090Z",
   "thresholds": {
     "DISTINCT_MIN": 0.1,
     "EVIDENCE_MIN": 3,
@@ -276,6 +276,45 @@
       ]
     },
     {
+      "suggestedLabel": "frage",
+      "keywords": [
+        {
+          "word": "frage",
+          "count": 2
+        },
+        {
+          "word": "neue",
+          "count": 2
+        },
+        {
+          "word": "über",
+          "count": 2
+        },
+        {
+          "word": "bildschirme",
+          "count": 2
+        },
+        {
+          "word": "system",
+          "count": 2
+        },
+        {
+          "word": "stürzt",
+          "count": 2
+        }
+      ],
+      "evidence": 4,
+      "distinctness": 0.251,
+      "nearestConcept": "antwort",
+      "nearestSim": 0.749,
+      "sampleEntryIds": [
+        "MWJ1FKY5-9E97D903",
+        "MQ5XLW2D-D3E90BBC",
+        "MPMU7YZH-2C9CBFE8",
+        "MPMU67V4-938B932C"
+      ]
+    },
+    {
       "suggestedLabel": "gilgamesch",
       "keywords": [
         {
@@ -316,80 +355,42 @@
       ]
     },
     {
-      "suggestedLabel": "definieren",
+      "suggestedLabel": "würde",
       "keywords": [
         {
-          "word": "definieren",
+          "word": "würde",
           "count": 2
         },
         {
-          "word": "beziehung",
+          "word": "mechanismus",
           "count": 2
         },
         {
-          "word": "verändern",
+          "word": "maschinellen",
+          "count": 2
+        },
+        {
+          "word": "maschine",
+          "count": 2
+        },
+        {
+          "word": "resonanten",
+          "count": 2
+        },
+        {
+          "word": "widerstand",
           "count": 1
-        },
-        {
-          "word": "diesem",
-          "count": 1
-        },
-        {
-          "word": "geflecht",
-          "count": 1
-        },
-        {
-          "word": "angst",
-          "count": 1
-        }
-      ],
-      "evidence": 3,
-      "distinctness": 0.25,
-      "nearestConcept": "resonanzvernunft",
-      "nearestSim": 0.75,
-      "sampleEntryIds": [
-        "MQ5XCH3V-67EF85C8",
-        "MQ5X6P2M-52F9B16D",
-        "MOHAI60S-B7B04552"
-      ]
-    },
-    {
-      "suggestedLabel": "deine",
-      "keywords": [
-        {
-          "word": "deine",
-          "count": 2
-        },
-        {
-          "word": "unserer",
-          "count": 2
-        },
-        {
-          "word": "system",
-          "count": 2
-        },
-        {
-          "word": "stürzt",
-          "count": 2
-        },
-        {
-          "word": "startet",
-          "count": 2
-        },
-        {
-          "word": "makellos",
-          "count": 2
         }
       ],
       "evidence": 4,
-      "distinctness": 0.239,
-      "nearestConcept": "dazwischenintelligenz",
-      "nearestSim": 0.761,
+      "distinctness": 0.249,
+      "nearestConcept": "resonanzvernunft",
+      "nearestSim": 0.751,
       "sampleEntryIds": [
-        "MPMU9JV9-A43849A9",
-        "MPMU7YZH-2C9CBFE8",
-        "MPMU67V4-938B932C",
-        "MOHDAOFD-2C20D4F5"
+        "MQ5XK9H2-8A6837CC",
+        "MQ5XH5A8-5FDB52C7",
+        "MQ5XFLFO-F0DBB89E",
+        "MQ5XE42V-D185B8D7"
       ]
     },
     {
@@ -432,46 +433,6 @@
       ]
     },
     {
-      "suggestedLabel": "neue",
-      "keywords": [
-        {
-          "word": "neue",
-          "count": 2
-        },
-        {
-          "word": "existenz",
-          "count": 2
-        },
-        {
-          "word": "maschine",
-          "count": 2
-        },
-        {
-          "word": "resonanten",
-          "count": 2
-        },
-        {
-          "word": "vereinzelung",
-          "count": 1
-        },
-        {
-          "word": "überwinden",
-          "count": 1
-        }
-      ],
-      "evidence": 5,
-      "distinctness": 0.224,
-      "nearestConcept": "resonanzvernunft",
-      "nearestSim": 0.776,
-      "sampleEntryIds": [
-        "MQ5XLW2D-D3E90BBC",
-        "MQ5XK9H2-8A6837CC",
-        "MQ5XFLFO-F0DBB89E",
-        "MQ5XE42V-D185B8D7",
-        "MOPEYJKU-C4711B5F"
-      ]
-    },
-    {
       "suggestedLabel": "vernunft",
       "keywords": [
         {
@@ -510,11 +471,91 @@
       ]
     },
     {
+      "suggestedLabel": "bewusstsein",
+      "keywords": [
+        {
+          "word": "bewusstsein",
+          "count": 2
+        },
+        {
+          "word": "spannungsfeld",
+          "count": 2
+        },
+        {
+          "word": "radikale",
+          "count": 1
+        },
+        {
+          "word": "schritt",
+          "count": 1
+        },
+        {
+          "word": "erkenntnistheorie",
+          "count": 1
+        },
+        {
+          "word": "ontologie",
+          "count": 1
+        }
+      ],
+      "evidence": 6,
+      "distinctness": 0.203,
+      "nearestConcept": "resonanzvernunft",
+      "nearestSim": 0.797,
+      "sampleEntryIds": [
+        "MUAD2ZEF-BF1C7E18",
+        "MOQIGG2B-2F0C3F5D",
+        "MOPEYJKU-C4711B5F",
+        "MON6GME8-A2CB2CF7",
+        "MON69DI9-D63A7910"
+      ]
+    },
+    {
+      "suggestedLabel": "mensch",
+      "keywords": [
+        {
+          "word": "mensch",
+          "count": 5
+        },
+        {
+          "word": "spannungsfeld",
+          "count": 5
+        },
+        {
+          "word": "einsicht",
+          "count": 5
+        },
+        {
+          "word": "verwandlung",
+          "count": 4
+        },
+        {
+          "word": "maschine",
+          "count": 3
+        },
+        {
+          "word": "existenz",
+          "count": 3
+        }
+      ],
+      "evidence": 12,
+      "distinctness": 0.198,
+      "nearestConcept": "lm-verwandlung",
+      "nearestSim": 0.802,
+      "sampleEntryIds": [
+        "MX2ZOJGG-E712BC4B",
+        "MWP7NPE0-8C7A9B99",
+        "MWP7KY81-FA276303",
+        "MTNB68RF-CFF570D9",
+        "MSWULSTQ-38C6FFF3"
+      ]
+    },
+    {
       "suggestedLabel": "pfad",
       "keywords": [
         {
           "word": "pfad",
-          "count": 29
+          "count": 30
         },
         {
           "word": "resonanzvernunft",
@@ -522,7 +563,11 @@
         },
         {
           "word": "vergleich",
-          "count": 20
+          "count": 21
+        },
+        {
+          "word": "wahrheit",
+          "count": 17
         },
         {
           "word": "verwandlung",
@@ -531,16 +576,12 @@
         {
           "word": "resonanz",
           "count": 14
-        },
-        {
-          "word": "wahrheit",
-          "count": 14
         }
       ],
-      "evidence": 49,
-      "distinctness": 0.189,
+      "evidence": 51,
+      "distinctness": 0.188,
       "nearestConcept": "resonanzvernunft",
-      "nearestSim": 0.811,
+      "nearestSim": 0.812,
       "sampleEntryIds": [
         "MASTER-B83180DB",
         "MASTER-4C9C8B25",
@@ -569,101 +610,24 @@
           "count": 4
         },
         {
-          "word": "maschinen",
+          "word": "maschine",
           "count": 3
         },
         {
-          "word": "maschine",
+          "word": "resonanz",
           "count": 3
         }
       ],
-      "evidence": 14,
-      "distinctness": 0.189,
+      "evidence": 12,
+      "distinctness": 0.188,
       "nearestConcept": "antwort",
-      "nearestSim": 0.811,
+      "nearestSim": 0.812,
       "sampleEntryIds": [
         "MWZELKFP-83436D38",
         "MWCAVY6G-77D7B515",
         "MWCAMN88-ECA991A6",
         "MQ67R74M-A1AA4B53",
         "MQ66ZWYC-52DE2DF2"
-      ]
-    },
-    {
-      "suggestedLabel": "spannungsfeld",
-      "keywords": [
-        {
-          "word": "spannungsfeld",
-          "count": 2
-        },
-        {
-          "word": "einsicht",
-          "count": 2
-        },
-        {
-          "word": "verwandlung",
-          "count": 2
-        },
-        {
-          "word": "analyse",
-          "count": 1
-        },
-        {
-          "word": "aufklärung",
-          "count": 1
-        },
-        {
-          "word": "endet",
-          "count": 1
-        }
-      ],
-      "evidence": 3,
-      "distinctness": 0.186,
-      "nearestConcept": "lm-verwandlung",
-      "nearestSim": 0.814,
-      "sampleEntryIds": [
-        "MWCBB8F1-DC8DD694",
-        "MQ5WUD1G-0976C016",
-        "MOIXN7OL-B18642AC"
-      ]
-    },
-    {
-      "suggestedLabel": "triade",
-      "keywords": [
-        {
-          "word": "triade",
-          "count": 2
-        },
-        {
-          "word": "wirklichkeit",
-          "count": 2
-        },
-        {
-          "word": "raumfaltung",
-          "count": 2
-        },
-        {
-          "word": "grenze",
-          "count": 1
-        },
-        {
-          "word": "licht",
-          "count": 1
-        },
-        {
-          "word": "quadratur",
-          "count": 1
-        }
-      ],
-      "evidence": 4,
-      "distinctness": 0.184,
-      "nearestConcept": "raumfaltung",
-      "nearestSim": 0.816,
-      "sampleEntryIds": [
-        "MPH4R3SE-C224ACED",
-        "MOQ7HGW3-608EA4FA",
-        "MOOVXCI4-822961D2",
-        "MOOKFUNF-7647B056"
       ]
     },
     {
@@ -752,10 +716,6 @@
           "count": 2
         },
         {
-          "word": "beherrschen",
-          "count": 2
-        },
-        {
           "word": "dinge",
           "count": 2
         },
@@ -770,25 +730,28 @@
         {
           "word": "varianten",
           "count": 1
+        },
+        {
+          "word": "dialog",
+          "count": 1
         }
       ],
-      "evidence": 4,
-      "distinctness": 0.158,
+      "evidence": 3,
+      "distinctness": 0.155,
       "nearestConcept": "gelassenheit",
-      "nearestSim": 0.842,
+      "nearestSim": 0.845,
       "sampleEntryIds": [
         "MASTER-83EFBD4F",
         "MWHLZOLL-5FF5E8CE",
-        "MPUFP1VW-298D0A73",
         "MPUFM0YN-83C71BAB"
       ]
     }
   ],
   "stats": {
-    "curated": 279,
-    "uncovered": 279,
-    "candidatesCount": 20,
+    "curated": 293,
+    "uncovered": 293,
+    "candidatesCount": 19,
     "concepts": 50,
-    "maxEvidence": 49
+    "maxEvidence": 51
   }
 }
