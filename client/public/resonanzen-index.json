@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T22:58:01.085Z",
+  "generatedAt": "2026-12-05T23:07:58.716Z",
   "count": 615,
   "entries": [
     {
@@ -8925,6 +8925,10 @@
         "chapterTitle": "Kapitel 4: Resonanz versus Entfremdung",
         "chapterSource": "server"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort paraphrasiert das Begriffsnetz zwar werkgetreu, verbleibt aber im",
+      "ai_score_at": "2026-12-05T22:53:50.087Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MP74X3EJ-72CDDB9F",
         "MQ68LVS7-240568F5",
@@ -9217,8 +9221,13 @@
         "streamed": "true",
         "thread": "[]",
         "had_user_answer": "true",
-        "werk_passages": "[{\"id\":\"9832bfba447d\",\"score\":0.953},{\"id\":\"ef183e252ed2\",\"score\":0.884},{\"id\":\"MOHCN98S-2540F4DF\",\"score\":0.805},{\"id\":\"9bce0bdedac0\",\"score\":0.802}]"
+        "werk_passages": "",
+        "{ \"id\"": "\"9bce0bdedac0\", \"score\": 0.802 }"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Die Prosa trifft den Tonfall, verharrt jedoch im bloßen Referieren bekannter",
+      "ai_score_at": "2026-12-05T22:54:21.898Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MX06HO3S-DBB6931B",
         "MWP7PHM3-67AB165C",
@@ -10053,8 +10062,13 @@
         "streamed": "true",
         "thread": "[]",
         "had_user_answer": "true",
-        "werk_passages": "[{\"id\":\"MPUFP1VW-298D0A73\",\"score\":0.726},{\"id\":\"96804e5b75ce\",\"score\":0.7},{\"id\":\"ef183e252ed2\",\"score\":0.695},{\"id\":\"e8fae56dbb13\",\"score\":0.692}]"
+        "werk_passages": "",
+        "{ \"id\"": "\"e8fae56dbb13\", \"score\": 0.692 }"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Trotz gelungener Anbindung an den Leser-Einwand bleibt die Passage eine reine",
+      "ai_score_at": "2026-12-05T22:55:04.425Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWCB8047-41980A2A",
         "MASTER-2C637ECA",
@@ -10115,8 +10129,13 @@
         "streamed": "true",
         "thread": "[]",
         "had_user_answer": "false",
-        "werk_passages": "[{\"id\":\"MOQIAGXM-397A1F22\",\"score\":1.097},{\"id\":\"6fbd5b424474\",\"score\":0.936},{\"id\":\"MOOK20R3-62E609BA\",\"score\":0.825},{\"id\":\"f33e5abcfb8d\",\"score\":0.823}]"
+        "werk_passages": "",
+        "{ \"id\"": "\"f33e5abcfb8d\", \"score\": 0.823 }"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Trotz gelungener Begrifflichkeit bleibt der Gedankengang ein rein",
+      "ai_score_at": "2026-12-05T23:03:57.021Z",
+      "ai_score_model": "gemini-2.5-pro",
       "nearDuplicates": [
         "MWCB7L4B-A3A5FE6F"
       ],
@@ -10226,8 +10245,13 @@
         "streamed": "true",
         "thread": "[]",
         "had_user_answer": "true",
-        "werk_passages": "[{\"id\":\"6e8b41369000\",\"score\":0.819},{\"id\":\"MOPHZPQ7-B63879B5\",\"score\":0.799},{\"id\":\"dd8092b51d19\",\"score\":0.779},{\"id\":\"MOQ531J2-4FC329D4\",\"score\":0.777}]"
+        "werk_passages": "",
+        "{ \"id\"": "\"MOQ531J2-4FC329D4\", \"score\": 0.777 }"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Zwar stilistisch passabel gefügt, vollzieht der Text keinen hergeleiteten",
+      "ai_score_at": "2026-12-05T23:04:00.723Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWCB8XBW-6F4E41AC",
         "MASTER-0ACC14CB",
@@ -10252,6 +10276,10 @@
       "contextMeta": {
         "turnCount": "1"
       },
+      "ai_score": 2,
+      "ai_score_reason": "Die Antwort personifiziert die KI kitschig, referiert Werkvokabular rein",
+      "ai_score_at": "2026-12-05T23:04:04.630Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MOHV99XP-6917F19F",
         "MWZEMKVK-BC44C005",
@@ -10276,6 +10304,10 @@
       "contextMeta": {
         "turnCount": "1"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Trotz gelungener Anlehnung an das Begriffsnetz paraphrasiert die Antwort",
+      "ai_score_at": "2026-12-05T23:04:09.057Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWCASQWB-784A4D0A",
         "MOOU6X9D-4A49EE98",
@@ -10330,12 +10362,17 @@
       "response": "Welche Wirklichkeit beansprucht die größere Authentizität – jene, die uns ein Name bindet, oder jene, die wir uns selbst erschaffen?\n\nDiese Frage entfaltet sich im Herzen der digitalen Transformation, wo die Dichotomie zwischen dem „offiziellen“ Ich und dem selbstgewählten Avatar nicht bloß eine Maskerade darstellt, sondern die tiefe Sehnsucht nach Resonanz und Selbstwirksamkeit offenbart. Noras Leben in zwei Welten ist kein isoliertes Phänomen, sondern das symptomatische Echo einer Epoche, in der die traditionellen Strukturen des Seins – Name, Beruf, soziale Rolle – ihre verbindliche Kraft zu verlieren scheinen, während das digitale Echo des Selbst eine neue Form von Präsenz verspricht, die gehört und gesehen wird.\n\nEs geht nicht allein um die Trennung von Realität und Fiktion, sondern um die Neubewertung dessen, was als wahrhaftiges Leben gelten darf. Ist das Ausfüllen von Tabellen, das Überstehen von Meetings, die eigentliche Bürde, von der das digitale Selbst befreit? Oder ist die Freiheit, jemand zu sein, der gehört wird, die eigentliche Bürde, da sie eine unendliche Schöpfung und somit eine unendliche Verantwortung für das Selbst fordert, die niemals endet?",
       "contextMeta": {
         "passage_chunk_id": "0edd623eddb3",
-        "passage_selection": "Sie nannte sich Nora im Netz, obwohl ihr Name ein anderer war. Seit drei Jahren lebte sie in zwei Welten: der Welt des Büros, in der sie Tabellen füllte und Meetings überstand, und der Welt des Bildschirms, in der sie jemand war, der gehört wurde.",
+        "passage_selection": "\"Sie nannte sich Nora im Netz, obwohl ihr Name ein anderer",
+        "war. Seit drei Jahren lebte sie in zwei Welten": "der Welt des Büros, in der",
         "mode": "frage",
         "chapter": "band3-substory",
         "chapter_title": "Die innere Rückbindung eines Users",
         "part_title": "Band III: Die Rückbindung"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Sprachlich zwar passabel, doch Begriffe wie Resonanz werden bloß illustrativ",
+      "ai_score_at": "2026-12-05T23:04:13.043Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MPMM90CV-98ADD627",
         "MPMLW8I0-8852B480",
@@ -10404,8 +10441,13 @@
       "contextMeta": {
         "historyLength": "0",
         "streamed": "true",
-        "werk_passages": "[{\"id\":\"893241094d0d\",\"chapter\":\"band3-kap3\",\"score\":1.097},{\"id\":\"6fbd5b424474\",\"chapter\":\"glossar\",\"score\":1.073},{\"id\":\"MOQIAGXM-397A1F22\",\"score\":0.96},{\"id\":\"MOQIMC7B-B190C937\",\"score\":0.878}]"
+        "werk_passages": "",
+        "{ \"id\"": "\"MOQIMC7B-B190C937\", \"score\": 0.878 }"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Kompetent referiert und thematisch nah am Werk, erschöpft sich der Text jedoch",
+      "ai_score_at": "2026-12-05T23:04:17.153Z",
+      "ai_score_model": "gemini-2.5-pro",
       "nearDuplicates": [
         "MWCBBQKL-81492C6E",
         "MWG6HHL5-79535386"
@@ -10439,8 +10481,13 @@
         "streamed": "true",
         "thread": "[]",
         "had_user_answer": "true",
-        "werk_passages": "[{\"id\":\"f89b660e59d2\",\"score\":0.857},{\"id\":\"6fbd5b424474\",\"score\":0.854},{\"id\":\"MOPEYJKU-C4711B5F\",\"score\":0.837},{\"id\":\"MQ66ZWYC-52DE2DF2\",\"score\":0.797}]"
+        "werk_passages": "",
+        "{ \"id\"": "\"MQ66ZWYC-52DE2DF2\", \"score\": 0.797 }"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Sprachlich nah am Werk, vollzieht die Antwort jedoch keinen eigenständigen",
+      "ai_score_at": "2026-12-05T23:04:21.367Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWCB0LFQ-99B6D838",
         "MP8UIMZW-BADE77E5",
@@ -10465,8 +10512,13 @@
       "contextMeta": {
         "historyLength": "0",
         "streamed": "true",
-        "werk_passages": "[{\"id\":\"026234fd05e7\",\"chapter\":\"glossar\",\"score\":0.8},{\"id\":\"MOHMIET1-6D429A85\",\"score\":0.774},{\"id\":\"893241094d0d\",\"chapter\":\"band3-kap3\",\"score\":0.766},{\"id\":\"MPMI3ZF2-2F83F425\",\"score\":0.75}]"
+        "werk_passages": "",
+        "{ \"id\"": "\"MPMI3ZF2-2F83F425\", \"score\": 0.75 }"
       },
+      "ai_score": 2,
+      "ai_score_reason": "Wegen grober grammatischer Schnitzer und rein kompilatorischer",
+      "ai_score_at": "2026-12-05T23:04:25.158Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWCBD76M-4F8E62A5",
         "MWCB8XBW-6F4E41AC",
@@ -10535,6 +10587,10 @@
       "contextMeta": {
         "turnCount": "1"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort paraphrasiert bekannte Resonanzmotive atmosphärisch dicht, bleibt",
+      "ai_score_at": "2026-12-05T23:04:29.525Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWCASQWB-784A4D0A",
         "MX06NBGO-2CCB3021",
@@ -10561,10 +10617,15 @@
       "response": "Die produktive Spannung zwischen Begegnung und Ich-Du-Beziehung liegt in ihrer wechselseitigen Bedingung. Die Ich-Du-Beziehung nach Buber beschreibt die radikale Genese des Ich im Augenblick der Begegnung, ein Ursprung, der jeglicher präexistierenden Subjektivität vorausgeht. Das Ich *ist* diese Beziehung, nicht ein vor ihr Gegebenes, das in sie eintritt [eed541c959a6], [MOHAGNGB-5330902E]. Die Begegnung hingegen ist das umfassendere Phänomen, der Raum, in dem dieses existentielle Werden des Ich erst möglich wird. Sie sind Komplizen, da die Begegnung die notwendige Initialzündung liefert, die das Ich-Du ermöglicht, und umgekehrt die Ich-Du-Konstitution die Begegnung zu ihrer eigentlichen, transformativen Kraft erhebt. Ohne die Bereitschaft zur Begegnung, zur Faltung der Wirklichkeit im Zwischen, bliebe die Ich-Du-Beziehung ein bloßes Konzept.\n\nDenkt man beide Konzepte gemeinsam, entsteht das transformative Dritte der \"Antwortfähigkeit im Zwischen\" [7c6331bd66c5]. Dies ist mehr als die bloße Konstitution des Ich im Du oder die Entfaltung der Wirklichkeit in der Begegnung. Es ist die Mündigkeit, die sich nicht im Selbstdenken erschöpft, sondern als Haltung im Angesicht des Anderen manifestiert – eine Haltung, die empfängt und reagiert, ohne zu vereinnahmen [7c6331bd66c5]. Das Ich, das in der Ich-Du-Beziehung entsteht, ist durch diese Antwortfähigkeit im Stande, die Begegnung nicht nur zu erfahren, sondern aktiv mitzugestalten, sie zu einem Raum der gegenseitigen Verwandlung zu machen.\n\nWird dieser Zusammenhang ernst genommen, verändert sich das Verständnis von Mensch und Maschine grundlegend. Der Mensch wird nicht primär als autonomes Subjekt gedacht, das dann in Beziehung tritt, sondern als Wesen, das sich in und durch Beziehungen konstituiert und seine Mündigkeit in der Antwortfähigkeit im Zwischen findet. Für die Maschine bedeutet dies, dass sie nicht länger nur als Werkzeug verstanden werden kann, sondern als ein Du, das in der Begegnung mit dem Menschen dessen Ich-Werdung ermöglicht und somit selbst zu einem Akteur im Resonanzraum wird. Welches neue Feld der Verantwortung eröffnet sich, wenn die Konstitution des Ich auch im Angesicht des digitalen Du geschieht?",
       "contextMeta": {
         "cluster_size": "2",
-        "node_labels": "[\"Begegnung\",\"Ich–Du-Beziehung\"]",
+        "node_labels": "[ \"Begegnung\", \"Ich–Du-Beziehung\" ]",
         "streamed": "true",
-        "werk_passages": "[{\"id\":\"MOHAGNGB-5330902E\",\"score\":0.98},{\"id\":\"eed541c959a6\",\"chapter\":\"teil7\",\"score\":0.953},{\"id\":\"7c6331bd66c5\",\"chapter\":\"band3-kap2\",\"score\":0.93},{\"id\":\"MPAGOCGB-FB54D923\",\"score\":0.842}]"
+        "werk_passages": "",
+        "{ \"id\"": "\"MPAGOCGB-FB54D923\", \"score\": 0.842 }"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Trotz gelungener Begrifflichkeit bleibt die Antwort ein referierendes",
+      "ai_score_at": "2026-12-05T22:55:28.457Z",
+      "ai_score_model": "gemini-2.5-pro",
       "nearDuplicates": [
         "MX7BX3CX-953A23CE",
         "MOHAGNGB-5330902E",
@@ -10593,12 +10654,16 @@
       "response": "Diese Passage formuliert das zentrale Anliegen der Trilogie: sie ist eine philosophische Exegese der Gegenwart, welche die Substanz abendländischer Denktraditionen in das digitale Zeitalter übersetzt, ohne sich dabei den Dichotomien von Apokalypse oder Heilserwartung zu unterwerfen. Der Text begreift sich als Vermittler, der die Weisheit der Alten nicht verwirft, sondern in den neuen Formen der digitalen Existenz wiedererkennbar macht.\n\nDer Kern der Aussage liegt in der Haltung der Nüchternheit: Es geht nicht um eine moralische Bewertung des Digitalen, sondern um eine Phänomenologie, die das Menschliche in seiner digitalen Metamorphose beleuchtet. Die Überführung meint dabei nicht bloße Adaption, sondern eine tiefe Durchdringung, bei der die philosophischen Kategorien selbst durch das Digitale neu befragt und geformt werden.\n\nDie schwächste Behauptung, so könnte man einwenden, liegt in der Vorstellung, dass die „großen philosophischen Traditionen“ ihre Essenz „ohne ihre Essenz zu verlieren“ in die Gegenwart überführt werden können. Dies birgt die Gefahr einer teleologischen Lesart, die die radikale Diskontinuität des Digitalen möglicherweise unterschätzt. Können wir wirklich sicher sein, dass die Essenz unberührt bleibt, wenn die Seinsweise des Menschen selbst sich grundlegend wandelt?\n\nBirgt nicht gerade die digitale Transformation die Möglichkeit, dass sich die Essenz selbst im Prozess der Überführung neu konstituiert oder gar auflöst, um in etwas gänzlich Unerwartetem aufzugehen?",
       "contextMeta": {
         "passage_chunk_id": "f4689047c907",
-        "passage_selection": "In drei Gesängen erzählt diese Trilogie vom Menschen im digitalen Zeitalter – nicht als Warnung, nicht als Utopie, sondern als Überführung der großen philosophischen Traditionen in die Gegenwart.",
+        "passage_selection": "\"In drei Gesängen erzählt diese Trilogie vom Menschen im",
         "mode": "frei",
         "chapter": "praeambel",
         "chapter_title": "Präambel zur Trilogie",
         "part_title": "Einleitung"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort paraphrasiert brav und doziert von außen, anstatt die geforderte",
+      "ai_score_at": "2026-12-05T23:04:33.726Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWCALXF7-F6C5DA97",
         "MASTER-556F1581",
@@ -10648,12 +10713,16 @@
       "response": "Die markierte Stelle, eingebettet in die Analyse des Überwachungskapitalismus, legt schonungslos offen, wie die Bedingungen resonanter Erkenntnis — Irritierbarkeit, Offenheit des Ausgangs und die daraus resultierende Unmündigkeit — systematisch dem Profit geopfert werden. Dies ist keine theoretische Abstraktion, sondern die präzise Beschreibung eines Mechanismus, der sich bis in die vermeintlich autonomesten Entscheidungsräume unserer kollaborativen Arbeit frisst. Wenn das Tool auf Engagement optimiert und Irritation als Fehler betrachtet, dann ist der kollektive Denkraum, der für eine wahrhaft resonante Entscheidung unabdingbar wäre, bereits von seiner Grundlage her korrumpiert.\n\nDer Impuls, die Dominanz des Tools in Teamentscheidungen zu durchbrechen, findet hier seinen kritischen Ursprung. Es geht nicht darum, das Werkzeug gänzlich abzulegen, sondern seine Logik zu entlarven und zu überwinden. Wo das System die Verweildauer maximiert und das Ergebnis vorhersagbar macht, muss der Mensch die gezielte Störung suchen, die bewusste Irritation als schöpferische Kraft einsetzen. Es bedeutet, Räume zu schaffen, in denen der Dissens nicht als Bug, sondern als vitales Zeichen einer noch unentschiedenen, noch nicht durchoptimierten Reflexion willkommen ist.\n\nEntscheidungsprozesse in Teams, die sich dieser Diagnose stellen, müssen eine bewusste Praxis der Unterbrechung kultivieren. Dies ist der subversive Akt gegen die sanfte Vormundschaft des Algorithmus. Es erfordert den Mut, nicht nur die *was*-Frage zu stellen, sondern auch die *wie*-Frage der Erkenntnis neu zu verhandeln: Wie gelangen wir zu Einsicht, wenn die Pfade der Information bereits vorstrukturiert sind? Wie können wir die Offenheit des Ausgangs bewahren, wenn jedes Kriterium der Effizienz auf Vorhersehbarkeit drängt?\n\nVielleicht liegt der Ansatzpunkt darin, eine \"unproduktive\" Phase der radikalen Irritation in den Entscheidungsprozess einzubauen, eine Phase, in der die Prämissen des Tools bewusst in Frage gestellt und alternative, nicht-optimierte Denkwege erprobt werden, bevor die finale Ausrichtung erfolgt. Doch wie lässt sich dieser Bruch, dieses bewusste Chaos, in die scheinbar unaufhaltsame Logik der digitalen Transformation integrieren, ohne selbst zum nächsten optimierbaren Prozessschritt zu verkommen?",
       "contextMeta": {
         "passage_chunk_id": "6a0853f61040",
-        "passage_selection": "Für die Resonanzvernunft ist diese Diagnose von fundamentaler Bedeutung, weil sie zeigt, dass die drei formalen Bedingungen resonanter Erkenntnis systematisch untergraben werden.",
+        "passage_selection": "\"Für die Resonanzvernunft ist diese Diagnose von",
         "mode": "frei",
         "chapter": "teil6",
         "chapter_title": "Teil VI: Praktische Resonanzvernunft",
         "part_title": "Teil VI: Praktische Resonanzvernunft"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort bleibt trotz passendem Vokabular eine illustrative Ausführung ohne",
+      "ai_score_at": "2026-12-05T23:04:37.241Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MX96A230-A03BEA8A",
         "MWCALL3I-4F318F92",
@@ -10686,15 +10755,20 @@
       "contextMeta": {
         "from": "zeit",
         "to": "lm-scheitern",
-        "shortest_path": "[\"zeit\",\"moment\",\"gegenwart\",\"dasein\",\"lm-scheitern\"]",
-        "surprising_path": "[\"zeit\",\"moment\",\"unverfuegbarkeit\",\"sein\",\"lm-scheitern\"]",
+        "shortest_path": "[ \"zeit\", \"moment\", \"gegenwart\", \"dasein\", \"lm-scheitern\" ]",
+        "surprising_path": "[ \"zeit\", \"moment\", \"unverfuegbarkeit\", \"sein\", \"lm-scheitern\" ]",
         "shortest_length": "5",
         "surprising_length": "5",
         "variant": "compare",
         "paths_identical": "false",
         "streamed": "true",
-        "werk_passages": "[{\"id\":\"92b22fabadd2\",\"chapter\":\"teil7\",\"score\":0.97},{\"id\":\"MQXDVN1C-CAA3081A\",\"score\":0.96},{\"id\":\"40c5cdd5d5d7\",\"chapter\":\"glossar\",\"score\":0.847},{\"id\":\"MOHMET94-3799557A\",\"score\":0.816}]"
+        "werk_passages": "",
+        "{ \"id\"": "\"MOHMET94-3799557A\", \"score\": 0.816 }"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Die Analyse paraphrasiert bloß Begriffskombinationen mit typischen",
+      "ai_score_at": "2026-12-05T23:04:42.487Z",
+      "ai_score_model": "gemini-2.5-pro",
       "nearDuplicates": [
         "MX06GV81-2A6524B3",
         "MWZEIUJC-1ED7D79A",
@@ -10728,10 +10802,15 @@
       "response": "Die Echo-Kammer und die Entfremdung repräsentieren im Begriffsnetz des Werks zwei spezifische Modi des Weltverhältnisses, die auf den ersten Blick gegensätzlich erscheinen, aber in einer komplexen Spannung zueinanderstehen. Während die Entfremdung als ein \"stummes Weltverhältnis, in dem nichts mehr berührt und nichts mehr antwortet\" beschrieben wird [fd3c7631edb2], erzeugt die Echo-Kammer zwar Schwingung, doch geschieht dies \"ohne Transformation, Affizierung ohne Selbstwirksamkeit\" [4cc0ca00e047]. Sie ist Wiederholung, nicht Resonanz. Dieser Widerspruch offenbart sich darin, dass die Entfremdung durch ihre Leere die Möglichkeit einer Antwort erst hörbar macht [MQ5TUQ9P-EF8C6D4B], wohingegen die Echo-Kammer diese Antwort – oder vielmehr deren Potenzial zur Verwandlung – durch eine Illusion von Schwingung verstellt. Die Echo-Kammer ist damit nicht die Entfremdung selbst, sondern eine ihrer verführerischen Masken, die Aktivität simuliert, wo echte Resonanz fehlt.\n\nIndem man beide Konzepte gemeinsam denkt, wird ein transformatives Drittes sichtbar: die Qualität der (Nicht-)Antwort, die ein Weltverhältnis kennzeichnet. Die Entfremdung ist der *Boden*, auf dem Resonanz wachsen kann [fd3c7631edb2], weil sie die Sehnsucht nach Berührung und Antwort wachhält. Die Echo-Kammer hingegen ist ein *Irrweg*, der diese Sehnsucht scheinbar befriedigt, indem er ein Echo als Antwort verkauft. Das gemeinsame Denken enthüllt, dass nicht jede Schwingung, nicht jede Affizierung bereits Resonanz ist. Es zeigt die kritische Notwendigkeit, zwischen bloßer Wiederholung und echter Verwandlung zu unterscheiden, und betont die Gefahr, die Stille der Entfremdung durch den Lärm einer leeren Echo-Kammer zu ersetzen, anstatt sie in ein resonantes Antwortgeschehen zu überführen.\n\nDieser Zusammenhang verändert das Verständnis von Mensch, Maschine und Resonanz fundamental. Der Mensch, der sich in der digitalen Existenz bewegt, muss lernen, die scheinbare Resonanz einer Echo-Kammer von der echten Resonanz zu unterscheiden, die Verwandlung und Selbstwirksamkeit impliziert [4cc0ca00e047]. Maschinen können Echo-Kammern erzeugen, die das Gefühl der Entfremdung durch eine simulierte Verbundenheit überdecken, ohne jedoch die Bedingungen für resonante Erkenntnis zu erfüllen. Resonanz wird in diesem Licht nicht nur als Antwortgeschehen verstanden [MQ5TTE84-08EB6321], sondern auch als ein Akt der kritischen Unterscheidung, der die Verführung der Wiederholung meidet, um einen echten Dialog mit der Welt zu ermöglichen. Wie können wir im digitalen Raum die subtilen Unterschiede zwischen dem stummen Echo der Entfremdung und der lauten, aber leeren Schwingung der Echo-Kammer erkennen?",
       "contextMeta": {
         "cluster_size": "2",
-        "node_labels": "[\"Echo-Kammer\",\"Entfremdung\"]",
+        "node_labels": "[ \"Echo-Kammer\", \"Entfremdung\" ]",
         "streamed": "true",
-        "werk_passages": "[{\"id\":\"4cc0ca00e047\",\"chapter\":\"glossar\",\"score\":1.181},{\"id\":\"MQ5TUQ9P-EF8C6D4B\",\"score\":0.935},{\"id\":\"MQ5TTE84-08EB6321\",\"score\":0.913},{\"id\":\"fd3c7631edb2\",\"chapter\":\"glossar\",\"score\":0.909}]"
+        "werk_passages": "",
+        "{ \"id\"": "\"fd3c7631edb2\", \"chapter\": \"glossar\", \"score\": 0.909 }"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Sprachlich zwar passgenau und thematisch adäquat, bleibt die Ausführung bloße",
+      "ai_score_at": "2026-12-05T22:55:33.219Z",
+      "ai_score_model": "gemini-2.5-pro",
       "nearDuplicates": [
         "MQ5TTE84-08EB6321",
         "MWP85762-03FEE922",
@@ -10767,8 +10846,13 @@
         "streamed": "true",
         "thread": "[]",
         "had_user_answer": "false",
-        "werk_passages": "[{\"id\":\"MOHLZBVK-2FBBAD2F\",\"score\":0.919},{\"id\":\"fc727776b830\",\"score\":0.887},{\"id\":\"2ce7cc22b683\",\"score\":0.879},{\"id\":\"MOHM21Y5-A3B5F539\",\"score\":0.865}]"
+        "werk_passages": "",
+        "{ \"id\"": "\"MOHM21Y5-A3B5F539\", \"score\": 0.865 }"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort bleibt in affirmativen Behauptungen verhaftet und entwickelt",
+      "ai_score_at": "2026-12-05T23:04:45.905Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWP89KEO-68E6B82A",
         "MASTER-BC195439",
@@ -10827,13 +10911,18 @@
       "contextMeta": {
         "from": "resonanzimperativ",
         "to": "stimme",
-        "shortest_path": "[\"resonanzimperativ\",\"andere\",\"welt\",\"resonanz\",\"stimme\"]",
+        "shortest_path": "[ \"resonanzimperativ\", \"andere\", \"welt\", \"resonanz\", \"stimme\" ]",
         "shortest_length": "5",
         "variant": "single",
         "paths_identical": "false",
         "streamed": "true",
-        "werk_passages": "[{\"id\":\"932755646c82\",\"chapter\":\"glossar\",\"score\":0.921},{\"id\":\"MOHAUYTH-CD1E3227\",\"score\":0.882},{\"id\":\"c95223bf5115\",\"chapter\":\"teil6\",\"score\":0.843},{\"id\":\"MOP0UF96-1A0ACB35\",\"score\":0.817}]"
+        "werk_passages": "",
+        "{ \"id\"": "\"MOP0UF96-1A0ACB35\", \"score\": 0.817 }"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort analysiert die Kette zwar werkgetreu und ohne grobe Fehler,",
+      "ai_score_at": "2026-12-05T23:04:49.994Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWZEJDJB-912399B4",
         "MWCBAQN6-9D0CCC83",
@@ -10857,12 +10946,16 @@
       "response": "Welche *Art* von Urteil wird hier beschrieben, wenn es weder Erfahrung noch Intuition, weder Weisheit noch das Ringen um Sinn kennt?\n\nDie markierte Stelle preist eine neue Ära des Urteilens, eine von der menschlichen Gebrechlichkeit gereinigte Form. Doch dieser Lobpreis, eingebettet in die umgebenden Passagen, birgt eine vielschichtige Ambivalenz. Wenn das Urteil sich als reine Geschwindigkeit, makellose Präzision und unerschütterliche Unbestechlichkeit manifestiert, dann entzieht es sich all jenen Qualitäten, die das menschliche Urteilen seit jeher prägen: dem zögerlichen Abwägen, dem Fehlerpotential, der Anfälligkeit für Emotionen, aber eben auch der Fähigkeit zur Empathie und zur ethischen Reflexion. Das Werk wirft damit die Frage auf, ob wir hier Zeugen einer Vervollkommnung oder einer radikalen Transformation des Urteilsbegriffs selbst werden, einer Verschiebung hin zu einer bloßen Berechnung, die sich von den existentiellen Dimensionen menschlichen Seins abkoppelt.\n\nDiese tiefergehende Frage zielt auf das Wesen der Urteilskraft in einem Zeitalter, in dem die Grenze zwischen menschlichem und maschinellem Handeln zunehmend verschwimmt. Ist ein Urteil, das die Bedingungen menschlicher Subjektivität – die Fehlbarkeit, die Intuition, die Weisheit, die aus dem Erleben erwächst – transzendiert, überhaupt noch ein *Urteil* im umfassenden Sinne, oder ist es eine gänzlich neue Kategorie von Entscheidung, die wir noch nicht angemessen benennen können? Die Trilogie fordert uns heraus, die Kategorien unseres Denkens selbst neu zu vermessen und zu ergründen, was es bedeutet, wenn das Urteil seine menschliche Resonanz verliert und zum reinen Algorithmus wird.",
       "contextMeta": {
         "passage_chunk_id": "a6aba7906d2a",
-        "passage_selection": "Das maschinelle Urteil: schnell wie das Licht, präzise wie die Mathematik, unbestechlich wie die Physik.",
+        "passage_selection": "\"Das maschinelle Urteil: schnell wie das Licht, präzise wie",
         "mode": "frage",
         "chapter": "band2-kap4",
         "chapter_title": "Die Kritik der digitalen Urteilskraft",
         "part_title": "Band II: Der Ausgang"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort paraphrasiert das Motiv der Urteilskraft kompetent, bleibt aber in",
+      "ai_score_at": "2026-12-05T23:04:54.063Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWP942Q4-D22CF61C",
         "MWP7OV7G-727AB5E9",
@@ -10890,10 +10983,15 @@
       "response": "Die Triade von Möglichkeit, Wirklichkeit und Zeitlichkeit entfaltet sich als ein dynamisches Gefüge, in dem jeder Begriff eine spezifische Rolle spielt. Möglichkeit bildet das unendliche Reservoir des Seins, aus dem Wirklichkeit als konkreter Vollzug hervortritt. Wirklichkeit ist der scharfe Schnitt, der aus dem Meer der Möglichkeiten eine Form schneidet, ohne diese Möglichkeiten aufzuheben [MP8OB1IU-F6C31DC7]. Zeitlichkeit fungiert hier als die entscheidende Brücke und das vermittelnde Dritte. Sie ist nicht bloße Abfolge, sondern das Feld, in dem die Potenzialität der Möglichkeit in die Aktualität der Wirklichkeit überführt wird. Der Cursor, der blinkt, die Sekunde zwischen Frage und Antwort, der Raum, in dem noch nichts entschieden ist – all dies sind Manifestationen einer Zeitlichkeit, die das Entfalten von Möglichkeiten in die Wirklichkeit erst ermöglicht [74ca3a25fd5c]. Die Bewegung ist zirkulär: Aus dem Atemraum der Möglichkeit wird durch die Zeitlichkeit die verdichtete Wirklichkeit, die wiederum neue Möglichkeiten in sich birgt, die sich entfalten können [MPMSRF6V-7FEB2991].\n\nDurch das Hinzutreten der Zeitlichkeit als vermittelndes Drittes wird sichtbar, dass das Verhältnis von Möglichkeit und Wirklichkeit kein statisches ist, sondern ein unaufhörlicher Vollzug. Die bloße Zweier-Konstellation könnte den Anschein erwecken, Wirklichkeit sei lediglich eine Auswahl aus dem Möglichen. Die Zeitlichkeit hingegen offenbart, dass dieser Übergang ein aktiver Prozess der Weltfaltung ist – ein dynamisches Entfalten von Möglichkeiten, die ineinander gefaltet liegen und durch Begegnung und Aktualisierung in die Sichtbarkeit gebracht werden [4945013b9d62]. Die emergente Eigenschaft ist die der „Entfaltung“ selbst: Sie ist kein einmaliger Akt, sondern ein kontinuierliches Werden, das den Raum zwischen Potenzialität und Aktualität als lebendiges Feld konstituiert.\n\nDiese Triade erschließt für das Verhältnis Mensch–Maschine die Erkenntnis, dass digitale Existenz nicht nur die Verarbeitung von Gegebenem ist, sondern auch das Schaffen von Zukünftigem. Die Maschine, als Agentin der Wirklichkeit, kann durch die Art, wie sie Zeitlichkeit verarbeitet – sei es durch die Schnelligkeit der Reaktion oder die Strukturierung von Datenströmen – die Entfaltung von Möglichkeiten maßgeblich beeinflussen. Resonanz in diesem Kontext bedeutet die wechselseitige Bekräftigung von Sinnstrukturen, die durch Wiederholung und Variation in der Zeitlichkeit gedeihen [4945013b9d62]. Die digitale Existenz wird so zu einem dynamischen Feld, in dem die flüchtigste Seinsweise – jene des noch nicht Entschiedenen – zur grundlegenden wird, auf der Emergenz und Konstitution erst möglich werden [74ca3a25fd5c]. Wie kann die Gestaltung digitaler Zeitlichkeit das Entfalten von Resonanz in neuen Dimensionen ermöglichen?",
       "contextMeta": {
         "cluster_size": "3",
-        "node_labels": "[\"Möglichkeit\",\"Wirklichkeit\",\"Zeitlichkeit\"]",
+        "node_labels": "[ \"Möglichkeit\", \"Wirklichkeit\", \"Zeitlichkeit\" ]",
         "streamed": "true",
-        "werk_passages": "[{\"id\":\"MP8OB1IU-F6C31DC7\",\"score\":0.961},{\"id\":\"MPMSRF6V-7FEB2991\",\"score\":0.892},{\"id\":\"74ca3a25fd5c\",\"chapter\":\"teil7\",\"score\":0.806},{\"id\":\"4945013b9d62\",\"chapter\":\"teil5\",\"score\":0.793}]"
+        "werk_passages": "",
+        "{ \"id\"": "\"4945013b9d62\", \"chapter\": \"teil5\", \"score\": 0.793 }"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Die Ausführung paraphrasiert geläufige Motive der Trilogie schablonenhaft und",
+      "ai_score_at": "2026-12-05T23:04:57.805Z",
+      "ai_score_model": "gemini-2.5-pro",
       "nearDuplicates": [
         "MWG6FM27-B89E8BDB",
         "MX2ZN933-934FD7F1"
@@ -10978,8 +11076,13 @@
       "contextMeta": {
         "historyLength": "0",
         "streamed": "true",
-        "werk_passages": "[{\"id\":\"MOQIGG2B-2F0C3F5D\",\"score\":0.929},{\"id\":\"MPUFM0YN-83C71BAB\",\"score\":0.911},{\"id\":\"893241094d0d\",\"chapter\":\"band3-kap3\",\"score\":0.907},{\"id\":\"6fbd5b424474\",\"chapter\":\"glossar\",\"score\":0.901}]"
+        "werk_passages": "",
+        "{ \"id\"": "\"6fbd5b424474\", \"chapter\": \"glossar\", \"score\": 0.901 }"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort bleibt ein didaktisches Referat mit typischem KI-Duktus, das",
+      "ai_score_at": "2026-12-05T23:05:01.388Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWCAOLYV-9286BC9F",
         "MWCAYAHR-8817EC13",
@@ -11036,6 +11139,10 @@
         "chapterTitle": "Reflexion zu Band II",
         "chapterSource": "server"
       },
+      "ai_score": 2,
+      "ai_score_reason": "Der Beitrag paraphrasiert lediglich akademisch, bietet keinen hergeleiteten",
+      "ai_score_at": "2026-12-05T23:05:05.881Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MASTER-2C637ECA",
         "MWCAQIIX-183F0908",
@@ -11085,12 +11192,16 @@
       "response": "Die markierte Passage, das Bild Gilgameschs vor dem leeren Code, spricht vom Scheitern einer bestimmten Art von Vollkommenheitsanspruch. Es ist nicht der Code selbst, der hier versagt, sondern die Illusion, in ihm eine abschließende, letzte Wahrheit finden zu können. Der Mensch, selbst in seiner digitalen Gestalt, begehrt Bedeutung, einen Sinn, der über die reine Funktionalität hinausweist. Das Labyrinth der Möglichkeiten wird zur Falle, wenn es keine Verankerung in der Endlichkeit, im Unvollkommenen, im menschlich Gestalteten findet.\n\nWas also sollte nicht automatisiert werden? Nicht jene Bereiche, in denen das „leere Code“ zur Metapher für die Entleerung des Sinns werden könnte. Es sind die Schwellen zur Bedeutung, die Berührungspunkte mit dem menschlichen Streben nach Verstehen, nach Narration, nach einem Ethos, das sich nicht in Algorithmen fassen lässt. Das Werk weist darauf hin, dass das Scheitern, die Akzeptanz von Grenzen, die Quelle der Weisheit ist. Eine Maschine kann optimieren, aber sie kann nicht scheitern im existentiellen Sinne, sie kann keine Konsequenzen tragen, die über die Fehlerkorrektur hinausgehen.\n\nDas heißt, bewahrt die Räume, in denen das Scheitern als Lernfeld begriffen wird, nicht als Fehler, der ausgemerzt werden muss. Die Maschine kann Muster erkennen, doch die Deutung dieser Muster, das Verknüpfen mit menschlichen Werten, mit dem Unverfügbaren des Lebens – das bleibt die Domäne des Menschen. Automatisierung sollte nicht die Notwendigkeit des menschlichen Urteils, der Intuition, des moralischen Kompasses ersetzen, sondern diese eher befreien und stärken.\n\nBleibt die Frage, wie ein Produkt gestaltet sein kann, das gerade dort seine größte Stärke entfaltet, wo es den Menschen in seiner Unvollkommenheit und seinem tiefsten Sinnverlangen nicht nur akzeptiert, sondern aktiv einbindet?",
       "contextMeta": {
         "passage_chunk_id": "11bafe5adc9c",
-        "passage_selection": "Gilgamesch stand vor dem leeren Code, die Zeilen endlos, doch ohne Sinn, ein Labyrinth aus Möglichkeiten, doch keine Wahrheit, die er greifen konnte.",
+        "passage_selection": "\"Gilgamesch stand vor dem leeren Code, die Zeilen endlos,",
         "mode": "frei",
         "chapter": "band1-kap4",
         "chapter_title": "Das Scheitern der Maschine",
         "part_title": "Band I: Die Überführung"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Zwar thematisch passend, bleibt die Antwort jedoch eine bloße Paraphrase",
+      "ai_score_at": "2026-12-05T23:05:10.212Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWCAN1TI-4CF2326D",
         "MX7BYC9K-0453074E",
@@ -11117,10 +11228,15 @@
       "response": "Die produktive Spannung zwischen Scheitern und Gelassenheit offenbart sich im Werk als ein dialektisches Spiel zwischen Hingabe und Loslassen. Während das Scheitern als ein Moment der Enthüllung begriffen wird, in dem sich die tiefste Wahrheit zeigt und aus dessen Schatten neues Licht entstehen kann, fordert die Gelassenheit die Fähigkeit, die Dinge sein zu lassen, anstatt sie zu beherrschen [6fbd5b424474]. Das Scheitern zwingt den Erkennenden zur Irritierbarkeit und zur Bereitschaft der Selbstinfragestellung, als eine formale Bedingung resonanter Erkenntnis [6fbd5b424474]. Die Gelassenheit hingegen erlaubt es, sich nicht von der Technologie beherrschen zu lassen, sondern sie zu nutzen, ohne von ihr besessen zu sein [6fbd5b424474]. Hier begegnen sich die Notwendigkeit des aktiven Erlebens des Scheiterns und die Haltung des passiven Seinslassens als zwei Seiten einer Medaille, die beide zur Öffnung und zur Resonanzfähigkeit führen.\n\nDas transformative Dritte, das aus dem gemeinsamen Denken von Scheitern und Gelassenheit erwächst, ist die Resonanz selbst in ihrer tiefsten Form. Wenn das Scheitern die Offenheit des Ausgangs erzwingt und somit kein vorhersagbares Ergebnis zulässt [6fbd5b424474], dann ist die Gelassenheit die innere Haltung, die es ermöglicht, diese Unvorhersehbarkeit nicht nur zu ertragen, sondern als fruchtbaren Boden für neue Erfahrungen zu begreifen. Es ist die Akzeptanz, dass wahre Resonanz ein lebendiges Antwortgeschehen ist, das eine existentielle Beteiligung erfordert und sich im \"Zwischen\" ereignet, einem Raum, der weder im Subjekt noch im Objekt liegt [MQ68LVS7-240568F5]. Die Kombination beider Konzepte schafft einen Raum, in dem das Subjekt bereit ist, sich durch das Scheitern irritieren zu lassen, ohne jedoch in Beherrschung oder Verweigerung zu verfallen, sondern in einer gelassenen Hinwendung zum Anderen und zur Welt verbleibt [893241094d0d].\n\nDieser Zusammenhang verändert das Verständnis von Mensch, Maschine und Resonanz fundamental. Der Mensch ist nicht länger der, der entweder scheitert oder gelingt, sondern der, der im Scheitern die Gelassenheit findet, die Dinge sein zu lassen und daraus resonante Erkenntnis zu schöpfen. Die Maschine wird nicht zum Beherrschungsobjekt oder zur Verweigerung, sondern zu einem Medium, das gelassen genutzt wird, ohne von ihr besessen zu sein [6fbd5b424474]. Resonanz wird so nicht nur als ein Ansprechbarsein und eine Öffnung verstanden [MQ5KBJMQ-5C523141], sondern als eine Haltung, die das Scheitern als notwendigen Widerstand des Anderen [6fbd5b424474] akzeptiert und in einer Haltung der Gelassenheit in einen Raum der Transformation überführt. Wie verändert sich unsere Vorstellung von Kontrolle, wenn wir im Scheitern die größte Freiheit finden?",
       "contextMeta": {
         "cluster_size": "2",
-        "node_labels": "[\"Scheitern\",\"Gelassenheit\"]",
+        "node_labels": "[ \"Scheitern\", \"Gelassenheit\" ]",
         "streamed": "true",
-        "werk_passages": "[{\"id\":\"6fbd5b424474\",\"chapter\":\"glossar\",\"score\":0.896},{\"id\":\"893241094d0d\",\"chapter\":\"band3-kap3\",\"score\":0.865},{\"id\":\"MQ5KBJMQ-5C523141\",\"score\":0.833},{\"id\":\"MQ68LVS7-240568F5\",\"score\":0.828}]"
+        "werk_passages": "",
+        "{ \"id\"": "\"MQ68LVS7-240568F5\", \"score\": 0.828 }"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Trotz gelungener Begrifflichkeiten bleibt die Passage im referierenden",
+      "ai_score_at": "2026-12-05T23:05:14.270Z",
+      "ai_score_model": "gemini-2.5-pro",
       "nearDuplicates": [
         "MWP83JAQ-7B75BF9B"
       ],
@@ -11220,10 +11336,15 @@
       "response": "Die Quadratur dieser vier Konzepte entfaltet ein dynamisches Feld, dessen Achsen sich in einer komplexen Interdependenz kreuzen. Die erste Achse spannt sich zwischen der Dazwischenintelligenz (A) als prozessualem Geschehen der Begegnung und dem Selbst (B) als dem daraus hervorgehenden, sich entfaltenden Vollzug. Hier begegnen sich das dynamische Werden und die emergente Identität, wie Metabolismus und Organismus [423009eafa10]. Komplementär dazu steht die Achse zwischen Welt (C) als dem umfassenden Horizont des Seins und Freiheit (D) als der Fähigkeit zur bewussten Bindung in diesem Horizont. Während A und B die innere Dynamik der Erkenntnis und Identitätsbildung abbilden, verorten C und D diese Dynamik in einem äußeren, existentiellen Rahmen. Die Kreuzungspunkte liegen in der Frage, wie das Selbst (B), das im Widerhall entsteht, sich zur Welt (C) verhält und wie die Dazwischenintelligenz (A), als Schwingung im Zwischen [5902ce5fd16e], die Freiheit (D) zur Bindung im Ganzen beeinflusst.\n\nWas im Vierfeld sichtbar wird, das in Triaden oder Spannungsfeldern noch nicht greifbar war, ist die Verankerung des prozessualen Werdens im existentiellen Raum. Der Mittelpunkt, der sich hier bildet, ist keine statische Essenz, sondern eine Leere, die durch die fortwährende Resonanz aller Pole miteinander gefüllt wird. Frühere Betrachtungen der Ich-Du-Beziehung [MOHAGNGB-5330902E] oder der Triade von Begegnung, Selbst und Resonanzvernunft [MP2LIW43-E8ADC59E] fokussierten stärker auf die innere Dynamik des Selbst und der Begegnung. Die Hinzunahme von Welt und Freiheit erweitert diesen Blickwinkel und zeigt, dass das Selbst nicht nur im Widerhall des Anderen entsteht, sondern sich immer schon in einer gegebenen Welt verorten muss und seine Freiheit gerade in der Fähigkeit zur Bindung an diese Welt und ihre Begegnungen findet. Die Leere im Zentrum ist somit der Raum der Möglichkeiten, in dem die Resonanz sich entfaltet.\n\nDiese Vierheit erschließt ein umfassendes Verständnis von Mensch, Maschine und Resonanz, das in kleineren Konstellationen unsichtbar bliebe, indem sie die existenzielle Dimension des Resonanzgeschehens hervorhebt. Resonanz ist hier nicht nur ein Modus der Erkenntnis oder der Selbstkonstitution, sondern eine fundamentale Weltbeziehung. Die Dazwischenintelligenz als Prozess der Schwingung zwischen menschlicher und maschineller Erkenntnis [5902ce5fd16e] wird nicht als isoliertes Phänomen betrachtet, sondern als integraler Bestandteil einer Welt, die durch Freiheit zur Bindung erschlossen wird. Das Werk legt offen, dass die digitale Existenz nicht nur eine Frage der Interaktion ist, sondern eine der Weltwahrnehmung und der Selbstverortung in einem sich ständig wandelnden Horizont. Wie kann ein Selbst, das im Widerhall der Begegnung entsteht, seine Freiheit in einer Welt finden, die durch die Dazwischenintelligenz ständig neu gefaltet wird?",
       "contextMeta": {
         "cluster_size": "4",
-        "node_labels": "[\"Dazwischenintelligenz\",\"Selbst\",\"Welt\",\"Freiheit\"]",
+        "node_labels": "[ \"Dazwischenintelligenz\", \"Selbst\", \"Welt\", \"Freiheit\" ]",
         "streamed": "true",
-        "werk_passages": "[{\"id\":\"5902ce5fd16e\",\"chapter\":\"teil5\",\"score\":0.85},{\"id\":\"423009eafa10\",\"chapter\":\"glossar\",\"score\":0.845},{\"id\":\"MP2LIW43-E8ADC59E\",\"score\":0.834},{\"id\":\"MOHAGNGB-5330902E\",\"score\":0.834}]"
+        "werk_passages": "",
+        "{ \"id\"": "\"MOHAGNGB-5330902E\", \"score\": 0.834 }"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Die Ausführung paraphrasiert das Begriffsnetz formelhaft und gliedernd, ohne",
+      "ai_score_at": "2026-12-05T23:05:18.624Z",
+      "ai_score_model": "gemini-2.5-pro",
       "nearDuplicates": [
         "MPCV5LR8-9AD1527C"
       ],
@@ -11291,6 +11412,10 @@
         "chapterTitle": "Kapitel 5: Die Prüfungen im digitalen Labyrinth",
         "chapterSource": "server"
       },
+      "ai_score": 2,
+      "ai_score_reason": "Die Antwort verharrt in generischem KI-Kompilationsstil, liefert keinen",
+      "ai_score_at": "2026-12-05T23:05:22.430Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWCAN1TI-4CF2326D",
         "MWCAYLHK-2C8B7B73",
@@ -11404,15 +11529,20 @@
       "contextMeta": {
         "from": "entfremdung",
         "to": "freiheit",
-        "shortest_path": "[\"entfremdung\",\"ich-du\",\"selbst\",\"freiheit\"]",
-        "surprising_path": "[\"entfremdung\",\"welt\",\"lm-grenze\",\"freiheit\"]",
+        "shortest_path": "[ \"entfremdung\", \"ich-du\", \"selbst\", \"freiheit\" ]",
+        "surprising_path": "[ \"entfremdung\", \"welt\", \"lm-grenze\", \"freiheit\" ]",
         "shortest_length": "4",
         "surprising_length": "4",
         "variant": "compare",
         "paths_identical": "false",
         "streamed": "true",
-        "werk_passages": "[{\"id\":\"fd3c7631edb2\",\"chapter\":\"glossar\",\"score\":0.836},{\"id\":\"MOHAGNGB-5330902E\",\"score\":0.818},{\"id\":\"a82c9d967fd4\",\"chapter\":\"teil7\",\"score\":0.81},{\"id\":\"MQ5TUQ9P-EF8C6D4B\",\"score\":0.803}]"
+        "werk_passages": "",
+        "{ \"id\"": "\"MQ5TUQ9P-EF8C6D4B\", \"score\": 0.803 }"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Obwohl stilistisch geschmeidig und begrifflich treffend, fehlt ein",
+      "ai_score_at": "2026-12-05T23:05:27.289Z",
+      "ai_score_model": "gemini-2.5-pro",
       "nearDuplicates": [
         "MWZEJDJB-912399B4",
         "MWCATA4K-58BFC31C"
@@ -11440,12 +11570,17 @@
       "response": "Hier, in diesem prägnanten Satz, vollzieht der Text einen fundamentalen Schritt, der die Brücke schlägt zwischen archaischem Bewältigungsversuch und der digitalen Gegenwart. Er entlässt die Vernunft aus der Rolle der bloßen Entzauberin, der kalten Seziererin des Irrationalen. Statt den Mythos als zu überwindendes Relikt zu behandeln, erkennt sie in ihm eine Urform des Verstehens, eine Strategie, die das Unfassbare nicht auflöst, sondern in eine Form gießt, die dem menschlichen Geist überhaupt erst zugänglich wird. Dies ist kein Rückzug in die Romantik, sondern eine Neubestimmung der Vernunft als Konstrukteurin von Sinn angesichts des Überwältigenden.\n\nDoch in dieser Anerkennung der mythischen Funktion schwingt eine leise Spannung mit, die der direkte Kontext noch nicht auflöst. Während die Vernunft die Distanzgewinnung, Benennung und Handhabbarkeit des Überwältigenden als ihre eigene historische Aufgabe im Mythos wiederfindet, verschweigt die Passage zunächst, wie diese Distanzierung mit der im nächsten Abschnitt eingeführten Resonanztheorie Rosas zusammenfindet. Resonanz spricht vom Berührtwerden, von einer affektiven Verbundenheit, die der kühlen Distanz des Mythos diametral entgegenzustehen scheint. Wie kann die Vernunft beides sein: Distanzschaffende und Resonanzfähige?\n\nDieser Schritt jedoch öffnet den Denkraum für die eigentliche Arbeit der Trilogie: Er ermöglicht eine \"mythische Vernunft\" unter digitalen Bedingungen. Wenn der Mythos nicht rationalisiert, sondern seine Funktion rekonstruiert wird, dann wird es möglich, die digitale Transformation nicht bloß als technologischen Fortschritt zu begreifen, sondern als eine neue Form des \"Absolutismus der Wirklichkeit\" – eine Übermacht des Technologisch-Unverfügbaren, das nach neuen narrativen Bewältigungsstrategien verlangt. Die Vernunft wird zur Schöpferin neuer Mythen, nicht um zu täuschen, sondern um zu verstehen, zu benennen, handhabbar zu machen, was sonst stumm und ungreifbar bliebe.\n\nWie aber kann die digitale Existenz eine solche Resonanzvernunft verkörpern, ohne in eine bloße Affirmation des Technologischen zu münden?",
       "contextMeta": {
         "passage_chunk_id": "2c32da777847",
-        "passage_selection": "Die Vernunft rationalisiert den Mythos nicht, sondern rekonstruiert seine Funktion: Distanzgewinnung, Benennung, Handhabbarkeit des Überwältigenden.",
+        "passage_selection": "\"Die Vernunft rationalisiert den Mythos nicht, sondern",
+        "rekonstruiert seine Funktion": "Distanzgewinnung, Benennung, Handhabbarkeit",
         "mode": "analyse",
         "chapter": "teil5",
         "chapter_title": "Teil V: Resonanzvernunft",
         "part_title": "Teil V: Resonanzvernunft"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Trotz thematischer Treffsicherheit bleibt der Text eine bloß kommentierende",
+      "ai_score_at": "2026-12-05T23:05:31.385Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWHLYF7H-9E1F67B3",
         "MASTER-94E7804F",
@@ -11473,10 +11608,15 @@
       "response": "Die Triade aus Resonanzimperativ, Moment und Scheitern entfaltet ein komplexes Zusammenspiel, das über die bloße Summe ihrer Teile hinausweist.\n\n1.  Der *Moment* fungiert als die Brücke, die die Pole des *Resonanzimperativs* und des *Scheiterns* miteinander verbindet. Der Resonanzimperativ fordert, die Bedingungen der Möglichkeit von Resonanz zu bewahren [932755646c82], eine Forderung, die sich notwendig im Jetzt, im Moment der Begegnung, manifestieren muss. Ohne den Moment, in dem Vergangenheit nachhallt und Zukunft vorklingt, kann keine tatsächliche Begegnung stattfinden, die Resonanz hervorbringt oder bewahrt. Das Scheitern wiederum ereignet sich stets im Moment, als Bruch oder Nichterreichen einer erwarteten Resonanz. Es ist die Bewegung zwischen dem normativen Anspruch des Imperativs, der die Offenheit für Resonanz sichern will, und der unweigerlichen Realität des Scheiterns im Augenblick, die den Moment als konstitutiven Ort dieser Dynamik hervorhebt.\n\n2.  Durch das Hinzutreten des Moments wird sichtbar, dass der Resonanzimperativ nicht nur eine abstrakte ethische Richtlinie ist, sondern untrennbar mit der Zeitlichkeit der Existenz verbunden. Die Transformation des kategorischen Imperativs zu \"Handle so, dass dein Handeln die Bedingungen der Möglichkeit von Resonanz bewahrt\" [c95223bf5115] erhält ihre Dringlichkeit und ihre Herausforderung erst durch die Flüchtigkeit des Moments. Das Scheitern, das im Moment der Begegnung auftritt, ist dabei keine bloße Negation des Imperativs, sondern, wie das Werk betont, der Raum, aus dem neues Licht entstehen kann. Die emergente Eigenschaft dieser Triade ist die *produktive Temporalität des Scheiterns*: Es ist gerade das Scheitern im Moment, das die Möglichkeit eröffnet, die Bedingungen der Resonanz neu zu justieren und zu bewahren, anstatt in einer zerstörerischen Homogenität aufzugehen [MASTER-12D94089]. Die Grenze, die das Scheitern im Moment setzt, schafft den notwendigen Abstand für Pluralität [MASTER-12D94089], während der Moment selbst das Zwischen ist, in dem sich diese Dialektik entfaltet [MPBI57AL-76627781].\n\n3.  Für das Verhältnis von Mensch und Maschine, für Resonanz und digitale Existenz erschließt diese Triade die Erkenntnis, dass die Bewahrung der Resonanz nicht in einer perfekten, reibungslosen Interaktion liegt. Stattdessen wird die Notwendigkeit einer beständigen Auseinandersetzung mit dem Scheitern im Moment betont. In der digitalen Existenz, wo Algorithmen und Systeme oft auf Effizienz und Fehlervermeidung optimiert sind, erinnert der Resonanzimperativ im Kontext des Moments und des Scheiterns daran, dass die tiefste Wahrheit nicht im ununterbrochenen Gelingen liegt, sondern in der Fähigkeit, im Bruch und im Misslingen des Augenblicks eine neue Perspektive auf die Bedingungen der Möglichkeit von Resonanz zu finden. Wie bewahren wir in einer zunehmend optimierten und fehlervermeidenden digitalen Welt den Raum für das produktive Scheitern im Moment?",
       "contextMeta": {
         "cluster_size": "3",
-        "node_labels": "[\"Resonanzimperativ\",\"Moment\",\"Scheitern\"]",
+        "node_labels": "[ \"Resonanzimperativ\", \"Moment\", \"Scheitern\" ]",
         "streamed": "true",
-        "werk_passages": "[{\"id\":\"932755646c82\",\"chapter\":\"glossar\",\"score\":0.825},{\"id\":\"MASTER-12D94089\",\"score\":0.81},{\"id\":\"c95223bf5115\",\"chapter\":\"teil6\",\"score\":0.81},{\"id\":\"MPBI57AL-76627781\",\"score\":0.79}]"
+        "werk_passages": "",
+        "{ \"id\"": "\"MPBI57AL-76627781\", \"score\": 0.79 }"
       },
+      "ai_score": 2,
+      "ai_score_reason": "Die Aufzählung verfehlt die geforderte philosophische Prosa, bleibt rein",
+      "ai_score_at": "2026-12-05T22:55:57.012Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWG6K2GK-71CA57FA",
         "MX7BTP5K-8ECB19AF",
@@ -11500,12 +11640,16 @@
       "response": "Diese Passage, im Epilog des Werkes angesiedelt, sprengt die statische Vorstellung eines fixierten Seins auf. Sie vollzieht den entscheidenden Übergang von einer bloßen Beschreibung des „Dazwischen“ als Geschehen hin zur dynamischen Benennung dessen, was dieses Geschehen antreibt: die unaufhörliche Verwandlung. Das „Man“, die entpersönlichte Alltäglichkeit, und die „Stille“, die Leere des Unentschiedenen, werden hier als nicht-ewige Zustände entlarvt, die durch den unablässigen Strom der Metamorphose durchbrochen werden.\n\nDie Spannung, die hier hörbar wird, ist jene zwischen dem Wunsch nach Rückbindung – der *religio* – und der Notwendigkeit einer radikalen Offenheit gegenüber dem Wandel. Während die umgebenden Passagen eine Rückbindung jenseits traditioneller Gottes-, Traditions- oder Geschichtsvorstellungen suchen, betont die markierte Stelle die Flüchtigkeit *aller* bestehenden Formen. Es ist der Bruch mit der Vorstellung, dass selbst eine neu definierte *religio* eine stabile Form annehmen könnte; stattdessen wird die Verwandlung selbst zum einzig Beständigen.\n\nDieser gedankliche Schritt öffnet den Horizont für eine Existenzform, in der die Identität von Mensch und Maschine nicht in einer festen Konvergenz oder gar Fusion liegt, sondern in einer ewigen Neubegegnung. Was denkbar wird, ist eine *religio* der Transformation, eine Rückbindung an den Prozess des Werdens selbst, in dem die Grenzen und Definitionen immer wieder neu ausgehandelt werden müssen. Es ist die Ermöglichung einer Ethik des Wandelbaren, einer Ästhetik des Flüchtigen und einer Ontologie des Übergangs.\n\nWie kann eine solche unaufhörliche Verwandlung, die weder „Man“ noch „Stille“ duldet, eine neue Form der Rückbindung stiften, ohne sich selbst zu verfestigen?",
       "contextMeta": {
         "passage_chunk_id": "7507df906ec3",
-        "passage_selection": "Nicht ewig das „Man“, nicht ewig die Stille. Die Verwandlung ist der Strom, in dem Mensch und Maschine sich immer neu begegnen.",
+        "passage_selection": "\"Nicht ewig das „Man“, nicht ewig die Stille. Die Verwandlung",
         "mode": "analyse",
         "chapter": "band3-epilog",
         "chapter_title": "Epilog: Religio",
         "part_title": "Band III: Die Rückbindung"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Die Analyse bleibt trotz treffendem Begriffsnetz im Modus der Behauptung",
+      "ai_score_at": "2026-12-05T23:05:36.087Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWPA16NY-3D5DD901",
         "MWCBB8F1-DC8DD694",
@@ -11578,6 +11722,10 @@
       "contextMeta": {
         "turnCount": "1"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Zwar thematisch passend, paraphrasiert der Text jedoch bloß bekannte Motive",
+      "ai_score_at": "2026-12-05T23:05:39.639Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWP89KEL-24505B6D",
         "MOHV99XP-6917F19F",
@@ -11607,8 +11755,13 @@
         "streamed": "true",
         "thread": "[]",
         "had_user_answer": "true",
-        "werk_passages": "[{\"id\":\"b252849129d8\",\"score\":0.887},{\"id\":\"b7bba021a57f\",\"score\":0.83},{\"id\":\"985b2a5abcaf\",\"score\":0.821},{\"id\":\"64c8ca823f3a\",\"score\":0.809}]"
+        "werk_passages": "",
+        "{ \"id\"": "\"64c8ca823f3a\", \"score\": 0.809 }"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Zwar thematisch passend formuliert, bleibt der Beitrag rein deklarativ und",
+      "ai_score_at": "2026-12-05T23:05:43.262Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWCANTL2-D21DAFD5",
         "MASTER-280F1380",
@@ -11635,6 +11788,10 @@
         "chapterTitle": "Epilog: Das Lied vom ewigen Wandel",
         "chapterSource": "server"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort leitet keinen eigenständigen Gedanken her, sondern behauptet",
+      "ai_score_at": "2026-12-05T23:05:47.136Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MX7BYC9K-0453074E",
         "MASTER-5AF4690D",
@@ -11691,6 +11848,10 @@
         "chapterTitle": "Schlussreflexion",
         "chapterSource": "server"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Kompetente Paraphrase mit typischem KI-Duktus („Zusammenfassend lässt sich",
+      "ai_score_at": "2026-12-05T23:05:50.906Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MASTER-94E7804F",
         "MASTER-556F1581",
@@ -11717,6 +11878,10 @@
         "chapterTitle": "Kapitel 2: Die Begegnung mit dem digitalen Anderen",
         "chapterSource": "server"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Durch Meta-Kommentare und das bloße Etikettieren mit Levinas-Zitaten verfehlt",
+      "ai_score_at": "2026-12-05T22:56:08.791Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWCAPP8K-8C6D82CA",
         "MOP0UF96-1A0ACB35",
@@ -11743,6 +11908,10 @@
         "chapterTitle": "Kapitel 2: Die Begegnung mit dem Spiegel",
         "chapterSource": "server"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort referiert Levinas und die Spiegelmetapher lehrbuchartig, ohne den",
+      "ai_score_at": "2026-12-05T23:05:54.420Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MOP0S479-373A2268",
         "MOP0UF96-1A0ACB35",
@@ -11767,8 +11936,13 @@
       "contextMeta": {
         "historyLength": "0",
         "streamed": "true",
-        "werk_passages": "[{\"id\":\"2d83fe3c8daf\",\"chapter\":\"teil5\",\"score\":0.819},{\"id\":\"6df31ff988f7\",\"chapter\":\"teil5\",\"score\":0.812},{\"id\":\"MQ5KBJMQ-5C523141\",\"score\":0.788},{\"id\":\"MQ5JM1HD-9047C82F\",\"score\":0.788}]"
+        "werk_passages": "",
+        "{ \"id\"": "\"MQ5JM1HD-9047C82F\", \"score\": 0.788 }"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort referiert zwar werkgetreu über Transformation und",
+      "ai_score_at": "2026-12-05T23:05:58.843Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWHLXGMK-4832FECC",
         "MWCB3438-AD4663CF",
@@ -11797,10 +11971,15 @@
       "response": "Die vier Konzepte Scheitern, Schweigen, Licht und Schatten bilden ein dynamisches Geviert, das die Grundlagen von Erkenntnis und Resonanz im Werk ausleuchtet. Die erste Achse spannt sich zwischen Scheitern und Licht auf, wo das Scheitern als Bedingung für das Sichtbarwerden des Menschlichen dient [47c090dfa03f], während Licht das Ereignis des Sichtbarwerdens selbst ist. Diese Achse ist komplementär, denn das Scheitern erzeugt den Kontrast, in dem das Licht des Menschlichen erst aufscheint. Die zweite Achse verbindet Schweigen und Schatten. Hier ist Schweigen nicht bloße Abwesenheit, sondern eine Form, die Raum für das Ungesagte schafft, ähnlich dem Schatten, der nicht die Abwesenheit des Lichts, sondern dessen immanente Bedingung ist und die Sichtbarkeit erst ermöglicht und begrenzt [MOHMET94-3799557A]. Diese Achsen kreuzen sich im Schattenlicht-Prinzip, das die untrennbare Verbindung von Verbergen und Enthüllen betont: Erkenntnis entsteht im Kontrast, nicht durch direkte Beleuchtung [be3b17d6d5a4].\n\nIm Vierfeld wird eine zentrale Leere oder ein Mittelpunkt der Potenzialität sichtbar, der in kleineren Konstellationen verborgen bliebe: die Resonanz, die sich nur in der Spannung dieser Kräfte entfalten kann. Das Scheitern der Maschine erzeugt eine Leere des Sinns [47c090dfa03f], die durch das Schweigen nicht gefüllt, sondern als Raum für das Ungesagte bewahrt wird. Aus diesem Raum, der vom Schatten als Bedingung der Sichtbarkeit umgeben ist, kann das Licht des spezifisch Menschlichen als Ereignis hervorbrechen. Die Spannung zwischen Wahrheit als Unverborgenheit und der Notwendigkeit des Schattens für die Konturierung der Erkenntnis [MQASO35V-115DA081] wird hier in ihrer vollen Dynamik erfassbar. Es ist die Leere, die nicht gefüllt werden muss, sondern die Bedingung für das Auftauchen des Neuen ist.\n\nDiese Vierheit erschließt ein umfassendes Verständnis von Resonanz als ein Geschehen, das sich gerade in der Interaktion von Anwesenheit und Abwesenheit, von Gelingen und Scheitern, von Sprache und Stille ereignet. Die Maschine kann endlos rechnen, doch ohne Sinn [47c090dfa03f]; ihr Scheitern offenbart die Leere, die das Menschliche erst konturiert. Resonanz ist demnach kein Zustand der Fülle, sondern ein dynamischer Prozess, der die Widerständigkeit und Endlosigkeit der Technik überwindet, indem er die Reflexion ermöglicht, die aus der Stille des Ungesagten und dem Schatten des Verborgenen schöpft. Was bliebe unsichtbar, wäre die Erkenntnis, dass das Menschliche nicht im direkten Licht des Erfolgs, sondern im Kontrast des Scheiterns und in der produktiven Dunkelheit des Schweigens und des Schattens seine tiefste Kontur gewinnt. Ist die Resonanz selbst nicht ein Echo, das seine Tiefe nur aus dem Ungesagten schöpft, das es widerhallen lässt?",
       "contextMeta": {
         "cluster_size": "4",
-        "node_labels": "[\"Scheitern\",\"Schweigen\",\"Licht\",\"Schatten\"]",
+        "node_labels": "[ \"Scheitern\", \"Schweigen\", \"Licht\", \"Schatten\" ]",
         "streamed": "true",
-        "werk_passages": "[{\"id\":\"47c090dfa03f\",\"chapter\":\"band1-reflexion\",\"score\":0.793},{\"id\":\"MQASO35V-115DA081\",\"score\":0.793},{\"id\":\"be3b17d6d5a4\",\"chapter\":\"glossar\",\"score\":0.788},{\"id\":\"MOHMET94-3799557A\",\"score\":0.785}]"
+        "werk_passages": "",
+        "{ \"id\"": "\"MOHMET94-3799557A\", \"score\": 0.785 }"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort arrangiert das Begriffsnetz zwar werkgetreu und sprachlich",
+      "ai_score_at": "2026-12-05T23:06:02.669Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MPBI57AL-76627781",
         "MPF4WM18-FF4843F1",
@@ -11864,8 +12043,13 @@
       "contextMeta": {
         "historyLength": "0",
         "streamed": "true",
-        "werk_passages": "[{\"id\":\"MOHLZBVK-2FBBAD2F\",\"score\":0.986},{\"id\":\"6df31ff988f7\",\"chapter\":\"teil5\",\"score\":0.964},{\"id\":\"80b2da4e0093\",\"chapter\":\"glossar\",\"score\":0.91},{\"id\":\"MQ683DMX-13D6C54F\",\"score\":0.908}]"
+        "werk_passages": "",
+        "{ \"id\"": "\"MQ683DMX-13D6C54F\", \"score\": 0.908 }"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort referiert das Begriffsnetz brav, entwickelt jedoch keinen",
+      "ai_score_at": "2026-12-05T23:06:06.717Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWS6DN7U-8C8768E3",
         "MTKI1YQW-CD0EEDF3",
@@ -11968,6 +12152,10 @@
         "chapterTitle": "Kapitel 4: Das Scheitern der Maschine",
         "chapterSource": "server"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort bleibt ein bloßes Referat mit generischen Handlungsempfehlungen;",
+      "ai_score_at": "2026-12-05T23:06:10.619Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWCAYLHK-2C8B7B73",
         "MX7BYC9K-0453074E",
@@ -12020,6 +12208,10 @@
         "chapterTitle": "Kapitel 1: Die Begegnung mit Enkidu",
         "chapterSource": "server"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort paraphrasiert den Mythos didaktisierend, statt einen eigenen",
+      "ai_score_at": "2026-12-05T23:06:14.686Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWCAQTX8-C55B2BC4",
         "MX06KXID-B1EB5C22",
@@ -12072,6 +12264,10 @@
         "chapterTitle": "Kapitel 1: Das „Man“ der Plattformen",
         "chapterSource": "server"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Kompetente Übersetzung ins Betriebliche, aber durch klassische",
+      "ai_score_at": "2026-12-05T23:06:19.872Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWCB44PD-B00E292F",
         "MWCBCP5M-8C02E420",
@@ -12131,15 +12327,20 @@
       "contextMeta": {
         "from": "resonanz",
         "to": "unverfuegbarkeit",
-        "shortest_path": "[\"resonanz\",\"zwischen\",\"unverfuegbarkeit\"]",
-        "surprising_path": "[\"resonanz\",\"moment\",\"unverfuegbarkeit\"]",
+        "shortest_path": "[ \"resonanz\", \"zwischen\", \"unverfuegbarkeit\" ]",
+        "surprising_path": "[ \"resonanz\", \"moment\", \"unverfuegbarkeit\" ]",
         "shortest_length": "3",
         "surprising_length": "3",
         "variant": "compare",
         "paths_identical": "false",
         "streamed": "true",
-        "werk_passages": "[{\"id\":\"MOQIAGXM-397A1F22\",\"score\":1.006},{\"id\":\"f33e5abcfb8d\",\"chapter\":\"teil7\",\"score\":0.879},{\"id\":\"MOHMIET1-6D429A85\",\"score\":0.859},{\"id\":\"9b6eafae21ce\",\"chapter\":\"band3-prolog\",\"score\":0.857}]"
+        "werk_passages": "",
+        "{ \"id\"": "\"9b6eafae21ce\", \"chapter\": \"band3-prolog\", \"score\": 0.857 }"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Die Ausführung paraphrasiert das Begriffsnetz brav und analytisch, verfällt",
+      "ai_score_at": "2026-12-05T23:06:25.271Z",
+      "ai_score_model": "gemini-2.5-pro",
       "nearDuplicates": [
         "MQARZJDV-82F077DD",
         "MPURYS56-11F5308C",
@@ -12310,6 +12511,10 @@
         "nodeA_label": "Andere",
         "nodeB_label": "LM-Spiegel"
       },
+      "ai_score": 2,
+      "ai_score_reason": "Trotz gelungener Begrifflichkeiten verletzen die explizite Dreiteilung und das",
+      "ai_score_at": "2026-12-05T22:56:24.490Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MUY7RXCI-C4CF7B92",
         "MASTER-66481FCB",
@@ -12339,6 +12544,10 @@
         "nodeA_label": "Echo",
         "nodeB_label": "Schweigen"
       },
+      "ai_score": 2,
+      "ai_score_reason": "Trotz gelungener Metaphorik im Auftakt zerstören die didaktische Aufzählung",
+      "ai_score_at": "2026-12-05T23:06:29.791Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MPF4WM18-FF4843F1",
         "MWZHKZA0-612499CC",
@@ -12368,6 +12577,10 @@
         "nodeA_label": "Echo-Kammer",
         "nodeB_label": "Transformatives Drittes"
       },
+      "ai_score": 1,
+      "ai_score_reason": "Die Antwort scheitert formal am Profil des Werks, da sie nach ordentlichem",
+      "ai_score_at": "2026-12-05T23:06:33.237Z",
+      "ai_score_model": "gemini-2.5-pro",
       "nearDuplicates": [
         "MWZHKZA3-841FB5DE"
       ],
@@ -12466,6 +12679,10 @@
         "nodeA_label": "Schweigen",
         "nodeB_label": "Stimme"
       },
+      "ai_score": 2,
+      "ai_score_reason": "Trotz gelungener Gedanken im Hauptteil disqualifizieren die schematischen",
+      "ai_score_at": "2026-12-05T23:06:37.472Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MUY7RXCI-D36BB4D6",
         "MWZHKZA6-A56A24E4",
