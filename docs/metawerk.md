@@ -58,6 +58,7 @@ pnpm metawerk review RST-… --status geprueft --actor markus [--notiz "…"]
 pnpm metawerk review BST-<slug>@v1 --status aufgenommen --actor markus
 pnpm metawerk validate [--base origin/main]                       # alle Schutzwälle, auch Unveränderlichkeit
 pnpm metawerk status                                              # Bestand, Prüf-Warteschlange, Spannungs-Abdeckung
+pnpm metawerk kandidaten [--spannung <id>] [--limit n|0=alle] [--md <datei>]  # Leserfragen als Impuls-Kandidaten
 pnpm metawerk pruefe-text <datei> --art resonanz --spannungen a,b # Formprüfung eines beliebigen Textes
 ```
 
@@ -73,6 +74,48 @@ Auf GitHub: Workflow **Metawerk** (`.github/workflows/metawerk.yml`,
 manuell). Er erzeugt einen Entwurf mit den Repo-Secrets, prüft ihn und legt
 einen **Draft-PR** an. Er schreibt nie nach `main`, veröffentlicht und merged
 nichts. Starten lässt er sich erst, wenn die Datei auf `main` liegt.
+
+## Woher die Impulse kommen
+
+Die Kette hängt am humanen Impuls, und der ist der Engpass: Stand 05.12.2026
+liegen 3 Impulse im Metawerk, während der Korpus **133 impuls-fähige
+Leserfragen** trägt — 104 davon in `raw`-Einträgen, die niemand angesehen hat.
+Die Rückbindung sieht sie nicht (`korpusDocs` filtert auf
+`approved`/`published`, Schutz vor Echo-Verstärkung, richtig so), und nichts
+sonst listet sie auf.
+
+`pnpm metawerk kandidaten` schließt diese Lücke — als Gegenstück zu
+`nextTension` am anderen Ende der Kette. Es liest nur und erzeugt nichts; je
+Zeile steht der fertige `impuls --aus-korpus`-Befehl.
+
+- **Nur Leserfragen.** Dieselben Endpoints wie `corpusHumanQuestion`
+  (`dialog`, `chapter`, `passage`), keine Master-Synthesen, keine
+  redaktionellen Anschlussfragen, keine verworfenen Einträge. Ein Impuls trägt
+  `herkunft: human-impuls`; eine maschinengeschriebene Zeile als Impuls
+  einzuspeisen wäre eine Falschzuschreibung, dieselbe Sorte Fehler, die
+  `servedBy` im Korpus verhindert. Der Status des Eintrags geht in die Ordnung
+  **nicht** ein: die Frage eines `raw`-Eintrags ist so menschlich wie jede
+  andere, er wird nur mitgeführt.
+- **Form.** 40–600 Zeichen, Fragezeichen, und der Satz, der es trägt, braucht
+  ein Fragewort. Abgewiesen werden nummerierte Listenpunkte („3. Diese Triade
+  erschließt …") und Prompts, die einen vorangehenden Text fortsetzen
+  („Für das Verständnis …", „Dabei …") — beides eingefügte Textblöcke, keine
+  Impulse. Die Längengrenze ist am Bestand gemessen (Median 168, p75 201,
+  p90 491 Zeichen).
+- **Ordnung.** Erst: berührt die Frage überhaupt eine Spannung, die noch keine
+  Bestimmung abdeckt. Dann **Fokus** — wenige Spannungen heißt zugespitzt.
+  Dann die Belegstärke in den offenen Spannungen, dann die ID, damit die Liste
+  zwischen Läufen stabil bleibt. Nicht nach der *Zahl* der Spannungen und nicht
+  nach Länge: im ersten Lauf (05.12.2026) stand ein langer, vager Textblock auf
+  Rang 1, weil er mehr Schlüsselwörter traf. Die Regression ist in
+  `scripts/__tests__/metawerkKandidaten.test.ts` festgenagelt.
+- **Grenze.** Die Zuordnung zur Spannung ist eine Wortliste über Frage-Text und
+  Begriffs-Anker des Eintrags. Sie findet, worüber jemand *mit den Wörtern des
+  Werks* gefragt hat — nicht, ob die Frage gut ist. Das Ergebnis ist eine
+  Leseliste zum Auswählen, kein Urteil.
+
+Die Rechnung liegt in `scripts/metawerk/lib/kandidaten.ts` (reine Logik, ohne
+IO), die Ausgabe in `cli.ts:cmdKandidaten`.
 
 ## Formate
 
