@@ -24,6 +24,12 @@ audit_trail:
     to_hash: ca270796a9923fc0
 context_meta:
   turnCount: 1
+ai_score: 3
+ai_score_reason: Die Antwort paraphrasiert bekannte Resonanzmotive atmosphärisch dicht, bleibt
+  im Kern jedoch eine bloße Behauptung ohne neuen, das Werk fortschreibenden
+  Gedanken.
+ai_score_at: 2026-12-05T23:04:29.525Z
+ai_score_model: gemini-2.5-pro
 ---
 
 ## Frage
