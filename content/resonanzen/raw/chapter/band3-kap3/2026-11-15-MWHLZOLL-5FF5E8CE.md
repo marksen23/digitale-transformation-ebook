@@ -6,9 +6,9 @@ endpoint: chapter
 model: gemini-2.5-flash
 anchor: chapter:band3-kap3
 nodeIds: []
-status: raw
+status: approved
 content_hash: 46937514fb7eff39
-echoes_of: [MPUFGY4Z-44206712]
+echoes_of: [ MPUFGY4Z-44206712 ]
 copyright: "© 2026 Markus Oehring. Alle Rechte vorbehalten."
 license: personal-use-only
 license_url: https://github.com/marksen23/digitale-transformation-ebook/blob/main/LICENSE
@@ -17,6 +17,11 @@ audit_trail:
     ts: 2026-11-15T09:05:06.633Z
     actor: system
     content_hash: 46937514fb7eff39
+  - event: status-changed
+    ts: 2026-12-05T22:22:27.608Z
+    actor: admin
+    from: raw
+    to: approved
 context_meta:
   chapterId: band3-kap3
   chapterTitle: "Kapitel 3: Das Hören im Rauschen"
