@@ -5,7 +5,7 @@ created_at: 2026-11-27T19:54:59.314Z
 endpoint: dialog
 model: gemini-2.5-flash
 anchor: dialog:stimme
-nodeIds: [stimme, klang, "öffnung"]
+nodeIds: [ stimme, klang, "öffnung" ]
 status: raw
 content_hash: 2ce6b2204ecd3fc9
 copyright: "© 2026 Markus Oehring. Alle Rechte vorbehalten."
@@ -21,7 +21,19 @@ context_meta:
   streamed: true
   thread: []
   had_user_answer: true
-  werk_passages: [{"id":"96cb37a6344f","score":1.054},{"id":"MASTER-63686170","score":0.846},{"id":"MQ5JM1HD-9047C82F","score":0.828},{"id":"MASTER-456B1D6E","score":0.821}]
+  werk_passages:
+    [
+      { "id": "96cb37a6344f", "score": 1.054 },
+      { "id": "MASTER-63686170", "score": 0.846 },
+      { "id": "MQ5JM1HD-9047C82F", "score": 0.828 },
+      { "id": "MASTER-456B1D6E", "score": 0.821 }
+    ]
+ai_score: 3
+ai_score_reason: Sprachlich nah am Werk, erschöpft sich der Text jedoch im bloßen Bestätigen
+  und Benennen, statt den Gedanken über die Vorlage hinaus wirklich
+  weiterzuentwickeln.
+ai_score_at: 2026-12-05T22:28:33.986Z
+ai_score_model: gemini-2.5-pro
 ---
 
 ## Frage
