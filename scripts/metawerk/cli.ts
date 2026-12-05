@@ -9,6 +9,7 @@
  *   pnpm metawerk review <RST-…|BST-slug@vN|IMP-…> --status geprueft|aufgenommen|verworfen|raw --actor <Name> [--notiz "…"]
  *   pnpm metawerk validate [--base origin/main]
  *   pnpm metawerk status
+ *   pnpm metawerk kandidaten [--spannung <id>] [--limit n|0=alle] [--md <datei>]
  *   pnpm metawerk pruefe-text <datei> [--art resonanz|bestimmung] [--spannungen a,b]
  *
  * Schreibt nie über bestehende Fassungen, veröffentlicht nichts. Alles
@@ -25,6 +26,7 @@ import {
 } from "./lib/schema.js";
 import { DIRS, MW, ROOT, ankerKontext, changeStatus, corpusHumanQuestion, loadKontext, loadRecords, writeNew } from "./lib/store.js";
 import { validateAll } from "./lib/validate.js";
+import { waehleKandidaten, type KandidatQuelle } from "./lib/kandidaten.js";
 import { assembleFortschreibung, assembleResonanz, guardBestimmung, guardResonanz, planFortschreibung, type Assembly } from "./lib/pipeline.js";
 
 // ─── Argumente ──────────────────────────────────────────────────────────────
@@ -254,6 +256,96 @@ function cmdStatus(): void {
   if (queue.length) console.log(`  Warten auf Prüfung: ${queue.join(", ")}`);
 }
 
+/**
+ * Leserfragen aus dem Korpus als Impuls-Kandidaten auflisten.
+ *
+ * Das Gegenstück zu `nextTension`: die Fortschreibung wählt selbst die am
+ * wenigsten abgedeckte Spannung, am Impuls-Ende fehlte diese Hilfe. Die
+ * Rückbindung sieht nur kuratierte Einträge (Schutz vor Echo-Verstärkung),
+ * deshalb bleiben die Fragen in `raw`-Einträgen sonst unsichtbar — obwohl ein
+ * Mensch sie gestellt hat und sie damit vollgültige Impulse wären.
+ *
+ * Reines Lesen: schreibt nichts in `content/`, erzeugt keine Impulse. Die
+ * Auswahl bleibt menschlich, der nächste Schritt steht je Zeile dabei.
+ */
+function cmdKandidaten(): void {
+  const spec = loadSpec(ROOT);
+  const recs = loadRecords();
+  const k = loadKontext();
+  const abdeckung = tensionCoverage(spec.spannungen, recs.bestimmungen.map(b => b.rec));
+  // `--limit 0` heißt ALLE. Ohne diese Unterscheidung fiele die 0 still auf den
+  // Default zurück, und wer alles sehen will, bekäme schweigend 25.
+  const limitArg = flag("limit");
+  const limit = limitArg === undefined ? 25 : Math.max(0, Number(limitArg) || 0);
+  const nurSpannung = flag("spannung");
+  if (nurSpannung && !spec.spannungen.spannungen.some(s => s.id === nurSpannung)) {
+    die(`Spannung „${nurSpannung}" unbekannt. Bekannt: ${spec.spannungen.spannungen.map(s => s.id).join(", ")}`);
+  }
+  const { kandidaten, stats } = waehleKandidaten(k.korpus as KandidatQuelle[], spec.spannungen, {
+    abdeckung,
+    vorhandeneImpulse: recs.impulse.map(i => i.rec.text),
+    ...(nurSpannung ? { nurSpannung } : {}),
+  });
+
+  console.log(`Impuls-Kandidaten (Leserfragen aus dem Korpus) — nur Lesen, nichts wird erzeugt`);
+  console.log(`  ${stats.quellen} Korpus-Einträge → ${stats.kandidaten} Kandidaten` + (nurSpannung ? ` (Spannung ${nurSpannung})` : ""));
+  const herkunft = Object.entries(stats.nachStatus).sort((a, b) => b[1] - a[1]).map(([s, n]) => `${s} ${n}`).join(" · ");
+  console.log(`  Herkunft: ${herkunft || "—"}`);
+  console.log(`  Ohne Spannungs-Treffer: ${stats.ohneSpannung}`);
+  console.log(`  Je Spannung (0 = keine Bestimmung bewegt sich dort):`);
+  for (const s of spec.spannungen.spannungen) {
+    const offen = (abdeckung.get(s.id) ?? 0) === 0;
+    console.log(`    ${String(stats.jeSpannung[s.id] ?? 0).padStart(3)} Fragen · Abdeckung ${abdeckung.get(s.id) ?? 0}${offen ? "  ← offen" : ""} · ${s.id}`);
+  }
+  if (recs.impulse.length) console.log(`  Bestehende Impulse übersprungen: ${stats.abgelehnt["schon-impuls"] ?? 0} von ${recs.impulse.length}`);
+
+  const zeigen = limit === 0 ? kandidaten : kandidaten.slice(0, limit);
+  console.log(`\n  Die ${zeigen.length} vordersten (von ${kandidaten.length}):\n`);
+  for (const c of zeigen) {
+    const sp = c.spannungen.length
+      ? c.spannungen.map(id => (c.offeneSpannungen.includes(id) ? `${id}←offen` : id)).join(", ")
+      : "keine";
+    console.log(`  ${String(c.rang).padStart(3)}. [${c.status}/${c.endpoint}] ${c.frage.replace(/\s+/g, " ").slice(0, 150)}`);
+    console.log(`       Spannung: ${sp}`);
+    console.log(`       pnpm metawerk impuls --aus-korpus ${c.entryId} --ausgewaehlt-von <Name>`);
+    console.log("");
+  }
+  console.log(`  Die Zuordnung ist eine Wortliste über Frage und Begriffs-Anker. Sie findet,`);
+  console.log(`  worüber jemand mit den Wörtern des Werks gefragt hat — nicht, ob die Frage gut ist.`);
+
+  const md = flag("md");
+  if (md) {
+    const lines = [
+      `# Impuls-Kandidaten`,
+      ``,
+      `${kandidaten.length} Leserfragen aus dem Korpus · Stand ${new Date().toLocaleString("de-DE")}`,
+      ``,
+      `Nur Leserfragen (\`dialog\`, \`chapter\`, \`passage\`, keine Master-Synthesen, keine`,
+      `redaktionellen Anschlussfragen) — ein Impuls trägt \`herkunft: human-impuls\`, also`,
+      `kommt hier nichts Maschinengeschriebenes vor. \`raw\` heißt nur, dass der Eintrag`,
+      `nie kuratiert wurde; die Frage ist so menschlich wie jede andere.`,
+      ``,
+      `Oben stehen Fragen zu Spannungen, die noch keine Bestimmung abdeckt.`,
+      ``,
+    ];
+    for (const c of kandidaten) {
+      lines.push(
+        `## ${c.rang}. ${c.endpoint} · ${c.status}`,
+        ``,
+        `> ${c.frage.replace(/\s+/g, " ")}`,
+        ``,
+        `- Spannung: ${c.spannungen.length ? c.spannungen.map(id => (c.offeneSpannungen.includes(id) ? `**${id}** (offen)` : id)).join(", ") : "keine"}`,
+        ...(c.spannungen.length ? [`- Belege: ${Object.entries(c.belege).map(([id, t]) => `${id}: ${t.join(", ")}`).join(" · ")}`] : []),
+        ...(c.nodeIds.length ? [`- Begriffe: ${c.nodeIds.join(", ")}`] : []),
+        `- \`pnpm metawerk impuls --aus-korpus ${c.entryId} --ausgewaehlt-von <Name>\``,
+        ``,
+      );
+    }
+    fs.writeFileSync(md, lines.join("\n"), "utf8");
+    console.log(`\n  Liste geschrieben: ${md}`);
+  }
+}
+
 function cmdPruefeText(): void {
   const spec = loadSpec(ROOT);
   const f = pos[0] ?? die("Datei fehlt");
@@ -280,6 +372,7 @@ async function main(): Promise<void> {
     case "review": return cmdReview();
     case "validate": { const r = runValidate(flag("base")); if (r.fehler) process.exit(1); return; }
     case "status": return cmdStatus();
+    case "kandidaten": return cmdKandidaten();
     case "pruefe-text": return cmdPruefeText();
     default:
       console.log(fs.readFileSync(new URL(import.meta.url), "utf8").split("*/")[0]);
