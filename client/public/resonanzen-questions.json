@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T22:47:11.465Z",
+  "generatedAt": "2026-12-05T22:56:29.834Z",
   "count": 514,
   "thresholds": {
     "ANSWER_SIM": 0.72
@@ -4138,14 +4138,7 @@
       "question": "Die Existenz beider Wege offenbart die Vielschichtigkeit des Begriffsnetzes und die tiefe Verwurzelung der „Resonanzvernunft“ in existenzialistischen und ethischen Dimensionen. Es zeigt, dass das transformative Dritte nicht nur eine logische Schlussfolgerung aus einer bestimmten Vernunftkonzeption ist, sondern auch eine existenzielle Notwendigkeit, die aus der Begegnung mit dem Anderen und der Konstitution des Selbst im Widerhall entsteht. Das Werk bietet somit keine eindimensionale Erklärung, sondern eine vielperspektivische Erkundung der relationalen Existenz und ihrer emergenten Potenziale. Wie verändert die Wahl des Pfades die ethische Implikation des Transformativen Dritten?",
       "endpoint": "path-analyse",
       "anchor": "path-analyse:existenz+transformatives-drittes",
-      "nodeIds": [
-        "andere",
-        "dasein",
-        "existenz",
-        "resonanzvernunft",
-        "selbst",
-        "transformatives-drittes"
-      ],
+      "nodeIds": [],
       "ts": "2026-11-20T16:45:41.126Z",
       "dupCount": 0,
       "answeredBy": [
@@ -4170,13 +4163,7 @@
       "question": "Wie können wir die subtilen Verschiebungen in der Gewichtung von \"dem Anderen\" und \"der Resonanzvernunft\" als treibende Kräfte der Transformation im digitalen Raum noch genauer entschlüsseln?",
       "endpoint": "path-analyse",
       "anchor": "path-analyse:raumfaltung+transformatives-drittes",
-      "nodeIds": [
-        "andere",
-        "lm-begegnung",
-        "raumfaltung",
-        "resonanzvernunft",
-        "transformatives-drittes"
-      ],
+      "nodeIds": [],
       "ts": "2026-11-20T16:45:19.100Z",
       "dupCount": 0,
       "answeredBy": [
@@ -4678,16 +4665,7 @@
       "question": "Die Existenz beider Wege offenbart die Komplexität und Vielschichtigkeit des Begriffsnetzes. Es ist nicht starr hierarchisch, sondern erlaubt resonante Querverbindungen und alternative Deutungsmöglichkeiten. Das Werk ist somit kein monolithisches Gedankengebäude, sondern ein Gewebe von Begriffen, die in unterschiedlichen Konstellationen neue Bedeutungen freisetzen können. Es zeigt, dass die philosophischen Konzepte nicht auf eine einzige, \"richtige\" Lesart festgelegt sind, sondern in ihrer Wechselwirkung eine dynamische Landschaft bilden, die sich immer wieder neu erschließen lässt. Wie viele solcher alternativen Routen mag das Begriffsnetz noch verbergen, die unser Verständnis der digitalen Existenz erweitern könnten?",
       "endpoint": "path-analyse",
       "anchor": "path-analyse:gelassenheit+transaufklaerung",
-      "nodeIds": [
-        "bewusstsein",
-        "erkenntnis",
-        "freiheit",
-        "gelassenheit",
-        "lm-verwandlung",
-        "resonanzvernunft",
-        "selbst",
-        "transaufklaerung"
-      ],
+      "nodeIds": [],
       "ts": "2026-11-16T09:03:57.509Z",
       "dupCount": 0,
       "answeredBy": [

@@ -1,8 +1,8 @@
 {
   "date": "2026-12-05",
-  "generatedAt": "2026-12-05T22:47:17.539Z",
-  "commit": "e1153770298fd3564ce7734295a493813662cb4d",
-  "triggeredBy": "e1153770298fd3564ce7734295a493813662cb4d",
+  "generatedAt": "2026-12-05T22:56:36.466Z",
+  "commit": "9bee862d1c5e42dfb780f9f3f9c30d2821ce936c",
+  "triggeredBy": "673dde6a23179207382ec69dd9f9e2135606fbd1",
   "filesChecked": 624,
   "aggregates": {
     "byEndpoint": {
@@ -42,6 +42,6 @@
     "redundantDuplicates": 3
   },
   "errors": 0,
-  "warnings": 123,
+  "warnings": 124,
   "recovery": false
 }

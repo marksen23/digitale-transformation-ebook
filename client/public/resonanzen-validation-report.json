@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-05T22:46:52.679Z",
+  "generatedAt": "2026-12-05T22:56:12.747Z",
   "filesChecked": 624,
   "errors": 0,
-  "warnings": 123,
+  "warnings": 124,
   "issues": [
     {
       "level": "warning",
@@ -723,6 +723,12 @@
       "file": "content/resonanzen/raw/graph-chat/2026-11-12-MWDSDR89-C66887AA.md",
       "rule": "content-hash-mismatch",
       "detail": "expected 3180f8e3e40a859f, computed d1cda78b4443a0d3 — Tampering oder nachträgliche Edit?"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/raw/graph-chat/2026-11-16-MWJ1CYQJ-00F93C04.md",
+      "rule": "content-hash-mismatch",
+      "detail": "expected .inf, computed 67488783e3172707 — Tampering oder nachträgliche Edit?"
     },
     {
       "level": "warning",
