@@ -5,10 +5,16 @@ created_at: 2026-11-11T16:10:00.258Z
 endpoint: path-analyse
 model: gemini-2.5-flash
 anchor: path-analyse:selbst+transaufklaerung
-nodeIds: [bewusstsein, erkenntnis, lm-spiegel, selbst, transaufklaerung]
+nodeIds: [ bewusstsein, erkenntnis, lm-spiegel, selbst, transaufklaerung ]
 status: raw
 content_hash: 8e4a213d3a340b8d
-echoes_of: [MPEV1D2J-55138734, MPUNXFU1-3B1F056A, MOOMECFT-66F43077, MOUKLLK4-C38517C1]
+echoes_of:
+  [
+    MPEV1D2J-55138734,
+    MPUNXFU1-3B1F056A,
+    MOOMECFT-66F43077,
+    MOUKLLK4-C38517C1
+  ]
 copyright: "© 2026 Markus Oehring. Alle Rechte vorbehalten."
 license: personal-use-only
 license_url: https://github.com/marksen23/digitale-transformation-ebook/blob/main/LICENSE
@@ -20,14 +26,26 @@ audit_trail:
 context_meta:
   from: transaufklaerung
   to: selbst
-  shortest_path: ["transaufklaerung","bewusstsein","selbst"]
-  surprising_path: ["transaufklaerung","erkenntnis","lm-spiegel","selbst"]
+  shortest_path: [ "transaufklaerung", "bewusstsein", "selbst" ]
+  surprising_path: [ "transaufklaerung", "erkenntnis", "lm-spiegel", "selbst" ]
   shortest_length: 3
   surprising_length: 4
   variant: compare
   paths_identical: false
   streamed: true
-  werk_passages: [{"id":"9bee0dd7f7cc","chapter":"teil5","score":0.894},{"id":"663aa2862093","chapter":"glossar","score":0.883},{"id":"MOQ5EOBY-82AD9EEE","score":0.875},{"id":"a329de22ef42","chapter":"band3-kap4","score":0.835}]
+  werk_passages:
+    [
+      { "id": "9bee0dd7f7cc", "chapter": "teil5", "score": 0.894 },
+      { "id": "663aa2862093", "chapter": "glossar", "score": 0.883 },
+      { "id": "MOQ5EOBY-82AD9EEE", "score": 0.875 },
+      { "id": "a329de22ef42", "chapter": "band3-kap4", "score": 0.835 }
+    ]
+ai_score: 3
+ai_score_reason: Trotz gelungener Begriffsverknüpfung verweilt der Text in bloßer Paraphrase
+  und lobender Werkbetrachtung, ohne einen originären, hergeleiteten Denkschritt
+  zu wagen.
+ai_score_at: 2026-12-05T22:54:47.804Z
+ai_score_model: gemini-2.5-pro
 ---
 
 ## Frage
