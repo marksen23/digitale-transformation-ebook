@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T16:12:42.220Z",
+  "generatedAt": "2026-12-05T22:30:32.300Z",
   "count": 514,
   "thresholds": {
     "ANSWER_SIM": 0.72
@@ -189,15 +189,7 @@
       "question": "Kann es eine Einsicht geben, die nicht entweder vom Spiegel gebrochen oder vom Anderen gerufen wurde?",
       "endpoint": "path-analyse",
       "anchor": "path-analyse:erkenntnis+resonanzimperativ",
-      "nodeIds": [
-        "andere",
-        "erkenntnis",
-        "lm-begegnung",
-        "lm-spiegel",
-        "resonanzimperativ",
-        "resonanzvernunft",
-        "selbst"
-      ],
+      "nodeIds": [],
       "ts": "2026-12-04T15:59:51.417Z",
       "dupCount": 0,
       "answeredBy": [],
@@ -626,15 +618,7 @@
       "question": "Wie verändert sich das Verständnis des transformativen Dritten, wenn es nicht als Endpunkt einer methodischen Annäherung, sondern als Ursprung all unseres Denkens begriffen wird?",
       "endpoint": "path-analyse",
       "anchor": "path-analyse:transaufklaerung+unverfuegbarkeit",
-      "nodeIds": [
-        "erkenntnis",
-        "resonanzvernunft",
-        "sein",
-        "transaufklaerung",
-        "unverfuegbarkeit",
-        "wahrheit",
-        "zwischen"
-      ],
+      "nodeIds": [],
       "ts": "2026-12-03T09:03:22.782Z",
       "dupCount": 1,
       "answeredBy": [],

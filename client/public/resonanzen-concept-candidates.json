@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T16:12:41.374Z",
+  "generatedAt": "2026-12-05T22:30:31.199Z",
   "thresholds": {
     "DISTINCT_MIN": 0.1,
     "EVIDENCE_MIN": 3,
@@ -123,41 +123,41 @@
       ]
     },
     {
-      "suggestedLabel": "würde",
+      "suggestedLabel": "begründet",
       "keywords": [
         {
-          "word": "würde",
-          "count": 2
-        },
-        {
-          "word": "artikuliert",
+          "word": "begründet",
           "count": 1
         },
         {
-          "word": "solche",
+          "word": "vorwort",
           "count": 1
         },
         {
-          "word": "welt",
+          "word": "entscheidung",
           "count": 1
         },
         {
-          "word": "kategorien",
+          "word": "philosophisch",
           "count": 1
         },
         {
-          "word": "lebewesen",
+          "word": "poetisch",
+          "count": 1
+        },
+        {
+          "word": "zugleich",
           "count": 1
         }
       ],
       "evidence": 3,
-      "distinctness": 0.249,
-      "nearestConcept": "resonanzimperativ",
-      "nearestSim": 0.751,
+      "distinctness": 0.255,
+      "nearestConcept": "resonanzvernunft",
+      "nearestSim": 0.745,
       "sampleEntryIds": [
-        "MQ5XJ3VO-378AA1AB",
-        "MQ5XH5A8-5FDB52C7",
-        "MON602G2-9C9A59E5"
+        "MWCB4J6T-9F0A7789",
+        "MWCALXF7-F6C5DA97",
+        "MOOK5A30-F596F31D"
       ]
     },
     {
@@ -279,6 +279,45 @@
       ]
     },
     {
+      "suggestedLabel": "triade",
+      "keywords": [
+        {
+          "word": "triade",
+          "count": 1
+        },
+        {
+          "word": "welt",
+          "count": 1
+        },
+        {
+          "word": "logos",
+          "count": 1
+        },
+        {
+          "word": "denken",
+          "count": 1
+        },
+        {
+          "word": "besser",
+          "count": 1
+        },
+        {
+          "word": "hätte",
+          "count": 1
+        }
+      ],
+      "evidence": 4,
+      "distinctness": 0.226,
+      "nearestConcept": "resonanzvernunft",
+      "nearestSim": 0.774,
+      "sampleEntryIds": [
+        "MPVCLR8S-F523777E",
+        "MOJVF4PL-7474909F",
+        "MOHC8GKH-8E301C89",
+        "MOHAI60S-B7B04552"
+      ]
+    },
+    {
       "suggestedLabel": "neue",
       "keywords": [
         {
@@ -358,46 +397,6 @@
       ]
     },
     {
-      "suggestedLabel": "hello",
-      "keywords": [
-        {
-          "word": "hello",
-          "count": 1
-        },
-        {
-          "word": "triade",
-          "count": 1
-        },
-        {
-          "word": "welt",
-          "count": 1
-        },
-        {
-          "word": "logos",
-          "count": 1
-        },
-        {
-          "word": "denken",
-          "count": 1
-        },
-        {
-          "word": "besser",
-          "count": 1
-        }
-      ],
-      "evidence": 5,
-      "distinctness": 0.21,
-      "nearestConcept": "resonanzvernunft",
-      "nearestSim": 0.79,
-      "sampleEntryIds": [
-        "MPVCLR8S-F523777E",
-        "MOOK5A30-F596F31D",
-        "MOJVF4PL-7474909F",
-        "MOHC8GKH-8E301C89",
-        "MOHAI60S-B7B04552"
-      ]
-    },
-    {
       "suggestedLabel": "pfad",
       "keywords": [
         {
@@ -425,7 +424,7 @@
           "count": 13
         }
       ],
-      "evidence": 41,
+      "evidence": 42,
       "distinctness": 0.197,
       "nearestConcept": "resonanzvernunft",
       "nearestSim": 0.803,
@@ -433,44 +432,44 @@
         "MASTER-B83180DB",
         "MASTER-4C9C8B25",
         "MASTER-EE31D20B",
-        "MASTER-31CE5C0B",
-        "MUZTGAEK-432FB6BC"
+        "MWG6FYD2-E6D90142",
+        "MASTER-31CE5C0B"
       ]
     },
     {
-      "suggestedLabel": "einsicht",
+      "suggestedLabel": "spannungsfeld",
       "keywords": [
-        {
-          "word": "einsicht",
-          "count": 3
-        },
-        {
-          "word": "verwandlung",
-          "count": 3
-        },
         {
           "word": "spannungsfeld",
           "count": 2
         },
         {
-          "word": "lässt",
+          "word": "einsicht",
+          "count": 2
+        },
+        {
+          "word": "verwandlung",
+          "count": 2
+        },
+        {
+          "word": "analyse",
           "count": 1
         },
         {
-          "word": "erschrecken",
+          "word": "aufklärung",
           "count": 1
         },
         {
-          "word": "konstitutiver",
+          "word": "endet",
           "count": 1
         }
       ],
       "evidence": 3,
-      "distinctness": 0.193,
-      "nearestConcept": "erkenntnis",
-      "nearestSim": 0.807,
+      "distinctness": 0.186,
+      "nearestConcept": "lm-verwandlung",
+      "nearestSim": 0.814,
       "sampleEntryIds": [
-        "MQ5WV5PP-6209C749",
+        "MWCBB8F1-DC8DD694",
         "MQ5WUD1G-0976C016",
         "MOIXN7OL-B18642AC"
       ]
@@ -554,44 +553,6 @@
       ]
     },
     {
-      "suggestedLabel": "beherrschen",
-      "keywords": [
-        {
-          "word": "beherrschen",
-          "count": 2
-        },
-        {
-          "word": "dinge",
-          "count": 2
-        },
-        {
-          "word": "lassen",
-          "count": 2
-        },
-        {
-          "word": "synthese",
-          "count": 1
-        },
-        {
-          "word": "varianten",
-          "count": 1
-        },
-        {
-          "word": "dialog",
-          "count": 1
-        }
-      ],
-      "evidence": 3,
-      "distinctness": 0.168,
-      "nearestConcept": "gelassenheit",
-      "nearestSim": 0.832,
-      "sampleEntryIds": [
-        "MASTER-83EFBD4F",
-        "MPUFP1VW-298D0A73",
-        "MPUFM0YN-83C71BAB"
-      ]
-    },
-    {
       "suggestedLabel": "wirklichkeit",
       "keywords": [
         {
@@ -629,13 +590,52 @@
         "MOPHXJNW-020BA7D3",
         "MOHCY4TX-251DD6A7"
       ]
+    },
+    {
+      "suggestedLabel": "gelassenheit",
+      "keywords": [
+        {
+          "word": "gelassenheit",
+          "count": 2
+        },
+        {
+          "word": "beherrschen",
+          "count": 2
+        },
+        {
+          "word": "dinge",
+          "count": 2
+        },
+        {
+          "word": "lassen",
+          "count": 2
+        },
+        {
+          "word": "synthese",
+          "count": 1
+        },
+        {
+          "word": "varianten",
+          "count": 1
+        }
+      ],
+      "evidence": 4,
+      "distinctness": 0.158,
+      "nearestConcept": "gelassenheit",
+      "nearestSim": 0.842,
+      "sampleEntryIds": [
+        "MASTER-83EFBD4F",
+        "MWHLZOLL-5FF5E8CE",
+        "MPUFP1VW-298D0A73",
+        "MPUFM0YN-83C71BAB"
+      ]
     }
   ],
   "stats": {
-    "curated": 243,
-    "uncovered": 243,
+    "curated": 253,
+    "uncovered": 253,
     "candidatesCount": 16,
     "concepts": 50,
-    "maxEvidence": 41
+    "maxEvidence": 42
   }
 }

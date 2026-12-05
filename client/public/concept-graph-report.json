@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-11-17T18:49:59.496Z",
+  "generatedAt": "2026-12-05T22:30:18.335Z",
   "status": "ok",
   "totals": {
     "nodes": 50,
-    "edges": 138,
+    "edges": 139,
     "components": 1,
     "isolatedNodes": 0,
     "reachableFromMain": 50,
@@ -19,6 +19,6 @@
     "staticNodes": 50,
     "dynamicNodes": 0,
     "staticEdges": 132,
-    "promotedEdges": 6
+    "promotedEdges": 7
   }
 }
