@@ -6,7 +6,7 @@ endpoint: analyse
 model: gemini-2.5-flash
 anchor: analyse:resonanzvernunft+vernunft
 nodeIds: [ resonanzvernunft, vernunft ]
-status: raw
+status: approved
 content_hash: 48720835a0c7d01b
 echoes_of:
   [
@@ -24,6 +24,11 @@ audit_trail:
     ts: 2026-09-02T19:39:06.153Z
     actor: system
     content_hash: 48720835a0c7d01b
+  - event: status-changed
+    ts: 2026-12-05T22:22:39.298Z
+    actor: admin
+    from: raw
+    to: approved
 context_meta:
   cluster_size: 2
   node_labels: [ "Resonanzvernunft", "Vernunft" ]
@@ -36,9 +41,9 @@ context_meta:
       { "id": "80b2da4e0093", "chapter": "glossar", "score": 0.843 }
     ]
 ai_score: 3
-ai_score_reason: Die Gegenüberstellung ist brillant, bleibt aber im Kern ein hochkompetentes
-  Referat, das die Begriffe klärt, statt einen eigenen denkerischen Schritt zu
-  vollziehen.
+ai_score_reason: Die Gegenüberstellung ist brillant, bleibt aber im Kern ein
+  hochkompetentes Referat, das die Begriffe klärt, statt einen eigenen
+  denkerischen Schritt zu vollziehen.
 ai_score_at: 2026-10-07T15:05:55.369Z
 ai_score_model: gemini-2.5-pro
 ---
