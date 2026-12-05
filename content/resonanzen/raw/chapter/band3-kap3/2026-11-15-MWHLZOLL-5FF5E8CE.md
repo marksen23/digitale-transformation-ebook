@@ -6,7 +6,7 @@ endpoint: chapter
 model: gemini-2.5-flash
 anchor: chapter:band3-kap3
 nodeIds: []
-status: approved
+status: published
 content_hash: 46937514fb7eff39
 echoes_of: [ MPUFGY4Z-44206712 ]
 copyright: "© 2026 Markus Oehring. Alle Rechte vorbehalten."
@@ -22,6 +22,11 @@ audit_trail:
     actor: admin
     from: raw
     to: approved
+  - event: status-changed
+    ts: 2026-12-05T22:40:46.490Z
+    actor: admin
+    from: approved
+    to: published
 context_meta:
   chapterId: band3-kap3
   chapterTitle: "Kapitel 3: Das Hören im Rauschen"
