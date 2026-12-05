@@ -20,6 +20,12 @@ context_meta:
   origin: editorial
   nodeA_label: Echo-Kammer
   nodeB_label: Unverfügbarkeit
+ai_score: 1
+ai_score_reason: Durch Aufzählungszeichen, nummerierte Ratgeber-Übungen und formale
+  Verweislisten verletzt der Text fundamental die werktypische Prosakomposition
+  und zerstört den philosophischen Duktus.
+ai_score_at: 2026-12-05T22:27:47.378Z
+ai_score_model: gemini-2.5-pro
 ---
 
 ## Frage
