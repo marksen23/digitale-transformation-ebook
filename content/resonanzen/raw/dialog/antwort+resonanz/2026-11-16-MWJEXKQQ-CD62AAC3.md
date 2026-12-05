@@ -5,7 +5,7 @@ created_at: 2026-11-16T15:23:03.363Z
 endpoint: dialog
 model: gemini-2.5-flash
 anchor: dialog:antwort+resonanz
-nodeIds: [antwort, resonanz]
+nodeIds: [ antwort, resonanz ]
 status: raw
 content_hash: d9b0d73ac119dabd
 copyright: "© 2026 Markus Oehring. Alle Rechte vorbehalten."
@@ -21,7 +21,19 @@ context_meta:
   streamed: true
   thread: []
   had_user_answer: false
-  werk_passages: [{"id":"731009c0dbac","score":0.926},{"id":"17684a838ff1","score":0.839},{"id":"MQ683DMX-13D6C54F","score":0.832},{"id":"MQ5JM1HD-9047C82F","score":0.818}]
+  werk_passages:
+    [
+      { "id": "731009c0dbac", "score": 0.926 },
+      { "id": "17684a838ff1", "score": 0.839 },
+      { "id": "MQ683DMX-13D6C54F", "score": 0.832 },
+      { "id": "MQ5JM1HD-9047C82F", "score": 0.818 }
+    ]
+ai_score: 3
+ai_score_reason: Die Antwort bleibt trotz passendem Vokabular eine bloße Paraphrase bekannter
+  Motive ohne eigenständigen, tragfähigen Gedankenschritt jenseits gängiger
+  Netzwerkmetaphorik.
+ai_score_at: 2026-12-05T22:52:08.059Z
+ai_score_model: gemini-2.5-pro
 ---
 
 ## Frage
