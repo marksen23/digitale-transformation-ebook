@@ -1,0 +1,186 @@
+{
+  "ts": "2026-12-05T11:31:00.729Z",
+  "schema_version": 1,
+  "total_files": 624,
+  "corpus_hash": "sha256:9ef289898df530b8",
+  "counts_by_endpoint": {
+    "analyse": 167,
+    "chapter": 70,
+    "dialog": 138,
+    "path-analyse": 84,
+    "enkidu": 73,
+    "graph-chat": 61,
+    "passage": 22,
+    "translate": 9
+  },
+  "status_distribution": {
+    "published": 193,
+    "raw": 349,
+    "rejected": 28,
+    "approved": 54
+  },
+  "top_anchors": [
+    {
+      "key": "enkidu",
+      "count": 73
+    },
+    {
+      "key": "graph",
+      "count": 61
+    },
+    {
+      "key": "dialog:erkenntnis+lm-verwandlung",
+      "count": 20
+    },
+    {
+      "key": "dialog:echo-kammer+unverfuegbarkeit",
+      "count": 13
+    },
+    {
+      "key": "chapter:band3-kap3",
+      "count": 8
+    },
+    {
+      "key": "dialog:klang+resonanzvernunft",
+      "count": 8
+    },
+    {
+      "key": "dialog:raum+erkenntnis+sprache",
+      "count": 8
+    },
+    {
+      "key": "chapter:band3-kap4",
+      "count": 6
+    },
+    {
+      "key": "chapter:teil7",
+      "count": 6
+    },
+    {
+      "key": "dialog:antwort+resonanz",
+      "count": 6
+    },
+    {
+      "key": "dialog:weiterdenken",
+      "count": 6
+    },
+    {
+      "key": "chapter:teil6",
+      "count": 5
+    },
+    {
+      "key": "dialog:licht+schatten",
+      "count": 5
+    },
+    {
+      "key": "analyse:echo-kammer+unverfuegbarkeit",
+      "count": 4
+    },
+    {
+      "key": "chapter:band3-kap5",
+      "count": 4
+    },
+    {
+      "key": "chapter:teil4",
+      "count": 4
+    },
+    {
+      "key": "dialog:freier",
+      "count": 4
+    },
+    {
+      "key": "dialog:moeglichkeit+schatten+raumfaltung",
+      "count": 4
+    },
+    {
+      "key": "analyse:antwort+resonanz",
+      "count": 3
+    },
+    {
+      "key": "analyse:dazwischenintelligenz+schweigen",
+      "count": 3
+    }
+  ],
+  "top_tags": [
+    {
+      "key": "erkenntnis",
+      "count": 51
+    },
+    {
+      "key": "resonanzvernunft",
+      "count": 45
+    },
+    {
+      "key": "unverfuegbarkeit",
+      "count": 43
+    },
+    {
+      "key": "lm-verwandlung",
+      "count": 42
+    },
+    {
+      "key": "resonanz",
+      "count": 33
+    },
+    {
+      "key": "echo-kammer",
+      "count": 27
+    },
+    {
+      "key": "zwischen",
+      "count": 26
+    },
+    {
+      "key": "schweigen",
+      "count": 25
+    },
+    {
+      "key": "selbst",
+      "count": 25
+    },
+    {
+      "key": "antwort",
+      "count": 24
+    },
+    {
+      "key": "lm-spiegel",
+      "count": 22
+    },
+    {
+      "key": "sprache",
+      "count": 22
+    },
+    {
+      "key": "werden",
+      "count": 21
+    },
+    {
+      "key": "klang",
+      "count": 21
+    },
+    {
+      "key": "freiheit",
+      "count": 21
+    },
+    {
+      "key": "dasein",
+      "count": 21
+    },
+    {
+      "key": "schatten",
+      "count": 20
+    },
+    {
+      "key": "moeglichkeit",
+      "count": 19
+    },
+    {
+      "key": "spannung",
+      "count": 19
+    },
+    {
+      "key": "lm-scheitern",
+      "count": 18
+    }
+  ]
+}
