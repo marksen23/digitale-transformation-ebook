@@ -6,7 +6,7 @@ endpoint: analyse
 model: gemini-2.5-flash
 anchor: analyse:resonanzvernunft+vernunft
 nodeIds: [ resonanzvernunft, vernunft ]
-status: approved
+status: published
 content_hash: 48720835a0c7d01b
 echoes_of:
   [
@@ -29,6 +29,11 @@ audit_trail:
     actor: admin
     from: raw
     to: approved
+  - event: status-changed
+    ts: 2026-12-05T22:40:52.375Z
+    actor: admin
+    from: approved
+    to: published
 context_meta:
   cluster_size: 2
   node_labels: [ "Resonanzvernunft", "Vernunft" ]
