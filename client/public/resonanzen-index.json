@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T22:30:31.116Z",
+  "generatedAt": "2026-12-05T22:32:11.574Z",
   "count": 615,
   "entries": [
     {
@@ -3295,6 +3295,10 @@
         "nodeA_label": "Echo-Kammer",
         "nodeB_label": "Transformatives Drittes"
       },
+      "ai_score": 1,
+      "ai_score_reason": "Trotz gelungener erster Absätze zerstört der massive Ausbruch in Bullets,",
+      "ai_score_at": "2026-12-05T22:27:40.304Z",
+      "ai_score_model": "gemini-2.5-pro",
       "nearDuplicates": [
         "MW566TOA-BC003CB2"
       ],
@@ -4912,8 +4916,13 @@
         "streamed": "true",
         "thread": "[]",
         "had_user_answer": "false",
-        "werk_passages": "[{\"id\":\"9cd6b90ea2b1\",\"score\":1.067},{\"id\":\"MASTER-456B1D6E\",\"score\":0.915},{\"id\":\"MQ5JL9TM-83E39C42\",\"score\":0.85},{\"id\":\"17684a838ff1\",\"score\":0.841}]"
+        "werk_passages": "",
+        "{ \"id\"": "\"17684a838ff1\", \"score\": 0.841 }"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Sprachlich zwar nah am Duktus des Werks, bleibt die Argumentation jedoch rein",
+      "ai_score_at": "2026-12-05T22:29:58.987Z",
+      "ai_score_model": "gemini-2.5-pro",
       "nearDuplicates": [
         "MWS6F9I8-00524756"
       ],
@@ -5399,6 +5408,10 @@
         "nodeA_label": "Denken",
         "nodeB_label": "LM-Grenze"
       },
+      "ai_score": 1,
+      "ai_score_reason": "Durch Bulletpoints, nummerierte Merkmallisten und schematische Querverweise",
+      "ai_score_at": "2026-12-05T22:30:25.823Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWCB1COA-DE68B5C9",
         "MWCAYXUQ-F0F3D68C",
@@ -5750,6 +5763,10 @@
         "nodeA_label": "Antwort",
         "nodeB_label": "Resonanz"
       },
+      "ai_score": 2,
+      "ai_score_reason": "Trotz starker Eröffnung zerstört der schulbuchartige Wechsel in Listen und",
+      "ai_score_at": "2026-12-05T22:30:29.577Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWCASQWB-784A4D0A",
         "MUY7RXCI-C4CF7B92",
@@ -5808,6 +5825,10 @@
         "nodeA_label": "Sein",
         "nodeB_label": "Unverfügbarkeit"
       },
+      "ai_score": 1,
+      "ai_score_reason": "Durch die Verwendung von Listen, Gliederungspunkten und Registern wird das",
+      "ai_score_at": "2026-12-05T22:30:33.451Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWCBBQKL-81492C6E",
         "MWCB7L4B-A3A5FE6F",
@@ -5837,6 +5858,10 @@
         "nodeA_label": "Grenze",
         "nodeB_label": "Moment"
       },
+      "ai_score": 2,
+      "ai_score_reason": "Statt philosophischer Wesensbestimmung liefert der Entwurf pragmatische",
+      "ai_score_at": "2026-12-05T22:30:37.324Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MW566TO7-1538114F",
         "MWP942Q7-3E1CE3F8",
@@ -5866,6 +5891,10 @@
         "nodeA_label": "Freiheit",
         "nodeB_label": "Transaufklärung"
       },
+      "ai_score": 1,
+      "ai_score_reason": "Durch die strukturelle Zerlegung in Gliederungen und Prüfstein-Kataloge",
+      "ai_score_at": "2026-12-05T22:30:40.350Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWCBB8F1-DC8DD694",
         "MWPA16O4-913B0D8F",
@@ -5924,6 +5953,10 @@
         "nodeA_label": "Dazwischenintelligenz",
         "nodeB_label": "Weltfaltung"
       },
+      "ai_score": 2,
+      "ai_score_reason": "Die treffenden Beobachtungen des Beginns werden durch schematische",
+      "ai_score_at": "2026-12-05T22:30:43.726Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWPA16O1-CC6EA6AD",
         "MASTER-6469616C",
@@ -5953,8 +5986,13 @@
         "streamed": "true",
         "thread": "[]",
         "had_user_answer": "true",
-        "werk_passages": "[{\"id\":\"MUY7RXCI-E899056E\",\"score\":0.858},{\"id\":\"43685f10e01c\",\"score\":0.851},{\"id\":\"MQ66ZWYC-52DE2DF2\",\"score\":0.851},{\"id\":\"86b2f47dc131\",\"score\":0.779}]"
+        "werk_passages": "",
+        "{ \"id\"": "\"86b2f47dc131\", \"score\": 0.779 }"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Sprachlich nah am Werkduktus, erschöpft sich der Text jedoch im bloßen",
+      "ai_score_at": "2026-12-05T22:30:47.789Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWP942PY-5EF7032A",
         "MWP82NI3-4EAF5580",
@@ -6143,8 +6181,13 @@
       "contextMeta": {
         "historyLength": "0",
         "streamed": "true",
-        "werk_passages": "[{\"id\":\"MOQIAGXM-397A1F22\",\"score\":1.006},{\"id\":\"600959aa843b\",\"chapter\":\"teil5\",\"score\":0.972},{\"id\":\"9b6eafae21ce\",\"chapter\":\"band3-prolog\",\"score\":0.961},{\"id\":\"MOUBETTU-F31C5206\",\"score\":0.884}]"
+        "werk_passages": "",
+        "{ \"id\"": "\"MOUBETTU-F31C5206\", \"score\": 0.884 }"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort paraphrasiert das Werk solide, verharrt jedoch in reiner",
+      "ai_score_at": "2026-12-05T22:30:52.624Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MOQIAGXM-397A1F22",
         "MWP835N6-909E6986",
