@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T23:07:58.794Z",
+  "generatedAt": "2026-12-05T23:09:33.336Z",
   "thresholds": {
     "DISTINCT_MIN": 0.1,
     "EVIDENCE_MIN": 3,
@@ -7,6 +7,44 @@
     "MAX_FRACTION": 0.2
   },
   "candidates": [
+    {
+      "suggestedLabel": "urteil",
+      "keywords": [
+        {
+          "word": "urteil",
+          "count": 2
+        },
+        {
+          "word": "weder",
+          "count": 2
+        },
+        {
+          "word": "urteilskraft",
+          "count": 2
+        },
+        {
+          "word": "beschrieben",
+          "count": 1
+        },
+        {
+          "word": "erfahrung",
+          "count": 1
+        },
+        {
+          "word": "intuition",
+          "count": 1
+        }
+      ],
+      "evidence": 3,
+      "distinctness": 0.298,
+      "nearestConcept": "vernunft",
+      "nearestSim": 0.702,
+      "sampleEntryIds": [
+        "MWP942Q4-D22CF61C",
+        "MWCB1COA-DE68B5C9",
+        "MWCAYXUQ-F0F3D68C"
+      ]
+    },
     {
       "suggestedLabel": "soll",
       "keywords": [
@@ -44,6 +82,45 @@
         "MPUTC3HP-C68436E5",
         "MPUT5G5K-075966B7",
         "MPUT47UR-103C16A3"
+      ]
+    },
+    {
+      "suggestedLabel": "erkenntnis",
+      "keywords": [
+        {
+          "word": "erkenntnis",
+          "count": 4
+        },
+        {
+          "word": "andere",
+          "count": 4
+        },
+        {
+          "word": "entsteht",
+          "count": 2
+        },
+        {
+          "word": "grenze",
+          "count": 2
+        },
+        {
+          "word": "delegiert",
+          "count": 2
+        },
+        {
+          "word": "können",
+          "count": 2
+        }
+      ],
+      "evidence": 4,
+      "distinctness": 0.269,
+      "nearestConcept": "dazwischenintelligenz",
+      "nearestSim": 0.731,
+      "sampleEntryIds": [
+        "MTDCKR2Q-05DCEB69",
+        "MPUTYL5L-4C0B344F",
+        "MPUTT58G-25E5A1AC",
+        "MPUTKZI1-F10F9444"
       ]
     },
     {
@@ -199,6 +276,46 @@
       ]
     },
     {
+      "suggestedLabel": "gilgamesch",
+      "keywords": [
+        {
+          "word": "gilgamesch",
+          "count": 3
+        },
+        {
+          "word": "enkidu",
+          "count": 3
+        },
+        {
+          "word": "begegnung",
+          "count": 2
+        },
+        {
+          "word": "beiden",
+          "count": 2
+        },
+        {
+          "word": "könnte",
+          "count": 2
+        },
+        {
+          "word": "über",
+          "count": 2
+        }
+      ],
+      "evidence": 7,
+      "distinctness": 0.25,
+      "nearestConcept": "lm-begegnung",
+      "nearestSim": 0.75,
+      "sampleEntryIds": [
+        "MX06KXID-B1EB5C22",
+        "MWG6EXJ2-158BEB76",
+        "MWCAVIKZ-02025CD4",
+        "MWCAQTX8-C55B2BC4",
+        "MPUSXGC6-CD078CEA"
+      ]
+    },
+    {
       "suggestedLabel": "definieren",
       "keywords": [
         {
@@ -234,46 +351,6 @@
         "MQ5XCH3V-67EF85C8",
         "MQ5X6P2M-52F9B16D",
         "MOHAI60S-B7B04552"
-      ]
-    },
-    {
-      "suggestedLabel": "erkenntnis",
-      "keywords": [
-        {
-          "word": "erkenntnis",
-          "count": 4
-        },
-        {
-          "word": "andere",
-          "count": 4
-        },
-        {
-          "word": "grenze",
-          "count": 3
-        },
-        {
-          "word": "entsteht",
-          "count": 2
-        },
-        {
-          "word": "delegiert",
-          "count": 2
-        },
-        {
-          "word": "wäre",
-          "count": 2
-        }
-      ],
-      "evidence": 5,
-      "distinctness": 0.244,
-      "nearestConcept": "dazwischenintelligenz",
-      "nearestSim": 0.756,
-      "sampleEntryIds": [
-        "MTDCKR2Q-05DCEB69",
-        "MPUTYL5L-4C0B344F",
-        "MPUTT58G-25E5A1AC",
-        "MPUTKZI1-F10F9444",
-        "MPUSXGC6-CD078CEA"
       ]
     },
     {
@@ -437,39 +514,39 @@
       "keywords": [
         {
           "word": "pfad",
-          "count": 26
+          "count": 29
         },
         {
           "word": "resonanzvernunft",
-          "count": 21
+          "count": 23
         },
         {
           "word": "vergleich",
-          "count": 19
+          "count": 20
         },
         {
           "word": "verwandlung",
           "count": 15
         },
         {
-          "word": "vernunft",
+          "word": "resonanz",
           "count": 14
         },
         {
-          "word": "resonanz",
-          "count": 13
+          "word": "wahrheit",
+          "count": 14
         }
       ],
-      "evidence": 44,
-      "distinctness": 0.196,
+      "evidence": 49,
+      "distinctness": 0.189,
       "nearestConcept": "resonanzvernunft",
-      "nearestSim": 0.804,
+      "nearestSim": 0.811,
       "sampleEntryIds": [
         "MASTER-B83180DB",
         "MASTER-4C9C8B25",
         "MASTER-EE31D20B",
-        "MWG6FYD2-E6D90142",
-        "MWCAXJFR-BBBF2760"
+        "MWZEJQG6-E45FC6E3",
+        "MWS6DN7U-8C8768E3"
       ]
     },
     {
@@ -708,10 +785,10 @@
     }
   ],
   "stats": {
-    "curated": 263,
-    "uncovered": 263,
-    "candidatesCount": 18,
+    "curated": 279,
+    "uncovered": 279,
+    "candidatesCount": 20,
     "concepts": 50,
-    "maxEvidence": 44
+    "maxEvidence": 49
   }
 }
