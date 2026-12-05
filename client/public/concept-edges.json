@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-01T06:11:51.910Z",
+  "generatedAt": "2026-12-05T22:28:18.452Z",
   "edges": [
     {
       "source": "stimme",
@@ -41,6 +41,13 @@
       "target": "unverfuegbarkeit",
       "evidence": 2,
       "createdAt": "2026-11-01T06:11:51.910Z",
+      "actor": "admin"
+    },
+    {
+      "source": "antwort",
+      "target": "resonanz",
+      "evidence": 10,
+      "createdAt": "2026-12-05T22:28:18.452Z",
       "actor": "admin"
     }
   ]
