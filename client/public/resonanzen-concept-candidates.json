@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T23:18:00.530Z",
+  "generatedAt": "2026-12-06T00:30:25.159Z",
   "thresholds": {
     "DISTINCT_MIN": 0.1,
     "EVIDENCE_MIN": 3,
@@ -150,16 +150,16 @@
           "count": 2
         }
       ],
-      "evidence": 6,
-      "distinctness": 0.264,
+      "evidence": 7,
+      "distinctness": 0.263,
       "nearestConcept": "dazwischenintelligenz",
-      "nearestSim": 0.736,
+      "nearestSim": 0.737,
       "sampleEntryIds": [
         "MX7BYC9K-0453074E",
         "MX06KXID-B1EB5C22",
         "MWG6EXJ2-158BEB76",
         "MWCAQTX8-C55B2BC4",
-        "MPMTT6GB-1AF44EE4"
+        "MWCAN1TI-4CF2326D"
       ]
     },
     {
@@ -198,44 +198,6 @@
         "MQ5X56G4-537343C8",
         "MQ5X3C75-D543C13F",
         "MQ5X1ZYV-9D7A29CC"
-      ]
-    },
-    {
-      "suggestedLabel": "können",
-      "keywords": [
-        {
-          "word": "können",
-          "count": 2
-        },
-        {
-          "word": "bloßen",
-          "count": 2
-        },
-        {
-          "word": "logos",
-          "count": 2
-        },
-        {
-          "word": "digitale",
-          "count": 1
-        },
-        {
-          "word": "orte",
-          "count": 1
-        },
-        {
-          "word": "schaffen",
-          "count": 1
-        }
-      ],
-      "evidence": 3,
-      "distinctness": 0.259,
-      "nearestConcept": "resonanzvernunft",
-      "nearestSim": 0.741,
-      "sampleEntryIds": [
-        "MV9NMWL2-5669B857",
-        "MTNB77VP-6A85F255",
-        "MTNB6SUG-2922AE66"
       ]
     },
     {
@@ -313,44 +275,6 @@
         "MQ5XH5A8-5FDB52C7",
         "MQ5XFLFO-F0DBB89E",
         "MQ5XE42V-D185B8D7"
-      ]
-    },
-    {
-      "suggestedLabel": "besser",
-      "keywords": [
-        {
-          "word": "besser",
-          "count": 1
-        },
-        {
-          "word": "hätte",
-          "count": 1
-        },
-        {
-          "word": "wirklich",
-          "count": 1
-        },
-        {
-          "word": "ausdrücken",
-          "count": 1
-        },
-        {
-          "word": "können",
-          "count": 1
-        },
-        {
-          "word": "super",
-          "count": 1
-        }
-      ],
-      "evidence": 3,
-      "distinctness": 0.248,
-      "nearestConcept": "zeit",
-      "nearestSim": 0.752,
-      "sampleEntryIds": [
-        "MOHC8GKH-8E301C89",
-        "MOHC5VWC-1EB0E6AA",
-        "MOHAN4AO-7A201C56"
       ]
     },
     {
@@ -434,6 +358,46 @@
       ]
     },
     {
+      "suggestedLabel": "digitalen",
+      "keywords": [
+        {
+          "word": "digitalen",
+          "count": 8
+        },
+        {
+          "word": "existenz",
+          "count": 5
+        },
+        {
+          "word": "digitale",
+          "count": 4
+        },
+        {
+          "word": "mensch",
+          "count": 4
+        },
+        {
+          "word": "maschine",
+          "count": 4
+        },
+        {
+          "word": "resonanz",
+          "count": 4
+        }
+      ],
+      "evidence": 14,
+      "distinctness": 0.212,
+      "nearestConcept": "resonanzvernunft",
+      "nearestSim": 0.788,
+      "sampleEntryIds": [
+        "MX303EE4-62020582",
+        "MX2ZOJGG-E712BC4B",
+        "MWP7OV7G-727AB5E9",
+        "MWP7NPE0-8C7A9B99",
+        "MWP7KY81-FA276303"
+      ]
+    },
+    {
       "suggestedLabel": "vernunft",
       "keywords": [
         {
@@ -469,46 +433,6 @@
         "MQ5WZZPN-8051E5FF",
         "MQ5WYJFU-60EB210E",
         "MQ5WX52Q-442369F2"
-      ]
-    },
-    {
-      "suggestedLabel": "digitalen",
-      "keywords": [
-        {
-          "word": "digitalen",
-          "count": 7
-        },
-        {
-          "word": "existenz",
-          "count": 5
-        },
-        {
-          "word": "spannungsfeld",
-          "count": 5
-        },
-        {
-          "word": "einsicht",
-          "count": 5
-        },
-        {
-          "word": "mensch",
-          "count": 4
-        },
-        {
-          "word": "maschine",
-          "count": 4
-        }
-      ],
-      "evidence": 12,
-      "distinctness": 0.207,
-      "nearestConcept": "lm-verwandlung",
-      "nearestSim": 0.793,
-      "sampleEntryIds": [
-        "MX2ZOJGG-E712BC4B",
-        "MWP7OV7G-727AB5E9",
-        "MWP7NPE0-8C7A9B99",
-        "MWP7KY81-FA276303",
-        "MWCBCP5M-8C02E420"
       ]
     },
     {
@@ -618,7 +542,7 @@
           "count": 1
         }
       ],
-      "evidence": 5,
+      "evidence": 4,
       "distinctness": 0.195,
       "nearestConcept": "resonanzvernunft",
       "nearestSim": 0.805,
@@ -626,48 +550,7 @@
         "MWCAQIIX-183F0908",
         "MPVCLR8S-F523777E",
         "MPMU9JV9-A43849A9",
-        "MOOK96F0-C8AEFE68",
-        "MON69DI9-D63A7910"
-      ]
-    },
-    {
-      "suggestedLabel": "pfad",
-      "keywords": [
-        {
-          "word": "pfad",
-          "count": 30
-        },
-        {
-          "word": "resonanzvernunft",
-          "count": 23
-        },
-        {
-          "word": "vergleich",
-          "count": 21
-        },
-        {
-          "word": "wahrheit",
-          "count": 17
-        },
-        {
-          "word": "verwandlung",
-          "count": 15
-        },
-        {
-          "word": "resonanz",
-          "count": 14
-        }
-      ],
-      "evidence": 51,
-      "distinctness": 0.188,
-      "nearestConcept": "resonanzvernunft",
-      "nearestSim": 0.812,
-      "sampleEntryIds": [
-        "MASTER-B83180DB",
-        "MASTER-4C9C8B25",
-        "MASTER-EE31D20B",
-        "MWZEJQG6-E45FC6E3",
-        "MWS6DN7U-8C8768E3"
+        "MOOK96F0-C8AEFE68"
       ]
     },
     {
@@ -675,10 +558,6 @@
       "keywords": [
         {
           "word": "stimme",
-          "count": 4
-        },
-        {
-          "word": "können",
           "count": 4
         },
         {
@@ -690,24 +569,145 @@
           "count": 4
         },
         {
+          "word": "können",
+          "count": 3
+        },
+        {
           "word": "maschine",
           "count": 3
         },
         {
-          "word": "resonanz",
-          "count": 3
+          "word": "kapitel",
+          "count": 2
         }
       ],
-      "evidence": 12,
-      "distinctness": 0.188,
+      "evidence": 11,
+      "distinctness": 0.193,
       "nearestConcept": "antwort",
-      "nearestSim": 0.812,
+      "nearestSim": 0.807,
       "sampleEntryIds": [
         "MWZELKFP-83436D38",
         "MWCAVY6G-77D7B515",
         "MWCAMN88-ECA991A6",
         "MQ67R74M-A1AA4B53",
         "MQ66ZWYC-52DE2DF2"
+      ]
+    },
+    {
+      "suggestedLabel": "pfad",
+      "keywords": [
+        {
+          "word": "pfad",
+          "count": 32
+        },
+        {
+          "word": "resonanzvernunft",
+          "count": 26
+        },
+        {
+          "word": "vergleich",
+          "count": 23
+        },
+        {
+          "word": "wahrheit",
+          "count": 17
+        },
+        {
+          "word": "resonanz",
+          "count": 15
+        },
+        {
+          "word": "verwandlung",
+          "count": 15
+        }
+      ],
+      "evidence": 53,
+      "distinctness": 0.188,
+      "nearestConcept": "resonanzvernunft",
+      "nearestSim": 0.812,
+      "sampleEntryIds": [
+        "MASTER-B83180DB",
+        "MASTER-4C9C8B25",
+        "MX06KICB-81074BE1",
+        "MASTER-EE31D20B",
+        "MWZEJQG6-E45FC6E3"
+      ]
+    },
+    {
+      "suggestedLabel": "verwandlung",
+      "keywords": [
+        {
+          "word": "verwandlung",
+          "count": 3
+        },
+        {
+          "word": "analyse",
+          "count": 2
+        },
+        {
+          "word": "ewig",
+          "count": 2
+        },
+        {
+          "word": "spannungsfeld",
+          "count": 2
+        },
+        {
+          "word": "einsicht",
+          "count": 2
+        },
+        {
+          "word": "aufklärung",
+          "count": 1
+        }
+      ],
+      "evidence": 4,
+      "distinctness": 0.186,
+      "nearestConcept": "lm-verwandlung",
+      "nearestSim": 0.814,
+      "sampleEntryIds": [
+        "MWCBB8F1-DC8DD694",
+        "MWCATL9D-AD252234",
+        "MQ5WUD1G-0976C016",
+        "MOIXN7OL-B18642AC"
+      ]
+    },
+    {
+      "suggestedLabel": "triade",
+      "keywords": [
+        {
+          "word": "triade",
+          "count": 2
+        },
+        {
+          "word": "wirklichkeit",
+          "count": 2
+        },
+        {
+          "word": "raumfaltung",
+          "count": 2
+        },
+        {
+          "word": "grenze",
+          "count": 1
+        },
+        {
+          "word": "licht",
+          "count": 1
+        },
+        {
+          "word": "quadratur",
+          "count": 1
+        }
+      ],
+      "evidence": 3,
+      "distinctness": 0.184,
+      "nearestConcept": "raumfaltung",
+      "nearestSim": 0.816,
+      "sampleEntryIds": [
+        "MPH4R3SE-C224ACED",
+        "MOQ7HGW3-608EA4FA",
+        "MOOVXCI4-822961D2"
       ]
     },
     {
@@ -790,10 +790,10 @@
     }
   ],
   "stats": {
-    "curated": 303,
-    "uncovered": 303,
+    "curated": 313,
+    "uncovered": 313,
     "candidatesCount": 20,
     "concepts": 50,
-    "maxEvidence": 51
+    "maxEvidence": 53
   }
 }
