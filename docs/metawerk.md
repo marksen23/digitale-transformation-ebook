@@ -209,6 +209,21 @@ als Artefakt `metawerk-entwuerfe-<run_id>`. Sie sind zu lesen, bevor man an
 den Schwellen dreht — eine Ablehnung kann heißen, dass der Schutzwall zu eng
 ist, und sie kann heißen, dass der Text wirklich schließt.
 
+Der Fix selbst war zunächst nicht belegbar: `metawerk.yml` checkte fest
+`ref: main` aus, eine Änderung an Prompts, Schutzwällen oder Pipeline ließ
+sich also erst *nach* dem Merge laufen lassen. Seitdem baut der Workflow den
+Ref, auf dem der Dispatch sitzt, und trennt wie `validate-corpus.yml`:
+
+- **Dispatch auf `main`** — wie bisher: Entwurf erzeugen, Schutzwälle, Draft-PR.
+- **Dispatch auf jedem anderen Ref** — reiner Prüf-Lauf. Der PR-Step ist
+  übersprungen (`if: github.ref == 'refs/heads/main'`), der Entwurf liegt als
+  Artefakt `metawerk-pruef-<run_id>` am Lauf. Ein `::notice::` sagt im Log,
+  dass kein PR kommt.
+
+Der Step „Build-Basis nennen" loggt `[base] ref=… sha=…` und holt `main`
+flach nach, weil `metawerk validate --base origin/main` die Vergleichsbasis
+auch auf einem Branch braucht — `actions/checkout` holt nur den eigenen Ref.
+
 ## Warum die Form anders sein muss
 
 Die klassischen Begründungsversuche zeigen, wogegen sich die Form des

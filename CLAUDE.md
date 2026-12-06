@@ -442,6 +442,12 @@ Dritter Fall desselben Musters im Repo: eine Regel existiert, wird geprüft,
 aber die Stelle, die sie erfüllen soll, erfährt sie nicht. Vgl.
 `verify-concept-voice.mjs`, das in keinem Workflow lief (Selbst-Erweiterungs-
 Abschnitt), und den `auto-curate`-Gate-Step (Fallstrick #14).
+
+**Prüf-Lauf statt Merge-zuerst:** `metawerk.yml` checkte fest `ref: main` aus,
+ein Fix am Metawerk war also erst nach seinem Merge belegbar. Jetzt baut der
+Workflow den Dispatch-Ref: auf `main` wie bisher mit Draft-PR, auf jedem
+anderen Ref ein reiner Prüf-Lauf mit Artefakt `metawerk-pruef-<run_id>` und
+ohne PR — dieselbe Trennung wie in `validate-corpus.yml` (#11).
 ---
 
 ## Korpus-Datenfluss
