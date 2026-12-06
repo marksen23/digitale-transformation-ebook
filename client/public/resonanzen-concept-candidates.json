@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T00:38:12.323Z",
+  "generatedAt": "2026-12-06T00:39:53.667Z",
   "thresholds": {
     "DISTINCT_MIN": 0.1,
     "EVIDENCE_MIN": 3,
@@ -319,119 +319,121 @@
       ]
     },
     {
-      "suggestedLabel": "frage",
+      "suggestedLabel": "radikale",
       "keywords": [
         {
-          "word": "frage",
-          "count": 3
-        },
-        {
-          "word": "begegnung",
-          "count": 3
-        },
-        {
-          "word": "verwundbarkeit",
-          "count": 2
-        },
-        {
-          "word": "unsichtbar",
-          "count": 2
-        },
-        {
-          "word": "neue",
-          "count": 2
-        },
-        {
-          "word": "über",
-          "count": 2
-        }
-      ],
-      "evidence": 7,
-      "distinctness": 0.23,
-      "nearestConcept": "antwort",
-      "nearestSim": 0.77,
-      "sampleEntryIds": [
-        "MWJ1FKY5-9E97D903",
-        "MWJ1EIER-0DB4F1CF",
-        "MWCB5DHF-07FE547A",
-        "MQ5XLW2D-D3E90BBC",
-        "MPMU7YZH-2C9CBFE8"
-      ]
-    },
-    {
-      "suggestedLabel": "aufklärung",
-      "keywords": [
-        {
-          "word": "aufklärung",
-          "count": 2
-        },
-        {
-          "word": "verwandelt",
-          "count": 2
-        },
-        {
-          "word": "statt",
+          "word": "radikale",
           "count": 1
         },
         {
-          "word": "enden",
+          "word": "schritt",
           "count": 1
         },
         {
-          "word": "wäre",
+          "word": "erkenntnistheorie",
           "count": 1
         },
         {
-          "word": "zeichen",
+          "word": "ontologie",
+          "count": 1
+        },
+        {
+          "word": "diesem",
+          "count": 1
+        },
+        {
+          "word": "satz",
           "count": 1
         }
       ],
       "evidence": 3,
-      "distinctness": 0.23,
-      "nearestConcept": "transaufklaerung",
-      "nearestSim": 0.77,
+      "distinctness": 0.224,
+      "nearestConcept": "sein",
+      "nearestSim": 0.776,
       "sampleEntryIds": [
-        "MWHM0548-749A11E0",
-        "MWCBB8F1-DC8DD694",
-        "MWCAZBQV-BB113C8B"
+        "MUAD2ZEF-BF1C7E18",
+        "MOQIGG2B-2F0C3F5D",
+        "MON6GME8-A2CB2CF7"
       ]
     },
     {
-      "suggestedLabel": "levinas",
+      "suggestedLabel": "quadratur",
       "keywords": [
         {
-          "word": "levinas",
+          "word": "quadratur",
           "count": 2
         },
         {
-          "word": "anderen",
+          "word": "schweigen",
           "count": 2
         },
         {
-          "word": "würde",
+          "word": "system",
           "count": 2
         },
         {
-          "word": "lässt",
-          "count": 1
+          "word": "stürzt",
+          "count": 2
         },
         {
-          "word": "stelle",
-          "count": 1
+          "word": "startet",
+          "count": 2
         },
         {
-          "word": "ethik",
-          "count": 1
+          "word": "makellos",
+          "count": 2
         }
       ],
-      "evidence": 3,
+      "evidence": 5,
+      "distinctness": 0.215,
+      "nearestConcept": "resonanzvernunft",
+      "nearestSim": 0.785,
+      "sampleEntryIds": [
+        "MWCAP1CQ-1980FEA2",
+        "MQ66ZWYC-52DE2DF2",
+        "MPMU7YZH-2C9CBFE8",
+        "MPMU67V4-938B932C",
+        "MOOVXCI4-822961D2"
+      ]
+    },
+    {
+      "suggestedLabel": "digitalen",
+      "keywords": [
+        {
+          "word": "digitalen",
+          "count": 8
+        },
+        {
+          "word": "digitale",
+          "count": 6
+        },
+        {
+          "word": "prinzip",
+          "count": 6
+        },
+        {
+          "word": "resonanzvernunft",
+          "count": 4
+        },
+        {
+          "word": "schatten",
+          "count": 4
+        },
+        {
+          "word": "existenz",
+          "count": 3
+        }
+      ],
+      "evidence": 16,
       "distinctness": 0.213,
-      "nearestConcept": "andere",
+      "nearestConcept": "resonanzvernunft",
       "nearestSim": 0.787,
       "sampleEntryIds": [
-        "MWCBED1H-9EB3396F",
-        "MWCAQ2PV-D44A69BD",
-        "MON69DI9-D63A7910"
+        "MX303EE4-62020582",
+        "MX2ZOJGG-E712BC4B",
+        "MX2HY7YU-1FCDA804",
+        "MX2HULQ4-35E39694",
+        "MX06O7JR-1A03485A"
       ]
     },
     {
@@ -470,45 +472,6 @@
         "MTNB77VP-6A85F255",
         "MPMKE3CC-4E75CE39",
         "MPMKBUNW-88609492"
-      ]
-    },
-    {
-      "suggestedLabel": "quadratur",
-      "keywords": [
-        {
-          "word": "quadratur",
-          "count": 3
-        },
-        {
-          "word": "selbst",
-          "count": 2
-        },
-        {
-          "word": "freiheit",
-          "count": 2
-        },
-        {
-          "word": "dazwischenintelligenz",
-          "count": 1
-        },
-        {
-          "word": "welt",
-          "count": 1
-        },
-        {
-          "word": "scheitern",
-          "count": 1
-        }
-      ],
-      "evidence": 4,
-      "distinctness": 0.212,
-      "nearestConcept": "resonanzvernunft",
-      "nearestSim": 0.788,
-      "sampleEntryIds": [
-        "MWCAX4JR-B3C15760",
-        "MWCAP1CQ-1980FEA2",
-        "MOQIGG2B-2F0C3F5D",
-        "MOOVXCI4-822961D2"
       ]
     },
     {
@@ -588,86 +551,6 @@
       ]
     },
     {
-      "suggestedLabel": "digitalen",
-      "keywords": [
-        {
-          "word": "digitalen",
-          "count": 9
-        },
-        {
-          "word": "digitale",
-          "count": 7
-        },
-        {
-          "word": "schatten",
-          "count": 6
-        },
-        {
-          "word": "prinzip",
-          "count": 6
-        },
-        {
-          "word": "existenz",
-          "count": 5
-        },
-        {
-          "word": "mensch",
-          "count": 4
-        }
-      ],
-      "evidence": 20,
-      "distinctness": 0.21,
-      "nearestConcept": "resonanzvernunft",
-      "nearestSim": 0.79,
-      "sampleEntryIds": [
-        "MX303EE4-62020582",
-        "MX2ZOJGG-E712BC4B",
-        "MX2ZN933-934FD7F1",
-        "MX2HY7YU-1FCDA804",
-        "MX2HULQ4-35E39694"
-      ]
-    },
-    {
-      "suggestedLabel": "triade",
-      "keywords": [
-        {
-          "word": "triade",
-          "count": 4
-        },
-        {
-          "word": "stimme",
-          "count": 2
-        },
-        {
-          "word": "spannungsfeld",
-          "count": 2
-        },
-        {
-          "word": "verwandlung",
-          "count": 2
-        },
-        {
-          "word": "wesen",
-          "count": 1
-        },
-        {
-          "word": "existenz",
-          "count": 1
-        }
-      ],
-      "evidence": 7,
-      "distinctness": 0.21,
-      "nearestConcept": "resonanzvernunft",
-      "nearestSim": 0.79,
-      "sampleEntryIds": [
-        "MWZEIECW-C3021790",
-        "MPVCLR8S-F523777E",
-        "MPH4R3SE-C224ACED",
-        "MOQ7HGW3-608EA4FA",
-        "MOJVF4PL-7474909F"
-      ]
-    },
-    {
       "suggestedLabel": "bedeutet",
       "keywords": [
         {
@@ -735,12 +618,13 @@
           "count": 1
         }
       ],
-      "evidence": 3,
-      "distinctness": 0.199,
+      "evidence": 4,
+      "distinctness": 0.195,
       "nearestConcept": "resonanzvernunft",
-      "nearestSim": 0.801,
+      "nearestSim": 0.805,
       "sampleEntryIds": [
         "MWCAQIIX-183F0908",
+        "MPVCLR8S-F523777E",
         "MPMU9JV9-A43849A9",
         "MOOK96F0-C8AEFE68"
       ]
@@ -784,6 +668,46 @@
       ]
     },
     {
+      "suggestedLabel": "spannungsfeld",
+      "keywords": [
+        {
+          "word": "spannungsfeld",
+          "count": 6
+        },
+        {
+          "word": "beziehung",
+          "count": 3
+        },
+        {
+          "word": "existenz",
+          "count": 3
+        },
+        {
+          "word": "begegnung",
+          "count": 3
+        },
+        {
+          "word": "einsicht",
+          "count": 3
+        },
+        {
+          "word": "logos",
+          "count": 3
+        }
+      ],
+      "evidence": 11,
+      "distinctness": 0.192,
+      "nearestConcept": "resonanzvernunft",
+      "nearestSim": 0.808,
+      "sampleEntryIds": [
+        "MX7BX3CX-953A23CE",
+        "MWJ1FKY5-9E97D903",
+        "MWCAX4JR-B3C15760",
+        "MTNB68RF-CFF570D9",
+        "MSWULSTQ-38C6FFF3"
+      ]
+    },
+    {
       "suggestedLabel": "pfad",
       "keywords": [
         {
@@ -824,41 +748,41 @@
       ]
     },
     {
-      "suggestedLabel": "radikale",
+      "suggestedLabel": "drei",
       "keywords": [
         {
-          "word": "radikale",
+          "word": "drei",
           "count": 1
         },
         {
-          "word": "schritt",
+          "word": "begriffe",
           "count": 1
         },
         {
-          "word": "erkenntnistheorie",
+          "word": "netz",
           "count": 1
         },
         {
-          "word": "ontologie",
+          "word": "sollte",
           "count": 1
         },
         {
-          "word": "diesem",
+          "word": "mein",
           "count": 1
         },
         {
-          "word": "satz",
+          "word": "produktteam",
           "count": 1
         }
       ],
       "evidence": 3,
-      "distinctness": 0.183,
-      "nearestConcept": "sein",
-      "nearestSim": 0.817,
+      "distinctness": 0.177,
+      "nearestConcept": "transformatives-drittes",
+      "nearestSim": 0.823,
       "sampleEntryIds": [
-        "MUAD2ZEF-BF1C7E18",
-        "MOPEYJKU-C4711B5F",
-        "MON6GME8-A2CB2CF7"
+        "MWCB8XBW-6F4E41AC",
+        "MPH4R3SE-C224ACED",
+        "MOQ580W2-0F2EB2A5"
       ]
     },
     {
@@ -889,14 +813,15 @@
           "count": 1
         }
       ],
-      "evidence": 4,
-      "distinctness": 0.161,
+      "evidence": 5,
+      "distinctness": 0.16,
       "nearestConcept": "resonanzvernunft",
-      "nearestSim": 0.839,
+      "nearestSim": 0.84,
       "sampleEntryIds": [
         "MPMLQX6D-E6B61F8E",
         "MP8OB1IU-F6C31DC7",
         "MOPHXJNW-020BA7D3",
+        "MOJVF4PL-7474909F",
         "MOHCY4TX-251DD6A7"
       ]
     },
@@ -940,9 +865,9 @@
     }
   ],
   "stats": {
-    "curated": 343,
-    "uncovered": 343,
-    "candidatesCount": 24,
+    "curated": 340,
+    "uncovered": 340,
+    "candidatesCount": 22,
     "concepts": 50,
     "maxEvidence": 57
   }
