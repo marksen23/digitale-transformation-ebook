@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T00:39:53.667Z",
+  "generatedAt": "2026-12-06T00:41:35.741Z",
   "thresholds": {
     "DISTINCT_MIN": 0.1,
     "EVIDENCE_MIN": 3,
@@ -357,6 +357,46 @@
       ]
     },
     {
+      "suggestedLabel": "prinzip",
+      "keywords": [
+        {
+          "word": "prinzip",
+          "count": 8
+        },
+        {
+          "word": "digitalen",
+          "count": 8
+        },
+        {
+          "word": "schatten",
+          "count": 7
+        },
+        {
+          "word": "digitale",
+          "count": 6
+        },
+        {
+          "word": "resonanzvernunft",
+          "count": 6
+        },
+        {
+          "word": "schattenlicht",
+          "count": 5
+        }
+      ],
+      "evidence": 18,
+      "distinctness": 0.215,
+      "nearestConcept": "resonanzvernunft",
+      "nearestSim": 0.785,
+      "sampleEntryIds": [
+        "MX303EE4-62020582",
+        "MX2ZOJGG-E712BC4B",
+        "MX2ZN933-934FD7F1",
+        "MX2HY7YU-1FCDA804",
+        "MX2HULQ4-35E39694"
+      ]
+    },
+    {
       "suggestedLabel": "quadratur",
       "keywords": [
         {
@@ -394,46 +434,6 @@
         "MPMU7YZH-2C9CBFE8",
         "MPMU67V4-938B932C",
         "MOOVXCI4-822961D2"
-      ]
-    },
-    {
-      "suggestedLabel": "digitalen",
-      "keywords": [
-        {
-          "word": "digitalen",
-          "count": 8
-        },
-        {
-          "word": "digitale",
-          "count": 6
-        },
-        {
-          "word": "prinzip",
-          "count": 6
-        },
-        {
-          "word": "resonanzvernunft",
-          "count": 4
-        },
-        {
-          "word": "schatten",
-          "count": 4
-        },
-        {
-          "word": "existenz",
-          "count": 3
-        }
-      ],
-      "evidence": 16,
-      "distinctness": 0.213,
-      "nearestConcept": "resonanzvernunft",
-      "nearestSim": 0.787,
-      "sampleEntryIds": [
-        "MX303EE4-62020582",
-        "MX2ZOJGG-E712BC4B",
-        "MX2HY7YU-1FCDA804",
-        "MX2HULQ4-35E39694",
-        "MX06O7JR-1A03485A"
       ]
     },
     {
@@ -591,6 +591,46 @@
       ]
     },
     {
+      "suggestedLabel": "spannungsfeld",
+      "keywords": [
+        {
+          "word": "spannungsfeld",
+          "count": 7
+        },
+        {
+          "word": "beziehung",
+          "count": 5
+        },
+        {
+          "word": "existenz",
+          "count": 4
+        },
+        {
+          "word": "begegnung",
+          "count": 4
+        },
+        {
+          "word": "triade",
+          "count": 3
+        },
+        {
+          "word": "einsicht",
+          "count": 3
+        }
+      ],
+      "evidence": 14,
+      "distinctness": 0.195,
+      "nearestConcept": "resonanzvernunft",
+      "nearestSim": 0.805,
+      "sampleEntryIds": [
+        "MX7BX3CX-953A23CE",
+        "MWZEIECW-C3021790",
+        "MWJ1FKY5-9E97D903",
+        "MWJ1BIHJ-2DFCE3F3",
+        "MWCB5DHF-07FE547A"
+      ]
+    },
+    {
       "suggestedLabel": "deine",
       "keywords": [
         {
@@ -668,59 +708,19 @@
       ]
     },
     {
-      "suggestedLabel": "spannungsfeld",
-      "keywords": [
-        {
-          "word": "spannungsfeld",
-          "count": 6
-        },
-        {
-          "word": "beziehung",
-          "count": 3
-        },
-        {
-          "word": "existenz",
-          "count": 3
-        },
-        {
-          "word": "begegnung",
-          "count": 3
-        },
-        {
-          "word": "einsicht",
-          "count": 3
-        },
-        {
-          "word": "logos",
-          "count": 3
-        }
-      ],
-      "evidence": 11,
-      "distinctness": 0.192,
-      "nearestConcept": "resonanzvernunft",
-      "nearestSim": 0.808,
-      "sampleEntryIds": [
-        "MX7BX3CX-953A23CE",
-        "MWJ1FKY5-9E97D903",
-        "MWCAX4JR-B3C15760",
-        "MTNB68RF-CFF570D9",
-        "MSWULSTQ-38C6FFF3"
-      ]
-    },
-    {
       "suggestedLabel": "pfad",
       "keywords": [
         {
           "word": "pfad",
-          "count": 34
+          "count": 35
         },
         {
           "word": "resonanzvernunft",
-          "count": 28
+          "count": 30
         },
         {
           "word": "vergleich",
-          "count": 25
+          "count": 26
         },
         {
           "word": "wahrheit",
@@ -735,16 +735,16 @@
           "count": 15
         }
       ],
-      "evidence": 57,
-      "distinctness": 0.187,
+      "evidence": 59,
+      "distinctness": 0.186,
       "nearestConcept": "resonanzvernunft",
-      "nearestSim": 0.813,
+      "nearestSim": 0.814,
       "sampleEntryIds": [
         "MASTER-B83180DB",
         "MX2ZCUD5-1D9694F2",
         "MASTER-4C9C8B25",
         "MX06KICB-81074BE1",
-        "MASTER-EE31D20B"
+        "MX06IL40-4EA50D3D"
       ]
     },
     {
@@ -865,10 +865,10 @@
     }
   ],
   "stats": {
-    "curated": 340,
-    "uncovered": 340,
+    "curated": 351,
+    "uncovered": 351,
     "candidatesCount": 22,
     "concepts": 50,
-    "maxEvidence": 57
+    "maxEvidence": 59
   }
 }
