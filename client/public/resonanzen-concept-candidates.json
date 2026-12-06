@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T00:36:20.201Z",
+  "generatedAt": "2026-12-06T00:38:12.323Z",
   "thresholds": {
     "DISTINCT_MIN": 0.1,
     "EVIDENCE_MIN": 3,
@@ -239,84 +239,6 @@
       ]
     },
     {
-      "suggestedLabel": "analyse",
-      "keywords": [
-        {
-          "word": "analyse",
-          "count": 3
-        },
-        {
-          "word": "ewig",
-          "count": 2
-        },
-        {
-          "word": "rückbindung",
-          "count": 1
-        },
-        {
-          "word": "religio",
-          "count": 1
-        },
-        {
-          "word": "nostalgische",
-          "count": 1
-        },
-        {
-          "word": "flucht",
-          "count": 1
-        }
-      ],
-      "evidence": 4,
-      "distinctness": 0.25,
-      "nearestConcept": "resonanzvernunft",
-      "nearestSim": 0.75,
-      "sampleEntryIds": [
-        "MWHLYF7H-9E1F67B3",
-        "MWCAUEVG-C83B6B45",
-        "MWCATL9D-AD252234",
-        "MOHC8GKH-8E301C89"
-      ]
-    },
-    {
-      "suggestedLabel": "würde",
-      "keywords": [
-        {
-          "word": "würde",
-          "count": 2
-        },
-        {
-          "word": "mechanismus",
-          "count": 2
-        },
-        {
-          "word": "maschinellen",
-          "count": 2
-        },
-        {
-          "word": "maschine",
-          "count": 2
-        },
-        {
-          "word": "resonanten",
-          "count": 2
-        },
-        {
-          "word": "widerstand",
-          "count": 1
-        }
-      ],
-      "evidence": 4,
-      "distinctness": 0.249,
-      "nearestConcept": "resonanzvernunft",
-      "nearestSim": 0.751,
-      "sampleEntryIds": [
-        "MQ5XK9H2-8A6837CC",
-        "MQ5XH5A8-5FDB52C7",
-        "MQ5XFLFO-F0DBB89E",
-        "MQ5XE42V-D185B8D7"
-      ]
-    },
-    {
       "suggestedLabel": "erkenntnis",
       "keywords": [
         {
@@ -357,6 +279,46 @@
       ]
     },
     {
+      "suggestedLabel": "analyse",
+      "keywords": [
+        {
+          "word": "analyse",
+          "count": 3
+        },
+        {
+          "word": "rückbindung",
+          "count": 2
+        },
+        {
+          "word": "religio",
+          "count": 2
+        },
+        {
+          "word": "ewig",
+          "count": 2
+        },
+        {
+          "word": "nostalgische",
+          "count": 1
+        },
+        {
+          "word": "flucht",
+          "count": 1
+        }
+      ],
+      "evidence": 5,
+      "distinctness": 0.24,
+      "nearestConcept": "resonanzvernunft",
+      "nearestSim": 0.76,
+      "sampleEntryIds": [
+        "MWHLYF7H-9E1F67B3",
+        "MWCAUEVG-C83B6B45",
+        "MWCATL9D-AD252234",
+        "MWCAMN88-ECA991A6",
+        "MOHC8GKH-8E301C89"
+      ]
+    },
+    {
       "suggestedLabel": "frage",
       "keywords": [
         {
@@ -365,7 +327,7 @@
         },
         {
           "word": "begegnung",
-          "count": 2
+          "count": 3
         },
         {
           "word": "verwundbarkeit",
@@ -384,16 +346,54 @@
           "count": 2
         }
       ],
-      "evidence": 6,
-      "distinctness": 0.239,
+      "evidence": 7,
+      "distinctness": 0.23,
       "nearestConcept": "antwort",
-      "nearestSim": 0.761,
+      "nearestSim": 0.77,
       "sampleEntryIds": [
         "MWJ1FKY5-9E97D903",
         "MWJ1EIER-0DB4F1CF",
+        "MWCB5DHF-07FE547A",
         "MQ5XLW2D-D3E90BBC",
-        "MPMU7YZH-2C9CBFE8",
-        "MPMU67V4-938B932C"
+        "MPMU7YZH-2C9CBFE8"
+      ]
+    },
+    {
+      "suggestedLabel": "aufklärung",
+      "keywords": [
+        {
+          "word": "aufklärung",
+          "count": 2
+        },
+        {
+          "word": "verwandelt",
+          "count": 2
+        },
+        {
+          "word": "statt",
+          "count": 1
+        },
+        {
+          "word": "enden",
+          "count": 1
+        },
+        {
+          "word": "wäre",
+          "count": 1
+        },
+        {
+          "word": "zeichen",
+          "count": 1
+        }
+      ],
+      "evidence": 3,
+      "distinctness": 0.23,
+      "nearestConcept": "transaufklaerung",
+      "nearestSim": 0.77,
+      "sampleEntryIds": [
+        "MWHM0548-749A11E0",
+        "MWCBB8F1-DC8DD694",
+        "MWCAZBQV-BB113C8B"
       ]
     },
     {
@@ -432,6 +432,83 @@
         "MWCBED1H-9EB3396F",
         "MWCAQ2PV-D44A69BD",
         "MON69DI9-D63A7910"
+      ]
+    },
+    {
+      "suggestedLabel": "denken",
+      "keywords": [
+        {
+          "word": "denken",
+          "count": 4
+        },
+        {
+          "word": "begrenzt",
+          "count": 4
+        },
+        {
+          "word": "können",
+          "count": 3
+        },
+        {
+          "word": "logos",
+          "count": 3
+        },
+        {
+          "word": "spur",
+          "count": 2
+        },
+        {
+          "word": "kommen",
+          "count": 2
+        }
+      ],
+      "evidence": 3,
+      "distinctness": 0.213,
+      "nearestConcept": "sprache",
+      "nearestSim": 0.787,
+      "sampleEntryIds": [
+        "MTNB77VP-6A85F255",
+        "MPMKE3CC-4E75CE39",
+        "MPMKBUNW-88609492"
+      ]
+    },
+    {
+      "suggestedLabel": "quadratur",
+      "keywords": [
+        {
+          "word": "quadratur",
+          "count": 3
+        },
+        {
+          "word": "selbst",
+          "count": 2
+        },
+        {
+          "word": "freiheit",
+          "count": 2
+        },
+        {
+          "word": "dazwischenintelligenz",
+          "count": 1
+        },
+        {
+          "word": "welt",
+          "count": 1
+        },
+        {
+          "word": "scheitern",
+          "count": 1
+        }
+      ],
+      "evidence": 4,
+      "distinctness": 0.212,
+      "nearestConcept": "resonanzvernunft",
+      "nearestSim": 0.788,
+      "sampleEntryIds": [
+        "MWCAX4JR-B3C15760",
+        "MWCAP1CQ-1980FEA2",
+        "MOQIGG2B-2F0C3F5D",
+        "MOOVXCI4-822961D2"
       ]
     },
     {
@@ -522,6 +599,10 @@
           "count": 7
         },
         {
+          "word": "schatten",
+          "count": 6
+        },
+        {
           "word": "prinzip",
           "count": 6
         },
@@ -530,31 +611,31 @@
           "count": 5
         },
         {
-          "word": "schatten",
-          "count": 5
-        },
-        {
           "word": "mensch",
           "count": 4
         }
       ],
-      "evidence": 19,
-      "distinctness": 0.209,
+      "evidence": 20,
+      "distinctness": 0.21,
       "nearestConcept": "resonanzvernunft",
-      "nearestSim": 0.791,
+      "nearestSim": 0.79,
       "sampleEntryIds": [
         "MX303EE4-62020582",
         "MX2ZOJGG-E712BC4B",
+        "MX2ZN933-934FD7F1",
         "MX2HY7YU-1FCDA804",
-        "MX2HULQ4-35E39694",
-        "MX06O7JR-1A03485A"
+        "MX2HULQ4-35E39694"
       ]
     },
     {
-      "suggestedLabel": "bewusstsein",
+      "suggestedLabel": "triade",
       "keywords": [
         {
-          "word": "bewusstsein",
+          "word": "triade",
+          "count": 4
+        },
+        {
+          "word": "stimme",
           "count": 2
         },
         {
@@ -562,32 +643,68 @@
           "count": 2
         },
         {
-          "word": "radikale",
+          "word": "verwandlung",
+          "count": 2
+        },
+        {
+          "word": "wesen",
           "count": 1
         },
         {
-          "word": "schritt",
-          "count": 1
-        },
-        {
-          "word": "erkenntnistheorie",
-          "count": 1
-        },
-        {
-          "word": "ontologie",
+          "word": "existenz",
           "count": 1
         }
       ],
-      "evidence": 5,
-      "distinctness": 0.2,
+      "evidence": 7,
+      "distinctness": 0.21,
       "nearestConcept": "resonanzvernunft",
-      "nearestSim": 0.8,
+      "nearestSim": 0.79,
       "sampleEntryIds": [
-        "MUAD2ZEF-BF1C7E18",
-        "MOQIGG2B-2F0C3F5D",
-        "MOPEYJKU-C4711B5F",
-        "MON6GME8-A2CB2CF7",
-        "MOHAI60S-B7B04552"
+        "MWZEIECW-C3021790",
+        "MPVCLR8S-F523777E",
+        "MPH4R3SE-C224ACED",
+        "MOQ7HGW3-608EA4FA",
+        "MOJVF4PL-7474909F"
+      ]
+    },
+    {
+      "suggestedLabel": "bedeutet",
+      "keywords": [
+        {
+          "word": "bedeutet",
+          "count": 4
+        },
+        {
+          "word": "maschine",
+          "count": 4
+        },
+        {
+          "word": "stimme",
+          "count": 3
+        },
+        {
+          "word": "maschinen",
+          "count": 2
+        },
+        {
+          "word": "welt",
+          "count": 2
+        },
+        {
+          "word": "resonanten",
+          "count": 2
+        }
+      ],
+      "evidence": 7,
+      "distinctness": 0.207,
+      "nearestConcept": "resonanzvernunft",
+      "nearestSim": 0.793,
+      "sampleEntryIds": [
+        "MX06JRMT-0F9E049D",
+        "MWZELKFP-83436D38",
+        "MQ67R74M-A1AA4B53",
+        "MQ5XJ3VO-378AA1AB",
+        "MQ5XFLFO-F0DBB89E"
       ]
     },
     {
@@ -618,55 +735,14 @@
           "count": 1
         }
       ],
-      "evidence": 4,
-      "distinctness": 0.195,
+      "evidence": 3,
+      "distinctness": 0.199,
       "nearestConcept": "resonanzvernunft",
-      "nearestSim": 0.805,
+      "nearestSim": 0.801,
       "sampleEntryIds": [
         "MWCAQIIX-183F0908",
-        "MPVCLR8S-F523777E",
         "MPMU9JV9-A43849A9",
         "MOOK96F0-C8AEFE68"
-      ]
-    },
-    {
-      "suggestedLabel": "stimme",
-      "keywords": [
-        {
-          "word": "stimme",
-          "count": 4
-        },
-        {
-          "word": "denken",
-          "count": 4
-        },
-        {
-          "word": "begrenzt",
-          "count": 4
-        },
-        {
-          "word": "können",
-          "count": 3
-        },
-        {
-          "word": "maschine",
-          "count": 3
-        },
-        {
-          "word": "kapitel",
-          "count": 2
-        }
-      ],
-      "evidence": 11,
-      "distinctness": 0.193,
-      "nearestConcept": "antwort",
-      "nearestSim": 0.807,
-      "sampleEntryIds": [
-        "MWZELKFP-83436D38",
-        "MWCAVY6G-77D7B515",
-        "MWCAMN88-ECA991A6",
-        "MQ67R74M-A1AA4B53",
-        "MQ66ZWYC-52DE2DF2"
       ]
     },
     {
@@ -712,15 +788,15 @@
       "keywords": [
         {
           "word": "pfad",
-          "count": 33
+          "count": 34
         },
         {
           "word": "resonanzvernunft",
-          "count": 27
+          "count": 28
         },
         {
           "word": "vergleich",
-          "count": 24
+          "count": 25
         },
         {
           "word": "wahrheit",
@@ -735,7 +811,7 @@
           "count": 15
         }
       ],
-      "evidence": 56,
+      "evidence": 57,
       "distinctness": 0.187,
       "nearestConcept": "resonanzvernunft",
       "nearestSim": 0.813,
@@ -748,41 +824,41 @@
       ]
     },
     {
-      "suggestedLabel": "drei",
+      "suggestedLabel": "radikale",
       "keywords": [
         {
-          "word": "drei",
+          "word": "radikale",
           "count": 1
         },
         {
-          "word": "begriffe",
+          "word": "schritt",
           "count": 1
         },
         {
-          "word": "netz",
+          "word": "erkenntnistheorie",
           "count": 1
         },
         {
-          "word": "sollte",
+          "word": "ontologie",
           "count": 1
         },
         {
-          "word": "mein",
+          "word": "diesem",
           "count": 1
         },
         {
-          "word": "produktteam",
+          "word": "satz",
           "count": 1
         }
       ],
       "evidence": 3,
-      "distinctness": 0.177,
-      "nearestConcept": "transformatives-drittes",
-      "nearestSim": 0.823,
+      "distinctness": 0.183,
+      "nearestConcept": "sein",
+      "nearestSim": 0.817,
       "sampleEntryIds": [
-        "MWCB8XBW-6F4E41AC",
-        "MPH4R3SE-C224ACED",
-        "MOQ580W2-0F2EB2A5"
+        "MUAD2ZEF-BF1C7E18",
+        "MOPEYJKU-C4711B5F",
+        "MON6GME8-A2CB2CF7"
       ]
     },
     {
@@ -813,15 +889,14 @@
           "count": 1
         }
       ],
-      "evidence": 5,
-      "distinctness": 0.16,
+      "evidence": 4,
+      "distinctness": 0.161,
       "nearestConcept": "resonanzvernunft",
-      "nearestSim": 0.84,
+      "nearestSim": 0.839,
       "sampleEntryIds": [
         "MPMLQX6D-E6B61F8E",
         "MP8OB1IU-F6C31DC7",
         "MOPHXJNW-020BA7D3",
-        "MOJVF4PL-7474909F",
         "MOHCY4TX-251DD6A7"
       ]
     },
@@ -865,10 +940,10 @@
     }
   ],
   "stats": {
-    "curated": 333,
-    "uncovered": 333,
-    "candidatesCount": 22,
+    "curated": 343,
+    "uncovered": 343,
+    "candidatesCount": 24,
     "concepts": 50,
-    "maxEvidence": 56
+    "maxEvidence": 57
   }
 }
