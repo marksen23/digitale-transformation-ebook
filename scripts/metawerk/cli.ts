@@ -18,7 +18,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { loadSpec, keywordsFor, bewegungenFor, splitFrontmatter } from "./lib/spec.js";
-import { checkProse, befundeAlsKorrektur, type Befund, type TextArt } from "./lib/guardrails.js";
+import { checkProse, befundeAlsKorrektur, sammleBefunde, type Befund, type TextArt } from "./lib/guardrails.js";
 import { parseModelOutput } from "./lib/output.js";
 import {
   hashImpuls, impulsId, renderBestimmung, renderImpuls, renderResonanz, slugify, tensionCoverage,
@@ -137,6 +137,8 @@ async function cmdResonanz(): Promise<void> {
   const ctx = ankerKontext(k, recs);
   const { callModel } = await import("./lib/llm.js");
   const max = Number(flag("versuche") ?? 3);
+  // Befunde aller Versuche: eine einmal verletzte Regel bleibt in der Korrektur.
+  let gesammelt: Befund[] = [];
   for (let v = 1; v <= max; v++) {
     const res = await callModel(asm.system, asm.user, (flag("backend") ?? "auto") as "auto");
     if ("error" in res) die(res.error, 3);
@@ -153,7 +155,9 @@ async function cmdResonanz(): Promise<void> {
     }
     const failDir = path.join(ROOT, "tmp/metawerk"); fs.mkdirSync(failDir, { recursive: true });
     fs.writeFileSync(path.join(failDir, `${ts.replace(/[:.]/g, "-")}-verworfen-${id}-v${v}.md`), res.text, "utf8");
-    const korr = befundeAlsKorrektur([...g.befunde, ...g.probleme.filter(p => p.schwere === "fehler").map(p => ({ regel: p.regel, prinzip: "Schema", schwere: "fehler" as const, detail: p.detail }))]);
+    const aktuell = [...g.befunde, ...g.probleme.filter(p => p.schwere === "fehler").map(p => ({ regel: p.regel, prinzip: "Schema", schwere: "fehler" as const, detail: p.detail }))];
+    const korr = befundeAlsKorrektur(aktuell, gesammelt);
+    gesammelt = sammleBefunde(gesammelt, aktuell);
     asm = assembleResonanz(spec, k, impuls, { queryEmbedding: qEmb, korrektur: korr });
   }
   die(`Nach ${max} Versuchen keine formprinzipientreue Resonanz. Entwürfe liegen in tmp/metawerk/ (nicht im Repo).`, 2);
@@ -179,6 +183,8 @@ async function cmdFortschreibung(): Promise<void> {
   const ctx = ankerKontext(k, recs);
   const { callModel } = await import("./lib/llm.js");
   const max = Number(flag("versuche") ?? 3);
+  // Befunde aller Versuche: eine einmal verletzte Regel bleibt in der Korrektur.
+  let gesammelt: Befund[] = [];
   for (let v = 1; v <= max; v++) {
     const res = await callModel(asm.system, asm.user, (flag("backend") ?? "auto") as "auto");
     if ("error" in res) die(res.error, 3);
@@ -195,7 +201,9 @@ async function cmdFortschreibung(): Promise<void> {
     }
     const failDir = path.join(ROOT, "tmp/metawerk"); fs.mkdirSync(failDir, { recursive: true });
     fs.writeFileSync(path.join(failDir, `${ts.replace(/[:.]/g, "-")}-verworfen-${slug}-v${plan.version}-${v}.md`), res.text, "utf8");
-    const korr = befundeAlsKorrektur([...g.befunde, ...g.probleme.filter(p => p.schwere === "fehler").map(p => ({ regel: p.regel, prinzip: "Schema", schwere: "fehler" as const, detail: p.detail }))]);
+    const aktuell = [...g.befunde, ...g.probleme.filter(p => p.schwere === "fehler").map(p => ({ regel: p.regel, prinzip: "Schema", schwere: "fehler" as const, detail: p.detail }))];
+    const korr = befundeAlsKorrektur(aktuell, gesammelt);
+    gesammelt = sammleBefunde(gesammelt, aktuell);
     asm = assembleFortschreibung(spec, k, recs, plan, { korrektur: korr });
   }
   die(`Nach ${max} Versuchen keine formprinzipientreue Bestimmung. Entwürfe liegen in tmp/metawerk/.`, 2);

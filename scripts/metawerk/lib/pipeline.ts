@@ -67,6 +67,7 @@ function baseVars(spec: MetawerkSpec, art: "resonanz" | "bestimmung") {
     SPANNUNGEN: renderSpannungen(spec),
     UNTRUSTED_RULE,
     MAX_ANKER: L.maxAnker,
+    MIN_VORLAEUFIGKEIT: L.minVorlaeufigkeit,
     MAX_VORBEMERKUNG: L.maxVorbemerkung,
     MIN_ABSAETZE: L.minAbsaetze,
     MAX_ABSAETZE: L.maxAbsaetze,

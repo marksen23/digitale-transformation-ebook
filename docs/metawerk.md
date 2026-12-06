@@ -166,6 +166,64 @@ Was die Maschine nicht prüfen kann, bleibt dem Review: ob ein Satz sich
 faltet statt nur lang zu sein, ob eine Spannung bewegt statt bloß erwähnt
 wird, ob die Vorläufigkeit echt ist oder zur Floskel wird.
 
+### Wenn die Schutzwälle dreimal ablehnen
+
+Der Erzeugungsschritt versucht es dreimal (`--versuche n`) und hängt nach
+jedem abgelehnten Entwurf eine Korrektur an den Prompt. Am 05.12.2026
+scheiterte ein Lauf (Actions-Run `47542914198`) genau daran, dass diese
+Korrektur zu kurz griff. Das Muster im Log war aufschlussreich:
+
+| Versuch | Befund |
+|---|---|
+| 1 | `vorlaeufigkeit`: 2 Marker < 3 |
+| 2 | `schliessung`: „abschließende“ · `genealogie`: 9 Anker > 8 |
+| 3 | `vorlaeufigkeit`: 2 Marker < 3 · `genealogie`: 9 Anker > 8 |
+
+Jeder Versuch behob, was ihm vorgehalten wurde, und riss dabei auf, was der
+vorige eingehalten hatte. Zwei Ursachen, beide behoben:
+
+- **Die Korrektur hatte kein Gedächtnis.** `befundeAlsKorrektur` nannte nur
+  die Befunde des letzten Entwurfs; eine Regel, die ein Entwurf einhielt,
+  fiel aus dem Prompt und war im nächsten wieder frei. Seitdem sammelt
+  `sammleBefunde` (`scripts/metawerk/lib/guardrails.ts`) die Befunde über
+  alle Versuche, und der Korrekturtext trägt eine **Halte-Liste**: Regeln,
+  die der letzte Entwurf einhielt, die frühere aber verletzten, stehen
+  weiter da — ohne ihre veralteten Zahlen.
+- **Eine geprüfte Regel stand in keinem Prompt.** Die Anker nennen ihre
+  Obergrenze seit immer (`höchstens {{MAX_ANKER}}`), die
+  Vorläufigkeitsmarker nannten ihre Untergrenze nie — und der Prüfer zählt
+  nur seine eigenen Wendungen, nicht Offenheit überhaupt. Beides steht
+  jetzt in beiden Dienst-Prompts: `{{MIN_VORLAEUFIGKEIT}}` (aus
+  `LIMITS[art]`, kann also nicht driften) und die gezählten Wendungen als
+  Beispielliste. Ein Test prüft, dass jedes genannte Beispiel vom Prüfer
+  tatsächlich gezählt wird, damit Prompt und Prüfer zusammenbleiben.
+
+Die Formprinzipien selbst (`prompts/metawerk/formprinzipien.md`, wörtlich
+festgelegt) blieben unberührt: geändert wurden nur die Dienst-Prompts
+(`version` 3 → 4). Das ist wichtig, weil eine höhere
+`formprinzipien_version` ältere Texte nur noch mit Warnungen messen würde
+(`validate.ts`) — eine Prompt-Version tut das nicht.
+
+Scheitert ein Lauf trotzdem: die Entwürfe liegen in `tmp/metawerk/`, im CI
+als Artefakt `metawerk-entwuerfe-<run_id>`. Sie sind zu lesen, bevor man an
+den Schwellen dreht — eine Ablehnung kann heißen, dass der Schutzwall zu eng
+ist, und sie kann heißen, dass der Text wirklich schließt.
+
+Der Fix selbst war zunächst nicht belegbar: `metawerk.yml` checkte fest
+`ref: main` aus, eine Änderung an Prompts, Schutzwällen oder Pipeline ließ
+sich also erst *nach* dem Merge laufen lassen. Seitdem baut der Workflow den
+Ref, auf dem der Dispatch sitzt, und trennt wie `validate-corpus.yml`:
+
+- **Dispatch auf `main`** — wie bisher: Entwurf erzeugen, Schutzwälle, Draft-PR.
+- **Dispatch auf jedem anderen Ref** — reiner Prüf-Lauf. Der PR-Step ist
+  übersprungen (`if: github.ref == 'refs/heads/main'`), der Entwurf liegt als
+  Artefakt `metawerk-pruef-<run_id>` am Lauf. Ein `::notice::` sagt im Log,
+  dass kein PR kommt.
+
+Der Step „Build-Basis nennen" loggt `[base] ref=… sha=…` und holt `main`
+flach nach, weil `metawerk validate --base origin/main` die Vergleichsbasis
+auch auf einem Branch braucht — `actions/checkout` holt nur den eigenen Ref.
+
 ## Warum die Form anders sein muss
 
 Die klassischen Begründungsversuche zeigen, wogegen sich die Form des

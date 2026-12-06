@@ -6,6 +6,12 @@ name: Metawerk (Resonanzstelle / Werkfortschreibung)
 # nichts, merged nichts. Siehe docs/metawerk.md.
 #
 # workflow_dispatch funktioniert erst, wenn diese Datei auf main liegt.
+#
+# Der Lauf baut den Ref, auf dem der Dispatch sitzt. Nur ein Lauf auf main
+# legt einen Draft-PR an; jeder andere Ref ist ein reiner Prüf-Lauf und legt
+# den Entwurf als Artefakt ab. So lässt sich eine Änderung an Prompts,
+# Schutzwällen oder Pipeline auf ihrem Branch belegen, bevor sie gemerged ist
+# (dieselbe Trennung wie in validate-corpus.yml, siehe CLAUDE.md #11).
 
 on:
   workflow_dispatch:
@@ -55,7 +61,19 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v5
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
+
+      - name: Build-Basis nennen
+        run: |
+          set -euo pipefail
+          echo "[base] ref=${{ github.ref }} sha=$(git rev-parse HEAD)"
+          # `validate --base origin/main` braucht die Vergleichsbasis auch dann,
+          # wenn der Lauf auf einem anderen Branch sitzt — checkout holt nur
+          # den eigenen Ref.
+          git fetch --no-tags --depth=1 origin +refs/heads/main:refs/remotes/origin/main
+          if [ "${{ github.ref }}" != "refs/heads/main" ]; then
+            echo "::notice title=Prüf-Lauf::Dispatch auf ${{ github.ref_name }}, nicht main. Es wird kein PR angelegt; der Entwurf liegt als Artefakt am Lauf."
+          fi
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115  # v6.1.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
         with:
@@ -108,7 +126,16 @@ jobs:
       - name: Schutzwälle (gesamter Bereich, gegen main)
         run: pnpm metawerk validate --base origin/main
 
+      - name: Entwurf als Artefakt (Prüf-Lauf, nicht main)
+        if: github.ref != 'refs/heads/main'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: metawerk-pruef-${{ github.run_id }}
+          path: content/metawerk/
+          if-no-files-found: ignore
+
       - name: Draft-PR zur Prüfung
+        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

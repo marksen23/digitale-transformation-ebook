@@ -6,7 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { checkProse, checkVorbemerkung, countVorlaeufigkeit, sentences, hasFehler, befundeAlsKorrektur } from "../metawerk/lib/guardrails";
+import { checkProse, checkVorbemerkung, countVorlaeufigkeit, sentences, hasFehler, befundeAlsKorrektur, sammleBefunde, LIMITS, VORLAEUFIGKEIT, type Befund } from "../metawerk/lib/guardrails";
 import path from "node:path";
 import { loadSpec, bewegungenFor } from "../metawerk/lib/spec";
 
@@ -188,5 +188,94 @@ describe("Korrekturlauf nimmt Warnungen mit, lässt sie aber nicht scheitern", (
     expect(k).toMatch(/fugenwort/);
     expect(k).toMatch(/Warnungen/);
     expect(k).toMatch(/dialektik/);
+  });
+});
+
+// Der Lauf vom 05.12.2026 (Actions-Run 47542914198) scheiterte nach drei
+// Versuchen, weil die Korrektur jeweils nur die Befunde des letzten Entwurfs
+// nannte: Versuch 1 riss `vorlaeufigkeit`, Versuch 2 hielt sie und riss
+// `schliessung` + `genealogie`, Versuch 3 hielt `schliessung` und riss
+// `vorlaeufigkeit` wieder. Beides ist hier festgenagelt.
+describe("Korrektur über Versuche hinweg", () => {
+  const bef = (regel: string, prinzip: string, detail = "x"): Befund =>
+    ({ regel, prinzip, schwere: "fehler", detail });
+
+  it("sammleBefunde behält eine einmal verletzte Regel", () => {
+    const nach1 = sammleBefunde([], [bef("vorlaeufigkeit", "2")]);
+    const nach2 = sammleBefunde(nach1, [bef("schliessung", "6")]);
+    expect(nach2.map(b => b.regel).sort()).toEqual(["schliessung", "vorlaeufigkeit"]);
+  });
+
+  it("sammleBefunde ersetzt den Detailtext derselben Regel, statt sie zu doppeln", () => {
+    const a = sammleBefunde([], [bef("vorlaeufigkeit", "2", "2 Vorläufigkeitsmarker < 3")]);
+    const b = sammleBefunde(a, [bef("vorlaeufigkeit", "2", "1 Vorläufigkeitsmarker < 3")]);
+    expect(b).toHaveLength(1);
+    expect(b[0].detail).toBe("1 Vorläufigkeitsmarker < 3");
+  });
+
+  it("gleiche Regel unter anderem Prinzip bleibt ein eigener Befund", () => {
+    const a = sammleBefunde([bef("anker", "4")], [bef("anker", "Schema")]);
+    expect(a).toHaveLength(2);
+  });
+
+  it("eine gehaltene Regel steht weiter im Korrekturprompt", () => {
+    const frueher = sammleBefunde([], [bef("vorlaeufigkeit", "2", "2 Vorläufigkeitsmarker < 3")]);
+    const k = befundeAlsKorrektur([bef("schliessung", "6", "„abschließende“")], frueher);
+    expect(k).toMatch(/schliessung/);
+    expect(k).toMatch(/halte sie weiter ein/);
+    expect(k).toMatch(/vorlaeufigkeit/);
+  });
+
+  it("die Halte-Liste nennt keine veralteten Zahlen", () => {
+    const frueher = sammleBefunde([], [bef("vorlaeufigkeit", "2", "2 Vorläufigkeitsmarker < 3")]);
+    const k = befundeAlsKorrektur([bef("schliessung", "6", "„abschließende“")], frueher);
+    expect(k).not.toMatch(/2 Vorläufigkeitsmarker/);
+  });
+
+  it("eine aktuell verletzte Regel erscheint nur einmal, nicht zusätzlich als gehalten", () => {
+    const frueher = sammleBefunde([], [bef("vorlaeufigkeit", "2", "alt")]);
+    const k = befundeAlsKorrektur([bef("vorlaeufigkeit", "2", "neu")], frueher);
+    expect(k.match(/vorlaeufigkeit/g)).toHaveLength(1);
+    expect(k).toMatch(/neu/);
+    expect(k).not.toMatch(/halte sie weiter ein/);
+  });
+
+  it("ohne aktuelle Fehler bleibt die Korrektur leer, auch mit Vorgeschichte", () => {
+    const frueher = sammleBefunde([], [bef("vorlaeufigkeit", "2")]);
+    expect(befundeAlsKorrektur([], frueher)).toBe("");
+  });
+});
+
+// Der eigentliche Grund für Versuch 1: der Prüfer verlangt eine Zahl an
+// Vorläufigkeitsmarkern, die dem Modell nie gesagt wurde, und er zählt nur
+// seine eigenen Wendungen. Die Prompts nennen beides jetzt — und diese Tests
+// halten Prompt und Prüfer zusammen, damit die Beispiele nicht auseinander
+// driften.
+describe("Prompts nennen die zählbaren Quoten", () => {
+  const tpl = (n: string) => fs.readFileSync(path.join(__dirname, "../../prompts/metawerk", n), "utf8");
+  const dienste = ["werkfortschreibung.md", "resonanzstelle.md"];
+
+  it.each(dienste)("%s nennt die Mindestzahl an Vorläufigkeitsmarkern", (n) => {
+    expect(tpl(n)).toContain("{{MIN_VORLAEUFIGKEIT}}");
+  });
+
+  it.each(dienste)("%s: jedes genannte Beispiel wird vom Prüfer wirklich gezählt", (n) => {
+    const zeile = tpl(n).split("\n").find(l => l.includes("Gezählte Vorläufigkeitsmarker (Beispiele):"));
+    expect(zeile).toBeDefined();
+    const beispiele = [...(zeile as string).matchAll(/„([^“]+)“/g)].map(m => m[1]);
+    expect(beispiele.length).toBeGreaterThanOrEqual(5);
+    for (const b of beispiele) {
+      expect(countVorlaeufigkeit(b), `„${b}“ zählt der Prüfer nicht`).toBeGreaterThan(0);
+    }
+  });
+
+  it("die Beispiele reichen aus, um die Quote beider Textarten zu erfüllen", () => {
+    const zeile = tpl("werkfortschreibung.md").split("\n").find(l => l.includes("Gezählte Vorläufigkeitsmarker (Beispiele):")) as string;
+    const beispiele = [...zeile.matchAll(/„([^“]+)“/g)].map(m => m[1]);
+    expect(beispiele.length).toBeGreaterThanOrEqual(Math.max(LIMITS.bestimmung.minVorlaeufigkeit, LIMITS.resonanz.minVorlaeufigkeit));
+  });
+
+  it("VORLAEUFIGKEIT ist nicht leer (sonst wäre die Quote unerfüllbar)", () => {
+    expect(VORLAEUFIGKEIT.length).toBeGreaterThan(0);
   });
 });

@@ -1,7 +1,7 @@
 ---
 kind: metawerk-prompt
 dienst: resonanzstelle
-version: 3
+version: 4
 stand: 2026-12-04
 benutzt: [formprinzipien.md, spannungen.json]
 ---
@@ -44,7 +44,7 @@ AUSGABEFORMAT (genau diese Marker, nichts davor oder danach):
 === VORBEMERKUNG ===
 Ein bis zwei knappe Sätze zur Herkunft (maschinelle Resonanz auf einen humanen Impuls), höchstens {{MAX_VORBEMERKUNG}} Zeichen. Nur hier darf das Entstehen benannt werden.
 === TEXT ===
-{{MIN_ABSAETZE}} bis {{MAX_ABSAETZE}} Absätze gefaltete Prosa, zusammen {{MIN_ZEICHEN}} bis {{MAX_ZEICHEN}} Zeichen. Keine Überschriften, keine Listen. Der letzte Absatz öffnet (Vorläufigkeitsmarker oder Frage). Beginnt er mit So, Damit, Somit oder Also, muss er selbst sichtbar offen bleiben; eine Schlussgeste ohne Öffnung ist ausgeschlossen.
+{{MIN_ABSAETZE}} bis {{MAX_ABSAETZE}} Absätze gefaltete Prosa, zusammen {{MIN_ZEICHEN}} bis {{MAX_ZEICHEN}} Zeichen. Keine Überschriften, keine Listen. Der letzte Absatz öffnet (Vorläufigkeitsmarker oder Frage). Beginnt er mit So, Damit, Somit oder Also, muss er selbst sichtbar offen bleiben; eine Schlussgeste ohne Öffnung ist ausgeschlossen. Mindestens {{MIN_VORLAEUFIGKEIT}} Vorläufigkeitsmarker im ganzen Text; Offenheit, die keine der gezählten Wendungen trägt, erkennt der Schutzwall nicht. Gezählte Vorläufigkeitsmarker (Beispiele): „zeigt sich“, „bleibt offen“, „entzieht sich“, „vorläufig“, „noch nicht“, „unabgeschlossen“, „in der Schwebe“, „ließe sich“, „wäre zu fragen“, „deutet sich an“, „öffnet sich“, „lässt offen“, „tastend“.
 === SPANNUNGEN ===
 Komma-getrennte IDs der Spannungen, in denen sich der Text bewegt.
 === ANKER ===
