@@ -411,6 +411,37 @@ Formprinzipien und Spannungen stehen versioniert in `prompts/metawerk/`;
 wer sie ändert, zählt `version` hoch. Ältere Texte werden dann nur noch mit
 Warnungen statt Fehlern gemessen.
 
+
+### 16. „Metawerk-Lauf rot: Nach 3 Versuchen keine formprinzipientreue Bestimmung“
+
+Der Erzeugungsschritt (`pnpm metawerk resonanz|fortschreibung`,
+`.github/workflows/metawerk.yml`) ist nicht an der Infrastruktur gescheitert,
+sondern an den Formprinzipien — das ist der Normalfall eines funktionierenden
+Schutzwalls. Rot wird es erst, wenn alle Versuche reißen. Am 05.12.2026
+(Run `47542914198`) lag das an zwei Dingen, beide behoben, beide
+dokumentiert in `docs/metawerk.md` → „Wenn die Schutzwälle dreimal ablehnen":
+
+- Die Korrektur nannte nur die Befunde des **letzten** Entwurfs, also behob
+  jeder Versuch seinen Vorhalt und riss auf, was der vorige hielt
+  (`vorlaeufigkeit` → `schliessung`+`genealogie` → `vorlaeufigkeit`). Jetzt
+  sammelt `sammleBefunde` über alle Versuche, und der Prompt trägt eine
+  Halte-Liste.
+- `minVorlaeufigkeit` wurde geprüft, aber **keinem Prompt gesagt** (die
+  Anker-Obergrenze stand längst drin). Jetzt steht `{{MIN_VORLAEUFIGKEIT}}`
+  aus `LIMITS[art]` in beiden Dienst-Prompts, samt der Wendungen, die der
+  Prüfer zählt; ein Test hält Prompt und Prüfer zusammen.
+
+**Beim Ändern:** die Dienst-Prompts (`prompts/metawerk/{resonanzstelle,
+werkfortschreibung}.md`) tragen eine eigene `version` — die hochzuzählen ist
+harmlos. Die `version` in `formprinzipien.md` hochzuzählen ist es **nicht**:
+`validate.ts` misst Texte mit älterer `formprinzipien_version` danach nur
+noch mit Warnungen. Zählbare Quoten gehören also in die Dienst-Prompts, nicht
+in die Formprinzipien (die ohnehin wörtlich festgelegt sind).
+
+Dritter Fall desselben Musters im Repo: eine Regel existiert, wird geprüft,
+aber die Stelle, die sie erfüllen soll, erfährt sie nicht. Vgl.
+`verify-concept-voice.mjs`, das in keinem Workflow lief (Selbst-Erweiterungs-
+Abschnitt), und den `auto-curate`-Gate-Step (Fallstrick #14).
 ---
 
 ## Korpus-Datenfluss

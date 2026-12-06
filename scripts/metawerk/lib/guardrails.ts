@@ -389,10 +389,39 @@ export function hasFehler(b: Befund[]): boolean {
 }
 
 /** Kompakte Rückmeldung für den Korrekturlauf im Prompt. */
-export function befundeAlsKorrektur(b: Befund[]): string {
-  const f = b.filter(x => x.schwere === "fehler");
-  const w = b.filter(x => x.schwere === "warnung");
+/** Schlüssel einer Verletzung: Prinzip + Regel, ohne den wechselnden Detailtext. */
+const regelSchluessel = (b: Befund): string => `${b.prinzip}|${b.regel}`;
+
+/**
+ * Sammelt Befunde über Versuche hinweg. Eine einmal verletzte Regel bleibt in
+ * der Liste, auch wenn der nächste Entwurf sie einhält — sonst fällt sie aus
+ * der Korrektur und der Entwurf danach verletzt sie wieder. Genau das war am
+ * 05.12.2026 im Metawerk-Lauf zu sehen: Versuch 1 riss `vorlaeufigkeit`,
+ * Versuch 2 hielt sie und riss `schliessung` + `genealogie`, Versuch 3 hielt
+ * `schliessung` und riss `vorlaeufigkeit` wieder. Der jüngste Detailtext
+ * gewinnt, damit die genannten Zahlen aktuell sind.
+ */
+export function sammleBefunde(bisher: readonly Befund[], neu: readonly Befund[]): Befund[] {
+  const out = bisher.slice();
+  for (const b of neu) {
+    const i = out.findIndex(x => regelSchluessel(x) === regelSchluessel(b));
+    if (i >= 0) out[i] = b; else out.push(b);
+  }
+  return out;
+}
+
+/**
+ * Korrekturtext für den nächsten Versuch. `aktuell` sind die Befunde des
+ * letzten Entwurfs, `frueher` die gesammelten aller Versuche (sammleBefunde).
+ * Regeln, die nur früher verletzt waren, erscheinen als Halte-Liste: der
+ * letzte Entwurf hat sie eingehalten und soll das weiter tun.
+ */
+export function befundeAlsKorrektur(aktuell: readonly Befund[], frueher: readonly Befund[] = []): string {
+  const f = aktuell.filter(x => x.schwere === "fehler");
+  const w = aktuell.filter(x => x.schwere === "warnung");
   if (!f.length) return "";
+  const jetzt = new Set(aktuell.map(regelSchluessel));
+  const gehalten = frueher.filter(x => x.schwere === "fehler" && !jetzt.has(regelSchluessel(x)));
   const lines = [
     "KORREKTUR: Der vorige Entwurf verletzte die Formprinzipien. Schreibe ihn neu und vermeide genau diese Befunde:",
     ...f.map(x => `- [${x.prinzip}] ${x.regel}: ${x.detail}`),
@@ -400,6 +429,10 @@ export function befundeAlsKorrektur(b: Befund[]): string {
   if (w.length) {
     lines.push("Außerdem lagen Warnungen vor (allein kein Ablehnungsgrund, bitte trotzdem beheben):");
     lines.push(...w.map(x => `- [${x.prinzip}] ${x.regel}: ${x.detail}`));
+  }
+  if (gehalten.length) {
+    lines.push("Diese Regeln hielt der vorige Entwurf ein, frühere Entwürfe verletzten sie — halte sie weiter ein:");
+    lines.push(...gehalten.map(x => `- [${x.prinzip}] ${x.regel}`));
   }
   return lines.join("\n");
 }
