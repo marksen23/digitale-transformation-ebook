@@ -1,38 +1,86 @@
 {
-  "generatedAt": "2026-12-08T15:35:53.815Z",
+  "generatedAt": "2026-12-08T15:43:00.227Z",
   "minCooccurrence": 2,
   "candidates": [
     {
       "source": "werden",
       "target": "zeit",
-      "cooccurrence": 27,
+      "cooccurrence": 28,
       "endpoints": {
-        "dialog": 23,
+        "dialog": 24,
         "analyse": 4
       },
       "sampleEntryIds": [
+        "MXEVA77P-B0E87324",
         "MXEUZ122-1D727566",
         "MXEUX67A-9AD65D28",
         "MXEUV7UZ-55667DAB",
-        "MXEUTPHL-0907D043",
-        "MXEUQGG1-716F8A85"
+        "MXEUTPHL-0907D043"
       ]
     },
     {
       "source": "sein",
       "target": "zeit",
-      "cooccurrence": 25,
+      "cooccurrence": 26,
       "endpoints": {
-        "dialog": 23,
+        "dialog": 24,
         "analyse": 1,
         "path-analyse": 1
       },
       "sampleEntryIds": [
+        "MXEVA77P-B0E87324",
         "MXEUZ122-1D727566",
         "MXEUX67A-9AD65D28",
         "MXEUV7UZ-55667DAB",
-        "MXEUTPHL-0907D043",
-        "MXEUQGG1-716F8A85"
+        "MXEUTPHL-0907D043"
+      ]
+    },
+    {
+      "source": "lm-spiegel",
+      "target": "sein",
+      "cooccurrence": 25,
+      "endpoints": {
+        "dialog": 24,
+        "analyse": 1
+      },
+      "sampleEntryIds": [
+        "MXEVA77P-B0E87324",
+        "MXEUZ122-1D727566",
+        "MXEUX67A-9AD65D28",
+        "MXEUV7UZ-55667DAB",
+        "MXEUTPHL-0907D043"
+      ]
+    },
+    {
+      "source": "lm-spiegel",
+      "target": "werden",
+      "cooccurrence": 25,
+      "endpoints": {
+        "dialog": 24,
+        "analyse": 1
+      },
+      "sampleEntryIds": [
+        "MXEVA77P-B0E87324",
+        "MXEUZ122-1D727566",
+        "MXEUX67A-9AD65D28",
+        "MXEUV7UZ-55667DAB",
+        "MXEUTPHL-0907D043"
+      ]
+    },
+    {
+      "source": "lm-spiegel",
+      "target": "zeit",
+      "cooccurrence": 25,
+      "endpoints": {
+        "dialog": 24,
+        "analyse": 1
+      },
+      "sampleEntryIds": [
+        "MXEVA77P-B0E87324",
+        "MXEUZ122-1D727566",
+        "MXEUX67A-9AD65D28",
+        "MXEUV7UZ-55667DAB",
+        "MXEUTPHL-0907D043"
       ]
     },
     {
@@ -50,54 +98,6 @@
         "MQ5XNFSV-CD34905C",
         "MQ5XLW2D-D3E90BBC",
         "MQ5XK9H2-8A6837CC"
-      ]
-    },
-    {
-      "source": "lm-spiegel",
-      "target": "sein",
-      "cooccurrence": 24,
-      "endpoints": {
-        "dialog": 23,
-        "analyse": 1
-      },
-      "sampleEntryIds": [
-        "MXEUZ122-1D727566",
-        "MXEUX67A-9AD65D28",
-        "MXEUV7UZ-55667DAB",
-        "MXEUTPHL-0907D043",
-        "MXEUQGG1-716F8A85"
-      ]
-    },
-    {
-      "source": "lm-spiegel",
-      "target": "werden",
-      "cooccurrence": 24,
-      "endpoints": {
-        "dialog": 23,
-        "analyse": 1
-      },
-      "sampleEntryIds": [
-        "MXEUZ122-1D727566",
-        "MXEUX67A-9AD65D28",
-        "MXEUV7UZ-55667DAB",
-        "MXEUTPHL-0907D043",
-        "MXEUQGG1-716F8A85"
-      ]
-    },
-    {
-      "source": "lm-spiegel",
-      "target": "zeit",
-      "cooccurrence": 24,
-      "endpoints": {
-        "dialog": 23,
-        "analyse": 1
-      },
-      "sampleEntryIds": [
-        "MXEUZ122-1D727566",
-        "MXEUX67A-9AD65D28",
-        "MXEUV7UZ-55667DAB",
-        "MXEUTPHL-0907D043",
-        "MXEUQGG1-716F8A85"
       ]
     },
     {
@@ -1666,6 +1666,6 @@
     "totalPairs": 499,
     "candidatesCount": 123,
     "existingEdges": 134,
-    "maxCooccurrence": 27
+    "maxCooccurrence": 28
   }
 }

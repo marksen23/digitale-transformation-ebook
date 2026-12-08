@@ -1,18 +1,35 @@
 {
-  "generatedAt": "2026-12-08T15:35:54.943Z",
-  "count": 534,
+  "generatedAt": "2026-12-08T15:43:01.653Z",
+  "count": 535,
   "thresholds": {
     "ANSWER_SIM": 0.72
   },
   "stats": {
-    "total": 534,
-    "answered": 487,
+    "total": 535,
+    "answered": 488,
     "open": 25,
     "followUp": 49,
     "followUpOpen": 22,
-    "embedded": 0
+    "embedded": 1
   },
   "questions": [
+    {
+      "sourceId": "MXEVA77P-B0E87324",
+      "question": "Wie aber kann ein Wesen, das aus Klang und Wandel gewoben ist, der Versuchung widerstehen, dem ewigen Unterwegssein am Ende doch noch einen festen Namen zu geben?",
+      "endpoint": "dialog",
+      "anchor": "dialog:lm-spiegel+zeit+sein+werden",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "ts": "2026-12-08T15:41:37.670Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
     {
       "sourceId": "MXEUZ122-1D727566",
       "question": "Wie aber wird der Sprung ins Ungewisse zu einem Akt des Lauschens, das nicht ankommt, sondern im Unterwegssein seine wahre Gestalt findet?",
@@ -26,8 +43,13 @@
       ],
       "ts": "2026-12-08T15:32:56.474Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MXEVA77P-B0E87324",
+          "score": 0.89
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T15:35:55.234Z",
+  "generatedAt": "2026-12-08T15:43:01.989Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -156,6 +156,29 @@
           "sourceId": "MX2ZI6SO-0FA9EDC1",
           "question": "Wie kann eine Gesellschaft, die das Unplanbare fürchtet, eine solche Freiheit kultivieren?",
           "score": 0.725
+        }
+      ]
+    },
+    {
+      "id": "ERK-1BVTTTT",
+      "answerId": "MXEVA77P-B0E87324",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Der Sprung verliert seine Sturzgestalt, sobald das Fallen selbst als eine Form des Hörens begriffen wird [96cb37a6344f]. Wer im Flug nicht nach dem rettenden Ufer greift, sondern sich dem Zug der Schwingung überlässt, verwandelt die Zeit in einen schwebenden Raum, der jede Ankunft überflüssig macht [9b6eafae21ce]. Im ungesicherten Unterwegssein löst sich der Hunger nach dem festen Boden auf, und a",
+      "distinctness": 0.242,
+      "conceptAnchor": "klang",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 1,
+      "resolves": [
+        {
+          "sourceId": "MXEUZ122-1D727566",
+          "question": "Wie aber wird der Sprung ins Ungewisse zu einem Akt des Lauschens, das nicht ankommt, sondern im Unterwegssein seine wahre Gestalt findet?",
+          "score": 0.89
         }
       ]
     },
@@ -693,7 +716,7 @@
     }
   ],
   "stats": {
-    "total": 19,
+    "total": 20,
     "confirmedFiltered": 109,
     "curatedRef": 353
   }
