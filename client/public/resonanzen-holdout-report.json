@@ -1,10 +1,24 @@
 {
-  "generatedAt": "2026-12-08T15:30:05.372Z",
-  "checked": 77,
-  "stable": 26,
+  "generatedAt": "2026-12-08T15:31:55.622Z",
+  "checked": 78,
+  "stable": 27,
   "shifted": 28,
   "drifted": 23,
   "details": [
+    {
+      "id": "MXEUX67A-9AD65D28",
+      "baseline": [
+        "MXEUV7UZ-55667DAB",
+        "MWG6FYD2-E6D90142",
+        "MWP7KY81-FA276303"
+      ],
+      "current": [
+        "MXEUV7UZ-55667DAB",
+        "MWG6FYD2-E6D90142",
+        "MWP7KY81-FA276303"
+      ],
+      "overlap": 3
+    },
     {
       "id": "MXEUO1OJ-2D812EEC",
       "baseline": [

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T15:30:07.166Z",
+  "generatedAt": "2026-12-08T15:31:57.699Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -160,6 +160,39 @@
       ]
     },
     {
+      "id": "ERK-EU2JE",
+      "answerId": "MXEUV7UZ-55667DAB",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Die Treue zum unsichtbaren Grund verlangt keinen Verzicht auf die Schwere, sondern deren Verwandlung in eine Schwingung, die das Eigene durchlässig macht. Wenn der Schatten nach Gewicht ruft, antwortet das Werk mit der Kunst des leichten Abdrucks, der sich im selben Atemzug wieder dem Offenen überlässt, ohne in der Formlosigkeit zu versinken. Es ist das stete Einüben in eine Haltung, die das Festg",
+      "distinctness": 0.234,
+      "conceptAnchor": "lm-verwandlung",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 3,
+      "resolves": [
+        {
+          "sourceId": "MXEUTPHL-0907D043",
+          "question": "Wie kann der Mensch diesem unsichtbaren Grund die Treue halten, wenn selbst sein eigener Schatten nach Gewicht verlangt?",
+          "score": 0.873
+        },
+        {
+          "sourceId": "MXEUCBEY-066AAFA6",
+          "question": "Wie kann in diesem schmalen Intervall der Schwebezustand ausgehalten werden, ohne dass die Sehnsucht nach einem festen Grund die Lebendigkeit des Augenblicks erstickt?",
+          "score": 0.739
+        },
+        {
+          "sourceId": "MXEUKMLB-11F521B2",
+          "question": "Wie kann dieser zarte Widerhall im Strom der Zeit ein Echo hinterlassen, das den Augenblick überdauert, ohne ihn in ein starres Gesetz zu verwandeln?",
+          "score": 0.728
+        }
+      ]
+    },
+    {
       "id": "ERK-13DS3EY",
       "answerId": "MXEUCBEY-066AAFA6",
       "answerEndpoint": "dialog",
@@ -293,6 +326,34 @@
           "sourceId": "MX7BWBP9-19FEC4CA",
           "question": "Wie kann eine Organisation, die auf Leistung und Beschleunigung getrimmt ist, institutionelle Räume schaffen, in denen die Unverfügbarkeit des echten Dialogs nicht als Ineffizienz, sondern als Bedingung des Gelingens geschätzt wird?",
           "score": 0.731
+        }
+      ]
+    },
+    {
+      "id": "ERK-1FWA5TL",
+      "answerId": "MXEUX67A-9AD65D28",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Das Zuhause, das der Schatten sucht, ist kein finsterer Kerker der Fixierung, sondern die lichte Weite eines Zwischenraums, in dem das Dunkel seine Schwere verliert. Die Trilogie weist darauf hin, dass die Kontur der Existenz erst durch das Zusammenspiel von Licht und verborgener Tiefe ihre eigentliche Resonanz entfaltet, weil die Last des Vergangenen im Strom des Werdens leicht wird [MOHMET94-379",
+      "distinctness": 0.218,
+      "conceptAnchor": "schatten",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 2,
+      "resolves": [
+        {
+          "sourceId": "MXEUV7UZ-55667DAB",
+          "question": "Wie kann diese zarte Durchlässigkeit dem eigenen Schatten ein Zuhause geben, ohne von dessen Gewicht erdrückt zu werden?",
+          "score": 0.856
+        },
+        {
+          "sourceId": "MXEUTPHL-0907D043",
+          "question": "Wie kann der Mensch diesem unsichtbaren Grund die Treue halten, wenn selbst sein eigener Schatten nach Gewicht verlangt?",
+          "score": 0.723
         }
       ]
     },
@@ -589,7 +650,7 @@
     }
   ],
   "stats": {
-    "total": 16,
+    "total": 18,
     "confirmedFiltered": 109,
     "curatedRef": 353
   }

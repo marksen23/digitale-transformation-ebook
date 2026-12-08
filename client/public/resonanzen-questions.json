@@ -1,18 +1,57 @@
 {
-  "generatedAt": "2026-12-08T15:30:06.832Z",
-  "count": 531,
+  "generatedAt": "2026-12-08T15:31:57.324Z",
+  "count": 533,
   "thresholds": {
     "ANSWER_SIM": 0.72
   },
   "stats": {
-    "total": 531,
-    "answered": 484,
+    "total": 533,
+    "answered": 486,
     "open": 25,
     "followUp": 49,
     "followUpOpen": 22,
-    "embedded": 1
+    "embedded": 2
   },
   "questions": [
+    {
+      "sourceId": "MXEUX67A-9AD65D28",
+      "question": "Wie aber kann diese versöhnte Schwere noch den Mut finden, sich ins Ungewisse zu werfen, wenn sie im eigenen Schatten endlich eine Heimat gefunden hat?",
+      "endpoint": "dialog",
+      "anchor": "dialog:lm-spiegel+zeit+sein+werden",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "ts": "2026-12-08T15:31:29.830Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MXEUV7UZ-55667DAB",
+      "question": "Wie kann diese zarte Durchlässigkeit dem eigenen Schatten ein Zuhause geben, ohne von dessen Gewicht erdrückt zu werden?",
+      "endpoint": "dialog",
+      "anchor": "dialog:lm-spiegel+zeit+sein+werden",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "ts": "2026-12-08T15:29:58.667Z",
+      "dupCount": 0,
+      "answeredBy": [
+        {
+          "id": "MXEUX67A-9AD65D28",
+          "score": 0.856
+        }
+      ],
+      "answered": true,
+      "followUp": false
+    },
     {
       "sourceId": "MXEUTPHL-0907D043",
       "question": "Wie kann der Mensch diesem unsichtbaren Grund die Treue halten, wenn selbst sein eigener Schatten nach Gewicht verlangt?",
@@ -26,8 +65,17 @@
       ],
       "ts": "2026-12-08T15:28:48.201Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MXEUV7UZ-55667DAB",
+          "score": 0.873
+        },
+        {
+          "id": "MXEUX67A-9AD65D28",
+          "score": 0.723
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -125,6 +173,10 @@
         {
           "id": "MXEUO1OJ-2D812EEC",
           "score": 0.758
+        },
+        {
+          "id": "MXEUV7UZ-55667DAB",
+          "score": 0.728
         }
       ],
       "answered": true,
@@ -251,6 +303,10 @@
         {
           "id": "MXEUFL92-CCE983A4",
           "score": 0.742
+        },
+        {
+          "id": "MXEUV7UZ-55667DAB",
+          "score": 0.739
         }
       ],
       "answered": true,
