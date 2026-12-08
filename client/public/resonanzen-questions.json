@@ -1,18 +1,57 @@
 {
-  "generatedAt": "2026-12-08T15:20:22.420Z",
-  "count": 525,
+  "generatedAt": "2026-12-08T15:22:02.710Z",
+  "count": 527,
   "thresholds": {
     "ANSWER_SIM": 0.72
   },
   "stats": {
-    "total": 525,
-    "answered": 477,
+    "total": 527,
+    "answered": 479,
     "open": 26,
     "followUp": 49,
     "followUpOpen": 22,
-    "embedded": 1
+    "embedded": 2
   },
   "questions": [
+    {
+      "sourceId": "MXEUKMLB-11F521B2",
+      "question": "Wie kann dieser zarte Widerhall im Strom der Zeit ein Echo hinterlassen, das den Augenblick überdauert, ohne ihn in ein starres Gesetz zu verwandeln?",
+      "endpoint": "dialog",
+      "anchor": "dialog:lm-spiegel+zeit+sein+werden",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "ts": "2026-12-08T15:21:44.543Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MXEUITVK-87F0D9F9",
+      "question": "Wie kann diese fließende Durchlässigkeit ihren eigenen Ursprung berühren, ohne in der Formlosigkeit des reinen Stroms zu verwehen?",
+      "endpoint": "dialog",
+      "anchor": "dialog:lm-spiegel+zeit+sein+werden",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "ts": "2026-12-08T15:20:20.673Z",
+      "dupCount": 0,
+      "answeredBy": [
+        {
+          "id": "MXEUKMLB-11F521B2",
+          "score": 0.854
+        }
+      ],
+      "answered": true,
+      "followUp": false
+    },
     {
       "sourceId": "MXEUH6RS-06EF15EF",
       "question": "Wie kann ein solches flüchtiges Innehalten den anstürmenden Mauern standhalten, ohne selbst zu starrem Stein zu erstarren?",
@@ -26,8 +65,17 @@
       ],
       "ts": "2026-12-08T15:19:04.072Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MXEUITVK-87F0D9F9",
+          "score": 0.866
+        },
+        {
+          "id": "MXEUKMLB-11F521B2",
+          "score": 0.738
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -7106,6 +7154,10 @@
         {
           "id": "MASTER-649038AE",
           "score": 0.748
+        },
+        {
+          "id": "MXEUITVK-87F0D9F9",
+          "score": 0.731
         }
       ],
       "answered": true,

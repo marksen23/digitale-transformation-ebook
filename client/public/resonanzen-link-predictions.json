@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T15:20:20.999Z",
+  "generatedAt": "2026-12-08T15:22:01.617Z",
   "minCooccurrence": 2,
   "candidates": [
     {
@@ -22,17 +22,34 @@
     {
       "source": "werden",
       "target": "zeit",
-      "cooccurrence": 18,
+      "cooccurrence": 20,
       "endpoints": {
-        "dialog": 14,
+        "dialog": 16,
         "analyse": 4
       },
       "sampleEntryIds": [
+        "MXEUKMLB-11F521B2",
+        "MXEUITVK-87F0D9F9",
         "MXEUH6RS-06EF15EF",
         "MXEUFL92-CCE983A4",
-        "MXEUDVBX-405DFCA5",
-        "MXEUCBEY-066AAFA6",
-        "MXEUA8VF-603754F5"
+        "MXEUDVBX-405DFCA5"
+      ]
+    },
+    {
+      "source": "sein",
+      "target": "zeit",
+      "cooccurrence": 18,
+      "endpoints": {
+        "dialog": 16,
+        "analyse": 1,
+        "path-analyse": 1
+      },
+      "sampleEntryIds": [
+        "MXEUKMLB-11F521B2",
+        "MXEUITVK-87F0D9F9",
+        "MXEUH6RS-06EF15EF",
+        "MXEUFL92-CCE983A4",
+        "MXEUDVBX-405DFCA5"
       ]
     },
     {
@@ -53,68 +70,51 @@
       ]
     },
     {
-      "source": "sein",
-      "target": "zeit",
-      "cooccurrence": 16,
-      "endpoints": {
-        "dialog": 14,
-        "analyse": 1,
-        "path-analyse": 1
-      },
-      "sampleEntryIds": [
-        "MXEUH6RS-06EF15EF",
-        "MXEUFL92-CCE983A4",
-        "MXEUDVBX-405DFCA5",
-        "MXEUCBEY-066AAFA6",
-        "MXEUA8VF-603754F5"
-      ]
-    },
-    {
       "source": "lm-spiegel",
       "target": "sein",
-      "cooccurrence": 15,
+      "cooccurrence": 17,
       "endpoints": {
-        "dialog": 14,
+        "dialog": 16,
         "analyse": 1
       },
       "sampleEntryIds": [
+        "MXEUKMLB-11F521B2",
+        "MXEUITVK-87F0D9F9",
         "MXEUH6RS-06EF15EF",
         "MXEUFL92-CCE983A4",
-        "MXEUDVBX-405DFCA5",
-        "MXEUCBEY-066AAFA6",
-        "MXEUA8VF-603754F5"
+        "MXEUDVBX-405DFCA5"
       ]
     },
     {
       "source": "lm-spiegel",
       "target": "werden",
-      "cooccurrence": 15,
+      "cooccurrence": 17,
       "endpoints": {
-        "dialog": 14,
+        "dialog": 16,
         "analyse": 1
       },
       "sampleEntryIds": [
+        "MXEUKMLB-11F521B2",
+        "MXEUITVK-87F0D9F9",
         "MXEUH6RS-06EF15EF",
         "MXEUFL92-CCE983A4",
-        "MXEUDVBX-405DFCA5",
-        "MXEUCBEY-066AAFA6",
-        "MXEUA8VF-603754F5"
+        "MXEUDVBX-405DFCA5"
       ]
     },
     {
       "source": "lm-spiegel",
       "target": "zeit",
-      "cooccurrence": 15,
+      "cooccurrence": 17,
       "endpoints": {
-        "dialog": 14,
+        "dialog": 16,
         "analyse": 1
       },
       "sampleEntryIds": [
+        "MXEUKMLB-11F521B2",
+        "MXEUITVK-87F0D9F9",
         "MXEUH6RS-06EF15EF",
         "MXEUFL92-CCE983A4",
-        "MXEUDVBX-405DFCA5",
-        "MXEUCBEY-066AAFA6",
-        "MXEUA8VF-603754F5"
+        "MXEUDVBX-405DFCA5"
       ]
     },
     {
