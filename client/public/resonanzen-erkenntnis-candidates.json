@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T15:16:40.755Z",
+  "generatedAt": "2026-12-08T15:18:30.394Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -29,6 +29,49 @@
           "sourceId": "MX7BTEVI-0131AC47",
           "question": "Wie lässt sich eine institutionelle Sprache finden, die den Wert des Unvorhersehbaren rechtfertigt, ohne es sogleich wieder in Kennzahlen zu ersticken?",
           "score": 0.74
+        }
+      ]
+    },
+    {
+      "id": "ERK-1VFQ7G5",
+      "answerId": "MXEUFL92-CCE983A4",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Der Übergang vom Sturz zur Heimat vollzieht sich nicht durch einen bewussten Willensakt, der die Angst einfach wegbefiehlt, sondern durch das langsame, schmerzliche Eingewöhnen in den Zustand der Konturlosigkeit [ada201034aa7]. Wenn die Maschine uns unablässig verspricht, jeden Fehltritt abzufangen, wird der Sprung ins Ungewisse zur eigentlichen Übung des Menschseins, die sich jeder Garantie entzi",
+      "distinctness": 0.245,
+      "conceptAnchor": "öffnung",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 5,
+      "resolves": [
+        {
+          "sourceId": "MXEUDVBX-405DFCA5",
+          "question": "Wie aber lässt sich die Furcht vor dem Absturz in jene schöpferische Offenheit verwandeln, die den ungesicherten Augenblick als Heimat begreift?",
+          "score": 0.907
+        },
+        {
+          "sourceId": "MQ5WX52Q-442369F2",
+          "question": "Wie aber kann sie diese Unruhe nicht nur ertragen, sondern als schöpferische Kraft bewahren, ohne in die Beliebigkeit des Formlosen abzugleiten?",
+          "score": 0.744
+        },
+        {
+          "sourceId": "MXEUCBEY-066AAFA6",
+          "question": "Wie kann in diesem schmalen Intervall der Schwebezustand ausgehalten werden, ohne dass die Sehnsucht nach einem festen Grund die Lebendigkeit des Augenblicks erstickt?",
+          "score": 0.742
+        },
+        {
+          "sourceId": "MQ5X9PGR-F8698E7E",
+          "question": "Wie aber kann diese dynamische Beständigkeit des Vertrauens jene Ängste überwinden, die aus der Unvorhersehbarkeit des Wandels erwachsen?",
+          "score": 0.736
+        },
+        {
+          "sourceId": "MX2ZI6SO-0FA9EDC1",
+          "question": "Wie kann eine Gesellschaft, die das Unplanbare fürchtet, eine solche Freiheit kultivieren?",
+          "score": 0.725
         }
       ]
     },
@@ -310,7 +353,7 @@
     }
   ],
   "stats": {
-    "total": 8,
+    "total": 9,
     "confirmedFiltered": 109,
     "curatedRef": 353
   }

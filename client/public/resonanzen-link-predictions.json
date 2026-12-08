@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T15:16:38.995Z",
+  "generatedAt": "2026-12-08T15:18:28.605Z",
   "minCooccurrence": 2,
   "candidates": [
     {
@@ -39,82 +39,82 @@
     {
       "source": "werden",
       "target": "zeit",
-      "cooccurrence": 15,
+      "cooccurrence": 17,
       "endpoints": {
-        "dialog": 11,
+        "dialog": 13,
         "analyse": 4
       },
       "sampleEntryIds": [
+        "MXEUFL92-CCE983A4",
+        "MXEUDVBX-405DFCA5",
         "MXEUCBEY-066AAFA6",
         "MXEUA8VF-603754F5",
-        "MXEU7LJP-CD02711D",
-        "MXEU5TCZ-F56A3103",
-        "MXEU3EHI-4CB3D378"
+        "MXEU7LJP-CD02711D"
       ]
     },
     {
       "source": "sein",
       "target": "zeit",
-      "cooccurrence": 13,
+      "cooccurrence": 15,
       "endpoints": {
-        "dialog": 11,
+        "dialog": 13,
         "analyse": 1,
         "path-analyse": 1
       },
       "sampleEntryIds": [
+        "MXEUFL92-CCE983A4",
+        "MXEUDVBX-405DFCA5",
         "MXEUCBEY-066AAFA6",
         "MXEUA8VF-603754F5",
-        "MXEU7LJP-CD02711D",
-        "MXEU5TCZ-F56A3103",
-        "MXEU3EHI-4CB3D378"
+        "MXEU7LJP-CD02711D"
       ]
     },
     {
       "source": "lm-spiegel",
       "target": "sein",
-      "cooccurrence": 12,
+      "cooccurrence": 14,
       "endpoints": {
-        "dialog": 11,
+        "dialog": 13,
         "analyse": 1
       },
       "sampleEntryIds": [
+        "MXEUFL92-CCE983A4",
+        "MXEUDVBX-405DFCA5",
         "MXEUCBEY-066AAFA6",
         "MXEUA8VF-603754F5",
-        "MXEU7LJP-CD02711D",
-        "MXEU5TCZ-F56A3103",
-        "MXEU3EHI-4CB3D378"
+        "MXEU7LJP-CD02711D"
       ]
     },
     {
       "source": "lm-spiegel",
       "target": "werden",
-      "cooccurrence": 12,
+      "cooccurrence": 14,
       "endpoints": {
-        "dialog": 11,
+        "dialog": 13,
         "analyse": 1
       },
       "sampleEntryIds": [
+        "MXEUFL92-CCE983A4",
+        "MXEUDVBX-405DFCA5",
         "MXEUCBEY-066AAFA6",
         "MXEUA8VF-603754F5",
-        "MXEU7LJP-CD02711D",
-        "MXEU5TCZ-F56A3103",
-        "MXEU3EHI-4CB3D378"
+        "MXEU7LJP-CD02711D"
       ]
     },
     {
       "source": "lm-spiegel",
       "target": "zeit",
-      "cooccurrence": 12,
+      "cooccurrence": 14,
       "endpoints": {
-        "dialog": 11,
+        "dialog": 13,
         "analyse": 1
       },
       "sampleEntryIds": [
+        "MXEUFL92-CCE983A4",
+        "MXEUDVBX-405DFCA5",
         "MXEUCBEY-066AAFA6",
         "MXEUA8VF-603754F5",
-        "MXEU7LJP-CD02711D",
-        "MXEU5TCZ-F56A3103",
-        "MXEU3EHI-4CB3D378"
+        "MXEU7LJP-CD02711D"
       ]
     },
     {

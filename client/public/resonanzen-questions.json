@@ -1,18 +1,57 @@
 {
-  "generatedAt": "2026-12-08T15:16:40.427Z",
-  "count": 522,
+  "generatedAt": "2026-12-08T15:18:30.113Z",
+  "count": 524,
   "thresholds": {
     "ANSWER_SIM": 0.72
   },
   "stats": {
-    "total": 522,
-    "answered": 474,
+    "total": 524,
+    "answered": 476,
     "open": 26,
     "followUp": 49,
     "followUpOpen": 22,
-    "embedded": 1
+    "embedded": 2
   },
   "questions": [
+    {
+      "sourceId": "MXEUFL92-CCE983A4",
+      "question": "Wie aber kann diese Heimat im Ungesicherten Bestand haben, wenn die Welt um uns herum unerbittlich nach neuen Mauern und Sicherheiten verlangt?",
+      "endpoint": "dialog",
+      "anchor": "dialog:lm-spiegel+zeit+sein+werden",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "ts": "2026-12-08T15:17:49.526Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MXEUDVBX-405DFCA5",
+      "question": "Wie aber lässt sich die Furcht vor dem Absturz in jene schöpferische Offenheit verwandeln, die den ungesicherten Augenblick als Heimat begreift?",
+      "endpoint": "dialog",
+      "anchor": "dialog:lm-spiegel+zeit+sein+werden",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "ts": "2026-12-08T15:16:29.277Z",
+      "dupCount": 0,
+      "answeredBy": [
+        {
+          "id": "MXEUFL92-CCE983A4",
+          "score": 0.907
+        }
+      ],
+      "answered": true,
+      "followUp": false
+    },
     {
       "sourceId": "MXEUCBEY-066AAFA6",
       "question": "Wie kann in diesem schmalen Intervall der Schwebezustand ausgehalten werden, ohne dass die Sehnsucht nach einem festen Grund die Lebendigkeit des Augenblicks erstickt?",
@@ -26,8 +65,17 @@
       ],
       "ts": "2026-12-08T15:15:16.810Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MXEUDVBX-405DFCA5",
+          "score": 0.887
+        },
+        {
+          "id": "MXEUFL92-CCE983A4",
+          "score": 0.742
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -1160,6 +1208,10 @@
         {
           "id": "MXETYPH4-4D590F4D",
           "score": 0.858
+        },
+        {
+          "id": "MXEUFL92-CCE983A4",
+          "score": 0.725
         }
       ],
       "answered": true,
@@ -2906,8 +2958,8 @@
           "score": 0.751
         },
         {
-          "id": "MWS6LXHZ-C8ACC98A",
-          "score": 0.736
+          "id": "MXEUDVBX-405DFCA5",
+          "score": 0.741
         }
       ],
       "answered": true,
@@ -8749,6 +8801,14 @@
         {
           "id": "MQ5XB7XF-18E49106",
           "score": 0.861
+        },
+        {
+          "id": "MXEUDVBX-405DFCA5",
+          "score": 0.738
+        },
+        {
+          "id": "MXEUFL92-CCE983A4",
+          "score": 0.736
         }
       ],
       "answered": true,
@@ -8953,6 +9013,14 @@
         {
           "id": "MQ5WYJFU-60EB210E",
           "score": 0.863
+        },
+        {
+          "id": "MXEUDVBX-405DFCA5",
+          "score": 0.763
+        },
+        {
+          "id": "MXEUFL92-CCE983A4",
+          "score": 0.744
         }
       ],
       "answered": true,
