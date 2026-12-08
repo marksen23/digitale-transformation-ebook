@@ -1,18 +1,35 @@
 {
-  "generatedAt": "2026-12-08T15:23:55.369Z",
-  "count": 528,
+  "generatedAt": "2026-12-08T15:25:54.081Z",
+  "count": 529,
   "thresholds": {
     "ANSWER_SIM": 0.72
   },
   "stats": {
-    "total": 528,
-    "answered": 480,
-    "open": 26,
+    "total": 529,
+    "answered": 482,
+    "open": 25,
     "followUp": 49,
     "followUpOpen": 22,
     "embedded": 1
   },
   "questions": [
+    {
+      "sourceId": "MXEUO1OJ-2D812EEC",
+      "question": "Wie kann das so verwandelte Subjekt nun im eigenen Schweigen weitertönen, wenn die Welt um es herum nur nach vernehmbaren Antworten verlangt?",
+      "endpoint": "dialog",
+      "anchor": "dialog:lm-spiegel+zeit+sein+werden",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "ts": "2026-12-08T15:24:24.068Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
     {
       "sourceId": "MXEUMEJ3-68F79EB6",
       "question": "Wie aber kann das nachklingende Echo den Hörer verwandeln, ohne dass die Stimme jemals einen Namen trug?",
@@ -26,8 +43,13 @@
       ],
       "ts": "2026-12-08T15:23:07.408Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MXEUO1OJ-2D812EEC",
+          "score": 0.881
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -47,6 +69,10 @@
         {
           "id": "MXEUMEJ3-68F79EB6",
           "score": 0.909
+        },
+        {
+          "id": "MXEUO1OJ-2D812EEC",
+          "score": 0.758
         }
       ],
       "answered": true,
@@ -986,8 +1012,13 @@
       "nodeIds": [],
       "ts": "2026-12-03T09:03:39.145Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MXEUO1OJ-2D812EEC",
+          "score": 0.746
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -2594,12 +2625,12 @@
           "score": 0.884
         },
         {
-          "id": "MWZHKZ9X-CB2DBFCD",
-          "score": 0.748
+          "id": "MXEUO1OJ-2D812EEC",
+          "score": 0.758
         },
         {
-          "id": "MXEU7LJP-CD02711D",
-          "score": 0.727
+          "id": "MWZHKZ9X-CB2DBFCD",
+          "score": 0.748
         }
       ],
       "answered": true,
