@@ -1,18 +1,35 @@
 {
-  "generatedAt": "2026-12-08T15:10:41.914Z",
-  "count": 519,
+  "generatedAt": "2026-12-08T15:12:20.346Z",
+  "count": 520,
   "thresholds": {
     "ANSWER_SIM": 0.72
   },
   "stats": {
-    "total": 519,
-    "answered": 471,
+    "total": 520,
+    "answered": 472,
     "open": 26,
     "followUp": 49,
     "followUpOpen": 22,
     "embedded": 1
   },
   "questions": [
+    {
+      "sourceId": "MXEU7LJP-CD02711D",
+      "question": "Wie lässt sich diese unhörbare Geste des Widerstands in eine Sprache übersetzen, die nicht sofort wieder zu den Akten der Verwaltung gelegt wird?",
+      "endpoint": "dialog",
+      "anchor": "dialog:lm-spiegel+zeit+sein+werden",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "ts": "2026-12-08T15:11:36.661Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
     {
       "sourceId": "MXEU5TCZ-F56A3103",
       "question": "Welche geheime Geste bleibt dem Menschen, wenn selbst die Stille zur Ware wird?",
@@ -26,8 +43,13 @@
       ],
       "ts": "2026-12-08T15:10:13.475Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MXEU7LJP-CD02711D",
+          "score": 0.868
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -69,6 +91,10 @@
         {
           "id": "MXEU3EHI-4CB3D378",
           "score": 0.857
+        },
+        {
+          "id": "MXEU7LJP-CD02711D",
+          "score": 0.743
         }
       ],
       "answered": true,
@@ -243,6 +269,10 @@
         {
           "id": "MXEU3EHI-4CB3D378",
           "score": 0.724
+        },
+        {
+          "id": "MXEU7LJP-CD02711D",
+          "score": 0.723
         }
       ],
       "answered": true,
@@ -415,12 +445,12 @@
           "score": 0.792
         },
         {
-          "id": "MX966KKB-340AFE7D",
+          "id": "MXEU7LJP-CD02711D",
           "score": 0.766
         },
         {
-          "id": "MXEU1PY8-678C0535",
-          "score": 0.763
+          "id": "MX966KKB-340AFE7D",
+          "score": 0.766
         }
       ],
       "answered": true,
@@ -2368,8 +2398,8 @@
           "score": 0.748
         },
         {
-          "id": "MX06I5D0-9E6FDB2F",
-          "score": 0.722
+          "id": "MXEU7LJP-CD02711D",
+          "score": 0.727
         }
       ],
       "answered": true,
@@ -10271,6 +10301,10 @@
       "ts": "2026-05-26T12:30:39.399Z",
       "dupCount": 0,
       "answeredBy": [
+        {
+          "id": "MXEU7LJP-CD02711D",
+          "score": 0.754
+        },
         {
           "id": "MXEU5TCZ-F56A3103",
           "score": 0.744

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T15:10:42.182Z",
+  "generatedAt": "2026-12-08T15:12:20.507Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -104,7 +104,7 @@
         "sein",
         "werden"
       ],
-      "resolveCount": 8,
+      "resolveCount": 7,
       "resolves": [
         {
           "sourceId": "MXEU0D54-9A61222C",
@@ -127,9 +127,9 @@
           "score": 0.764
         },
         {
-          "sourceId": "MX964NW2-A971F636",
-          "question": "Wie lässt sich im Herzen der digitalen Beschleunigung jene innere Stille bewahren, die dem technologischen Signal erst seine menschliche Resonanz verleiht?",
-          "score": 0.763
+          "sourceId": "MASTER-280F1380",
+          "question": "Wie können Institutionen und Menschen die Zumutungen der totalen Verfügbarkeit so unterbrechen, dass jene unverfügbare Zeit verteidigt wird, ohne die der Resonanzimperativ im stummen Rauschen der Beschleunigung ungehört verhallt?",
+          "score": 0.752
         }
       ]
     },
@@ -168,6 +168,49 @@
           "sourceId": "MPMM5NAF-D744437C",
           "question": "Angesichts dieser inneren Spaltung, dieser doppelten Existenz als Person und Marke: Wo genau in dir, glaubst du, manifestiert sich das Widerständige, das sich der völligen Ökonomisierung entzieht, und wie nimmst du dessen leises oder lautes Flüstern wahr?",
           "score": 0.744
+        }
+      ]
+    },
+    {
+      "id": "ERK-13CSVEV",
+      "answerId": "MXEU7LJP-CD02711D",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Wenn die Stille längst katalogisiert, in Apps gegossen und als heilsame Ressource feilgeboten wird, verliert sie ihren Schutz vor der Verwertung. Das Werk entfaltet an dieser Stelle kein Resignationstheater, sondern verweist auf jene unauffälligen Risse im Getriebe, die sich jeder industriellen Erfassung entziehen [6e4dfc197f3a]. Die verbleibende Geste gleicht einem unscheinbaren Verrat an der Log",
+      "distinctness": 0.208,
+      "conceptAnchor": "schweigen",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 6,
+      "resolves": [
+        {
+          "sourceId": "MXEU5TCZ-F56A3103",
+          "question": "Welche geheime Geste bleibt dem Menschen, wenn selbst die Stille zur Ware wird?",
+          "score": 0.868
+        },
+        {
+          "sourceId": "MX964NW2-A971F636",
+          "question": "Wie lässt sich im Herzen der digitalen Beschleunigung jene innere Stille bewahren, die dem technologischen Signal erst seine menschliche Resonanz verleiht?",
+          "score": 0.766
+        },
+        {
+          "sourceId": "MPMM5NAF-D744437C",
+          "question": "Angesichts dieser inneren Spaltung, dieser doppelten Existenz als Person und Marke: Wo genau in dir, glaubst du, manifestiert sich das Widerständige, das sich der völligen Ökonomisierung entzieht, und wie nimmst du dessen leises oder lautes Flüstern wahr?",
+          "score": 0.754
+        },
+        {
+          "sourceId": "MXEU1PY8-678C0535",
+          "question": "Wie kann ein solches unverfügbares Verweilen in den harten Rhythmus des heutigen Alltags eingeschrieben werden, ohne sofort wieder als neue Methode der Entspannung funktionalisiert zu verfallen?",
+          "score": 0.743
+        },
+        {
+          "sourceId": "MWXURIG0-8075679A",
+          "question": "Doch wie kann das kollektive Schweigen, das sich der sichtbaren Identität entzieht, seine transformative Kraft in einer Kultur des unbedingten Sprechens überhaupt vermitteln?",
+          "score": 0.727
         }
       ]
     },
@@ -216,7 +259,7 @@
     }
   ],
   "stats": {
-    "total": 5,
+    "total": 6,
     "confirmedFiltered": 109,
     "curatedRef": 353
   }

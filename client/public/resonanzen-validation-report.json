@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-08T15:10:29.864Z",
-  "filesChecked": 629,
+  "generatedAt": "2026-12-08T15:12:04.148Z",
+  "filesChecked": 630,
   "errors": 0,
   "warnings": 124,
   "issues": [
@@ -753,7 +753,7 @@
     "byEndpoint": {
       "analyse": 167,
       "chapter": 70,
-      "dialog": 143,
+      "dialog": 144,
       "path-analyse": 84,
       "enkidu": 73,
       "graph-chat": 61,
@@ -762,7 +762,7 @@
     },
     "byStatus": {
       "published": 307,
-      "raw": 244,
+      "raw": 245,
       "rejected": 28,
       "approved": 50
     },
