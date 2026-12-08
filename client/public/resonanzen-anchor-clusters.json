@@ -1,10 +1,11 @@
 {
-  "generatedAt": "2026-12-08T15:18:30.395Z",
+  "generatedAt": "2026-12-08T15:20:22.773Z",
   "clusters": [
     {
       "anchor": "dialog:lm-spiegel+zeit+sein+werden",
       "endpoint": "dialog",
       "variantIds": [
+        "MXEUH6RS-06EF15EF",
         "MXEUFL92-CCE983A4",
         "MXEUDVBX-405DFCA5",
         "MXEUCBEY-066AAFA6",
@@ -18,7 +19,7 @@
         "MX2ZI6SO-0FA9EDC1",
         "MX2ZH7VN-B3967764"
       ],
-      "lastVariantTs": "2026-12-08T15:17:49.526Z",
+      "lastVariantTs": "2026-12-08T15:19:04.072Z",
       "masterId": "MASTER-58131297",
       "masterTs": "2026-12-03T09:17:49.603Z",
       "masterStale": true

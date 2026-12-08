@@ -1,18 +1,35 @@
 {
-  "generatedAt": "2026-12-08T15:18:30.113Z",
-  "count": 524,
+  "generatedAt": "2026-12-08T15:20:22.420Z",
+  "count": 525,
   "thresholds": {
     "ANSWER_SIM": 0.72
   },
   "stats": {
-    "total": 524,
-    "answered": 476,
+    "total": 525,
+    "answered": 477,
     "open": 26,
     "followUp": 49,
     "followUpOpen": 22,
-    "embedded": 2
+    "embedded": 1
   },
   "questions": [
+    {
+      "sourceId": "MXEUH6RS-06EF15EF",
+      "question": "Wie kann ein solches flüchtiges Innehalten den anstürmenden Mauern standhalten, ohne selbst zu starrem Stein zu erstarren?",
+      "endpoint": "dialog",
+      "anchor": "dialog:lm-spiegel+zeit+sein+werden",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "ts": "2026-12-08T15:19:04.072Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
     {
       "sourceId": "MXEUFL92-CCE983A4",
       "question": "Wie aber kann diese Heimat im Ungesicherten Bestand haben, wenn die Welt um uns herum unerbittlich nach neuen Mauern und Sicherheiten verlangt?",
@@ -26,8 +43,13 @@
       ],
       "ts": "2026-12-08T15:17:49.526Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MXEUH6RS-06EF15EF",
+          "score": 0.841
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -47,6 +69,10 @@
         {
           "id": "MXEUFL92-CCE983A4",
           "score": 0.907
+        },
+        {
+          "id": "MXEUH6RS-06EF15EF",
+          "score": 0.749
         }
       ],
       "answered": true,
@@ -2550,8 +2576,8 @@
           "score": 0.749
         },
         {
-          "id": "MASTER-C2AEB5BF",
-          "score": 0.732
+          "id": "MXEUH6RS-06EF15EF",
+          "score": 0.733
         }
       ],
       "answered": true,

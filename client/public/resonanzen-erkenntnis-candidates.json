@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T15:18:30.394Z",
+  "generatedAt": "2026-12-08T15:20:22.771Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -29,6 +29,39 @@
           "sourceId": "MX7BTEVI-0131AC47",
           "question": "Wie lässt sich eine institutionelle Sprache finden, die den Wert des Unvorhersehbaren rechtfertigt, ohne es sogleich wieder in Kennzahlen zu ersticken?",
           "score": 0.74
+        }
+      ]
+    },
+    {
+      "id": "ERK-1K0RP5B",
+      "answerId": "MXEUH6RS-06EF15EF",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Die Sehnsucht nach festen Mauern entspringt der Panik vor dem Verlust von Kontur, während das digitale Begriffsnetz diesen Wunsch unermüdlich bedient, um alles Lebendige in berechenbare Gehäuse zu zwingen [893241094d0d]. Doch jene ungesicherte Heimat im Offenen lässt sich nicht durch Trutzburgen bewahren, die dem Sturm der Optimierung standhalten wollen. Sie überlebt im unauffälligen Vollzug einer",
+      "distinctness": 0.263,
+      "conceptAnchor": "gelassenheit",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 3,
+      "resolves": [
+        {
+          "sourceId": "MXEUFL92-CCE983A4",
+          "question": "Wie aber kann diese Heimat im Ungesicherten Bestand haben, wenn die Welt um uns herum unerbittlich nach neuen Mauern und Sicherheiten verlangt?",
+          "score": 0.841
+        },
+        {
+          "sourceId": "MXEUDVBX-405DFCA5",
+          "question": "Wie aber lässt sich die Furcht vor dem Absturz in jene schöpferische Offenheit verwandeln, die den ungesicherten Augenblick als Heimat begreift?",
+          "score": 0.749
+        },
+        {
+          "sourceId": "MWXULDQ4-4AA45EF9",
+          "question": "Wie aber könnte dieses unsichtbare Netz seine Resonanz auch in jenen Momenten bewahren, in denen die Welt unerbittlich nach einer sichtbaren Antwort verlangt?",
+          "score": 0.733
         }
       ]
     },
@@ -353,7 +386,7 @@
     }
   ],
   "stats": {
-    "total": 9,
+    "total": 10,
     "confirmedFiltered": 109,
     "curatedRef": 353
   }
