@@ -1,6 +1,19 @@
 {
-  "generatedAt": "2026-12-06T00:41:36.660Z",
+  "generatedAt": "2026-12-08T15:05:53.290Z",
   "clusters": [
+    {
+      "anchor": "dialog:lm-spiegel+zeit+sein+werden",
+      "endpoint": "dialog",
+      "variantIds": [
+        "MXETYPH4-4D590F4D",
+        "MX2ZI6SO-0FA9EDC1",
+        "MX2ZH7VN-B3967764"
+      ],
+      "lastVariantTs": "2026-12-08T15:04:41.848Z",
+      "masterId": "MASTER-58131297",
+      "masterTs": "2026-12-03T09:17:49.603Z",
+      "masterStale": true
+    },
     {
       "anchor": "dialog:freier",
       "endpoint": "dialog",
@@ -313,18 +326,6 @@
       ],
       "lastVariantTs": "2026-12-03T09:02:49.069Z",
       "masterId": "MASTER-66481FCB",
-      "masterTs": "2026-12-03T09:17:49.603Z",
-      "masterStale": false
-    },
-    {
-      "anchor": "dialog:lm-spiegel+zeit+sein+werden",
-      "endpoint": "dialog",
-      "variantIds": [
-        "MX2ZI6SO-0FA9EDC1",
-        "MX2ZH7VN-B3967764"
-      ],
-      "lastVariantTs": "2026-11-30T08:06:34.728Z",
-      "masterId": "MASTER-58131297",
       "masterTs": "2026-12-03T09:17:49.603Z",
       "masterStale": false
     },
@@ -657,6 +658,6 @@
     "totalAnchors": 320,
     "withMultipleVariants": 49,
     "withMaster": 49,
-    "staleMasters": 2
+    "staleMasters": 3
   }
 }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T00:41:35.690Z",
+  "generatedAt": "2026-12-08T15:05:51.589Z",
   "minCooccurrence": 2,
   "candidates": [
     {
@@ -120,6 +120,22 @@
       ]
     },
     {
+      "source": "werden",
+      "target": "zeit",
+      "cooccurrence": 8,
+      "endpoints": {
+        "dialog": 4,
+        "analyse": 4
+      },
+      "sampleEntryIds": [
+        "MXETYPH4-4D590F4D",
+        "MASTER-58131297",
+        "MX2ZI6SO-0FA9EDC1",
+        "MX2ZH7VN-B3967764",
+        "MX2ZCUD5-1D9694F2"
+      ]
+    },
+    {
       "source": "entfremdung",
       "target": "resonanzimperativ",
       "cooccurrence": 7,
@@ -137,19 +153,68 @@
       ]
     },
     {
-      "source": "werden",
+      "source": "sein",
       "target": "zeit",
-      "cooccurrence": 7,
+      "cooccurrence": 6,
       "endpoints": {
-        "dialog": 3,
-        "analyse": 4
+        "dialog": 4,
+        "analyse": 1,
+        "path-analyse": 1
       },
       "sampleEntryIds": [
+        "MXETYPH4-4D590F4D",
         "MASTER-58131297",
         "MX2ZI6SO-0FA9EDC1",
         "MX2ZH7VN-B3967764",
-        "MX2ZCUD5-1D9694F2",
-        "MASTER-649038AE"
+        "MX2ZCUD5-1D9694F2"
+      ]
+    },
+    {
+      "source": "lm-spiegel",
+      "target": "sein",
+      "cooccurrence": 5,
+      "endpoints": {
+        "dialog": 4,
+        "analyse": 1
+      },
+      "sampleEntryIds": [
+        "MXETYPH4-4D590F4D",
+        "MASTER-58131297",
+        "MX2ZI6SO-0FA9EDC1",
+        "MX2ZH7VN-B3967764",
+        "MX2ZCUD5-1D9694F2"
+      ]
+    },
+    {
+      "source": "lm-spiegel",
+      "target": "werden",
+      "cooccurrence": 5,
+      "endpoints": {
+        "dialog": 4,
+        "analyse": 1
+      },
+      "sampleEntryIds": [
+        "MXETYPH4-4D590F4D",
+        "MASTER-58131297",
+        "MX2ZI6SO-0FA9EDC1",
+        "MX2ZH7VN-B3967764",
+        "MX2ZCUD5-1D9694F2"
+      ]
+    },
+    {
+      "source": "lm-spiegel",
+      "target": "zeit",
+      "cooccurrence": 5,
+      "endpoints": {
+        "dialog": 4,
+        "analyse": 1
+      },
+      "sampleEntryIds": [
+        "MXETYPH4-4D590F4D",
+        "MASTER-58131297",
+        "MX2ZI6SO-0FA9EDC1",
+        "MX2ZH7VN-B3967764",
+        "MX2ZCUD5-1D9694F2"
       ]
     },
     {
@@ -166,23 +231,6 @@
         "MPF4FISZ-67000E01",
         "MP497SNT-5E1D2074",
         "MOHLZBVK-2FBBAD2F"
-      ]
-    },
-    {
-      "source": "sein",
-      "target": "zeit",
-      "cooccurrence": 5,
-      "endpoints": {
-        "dialog": 3,
-        "analyse": 1,
-        "path-analyse": 1
-      },
-      "sampleEntryIds": [
-        "MASTER-58131297",
-        "MX2ZI6SO-0FA9EDC1",
-        "MX2ZH7VN-B3967764",
-        "MX2ZCUD5-1D9694F2",
-        "MWCB3NW4-F13A863B"
       ]
     },
     {
@@ -260,51 +308,6 @@
         "MX7BU2GD-6F44F153",
         "MX06O7JR-1A03485A",
         "MX06FL0A-7ED152CF"
-      ]
-    },
-    {
-      "source": "lm-spiegel",
-      "target": "sein",
-      "cooccurrence": 4,
-      "endpoints": {
-        "dialog": 3,
-        "analyse": 1
-      },
-      "sampleEntryIds": [
-        "MASTER-58131297",
-        "MX2ZI6SO-0FA9EDC1",
-        "MX2ZH7VN-B3967764",
-        "MX2ZCUD5-1D9694F2"
-      ]
-    },
-    {
-      "source": "lm-spiegel",
-      "target": "werden",
-      "cooccurrence": 4,
-      "endpoints": {
-        "dialog": 3,
-        "analyse": 1
-      },
-      "sampleEntryIds": [
-        "MASTER-58131297",
-        "MX2ZI6SO-0FA9EDC1",
-        "MX2ZH7VN-B3967764",
-        "MX2ZCUD5-1D9694F2"
-      ]
-    },
-    {
-      "source": "lm-spiegel",
-      "target": "zeit",
-      "cooccurrence": 4,
-      "endpoints": {
-        "dialog": 3,
-        "analyse": 1
-      },
-      "sampleEntryIds": [
-        "MASTER-58131297",
-        "MX2ZI6SO-0FA9EDC1",
-        "MX2ZH7VN-B3967764",
-        "MX2ZCUD5-1D9694F2"
       ]
     },
     {

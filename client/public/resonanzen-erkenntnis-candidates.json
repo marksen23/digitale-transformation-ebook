@@ -1,12 +1,56 @@
 {
-  "generatedAt": "2026-12-06T00:41:36.659Z",
+  "generatedAt": "2026-12-08T15:05:53.288Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
-  "candidates": [],
+  "candidates": [
+    {
+      "id": "ERK-120WBBE",
+      "answerId": "MXETYPH4-4D590F4D",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Eine Gesellschaft, die jede Reibung glättet und das Unberechenbare wie einen Systemfehler behandelt, wird diese Freiheit niemals durch Verordnung oder noch feinere Pläne erlangen können. Sie müsste den Mut aufbringen, sich von der Illusion der totalen Absicherung zu lösen und die Grenze des eigenen Wissens nicht als Mangel, sondern als Einladung zu verstehen. Wenn das Scheitern der perfekten Steue",
+      "distinctness": 0.22,
+      "conceptAnchor": "freiheit",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 13,
+      "resolves": [
+        {
+          "sourceId": "MX2ZI6SO-0FA9EDC1",
+          "question": "Wie kann eine Gesellschaft, die das Unplanbare fürchtet, eine solche Freiheit kultivieren?",
+          "score": 0.858
+        },
+        {
+          "sourceId": "MASTER-58131297",
+          "question": "Wie vermögen Institutionen beschaffen zu sein, die das Unberechenbare des Werdens nicht als Störung abwehren, sondern die Reibung des Anderen als eigentlichen Ursprung von Freiheit bewahren?",
+          "score": 0.757
+        },
+        {
+          "sourceId": "MASTER-280F1380",
+          "question": "Wie können Institutionen und Menschen die Zumutungen der totalen Verfügbarkeit so unterbrechen, dass jene unverfügbare Zeit verteidigt wird, ohne die der Resonanzimperativ im stummen Rauschen der Beschleunigung ungehört verhallt?",
+          "score": 0.752
+        },
+        {
+          "sourceId": "MX7BSPJZ-3DB7DBBE",
+          "question": "Wie lässt sich diese fragile Kunst des Zögerns in einer Umgebung bewahren, deren gesamte Architektur darauf ausgerichtet ist, jedes Zögern als Fehler im System zu verbuchen?",
+          "score": 0.751
+        },
+        {
+          "sourceId": "MASTER-4EFD4AA4",
+          "question": "Wie kultivieren wir in einer Welt, die zunehmend auf Makellosigkeit und die algorithmische Vermeidung von Brüchen optimiert ist, die Gelassenheit und den Mut, die es braucht, um die Wunde als Tor zur Tiefe zu begreifen und die unverfügbare Alchemie des Scheiterns zuzulassen?",
+          "score": 0.747
+        }
+      ]
+    }
+  ],
   "stats": {
-    "total": 0,
+    "total": 1,
     "confirmedFiltered": 109,
-    "curatedRef": 351
+    "curatedRef": 353
   }
 }

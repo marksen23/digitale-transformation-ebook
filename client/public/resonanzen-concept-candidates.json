@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T00:41:35.741Z",
+  "generatedAt": "2026-12-08T15:05:51.669Z",
   "thresholds": {
     "DISTINCT_MIN": 0.1,
     "EVIDENCE_MIN": 3,
@@ -708,43 +708,81 @@
       ]
     },
     {
+      "suggestedLabel": "levinas",
+      "keywords": [
+        {
+          "word": "levinas",
+          "count": 3
+        },
+        {
+          "word": "lässt",
+          "count": 2
+        },
+        {
+          "word": "anderen",
+          "count": 2
+        },
+        {
+          "word": "würde",
+          "count": 2
+        },
+        {
+          "word": "begegnung",
+          "count": 2
+        },
+        {
+          "word": "spiegel",
+          "count": 2
+        }
+      ],
+      "evidence": 3,
+      "distinctness": 0.19,
+      "nearestConcept": "andere",
+      "nearestSim": 0.81,
+      "sampleEntryIds": [
+        "MWCBED1H-9EB3396F",
+        "MWCAQ2PV-D44A69BD",
+        "MWCAPP8K-8C6D82CA"
+      ]
+    },
+    {
       "suggestedLabel": "pfad",
       "keywords": [
         {
           "word": "pfad",
-          "count": 35
+          "count": 36
         },
         {
           "word": "resonanzvernunft",
-          "count": 30
+          "count": 31
         },
         {
           "word": "vergleich",
-          "count": 26
+          "count": 27
         },
         {
           "word": "wahrheit",
           "count": 18
         },
         {
-          "word": "resonanz",
-          "count": 16
+          "word": "verwandlung",
+          "count": 17
         },
         {
-          "word": "verwandlung",
-          "count": 15
+          "word": "resonanz",
+          "count": 16
         }
       ],
-      "evidence": 59,
+      "evidence": 60,
       "distinctness": 0.186,
       "nearestConcept": "resonanzvernunft",
       "nearestSim": 0.814,
       "sampleEntryIds": [
         "MASTER-B83180DB",
+        "MX7BVXP5-0DD79817",
         "MX2ZCUD5-1D9694F2",
         "MASTER-4C9C8B25",
-        "MX06KICB-81074BE1",
-        "MX06IL40-4EA50D3D"
+        "MX06KICB-81074BE1"
       ]
     },
     {
@@ -865,10 +903,10 @@
     }
   ],
   "stats": {
-    "curated": 351,
-    "uncovered": 351,
-    "candidatesCount": 22,
+    "curated": 353,
+    "uncovered": 353,
+    "candidatesCount": 23,
     "concepts": 50,
-    "maxEvidence": 59
+    "maxEvidence": 60
   }
 }
