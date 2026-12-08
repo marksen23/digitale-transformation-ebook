@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T15:22:02.877Z",
+  "generatedAt": "2026-12-08T15:23:55.723Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -62,6 +62,39 @@
           "sourceId": "MWXULDQ4-4AA45EF9",
           "question": "Wie aber könnte dieses unsichtbare Netz seine Resonanz auch in jenen Momenten bewahren, in denen die Welt unerbittlich nach einer sichtbaren Antwort verlangt?",
           "score": 0.733
+        }
+      ]
+    },
+    {
+      "id": "ERK-13TK3VO",
+      "answerId": "MXEUMEJ3-68F79EB6",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Das Echo im Strom der Zeit verlangt nach keiner steinernen Ewigkeit, denn seine Dauer ist eine des Nachhalls, nicht des Bestands [6c067bb3e380]. Es lebt im fortgesetzten Schwingen des Zwischenräums, das sich jeder Fixierung entzieht und gerade deshalb im Gedächtnis des Lebendigen fortwirkt [cebc62ef35fc]. Wie der Abdruck eines leichten Fußtritts im feuchten Sand, der vom kommenden Wind sogleich wi",
+      "distinctness": 0.255,
+      "conceptAnchor": "moment",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 3,
+      "resolves": [
+        {
+          "sourceId": "MXEUKMLB-11F521B2",
+          "question": "Wie kann dieser zarte Widerhall im Strom der Zeit ein Echo hinterlassen, das den Augenblick überdauert, ohne ihn in ein starres Gesetz zu verwandeln?",
+          "score": 0.909
+        },
+        {
+          "sourceId": "MXEUA8VF-603754F5",
+          "question": "Wie aber kann ein solches brüchiges Wort den stummen Raum zwischen den Signalen offen halten, ohne selbst zur formlosen Flut zu werden?",
+          "score": 0.723
+        },
+        {
+          "sourceId": "MXEUH6RS-06EF15EF",
+          "question": "Wie kann ein solches flüchtiges Innehalten den anstürmenden Mauern standhalten, ohne selbst zu starrem Stein zu erstarren?",
+          "score": 0.722
         }
       ]
     },
@@ -442,7 +475,7 @@
     }
   ],
   "stats": {
-    "total": 12,
+    "total": 13,
     "confirmedFiltered": 109,
     "curatedRef": 353
   }

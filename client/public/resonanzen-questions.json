@@ -1,18 +1,35 @@
 {
-  "generatedAt": "2026-12-08T15:22:02.710Z",
-  "count": 527,
+  "generatedAt": "2026-12-08T15:23:55.369Z",
+  "count": 528,
   "thresholds": {
     "ANSWER_SIM": 0.72
   },
   "stats": {
-    "total": 527,
-    "answered": 479,
+    "total": 528,
+    "answered": 480,
     "open": 26,
     "followUp": 49,
     "followUpOpen": 22,
-    "embedded": 2
+    "embedded": 1
   },
   "questions": [
+    {
+      "sourceId": "MXEUMEJ3-68F79EB6",
+      "question": "Wie aber kann das nachklingende Echo den Hörer verwandeln, ohne dass die Stimme jemals einen Namen trug?",
+      "endpoint": "dialog",
+      "anchor": "dialog:lm-spiegel+zeit+sein+werden",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "ts": "2026-12-08T15:23:07.408Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
     {
       "sourceId": "MXEUKMLB-11F521B2",
       "question": "Wie kann dieser zarte Widerhall im Strom der Zeit ein Echo hinterlassen, das den Augenblick überdauert, ohne ihn in ein starres Gesetz zu verwandeln?",
@@ -26,8 +43,13 @@
       ],
       "ts": "2026-12-08T15:21:44.543Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MXEUMEJ3-68F79EB6",
+          "score": 0.909
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -73,6 +95,10 @@
         {
           "id": "MXEUKMLB-11F521B2",
           "score": 0.738
+        },
+        {
+          "id": "MXEUMEJ3-68F79EB6",
+          "score": 0.722
         }
       ],
       "answered": true,
@@ -169,6 +195,10 @@
         {
           "id": "MXEUCBEY-066AAFA6",
           "score": 0.889
+        },
+        {
+          "id": "MXEUMEJ3-68F79EB6",
+          "score": 0.723
         }
       ],
       "answered": true,
