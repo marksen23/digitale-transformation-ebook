@@ -1,8 +1,8 @@
 {
   "date": "2026-12-08",
-  "generatedAt": "2026-12-08T15:12:25.721Z",
-  "commit": "47355ed58286d28d2e27be3bd2e40254eb0b499c",
-  "triggeredBy": "13b05108fe3b4cd4fee48142b96d7f196bceac39",
+  "generatedAt": "2026-12-08T15:14:30.308Z",
+  "commit": "5a8ce5d88a89be94e75291bb1912016761fc5c5f",
+  "triggeredBy": "47355ed58286d28d2e27be3bd2e40254eb0b499c",
   "filesChecked": 630,
   "aggregates": {
     "byEndpoint": {

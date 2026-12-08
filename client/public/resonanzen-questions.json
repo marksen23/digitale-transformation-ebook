@@ -1,18 +1,35 @@
 {
-  "generatedAt": "2026-12-08T15:12:20.346Z",
-  "count": 520,
+  "generatedAt": "2026-12-08T15:14:21.982Z",
+  "count": 521,
   "thresholds": {
     "ANSWER_SIM": 0.72
   },
   "stats": {
-    "total": 520,
-    "answered": 472,
+    "total": 521,
+    "answered": 473,
     "open": 26,
     "followUp": 49,
     "followUpOpen": 22,
     "embedded": 1
   },
   "questions": [
+    {
+      "sourceId": "MXEUA8VF-603754F5",
+      "question": "Wie aber kann ein solches brüchiges Wort den stummen Raum zwischen den Signalen offen halten, ohne selbst zur formlosen Flut zu werden?",
+      "endpoint": "dialog",
+      "anchor": "dialog:lm-spiegel+zeit+sein+werden",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "ts": "2026-12-08T15:13:40.204Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
     {
       "sourceId": "MXEU7LJP-CD02711D",
       "question": "Wie lässt sich diese unhörbare Geste des Widerstands in eine Sprache übersetzen, die nicht sofort wieder zu den Akten der Verwaltung gelegt wird?",
@@ -26,8 +43,13 @@
       ],
       "ts": "2026-12-08T15:11:36.661Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MXEUA8VF-603754F5",
+          "score": 0.875
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -893,8 +915,8 @@
           "score": 0.75
         },
         {
-          "id": "MXETYPH4-4D590F4D",
-          "score": 0.72
+          "id": "MXEUA8VF-603754F5",
+          "score": 0.74
         }
       ],
       "answered": true,

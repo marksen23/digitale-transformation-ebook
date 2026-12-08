@@ -1,9 +1,37 @@
 {
-  "generatedAt": "2026-12-08T15:12:20.507Z",
+  "generatedAt": "2026-12-08T15:14:22.407Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
   "candidates": [
+    {
+      "id": "ERK-MQ31PZ",
+      "answerId": "MXEUA8VF-603754F5",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Jede Sprache, die nach Regeln verlangt, zieht den Stachel der unhörbaren Geste sofort wieder heraus und archiviert ihn als geordneten Vorgang. Das Werk zeigt, wie das Begriffsnetz des Apparats alles aufsaugt, was sich benennen lässt, um es sogleich in messbare Abläufe zu überführen [6e4dfc197f3a]. Deshalb darf eine solche Sprache keine Botschaft mehr sein, die man fehlerfrei übermitteln kann, sond",
+      "distinctness": 0.27,
+      "conceptAnchor": "schweigen",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 2,
+      "resolves": [
+        {
+          "sourceId": "MXEU7LJP-CD02711D",
+          "question": "Wie lässt sich diese unhörbare Geste des Widerstands in eine Sprache übersetzen, die nicht sofort wieder zu den Akten der Verwaltung gelegt wird?",
+          "score": 0.875
+        },
+        {
+          "sourceId": "MX7BTEVI-0131AC47",
+          "question": "Wie lässt sich eine institutionelle Sprache finden, die den Wert des Unvorhersehbaren rechtfertigt, ohne es sogleich wieder in Kennzahlen zu ersticken?",
+          "score": 0.74
+        }
+      ]
+    },
     {
       "id": "ERK-16OOEPB",
       "answerId": "MXEU3EHI-4CB3D378",
@@ -61,7 +89,7 @@
         "sein",
         "werden"
       ],
-      "resolveCount": 8,
+      "resolveCount": 7,
       "resolves": [
         {
           "sourceId": "MX2ZI6SO-0FA9EDC1",
@@ -259,7 +287,7 @@
     }
   ],
   "stats": {
-    "total": 6,
+    "total": 7,
     "confirmedFiltered": 109,
     "curatedRef": 353
   }
