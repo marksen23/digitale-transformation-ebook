@@ -1,18 +1,35 @@
 {
-  "generatedAt": "2026-12-08T15:31:57.324Z",
-  "count": 533,
+  "generatedAt": "2026-12-08T15:33:59.259Z",
+  "count": 534,
   "thresholds": {
     "ANSWER_SIM": 0.72
   },
   "stats": {
-    "total": 533,
-    "answered": 486,
+    "total": 534,
+    "answered": 487,
     "open": 25,
     "followUp": 49,
     "followUpOpen": 22,
-    "embedded": 2
+    "embedded": 1
   },
   "questions": [
+    {
+      "sourceId": "MXEUZ122-1D727566",
+      "question": "Wie aber wird der Sprung ins Ungewisse zu einem Akt des Lauschens, das nicht ankommt, sondern im Unterwegssein seine wahre Gestalt findet?",
+      "endpoint": "dialog",
+      "anchor": "dialog:lm-spiegel+zeit+sein+werden",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "ts": "2026-12-08T15:32:56.474Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
     {
       "sourceId": "MXEUX67A-9AD65D28",
       "question": "Wie aber kann diese versöhnte Schwere noch den Mut finden, sich ins Ungewisse zu werfen, wenn sie im eigenen Schatten endlich eine Heimat gefunden hat?",
@@ -26,8 +43,13 @@
       ],
       "ts": "2026-12-08T15:31:29.830Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MXEUZ122-1D727566",
+          "score": 0.88
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -47,6 +69,10 @@
         {
           "id": "MXEUX67A-9AD65D28",
           "score": 0.856
+        },
+        {
+          "id": "MXEUZ122-1D727566",
+          "score": 0.752
         }
       ],
       "answered": true,
@@ -73,6 +99,10 @@
         {
           "id": "MXEUX67A-9AD65D28",
           "score": 0.723
+        },
+        {
+          "id": "MXEUZ122-1D727566",
+          "score": 0.721
         }
       ],
       "answered": true,
@@ -251,6 +281,10 @@
         {
           "id": "MXEUH6RS-06EF15EF",
           "score": 0.841
+        },
+        {
+          "id": "MXEUZ122-1D727566",
+          "score": 0.73
         }
       ],
       "answered": true,
@@ -273,6 +307,10 @@
         {
           "id": "MXEUFL92-CCE983A4",
           "score": 0.907
+        },
+        {
+          "id": "MXEUZ122-1D727566",
+          "score": 0.757
         },
         {
           "id": "MXEUH6RS-06EF15EF",

@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-08T15:31:55.622Z",
+  "generatedAt": "2026-12-08T15:33:57.783Z",
   "checked": 78,
-  "stable": 27,
-  "shifted": 28,
+  "stable": 26,
+  "shifted": 29,
   "drifted": 23,
   "details": [
     {
@@ -13,11 +13,11 @@
         "MWP7KY81-FA276303"
       ],
       "current": [
+        "MXEUZ122-1D727566",
         "MXEUV7UZ-55667DAB",
-        "MWG6FYD2-E6D90142",
-        "MWP7KY81-FA276303"
+        "MWG6FYD2-E6D90142"
       ],
-      "overlap": 3
+      "overlap": 2
     },
     {
       "id": "MXEUO1OJ-2D812EEC",

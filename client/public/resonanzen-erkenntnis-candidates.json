@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T15:31:57.699Z",
+  "generatedAt": "2026-12-08T15:33:59.547Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -156,6 +156,49 @@
           "sourceId": "MX2ZI6SO-0FA9EDC1",
           "question": "Wie kann eine Gesellschaft, die das Unplanbare fürchtet, eine solche Freiheit kultivieren?",
           "score": 0.725
+        }
+      ]
+    },
+    {
+      "id": "ERK-103D7AF",
+      "answerId": "MXEUZ122-1D727566",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Die Heimat im Schatten ist niemals ein geschlossener Raum des Verweilens, sondern das sedimentierte Wissen um die eigene Tiefe, aus dem der Sprung erst seine Richtung empfängt [MOHMET94-3799557A]. Wer im Dunkeln wurzelt, bedarf keiner Sicherheiten mehr auf der Oberfläche, weil das Gewicht der Erfahrung sich in reine Schwingungsfähigkeit auflöst [6c067bb3e380]. So wird das Geworfensein in das Ungew",
+      "distinctness": 0.234,
+      "conceptAnchor": "lm-verwandlung",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 5,
+      "resolves": [
+        {
+          "sourceId": "MXEUX67A-9AD65D28",
+          "question": "Wie aber kann diese versöhnte Schwere noch den Mut finden, sich ins Ungewisse zu werfen, wenn sie im eigenen Schatten endlich eine Heimat gefunden hat?",
+          "score": 0.88
+        },
+        {
+          "sourceId": "MXEUDVBX-405DFCA5",
+          "question": "Wie aber lässt sich die Furcht vor dem Absturz in jene schöpferische Offenheit verwandeln, die den ungesicherten Augenblick als Heimat begreift?",
+          "score": 0.757
+        },
+        {
+          "sourceId": "MXEUV7UZ-55667DAB",
+          "question": "Wie kann diese zarte Durchlässigkeit dem eigenen Schatten ein Zuhause geben, ohne von dessen Gewicht erdrückt zu werden?",
+          "score": 0.752
+        },
+        {
+          "sourceId": "MXEUFL92-CCE983A4",
+          "question": "Wie aber kann diese Heimat im Ungesicherten Bestand haben, wenn die Welt um uns herum unerbittlich nach neuen Mauern und Sicherheiten verlangt?",
+          "score": 0.73
+        },
+        {
+          "sourceId": "MXEUTPHL-0907D043",
+          "question": "Wie kann der Mensch diesem unsichtbaren Grund die Treue halten, wenn selbst sein eigener Schatten nach Gewicht verlangt?",
+          "score": 0.721
         }
       ]
     },
@@ -650,7 +693,7 @@
     }
   ],
   "stats": {
-    "total": 18,
+    "total": 19,
     "confirmedFiltered": 109,
     "curatedRef": 353
   }
