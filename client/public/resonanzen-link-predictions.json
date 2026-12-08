@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T15:25:52.587Z",
+  "generatedAt": "2026-12-08T15:28:11.342Z",
   "minCooccurrence": 2,
   "candidates": [
     {
@@ -22,82 +22,82 @@
     {
       "source": "werden",
       "target": "zeit",
-      "cooccurrence": 22,
+      "cooccurrence": 23,
       "endpoints": {
-        "dialog": 18,
+        "dialog": 19,
         "analyse": 4
       },
       "sampleEntryIds": [
+        "MXEUQGG1-716F8A85",
         "MXEUO1OJ-2D812EEC",
         "MXEUMEJ3-68F79EB6",
         "MXEUKMLB-11F521B2",
-        "MXEUITVK-87F0D9F9",
-        "MXEUH6RS-06EF15EF"
+        "MXEUITVK-87F0D9F9"
       ]
     },
     {
       "source": "sein",
       "target": "zeit",
-      "cooccurrence": 20,
+      "cooccurrence": 21,
       "endpoints": {
-        "dialog": 18,
+        "dialog": 19,
         "analyse": 1,
         "path-analyse": 1
       },
       "sampleEntryIds": [
+        "MXEUQGG1-716F8A85",
         "MXEUO1OJ-2D812EEC",
         "MXEUMEJ3-68F79EB6",
         "MXEUKMLB-11F521B2",
-        "MXEUITVK-87F0D9F9",
-        "MXEUH6RS-06EF15EF"
+        "MXEUITVK-87F0D9F9"
       ]
     },
     {
       "source": "lm-spiegel",
       "target": "sein",
-      "cooccurrence": 19,
+      "cooccurrence": 20,
       "endpoints": {
-        "dialog": 18,
+        "dialog": 19,
         "analyse": 1
       },
       "sampleEntryIds": [
+        "MXEUQGG1-716F8A85",
         "MXEUO1OJ-2D812EEC",
         "MXEUMEJ3-68F79EB6",
         "MXEUKMLB-11F521B2",
-        "MXEUITVK-87F0D9F9",
-        "MXEUH6RS-06EF15EF"
+        "MXEUITVK-87F0D9F9"
       ]
     },
     {
       "source": "lm-spiegel",
       "target": "werden",
-      "cooccurrence": 19,
+      "cooccurrence": 20,
       "endpoints": {
-        "dialog": 18,
+        "dialog": 19,
         "analyse": 1
       },
       "sampleEntryIds": [
+        "MXEUQGG1-716F8A85",
         "MXEUO1OJ-2D812EEC",
         "MXEUMEJ3-68F79EB6",
         "MXEUKMLB-11F521B2",
-        "MXEUITVK-87F0D9F9",
-        "MXEUH6RS-06EF15EF"
+        "MXEUITVK-87F0D9F9"
       ]
     },
     {
       "source": "lm-spiegel",
       "target": "zeit",
-      "cooccurrence": 19,
+      "cooccurrence": 20,
       "endpoints": {
-        "dialog": 18,
+        "dialog": 19,
         "analyse": 1
       },
       "sampleEntryIds": [
+        "MXEUQGG1-716F8A85",
         "MXEUO1OJ-2D812EEC",
         "MXEUMEJ3-68F79EB6",
         "MXEUKMLB-11F521B2",
-        "MXEUITVK-87F0D9F9",
-        "MXEUH6RS-06EF15EF"
+        "MXEUITVK-87F0D9F9"
       ]
     },
     {

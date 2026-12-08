@@ -1,18 +1,35 @@
 {
-  "generatedAt": "2026-12-08T15:25:54.081Z",
-  "count": 529,
+  "generatedAt": "2026-12-08T15:28:12.464Z",
+  "count": 530,
   "thresholds": {
     "ANSWER_SIM": 0.72
   },
   "stats": {
-    "total": 529,
-    "answered": 482,
+    "total": 530,
+    "answered": 483,
     "open": 25,
     "followUp": 49,
     "followUpOpen": 22,
     "embedded": 1
   },
   "questions": [
+    {
+      "sourceId": "MXEUQGG1-716F8A85",
+      "question": "Wie aber findet das stumme Tönen seinen Weg in eine Welt, die das Unsichtbare nur noch als Mangel begreift?",
+      "endpoint": "dialog",
+      "anchor": "dialog:lm-spiegel+zeit+sein+werden",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "ts": "2026-12-08T15:26:16.513Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
     {
       "sourceId": "MXEUO1OJ-2D812EEC",
       "question": "Wie kann das so verwandelte Subjekt nun im eigenen Schweigen weitertönen, wenn die Welt um es herum nur nach vernehmbaren Antworten verlangt?",
@@ -26,8 +43,13 @@
       ],
       "ts": "2026-12-08T15:24:24.068Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MXEUQGG1-716F8A85",
+          "score": 0.867
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -47,6 +69,10 @@
         {
           "id": "MXEUO1OJ-2D812EEC",
           "score": 0.881
+        },
+        {
+          "id": "MXEUQGG1-716F8A85",
+          "score": 0.741
         }
       ],
       "answered": true,
@@ -223,6 +249,10 @@
           "score": 0.889
         },
         {
+          "id": "MXEUQGG1-716F8A85",
+          "score": 0.723
+        },
+        {
           "id": "MXEUMEJ3-68F79EB6",
           "score": 0.723
         }
@@ -269,6 +299,10 @@
         {
           "id": "MXEU7LJP-CD02711D",
           "score": 0.868
+        },
+        {
+          "id": "MXEUQGG1-716F8A85",
+          "score": 0.731
         }
       ],
       "answered": true,
@@ -1016,6 +1050,10 @@
         {
           "id": "MXEUO1OJ-2D812EEC",
           "score": 0.746
+        },
+        {
+          "id": "MXEUQGG1-716F8A85",
+          "score": 0.739
         }
       ],
       "answered": true,
@@ -2625,12 +2663,12 @@
           "score": 0.884
         },
         {
-          "id": "MXEUO1OJ-2D812EEC",
-          "score": 0.758
+          "id": "MXEUQGG1-716F8A85",
+          "score": 0.786
         },
         {
-          "id": "MWZHKZ9X-CB2DBFCD",
-          "score": 0.748
+          "id": "MXEUO1OJ-2D812EEC",
+          "score": 0.758
         }
       ],
       "answered": true,
@@ -2657,8 +2695,8 @@
           "score": 0.788
         },
         {
-          "id": "MWZHKZ9X-CB2DBFCD",
-          "score": 0.755
+          "id": "MXEUQGG1-716F8A85",
+          "score": 0.777
         }
       ],
       "answered": true,
@@ -2681,12 +2719,12 @@
           "score": 0.866
         },
         {
-          "id": "MX7BSPJZ-3DB7DBBE",
-          "score": 0.749
+          "id": "MXEUQGG1-716F8A85",
+          "score": 0.773
         },
         {
-          "id": "MXEUH6RS-06EF15EF",
-          "score": 0.733
+          "id": "MX7BSPJZ-3DB7DBBE",
+          "score": 0.749
         }
       ],
       "answered": true,
