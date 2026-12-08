@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T15:05:53.288Z",
+  "generatedAt": "2026-12-08T15:07:37.392Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -18,7 +18,7 @@
         "sein",
         "werden"
       ],
-      "resolveCount": 13,
+      "resolveCount": 9,
       "resolves": [
         {
           "sourceId": "MX2ZI6SO-0FA9EDC1",
@@ -36,20 +36,106 @@
           "score": 0.752
         },
         {
-          "sourceId": "MX7BSPJZ-3DB7DBBE",
-          "question": "Wie lässt sich diese fragile Kunst des Zögerns in einer Umgebung bewahren, deren gesamte Architektur darauf ausgerichtet ist, jedes Zögern als Fehler im System zu verbuchen?",
-          "score": 0.751
+          "sourceId": "MX2ZH7VN-B3967764",
+          "question": "Kann eine Gesellschaft, die auf Kontrolle und Vorhersagbarkeit ausgerichtet ist, die wahre Autonomie des Werdens überhaupt ertragen?",
+          "score": 0.746
         },
         {
-          "sourceId": "MASTER-4EFD4AA4",
-          "question": "Wie kultivieren wir in einer Welt, die zunehmend auf Makellosigkeit und die algorithmische Vermeidung von Brüchen optimiert ist, die Gelassenheit und den Mut, die es braucht, um die Wunde als Tor zur Tiefe zu begreifen und die unverfügbare Alchemie des Scheiterns zuzulassen?",
-          "score": 0.747
+          "sourceId": "MWP82B5U-9D2E9F77",
+          "question": "Doch wie bewahren wir diese Räume der Unschärfe und des Widerstands vor der Vereinnahmung durch Systeme, die selbst die Friktion zu einem optimierbaren Parameter machen wollen?",
+          "score": 0.738
+        }
+      ]
+    },
+    {
+      "id": "ERK-531BB",
+      "answerId": "MXEU1PY8-678C0535",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Die Kunst des zweckfreien Verweilens verlangt weder den Blick zurück noch die Kapitulation vor dem Zwang zur ständigen Steigerung. Sie entfaltet sich als eine Gegenpraxis inmitten des Netzes, als ein bewusster Bruch mit der Logik der lückenlosen Verwertbarkeit, die jede Minute in Leistung verwandeln will. Wer innehält, ohne nach einem Ertrag zu schielen, betritt einen Raum, der sich der Vermessung",
+      "distinctness": 0.217,
+      "conceptAnchor": "gelassenheit",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 8,
+      "resolves": [
+        {
+          "sourceId": "MXEU0D54-9A61222C",
+          "question": "Wie können wir inmitten der permanenten Optimierung die Kunst des zweckfreien Verweilens neu erlernen, ohne in die Nostalgie des Vergangenen zu verfallen?",
+          "score": 0.889
+        },
+        {
+          "sourceId": "MWZEI2GM-59D470EB",
+          "question": "Doch wie lässt sich diese Haltung des Aushaltens, dieses bewusste Verweilen im Ungesagten, in einer Welt kultivieren, die zum permanenten Antworten drängt?",
+          "score": 0.791
+        },
+        {
+          "sourceId": "MX7BSPJZ-3DB7DBBE",
+          "question": "Wie lässt sich diese fragile Kunst des Zögerns in einer Umgebung bewahren, deren gesamte Architektur darauf ausgerichtet ist, jedes Zögern als Fehler im System zu verbuchen?",
+          "score": 0.775
+        },
+        {
+          "sourceId": "MX9671M7-22387070",
+          "question": "Wie lässt sich eine Praxis der Achtsamkeit im digitalen Alltag verankern, ohne dass die Sehnsucht nach Resonanz selbst wieder zu einem vermessenen und optimierten Projekt wird?",
+          "score": 0.764
+        },
+        {
+          "sourceId": "MX964NW2-A971F636",
+          "question": "Wie lässt sich im Herzen der digitalen Beschleunigung jene innere Stille bewahren, die dem technologischen Signal erst seine menschliche Resonanz verleiht?",
+          "score": 0.763
+        }
+      ]
+    },
+    {
+      "id": "ERK-FPAQZ7",
+      "answerId": "MXEU0D54-9A61222C",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Die glatte Oberfläche der Effizienz duldet keinen Schatten, keine Leerstellen, in denen das Unverfügbare Wurzeln schlagen könnte. Um einen solchen geschützten Raum zu bewahren, bedarf es einer bewussten Kultur des Unterbrechens, eines kollektiven Innehaltens gegen den Strom der Beschleunigung, der alles Sein sofort nutzbar machen will. Erst wo die Zeit wieder ihre Tiefe und ihre Eigenwilligkeit zu",
+      "distinctness": 0.207,
+      "conceptAnchor": "öffnung",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 14,
+      "resolves": [
+        {
+          "sourceId": "MXETYPH4-4D590F4D",
+          "question": "Wie lässt sich inmitten des ständigen Drucks zur Effizienz ein gemeinsamer Raum bewahren, in dem die Unverfügbarkeit des Menschen nicht als Risiko, sondern als Ursprung allen Sinns geschützt wird?",
+          "score": 0.921
+        },
+        {
+          "sourceId": "MASTER-280F1380",
+          "question": "Wie können Institutionen und Menschen die Zumutungen der totalen Verfügbarkeit so unterbrechen, dass jene unverfügbare Zeit verteidigt wird, ohne die der Resonanzimperativ im stummen Rauschen der Beschleunigung ungehört verhallt?",
+          "score": 0.828
+        },
+        {
+          "sourceId": "MWP86WNM-ADEDD949",
+          "question": "Wie aber können wir diesen Atemraum, dieses fruchtbare Zwischen, inmitten der Beschleunigung nicht nur bewahren, sondern aktiv kultivieren?",
+          "score": 0.803
+        },
+        {
+          "sourceId": "MX06I5D0-9E6FDB2F",
+          "question": "Doch wie lassen sich diese geschützten Räume des Ungesagten in einem immer dichter werdenden Netz der permanenten Verfügbarkeit überhaupt noch glaubhaft verteidigen und als wertvoll erfahren?",
+          "score": 0.796
+        },
+        {
+          "sourceId": "MX06F24A-8E9E95EB",
+          "question": "Wie aber kann diese fruchtbare Stille in einer Welt bewahrt werden, die das sofortige Antworten zum Imperativ erhebt und jede Pause als Störung missversteht?",
+          "score": 0.785
         }
       ]
     }
   ],
   "stats": {
-    "total": 1,
+    "total": 3,
     "confirmedFiltered": 109,
     "curatedRef": 353
   }
