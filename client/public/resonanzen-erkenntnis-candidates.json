@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T15:28:12.710Z",
+  "generatedAt": "2026-12-08T15:30:07.166Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -74,17 +74,12 @@
         "sein",
         "werden"
       ],
-      "resolveCount": 3,
+      "resolveCount": 2,
       "resolves": [
         {
           "sourceId": "MXEUKMLB-11F521B2",
           "question": "Wie kann dieser zarte Widerhall im Strom der Zeit ein Echo hinterlassen, das den Augenblick überdauert, ohne ihn in ein starres Gesetz zu verwandeln?",
           "score": 0.909
-        },
-        {
-          "sourceId": "MXEUA8VF-603754F5",
-          "question": "Wie aber kann ein solches brüchiges Wort den stummen Raum zwischen den Signalen offen halten, ohne selbst zur formlosen Flut zu werden?",
-          "score": 0.723
         },
         {
           "sourceId": "MXEUH6RS-06EF15EF",
@@ -421,6 +416,49 @@
       ]
     },
     {
+      "id": "ERK-1FY2CA5",
+      "answerId": "MXEUTPHL-0907D043",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Das Unsichtbare schleicht sich nicht als Forderung in den Raum, sondern als jene unbestechliche Leere, die jede Fülle unvollkommen erscheinen lässt. Wo die Welt nach messbarer Präsenz verlangt, antwortet das stumme Tönen nicht mit Abwesenheit, sondern mit einer Hartnäckigkeit des Schwingens, die den Mangel selbst zum Ort der Fülle umschreibt. Es ist die feine Rissstelle im Panzer des Funktionieren",
+      "distinctness": 0.208,
+      "conceptAnchor": "schweigen",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 6,
+      "resolves": [
+        {
+          "sourceId": "MXEUQGG1-716F8A85",
+          "question": "Wie aber findet das stumme Tönen seinen Weg in eine Welt, die das Unsichtbare nur noch als Mangel begreift?",
+          "score": 0.899
+        },
+        {
+          "sourceId": "MWXULDQ4-4AA45EF9",
+          "question": "Wie aber könnte dieses unsichtbare Netz seine Resonanz auch in jenen Momenten bewahren, in denen die Welt unerbittlich nach einer sichtbaren Antwort verlangt?",
+          "score": 0.795
+        },
+        {
+          "sourceId": "MXEUO1OJ-2D812EEC",
+          "question": "Wie kann das so verwandelte Subjekt nun im eigenen Schweigen weitertönen, wenn die Welt um es herum nur nach vernehmbaren Antworten verlangt?",
+          "score": 0.762
+        },
+        {
+          "sourceId": "MXEU5TCZ-F56A3103",
+          "question": "Welche geheime Geste bleibt dem Menschen, wenn selbst die Stille zur Ware wird?",
+          "score": 0.728
+        },
+        {
+          "sourceId": "MXEUA8VF-603754F5",
+          "question": "Wie aber kann ein solches brüchiges Wort den stummen Raum zwischen den Signalen offen halten, ohne selbst zur formlosen Flut zu werden?",
+          "score": 0.727
+        }
+      ]
+    },
+    {
       "id": "ERK-13CSVEV",
       "answerId": "MXEU7LJP-CD02711D",
       "answerEndpoint": "dialog",
@@ -551,7 +589,7 @@
     }
   ],
   "stats": {
-    "total": 15,
+    "total": 16,
     "confirmedFiltered": 109,
     "curatedRef": 353
   }

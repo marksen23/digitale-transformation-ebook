@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T15:28:11.342Z",
+  "generatedAt": "2026-12-08T15:30:05.396Z",
   "minCooccurrence": 2,
   "candidates": [
     {
@@ -22,82 +22,82 @@
     {
       "source": "werden",
       "target": "zeit",
-      "cooccurrence": 23,
+      "cooccurrence": 24,
       "endpoints": {
-        "dialog": 19,
+        "dialog": 20,
         "analyse": 4
       },
       "sampleEntryIds": [
+        "MXEUTPHL-0907D043",
         "MXEUQGG1-716F8A85",
         "MXEUO1OJ-2D812EEC",
         "MXEUMEJ3-68F79EB6",
-        "MXEUKMLB-11F521B2",
-        "MXEUITVK-87F0D9F9"
+        "MXEUKMLB-11F521B2"
       ]
     },
     {
       "source": "sein",
       "target": "zeit",
-      "cooccurrence": 21,
+      "cooccurrence": 22,
       "endpoints": {
-        "dialog": 19,
+        "dialog": 20,
         "analyse": 1,
         "path-analyse": 1
       },
       "sampleEntryIds": [
+        "MXEUTPHL-0907D043",
         "MXEUQGG1-716F8A85",
         "MXEUO1OJ-2D812EEC",
         "MXEUMEJ3-68F79EB6",
-        "MXEUKMLB-11F521B2",
-        "MXEUITVK-87F0D9F9"
+        "MXEUKMLB-11F521B2"
       ]
     },
     {
       "source": "lm-spiegel",
       "target": "sein",
-      "cooccurrence": 20,
+      "cooccurrence": 21,
       "endpoints": {
-        "dialog": 19,
+        "dialog": 20,
         "analyse": 1
       },
       "sampleEntryIds": [
+        "MXEUTPHL-0907D043",
         "MXEUQGG1-716F8A85",
         "MXEUO1OJ-2D812EEC",
         "MXEUMEJ3-68F79EB6",
-        "MXEUKMLB-11F521B2",
-        "MXEUITVK-87F0D9F9"
+        "MXEUKMLB-11F521B2"
       ]
     },
     {
       "source": "lm-spiegel",
       "target": "werden",
-      "cooccurrence": 20,
+      "cooccurrence": 21,
       "endpoints": {
-        "dialog": 19,
+        "dialog": 20,
         "analyse": 1
       },
       "sampleEntryIds": [
+        "MXEUTPHL-0907D043",
         "MXEUQGG1-716F8A85",
         "MXEUO1OJ-2D812EEC",
         "MXEUMEJ3-68F79EB6",
-        "MXEUKMLB-11F521B2",
-        "MXEUITVK-87F0D9F9"
+        "MXEUKMLB-11F521B2"
       ]
     },
     {
       "source": "lm-spiegel",
       "target": "zeit",
-      "cooccurrence": 20,
+      "cooccurrence": 21,
       "endpoints": {
-        "dialog": 19,
+        "dialog": 20,
         "analyse": 1
       },
       "sampleEntryIds": [
+        "MXEUTPHL-0907D043",
         "MXEUQGG1-716F8A85",
         "MXEUO1OJ-2D812EEC",
         "MXEUMEJ3-68F79EB6",
-        "MXEUKMLB-11F521B2",
-        "MXEUITVK-87F0D9F9"
+        "MXEUKMLB-11F521B2"
       ]
     },
     {

@@ -1,18 +1,35 @@
 {
-  "generatedAt": "2026-12-08T15:28:12.464Z",
-  "count": 530,
+  "generatedAt": "2026-12-08T15:30:06.832Z",
+  "count": 531,
   "thresholds": {
     "ANSWER_SIM": 0.72
   },
   "stats": {
-    "total": 530,
-    "answered": 483,
+    "total": 531,
+    "answered": 484,
     "open": 25,
     "followUp": 49,
     "followUpOpen": 22,
     "embedded": 1
   },
   "questions": [
+    {
+      "sourceId": "MXEUTPHL-0907D043",
+      "question": "Wie kann der Mensch diesem unsichtbaren Grund die Treue halten, wenn selbst sein eigener Schatten nach Gewicht verlangt?",
+      "endpoint": "dialog",
+      "anchor": "dialog:lm-spiegel+zeit+sein+werden",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "ts": "2026-12-08T15:28:48.201Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
     {
       "sourceId": "MXEUQGG1-716F8A85",
       "question": "Wie aber findet das stumme Tönen seinen Weg in eine Welt, die das Unsichtbare nur noch als Mangel begreift?",
@@ -26,8 +43,13 @@
       ],
       "ts": "2026-12-08T15:26:16.513Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MXEUTPHL-0907D043",
+          "score": 0.899
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -47,6 +69,10 @@
         {
           "id": "MXEUQGG1-716F8A85",
           "score": 0.867
+        },
+        {
+          "id": "MXEUTPHL-0907D043",
+          "score": 0.762
         }
       ],
       "answered": true,
@@ -249,11 +275,11 @@
           "score": 0.889
         },
         {
-          "id": "MXEUQGG1-716F8A85",
-          "score": 0.723
+          "id": "MXEUTPHL-0907D043",
+          "score": 0.727
         },
         {
-          "id": "MXEUMEJ3-68F79EB6",
+          "id": "MXEUQGG1-716F8A85",
           "score": 0.723
         }
       ],
@@ -277,6 +303,10 @@
         {
           "id": "MXEUA8VF-603754F5",
           "score": 0.875
+        },
+        {
+          "id": "MXEUTPHL-0907D043",
+          "score": 0.722
         }
       ],
       "answered": true,
@@ -303,6 +333,10 @@
         {
           "id": "MXEUQGG1-716F8A85",
           "score": 0.731
+        },
+        {
+          "id": "MXEUTPHL-0907D043",
+          "score": 0.728
         }
       ],
       "answered": true,
@@ -2719,12 +2753,12 @@
           "score": 0.866
         },
         {
-          "id": "MXEUQGG1-716F8A85",
-          "score": 0.773
+          "id": "MXEUTPHL-0907D043",
+          "score": 0.795
         },
         {
-          "id": "MX7BSPJZ-3DB7DBBE",
-          "score": 0.749
+          "id": "MXEUQGG1-716F8A85",
+          "score": 0.773
         }
       ],
       "answered": true,
