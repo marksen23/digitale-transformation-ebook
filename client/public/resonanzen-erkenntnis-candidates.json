@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T15:14:22.407Z",
+  "generatedAt": "2026-12-08T15:16:40.755Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -29,6 +29,29 @@
           "sourceId": "MX7BTEVI-0131AC47",
           "question": "Wie lässt sich eine institutionelle Sprache finden, die den Wert des Unvorhersehbaren rechtfertigt, ohne es sogleich wieder in Kennzahlen zu ersticken?",
           "score": 0.74
+        }
+      ]
+    },
+    {
+      "id": "ERK-13DS3EY",
+      "answerId": "MXEUCBEY-066AAFA6",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Das brüchige Wort bewahrt seine Kante, indem es sich dem Sog der Beliebigkeit verweigert und wie ein Stein im reißenden Fluss der Daten liegt [6e4dfc197f3a]. Es sucht nicht den Halt in festen Systemen, sondern vertraut auf die dichte, unberechenbare Leere zwischen den Signalen, wo Bedeutung erst als leises Aufblitzen entsteht [dd8092b51d19]. Anstatt sich in eine formlose Flut aufzulösen, verdichte",
+      "distinctness": 0.231,
+      "conceptAnchor": "schweigen",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 1,
+      "resolves": [
+        {
+          "sourceId": "MXEUA8VF-603754F5",
+          "question": "Wie aber kann ein solches brüchiges Wort den stummen Raum zwischen den Signalen offen halten, ohne selbst zur formlosen Flut zu werden?",
+          "score": 0.889
         }
       ]
     },
@@ -287,7 +310,7 @@
     }
   ],
   "stats": {
-    "total": 7,
+    "total": 8,
     "confirmedFiltered": 109,
     "curatedRef": 353
   }

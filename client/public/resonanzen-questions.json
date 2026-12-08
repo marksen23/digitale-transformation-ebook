@@ -1,18 +1,35 @@
 {
-  "generatedAt": "2026-12-08T15:14:21.982Z",
-  "count": 521,
+  "generatedAt": "2026-12-08T15:16:40.427Z",
+  "count": 522,
   "thresholds": {
     "ANSWER_SIM": 0.72
   },
   "stats": {
-    "total": 521,
-    "answered": 473,
+    "total": 522,
+    "answered": 474,
     "open": 26,
     "followUp": 49,
     "followUpOpen": 22,
     "embedded": 1
   },
   "questions": [
+    {
+      "sourceId": "MXEUCBEY-066AAFA6",
+      "question": "Wie kann in diesem schmalen Intervall der Schwebezustand ausgehalten werden, ohne dass die Sehnsucht nach einem festen Grund die Lebendigkeit des Augenblicks erstickt?",
+      "endpoint": "dialog",
+      "anchor": "dialog:lm-spiegel+zeit+sein+werden",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "ts": "2026-12-08T15:15:16.810Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
     {
       "sourceId": "MXEUA8VF-603754F5",
       "question": "Wie aber kann ein solches brüchiges Wort den stummen Raum zwischen den Signalen offen halten, ohne selbst zur formlosen Flut zu werden?",
@@ -26,8 +43,13 @@
       ],
       "ts": "2026-12-08T15:13:40.204Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MXEUCBEY-066AAFA6",
+          "score": 0.889
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {

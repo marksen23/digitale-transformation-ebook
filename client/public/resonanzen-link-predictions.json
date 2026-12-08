@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T15:14:20.334Z",
+  "generatedAt": "2026-12-08T15:16:38.995Z",
   "minCooccurrence": 2,
   "candidates": [
     {
@@ -39,34 +39,82 @@
     {
       "source": "werden",
       "target": "zeit",
-      "cooccurrence": 14,
+      "cooccurrence": 15,
       "endpoints": {
-        "dialog": 10,
+        "dialog": 11,
         "analyse": 4
       },
       "sampleEntryIds": [
+        "MXEUCBEY-066AAFA6",
         "MXEUA8VF-603754F5",
         "MXEU7LJP-CD02711D",
         "MXEU5TCZ-F56A3103",
-        "MXEU3EHI-4CB3D378",
-        "MXEU1PY8-678C0535"
+        "MXEU3EHI-4CB3D378"
       ]
     },
     {
       "source": "sein",
       "target": "zeit",
-      "cooccurrence": 12,
+      "cooccurrence": 13,
       "endpoints": {
-        "dialog": 10,
+        "dialog": 11,
         "analyse": 1,
         "path-analyse": 1
       },
       "sampleEntryIds": [
+        "MXEUCBEY-066AAFA6",
         "MXEUA8VF-603754F5",
         "MXEU7LJP-CD02711D",
         "MXEU5TCZ-F56A3103",
-        "MXEU3EHI-4CB3D378",
-        "MXEU1PY8-678C0535"
+        "MXEU3EHI-4CB3D378"
+      ]
+    },
+    {
+      "source": "lm-spiegel",
+      "target": "sein",
+      "cooccurrence": 12,
+      "endpoints": {
+        "dialog": 11,
+        "analyse": 1
+      },
+      "sampleEntryIds": [
+        "MXEUCBEY-066AAFA6",
+        "MXEUA8VF-603754F5",
+        "MXEU7LJP-CD02711D",
+        "MXEU5TCZ-F56A3103",
+        "MXEU3EHI-4CB3D378"
+      ]
+    },
+    {
+      "source": "lm-spiegel",
+      "target": "werden",
+      "cooccurrence": 12,
+      "endpoints": {
+        "dialog": 11,
+        "analyse": 1
+      },
+      "sampleEntryIds": [
+        "MXEUCBEY-066AAFA6",
+        "MXEUA8VF-603754F5",
+        "MXEU7LJP-CD02711D",
+        "MXEU5TCZ-F56A3103",
+        "MXEU3EHI-4CB3D378"
+      ]
+    },
+    {
+      "source": "lm-spiegel",
+      "target": "zeit",
+      "cooccurrence": 12,
+      "endpoints": {
+        "dialog": 11,
+        "analyse": 1
+      },
+      "sampleEntryIds": [
+        "MXEUCBEY-066AAFA6",
+        "MXEUA8VF-603754F5",
+        "MXEU7LJP-CD02711D",
+        "MXEU5TCZ-F56A3103",
+        "MXEU3EHI-4CB3D378"
       ]
     },
     {
@@ -84,54 +132,6 @@
         "MASTER-53BE22D7",
         "MV9NMWL2-5669B857",
         "MTNB93L6-1411E014"
-      ]
-    },
-    {
-      "source": "lm-spiegel",
-      "target": "sein",
-      "cooccurrence": 11,
-      "endpoints": {
-        "dialog": 10,
-        "analyse": 1
-      },
-      "sampleEntryIds": [
-        "MXEUA8VF-603754F5",
-        "MXEU7LJP-CD02711D",
-        "MXEU5TCZ-F56A3103",
-        "MXEU3EHI-4CB3D378",
-        "MXEU1PY8-678C0535"
-      ]
-    },
-    {
-      "source": "lm-spiegel",
-      "target": "werden",
-      "cooccurrence": 11,
-      "endpoints": {
-        "dialog": 10,
-        "analyse": 1
-      },
-      "sampleEntryIds": [
-        "MXEUA8VF-603754F5",
-        "MXEU7LJP-CD02711D",
-        "MXEU5TCZ-F56A3103",
-        "MXEU3EHI-4CB3D378",
-        "MXEU1PY8-678C0535"
-      ]
-    },
-    {
-      "source": "lm-spiegel",
-      "target": "zeit",
-      "cooccurrence": 11,
-      "endpoints": {
-        "dialog": 10,
-        "analyse": 1
-      },
-      "sampleEntryIds": [
-        "MXEUA8VF-603754F5",
-        "MXEU7LJP-CD02711D",
-        "MXEU5TCZ-F56A3103",
-        "MXEU3EHI-4CB3D378",
-        "MXEU1PY8-678C0535"
       ]
     },
     {
