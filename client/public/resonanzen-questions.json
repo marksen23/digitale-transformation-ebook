@@ -1,18 +1,35 @@
 {
-  "generatedAt": "2026-12-08T15:09:15.833Z",
-  "count": 518,
+  "generatedAt": "2026-12-08T15:10:41.914Z",
+  "count": 519,
   "thresholds": {
     "ANSWER_SIM": 0.72
   },
   "stats": {
-    "total": 518,
-    "answered": 469,
-    "open": 27,
+    "total": 519,
+    "answered": 471,
+    "open": 26,
     "followUp": 49,
     "followUpOpen": 22,
     "embedded": 1
   },
   "questions": [
+    {
+      "sourceId": "MXEU5TCZ-F56A3103",
+      "question": "Welche geheime Geste bleibt dem Menschen, wenn selbst die Stille zur Ware wird?",
+      "endpoint": "dialog",
+      "anchor": "dialog:lm-spiegel+zeit+sein+werden",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "ts": "2026-12-08T15:10:13.475Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
     {
       "sourceId": "MXEU3EHI-4CB3D378",
       "question": "Wie lässt sich jene innere Wildnis bewahren, wenn selbst die letzten Winkel des Bewusstseins nach Effizienz durchleuchtet werden?",
@@ -26,8 +43,13 @@
       ],
       "ts": "2026-12-08T15:08:20.887Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MXEU5TCZ-F56A3103",
+          "score": 0.856
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -389,16 +411,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MXEU5TCZ-F56A3103",
+          "score": 0.792
+        },
+        {
           "id": "MX966KKB-340AFE7D",
           "score": 0.766
         },
         {
           "id": "MXEU1PY8-678C0535",
           "score": 0.763
-        },
-        {
-          "id": "MXEU3EHI-4CB3D378",
-          "score": 0.76
         }
       ],
       "answered": true,
@@ -6706,12 +6728,12 @@
           "score": 0.768
         },
         {
-          "id": "MWZELKFP-83436D38",
-          "score": 0.75
+          "id": "MXEU5TCZ-F56A3103",
+          "score": 0.755
         },
         {
-          "id": "MASTER-63686170",
-          "score": 0.731
+          "id": "MWZELKFP-83436D38",
+          "score": 0.75
         }
       ],
       "answered": true,
@@ -10248,8 +10270,13 @@
       "nodeIds": [],
       "ts": "2026-05-26T12:30:39.399Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MXEU5TCZ-F56A3103",
+          "score": 0.744
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {

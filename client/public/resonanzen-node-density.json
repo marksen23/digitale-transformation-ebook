@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T15:09:14.644Z",
+  "generatedAt": "2026-12-08T15:10:40.621Z",
   "perNode": {
     "resonanzvernunft": {
       "count": 40,
@@ -121,9 +121,9 @@
       }
     },
     "zeit": {
-      "count": 22,
+      "count": 23,
       "endpoints": {
-        "dialog": 10,
+        "dialog": 11,
         "analyse": 8,
         "path-analyse": 4
       }
@@ -169,17 +169,17 @@
       }
     },
     "sein": {
-      "count": 20,
+      "count": 21,
       "endpoints": {
-        "dialog": 7,
+        "dialog": 8,
         "path-analyse": 7,
         "analyse": 6
       }
     },
     "werden": {
-      "count": 25,
+      "count": 26,
       "endpoints": {
-        "dialog": 14,
+        "dialog": 15,
         "analyse": 8,
         "path-analyse": 3
       }
@@ -248,9 +248,9 @@
       }
     },
     "lm-spiegel": {
-      "count": 25,
+      "count": 26,
       "endpoints": {
-        "dialog": 10,
+        "dialog": 11,
         "path-analyse": 7,
         "analyse": 8
       }

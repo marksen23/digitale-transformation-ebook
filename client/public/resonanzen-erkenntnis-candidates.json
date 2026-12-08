@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T15:09:16.101Z",
+  "generatedAt": "2026-12-08T15:10:42.182Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -18,7 +18,7 @@
         "sein",
         "werden"
       ],
-      "resolveCount": 11,
+      "resolveCount": 10,
       "resolves": [
         {
           "sourceId": "MXEU1PY8-678C0535",
@@ -134,6 +134,44 @@
       ]
     },
     {
+      "id": "ERK-1409JRR",
+      "answerId": "MXEU5TCZ-F56A3103",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Wenn die Datenströme bis in die letzten Winkel des Schlafs vordringen und jede Regung des Geistes als verwertbarer Impuls vermessen wird, gerät jene ungezähmte innere Wildnis in Gefahr, die sich jeder Systematik entzieht. Das Werk zeigt, wie das digitale Begriffsnetz versucht, selbst das Unbewusste in glatte, funktionsfähige Bahnen zu lenken, um den letzten Rest von Reibung und Eigenwilligkeit zu ",
+      "distinctness": 0.213,
+      "conceptAnchor": "schweigen",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 4,
+      "resolves": [
+        {
+          "sourceId": "MXEU3EHI-4CB3D378",
+          "question": "Wie lässt sich jene innere Wildnis bewahren, wenn selbst die letzten Winkel des Bewusstseins nach Effizienz durchleuchtet werden?",
+          "score": 0.856
+        },
+        {
+          "sourceId": "MX964NW2-A971F636",
+          "question": "Wie lässt sich im Herzen der digitalen Beschleunigung jene innere Stille bewahren, die dem technologischen Signal erst seine menschliche Resonanz verleiht?",
+          "score": 0.792
+        },
+        {
+          "sourceId": "MWCAXXDI-83630FEA",
+          "question": "Der Widerspruch entzündet sich vielleicht an der Vorstellung, dass Daten überhaupt flüstern können, dass sie eine eigene innere Stimme besitzen, die nicht von uns hineinprojiziert wird. Doch wenn wir uns die Frage stellen: Kann ein Rauschen, das jenseits von Code existiert, tatsächlich eine tiefere Wahrheit über uns und unsere digitale Existenz offenbaren, als es die präzise Logik des Programms je vermag? Oder ist es nur eine romantische Projektion unseres menschlichen Verlangens nach Sinn in einer entzauberten Welt?",
+          "score": 0.755
+        },
+        {
+          "sourceId": "MPMM5NAF-D744437C",
+          "question": "Angesichts dieser inneren Spaltung, dieser doppelten Existenz als Person und Marke: Wo genau in dir, glaubst du, manifestiert sich das Widerständige, das sich der völligen Ökonomisierung entzieht, und wie nimmst du dessen leises oder lautes Flüstern wahr?",
+          "score": 0.744
+        }
+      ]
+    },
+    {
       "id": "ERK-FPAQZ7",
       "answerId": "MXEU0D54-9A61222C",
       "answerEndpoint": "dialog",
@@ -178,7 +216,7 @@
     }
   ],
   "stats": {
-    "total": 4,
+    "total": 5,
     "confirmedFiltered": 109,
     "curatedRef": 353
   }
