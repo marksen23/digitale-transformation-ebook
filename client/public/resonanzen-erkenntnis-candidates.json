@@ -1,9 +1,52 @@
 {
-  "generatedAt": "2026-12-08T15:07:37.392Z",
+  "generatedAt": "2026-12-08T15:09:16.101Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
   "candidates": [
+    {
+      "id": "ERK-16OOEPB",
+      "answerId": "MXEU3EHI-4CB3D378",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Das unverfügbare Verweilen lässt sich nicht als Technik in den Kalender eintragen, denn jede Methode, die Stille verordnet, macht sie wieder zum Werkzeug der Leistungssteigerung. Es fordert stattdessen einen heimlichen Bruch mit dem Diktat der Nützlichkeit, ein fast unscheinbares Entgleisen aus den Mustern, die jede Minute verpacken und zählen wollen. Wo der Alltag nur noch auf reibungslose Funkti",
+      "distinctness": 0.23,
+      "conceptAnchor": "gelassenheit",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 11,
+      "resolves": [
+        {
+          "sourceId": "MXEU1PY8-678C0535",
+          "question": "Wie kann ein solches unverfügbares Verweilen in den harten Rhythmus des heutigen Alltags eingeschrieben werden, ohne sofort wieder als neue Methode der Entspannung funktionalisiert zu verfallen?",
+          "score": 0.857
+        },
+        {
+          "sourceId": "MX06F24A-8E9E95EB",
+          "question": "Wie aber kann diese fruchtbare Stille in einer Welt bewahrt werden, die das sofortige Antworten zum Imperativ erhebt und jede Pause als Störung missversteht?",
+          "score": 0.798
+        },
+        {
+          "sourceId": "MWP7PHMF-9C500DEA",
+          "question": "Wenn eine Stille erst durch unsere Antwort zur eigenen wird, wie bewahren wir die Fähigkeit, auch dort still zu werden, wo kein System uns eine Pause anbietet?",
+          "score": 0.792
+        },
+        {
+          "sourceId": "MASTER-280F1380",
+          "question": "Wie können Institutionen und Menschen die Zumutungen der totalen Verfügbarkeit so unterbrechen, dass jene unverfügbare Zeit verteidigt wird, ohne die der Resonanzimperativ im stummen Rauschen der Beschleunigung ungehört verhallt?",
+          "score": 0.782
+        },
+        {
+          "sourceId": "MXEU0D54-9A61222C",
+          "question": "Wie können wir inmitten der permanenten Optimierung die Kunst des zweckfreien Verweilens neu erlernen, ohne in die Nostalgie des Vergangenen zu verfallen?",
+          "score": 0.774
+        }
+      ]
+    },
     {
       "id": "ERK-120WBBE",
       "answerId": "MXETYPH4-4D590F4D",
@@ -18,7 +61,7 @@
         "sein",
         "werden"
       ],
-      "resolveCount": 9,
+      "resolveCount": 8,
       "resolves": [
         {
           "sourceId": "MX2ZI6SO-0FA9EDC1",
@@ -31,11 +74,6 @@
           "score": 0.757
         },
         {
-          "sourceId": "MASTER-280F1380",
-          "question": "Wie können Institutionen und Menschen die Zumutungen der totalen Verfügbarkeit so unterbrechen, dass jene unverfügbare Zeit verteidigt wird, ohne die der Resonanzimperativ im stummen Rauschen der Beschleunigung ungehört verhallt?",
-          "score": 0.752
-        },
-        {
           "sourceId": "MX2ZH7VN-B3967764",
           "question": "Kann eine Gesellschaft, die auf Kontrolle und Vorhersagbarkeit ausgerichtet ist, die wahre Autonomie des Werdens überhaupt ertragen?",
           "score": 0.746
@@ -44,6 +82,11 @@
           "sourceId": "MWP82B5U-9D2E9F77",
           "question": "Doch wie bewahren wir diese Räume der Unschärfe und des Widerstands vor der Vereinnahmung durch Systeme, die selbst die Friktion zu einem optimierbaren Parameter machen wollen?",
           "score": 0.738
+        },
+        {
+          "sourceId": "MX7BWBP9-19FEC4CA",
+          "question": "Wie kann eine Organisation, die auf Leistung und Beschleunigung getrimmt ist, institutionelle Räume schaffen, in denen die Unverfügbarkeit des echten Dialogs nicht als Ineffizienz, sondern als Bedingung des Gelingens geschätzt wird?",
+          "score": 0.731
         }
       ]
     },
@@ -104,7 +147,7 @@
         "sein",
         "werden"
       ],
-      "resolveCount": 14,
+      "resolveCount": 12,
       "resolves": [
         {
           "sourceId": "MXETYPH4-4D590F4D",
@@ -127,15 +170,15 @@
           "score": 0.796
         },
         {
-          "sourceId": "MX06F24A-8E9E95EB",
-          "question": "Wie aber kann diese fruchtbare Stille in einer Welt bewahrt werden, die das sofortige Antworten zum Imperativ erhebt und jede Pause als Störung missversteht?",
-          "score": 0.785
+          "sourceId": "MX7BSPJZ-3DB7DBBE",
+          "question": "Wie lässt sich diese fragile Kunst des Zögerns in einer Umgebung bewahren, deren gesamte Architektur darauf ausgerichtet ist, jedes Zögern als Fehler im System zu verbuchen?",
+          "score": 0.769
         }
       ]
     }
   ],
   "stats": {
-    "total": 3,
+    "total": 4,
     "confirmedFiltered": 109,
     "curatedRef": 353
   }

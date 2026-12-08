@@ -1,18 +1,35 @@
 {
-  "generatedAt": "2026-12-08T15:07:37.218Z",
-  "count": 517,
+  "generatedAt": "2026-12-08T15:09:15.833Z",
+  "count": 518,
   "thresholds": {
     "ANSWER_SIM": 0.72
   },
   "stats": {
-    "total": 517,
-    "answered": 468,
+    "total": 518,
+    "answered": 469,
     "open": 27,
     "followUp": 49,
     "followUpOpen": 22,
-    "embedded": 2
+    "embedded": 1
   },
   "questions": [
+    {
+      "sourceId": "MXEU3EHI-4CB3D378",
+      "question": "Wie lässt sich jene innere Wildnis bewahren, wenn selbst die letzten Winkel des Bewusstseins nach Effizienz durchleuchtet werden?",
+      "endpoint": "dialog",
+      "anchor": "dialog:lm-spiegel+zeit+sein+werden",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "ts": "2026-12-08T15:08:20.887Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
     {
       "sourceId": "MXEU1PY8-678C0535",
       "question": "Wie kann ein solches unverfügbares Verweilen in den harten Rhythmus des heutigen Alltags eingeschrieben werden, ohne sofort wieder als neue Methode der Entspannung funktionalisiert zu verfallen?",
@@ -26,8 +43,13 @@
       ],
       "ts": "2026-12-08T15:07:02.432Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MXEU3EHI-4CB3D378",
+          "score": 0.857
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -47,6 +69,10 @@
         {
           "id": "MXEU1PY8-678C0535",
           "score": 0.889
+        },
+        {
+          "id": "MXEU3EHI-4CB3D378",
+          "score": 0.774
         }
       ],
       "answered": true,
@@ -69,6 +95,10 @@
         {
           "id": "MXEU0D54-9A61222C",
           "score": 0.921
+        },
+        {
+          "id": "MXEU3EHI-4CB3D378",
+          "score": 0.767
         },
         {
           "id": "MXEU1PY8-678C0535",
@@ -95,11 +125,11 @@
           "score": 0.828
         },
         {
-          "id": "MXEU1PY8-678C0535",
-          "score": 0.752
+          "id": "MXEU3EHI-4CB3D378",
+          "score": 0.782
         },
         {
-          "id": "MXETYPH4-4D590F4D",
+          "id": "MXEU1PY8-678C0535",
           "score": 0.752
         }
       ],
@@ -187,6 +217,10 @@
         {
           "id": "MXEU0D54-9A61222C",
           "score": 0.735
+        },
+        {
+          "id": "MXEU3EHI-4CB3D378",
+          "score": 0.724
         }
       ],
       "answered": true,
@@ -240,12 +274,12 @@
           "score": 0.764
         },
         {
-          "id": "MX968HRC-F28FDFF8",
-          "score": 0.741
+          "id": "MXEU3EHI-4CB3D378",
+          "score": 0.747
         },
         {
-          "id": "MASTER-280F1380",
-          "score": 0.732
+          "id": "MX968HRC-F28FDFF8",
+          "score": 0.741
         }
       ],
       "answered": true,
@@ -363,8 +397,8 @@
           "score": 0.763
         },
         {
-          "id": "MX968HRC-F28FDFF8",
-          "score": 0.759
+          "id": "MXEU3EHI-4CB3D378",
+          "score": 0.76
         }
       ],
       "answered": true,
@@ -1416,7 +1450,7 @@
           "score": 0.791
         },
         {
-          "id": "MX7BSPJZ-3DB7DBBE",
+          "id": "MXEU3EHI-4CB3D378",
           "score": 0.756
         }
       ],
@@ -1555,12 +1589,12 @@
           "score": 0.774
         },
         {
-          "id": "MX06I5D0-9E6FDB2F",
+          "id": "MXEU3EHI-4CB3D378",
           "score": 0.758
         },
         {
-          "id": "MXEU0D54-9A61222C",
-          "score": 0.74
+          "id": "MX06I5D0-9E6FDB2F",
+          "score": 0.758
         }
       ],
       "answered": true,
@@ -1616,8 +1650,8 @@
           "score": 0.805
         },
         {
-          "id": "MXEU0D54-9A61222C",
-          "score": 0.785
+          "id": "MXEU3EHI-4CB3D378",
+          "score": 0.798
         }
       ],
       "answered": true,
@@ -4003,12 +4037,12 @@
           "score": 0.802
         },
         {
-          "id": "MX06I5D0-9E6FDB2F",
-          "score": 0.782
+          "id": "MXEU3EHI-4CB3D378",
+          "score": 0.792
         },
         {
-          "id": "MX06F24A-8E9E95EB",
-          "score": 0.776
+          "id": "MX06I5D0-9E6FDB2F",
+          "score": 0.782
         }
       ],
       "answered": true,
