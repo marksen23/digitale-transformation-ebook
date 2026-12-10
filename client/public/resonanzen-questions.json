@@ -1,18 +1,57 @@
 {
-  "generatedAt": "2026-12-10T21:01:26.387Z",
-  "count": 537,
+  "generatedAt": "2026-12-10T21:03:10.697Z",
+  "count": 539,
   "thresholds": {
     "ANSWER_SIM": 0.72
   },
   "stats": {
-    "total": 537,
-    "answered": 489,
+    "total": 539,
+    "answered": 491,
     "open": 26,
     "followUp": 49,
     "followUpOpen": 22,
-    "embedded": 1
+    "embedded": 2
   },
   "questions": [
+    {
+      "sourceId": "MXI1MVEC-BFA39671",
+      "question": "Welche Klänge erwachen in den Zwischenräumen dieser entschleunigten Welt, wenn die Stimmen der Beschleunigung verstummen?",
+      "endpoint": "dialog",
+      "anchor": "dialog:lm-spiegel+zeit+sein+werden",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "ts": "2026-12-10T21:02:45.108Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MXI1L50W-C92E95C4",
+      "question": "Welche Spuren hinterlässt eine Gegenwart, die nicht mehr nach vorn drängt, sondern gelernt hat, im ungesicherten Augenblick zu verweilen?",
+      "endpoint": "dialog",
+      "anchor": "dialog:lm-spiegel+zeit+sein+werden",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "ts": "2026-12-10T21:01:24.272Z",
+      "dupCount": 0,
+      "answeredBy": [
+        {
+          "id": "MXI1MVEC-BFA39671",
+          "score": 0.879
+        }
+      ],
+      "answered": true,
+      "followUp": false
+    },
     {
       "sourceId": "MXI1J49O-D1BF5075",
       "question": "Welche Gestalt nimmt die Zeit an, wenn wir aufhören, sie vor dem Unerwarteten zu bewahren?",
@@ -26,8 +65,13 @@
       ],
       "ts": "2026-12-10T20:59:49.980Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MXI1L50W-C92E95C4",
+          "score": 0.839
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -266,8 +310,8 @@
           "score": 0.758
         },
         {
-          "id": "MXEUV7UZ-55667DAB",
-          "score": 0.728
+          "id": "MXI1MVEC-BFA39671",
+          "score": 0.741
         }
       ],
       "answered": true,
@@ -540,6 +584,10 @@
         {
           "id": "MXEU7LJP-CD02711D",
           "score": 0.743
+        },
+        {
+          "id": "MXI1MVEC-BFA39671",
+          "score": 0.742
         }
       ],
       "answered": true,
@@ -566,6 +614,10 @@
         {
           "id": "MXEU3EHI-4CB3D378",
           "score": 0.774
+        },
+        {
+          "id": "MXI1MVEC-BFA39671",
+          "score": 0.748
         }
       ],
       "answered": true,
@@ -1247,6 +1299,10 @@
         {
           "id": "MXEUQGG1-716F8A85",
           "score": 0.739
+        },
+        {
+          "id": "MXI1MVEC-BFA39671",
+          "score": 0.731
         }
       ],
       "answered": true,

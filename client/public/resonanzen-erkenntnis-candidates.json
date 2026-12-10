@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T21:01:26.584Z",
+  "generatedAt": "2026-12-10T21:03:11.001Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -178,6 +178,29 @@
       ]
     },
     {
+      "id": "ERK-QF3WTC",
+      "answerId": "MXI1L50W-C92E95C4",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Wenn die Furcht vor dem ungesicherten Augenblick schwindet, verwandelt sich die Zeit von einem starren Ablauf, der lückenlos verwaltet und optimiert werden muss, in ein atmendes Feld. Die Chronologie der bloßen Effizienz bricht auf, und es öffnet sich jene andere Zeitlichkeit des Zwischen, in der das Zögern und der Augenblick der Möglichkeit ihren eigenen Wert erhalten [cebc62ef35fc]. Das Unerwart",
+      "distinctness": 0.235,
+      "conceptAnchor": "zeit",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 1,
+      "resolves": [
+        {
+          "sourceId": "MXI1J49O-D1BF5075",
+          "question": "Welche Gestalt nimmt die Zeit an, wenn wir aufhören, sie vor dem Unerwarteten zu bewahren?",
+          "score": 0.839
+        }
+      ]
+    },
+    {
       "id": "ERK-103D7AF",
       "answerId": "MXEUZ122-1D727566",
       "answerEndpoint": "dialog",
@@ -234,7 +257,7 @@
         "sein",
         "werden"
       ],
-      "resolveCount": 3,
+      "resolveCount": 2,
       "resolves": [
         {
           "sourceId": "MXEUTPHL-0907D043",
@@ -245,11 +268,6 @@
           "sourceId": "MXEUCBEY-066AAFA6",
           "question": "Wie kann in diesem schmalen Intervall der Schwebezustand ausgehalten werden, ohne dass die Sehnsucht nach einem festen Grund die Lebendigkeit des Augenblicks erstickt?",
           "score": 0.739
-        },
-        {
-          "sourceId": "MXEUKMLB-11F521B2",
-          "question": "Wie kann dieser zarte Widerhall im Strom der Zeit ein Echo hinterlassen, das den Augenblick überdauert, ohne ihn in ein starres Gesetz zu verwandeln?",
-          "score": 0.728
         }
       ]
     },
@@ -415,6 +433,49 @@
           "sourceId": "MXEUH6RS-06EF15EF",
           "question": "Wie kann ein solches flüchtiges Innehalten den anstürmenden Mauern standhalten, ohne selbst zu starrem Stein zu erstarren?",
           "score": 0.738
+        }
+      ]
+    },
+    {
+      "id": "ERK-1KWDXXC",
+      "answerId": "MXI1MVEC-BFA39671",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Wenn die Gegenwart aufhört, sich atemlos selbst zu überholen, verwandeln sich die Spuren, die sie zieht, von harten Furchen in feine Linien des Werdens. Es sind keine Monumente der Effizienz, die nach Ewigkeit dürsten, sondern flüchtige Einstreuungen im Gewebe der Zeit, die von einer tiefen Entlastung künden [7be7b979be01]. Was bleibt, ist die leise Gravitation des Verweilens, eine geänderte Sedim",
+      "distinctness": 0.223,
+      "conceptAnchor": "zeit",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 5,
+      "resolves": [
+        {
+          "sourceId": "MXI1L50W-C92E95C4",
+          "question": "Welche Spuren hinterlässt eine Gegenwart, die nicht mehr nach vorn drängt, sondern gelernt hat, im ungesicherten Augenblick zu verweilen?",
+          "score": 0.879
+        },
+        {
+          "sourceId": "MXEU0D54-9A61222C",
+          "question": "Wie können wir inmitten der permanenten Optimierung die Kunst des zweckfreien Verweilens neu erlernen, ohne in die Nostalgie des Vergangenen zu verfallen?",
+          "score": 0.748
+        },
+        {
+          "sourceId": "MXEU1PY8-678C0535",
+          "question": "Wie kann ein solches unverfügbares Verweilen in den harten Rhythmus des heutigen Alltags eingeschrieben werden, ohne sofort wieder als neue Methode der Entspannung funktionalisiert zu verfallen?",
+          "score": 0.742
+        },
+        {
+          "sourceId": "MXEUKMLB-11F521B2",
+          "question": "Wie kann dieser zarte Widerhall im Strom der Zeit ein Echo hinterlassen, das den Augenblick überdauert, ohne ihn in ein starres Gesetz zu verwandeln?",
+          "score": 0.741
+        },
+        {
+          "sourceId": "MX7BV53D-B7150069",
+          "question": "Welche Form von Bewusstsein bleibt wohl übrig, wenn es aufhört, die Welt zu beherrschen, und stattdessen lernt, auf ihren leisen Widerhall zu lauschen?",
+          "score": 0.731
         }
       ]
     },
@@ -782,7 +843,7 @@
     }
   ],
   "stats": {
-    "total": 22,
+    "total": 24,
     "confirmedFiltered": 109,
     "curatedRef": 353
   }
