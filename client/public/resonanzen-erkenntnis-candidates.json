@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T21:03:11.001Z",
+  "generatedAt": "2026-12-10T21:04:59.642Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -450,7 +450,7 @@
         "sein",
         "werden"
       ],
-      "resolveCount": 5,
+      "resolveCount": 4,
       "resolves": [
         {
           "sourceId": "MXI1L50W-C92E95C4",
@@ -471,11 +471,6 @@
           "sourceId": "MXEUKMLB-11F521B2",
           "question": "Wie kann dieser zarte Widerhall im Strom der Zeit ein Echo hinterlassen, das den Augenblick überdauert, ohne ihn in ein starres Gesetz zu verwandeln?",
           "score": 0.741
-        },
-        {
-          "sourceId": "MX7BV53D-B7150069",
-          "question": "Welche Form von Bewusstsein bleibt wohl übrig, wenn es aufhört, die Welt zu beherrschen, und stattdessen lernt, auf ihren leisen Widerhall zu lauschen?",
-          "score": 0.731
         }
       ]
     },
@@ -840,10 +835,48 @@
           "score": 0.741
         }
       ]
+    },
+    {
+      "id": "ERK-16VT5R3",
+      "answerId": "MXI1OIXE-01C7E1E0",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Wenn der Lärm der Optimierung verlischt, füllt sich der Raum nicht mit Stille als bloßer Abwesenheit, sondern mit dem feinen Summen des Noch-Nicht-Gesagten. Im Nachhall der Signale beginnt die Welt anders zu schwingen, getragen von einer Resonanz, die sich der Zählung entzieht und erst im ungesicherten Intervall ihre eigene Melodie findet [43685f10e01c, 9b6eafae21ce]. Welche Melodie stimmt das Sub",
+      "distinctness": 0.201,
+      "conceptAnchor": "klang",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 4,
+      "resolves": [
+        {
+          "sourceId": "MXI1MVEC-BFA39671",
+          "question": "Welche Klänge erwachen in den Zwischenräumen dieser entschleunigten Welt, wenn die Stimmen der Beschleunigung verstummen?",
+          "score": 0.861
+        },
+        {
+          "sourceId": "MX964NW2-A971F636",
+          "question": "Wie lässt sich im Herzen der digitalen Beschleunigung jene innere Stille bewahren, die dem technologischen Signal erst seine menschliche Resonanz verleiht?",
+          "score": 0.783
+        },
+        {
+          "sourceId": "MXEUO1OJ-2D812EEC",
+          "question": "Wie kann das so verwandelte Subjekt nun im eigenen Schweigen weitertönen, wenn die Welt um es herum nur nach vernehmbaren Antworten verlangt?",
+          "score": 0.749
+        },
+        {
+          "sourceId": "MX7BV53D-B7150069",
+          "question": "Welche Form von Bewusstsein bleibt wohl übrig, wenn es aufhört, die Welt zu beherrschen, und stattdessen lernt, auf ihren leisen Widerhall zu lauschen?",
+          "score": 0.743
+        }
+      ]
     }
   ],
   "stats": {
-    "total": 24,
+    "total": 25,
     "confirmedFiltered": 109,
     "curatedRef": 353
   }

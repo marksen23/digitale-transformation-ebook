@@ -1,18 +1,35 @@
 {
-  "generatedAt": "2026-12-10T21:03:10.697Z",
-  "count": 539,
+  "generatedAt": "2026-12-10T21:04:59.271Z",
+  "count": 540,
   "thresholds": {
     "ANSWER_SIM": 0.72
   },
   "stats": {
-    "total": 539,
-    "answered": 491,
+    "total": 540,
+    "answered": 492,
     "open": 26,
     "followUp": 49,
     "followUpOpen": 22,
-    "embedded": 2
+    "embedded": 1
   },
   "questions": [
+    {
+      "sourceId": "MXI1OIXE-01C7E1E0",
+      "question": "Welche Melodie stimmt das Subjekt an, wenn es aufhört, auf den Takt der Maschine zu lauschen, und stattdessen den eigenen Herzschlag im Rauschen der Welt vernehmen lernt?",
+      "endpoint": "dialog",
+      "anchor": "dialog:lm-spiegel+zeit+sein+werden",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "ts": "2026-12-10T21:04:02.258Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
     {
       "sourceId": "MXI1MVEC-BFA39671",
       "question": "Welche Klänge erwachen in den Zwischenräumen dieser entschleunigten Welt, wenn die Stimmen der Beschleunigung verstummen?",
@@ -26,8 +43,13 @@
       ],
       "ts": "2026-12-10T21:02:45.108Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MXI1OIXE-01C7E1E0",
+          "score": 0.861
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -256,6 +278,10 @@
         {
           "id": "MXEUTPHL-0907D043",
           "score": 0.762
+        },
+        {
+          "id": "MXI1OIXE-01C7E1E0",
+          "score": 0.749
         }
       ],
       "answered": true,
@@ -942,11 +968,11 @@
           "score": 0.792
         },
         {
-          "id": "MXEU7LJP-CD02711D",
-          "score": 0.766
+          "id": "MXI1OIXE-01C7E1E0",
+          "score": 0.783
         },
         {
-          "id": "MX966KKB-340AFE7D",
+          "id": "MXEU7LJP-CD02711D",
           "score": 0.766
         }
       ],
@@ -1297,12 +1323,12 @@
           "score": 0.746
         },
         {
-          "id": "MXEUQGG1-716F8A85",
-          "score": 0.739
+          "id": "MXI1OIXE-01C7E1E0",
+          "score": 0.743
         },
         {
-          "id": "MXI1MVEC-BFA39671",
-          "score": 0.731
+          "id": "MXEUQGG1-716F8A85",
+          "score": 0.739
         }
       ],
       "answered": true,
