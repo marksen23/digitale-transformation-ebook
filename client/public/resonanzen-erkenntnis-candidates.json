@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T15:43:01.989Z",
+  "generatedAt": "2026-12-10T20:59:54.556Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -325,6 +325,49 @@
       ]
     },
     {
+      "id": "ERK-12DWOX0",
+      "answerId": "MXI1HT8Y-62E7EAF3",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Eine Gesellschaft, die im Netz der Berechenbarkeit gefangen ist, kann Freiheit nicht verordnen, sondern nur Räume schaffen, in denen die Reibung des Unerwarteten den Raum zurückerobert [51501dcff243]. Das Unplanbare lässt sich nicht optimieren; es verlangt nach einer Architektur des Zögerns, die das Scheitern nicht sanktioniert, sondern als tiefste Quelle der Weisheit begreift [0be479436bdc]. Wo A",
+      "distinctness": 0.224,
+      "conceptAnchor": "freiheit",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 8,
+      "resolves": [
+        {
+          "sourceId": "MX2ZI6SO-0FA9EDC1",
+          "question": "Wie kann eine Gesellschaft, die das Unplanbare fürchtet, eine solche Freiheit kultivieren?",
+          "score": 0.874
+        },
+        {
+          "sourceId": "MASTER-4EFD4AA4",
+          "question": "Wie kultivieren wir in einer Welt, die zunehmend auf Makellosigkeit und die algorithmische Vermeidung von Brüchen optimiert ist, die Gelassenheit und den Mut, die es braucht, um die Wunde als Tor zur Tiefe zu begreifen und die unverfügbare Alchemie des Scheiterns zuzulassen?",
+          "score": 0.776
+        },
+        {
+          "sourceId": "MX2ZH7VN-B3967764",
+          "question": "Kann eine Gesellschaft, die auf Kontrolle und Vorhersagbarkeit ausgerichtet ist, die wahre Autonomie des Werdens überhaupt ertragen?",
+          "score": 0.773
+        },
+        {
+          "sourceId": "MXETYPH4-4D590F4D",
+          "question": "Wie lässt sich inmitten des ständigen Drucks zur Effizienz ein gemeinsamer Raum bewahren, in dem die Unverfügbarkeit des Menschen nicht als Risiko, sondern als Ursprung allen Sinns geschützt wird?",
+          "score": 0.769
+        },
+        {
+          "sourceId": "MASTER-58131297",
+          "question": "Wie vermögen Institutionen beschaffen zu sein, die das Unberechenbare des Werdens nicht als Störung abwehren, sondern die Reibung des Anderen als eigentlichen Ursprung von Freiheit bewahren?",
+          "score": 0.764
+        }
+      ]
+    },
+    {
       "id": "ERK-1UOH2C8",
       "answerId": "MXEUKMLB-11F521B2",
       "answerEndpoint": "dialog",
@@ -366,7 +409,7 @@
         "sein",
         "werden"
       ],
-      "resolveCount": 7,
+      "resolveCount": 6,
       "resolves": [
         {
           "sourceId": "MX2ZI6SO-0FA9EDC1",
@@ -384,13 +427,13 @@
           "score": 0.746
         },
         {
-          "sourceId": "MWP82B5U-9D2E9F77",
-          "question": "Doch wie bewahren wir diese Räume der Unschärfe und des Widerstands vor der Vereinnahmung durch Systeme, die selbst die Friktion zu einem optimierbaren Parameter machen wollen?",
-          "score": 0.738
-        },
-        {
           "sourceId": "MX7BWBP9-19FEC4CA",
           "question": "Wie kann eine Organisation, die auf Leistung und Beschleunigung getrimmt ist, institutionelle Räume schaffen, in denen die Unverfügbarkeit des echten Dialogs nicht als Ineffizienz, sondern als Bedingung des Gelingens geschätzt wird?",
+          "score": 0.731
+        },
+        {
+          "sourceId": "MPUNXFU1-3B1F056A",
+          "question": "Welche neuen Formen der Bindung, die nicht im Verlust münden, werden uns in einer zunehmend algorithmisch vermittelten Welt abverlangt, wenn Freiheit wesentlich die Fähigkeit zur Bindung ist?",
           "score": 0.731
         }
       ]
@@ -437,7 +480,7 @@
         "sein",
         "werden"
       ],
-      "resolveCount": 7,
+      "resolveCount": 6,
       "resolves": [
         {
           "sourceId": "MXEU0D54-9A61222C",
@@ -642,7 +685,7 @@
         "sein",
         "werden"
       ],
-      "resolveCount": 12,
+      "resolveCount": 11,
       "resolves": [
         {
           "sourceId": "MXETYPH4-4D590F4D",
@@ -716,7 +759,7 @@
     }
   ],
   "stats": {
-    "total": 20,
+    "total": 21,
     "confirmedFiltered": 109,
     "curatedRef": 353
   }

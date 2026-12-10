@@ -1,18 +1,35 @@
 {
-  "generatedAt": "2026-12-08T15:43:01.653Z",
-  "count": 535,
+  "generatedAt": "2026-12-10T20:59:54.218Z",
+  "count": 536,
   "thresholds": {
     "ANSWER_SIM": 0.72
   },
   "stats": {
-    "total": 535,
+    "total": 536,
     "answered": 488,
-    "open": 25,
+    "open": 26,
     "followUp": 49,
     "followUpOpen": 22,
     "embedded": 1
   },
   "questions": [
+    {
+      "sourceId": "MXI1HT8Y-62E7EAF3",
+      "question": "Wie finden wir den Mut, die Netze der Sicherheit zu lockern, um dem ungesicherten Leben den Weg zu bereiten?",
+      "endpoint": "dialog",
+      "anchor": "dialog:lm-spiegel+zeit+sein+werden",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "ts": "2026-12-10T20:58:49.042Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
     {
       "sourceId": "MXEVA77P-B0E87324",
       "question": "Wie aber kann ein Wesen, das aus Klang und Wandel gewoben ist, der Versuchung widerstehen, dem ewigen Unterwegssein am Ende doch noch einen festen Namen zu geben?",
@@ -551,12 +568,12 @@
           "score": 0.921
         },
         {
-          "id": "MXEU3EHI-4CB3D378",
-          "score": 0.767
+          "id": "MXI1HT8Y-62E7EAF3",
+          "score": 0.769
         },
         {
-          "id": "MXEU1PY8-678C0535",
-          "score": 0.745
+          "id": "MXEU3EHI-4CB3D378",
+          "score": 0.767
         }
       ],
       "answered": true,
@@ -936,6 +953,10 @@
       "ts": "2026-12-03T09:17:49.603Z",
       "dupCount": 0,
       "answeredBy": [
+        {
+          "id": "MXI1HT8Y-62E7EAF3",
+          "score": 0.764
+        },
         {
           "id": "MX965WD4-9EE33DB6",
           "score": 0.758
@@ -1333,6 +1354,10 @@
           "score": 0.726
         },
         {
+          "id": "MXI1HT8Y-62E7EAF3",
+          "score": 0.722
+        },
+        {
           "id": "MXETYPH4-4D590F4D",
           "score": 0.72
         }
@@ -1529,6 +1554,10 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MXI1HT8Y-62E7EAF3",
+          "score": 0.874
+        },
+        {
           "id": "MXETYPH4-4D590F4D",
           "score": 0.858
         },
@@ -1557,6 +1586,10 @@
         {
           "id": "MX2ZI6SO-0FA9EDC1",
           "score": 0.904
+        },
+        {
+          "id": "MXI1HT8Y-62E7EAF3",
+          "score": 0.773
         },
         {
           "id": "MXETYPH4-4D590F4D",
@@ -4251,8 +4284,8 @@
           "score": 0.742
         },
         {
-          "id": "MXETYPH4-4D590F4D",
-          "score": 0.738
+          "id": "MXI1HT8Y-62E7EAF3",
+          "score": 0.74
         }
       ],
       "answered": true,
@@ -6269,16 +6302,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MXI1HT8Y-62E7EAF3",
+          "score": 0.776
+        },
+        {
           "id": "MX7BSPJZ-3DB7DBBE",
           "score": 0.769
         },
         {
           "id": "MWP82NI3-4EAF5580",
           "score": 0.769
-        },
-        {
-          "id": "MXEU0D54-9A61222C",
-          "score": 0.749
         }
       ],
       "answered": true,
@@ -10040,8 +10073,8 @@
           "score": 0.742
         },
         {
-          "id": "MX06IZYZ-0DB7387B",
-          "score": 0.731
+          "id": "MXI1HT8Y-62E7EAF3",
+          "score": 0.732
         }
       ],
       "answered": true,
