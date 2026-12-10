@@ -1,18 +1,35 @@
 {
-  "generatedAt": "2026-12-10T20:59:54.218Z",
-  "count": 536,
+  "generatedAt": "2026-12-10T21:01:26.387Z",
+  "count": 537,
   "thresholds": {
     "ANSWER_SIM": 0.72
   },
   "stats": {
-    "total": 536,
-    "answered": 488,
+    "total": 537,
+    "answered": 489,
     "open": 26,
     "followUp": 49,
     "followUpOpen": 22,
     "embedded": 1
   },
   "questions": [
+    {
+      "sourceId": "MXI1J49O-D1BF5075",
+      "question": "Welche Gestalt nimmt die Zeit an, wenn wir aufhören, sie vor dem Unerwarteten zu bewahren?",
+      "endpoint": "dialog",
+      "anchor": "dialog:lm-spiegel+zeit+sein+werden",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "ts": "2026-12-10T20:59:49.980Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
     {
       "sourceId": "MXI1HT8Y-62E7EAF3",
       "question": "Wie finden wir den Mut, die Netze der Sicherheit zu lockern, um dem ungesicherten Leben den Weg zu bereiten?",
@@ -26,8 +43,13 @@
       ],
       "ts": "2026-12-10T20:58:49.042Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MXI1J49O-D1BF5075",
+          "score": 0.873
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -348,12 +370,12 @@
           "score": 0.907
         },
         {
-          "id": "MXEUZ122-1D727566",
-          "score": 0.757
+          "id": "MXI1J49O-D1BF5075",
+          "score": 0.776
         },
         {
-          "id": "MXEUH6RS-06EF15EF",
-          "score": 0.749
+          "id": "MXEUZ122-1D727566",
+          "score": 0.757
         }
       ],
       "answered": true,

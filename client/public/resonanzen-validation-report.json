@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-10T20:59:37.192Z",
-  "filesChecked": 646,
+  "generatedAt": "2026-12-10T21:01:05.860Z",
+  "filesChecked": 647,
   "errors": 0,
-  "warnings": 124,
+  "warnings": 125,
   "issues": [
     {
       "level": "warning",
@@ -732,6 +732,12 @@
     },
     {
       "level": "warning",
+      "file": "index:MXI1HT8Y-62E7EAF3",
+      "rule": "duplicate-entries",
+      "detail": "2× identische Begegnung (endpoint+anchor+Frage) — Bereinigung via dedup-corpus.ts"
+    },
+    {
+      "level": "warning",
       "file": "index:MX7C37HR-A50FB526",
       "rule": "duplicate-entries",
       "detail": "2× identische Begegnung (endpoint+anchor+Frage) — Bereinigung via dedup-corpus.ts"
@@ -753,7 +759,7 @@
     "byEndpoint": {
       "analyse": 167,
       "chapter": 70,
-      "dialog": 160,
+      "dialog": 161,
       "path-analyse": 84,
       "enkidu": 73,
       "graph-chat": 61,
@@ -762,7 +768,7 @@
     },
     "byStatus": {
       "published": 307,
-      "raw": 261,
+      "raw": 262,
       "rejected": 28,
       "approved": 50
     },
@@ -784,6 +790,6 @@
       "weiterdenken"
     ],
     "danglingLinks": 0,
-    "redundantDuplicates": 3
+    "redundantDuplicates": 4
   }
 }

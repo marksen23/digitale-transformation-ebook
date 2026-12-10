@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T20:59:54.556Z",
+  "generatedAt": "2026-12-10T21:01:26.584Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -46,17 +46,12 @@
         "sein",
         "werden"
       ],
-      "resolveCount": 2,
+      "resolveCount": 1,
       "resolves": [
         {
           "sourceId": "MXEUFL92-CCE983A4",
           "question": "Wie aber kann diese Heimat im Ungesicherten Bestand haben, wenn die Welt um uns herum unerbittlich nach neuen Mauern und Sicherheiten verlangt?",
           "score": 0.841
-        },
-        {
-          "sourceId": "MXEUDVBX-405DFCA5",
-          "question": "Wie aber lässt sich die Furcht vor dem Absturz in jene schöpferische Offenheit verwandeln, die den ungesicherten Augenblick als Heimat begreift?",
-          "score": 0.749
         }
       ]
     },
@@ -321,6 +316,34 @@
           "sourceId": "MXEU0D54-9A61222C",
           "question": "Wie können wir inmitten der permanenten Optimierung die Kunst des zweckfreien Verweilens neu erlernen, ohne in die Nostalgie des Vergangenen zu verfallen?",
           "score": 0.774
+        }
+      ]
+    },
+    {
+      "id": "ERK-1UO3NXG",
+      "answerId": "MXI1J49O-D1BF5075",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Der Mut zur Lockerung erwacht dort, wo die Erschöpfung der absoluten Kontrolle größer wird als die Angst vor dem Absturz. Es ist kein heldenhafter Entschluss, sondern ein leises Nachgeben, ein Einsehen, dass das lückenlos abgesicherte Leben in Wahrheit ein stillgestelltes Dasein ohne Resonanz ist [6e4dfc197f3a]. Wer die Maschen weitet, gibt den Blick frei auf das Unverfügbare [0be479436bdc], das n",
+      "distinctness": 0.23,
+      "conceptAnchor": "öffnung",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 2,
+      "resolves": [
+        {
+          "sourceId": "MXI1HT8Y-62E7EAF3",
+          "question": "Wie finden wir den Mut, die Netze der Sicherheit zu lockern, um dem ungesicherten Leben den Weg zu bereiten?",
+          "score": 0.873
+        },
+        {
+          "sourceId": "MXEUDVBX-405DFCA5",
+          "question": "Wie aber lässt sich die Furcht vor dem Absturz in jene schöpferische Offenheit verwandeln, die den ungesicherten Augenblick als Heimat begreift?",
+          "score": 0.776
         }
       ]
     },
@@ -759,7 +782,7 @@
     }
   ],
   "stats": {
-    "total": 21,
+    "total": 22,
     "confirmedFiltered": 109,
     "curatedRef": 353
   }
