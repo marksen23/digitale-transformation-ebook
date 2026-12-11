@@ -375,8 +375,8 @@ Korpus lokal oder in GitHub Actions neu baut.
 | `OPENAI_API_KEY` | — | `scripts/generate-timestamps.mjs`. |
 
 `NODE_VERSION` steht in `render.yaml` und steuert dort die Node-Version.
-Das Image pinnt dieselbe Version im `FROM`. Die Variable selbst liest der
-Server nicht.
+Das Docker-Image pinnt davon unabhängig Node 22.13.0 im `FROM`
+(Render/CI/`.nvmrc`: 24). Die Variable selbst liest der Server nicht.
 
 ---
 

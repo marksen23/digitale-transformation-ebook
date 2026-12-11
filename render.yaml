@@ -39,8 +39,12 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
+      # 24 = Node-Version von CI (alle Workflows) und .nvmrc. Der produktive Service
+      # ist NICHT mit dieser Blueprint verknüpft und läuft laut Dashboard auf 24
+      # (Stand 2026-12-11); der Wert hier dokumentiert das, ein Ändern wirkt dort
+      # erst, wenn er im Dashboard nachgezogen wird (siehe RENDER_DEPLOY.md).
       - key: NODE_VERSION
-        value: 22.13.0
+        value: "24"
       # Kanonische Produktiv-Domain — EINZIGE Quelle für canonical/og/sitemap/
       # JSON-LD (server/lib/seo.ts) und für die Client-Links (vite-Build liest
       # VITE_SITE_URL → client/src/lib/siteUrl.ts). Beide defaulten ohnehin auf
