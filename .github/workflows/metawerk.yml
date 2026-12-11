@@ -123,6 +123,14 @@ jobs:
           path: tmp/metawerk/
           if-no-files-found: ignore
 
+      - name: Erzeugten Entwurf sichern (falls die Gesamtprüfung scheitert)
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: metawerk-erzeugt-${{ github.run_id }}
+          path: content/metawerk/
+          if-no-files-found: ignore
+
       - name: Schutzwälle (gesamter Bereich, gegen main)
         run: pnpm metawerk validate --base origin/main
 
