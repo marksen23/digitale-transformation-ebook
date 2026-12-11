@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T16:49:54.696Z",
+  "generatedAt": "2026-12-11T17:27:07.203Z",
   "count": 657,
   "entries": [
     {
@@ -58,7 +58,7 @@
         "MASTER-1D1E7872"
       ],
       "werkVoiceScore": 0.8692878785517669,
-      "corpusVoiceScore": 0.7899740152461479,
+      "corpusVoiceScore": 0.7890729948789157,
       "conceptVoiceScore": 0.7329771603653242,
       "conceptAnchor": "werden"
     },
@@ -82,7 +82,7 @@
         "MX96AFVV-2EC176FB"
       ],
       "werkVoiceScore": 0.7818964336969113,
-      "corpusVoiceScore": 0.7808697774128508,
+      "corpusVoiceScore": 0.7929173052219811,
       "conceptVoiceScore": 0.6397069647494853,
       "conceptAnchor": "dazwischenintelligenz"
     },
@@ -111,7 +111,7 @@
         "MX9653FQ-19DDB788"
       ],
       "werkVoiceScore": 0.7919729924674261,
-      "corpusVoiceScore": 0.7686779027356168,
+      "corpusVoiceScore": 0.7699178607849425,
       "conceptVoiceScore": 0.648218696432819,
       "conceptAnchor": "gelassenheit"
     },
@@ -141,7 +141,7 @@
         "MOHAREIB-E15E7BF8"
       ],
       "werkVoiceScore": 0.843809729606158,
-      "corpusVoiceScore": 0.8617571208262529,
+      "corpusVoiceScore": 0.862860194319696,
       "conceptVoiceScore": 0.713203080746141,
       "conceptAnchor": "resonanzimperativ"
     },
@@ -170,7 +170,7 @@
         "MX969BEK-89DD5284"
       ],
       "werkVoiceScore": 0.8398281141743701,
-      "corpusVoiceScore": 0.776367897488629,
+      "corpusVoiceScore": 0.7825468296198549,
       "conceptVoiceScore": 0.7430769924599081,
       "conceptAnchor": "existenz"
     },
@@ -217,7 +217,7 @@
         "MWG6IZQ5-889B7147"
       ],
       "werkVoiceScore": 0.83993416545621,
-      "corpusVoiceScore": 0.7937926562482008,
+      "corpusVoiceScore": 0.7889087463225751,
       "conceptVoiceScore": 0.7438485304771112,
       "conceptAnchor": "lm-scheitern"
     },
@@ -275,7 +275,7 @@
         "MASTER-B83180DB"
       ],
       "werkVoiceScore": 0.8778576498581135,
-      "corpusVoiceScore": 0.8174191947418106,
+      "corpusVoiceScore": 0.8131085444370836,
       "conceptVoiceScore": 0.7074567599356428,
       "conceptAnchor": "unverfuegbarkeit"
     },
@@ -304,7 +304,7 @@
         "MWCANGSQ-6CC53140"
       ],
       "werkVoiceScore": 0.825364651732032,
-      "corpusVoiceScore": 0.8151858438900302,
+      "corpusVoiceScore": 0.8158853688393479,
       "conceptVoiceScore": 0.7956954405916438,
       "conceptAnchor": "transaufklaerung"
     },
@@ -336,7 +336,7 @@
         "MWP80SJC-31660D4D"
       ],
       "werkVoiceScore": 0.8304277895532618,
-      "corpusVoiceScore": 0.7755148358836916,
+      "corpusVoiceScore": 0.7754049600337308,
       "conceptVoiceScore": 0.7272245858348442,
       "conceptAnchor": "antwort"
     },
@@ -369,7 +369,7 @@
         "MQ683DMX-13D6C54F"
       ],
       "werkVoiceScore": 0.8848734630923468,
-      "corpusVoiceScore": 0.8716788875472175,
+      "corpusVoiceScore": 0.8725346518862029,
       "conceptVoiceScore": 0.8032294477372258,
       "conceptAnchor": "transaufklaerung"
     },
@@ -401,7 +401,7 @@
         "MASTER-4AA1AEA8"
       ],
       "werkVoiceScore": 0.8094736553538938,
-      "corpusVoiceScore": 0.740774365244473,
+      "corpusVoiceScore": 0.7408315632920699,
       "conceptVoiceScore": 0.7453676984837945,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -435,7 +435,7 @@
         "MPH4R3SE-C224ACED"
       ],
       "werkVoiceScore": 0.8699853110832535,
-      "corpusVoiceScore": 0.8222228499475579,
+      "corpusVoiceScore": 0.8209547258723628,
       "conceptVoiceScore": 0.7357935218325781,
       "conceptAnchor": "wesen"
     },
@@ -467,7 +467,7 @@
         "MASTER-DB098542"
       ],
       "werkVoiceScore": 0.7690263708409292,
-      "corpusVoiceScore": 0.7255981993507616,
+      "corpusVoiceScore": 0.721239354265664,
       "conceptVoiceScore": 0.6549006447897485,
       "conceptAnchor": "öffnung"
     },
@@ -514,7 +514,7 @@
         "MWCATA4K-58BFC31C"
       ],
       "werkVoiceScore": 0.8274272065955702,
-      "corpusVoiceScore": 0.7666924707406851,
+      "corpusVoiceScore": 0.7659030006876861,
       "conceptVoiceScore": 0.7345194676163065,
       "conceptAnchor": "transaufklaerung"
     },
@@ -546,7 +546,7 @@
         "MXJ7Q059-6355C2AD"
       ],
       "werkVoiceScore": 0.8086486411376816,
-      "corpusVoiceScore": 0.8220125676178521,
+      "corpusVoiceScore": 0.8238487499152323,
       "conceptVoiceScore": 0.7449178063970029,
       "conceptAnchor": "schweigen"
     },
@@ -582,7 +582,7 @@
         "MP2LIW43-E8ADC59E"
       ],
       "werkVoiceScore": 0.875534006225215,
-      "corpusVoiceScore": 0.8392004449526548,
+      "corpusVoiceScore": 0.8347991157590087,
       "conceptVoiceScore": 0.7727092689960652,
       "conceptAnchor": "dazwischenintelligenz"
     },
@@ -614,7 +614,7 @@
         "MWHLZOLL-5FF5E8CE"
       ],
       "werkVoiceScore": 0.8344801171567713,
-      "corpusVoiceScore": 0.8051115675770731,
+      "corpusVoiceScore": 0.8072482137587732,
       "conceptVoiceScore": 0.7030439617113404,
       "conceptAnchor": "gelassenheit"
     },
@@ -647,7 +647,7 @@
         "MXEUO1OJ-2D812EEC"
       ],
       "werkVoiceScore": 0.8032472935707552,
-      "corpusVoiceScore": 0.7832878237380697,
+      "corpusVoiceScore": 0.7835278437020665,
       "conceptVoiceScore": 0.6989505167246486,
       "conceptAnchor": "klang"
     },
@@ -680,7 +680,7 @@
         "MXEUMEJ3-68F79EB6"
       ],
       "werkVoiceScore": 0.7753010210353093,
-      "corpusVoiceScore": 0.740917497093739,
+      "corpusVoiceScore": 0.7408292970133072,
       "conceptVoiceScore": 0.7224453662738788,
       "conceptAnchor": "zeit"
     },
@@ -713,7 +713,7 @@
         "MX7BSPJZ-3DB7DBBE"
       ],
       "werkVoiceScore": 0.7680216738679928,
-      "corpusVoiceScore": 0.7005806147830809,
+      "corpusVoiceScore": 0.7017985872867425,
       "conceptVoiceScore": 0.7437380450016409,
       "conceptAnchor": "zeit"
     },
@@ -746,7 +746,7 @@
         "MXEUFL92-CCE983A4"
       ],
       "werkVoiceScore": 0.774528666830673,
-      "corpusVoiceScore": 0.7016458997553353,
+      "corpusVoiceScore": 0.7038780110770648,
       "conceptVoiceScore": 0.728363733175787,
       "conceptAnchor": "öffnung"
     },
@@ -782,7 +782,7 @@
         "MWP80FKW-BE8B476E"
       ],
       "werkVoiceScore": 0.7788260129508131,
-      "corpusVoiceScore": 0.7175316723485223,
+      "corpusVoiceScore": 0.7176327338847551,
       "conceptVoiceScore": 0.6922648292007492,
       "conceptAnchor": "freiheit"
     },
@@ -815,7 +815,7 @@
         "MXEUMEJ3-68F79EB6"
       ],
       "werkVoiceScore": 0.7900056323063587,
-      "corpusVoiceScore": 0.7265857446090261,
+      "corpusVoiceScore": 0.7264342188950208,
       "conceptVoiceScore": 0.7133596177831949,
       "conceptAnchor": "klang"
     },
@@ -848,7 +848,7 @@
         "MXEUDVBX-405DFCA5"
       ],
       "werkVoiceScore": 0.7911067391038575,
-      "corpusVoiceScore": 0.731668251076655,
+      "corpusVoiceScore": 0.725985758584993,
       "conceptVoiceScore": 0.709339562978148,
       "conceptAnchor": "lm-verwandlung"
     },
@@ -881,7 +881,7 @@
         "MOOKFUNF-7647B056"
       ],
       "werkVoiceScore": 0.7756205366250749,
-      "corpusVoiceScore": 0.7093882811165981,
+      "corpusVoiceScore": 0.7090823169644089,
       "conceptVoiceScore": 0.7248570011638189,
       "conceptAnchor": "schatten"
     },
@@ -914,7 +914,7 @@
         "MXEUKMLB-11F521B2"
       ],
       "werkVoiceScore": 0.7793733705677738,
-      "corpusVoiceScore": 0.7091081674558393,
+      "corpusVoiceScore": 0.7175433409111064,
       "conceptVoiceScore": 0.7156952607405682,
       "conceptAnchor": "lm-verwandlung"
     },
@@ -947,7 +947,7 @@
         "MASTER-99747E65"
       ],
       "werkVoiceScore": 0.7828512918421345,
-      "corpusVoiceScore": 0.7246903259969374,
+      "corpusVoiceScore": 0.7255770192286226,
       "conceptVoiceScore": 0.7067548191737977,
       "conceptAnchor": "schweigen"
     },
@@ -980,7 +980,7 @@
         "MWXURIG0-8075679A"
       ],
       "werkVoiceScore": 0.804423054012804,
-      "corpusVoiceScore": 0.7641296465426034,
+      "corpusVoiceScore": 0.7648137255393973,
       "conceptVoiceScore": 0.7506739156406964,
       "conceptAnchor": "schweigen"
     },
@@ -1013,7 +1013,7 @@
         "MXEUTPHL-0907D043"
       ],
       "werkVoiceScore": 0.7920278080720721,
-      "corpusVoiceScore": 0.7349919648851168,
+      "corpusVoiceScore": 0.7210607336274096,
       "conceptVoiceScore": 0.7457790589484122,
       "conceptAnchor": "echo"
     },
@@ -1046,7 +1046,7 @@
         "MXEUCBEY-066AAFA6"
       ],
       "werkVoiceScore": 0.7788092684216175,
-      "corpusVoiceScore": 0.7036283273880273,
+      "corpusVoiceScore": 0.7077216151512942,
       "conceptVoiceScore": 0.7271843620141578,
       "conceptAnchor": "moment"
     },
@@ -1079,7 +1079,7 @@
         "MXEVA77P-B0E87324"
       ],
       "werkVoiceScore": 0.7930480174186865,
-      "corpusVoiceScore": 0.704925305505257,
+      "corpusVoiceScore": 0.7083177855054378,
       "conceptVoiceScore": 0.7206600877846925,
       "conceptAnchor": "moment"
     },
@@ -1112,7 +1112,7 @@
         "MXEU1PY8-678C0535"
       ],
       "werkVoiceScore": 0.7580663511923367,
-      "corpusVoiceScore": 0.6791828591501273,
+      "corpusVoiceScore": 0.6820961492623187,
       "conceptVoiceScore": 0.6617754940846725,
       "conceptAnchor": "öffnung"
     },
@@ -1145,7 +1145,7 @@
         "MXI1J49O-D1BF5075"
       ],
       "werkVoiceScore": 0.7746000352683531,
-      "corpusVoiceScore": 0.7099824582173013,
+      "corpusVoiceScore": 0.7133134773423286,
       "conceptVoiceScore": 0.675652283068045,
       "conceptAnchor": "gelassenheit"
     },
@@ -1178,7 +1178,7 @@
         "MXEVA77P-B0E87324"
       ],
       "werkVoiceScore": 0.7670538144769219,
-      "corpusVoiceScore": 0.6877885030816557,
+      "corpusVoiceScore": 0.6838745598808053,
       "conceptVoiceScore": 0.6934839355101121,
       "conceptAnchor": "öffnung"
     },
@@ -1211,7 +1211,7 @@
         "MXEUZ122-1D727566"
       ],
       "werkVoiceScore": 0.7980172494758785,
-      "corpusVoiceScore": 0.7196434348647234,
+      "corpusVoiceScore": 0.7135171603944027,
       "conceptVoiceScore": 0.7557793483926456,
       "conceptAnchor": "spannung"
     },
@@ -1244,7 +1244,7 @@
         "MXEUDVBX-405DFCA5"
       ],
       "werkVoiceScore": 0.7948092460662907,
-      "corpusVoiceScore": 0.7473698091853959,
+      "corpusVoiceScore": 0.748731782475628,
       "conceptVoiceScore": 0.6895797923773666,
       "conceptAnchor": "schweigen"
     },
@@ -1277,7 +1277,7 @@
         "MXJ7QLOB-3A2EA672"
       ],
       "werkVoiceScore": 0.7601023717073647,
-      "corpusVoiceScore": 0.7102820340808053,
+      "corpusVoiceScore": 0.7095157763402303,
       "conceptVoiceScore": 0.7106528152919882,
       "conceptAnchor": "schweigen"
     },
@@ -1310,7 +1310,7 @@
         "MXEUQGG1-716F8A85"
       ],
       "werkVoiceScore": 0.7988504227389346,
-      "corpusVoiceScore": 0.788354204370563,
+      "corpusVoiceScore": 0.7879292614253476,
       "conceptVoiceScore": 0.7261271794053561,
       "conceptAnchor": "schweigen"
     },
@@ -1343,7 +1343,7 @@
         "MXJ7Q059-6355C2AD"
       ],
       "werkVoiceScore": 0.8109676254204176,
-      "corpusVoiceScore": 0.7661236668819407,
+      "corpusVoiceScore": 0.7671724115676772,
       "conceptVoiceScore": 0.6738150647267681,
       "conceptAnchor": "schweigen"
     },
@@ -1376,7 +1376,7 @@
         "MXEU7LJP-CD02711D"
       ],
       "werkVoiceScore": 0.776917487838953,
-      "corpusVoiceScore": 0.7495614472592017,
+      "corpusVoiceScore": 0.751059981773783,
       "conceptVoiceScore": 0.6883242182482133,
       "conceptAnchor": "gelassenheit"
     },
@@ -1409,7 +1409,7 @@
         "MWZEH8M1-991DDBD0"
       ],
       "werkVoiceScore": 0.7843943349676401,
-      "corpusVoiceScore": 0.7647396851892809,
+      "corpusVoiceScore": 0.7667133045991223,
       "conceptVoiceScore": 0.7035199726231444,
       "conceptAnchor": "gelassenheit"
     },
@@ -1442,7 +1442,7 @@
         "MXETYPH4-4D590F4D"
       ],
       "werkVoiceScore": 0.7879687301560724,
-      "corpusVoiceScore": 0.7369465304643084,
+      "corpusVoiceScore": 0.7402067840546478,
       "conceptVoiceScore": 0.6893701863292541,
       "conceptAnchor": "öffnung"
     },
@@ -1478,7 +1478,7 @@
         "MWP80FKW-BE8B476E"
       ],
       "werkVoiceScore": 0.7870289118082693,
-      "corpusVoiceScore": 0.7157708099813643,
+      "corpusVoiceScore": 0.7105933510727086,
       "conceptVoiceScore": 0.7074772343919613,
       "conceptAnchor": "freiheit"
     },
@@ -1513,7 +1513,7 @@
         "MQ5TTE84-08EB6321"
       ],
       "werkVoiceScore": 0.887350035600244,
-      "corpusVoiceScore": 0.8511218793044891,
+      "corpusVoiceScore": 0.853279476143348,
       "conceptVoiceScore": 0.7973189112875083,
       "conceptAnchor": "resonanzimperativ"
     },
@@ -1541,7 +1541,7 @@
         "MWZEMKVK-BC44C005"
       ],
       "werkVoiceScore": 0.8087498005319272,
-      "corpusVoiceScore": 0.7647279041028873,
+      "corpusVoiceScore": 0.7646071803567387,
       "conceptVoiceScore": 0.6836946734177635,
       "conceptAnchor": "antwort"
     },
@@ -1574,7 +1574,7 @@
         "MWZEM0CC-9D8E4D64"
       ],
       "werkVoiceScore": 0.8101945966701087,
-      "corpusVoiceScore": 0.8371677472811203,
+      "corpusVoiceScore": 0.8393428658015569,
       "conceptVoiceScore": 0.6704511820340068,
       "conceptAnchor": "gelassenheit"
     },
@@ -1604,7 +1604,7 @@
         "MPMTT6GB-1AF44EE4"
       ],
       "werkVoiceScore": 0.8259399786919119,
-      "corpusVoiceScore": 0.802090998540445,
+      "corpusVoiceScore": 0.8029453158733214,
       "conceptVoiceScore": 0.6582239108437498,
       "conceptAnchor": "lm-scheitern"
     },
@@ -1635,7 +1635,7 @@
         "MX7BV53D-B7150069"
       ],
       "werkVoiceScore": 0.8614527272013265,
-      "corpusVoiceScore": 0.8031281254101408,
+      "corpusVoiceScore": 0.7967441968296791,
       "conceptVoiceScore": 0.812854047432756,
       "conceptAnchor": "wesen"
     },
@@ -1689,7 +1689,7 @@
         "MASTER-B83180DB"
       ],
       "werkVoiceScore": 0.8528633005531673,
-      "corpusVoiceScore": 0.7967323124916694,
+      "corpusVoiceScore": 0.7969265435638423,
       "conceptVoiceScore": 0.7157494231093633,
       "conceptAnchor": "unverfuegbarkeit"
     },
@@ -1728,7 +1728,7 @@
         "MQ5TTE84-08EB6321"
       ],
       "werkVoiceScore": 0.8818604978559476,
-      "corpusVoiceScore": 0.84425101856228,
+      "corpusVoiceScore": 0.842876734585871,
       "conceptVoiceScore": 0.7927143001292711,
       "conceptAnchor": "entfremdung"
     },
@@ -1777,7 +1777,7 @@
         "MX06KICB-81074BE1"
       ],
       "werkVoiceScore": 0.8598060134978842,
-      "corpusVoiceScore": 0.8086972311490912,
+      "corpusVoiceScore": 0.8055042749204895,
       "conceptVoiceScore": 0.7348739862408953,
       "conceptAnchor": "sprache"
     },
@@ -1814,7 +1814,7 @@
         "MASTER-4EFD4AA4"
       ],
       "werkVoiceScore": 0.8513645730915331,
-      "corpusVoiceScore": 0.7850152255179926,
+      "corpusVoiceScore": 0.7853961089325854,
       "conceptVoiceScore": 0.6952545372028655,
       "conceptAnchor": "antwort"
     },
@@ -1845,7 +1845,7 @@
         "MX964NW2-A971F636"
       ],
       "werkVoiceScore": 0.8444293552276728,
-      "corpusVoiceScore": 0.8220921165222049,
+      "corpusVoiceScore": 0.8203597310592364,
       "conceptVoiceScore": 0.80625120364818,
       "conceptAnchor": "resonanzimperativ"
     },
@@ -1882,7 +1882,7 @@
         "MXEU1PY8-678C0535"
       ],
       "werkVoiceScore": 0.790535148757048,
-      "corpusVoiceScore": 0.7802690219499925,
+      "corpusVoiceScore": 0.7819809718912567,
       "conceptVoiceScore": 0.6787762164239863,
       "conceptAnchor": "spannung"
     },
@@ -1934,7 +1934,7 @@
         "MWCBEOXU-0DAB7EAA"
       ],
       "werkVoiceScore": 0.8617889194178301,
-      "corpusVoiceScore": 0.8113132636887959,
+      "corpusVoiceScore": 0.8079302308922897,
       "conceptVoiceScore": 0.7696668417893856,
       "conceptAnchor": "andere"
     },
@@ -1971,7 +1971,7 @@
         "MX7BSPJZ-3DB7DBBE"
       ],
       "werkVoiceScore": 0.7828374615106137,
-      "corpusVoiceScore": 0.7198638253764006,
+      "corpusVoiceScore": 0.7168113116045782,
       "conceptVoiceScore": 0.6863847228235821,
       "conceptAnchor": "unverfuegbarkeit"
     },
@@ -2011,7 +2011,7 @@
         "MPJXEFVC-49A699FA"
       ],
       "werkVoiceScore": 0.8787165463602681,
-      "corpusVoiceScore": 0.8270508924070761,
+      "corpusVoiceScore": 0.8236165983265326,
       "conceptVoiceScore": 0.7501076889392804,
       "conceptAnchor": "entfremdung"
     },
@@ -2048,7 +2048,7 @@
         "MWHLYYWS-7B7C3E63"
       ],
       "werkVoiceScore": 0.7987832019437641,
-      "corpusVoiceScore": 0.7674465945949912,
+      "corpusVoiceScore": 0.764700714391612,
       "conceptVoiceScore": 0.6677893434167749,
       "conceptAnchor": "spannung"
     },
@@ -2087,7 +2087,7 @@
         "MWP83JAQ-7B75BF9B"
       ],
       "werkVoiceScore": 0.8731179297516634,
-      "corpusVoiceScore": 0.824250884343376,
+      "corpusVoiceScore": 0.8230718786825895,
       "conceptVoiceScore": 0.7396797003047054,
       "conceptAnchor": "gelassenheit"
     },
@@ -2124,7 +2124,7 @@
         "MXEUCBEY-066AAFA6"
       ],
       "werkVoiceScore": 0.768699823655895,
-      "corpusVoiceScore": 0.713665498867776,
+      "corpusVoiceScore": 0.7084531756178584,
       "conceptVoiceScore": 0.6529871953630588,
       "conceptAnchor": "resonanzimperativ"
     },
@@ -2166,7 +2166,7 @@
         "MASTER-44EE5BE7"
       ],
       "werkVoiceScore": 0.9222253708944957,
-      "corpusVoiceScore": 0.9029018347533913,
+      "corpusVoiceScore": 0.9056994818581932,
       "conceptVoiceScore": 0.7846761347301899,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -2201,7 +2201,7 @@
         "MASTER-1D1E7872"
       ],
       "werkVoiceScore": 0.8874622877795376,
-      "corpusVoiceScore": 0.8516973263023728,
+      "corpusVoiceScore": 0.853956182360709,
       "conceptVoiceScore": 0.7289651303110143,
       "conceptAnchor": "echo-kammer"
     },
@@ -2235,7 +2235,7 @@
         "MASTER-63686170"
       ],
       "werkVoiceScore": 0.8985930533013078,
-      "corpusVoiceScore": 0.8659858987598568,
+      "corpusVoiceScore": 0.8658404945730576,
       "conceptVoiceScore": 0.7421840314233946,
       "conceptAnchor": "schatten"
     },
@@ -2267,7 +2267,7 @@
         "MASTER-1D1E7872"
       ],
       "werkVoiceScore": 0.8791103981084784,
-      "corpusVoiceScore": 0.8496945543162174,
+      "corpusVoiceScore": 0.8503105451007184,
       "conceptVoiceScore": 0.7435039619056235,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -2299,7 +2299,7 @@
         "MASTER-2ED05C0A"
       ],
       "werkVoiceScore": 0.8749110364616722,
-      "corpusVoiceScore": 0.8145243647591105,
+      "corpusVoiceScore": 0.812438274958701,
       "conceptVoiceScore": 0.7466516066632363,
       "conceptAnchor": "spannung"
     },
@@ -2337,7 +2337,7 @@
         "MASTER-476E4F4D"
       ],
       "werkVoiceScore": 0.9047004573192443,
-      "corpusVoiceScore": 0.8726945379203418,
+      "corpusVoiceScore": 0.8790676280462718,
       "conceptVoiceScore": 0.7989283840180224,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -2372,7 +2372,7 @@
         "MX968ZUL-A9A12084"
       ],
       "werkVoiceScore": 0.8748170670006685,
-      "corpusVoiceScore": 0.8331940286275967,
+      "corpusVoiceScore": 0.8379162113625035,
       "conceptVoiceScore": 0.7847959769482666,
       "conceptAnchor": "transaufklaerung"
     },
@@ -2403,7 +2403,7 @@
         "MWCBE151-93CD5405"
       ],
       "werkVoiceScore": 0.7962465970156655,
-      "corpusVoiceScore": 0.7721691674551059,
+      "corpusVoiceScore": 0.7716563517112628,
       "conceptVoiceScore": 0.6562741279876875,
       "conceptAnchor": "antwort"
     },
@@ -2434,7 +2434,7 @@
         "MOOUGMII-D6D90141"
       ],
       "werkVoiceScore": 0.7921919731242993,
-      "corpusVoiceScore": 0.7464375207115782,
+      "corpusVoiceScore": 0.7547479252476327,
       "conceptVoiceScore": 0.6665480686029321,
       "conceptAnchor": "antwort"
     },
@@ -2467,7 +2467,7 @@
         "MPMTQZIN-7863D6D2"
       ],
       "werkVoiceScore": 0.8082662111407012,
-      "corpusVoiceScore": 0.8307845323029359,
+      "corpusVoiceScore": 0.8339662995015867,
       "conceptVoiceScore": 0.6667027868500016,
       "conceptAnchor": "dazwischenintelligenz"
     },
@@ -2518,7 +2518,7 @@
         "MOUKLLK4-C38517C1"
       ],
       "werkVoiceScore": 0.8470243783669116,
-      "corpusVoiceScore": 0.7950637296661953,
+      "corpusVoiceScore": 0.7907773029140559,
       "conceptVoiceScore": 0.7507227506223908,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -2548,7 +2548,7 @@
         "MWHLYYWS-7B7C3E63"
       ],
       "werkVoiceScore": 0.8483220579816356,
-      "corpusVoiceScore": 0.8126745299820183,
+      "corpusVoiceScore": 0.8111733358216086,
       "conceptVoiceScore": 0.7445401540119424,
       "conceptAnchor": "antwort"
     },
@@ -2588,7 +2588,7 @@
         "MQXDVN1C-CAA3081A"
       ],
       "werkVoiceScore": 0.8723514516571038,
-      "corpusVoiceScore": 0.8138269579679107,
+      "corpusVoiceScore": 0.8093652149224849,
       "conceptVoiceScore": 0.7842472503108907,
       "conceptAnchor": "ich-du"
     },
@@ -2625,7 +2625,7 @@
         "MXETYPH4-4D590F4D"
       ],
       "werkVoiceScore": 0.7960055004973743,
-      "corpusVoiceScore": 0.7347758705390819,
+      "corpusVoiceScore": 0.7361574304907912,
       "conceptVoiceScore": 0.6789645359753227,
       "conceptAnchor": "resonanz"
     },
@@ -2656,7 +2656,7 @@
         "MQ5TUQ9P-EF8C6D4B"
       ],
       "werkVoiceScore": 0.8375242079057195,
-      "corpusVoiceScore": 0.802502060731061,
+      "corpusVoiceScore": 0.8020945019892066,
       "conceptVoiceScore": 0.7940427254172278,
       "conceptAnchor": "resonanzimperativ"
     },
@@ -2707,7 +2707,7 @@
         "MX06IL40-4EA50D3D"
       ],
       "werkVoiceScore": 0.8574499933457934,
-      "corpusVoiceScore": 0.8121447771637784,
+      "corpusVoiceScore": 0.8127702982005761,
       "conceptVoiceScore": 0.7577759810191018,
       "conceptAnchor": "raumfaltung"
     },
@@ -2744,7 +2744,7 @@
         "MWS6Q97I-46A6ABEA"
       ],
       "werkVoiceScore": 0.8096732669229769,
-      "corpusVoiceScore": 0.7570043068809514,
+      "corpusVoiceScore": 0.7509709664218589,
       "conceptVoiceScore": 0.7687470693833862,
       "conceptAnchor": "lm-spiegel"
     },
@@ -2775,7 +2775,7 @@
         "MX965IDR-0B5C688E"
       ],
       "werkVoiceScore": 0.8174524703367189,
-      "corpusVoiceScore": 0.7642054602832254,
+      "corpusVoiceScore": 0.7617543022206555,
       "conceptVoiceScore": 0.7613979878295574,
       "conceptAnchor": "bewusstsein"
     },
@@ -2831,7 +2831,7 @@
         "MWJ1E1XH-1F94AC9B"
       ],
       "werkVoiceScore": 0.8643803936147946,
-      "corpusVoiceScore": 0.8097581675538162,
+      "corpusVoiceScore": 0.8092510240865998,
       "conceptVoiceScore": 0.7506097924062939,
       "conceptAnchor": "transaufklaerung"
     },
@@ -2869,7 +2869,7 @@
         "MUKE7UOA-9553A59E"
       ],
       "werkVoiceScore": 0.8698855187281197,
-      "corpusVoiceScore": 0.8322176057264896,
+      "corpusVoiceScore": 0.8315670872670121,
       "conceptVoiceScore": 0.8260507510728671,
       "conceptAnchor": "entfremdung"
     },
@@ -2906,7 +2906,7 @@
         "MASTER-53BE22D7"
       ],
       "werkVoiceScore": 0.8110733224654235,
-      "corpusVoiceScore": 0.7750410755525585,
+      "corpusVoiceScore": 0.7718432241529359,
       "conceptVoiceScore": 0.6732268923712283,
       "conceptAnchor": "dialog"
     },
@@ -2946,7 +2946,7 @@
         "MX06HBI1-8CC15174"
       ],
       "werkVoiceScore": 0.8792789454978027,
-      "corpusVoiceScore": 0.8240163914215478,
+      "corpusVoiceScore": 0.8231538970390053,
       "conceptVoiceScore": 0.7541010379951627,
       "conceptAnchor": "lm-begegnung"
     },
@@ -2983,7 +2983,7 @@
         "MX2HULQ4-35E39694"
       ],
       "werkVoiceScore": 0.7842453985297602,
-      "corpusVoiceScore": 0.7318722446463456,
+      "corpusVoiceScore": 0.7286926091711049,
       "conceptVoiceScore": 0.748191622187737,
       "conceptAnchor": "unverfuegbarkeit"
     },
@@ -3024,7 +3024,7 @@
         "MOQ5IKR5-C67AAC15"
       ],
       "werkVoiceScore": 0.8718017930723326,
-      "corpusVoiceScore": 0.8106331023656795,
+      "corpusVoiceScore": 0.8091198527356213,
       "conceptVoiceScore": 0.7602159346553181,
       "conceptAnchor": "sprache"
     },
@@ -3061,7 +3061,7 @@
         "MXEU0D54-9A61222C"
       ],
       "werkVoiceScore": 0.8347767382447863,
-      "corpusVoiceScore": 0.7905980542604759,
+      "corpusVoiceScore": 0.7926713681604028,
       "conceptVoiceScore": 0.7094854899925394,
       "conceptAnchor": "resonanz"
     },
@@ -3101,7 +3101,7 @@
         "MOQIAGXM-397A1F22"
       ],
       "werkVoiceScore": 0.8644509481115443,
-      "corpusVoiceScore": 0.8054366257431426,
+      "corpusVoiceScore": 0.8018920741368187,
       "conceptVoiceScore": 0.7348575265032056,
       "conceptAnchor": "unverfuegbarkeit"
     },
@@ -3141,7 +3141,7 @@
         "MWP7Q2VV-E5134CAA"
       ],
       "werkVoiceScore": 0.8654259592014144,
-      "corpusVoiceScore": 0.8276918565747505,
+      "corpusVoiceScore": 0.8232427782695667,
       "conceptVoiceScore": 0.7119438129938689,
       "conceptAnchor": "schatten"
     },
@@ -3176,7 +3176,7 @@
         "MWCB03XA-1A38BACE"
       ],
       "werkVoiceScore": 0.7196183348988647,
-      "corpusVoiceScore": 0.6743566973238864,
+      "corpusVoiceScore": 0.6790866082337419,
       "conceptVoiceScore": 0.7779335112483406,
       "conceptAnchor": "gelassenheit"
     },
@@ -3216,7 +3216,7 @@
         "MWP7Q2VV-E5134CAA"
       ],
       "werkVoiceScore": 0.8713175340985914,
-      "corpusVoiceScore": 0.8487800766573947,
+      "corpusVoiceScore": 0.8445825050568193,
       "conceptVoiceScore": 0.748430227812388,
       "conceptAnchor": "schatten"
     },
@@ -3257,7 +3257,7 @@
         "MOQ7HGW3-608EA4FA"
       ],
       "werkVoiceScore": 0.849272015776982,
-      "corpusVoiceScore": 0.8166800058158669,
+      "corpusVoiceScore": 0.8160470515757574,
       "conceptVoiceScore": 0.7487658345205259,
       "conceptAnchor": "raumfaltung"
     },
@@ -3297,7 +3297,7 @@
         "MP8OB1IU-F6C31DC7"
       ],
       "werkVoiceScore": 0.8410993983997083,
-      "corpusVoiceScore": 0.8052570305041038,
+      "corpusVoiceScore": 0.8029611479597148,
       "conceptVoiceScore": 0.7628450112585298,
       "conceptAnchor": "raumfaltung"
     },
@@ -3337,7 +3337,7 @@
         "MASTER-1D1E7872"
       ],
       "werkVoiceScore": 0.7945447544462176,
-      "corpusVoiceScore": 0.7147601574969227,
+      "corpusVoiceScore": 0.7145448797233293,
       "conceptVoiceScore": 0.68742266197076,
       "conceptAnchor": "werden"
     },
@@ -3375,7 +3375,7 @@
         "MASTER-7F7160A0"
       ],
       "werkVoiceScore": 0.8575844307499164,
-      "corpusVoiceScore": 0.7822308263979756,
+      "corpusVoiceScore": 0.7815481587871532,
       "conceptVoiceScore": 0.7471285301392293,
       "conceptAnchor": "resonanz"
     },
@@ -3412,7 +3412,7 @@
         "MPBI57AL-76627781"
       ],
       "werkVoiceScore": 0.8653889698953112,
-      "corpusVoiceScore": 0.822232063460923,
+      "corpusVoiceScore": 0.8254323480610823,
       "conceptVoiceScore": 0.7710192556284595,
       "conceptAnchor": "zeit"
     },
@@ -3447,7 +3447,7 @@
         "MWXU31YF-DF1BC500"
       ],
       "werkVoiceScore": 0.8636756939921718,
-      "corpusVoiceScore": 0.8231659389613848,
+      "corpusVoiceScore": 0.8246601346993682,
       "conceptVoiceScore": 0.7158881836250867,
       "conceptAnchor": "transformatives-drittes"
     },
@@ -3481,7 +3481,7 @@
         "MWXU31YF-DF1BC500"
       ],
       "werkVoiceScore": 0.8636756939921718,
-      "corpusVoiceScore": 0.8231659389613848,
+      "corpusVoiceScore": 0.8246601346993682,
       "conceptVoiceScore": 0.7158881836250867,
       "conceptAnchor": "transformatives-drittes"
     },
@@ -3517,7 +3517,7 @@
       ],
       "novelty": true,
       "werkVoiceScore": 0.6668013462311595,
-      "corpusVoiceScore": 0.6278520601001933,
+      "corpusVoiceScore": 0.6212250451144922,
       "conceptVoiceScore": 0.760776231672715,
       "conceptAnchor": "schatten"
     },
@@ -3549,7 +3549,7 @@
         "MASTER-BC195439"
       ],
       "werkVoiceScore": 0.8447509691998007,
-      "corpusVoiceScore": 0.8074860787846314,
+      "corpusVoiceScore": 0.8034860720934526,
       "conceptVoiceScore": 0.7550348628846022,
       "conceptAnchor": "schweigen"
     },
@@ -3581,7 +3581,7 @@
         "MWXTZZPC-5F6A5744"
       ],
       "werkVoiceScore": 0.841612683986532,
-      "corpusVoiceScore": 0.805625243711659,
+      "corpusVoiceScore": 0.8073866991135966,
       "conceptVoiceScore": 0.7437124304510679,
       "conceptAnchor": "öffnung"
     },
@@ -3613,7 +3613,7 @@
         "MASTER-6469616C"
       ],
       "werkVoiceScore": 0.8343197939826786,
-      "corpusVoiceScore": 0.7827025511217379,
+      "corpusVoiceScore": 0.7825101104111468,
       "conceptVoiceScore": 0.7537616383944995,
       "conceptAnchor": "echo"
     },
@@ -3645,7 +3645,7 @@
         "MASTER-6469616C"
       ],
       "werkVoiceScore": 0.7953425478981294,
-      "corpusVoiceScore": 0.7469814814733988,
+      "corpusVoiceScore": 0.7425425923404687,
       "conceptVoiceScore": 0.6709940450330969,
       "conceptAnchor": "gelassenheit"
     },
@@ -3677,7 +3677,7 @@
         "MASTER-12D94089"
       ],
       "werkVoiceScore": 0.8408702035672965,
-      "corpusVoiceScore": 0.7966312547277199,
+      "corpusVoiceScore": 0.794268642367137,
       "conceptVoiceScore": 0.7481441018372915,
       "conceptAnchor": "spannung"
     },
@@ -3709,7 +3709,7 @@
         "MASTER-99747E65"
       ],
       "werkVoiceScore": 0.8226458537164109,
-      "corpusVoiceScore": 0.7652648921500386,
+      "corpusVoiceScore": 0.7621517516585845,
       "conceptVoiceScore": 0.7051125749133486,
       "conceptAnchor": "unverfuegbarkeit"
     },
@@ -3741,7 +3741,7 @@
         "MASTER-DDFB4EC7"
       ],
       "werkVoiceScore": 0.8377624831490311,
-      "corpusVoiceScore": 0.7894145980211368,
+      "corpusVoiceScore": 0.79351446463475,
       "conceptVoiceScore": 0.7161356071981125,
       "conceptAnchor": "freiheit"
     },
@@ -3772,7 +3772,7 @@
         "MASTER-2C637ECA"
       ],
       "werkVoiceScore": 0.9016922405977787,
-      "corpusVoiceScore": 0.8648043390694216,
+      "corpusVoiceScore": 0.8662628340351434,
       "conceptVoiceScore": 0.738861585589725,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -3809,7 +3809,7 @@
         "MX7BXYH8-FC21DF44"
       ],
       "werkVoiceScore": 0.8541041821271047,
-      "corpusVoiceScore": 0.8139712193737125,
+      "corpusVoiceScore": 0.8148185889319383,
       "conceptVoiceScore": 0.7465280561719031,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -3850,7 +3850,7 @@
         "MASTER-456B1D6E"
       ],
       "werkVoiceScore": 0.9078885876624446,
-      "corpusVoiceScore": 0.8697633209361983,
+      "corpusVoiceScore": 0.8771913397152741,
       "conceptVoiceScore": 0.833212646493733,
       "conceptAnchor": "spannung"
     },
@@ -3887,7 +3887,7 @@
         "MPMTT6GB-1AF44EE4"
       ],
       "werkVoiceScore": 0.8433307027157306,
-      "corpusVoiceScore": 0.7746199010290902,
+      "corpusVoiceScore": 0.7767454400631263,
       "conceptVoiceScore": 0.7236904554110997,
       "conceptAnchor": "werden"
     },
@@ -3924,7 +3924,7 @@
         "MASTER-AC4BDF66"
       ],
       "werkVoiceScore": 0.8640883300602281,
-      "corpusVoiceScore": 0.8197825286986387,
+      "corpusVoiceScore": 0.8155962939516633,
       "conceptVoiceScore": 0.7178443319497505,
       "conceptAnchor": "lm-spiegel"
     },
@@ -3952,7 +3952,7 @@
         "MWCB5P7V-7DCEAAEA"
       ],
       "werkVoiceScore": 0.8410147104375741,
-      "corpusVoiceScore": 0.799512979559648,
+      "corpusVoiceScore": 0.7940856850277788,
       "conceptVoiceScore": 0.7371594778998809,
       "conceptAnchor": "lm-spiegel"
     },
@@ -3982,7 +3982,7 @@
         "MX06JRMT-0F9E049D"
       ],
       "werkVoiceScore": 0.8237216713156887,
-      "corpusVoiceScore": 0.7906760403916233,
+      "corpusVoiceScore": 0.7969397876188193,
       "conceptVoiceScore": 0.712148335480741,
       "conceptAnchor": "echo-kammer"
     },
@@ -4015,7 +4015,7 @@
         "MWG6EXJ2-158BEB76"
       ],
       "werkVoiceScore": 0.8366557606279637,
-      "corpusVoiceScore": 0.844480116077541,
+      "corpusVoiceScore": 0.846067228543672,
       "conceptVoiceScore": 0.7224300446359667,
       "conceptAnchor": "lm-begegnung"
     },
@@ -4084,7 +4084,7 @@
         "MOQBZWTZ-B9EBB1BA"
       ],
       "werkVoiceScore": 0.8692010084196344,
-      "corpusVoiceScore": 0.8268428226810111,
+      "corpusVoiceScore": 0.8282324015323737,
       "conceptVoiceScore": 0.7780198329828226,
       "conceptAnchor": "spannung"
     },
@@ -4121,7 +4121,7 @@
         "MWS6KAHY-AFBBE834"
       ],
       "werkVoiceScore": 0.8535826080992289,
-      "corpusVoiceScore": 0.8163680829789497,
+      "corpusVoiceScore": 0.8136772335077521,
       "conceptVoiceScore": 0.7357620079781954,
       "conceptAnchor": "echo-kammer"
     },
@@ -4152,7 +4152,7 @@
         "MOQ5IKR5-C67AAC15"
       ],
       "werkVoiceScore": 0.8407034749800849,
-      "corpusVoiceScore": 0.7557382631806325,
+      "corpusVoiceScore": 0.7507627593519831,
       "conceptVoiceScore": 0.8157893811780491,
       "conceptAnchor": "gegenwart"
     },
@@ -4189,7 +4189,7 @@
         "MWCASDSY-E712A809"
       ],
       "werkVoiceScore": 0.8606375299016771,
-      "corpusVoiceScore": 0.8105877802682265,
+      "corpusVoiceScore": 0.8041493373845792,
       "conceptVoiceScore": 0.7698371459873068,
       "conceptAnchor": "antwort"
     },
@@ -4248,7 +4248,7 @@
         "MUKE7UOA-9553A59E"
       ],
       "werkVoiceScore": 0.8562357274306446,
-      "corpusVoiceScore": 0.8155313338285372,
+      "corpusVoiceScore": 0.810018896334876,
       "conceptVoiceScore": 0.7418868084475679,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -4285,7 +4285,7 @@
         "MWZEI2GM-59D470EB"
       ],
       "werkVoiceScore": 0.8376182447568544,
-      "corpusVoiceScore": 0.7932772374081927,
+      "corpusVoiceScore": 0.795570572894317,
       "conceptVoiceScore": 0.7274087725559477,
       "conceptAnchor": "antwort"
     },
@@ -4316,7 +4316,7 @@
         "MPAGOCGB-FB54D923"
       ],
       "werkVoiceScore": 0.8575751564727818,
-      "corpusVoiceScore": 0.8040634107557006,
+      "corpusVoiceScore": 0.8001112225662647,
       "conceptVoiceScore": 0.7378570682869726,
       "conceptAnchor": "echo-kammer"
     },
@@ -4361,7 +4361,7 @@
         "MP0X3ZXL-06513C82"
       ],
       "werkVoiceScore": 0.8965154519621668,
-      "corpusVoiceScore": 0.8463752242495113,
+      "corpusVoiceScore": 0.8463132976793307,
       "conceptVoiceScore": 0.8200655229092771,
       "conceptAnchor": "spannung"
     },
@@ -4415,7 +4415,7 @@
         "MOOMECFT-66F43077"
       ],
       "werkVoiceScore": 0.8372755896954795,
-      "corpusVoiceScore": 0.7900343849171457,
+      "corpusVoiceScore": 0.7929246224589697,
       "conceptVoiceScore": 0.758958738527998,
       "conceptAnchor": "unverfuegbarkeit"
     },
@@ -4452,7 +4452,7 @@
         "MX968HRC-F28FDFF8"
       ],
       "werkVoiceScore": 0.8270204346346203,
-      "corpusVoiceScore": 0.7943268252496648,
+      "corpusVoiceScore": 0.790599791525618,
       "conceptVoiceScore": 0.6977640877027304,
       "conceptAnchor": "entfremdung"
     },
@@ -4489,7 +4489,7 @@
         "MXJ7Q059-6355C2AD"
       ],
       "werkVoiceScore": 0.8176797138439429,
-      "corpusVoiceScore": 0.7574865283671107,
+      "corpusVoiceScore": 0.7559676599714443,
       "conceptVoiceScore": 0.6944868557702558,
       "conceptAnchor": "resonanzimperativ"
     },
@@ -4528,7 +4528,7 @@
         "MASTER-BC195439"
       ],
       "werkVoiceScore": 0.8951745151038879,
-      "corpusVoiceScore": 0.8432581965308595,
+      "corpusVoiceScore": 0.8406777390189876,
       "conceptVoiceScore": 0.7731284477212829,
       "conceptAnchor": "dialog"
     },
@@ -4565,7 +4565,7 @@
         "MASTER-3FFBA6E3"
       ],
       "werkVoiceScore": 0.8473482926655147,
-      "corpusVoiceScore": 0.8055616497156404,
+      "corpusVoiceScore": 0.8057378133906753,
       "conceptVoiceScore": 0.7676810399297931,
       "conceptAnchor": "schweigen"
     },
@@ -4598,7 +4598,7 @@
         "MASTER-762676D0"
       ],
       "werkVoiceScore": 0.8100217592248901,
-      "corpusVoiceScore": 0.7650838049171208,
+      "corpusVoiceScore": 0.7689423587792207,
       "conceptVoiceScore": 0.6714232961282103,
       "conceptAnchor": "dazwischenintelligenz"
     },
@@ -4631,7 +4631,7 @@
         "MWP7PHM0-4AECED9E"
       ],
       "werkVoiceScore": 0.7648025972060158,
-      "corpusVoiceScore": 0.7231004686880385,
+      "corpusVoiceScore": 0.7133076510720476,
       "conceptVoiceScore": 0.65766887627415,
       "conceptAnchor": "antwort"
     },
@@ -4664,7 +4664,7 @@
         "MW566TOA-BC003CB2"
       ],
       "werkVoiceScore": 0.7726654468170524,
-      "corpusVoiceScore": 0.7156236461954594,
+      "corpusVoiceScore": 0.7087386031364572,
       "conceptVoiceScore": 0.6935481817312493,
       "conceptAnchor": "lm-begegnung"
     },
@@ -4700,7 +4700,7 @@
         "MWP7PHMF-9C500DEA"
       ],
       "werkVoiceScore": 0.7787999435969417,
-      "corpusVoiceScore": 0.7342641047461217,
+      "corpusVoiceScore": 0.7249256567038462,
       "conceptVoiceScore": 0.6934976905289661,
       "conceptAnchor": "raum"
     },
@@ -4733,7 +4733,7 @@
         "MWP7PHMC-41844226"
       ],
       "werkVoiceScore": 0.7996253304694865,
-      "corpusVoiceScore": 0.7722251534885206,
+      "corpusVoiceScore": 0.7600387452739671,
       "conceptVoiceScore": 0.6634484201194993,
       "conceptAnchor": "dazwischenintelligenz"
     },
@@ -4769,7 +4769,7 @@
         "MWXTZZPC-5F6A5744"
       ],
       "werkVoiceScore": 0.821731865459917,
-      "corpusVoiceScore": 0.7718170337444887,
+      "corpusVoiceScore": 0.7685381186445304,
       "conceptVoiceScore": 0.745565473497335,
       "conceptAnchor": "öffnung"
     },
@@ -4802,7 +4802,7 @@
         "MASTER-99747E65"
       ],
       "werkVoiceScore": 0.8042063911781155,
-      "corpusVoiceScore": 0.7571130943610564,
+      "corpusVoiceScore": 0.7530533635733759,
       "conceptVoiceScore": 0.7245529252445303,
       "conceptAnchor": "echo"
     },
@@ -4835,7 +4835,7 @@
         "MWP942QG-F15146A5"
       ],
       "werkVoiceScore": 0.8207848411570369,
-      "corpusVoiceScore": 0.7912269912924548,
+      "corpusVoiceScore": 0.7916762393236896,
       "conceptVoiceScore": 0.7646159806781352,
       "conceptAnchor": "schweigen"
     },
@@ -4872,7 +4872,7 @@
         "MWHLUQV4-26DFD984"
       ],
       "werkVoiceScore": 0.893586020199327,
-      "corpusVoiceScore": 0.8444804455302536,
+      "corpusVoiceScore": 0.8478229604890458,
       "conceptVoiceScore": 0.8112926967662422,
       "conceptAnchor": "echo-kammer"
     },
@@ -4911,7 +4911,7 @@
         "MASTER-2ED05C0A"
       ],
       "werkVoiceScore": 0.9000370117156226,
-      "corpusVoiceScore": 0.8989241881539024,
+      "corpusVoiceScore": 0.8990495474267843,
       "conceptVoiceScore": 0.7761658583637671,
       "conceptAnchor": "gelassenheit"
     },
@@ -4959,7 +4959,7 @@
         "MASTER-BC195439"
       ],
       "werkVoiceScore": 0.8859897768043274,
-      "corpusVoiceScore": 0.8276621501441631,
+      "corpusVoiceScore": 0.8281855632925972,
       "conceptVoiceScore": 0.7601391721187587,
       "conceptAnchor": "unverfuegbarkeit"
     },
@@ -4990,7 +4990,7 @@
         "MASTER-0ACC14CB"
       ],
       "werkVoiceScore": 0.843098303535056,
-      "corpusVoiceScore": 0.7713268848535699,
+      "corpusVoiceScore": 0.7721362196272888,
       "conceptVoiceScore": 0.7472455764820941,
       "conceptAnchor": "gelassenheit"
     },
@@ -5033,7 +5033,7 @@
         "MASTER-3980C193"
       ],
       "werkVoiceScore": 0.9123274309183336,
-      "corpusVoiceScore": 0.8754569354308436,
+      "corpusVoiceScore": 0.8782866196366659,
       "conceptVoiceScore": 0.7810917240939359,
       "conceptAnchor": "antwort"
     },
@@ -5067,7 +5067,7 @@
         "MASTER-2ED05C0A"
       ],
       "werkVoiceScore": 0.8566408946004269,
-      "corpusVoiceScore": 0.8257432276647441,
+      "corpusVoiceScore": 0.826939277169833,
       "conceptVoiceScore": 0.7578538158084034,
       "conceptAnchor": "schweigen"
     },
@@ -5102,7 +5102,7 @@
         "MWJ1BZO7-B4841C4E"
       ],
       "werkVoiceScore": 0.86209344975143,
-      "corpusVoiceScore": 0.7836161576825222,
+      "corpusVoiceScore": 0.7842919556255311,
       "conceptVoiceScore": 0.7416593125172177,
       "conceptAnchor": "existenz"
     },
@@ -5130,7 +5130,7 @@
         "MWCB9C3X-1CC3BC23"
       ],
       "werkVoiceScore": 0.8391828558553973,
-      "corpusVoiceScore": 0.7875420308613795,
+      "corpusVoiceScore": 0.7919711849319307,
       "conceptVoiceScore": 0.7041340541509585,
       "conceptAnchor": "echo"
     },
@@ -5163,7 +5163,7 @@
         "MWCBCP5M-8C02E420"
       ],
       "werkVoiceScore": 0.8408737366069621,
-      "corpusVoiceScore": 0.757549184646853,
+      "corpusVoiceScore": 0.7644973014331105,
       "conceptVoiceScore": 0.7123514230454612,
       "conceptAnchor": "resonanz"
     },
@@ -5193,7 +5193,7 @@
         "MWS6IJ29-DD378DC7"
       ],
       "werkVoiceScore": 0.8730146023298916,
-      "corpusVoiceScore": 0.8572848028620048,
+      "corpusVoiceScore": 0.8572205949334101,
       "conceptVoiceScore": 0.7376895915279087,
       "conceptAnchor": "wesen"
     },
@@ -5246,7 +5246,7 @@
         "MWCATA4K-58BFC31C"
       ],
       "werkVoiceScore": 0.8470408270566295,
-      "corpusVoiceScore": 0.7746772106375693,
+      "corpusVoiceScore": 0.7704945800073207,
       "conceptVoiceScore": 0.72210587206868,
       "conceptAnchor": "existenz"
     },
@@ -5277,7 +5277,7 @@
         "MX7BUSGU-B5300F89"
       ],
       "werkVoiceScore": 0.8387470573291017,
-      "corpusVoiceScore": 0.8087296130018168,
+      "corpusVoiceScore": 0.8105011834551736,
       "conceptVoiceScore": 0.8119633410403511,
       "conceptAnchor": "transaufklaerung"
     },
@@ -5308,7 +5308,7 @@
         "MWZEIECW-C3021790"
       ],
       "werkVoiceScore": 0.8381765879930482,
-      "corpusVoiceScore": 0.7799240150358783,
+      "corpusVoiceScore": 0.7804653766982474,
       "conceptVoiceScore": 0.8189496750345208,
       "conceptAnchor": "wesen"
     },
@@ -5346,7 +5346,7 @@
         "MWZEKN7H-4C0CB707"
       ],
       "werkVoiceScore": 0.88262618589121,
-      "corpusVoiceScore": 0.8524102937232575,
+      "corpusVoiceScore": 0.8564502206534861,
       "conceptVoiceScore": 0.7843329844265524,
       "conceptAnchor": "transaufklaerung"
     },
@@ -5400,7 +5400,7 @@
         "MWP84DL5-F07ACB7E"
       ],
       "werkVoiceScore": 0.8602825875892303,
-      "corpusVoiceScore": 0.7977245640213898,
+      "corpusVoiceScore": 0.7938347388880208,
       "conceptVoiceScore": 0.7562644013635968,
       "conceptAnchor": "resonanzimperativ"
     },
@@ -5450,7 +5450,7 @@
         "MWCATA4K-58BFC31C"
       ],
       "werkVoiceScore": 0.8076735249389325,
-      "corpusVoiceScore": 0.7369578892389864,
+      "corpusVoiceScore": 0.7346759170956393,
       "conceptVoiceScore": 0.710725546727456,
       "conceptAnchor": "existenz"
     },
@@ -5486,7 +5486,7 @@
         "MOQ5IKR5-C67AAC15"
       ],
       "werkVoiceScore": 0.8756052973868839,
-      "corpusVoiceScore": 0.8156596950127454,
+      "corpusVoiceScore": 0.8146670327653325,
       "conceptVoiceScore": 0.7560278114038358,
       "conceptAnchor": "wesen"
     },
@@ -5522,7 +5522,7 @@
         "MQ66ZWYC-52DE2DF2"
       ],
       "werkVoiceScore": 0.8190728771343194,
-      "corpusVoiceScore": 0.8008195712050128,
+      "corpusVoiceScore": 0.8020803006509876,
       "conceptVoiceScore": 0.7298767473937999,
       "conceptAnchor": "schweigen"
     },
@@ -5559,7 +5559,7 @@
         "MASTER-63686170"
       ],
       "werkVoiceScore": 0.8298725217936516,
-      "corpusVoiceScore": 0.7976511952364683,
+      "corpusVoiceScore": 0.7970563461887676,
       "conceptVoiceScore": 0.7339656403532044,
       "conceptAnchor": "klang"
     },
@@ -5595,7 +5595,7 @@
         "MX966KKB-340AFE7D"
       ],
       "werkVoiceScore": 0.8264084036815614,
-      "corpusVoiceScore": 0.7772497960219084,
+      "corpusVoiceScore": 0.7730597688390739,
       "conceptVoiceScore": 0.701760019278956,
       "conceptAnchor": "spannung"
     },
@@ -5631,7 +5631,7 @@
         "MTNB85LB-7C1F15DE"
       ],
       "werkVoiceScore": 0.8313455277274847,
-      "corpusVoiceScore": 0.8221631315791073,
+      "corpusVoiceScore": 0.8177777407074543,
       "conceptVoiceScore": 0.7416939379181463,
       "conceptAnchor": "resonanzimperativ"
     },
@@ -5668,7 +5668,7 @@
         "MOIXN434-9D5CBFC0"
       ],
       "werkVoiceScore": 0.8320429184181412,
-      "corpusVoiceScore": 0.7676172736375456,
+      "corpusVoiceScore": 0.767909714338191,
       "conceptVoiceScore": 0.7482847846539853,
       "conceptAnchor": "wahrheit"
     },
@@ -5703,7 +5703,7 @@
         "MWXULDQ4-4AA45EF9"
       ],
       "werkVoiceScore": 0.7800917081088445,
-      "corpusVoiceScore": 0.7277457337813785,
+      "corpusVoiceScore": 0.7242276997799715,
       "conceptVoiceScore": 0.7592667406172058,
       "conceptAnchor": "schweigen"
     },
@@ -5738,7 +5738,7 @@
         "MWXUO44D-816B11B2"
       ],
       "werkVoiceScore": 0.8033884532764081,
-      "corpusVoiceScore": 0.7481575189922988,
+      "corpusVoiceScore": 0.7490186823816802,
       "conceptVoiceScore": 0.7708417923661915,
       "conceptAnchor": "schweigen"
     },
@@ -5773,7 +5773,7 @@
         "MQ66ZWYC-52DE2DF2"
       ],
       "werkVoiceScore": 0.8254438258667456,
-      "corpusVoiceScore": 0.7392223495522222,
+      "corpusVoiceScore": 0.7386522304761923,
       "conceptVoiceScore": 0.7431901303969801,
       "conceptAnchor": "antwort"
     },
@@ -5808,7 +5808,7 @@
         "MWXUFW03-678DEC80"
       ],
       "werkVoiceScore": 0.7896555577571139,
-      "corpusVoiceScore": 0.7164508957022341,
+      "corpusVoiceScore": 0.7182682464091155,
       "conceptVoiceScore": 0.6726998979253034,
       "conceptAnchor": "schweigen"
     },
@@ -5843,7 +5843,7 @@
         "MV9NMWL2-5669B857"
       ],
       "werkVoiceScore": 0.7806265669661531,
-      "corpusVoiceScore": 0.7272230642340424,
+      "corpusVoiceScore": 0.7279176243386907,
       "conceptVoiceScore": 0.6991380144542206,
       "conceptAnchor": "schweigen"
     },
@@ -5878,7 +5878,7 @@
         "MXJ7Q059-6355C2AD"
       ],
       "werkVoiceScore": 0.8183071880671298,
-      "corpusVoiceScore": 0.7514566979800761,
+      "corpusVoiceScore": 0.7501333631453397,
       "conceptVoiceScore": 0.6881666065763207,
       "conceptAnchor": "resonanzimperativ"
     },
@@ -5913,7 +5913,7 @@
         "MWXUBFZ3-5EC22087"
       ],
       "werkVoiceScore": 0.789103983791373,
-      "corpusVoiceScore": 0.7664052655072446,
+      "corpusVoiceScore": 0.7678269864865902,
       "conceptVoiceScore": 0.7125201576959131,
       "conceptAnchor": "schweigen"
     },
@@ -5951,7 +5951,7 @@
         "MOHMET94-3799557A"
       ],
       "werkVoiceScore": 0.8013710404950579,
-      "corpusVoiceScore": 0.7179951936413558,
+      "corpusVoiceScore": 0.716738050660827,
       "conceptVoiceScore": 0.6921407831417673,
       "conceptAnchor": "schatten"
     },
@@ -5989,7 +5989,7 @@
         "MWXUDT4W-39FD2D83"
       ],
       "werkVoiceScore": 0.808547643034783,
-      "corpusVoiceScore": 0.7357893344206048,
+      "corpusVoiceScore": 0.7286951380413769,
       "conceptVoiceScore": 0.7101851416603429,
       "conceptAnchor": "schatten"
     },
@@ -6027,7 +6027,7 @@
         "MWP888HX-9EF62C70"
       ],
       "werkVoiceScore": 0.8161314320608302,
-      "corpusVoiceScore": 0.7499994213909846,
+      "corpusVoiceScore": 0.7477311090929444,
       "conceptVoiceScore": 0.7259106813382236,
       "conceptAnchor": "unverfuegbarkeit"
     },
@@ -6065,7 +6065,7 @@
         "MX303EE4-62020582"
       ],
       "werkVoiceScore": 0.8270233099295358,
-      "corpusVoiceScore": 0.777579809235163,
+      "corpusVoiceScore": 0.7778898220418748,
       "conceptVoiceScore": 0.730586729342668,
       "conceptAnchor": "unverfuegbarkeit"
     },
@@ -6106,7 +6106,7 @@
         "MX3045IC-0CDBEB6A"
       ],
       "werkVoiceScore": 0.9004038313566121,
-      "corpusVoiceScore": 0.8601558268015992,
+      "corpusVoiceScore": 0.859840259047076,
       "conceptVoiceScore": 0.8016527169648049,
       "conceptAnchor": "echo-kammer"
     },
@@ -6147,7 +6147,7 @@
         "MOHMIET1-6D429A85"
       ],
       "werkVoiceScore": 0.8821703214503603,
-      "corpusVoiceScore": 0.8341469632608083,
+      "corpusVoiceScore": 0.8358859014496803,
       "conceptVoiceScore": 0.8284612672448645,
       "conceptAnchor": "echo-kammer"
     },
@@ -6183,7 +6183,7 @@
         "MWS6KAHY-AFBBE834"
       ],
       "werkVoiceScore": 0.8245218539889089,
-      "corpusVoiceScore": 0.761351420314069,
+      "corpusVoiceScore": 0.7567441305531761,
       "conceptVoiceScore": 0.6816453958256037,
       "conceptAnchor": "werden"
     },
@@ -6219,7 +6219,7 @@
         "MASTER-4EFD4AA4"
       ],
       "werkVoiceScore": 0.8250864770757577,
-      "corpusVoiceScore": 0.7609216412940748,
+      "corpusVoiceScore": 0.7609768248877289,
       "conceptVoiceScore": 0.6879130478796079,
       "conceptAnchor": "öffnung"
     },
@@ -6255,7 +6255,7 @@
         "MWG6HW56-B5802350"
       ],
       "werkVoiceScore": 0.8162408534526795,
-      "corpusVoiceScore": 0.7481793792649409,
+      "corpusVoiceScore": 0.7484917168302699,
       "conceptVoiceScore": 0.6733226407233734,
       "conceptAnchor": "echo-kammer"
     },
@@ -6291,7 +6291,7 @@
         "MQ5JL9TM-83E39C42"
       ],
       "werkVoiceScore": 0.848269583757581,
-      "corpusVoiceScore": 0.7959909441104636,
+      "corpusVoiceScore": 0.7945985081142395,
       "conceptVoiceScore": 0.7120201864574508,
       "conceptAnchor": "echo-kammer"
     },
@@ -6327,7 +6327,7 @@
         "MASTER-456B1D6E"
       ],
       "werkVoiceScore": 0.8575639239082905,
-      "corpusVoiceScore": 0.7904757686767288,
+      "corpusVoiceScore": 0.7880474833334449,
       "conceptVoiceScore": 0.757214190566919,
       "conceptAnchor": "resonanz"
     },
@@ -6366,7 +6366,7 @@
         "MQ5XE42V-D185B8D7"
       ],
       "werkVoiceScore": 0.848502469110569,
-      "corpusVoiceScore": 0.7944275833365487,
+      "corpusVoiceScore": 0.790444641633091,
       "conceptVoiceScore": 0.7248621581259012,
       "conceptAnchor": "öffnung"
     },
@@ -6405,7 +6405,7 @@
         "MX06JRMT-0F9E049D"
       ],
       "werkVoiceScore": 0.9027822225559756,
-      "corpusVoiceScore": 0.8487111245874829,
+      "corpusVoiceScore": 0.8475738486055927,
       "conceptVoiceScore": 0.791386279452126,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -6445,7 +6445,7 @@
         "MOP0S479-373A2268"
       ],
       "werkVoiceScore": 0.888202330501732,
-      "corpusVoiceScore": 0.8562923828263124,
+      "corpusVoiceScore": 0.8571823602226981,
       "conceptVoiceScore": 0.8200594121553165,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -6492,7 +6492,7 @@
         "MX06KICB-81074BE1"
       ],
       "werkVoiceScore": 0.8920397401148417,
-      "corpusVoiceScore": 0.8458861944127112,
+      "corpusVoiceScore": 0.8475812733755125,
       "conceptVoiceScore": 0.8227049489982907,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -6525,7 +6525,7 @@
         "MASTER-DDFB4EC7"
       ],
       "werkVoiceScore": 0.7474553968653795,
-      "corpusVoiceScore": 0.7012839105466893,
+      "corpusVoiceScore": 0.6981499082433583,
       "conceptVoiceScore": 0.6608205487349696,
       "conceptAnchor": "lm-scheitern"
     },
@@ -6558,7 +6558,7 @@
         "MWP7PHMC-41844226"
       ],
       "werkVoiceScore": 0.7524459161323105,
-      "corpusVoiceScore": 0.7504532907282914,
+      "corpusVoiceScore": 0.7430064245277601,
       "conceptVoiceScore": 0.669257279178639,
       "conceptAnchor": "gelassenheit"
     },
@@ -6591,7 +6591,7 @@
         "MWG6JE3B-DEC4B0CF"
       ],
       "werkVoiceScore": 0.8125995562992051,
-      "corpusVoiceScore": 0.7993446910048045,
+      "corpusVoiceScore": 0.7957990860548109,
       "conceptVoiceScore": 0.7775022577662334,
       "conceptAnchor": "weltfaltung"
     },
@@ -6624,7 +6624,7 @@
         "MOHVDNEU-D3F7EEB5"
       ],
       "werkVoiceScore": 0.821057475846199,
-      "corpusVoiceScore": 0.8067447356526334,
+      "corpusVoiceScore": 0.8118376340539116,
       "conceptVoiceScore": 0.7402166764124912,
       "conceptAnchor": "freiheit"
     },
@@ -6657,7 +6657,7 @@
         "MWP89KEL-24505B6D"
       ],
       "werkVoiceScore": 0.7927279991882313,
-      "corpusVoiceScore": 0.7636485724921551,
+      "corpusVoiceScore": 0.7606494051701342,
       "conceptVoiceScore": 0.6680237862895966,
       "conceptAnchor": "spannung"
     },
@@ -6690,7 +6690,7 @@
         "MWP89KEF-808B79A0"
       ],
       "werkVoiceScore": 0.7959099136479971,
-      "corpusVoiceScore": 0.794507903413519,
+      "corpusVoiceScore": 0.7955891532393549,
       "conceptVoiceScore": 0.7126300143498658,
       "conceptAnchor": "gegenwart"
     },
@@ -6723,7 +6723,7 @@
         "MQ5WUD1G-0976C016"
       ],
       "werkVoiceScore": 0.840748126765464,
-      "corpusVoiceScore": 0.8030015262963279,
+      "corpusVoiceScore": 0.7951212181549536,
       "conceptVoiceScore": 0.7813267673594672,
       "conceptAnchor": "erkenntnis"
     },
@@ -6756,7 +6756,7 @@
         "MW566TNX-A16A2897"
       ],
       "werkVoiceScore": 0.7907770205195767,
-      "corpusVoiceScore": 0.7836272920159303,
+      "corpusVoiceScore": 0.7775477915881756,
       "conceptVoiceScore": 0.7100726585543679,
       "conceptAnchor": "antwort"
     },
@@ -6789,7 +6789,7 @@
         "MWJ1DBD5-7CEE18D5"
       ],
       "werkVoiceScore": 0.832926141427521,
-      "corpusVoiceScore": 0.7812069202572066,
+      "corpusVoiceScore": 0.77589321765548,
       "conceptVoiceScore": 0.755434920815601,
       "conceptAnchor": "schweigen"
     },
@@ -6822,7 +6822,7 @@
         "MP8O3GQD-92E9E9C7"
       ],
       "werkVoiceScore": 0.8121687177338831,
-      "corpusVoiceScore": 0.7954435442442108,
+      "corpusVoiceScore": 0.7916854560461895,
       "conceptVoiceScore": 0.7294776958204007,
       "conceptAnchor": "antwort"
     },
@@ -6855,7 +6855,7 @@
         "MWP942PY-5EF7032A"
       ],
       "werkVoiceScore": 0.7751486914730314,
-      "corpusVoiceScore": 0.7308164627407974,
+      "corpusVoiceScore": 0.7255161023760253,
       "conceptVoiceScore": 0.6534235865829374,
       "conceptAnchor": "lm-scheitern"
     },
@@ -6888,7 +6888,7 @@
         "MW566TO7-1538114F"
       ],
       "werkVoiceScore": 0.7875188293893509,
-      "corpusVoiceScore": 0.7724101440221339,
+      "corpusVoiceScore": 0.7672574315771892,
       "conceptVoiceScore": 0.6843424687417491,
       "conceptAnchor": "lm-spiegel"
     },
@@ -6921,7 +6921,7 @@
         "MWP7PHM9-EC2123C1"
       ],
       "werkVoiceScore": 0.7849825845211061,
-      "corpusVoiceScore": 0.846352214927896,
+      "corpusVoiceScore": 0.8471426746766458,
       "conceptVoiceScore": 0.681721117836683,
       "conceptAnchor": "vernunft"
     },
@@ -6954,7 +6954,7 @@
         "MASTER-2ED05C0A"
       ],
       "werkVoiceScore": 0.7882455586877577,
-      "corpusVoiceScore": 0.810968880764166,
+      "corpusVoiceScore": 0.8096290665836097,
       "conceptVoiceScore": 0.6971414593663664,
       "conceptAnchor": "schatten"
     },
@@ -6987,7 +6987,7 @@
         "MASTER-99747E65"
       ],
       "werkVoiceScore": 0.8222921109143103,
-      "corpusVoiceScore": 0.7933127757239542,
+      "corpusVoiceScore": 0.7893973665104878,
       "conceptVoiceScore": 0.7037182694520171,
       "conceptAnchor": "antwort"
     },
@@ -7020,7 +7020,7 @@
         "MWJEY6W3-C4E77F94"
       ],
       "werkVoiceScore": 0.7758656716030025,
-      "corpusVoiceScore": 0.7710005052497435,
+      "corpusVoiceScore": 0.7681280333894365,
       "conceptVoiceScore": 0.6919484792915926,
       "conceptAnchor": "resonanzimperativ"
     },
@@ -7057,7 +7057,7 @@
         "MASTER-3980C193"
       ],
       "werkVoiceScore": 0.905454748190577,
-      "corpusVoiceScore": 0.8532442400826786,
+      "corpusVoiceScore": 0.8545964694295617,
       "conceptVoiceScore": 0.8390299765885328,
       "conceptAnchor": "antwort"
     },
@@ -7088,7 +7088,7 @@
         "MASTER-70E7430C"
       ],
       "werkVoiceScore": 0.869046389851338,
-      "corpusVoiceScore": 0.8863842422321023,
+      "corpusVoiceScore": 0.8852915956314467,
       "conceptVoiceScore": 0.7208931663398234,
       "conceptAnchor": "vernunft"
     },
@@ -7126,7 +7126,7 @@
         "MASTER-476E4F4D"
       ],
       "werkVoiceScore": 0.8909720478539355,
-      "corpusVoiceScore": 0.844278817124605,
+      "corpusVoiceScore": 0.846025898665617,
       "conceptVoiceScore": 0.8002763024343346,
       "conceptAnchor": "antwort"
     },
@@ -7160,7 +7160,7 @@
         "MWP7NPE0-8C7A9B99"
       ],
       "werkVoiceScore": 0.8522257832443335,
-      "corpusVoiceScore": 0.819758979731011,
+      "corpusVoiceScore": 0.8195172698696647,
       "conceptVoiceScore": 0.8076595792818184,
       "conceptAnchor": "schatten"
     },
@@ -7192,7 +7192,7 @@
         "MASTER-280F1380"
       ],
       "werkVoiceScore": 0.8880869195402095,
-      "corpusVoiceScore": 0.8251477768557061,
+      "corpusVoiceScore": 0.826463330590473,
       "conceptVoiceScore": 0.732974334035929,
       "conceptAnchor": "antwort"
     },
@@ -7226,7 +7226,7 @@
         "MASTER-456B1D6E"
       ],
       "werkVoiceScore": 0.8901091160357939,
-      "corpusVoiceScore": 0.8434157449112181,
+      "corpusVoiceScore": 0.8454338019773785,
       "conceptVoiceScore": 0.7561464817955491,
       "conceptAnchor": "transformatives-drittes"
     },
@@ -7259,7 +7259,7 @@
         "MASTER-63686170"
       ],
       "werkVoiceScore": 0.8158639429028774,
-      "corpusVoiceScore": 0.7972109993713072,
+      "corpusVoiceScore": 0.7923671715592685,
       "conceptVoiceScore": 0.6923966192691541,
       "conceptAnchor": "spannung"
     },
@@ -7292,7 +7292,7 @@
         "MWCAPD18-26E5EAC3"
       ],
       "werkVoiceScore": 0.8442355424079195,
-      "corpusVoiceScore": 0.8074946534168963,
+      "corpusVoiceScore": 0.8052192556158969,
       "conceptVoiceScore": 0.7628347414998851,
       "conceptAnchor": "antwort"
     },
@@ -7325,7 +7325,7 @@
         "MX967Z23-9A06A4B9"
       ],
       "werkVoiceScore": 0.7935596818587577,
-      "corpusVoiceScore": 0.7780551452695446,
+      "corpusVoiceScore": 0.7757598885667801,
       "conceptVoiceScore": 0.7103766349704442,
       "conceptAnchor": "antwort"
     },
@@ -7358,7 +7358,7 @@
         "MWZHKZ9X-CB2DBFCD"
       ],
       "werkVoiceScore": 0.8414863686450279,
-      "corpusVoiceScore": 0.7719035774892631,
+      "corpusVoiceScore": 0.7677822328971793,
       "conceptVoiceScore": 0.7534218509348652,
       "conceptAnchor": "öffnung"
     },
@@ -7391,7 +7391,7 @@
         "MWP7PHM0-4AECED9E"
       ],
       "werkVoiceScore": 0.7606427240527177,
-      "corpusVoiceScore": 0.718955200931456,
+      "corpusVoiceScore": 0.7139598963142632,
       "conceptVoiceScore": 0.7208809717653694,
       "conceptAnchor": "lm-grenze"
     },
@@ -7424,7 +7424,7 @@
         "MWHM0548-749A11E0"
       ],
       "werkVoiceScore": 0.8150547388788831,
-      "corpusVoiceScore": 0.8139416183136443,
+      "corpusVoiceScore": 0.8135022650861483,
       "conceptVoiceScore": 0.7471164167400677,
       "conceptAnchor": "transaufklaerung"
     },
@@ -7457,7 +7457,7 @@
         "MWPA16NV-4FFCF6BE"
       ],
       "werkVoiceScore": 0.7643590266962574,
-      "corpusVoiceScore": 0.7195601621114354,
+      "corpusVoiceScore": 0.7129705966842831,
       "conceptVoiceScore": 0.6672145439274489,
       "conceptAnchor": "antwort"
     },
@@ -7490,7 +7490,7 @@
         "MWP7PHM3-67AB165C"
       ],
       "werkVoiceScore": 0.8240848166734647,
-      "corpusVoiceScore": 0.7797989298756481,
+      "corpusVoiceScore": 0.7759713641218193,
       "conceptVoiceScore": 0.6781734993707899,
       "conceptAnchor": "raumfaltung"
     },
@@ -7526,7 +7526,7 @@
         "MASTER-99747E65"
       ],
       "werkVoiceScore": 0.8230268425919818,
-      "corpusVoiceScore": 0.7793607240392856,
+      "corpusVoiceScore": 0.77908458120426,
       "conceptVoiceScore": 0.7148962560153788,
       "conceptAnchor": "schweigen"
     },
@@ -7562,7 +7562,7 @@
         "MWP7Q2VV-E5134CAA"
       ],
       "werkVoiceScore": 0.7661795092754877,
-      "corpusVoiceScore": 0.7085265919633104,
+      "corpusVoiceScore": 0.7026101701476835,
       "conceptVoiceScore": 0.7411471515091759,
       "conceptAnchor": "schatten"
     },
@@ -7601,7 +7601,7 @@
         "MWP80SJC-31660D4D"
       ],
       "werkVoiceScore": 0.821071212581498,
-      "corpusVoiceScore": 0.7748056782623198,
+      "corpusVoiceScore": 0.770906061934436,
       "conceptVoiceScore": 0.7468452546034275,
       "conceptAnchor": "antwort"
     },
@@ -7637,7 +7637,7 @@
         "MX7BSPJZ-3DB7DBBE"
       ],
       "werkVoiceScore": 0.8012054596854147,
-      "corpusVoiceScore": 0.7347702471100503,
+      "corpusVoiceScore": 0.7366542409803799,
       "conceptVoiceScore": 0.7168690106273422,
       "conceptAnchor": "gelassenheit"
     },
@@ -7673,7 +7673,7 @@
         "MWP7KY81-FA276303"
       ],
       "werkVoiceScore": 0.7693224878048214,
-      "corpusVoiceScore": 0.7185021548136814,
+      "corpusVoiceScore": 0.7131092771545718,
       "conceptVoiceScore": 0.7211514901384538,
       "conceptAnchor": "schatten"
     },
@@ -7715,7 +7715,7 @@
         "MWJ1DNAN-2193A848"
       ],
       "werkVoiceScore": 0.8808678233518425,
-      "corpusVoiceScore": 0.8389484470588938,
+      "corpusVoiceScore": 0.8374726001014164,
       "conceptVoiceScore": 0.8064025557971478,
       "conceptAnchor": "entfremdung"
     },
@@ -7746,7 +7746,7 @@
         "MOUBETTU-F31C5206"
       ],
       "werkVoiceScore": 0.8470698510295096,
-      "corpusVoiceScore": 0.7916995071695534,
+      "corpusVoiceScore": 0.7917953274828403,
       "conceptVoiceScore": 0.8030305069440976,
       "conceptAnchor": "öffnung"
     },
@@ -7797,7 +7797,7 @@
         "MX06IL40-4EA50D3D"
       ],
       "werkVoiceScore": 0.8474387350489956,
-      "corpusVoiceScore": 0.7887263991938671,
+      "corpusVoiceScore": 0.7878686901680683,
       "conceptVoiceScore": 0.7631092757138004,
       "conceptAnchor": "zeit"
     },
@@ -7854,7 +7854,7 @@
         "MP8UIMZW-BADE77E5"
       ],
       "werkVoiceScore": 0.870489604131138,
-      "corpusVoiceScore": 0.7908248646788455,
+      "corpusVoiceScore": 0.7880072705305281,
       "conceptVoiceScore": 0.7124664113594532,
       "conceptAnchor": "gelassenheit"
     },
@@ -7891,7 +7891,7 @@
         "MOHAI60S-B7B04552"
       ],
       "werkVoiceScore": 0.881742759614319,
-      "corpusVoiceScore": 0.8125997815080154,
+      "corpusVoiceScore": 0.8114822363353932,
       "conceptVoiceScore": 0.7633611157845303,
       "conceptAnchor": "gelassenheit"
     },
@@ -7929,7 +7929,7 @@
         "MOUBETTU-F31C5206"
       ],
       "werkVoiceScore": 0.8944337966208474,
-      "corpusVoiceScore": 0.8418764202817505,
+      "corpusVoiceScore": 0.8395442581496213,
       "conceptVoiceScore": 0.8086147665688794,
       "conceptAnchor": "öffnung"
     },
@@ -7966,7 +7966,7 @@
         "MXETYPH4-4D590F4D"
       ],
       "werkVoiceScore": 0.8260484771256638,
-      "corpusVoiceScore": 0.7488753608800751,
+      "corpusVoiceScore": 0.7506277553593744,
       "conceptVoiceScore": 0.7011179755889121,
       "conceptAnchor": "lm-scheitern"
     },
@@ -8002,7 +8002,7 @@
         "MASTER-40033690"
       ],
       "werkVoiceScore": 0.8336882324972988,
-      "corpusVoiceScore": 0.7766990030685003,
+      "corpusVoiceScore": 0.7731275968259457,
       "conceptVoiceScore": 0.729322381471413,
       "conceptAnchor": "schatten"
     },
@@ -8041,7 +8041,7 @@
         "MX06IZYZ-0DB7387B"
       ],
       "werkVoiceScore": 0.8224540752122784,
-      "corpusVoiceScore": 0.7718068366110428,
+      "corpusVoiceScore": 0.7746319661388756,
       "conceptVoiceScore": 0.736112720388111,
       "conceptAnchor": "antwort"
     },
@@ -8077,7 +8077,7 @@
         "MWP80SJC-31660D4D"
       ],
       "werkVoiceScore": 0.8336926783254598,
-      "corpusVoiceScore": 0.7824744325808517,
+      "corpusVoiceScore": 0.7777866270522273,
       "conceptVoiceScore": 0.7001512421403968,
       "conceptAnchor": "werden"
     },
@@ -8113,7 +8113,7 @@
         "MWJ1GVRC-945E92E3"
       ],
       "werkVoiceScore": 0.8180428306643415,
-      "corpusVoiceScore": 0.7780766296205627,
+      "corpusVoiceScore": 0.7746874119973245,
       "conceptVoiceScore": 0.7556643634311082,
       "conceptAnchor": "schatten"
     },
@@ -8150,7 +8150,7 @@
         "MWJEYZU2-D00A3283"
       ],
       "werkVoiceScore": 0.7977563528244626,
-      "corpusVoiceScore": 0.7482609426104411,
+      "corpusVoiceScore": 0.7406417571452834,
       "conceptVoiceScore": 0.7173460489885448,
       "conceptAnchor": "antwort"
     },
@@ -8187,7 +8187,7 @@
         "MXETYPH4-4D590F4D"
       ],
       "werkVoiceScore": 0.8222245184907668,
-      "corpusVoiceScore": 0.7458672625432188,
+      "corpusVoiceScore": 0.7393962577835542,
       "conceptVoiceScore": 0.7652820085217128,
       "conceptAnchor": "lm-begegnung"
     },
@@ -8223,7 +8223,7 @@
         "MWG6FYD2-E6D90142"
       ],
       "werkVoiceScore": 0.7972902087189359,
-      "corpusVoiceScore": 0.7439637967461672,
+      "corpusVoiceScore": 0.7344110799523705,
       "conceptVoiceScore": 0.7957201920996375,
       "conceptAnchor": "schatten"
     },
@@ -8254,7 +8254,7 @@
         "MWJ1CYQJ-00F93C04"
       ],
       "werkVoiceScore": 0.7712999355843749,
-      "corpusVoiceScore": 0.7329092942927906,
+      "corpusVoiceScore": 0.7348606539171042,
       "conceptVoiceScore": 0.7623452572633083,
       "conceptAnchor": "raumfaltung"
     },
@@ -8293,7 +8293,7 @@
         "MASTER-2ED05C0A"
       ],
       "werkVoiceScore": 0.84722710418875,
-      "corpusVoiceScore": 0.8197353299504699,
+      "corpusVoiceScore": 0.8150590856287627,
       "conceptVoiceScore": 0.7595729980516787,
       "conceptAnchor": "schatten"
     },
@@ -8321,7 +8321,7 @@
         "MX7C37HR-A50FB526"
       ],
       "werkVoiceScore": 0.8114403532219413,
-      "corpusVoiceScore": 0.7911286760567077,
+      "corpusVoiceScore": 0.7897449953174938,
       "conceptVoiceScore": 0.7143371344889909,
       "conceptAnchor": "lm-begegnung"
     },
@@ -8357,7 +8357,7 @@
         "MASTER-63686170"
       ],
       "werkVoiceScore": 0.7909630267937275,
-      "corpusVoiceScore": 0.8063171192395613,
+      "corpusVoiceScore": 0.80813836209474,
       "conceptVoiceScore": 0.7186035798144221,
       "conceptAnchor": "schweigen"
     },
@@ -8390,7 +8390,7 @@
         "MWJ1GEC3-E3430FB8"
       ],
       "werkVoiceScore": 0.8036066931521053,
-      "corpusVoiceScore": 0.7742627199912839,
+      "corpusVoiceScore": 0.7686780385804346,
       "conceptVoiceScore": 0.6605391517632434,
       "conceptAnchor": "gelassenheit"
     },
@@ -8423,7 +8423,7 @@
         "MWP942Q4-D22CF61C"
       ],
       "werkVoiceScore": 0.8029981890160952,
-      "corpusVoiceScore": 0.8052201679492511,
+      "corpusVoiceScore": 0.8052362842930016,
       "conceptVoiceScore": 0.6721142352668676,
       "conceptAnchor": "werden"
     },
@@ -8456,7 +8456,7 @@
         "MOHCIS4R-69B0D47B"
       ],
       "werkVoiceScore": 0.8267778799461327,
-      "corpusVoiceScore": 0.8023372692687664,
+      "corpusVoiceScore": 0.7992111451987884,
       "conceptVoiceScore": 0.7476853790199951,
       "conceptAnchor": "spannung"
     },
@@ -8489,7 +8489,7 @@
         "MASTER-5C6E90AE"
       ],
       "werkVoiceScore": 0.8311256749847671,
-      "corpusVoiceScore": 0.79137596949306,
+      "corpusVoiceScore": 0.7865145489306937,
       "conceptVoiceScore": 0.7566027061809855,
       "conceptAnchor": "lm-spiegel"
     },
@@ -8522,7 +8522,7 @@
         "MASTER-08AD1D33"
       ],
       "werkVoiceScore": 0.8296016056049977,
-      "corpusVoiceScore": 0.8104482594779889,
+      "corpusVoiceScore": 0.8080072417905784,
       "conceptVoiceScore": 0.7343489100994881,
       "conceptAnchor": "antwort"
     },
@@ -8558,7 +8558,7 @@
         "MUY7RXCI-E899056E"
       ],
       "werkVoiceScore": 0.83710574271013,
-      "corpusVoiceScore": 0.8032577740773098,
+      "corpusVoiceScore": 0.7960984942994452,
       "conceptVoiceScore": 0.7301761056946676,
       "conceptAnchor": "schweigen"
     },
@@ -8593,7 +8593,7 @@
         "MWP7PN8N-3498F800"
       ],
       "werkVoiceScore": 0.790484895409013,
-      "corpusVoiceScore": 0.7789557820463492,
+      "corpusVoiceScore": 0.7797294202092758,
       "conceptVoiceScore": 0.6952239132568283,
       "conceptAnchor": "lm-begegnung"
     },
@@ -8623,7 +8623,7 @@
         "MWP7Q2VV-E5134CAA"
       ],
       "werkVoiceScore": 0.8323729310480915,
-      "corpusVoiceScore": 0.8347609735338439,
+      "corpusVoiceScore": 0.8343101243225646,
       "conceptVoiceScore": 0.7455501764004662,
       "conceptAnchor": "schatten"
     },
@@ -8659,7 +8659,7 @@
         "MASTER-5D8D2D31"
       ],
       "werkVoiceScore": 0.8671797011370532,
-      "corpusVoiceScore": 0.812496529997831,
+      "corpusVoiceScore": 0.8090285620040066,
       "conceptVoiceScore": 0.7380390295800715,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -8695,7 +8695,7 @@
         "MWP7OV7G-727AB5E9"
       ],
       "werkVoiceScore": 0.857877199624515,
-      "corpusVoiceScore": 0.7901463666457501,
+      "corpusVoiceScore": 0.7877408469606706,
       "conceptVoiceScore": 0.6950376477530875,
       "conceptAnchor": "vernunft"
     },
@@ -8731,7 +8731,7 @@
         "MWP7ZZFB-4CCC5381"
       ],
       "werkVoiceScore": 0.8568463789274714,
-      "corpusVoiceScore": 0.8387988485393608,
+      "corpusVoiceScore": 0.8319225732802694,
       "conceptVoiceScore": 0.8186280754100822,
       "conceptAnchor": "schatten"
     },
@@ -8782,7 +8782,7 @@
         "MPEV1D2J-55138734"
       ],
       "werkVoiceScore": 0.8655310158070387,
-      "corpusVoiceScore": 0.8182303121458786,
+      "corpusVoiceScore": 0.8176191722072188,
       "conceptVoiceScore": 0.7513735932055978,
       "conceptAnchor": "andere"
     },
@@ -8851,7 +8851,7 @@
         "MWP83WJ0-89C4CB03"
       ],
       "werkVoiceScore": 0.8782965846068341,
-      "corpusVoiceScore": 0.8286673996401118,
+      "corpusVoiceScore": 0.8300455014334112,
       "conceptVoiceScore": 0.7356861520417555,
       "conceptAnchor": "andere"
     },
@@ -8897,7 +8897,7 @@
         "MWCB0LFQ-99B6D838"
       ],
       "werkVoiceScore": 0.8303798695916215,
-      "corpusVoiceScore": 0.7709556485861038,
+      "corpusVoiceScore": 0.7712551889282955,
       "conceptVoiceScore": 0.786910789078248,
       "conceptAnchor": "lm-spiegel"
     },
@@ -8938,7 +8938,7 @@
         "MX2ZLQ4E-115D33F5"
       ],
       "werkVoiceScore": 0.8537153478118736,
-      "corpusVoiceScore": 0.796836956284918,
+      "corpusVoiceScore": 0.7994683353140022,
       "conceptVoiceScore": 0.8507639687432942,
       "conceptAnchor": "raumfaltung"
     },
@@ -8979,7 +8979,7 @@
         "MWG6JE3B-DEC4B0CF"
       ],
       "werkVoiceScore": 0.8578266096745911,
-      "corpusVoiceScore": 0.7989870055820787,
+      "corpusVoiceScore": 0.8009934063405195,
       "conceptVoiceScore": 0.8031034327747059,
       "conceptAnchor": "wirklichkeit"
     },
@@ -9020,7 +9020,7 @@
         "MWCANGSQ-6CC53140"
       ],
       "werkVoiceScore": 0.87268418407207,
-      "corpusVoiceScore": 0.845844316014542,
+      "corpusVoiceScore": 0.8421603466306683,
       "conceptVoiceScore": 0.8255454654789539,
       "conceptAnchor": "schatten"
     },
@@ -9058,7 +9058,7 @@
         "MASTER-0ACC14CB"
       ],
       "werkVoiceScore": 0.7835917272239593,
-      "corpusVoiceScore": 0.7401005511288468,
+      "corpusVoiceScore": 0.7401151186083369,
       "conceptVoiceScore": 0.7079607273951325,
       "conceptAnchor": "resonanzimperativ"
     },
@@ -9096,7 +9096,7 @@
         "MASTER-BC195439"
       ],
       "werkVoiceScore": 0.8126488485496706,
-      "corpusVoiceScore": 0.7660307693308519,
+      "corpusVoiceScore": 0.7640367547885707,
       "conceptVoiceScore": 0.709166273828097,
       "conceptAnchor": "antwort"
     },
@@ -9137,7 +9137,7 @@
         "MQ5X56G4-537343C8"
       ],
       "werkVoiceScore": 0.8340365882810791,
-      "corpusVoiceScore": 0.7999420583774387,
+      "corpusVoiceScore": 0.7962790049229596,
       "conceptVoiceScore": 0.7469065593783977,
       "conceptAnchor": "antwort"
     },
@@ -9179,7 +9179,7 @@
         "MQ5X6P2M-52F9B16D"
       ],
       "werkVoiceScore": 0.8383534864041312,
-      "corpusVoiceScore": 0.8017129149273652,
+      "corpusVoiceScore": 0.7950228845920719,
       "conceptVoiceScore": 0.739115138556393,
       "conceptAnchor": "antwort"
     },
@@ -9218,7 +9218,7 @@
         "MQ683DMX-13D6C54F"
       ],
       "werkVoiceScore": 0.8649492907847665,
-      "corpusVoiceScore": 0.8112088724372243,
+      "corpusVoiceScore": 0.8033748497298869,
       "conceptVoiceScore": 0.7645215910241185,
       "conceptAnchor": "antwort"
     },
@@ -9255,7 +9255,7 @@
         "MWJEXKQQ-CD62AAC3"
       ],
       "werkVoiceScore": 0.8983743709913946,
-      "corpusVoiceScore": 0.8557941235099027,
+      "corpusVoiceScore": 0.8547142720456893,
       "conceptVoiceScore": 0.8499767475061741,
       "conceptAnchor": "antwort"
     },
@@ -9286,7 +9286,7 @@
         "MASTER-AC4BDF66"
       ],
       "werkVoiceScore": 0.8677831743348139,
-      "corpusVoiceScore": 0.8282557048689871,
+      "corpusVoiceScore": 0.8287584778282393,
       "conceptVoiceScore": 0.6781414186071905,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -9317,7 +9317,7 @@
         "MASTER-94E7804F"
       ],
       "werkVoiceScore": 0.8801781738519151,
-      "corpusVoiceScore": 0.8511949396101739,
+      "corpusVoiceScore": 0.8512441488253555,
       "conceptVoiceScore": 0.7458067274190238,
       "conceptAnchor": "resonanzimperativ"
     },
@@ -9354,7 +9354,7 @@
         "MASTER-63686170"
       ],
       "werkVoiceScore": 0.9204356041569955,
-      "corpusVoiceScore": 0.8942858002485314,
+      "corpusVoiceScore": 0.8993582327079419,
       "conceptVoiceScore": 0.7714554015654557,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -9393,7 +9393,7 @@
         "MOOKFUNF-7647B056"
       ],
       "werkVoiceScore": 0.8525407710161104,
-      "corpusVoiceScore": 0.8147819669750939,
+      "corpusVoiceScore": 0.8104405701547147,
       "conceptVoiceScore": 0.7786208236958534,
       "conceptAnchor": "schatten"
     },
@@ -9423,7 +9423,7 @@
         "MWCAXXDI-83630FEA"
       ],
       "werkVoiceScore": 0.8106696841377311,
-      "corpusVoiceScore": 0.7636744633585134,
+      "corpusVoiceScore": 0.7734225885551175,
       "conceptVoiceScore": 0.639429977525305,
       "conceptAnchor": "unverfuegbarkeit"
     },
@@ -9460,7 +9460,7 @@
         "MWCAP1CQ-1980FEA2"
       ],
       "werkVoiceScore": 0.8363958358868311,
-      "corpusVoiceScore": 0.8297175216665689,
+      "corpusVoiceScore": 0.8267868044811475,
       "conceptVoiceScore": 0.8151588604255608,
       "conceptAnchor": "schatten"
     },
@@ -9499,7 +9499,7 @@
         "MTDDG179-491119D2"
       ],
       "werkVoiceScore": 0.843890092234862,
-      "corpusVoiceScore": 0.835957280259692,
+      "corpusVoiceScore": 0.8357177716770914,
       "conceptVoiceScore": 0.707869865250569,
       "conceptAnchor": "antwort"
     },
@@ -9527,7 +9527,7 @@
         "MWCASQWB-784A4D0A"
       ],
       "werkVoiceScore": 0.7820732625164368,
-      "corpusVoiceScore": 0.798436309539642,
+      "corpusVoiceScore": 0.8105802658287279,
       "conceptVoiceScore": 0.6509879771479781,
       "conceptAnchor": "selbst"
     },
@@ -9564,7 +9564,7 @@
         "MQ5X56G4-537343C8"
       ],
       "werkVoiceScore": 0.8082150191281197,
-      "corpusVoiceScore": 0.8312805265639099,
+      "corpusVoiceScore": 0.8301754286884423,
       "conceptVoiceScore": 0.68522335003199,
       "conceptAnchor": "andere"
     },
@@ -9617,7 +9617,7 @@
         "MV9NOFH9-7634B79F"
       ],
       "werkVoiceScore": 0.8593552027543626,
-      "corpusVoiceScore": 0.80006449246553,
+      "corpusVoiceScore": 0.7974745244839411,
       "conceptVoiceScore": 0.7302595093777536,
       "conceptAnchor": "transaufklaerung"
     },
@@ -9656,7 +9656,7 @@
         "MWCB3438-AD4663CF"
       ],
       "werkVoiceScore": 0.8640063324940752,
-      "corpusVoiceScore": 0.8261588700377811,
+      "corpusVoiceScore": 0.8269384613993982,
       "conceptVoiceScore": 0.7668629959438682,
       "conceptAnchor": "entfremdung"
     },
@@ -9695,7 +9695,7 @@
         "MUY7RXCI-E899056E"
       ],
       "werkVoiceScore": 0.8635032774716329,
-      "corpusVoiceScore": 0.800292040118341,
+      "corpusVoiceScore": 0.8026520371589355,
       "conceptVoiceScore": 0.7248477478985824,
       "conceptAnchor": "schweigen"
     },
@@ -9729,7 +9729,7 @@
         "MOOK20R3-62E609BA"
       ],
       "werkVoiceScore": 0.8314480236840782,
-      "corpusVoiceScore": 0.8007326890298208,
+      "corpusVoiceScore": 0.7983450097796476,
       "conceptVoiceScore": 0.8020735435236354,
       "conceptAnchor": "transformatives-drittes"
     },
@@ -9759,7 +9759,7 @@
         "MWP7O1LR-9E27750E"
       ],
       "werkVoiceScore": 0.8038335555281929,
-      "corpusVoiceScore": 0.8571698553335567,
+      "corpusVoiceScore": 0.8563125291517437,
       "conceptVoiceScore": 0.6492235277246543,
       "conceptAnchor": "werden"
     },
@@ -9811,7 +9811,7 @@
         "MP8UIMZW-BADE77E5"
       ],
       "werkVoiceScore": 0.8499446442555394,
-      "corpusVoiceScore": 0.7808450495773773,
+      "corpusVoiceScore": 0.7761840400353778,
       "conceptVoiceScore": 0.7486827685027917,
       "conceptAnchor": "wesen"
     },
@@ -9850,7 +9850,7 @@
         "MX7BX3CX-953A23CE"
       ],
       "werkVoiceScore": 0.8652497413598595,
-      "corpusVoiceScore": 0.8136047995336338,
+      "corpusVoiceScore": 0.8096590992697466,
       "conceptVoiceScore": 0.7380037852742732,
       "conceptAnchor": "schweigen"
     },
@@ -9876,7 +9876,7 @@
         "MWP85762-03FEE922"
       ],
       "werkVoiceScore": 0.8423051358669771,
-      "corpusVoiceScore": 0.8682815420300791,
+      "corpusVoiceScore": 0.8694796534362409,
       "conceptVoiceScore": 0.7834798413639424,
       "conceptAnchor": "resonanzimperativ"
     },
@@ -9906,7 +9906,7 @@
         "MWZEKN7H-4C0CB707"
       ],
       "werkVoiceScore": 0.844577053175915,
-      "corpusVoiceScore": 0.8259228759577915,
+      "corpusVoiceScore": 0.8223670623003816,
       "conceptVoiceScore": 0.7136927395988878,
       "conceptAnchor": "resonanzimperativ"
     },
@@ -9935,7 +9935,7 @@
         "MXJ7Q059-6355C2AD"
       ],
       "werkVoiceScore": 0.8449793593137885,
-      "corpusVoiceScore": 0.9172262083081701,
+      "corpusVoiceScore": 0.9163039267439393,
       "conceptVoiceScore": 0.8011151910833819,
       "conceptAnchor": "gelassenheit"
     },
@@ -9971,7 +9971,7 @@
         "MTL33KWJ-642DD246"
       ],
       "werkVoiceScore": 0.8608586228451016,
-      "corpusVoiceScore": 0.8013118924482371,
+      "corpusVoiceScore": 0.8013239083517254,
       "conceptVoiceScore": 0.7626221526192948,
       "conceptAnchor": "antwort"
     },
@@ -10007,7 +10007,7 @@
         "MWP82B5U-9D2E9F77"
       ],
       "werkVoiceScore": 0.8386642489807223,
-      "corpusVoiceScore": 0.8020313045098049,
+      "corpusVoiceScore": 0.797030601434839,
       "conceptVoiceScore": 0.714110834271878,
       "conceptAnchor": "echo-kammer"
     },
@@ -10040,7 +10040,7 @@
         "MASTER-2C637ECA"
       ],
       "werkVoiceScore": 0.8440445293895072,
-      "corpusVoiceScore": 0.8191510814079486,
+      "corpusVoiceScore": 0.8209283142267988,
       "conceptVoiceScore": 0.685293286759104,
       "conceptAnchor": "spannung"
     },
@@ -10097,7 +10097,7 @@
         "MP8UIMZW-BADE77E5"
       ],
       "werkVoiceScore": 0.8622118787905417,
-      "corpusVoiceScore": 0.7901249580730232,
+      "corpusVoiceScore": 0.7885426180987872,
       "conceptVoiceScore": 0.7582395697610274,
       "conceptAnchor": "andere"
     },
@@ -10128,7 +10128,7 @@
         "MWCAPD18-26E5EAC3"
       ],
       "werkVoiceScore": 0.8470388517009068,
-      "corpusVoiceScore": 0.8169830792179364,
+      "corpusVoiceScore": 0.8153088192731474,
       "conceptVoiceScore": 0.8110892560536935,
       "conceptAnchor": "echo-kammer"
     },
@@ -10164,7 +10164,7 @@
         "MWG6GP84-8E9CA50E"
       ],
       "werkVoiceScore": 0.8285204170155241,
-      "corpusVoiceScore": 0.7584934361029636,
+      "corpusVoiceScore": 0.7586095374775764,
       "conceptVoiceScore": 0.6872076894246559,
       "conceptAnchor": "echo-kammer"
     },
@@ -10195,7 +10195,7 @@
         "MTKI1YQW-CD0EEDF3"
       ],
       "werkVoiceScore": 0.8216238252862008,
-      "corpusVoiceScore": 0.8021978493246048,
+      "corpusVoiceScore": 0.8038321006179011,
       "conceptVoiceScore": 0.8570869534562475,
       "conceptAnchor": "andere"
     },
@@ -10228,7 +10228,7 @@
         "MOHC8GKH-8E301C89"
       ],
       "werkVoiceScore": 0.8130059577675446,
-      "corpusVoiceScore": 0.827560815158342,
+      "corpusVoiceScore": 0.8296235568253528,
       "conceptVoiceScore": 0.6856570414497832,
       "conceptAnchor": "gegenwart"
     },
@@ -10297,7 +10297,7 @@
         "MOOMECFT-66F43077"
       ],
       "werkVoiceScore": 0.8759976430548005,
-      "corpusVoiceScore": 0.821437014607566,
+      "corpusVoiceScore": 0.822204474993329,
       "conceptVoiceScore": 0.7357770323937832,
       "conceptAnchor": "andere"
     },
@@ -10333,7 +10333,7 @@
         "MPJUHM1L-0BA3DF6E"
       ],
       "werkVoiceScore": 0.8589572506031559,
-      "corpusVoiceScore": 0.8056029701664361,
+      "corpusVoiceScore": 0.8027736223344788,
       "conceptVoiceScore": 0.7690217280396593,
       "conceptAnchor": "öffnung"
     },
@@ -10368,7 +10368,7 @@
         "MASTER-AC8C7EC2"
       ],
       "werkVoiceScore": 0.8849898756231495,
-      "corpusVoiceScore": 0.8580088314167658,
+      "corpusVoiceScore": 0.8586874780283661,
       "conceptVoiceScore": 0.8125805180930815,
       "conceptAnchor": "echo-kammer"
     },
@@ -10398,7 +10398,7 @@
         "MQ5TTE84-08EB6321"
       ],
       "werkVoiceScore": 0.8535912394639087,
-      "corpusVoiceScore": 0.8328636085468837,
+      "corpusVoiceScore": 0.8359820758198573,
       "conceptVoiceScore": 0.7304505601843109,
       "conceptAnchor": "entfremdung"
     },
@@ -10431,7 +10431,7 @@
         "MOHST017-5C4320E1"
       ],
       "werkVoiceScore": 0.8340326993160285,
-      "corpusVoiceScore": 0.808209672508162,
+      "corpusVoiceScore": 0.8079119832994304,
       "conceptVoiceScore": 0.7065514156714471,
       "conceptAnchor": "vernunft"
     },
@@ -10467,7 +10467,7 @@
         "MWG6IZQ5-889B7147"
       ],
       "werkVoiceScore": 0.8644238878037979,
-      "corpusVoiceScore": 0.7791979927068439,
+      "corpusVoiceScore": 0.7780699689885926,
       "conceptVoiceScore": 0.7376711109129865,
       "conceptAnchor": "resonanzimperativ"
     },
@@ -10506,7 +10506,7 @@
         "MASTER-4AA1AEA8"
       ],
       "werkVoiceScore": 0.8727041800188609,
-      "corpusVoiceScore": 0.808486112725313,
+      "corpusVoiceScore": 0.8045702973287913,
       "conceptVoiceScore": 0.741830251611228,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -10546,7 +10546,7 @@
         "MP0X62X5-535AF7A8"
       ],
       "werkVoiceScore": 0.8298644282893629,
-      "corpusVoiceScore": 0.7787944397904489,
+      "corpusVoiceScore": 0.7791440152092493,
       "conceptVoiceScore": 0.8143179405324453,
       "conceptAnchor": "raumfaltung"
     },
@@ -10594,7 +10594,7 @@
         "MWCATA4K-58BFC31C"
       ],
       "werkVoiceScore": 0.8125018194344014,
-      "corpusVoiceScore": 0.7322247619663372,
+      "corpusVoiceScore": 0.7276744970960312,
       "conceptVoiceScore": 0.7216280144825843,
       "conceptAnchor": "existenz"
     },
@@ -10630,7 +10630,7 @@
         "MOOK20R3-62E609BA"
       ],
       "werkVoiceScore": 0.8075817495275369,
-      "corpusVoiceScore": 0.7468912948629555,
+      "corpusVoiceScore": 0.7445757676491673,
       "conceptVoiceScore": 0.7203659831195469,
       "conceptAnchor": "dazwischenintelligenz"
     },
@@ -10664,7 +10664,7 @@
         "MPMSRF6V-7FEB2991"
       ],
       "werkVoiceScore": 0.7887455632096859,
-      "corpusVoiceScore": 0.7359758821114248,
+      "corpusVoiceScore": 0.733477617360868,
       "conceptVoiceScore": 0.8428922951832102,
       "conceptAnchor": "raumfaltung"
     },
@@ -10700,7 +10700,7 @@
         "MWCB5DHF-07FE547A"
       ],
       "werkVoiceScore": 0.8310141824340938,
-      "corpusVoiceScore": 0.7590105574445964,
+      "corpusVoiceScore": 0.75911474839715,
       "conceptVoiceScore": 0.7324227942867858,
       "conceptAnchor": "selbst"
     },
@@ -10734,7 +10734,7 @@
         "MOQIMC7B-B190C937"
       ],
       "werkVoiceScore": 0.8480633544109619,
-      "corpusVoiceScore": 0.7799366848361544,
+      "corpusVoiceScore": 0.7771154681694011,
       "conceptVoiceScore": 0.776582523710462,
       "conceptAnchor": "gelassenheit"
     },
@@ -10767,7 +10767,7 @@
         "MWG6KG0I-45A62667"
       ],
       "werkVoiceScore": 0.8549399848796636,
-      "corpusVoiceScore": 0.8432192774760614,
+      "corpusVoiceScore": 0.8417808621913011,
       "conceptVoiceScore": 0.7008242422929333,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -10827,7 +10827,7 @@
         "MOOMPCI0-262176C2"
       ],
       "werkVoiceScore": 0.8619153588459147,
-      "corpusVoiceScore": 0.7957043830613718,
+      "corpusVoiceScore": 0.795213261852264,
       "conceptVoiceScore": 0.7281708497543685,
       "conceptAnchor": "zeit"
     },
@@ -10866,7 +10866,7 @@
         "MASTER-40033690"
       ],
       "werkVoiceScore": 0.8771348474227925,
-      "corpusVoiceScore": 0.8620958387584373,
+      "corpusVoiceScore": 0.8579809350549372,
       "conceptVoiceScore": 0.7893300513545304,
       "conceptAnchor": "transformatives-drittes"
     },
@@ -10911,7 +10911,7 @@
         "MOQ7HGW3-608EA4FA"
       ],
       "werkVoiceScore": 0.8356979266658883,
-      "corpusVoiceScore": 0.7769108847935438,
+      "corpusVoiceScore": 0.7769584387932924,
       "conceptVoiceScore": 0.8032550665174434,
       "conceptAnchor": "raumfaltung"
     },
@@ -10937,7 +10937,7 @@
         "MWJ1GEC3-E3430FB8"
       ],
       "werkVoiceScore": 0.7578387081261392,
-      "corpusVoiceScore": 0.8737016745595814,
+      "corpusVoiceScore": 0.8733968885890208,
       "conceptVoiceScore": 0.6136335808476437,
       "conceptAnchor": "lm-scheitern"
     },
@@ -10968,7 +10968,7 @@
         "MOHCIS4R-69B0D47B"
       ],
       "werkVoiceScore": 0.8295911011989798,
-      "corpusVoiceScore": 0.795250514509231,
+      "corpusVoiceScore": 0.7957251112192756,
       "conceptVoiceScore": 0.746368203551138,
       "conceptAnchor": "spannung"
     },
@@ -11014,7 +11014,7 @@
         "MASTER-456B1D6E"
       ],
       "werkVoiceScore": 0.8857542637535605,
-      "corpusVoiceScore": 0.8421461003141606,
+      "corpusVoiceScore": 0.8416619210293232,
       "conceptVoiceScore": 0.8236646017260584,
       "conceptAnchor": "antwort"
     },
@@ -11049,7 +11049,7 @@
         "MASTER-AC4BDF66"
       ],
       "werkVoiceScore": 0.8901032577737662,
-      "corpusVoiceScore": 0.8640156404755394,
+      "corpusVoiceScore": 0.8643874591539821,
       "conceptVoiceScore": 0.7845910360651676,
       "conceptAnchor": "lm-spiegel"
     },
@@ -11081,7 +11081,7 @@
         "MWZELKFP-83436D38"
       ],
       "werkVoiceScore": 0.879142457789371,
-      "corpusVoiceScore": 0.817874279219082,
+      "corpusVoiceScore": 0.8206210509852848,
       "conceptVoiceScore": 0.7566318105968862,
       "conceptAnchor": "lm-verwandlung"
     },
@@ -11117,7 +11117,7 @@
         "MASTER-5AF4690D"
       ],
       "werkVoiceScore": 0.8934613163330495,
-      "corpusVoiceScore": 0.8744179118488912,
+      "corpusVoiceScore": 0.8755538254032135,
       "conceptVoiceScore": 0.739933297911052,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -11152,7 +11152,7 @@
         "MASTER-B83180DB"
       ],
       "werkVoiceScore": 0.9076411018568971,
-      "corpusVoiceScore": 0.9110097827385069,
+      "corpusVoiceScore": 0.9128942142828288,
       "conceptVoiceScore": 0.7921570099841678,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -11189,7 +11189,7 @@
         "MASTER-6469616C"
       ],
       "werkVoiceScore": 0.8872171148966902,
-      "corpusVoiceScore": 0.8825221696220676,
+      "corpusVoiceScore": 0.877626814750973,
       "conceptVoiceScore": 0.7535790742057122,
       "conceptAnchor": "antwort"
     },
@@ -11220,7 +11220,7 @@
         "MASTER-3980C193"
       ],
       "werkVoiceScore": 0.8831819533585982,
-      "corpusVoiceScore": 0.8626804712354172,
+      "corpusVoiceScore": 0.869990460458593,
       "conceptVoiceScore": 0.7797109994968894,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -11257,7 +11257,7 @@
         "MASTER-2C637ECA"
       ],
       "werkVoiceScore": 0.9056868140868752,
-      "corpusVoiceScore": 0.8461004423639925,
+      "corpusVoiceScore": 0.8456256159357171,
       "conceptVoiceScore": 0.7465542095184554,
       "conceptAnchor": "dazwischenintelligenz"
     },
@@ -11299,7 +11299,7 @@
         "MTNB5V7Q-3B5123E8"
       ],
       "werkVoiceScore": 0.90033973391864,
-      "corpusVoiceScore": 0.8544428610275179,
+      "corpusVoiceScore": 0.8560064524518965,
       "conceptVoiceScore": 0.7494157180272407,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -11336,7 +11336,7 @@
         "MASTER-94E7804F"
       ],
       "werkVoiceScore": 0.8866996071709865,
-      "corpusVoiceScore": 0.8471979534377447,
+      "corpusVoiceScore": 0.8501096226095753,
       "conceptVoiceScore": 0.7741519060567209,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -11389,7 +11389,7 @@
         "MXJ7U3OD-BA54D117"
       ],
       "werkVoiceScore": 0.839392814470863,
-      "corpusVoiceScore": 0.7913695305669762,
+      "corpusVoiceScore": 0.7905195624231075,
       "conceptVoiceScore": 0.7766325923312022,
       "conceptAnchor": "transaufklaerung"
     },
@@ -11422,7 +11422,7 @@
         "MASTER-F05BF2C0"
       ],
       "werkVoiceScore": 0.8106960103797214,
-      "corpusVoiceScore": 0.8285515476085628,
+      "corpusVoiceScore": 0.830790734046451,
       "conceptVoiceScore": 0.7796074847754956,
       "conceptAnchor": "andere"
     },
@@ -11450,7 +11450,7 @@
         "MWZEMKVK-BC44C005"
       ],
       "werkVoiceScore": 0.7946822382767476,
-      "corpusVoiceScore": 0.7634759252706829,
+      "corpusVoiceScore": 0.7820881461265913,
       "conceptVoiceScore": 0.6582624909366007,
       "conceptAnchor": "lm-begegnung"
     },
@@ -11474,7 +11474,7 @@
         "MPUTYL5L-4C0B344F"
       ],
       "werkVoiceScore": 0.7909103819567866,
-      "corpusVoiceScore": 0.740754149237803,
+      "corpusVoiceScore": 0.7355307321189986,
       "conceptVoiceScore": 0.6511615283233207,
       "conceptAnchor": "lm-scheitern"
     },
@@ -11509,7 +11509,7 @@
         "MWXU73H7-77E91285"
       ],
       "werkVoiceScore": 0.8123231938649315,
-      "corpusVoiceScore": 0.7501263622863811,
+      "corpusVoiceScore": 0.7472785335027863,
       "conceptVoiceScore": 0.7001195403006668,
       "conceptAnchor": "öffnung"
     },
@@ -11544,7 +11544,7 @@
         "MASTER-476E4F4D"
       ],
       "werkVoiceScore": 0.8918372679543513,
-      "corpusVoiceScore": 0.8313951379383868,
+      "corpusVoiceScore": 0.8299944944422314,
       "conceptVoiceScore": 0.7255784673301038,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -11575,7 +11575,7 @@
         "MASTER-7F7160A0"
       ],
       "werkVoiceScore": 0.8267652512593499,
-      "corpusVoiceScore": 0.7706278366616817,
+      "corpusVoiceScore": 0.778251510918415,
       "conceptVoiceScore": 0.7247914464018163,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -11614,7 +11614,7 @@
         "MWP835N6-909E6986"
       ],
       "werkVoiceScore": 0.8233706441999008,
-      "corpusVoiceScore": 0.7547306365439508,
+      "corpusVoiceScore": 0.7550856385221645,
       "conceptVoiceScore": 0.7916676095911381,
       "conceptAnchor": "öffnung"
     },
@@ -11643,7 +11643,7 @@
         "MPMSSG1X-8451DE38"
       ],
       "werkVoiceScore": 0.8240335155858945,
-      "corpusVoiceScore": 0.8747554579475081,
+      "corpusVoiceScore": 0.8763939672449262,
       "conceptVoiceScore": 0.7421477035703444,
       "conceptAnchor": "transaufklaerung"
     },
@@ -11691,7 +11691,7 @@
         "MTL5HMEK-8E3F01EF"
       ],
       "werkVoiceScore": 0.8983661731451037,
-      "corpusVoiceScore": 0.8485278820254486,
+      "corpusVoiceScore": 0.8486213174343006,
       "conceptVoiceScore": 0.8084587769323954,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -11727,7 +11727,7 @@
         "MASTER-DB098542"
       ],
       "werkVoiceScore": 0.8083557792196182,
-      "corpusVoiceScore": 0.7620231041398114,
+      "corpusVoiceScore": 0.7559043942647086,
       "conceptVoiceScore": 0.7037037570007034,
       "conceptAnchor": "lm-grenze"
     },
@@ -11755,7 +11755,7 @@
         "MX06NBGO-2CCB3021"
       ],
       "werkVoiceScore": 0.7876790932771923,
-      "corpusVoiceScore": 0.7896149873584708,
+      "corpusVoiceScore": 0.7982844775747716,
       "conceptVoiceScore": 0.669949338759904,
       "conceptAnchor": "lm-begegnung"
     },
@@ -11783,7 +11783,7 @@
         "MWCB29W6-AB848990"
       ],
       "werkVoiceScore": 0.8252413302765184,
-      "corpusVoiceScore": 0.7607919069108455,
+      "corpusVoiceScore": 0.755627014154013,
       "conceptVoiceScore": 0.733549512410084,
       "conceptAnchor": "antwort"
     },
@@ -11814,7 +11814,7 @@
         "MTNB68RF-CFF570D9"
       ],
       "werkVoiceScore": 0.8481133129190903,
-      "corpusVoiceScore": 0.8228782762815002,
+      "corpusVoiceScore": 0.8240072393131859,
       "conceptVoiceScore": 0.7278307065413427,
       "conceptAnchor": "transformatives-drittes"
     },
@@ -11848,7 +11848,7 @@
         "MPMROCH7-EB9E6A9A"
       ],
       "werkVoiceScore": 0.7730471190747829,
-      "corpusVoiceScore": 0.8110799894915505,
+      "corpusVoiceScore": 0.8105786961985765,
       "conceptVoiceScore": 0.6335689940425591,
       "conceptAnchor": "lm-begegnung"
     },
@@ -11892,7 +11892,7 @@
         "MWZEL4VS-3292BF1C"
       ],
       "werkVoiceScore": 0.8768190898341385,
-      "corpusVoiceScore": 0.8089074987885929,
+      "corpusVoiceScore": 0.8061083195035272,
       "conceptVoiceScore": 0.7218237251743796,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -11927,7 +11927,7 @@
         "MX964NW2-A971F636"
       ],
       "werkVoiceScore": 0.8281752816319525,
-      "corpusVoiceScore": 0.7799338699591094,
+      "corpusVoiceScore": 0.7818873753642531,
       "conceptVoiceScore": 0.8072309184649807,
       "conceptAnchor": "gelassenheit"
     },
@@ -11963,7 +11963,7 @@
         "MWJ1E1XH-1F94AC9B"
       ],
       "werkVoiceScore": 0.8874939058378102,
-      "corpusVoiceScore": 0.8193879518608849,
+      "corpusVoiceScore": 0.8159028154428929,
       "conceptVoiceScore": 0.7214556096858579,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -11994,7 +11994,7 @@
         "MQ683DMX-13D6C54F"
       ],
       "werkVoiceScore": 0.8595300308249161,
-      "corpusVoiceScore": 0.8191477385480966,
+      "corpusVoiceScore": 0.8165648963783919,
       "conceptVoiceScore": 0.6988169149311181,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -12038,7 +12038,7 @@
         "MOP0LEAL-E2568DCC"
       ],
       "werkVoiceScore": 0.8576001933218338,
-      "corpusVoiceScore": 0.8105593410359337,
+      "corpusVoiceScore": 0.8100027383067574,
       "conceptVoiceScore": 0.800924461452279,
       "conceptAnchor": "transaufklaerung"
     },
@@ -12066,7 +12066,7 @@
         "MWCB29W6-AB848990"
       ],
       "werkVoiceScore": 0.805440217055691,
-      "corpusVoiceScore": 0.7492701515988516,
+      "corpusVoiceScore": 0.7611632371570894,
       "conceptVoiceScore": 0.6808637027697705,
       "conceptAnchor": "echo"
     },
@@ -12106,7 +12106,7 @@
         "MP2LIW43-E8ADC59E"
       ],
       "werkVoiceScore": 0.8651806275678023,
-      "corpusVoiceScore": 0.8177872270679312,
+      "corpusVoiceScore": 0.8186522663756094,
       "conceptVoiceScore": 0.8106749272237616,
       "conceptAnchor": "ich-du"
     },
@@ -12139,7 +12139,7 @@
         "MASTER-94E7804F"
       ],
       "werkVoiceScore": 0.8151262538187756,
-      "corpusVoiceScore": 0.8108772178389281,
+      "corpusVoiceScore": 0.8123848211494458,
       "conceptVoiceScore": 0.6622366626819945,
       "conceptAnchor": "transaufklaerung"
     },
@@ -12165,7 +12165,7 @@
         "MPURLTCS-5FDDD890"
       ],
       "werkVoiceScore": 0.8167800291820698,
-      "corpusVoiceScore": 0.8852060126520411,
+      "corpusVoiceScore": 0.8859409909654683,
       "conceptVoiceScore": 0.6767493526322672,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -12198,7 +12198,7 @@
         "MASTER-66481FCB"
       ],
       "werkVoiceScore": 0.8166401334801215,
-      "corpusVoiceScore": 0.7913372900050956,
+      "corpusVoiceScore": 0.7862665798782139,
       "conceptVoiceScore": 0.6777207185452375,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -12251,7 +12251,7 @@
         "MQARZJDV-82F077DD"
       ],
       "werkVoiceScore": 0.821796201786749,
-      "corpusVoiceScore": 0.7454773546237579,
+      "corpusVoiceScore": 0.7395763613942601,
       "conceptVoiceScore": 0.7063920703018689,
       "conceptAnchor": "lm-scheitern"
     },
@@ -12291,7 +12291,7 @@
         "MX968HRC-F28FDFF8"
       ],
       "werkVoiceScore": 0.8752257997108843,
-      "corpusVoiceScore": 0.8231901719076561,
+      "corpusVoiceScore": 0.8228800851084267,
       "conceptVoiceScore": 0.8089515526737516,
       "conceptAnchor": "entfremdung"
     },
@@ -12328,7 +12328,7 @@
         "MOQIAGXM-397A1F22"
       ],
       "werkVoiceScore": 0.847485679986924,
-      "corpusVoiceScore": 0.8076431475997953,
+      "corpusVoiceScore": 0.8054005790478739,
       "conceptVoiceScore": 0.7396115592670413,
       "conceptAnchor": "öffnung"
     },
@@ -12356,7 +12356,7 @@
         "MWP942QG-F15146A5"
       ],
       "werkVoiceScore": 0.8091262065071181,
-      "corpusVoiceScore": 0.7521627329950804,
+      "corpusVoiceScore": 0.7457249945083212,
       "conceptVoiceScore": 0.6999675520793897,
       "conceptAnchor": "antwort"
     },
@@ -12398,7 +12398,7 @@
         "MTL5HMEK-8E3F01EF"
       ],
       "werkVoiceScore": 0.8616729880218211,
-      "corpusVoiceScore": 0.8006236407224139,
+      "corpusVoiceScore": 0.7984768183174348,
       "conceptVoiceScore": 0.7740566347262546,
       "conceptAnchor": "andere"
     },
@@ -12431,7 +12431,7 @@
         "MWCAYXUQ-F0F3D68C"
       ],
       "werkVoiceScore": 0.7970671020378023,
-      "corpusVoiceScore": 0.845893712098777,
+      "corpusVoiceScore": 0.8471534476713776,
       "conceptVoiceScore": 0.6594186764029737,
       "conceptAnchor": "dazwischenintelligenz"
     },
@@ -12471,7 +12471,7 @@
         "MPMSRF6V-7FEB2991"
       ],
       "werkVoiceScore": 0.8580526224796894,
-      "corpusVoiceScore": 0.8082511009160814,
+      "corpusVoiceScore": 0.80954989989321,
       "conceptVoiceScore": 0.7418238857657687,
       "conceptAnchor": "zeit"
     },
@@ -12529,7 +12529,7 @@
         "MPF4FISZ-67000E01"
       ],
       "werkVoiceScore": 0.8377117925367115,
-      "corpusVoiceScore": 0.7820085569406606,
+      "corpusVoiceScore": 0.7795958583139323,
       "conceptVoiceScore": 0.7261638804818344,
       "conceptAnchor": "wahrheit"
     },
@@ -12560,7 +12560,7 @@
         "MPUFM0YN-83C71BAB"
       ],
       "werkVoiceScore": 0.8370782550938507,
-      "corpusVoiceScore": 0.7739230306825314,
+      "corpusVoiceScore": 0.7758157683572323,
       "conceptVoiceScore": 0.8167776080789374,
       "conceptAnchor": "gelassenheit"
     },
@@ -12590,7 +12590,7 @@
         "MOHDW91N-D9BDFDB1"
       ],
       "werkVoiceScore": 0.8270367045543408,
-      "corpusVoiceScore": 0.8053578456124478,
+      "corpusVoiceScore": 0.8055013030064933,
       "conceptVoiceScore": 0.6801283332831743,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -12620,7 +12620,7 @@
         "MASTER-0DDDD54A"
       ],
       "werkVoiceScore": 0.8424284403734272,
-      "corpusVoiceScore": 0.8176967172846054,
+      "corpusVoiceScore": 0.8215695123254774,
       "conceptVoiceScore": 0.7196901808477917,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -12646,7 +12646,7 @@
         "MWCB1COA-DE68B5C9"
       ],
       "werkVoiceScore": 0.7939156435867449,
-      "corpusVoiceScore": 0.8888403795722418,
+      "corpusVoiceScore": 0.8888600799903497,
       "conceptVoiceScore": 0.6526613703056847,
       "conceptAnchor": "dazwischenintelligenz"
     },
@@ -12679,7 +12679,7 @@
         "MWP7PN8N-3498F800"
       ],
       "werkVoiceScore": 0.7829147114723335,
-      "corpusVoiceScore": 0.8207581860595103,
+      "corpusVoiceScore": 0.8229468271923188,
       "conceptVoiceScore": 0.6929662205389236,
       "conceptAnchor": "lm-scheitern"
     },
@@ -12717,7 +12717,7 @@
         "MWCAP1CQ-1980FEA2"
       ],
       "werkVoiceScore": 0.8701873778877655,
-      "corpusVoiceScore": 0.8046878798927267,
+      "corpusVoiceScore": 0.8036684792364793,
       "conceptVoiceScore": 0.7475727787321548,
       "conceptAnchor": "gelassenheit"
     },
@@ -12750,7 +12750,7 @@
         "MX06NBGO-2CCB3021"
       ],
       "werkVoiceScore": 0.8047751457857191,
-      "corpusVoiceScore": 0.8089004993426764,
+      "corpusVoiceScore": 0.8010326320888235,
       "conceptVoiceScore": 0.6577156429099944,
       "conceptAnchor": "schweigen"
     },
@@ -12786,7 +12786,7 @@
         "MOIXN434-9D5CBFC0"
       ],
       "werkVoiceScore": 0.8792293156510642,
-      "corpusVoiceScore": 0.8555195851239544,
+      "corpusVoiceScore": 0.8529570188537507,
       "conceptVoiceScore": 0.7915701369957155,
       "conceptAnchor": "transformatives-drittes"
     },
@@ -12826,7 +12826,7 @@
         "MX2ZCUD5-1D9694F2"
       ],
       "werkVoiceScore": 0.8664188494474814,
-      "corpusVoiceScore": 0.818746457358036,
+      "corpusVoiceScore": 0.8193497347415392,
       "conceptVoiceScore": 0.7597868597207953,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -12864,7 +12864,7 @@
         "MWCBAQN6-9D0CCC83"
       ],
       "werkVoiceScore": 0.8780265342081431,
-      "corpusVoiceScore": 0.8180240574899977,
+      "corpusVoiceScore": 0.815259201348296,
       "conceptVoiceScore": 0.7914067901975064,
       "conceptAnchor": "werden"
     },
@@ -12894,7 +12894,7 @@
         "MWJ1GEC3-E3430FB8"
       ],
       "werkVoiceScore": 0.8003053945074675,
-      "corpusVoiceScore": 0.8023689919078821,
+      "corpusVoiceScore": 0.7969819595334403,
       "conceptVoiceScore": 0.6266763234974597,
       "conceptAnchor": "dazwischenintelligenz"
     },
@@ -12920,7 +12920,7 @@
         "MPUFGY4Z-44206712"
       ],
       "werkVoiceScore": 0.8282869428371569,
-      "corpusVoiceScore": 0.8596422704708929,
+      "corpusVoiceScore": 0.8577137032214321,
       "conceptVoiceScore": 0.6631677551275564,
       "conceptAnchor": "antwort"
     },
@@ -12949,7 +12949,7 @@
         "MWCAR5T7-C5CA1D16"
       ],
       "werkVoiceScore": 0.7834039067750496,
-      "corpusVoiceScore": 0.8584119674283411,
+      "corpusVoiceScore": 0.8606510559734618,
       "conceptVoiceScore": 0.6594890778083292,
       "conceptAnchor": "dazwischenintelligenz"
     },
@@ -12976,7 +12976,7 @@
         "MWP85762-03FEE922"
       ],
       "werkVoiceScore": 0.8099465511996262,
-      "corpusVoiceScore": 0.7719508138786915,
+      "corpusVoiceScore": 0.7846338036148751,
       "conceptVoiceScore": 0.7866748391475591,
       "conceptAnchor": "entfremdung"
     },
@@ -13025,7 +13025,7 @@
         "MX7BXYH8-FC21DF44"
       ],
       "werkVoiceScore": 0.8185355619057204,
-      "corpusVoiceScore": 0.7408403525094129,
+      "corpusVoiceScore": 0.7373669340104795,
       "conceptVoiceScore": 0.7201975632237748,
       "conceptAnchor": "freiheit"
     },
@@ -13059,7 +13059,7 @@
         "MWCBCP5M-8C02E420"
       ],
       "werkVoiceScore": 0.829995134863233,
-      "corpusVoiceScore": 0.8198801416855823,
+      "corpusVoiceScore": 0.8229329163126561,
       "conceptVoiceScore": 0.7395504898283776,
       "conceptAnchor": "vernunft"
     },
@@ -13095,7 +13095,7 @@
         "MTL5HMEK-8E3F01EF"
       ],
       "werkVoiceScore": 0.8659843072235105,
-      "corpusVoiceScore": 0.8160948474881461,
+      "corpusVoiceScore": 0.8142677584820066,
       "conceptVoiceScore": 0.758717538319421,
       "conceptAnchor": "moment"
     },
@@ -13128,7 +13128,7 @@
         "MOHVDNEU-D3F7EEB5"
       ],
       "werkVoiceScore": 0.818120366706157,
-      "corpusVoiceScore": 0.8372764492072841,
+      "corpusVoiceScore": 0.8464028389681776,
       "conceptVoiceScore": 0.7102889334623714,
       "conceptAnchor": "lm-verwandlung"
     },
@@ -13176,7 +13176,7 @@
         "MWZEL4VS-3292BF1C"
       ],
       "werkVoiceScore": 0.8242958207299418,
-      "corpusVoiceScore": 0.7514208881189349,
+      "corpusVoiceScore": 0.7479414626590281,
       "conceptVoiceScore": 0.706348258201709,
       "conceptAnchor": "lm-grenze"
     },
@@ -13204,7 +13204,7 @@
         "MWZEMKVK-BC44C005"
       ],
       "werkVoiceScore": 0.8466937164993943,
-      "corpusVoiceScore": 0.7951781984289583,
+      "corpusVoiceScore": 0.7899012946035548,
       "conceptVoiceScore": 0.7288044269550398,
       "conceptAnchor": "antwort"
     },
@@ -13240,7 +13240,7 @@
         "MX7BXJ2R-DBDB4226"
       ],
       "werkVoiceScore": 0.8605325443846622,
-      "corpusVoiceScore": 0.831781619209466,
+      "corpusVoiceScore": 0.8279573029295687,
       "conceptVoiceScore": 0.7262379920630838,
       "conceptAnchor": "antwort"
     },
@@ -13270,7 +13270,7 @@
         "MWCALXF7-F6C5DA97"
       ],
       "werkVoiceScore": 0.8080563913129768,
-      "corpusVoiceScore": 0.8050339340829619,
+      "corpusVoiceScore": 0.8189259341308011,
       "conceptVoiceScore": 0.673428170480715,
       "conceptAnchor": "lm-verwandlung"
     },
@@ -13300,7 +13300,7 @@
         "MWCAXXDI-83630FEA"
       ],
       "werkVoiceScore": 0.7977994677351004,
-      "corpusVoiceScore": 0.8405289285917865,
+      "corpusVoiceScore": 0.8398578628492905,
       "conceptVoiceScore": 0.6352195911059467,
       "conceptAnchor": "dazwischenintelligenz"
     },
@@ -13330,7 +13330,7 @@
         "MWCAZBQV-BB113C8B"
       ],
       "werkVoiceScore": 0.8727461413257682,
-      "corpusVoiceScore": 0.8350401493872677,
+      "corpusVoiceScore": 0.8363820879124,
       "conceptVoiceScore": 0.7334761496199106,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -13360,7 +13360,7 @@
         "MASTER-AC4BDF66"
       ],
       "werkVoiceScore": 0.8392824796413405,
-      "corpusVoiceScore": 0.8188946220620091,
+      "corpusVoiceScore": 0.8200972812244465,
       "conceptVoiceScore": 0.7339148419106227,
       "conceptAnchor": "andere"
     },
@@ -13390,7 +13390,7 @@
         "MX06FL0A-7ED152CF"
       ],
       "werkVoiceScore": 0.8554682641428228,
-      "corpusVoiceScore": 0.8146460604557937,
+      "corpusVoiceScore": 0.8116341098068274,
       "conceptVoiceScore": 0.7510695965832245,
       "conceptAnchor": "andere"
     },
@@ -13421,7 +13421,7 @@
         "MASTER-476E4F4D"
       ],
       "werkVoiceScore": 0.843631203778418,
-      "corpusVoiceScore": 0.8109890512108013,
+      "corpusVoiceScore": 0.8065197721637644,
       "conceptVoiceScore": 0.7986604168853625,
       "conceptAnchor": "echo-kammer"
     },
@@ -13458,7 +13458,7 @@
         "MPCV5LR8-9AD1527C"
       ],
       "werkVoiceScore": 0.8641111395788649,
-      "corpusVoiceScore": 0.8192503415206203,
+      "corpusVoiceScore": 0.8183396283499379,
       "conceptVoiceScore": 0.7769335230048589,
       "conceptAnchor": "lm-scheitern"
     },
@@ -13497,7 +13497,7 @@
         "MX06HBI1-8CC15174"
       ],
       "werkVoiceScore": 0.8589926251966022,
-      "corpusVoiceScore": 0.8007633355694513,
+      "corpusVoiceScore": 0.8018127915724026,
       "conceptVoiceScore": 0.7727843166407187,
       "conceptAnchor": "gelassenheit"
     },
@@ -13528,7 +13528,7 @@
         "MASTER-2C637ECA"
       ],
       "werkVoiceScore": 0.8532513817779174,
-      "corpusVoiceScore": 0.840569858251009,
+      "corpusVoiceScore": 0.8435187738216896,
       "conceptVoiceScore": 0.7891355886091279,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -13569,7 +13569,7 @@
         "MOJ7Q5HM-89F62E3F"
       ],
       "werkVoiceScore": 0.8757521144488698,
-      "corpusVoiceScore": 0.8340333351773168,
+      "corpusVoiceScore": 0.8320990850325303,
       "conceptVoiceScore": 0.752271065197924,
       "conceptAnchor": "zeit"
     },
@@ -13604,7 +13604,7 @@
         "MWCAXJFR-BBBF2760"
       ],
       "werkVoiceScore": 0.8596146579381427,
-      "corpusVoiceScore": 0.8583880566304771,
+      "corpusVoiceScore": 0.8576566397024747,
       "conceptVoiceScore": 0.787386232209558,
       "conceptAnchor": "transaufklaerung"
     },
@@ -13634,7 +13634,7 @@
         "MASTER-08AD1D33"
       ],
       "werkVoiceScore": 0.8269072001790965,
-      "corpusVoiceScore": 0.827425028359903,
+      "corpusVoiceScore": 0.8290466633644342,
       "conceptVoiceScore": 0.7300582111596526,
       "conceptAnchor": "lm-scheitern"
     },
@@ -13660,7 +13660,7 @@
         "MP756UV9-FF3838F7"
       ],
       "werkVoiceScore": 0.8414286306613725,
-      "corpusVoiceScore": 0.8690158002365717,
+      "corpusVoiceScore": 0.8746946866781338,
       "conceptVoiceScore": 0.7135103555143584,
       "conceptAnchor": "antwort"
     },
@@ -13690,7 +13690,7 @@
         "MOHV99XP-6917F19F"
       ],
       "werkVoiceScore": 0.7834671484228586,
-      "corpusVoiceScore": 0.8030106574206357,
+      "corpusVoiceScore": 0.811191607913202,
       "conceptVoiceScore": 0.6378780450982628,
       "conceptAnchor": "dazwischenintelligenz"
     },
@@ -13716,7 +13716,7 @@
         "MWCAQIIX-183F0908"
       ],
       "werkVoiceScore": 0.8364927075400187,
-      "corpusVoiceScore": 0.8675734303113608,
+      "corpusVoiceScore": 0.867926104003417,
       "conceptVoiceScore": 0.689159283359952,
       "conceptAnchor": "lm-verwandlung"
     },
@@ -13746,7 +13746,7 @@
         "MWHLU57W-140FB983"
       ],
       "werkVoiceScore": 0.8071999956888449,
-      "corpusVoiceScore": 0.8015327027132109,
+      "corpusVoiceScore": 0.8014130108616512,
       "conceptVoiceScore": 0.6758632154295354,
       "conceptAnchor": "gelassenheit"
     },
@@ -13776,7 +13776,7 @@
         "MASTER-70E7430C"
       ],
       "werkVoiceScore": 0.7787843735616607,
-      "corpusVoiceScore": 0.8484811107004963,
+      "corpusVoiceScore": 0.8501686633627358,
       "conceptVoiceScore": 0.6331084232308437,
       "conceptAnchor": "resonanzimperativ"
     },
@@ -13831,7 +13831,7 @@
         "MV9NOFH9-7634B79F"
       ],
       "werkVoiceScore": 0.8518257258854799,
-      "corpusVoiceScore": 0.7922082714678197,
+      "corpusVoiceScore": 0.7921294275952065,
       "conceptVoiceScore": 0.7440749641878136,
       "conceptAnchor": "unverfuegbarkeit"
     },
@@ -13862,7 +13862,7 @@
         "MOQ5EOBY-82AD9EEE"
       ],
       "werkVoiceScore": 0.8635780117684638,
-      "corpusVoiceScore": 0.8244750609517697,
+      "corpusVoiceScore": 0.8261152925170441,
       "conceptVoiceScore": 0.7900482000481954,
       "conceptAnchor": "erkenntnis"
     },
@@ -13896,7 +13896,7 @@
         "MASTER-08AD1D33"
       ],
       "werkVoiceScore": 0.8667051422048735,
-      "corpusVoiceScore": 0.825927959461639,
+      "corpusVoiceScore": 0.8334600219859605,
       "conceptVoiceScore": 0.802255108731645,
       "conceptAnchor": "lm-verwandlung"
     },
@@ -13928,7 +13928,7 @@
         "MASTER-2C637ECA"
       ],
       "werkVoiceScore": 0.8551722357286153,
-      "corpusVoiceScore": 0.8563621982167562,
+      "corpusVoiceScore": 0.8568311033640725,
       "conceptVoiceScore": 0.7718994898822812,
       "conceptAnchor": "antwort"
     },
@@ -13961,7 +13961,7 @@
         "MASTER-476E4F4D"
       ],
       "werkVoiceScore": 0.8749796720035431,
-      "corpusVoiceScore": 0.8233511682884774,
+      "corpusVoiceScore": 0.8213164774732251,
       "conceptVoiceScore": 0.761798399234871,
       "conceptAnchor": "antwort"
     },
@@ -13994,7 +13994,7 @@
         "MASTER-5C6E90AE"
       ],
       "werkVoiceScore": 0.8291521471883837,
-      "corpusVoiceScore": 0.7949795716035692,
+      "corpusVoiceScore": 0.7893048970965064,
       "conceptVoiceScore": 0.7132433962238153,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -14027,7 +14027,7 @@
         "MWP942QG-F15146A5"
       ],
       "werkVoiceScore": 0.8349969150607615,
-      "corpusVoiceScore": 0.7870875077723629,
+      "corpusVoiceScore": 0.7837901489959984,
       "conceptVoiceScore": 0.7709925381239404,
       "conceptAnchor": "echo-kammer"
     },
@@ -14063,7 +14063,7 @@
         "MASTER-99747E65"
       ],
       "werkVoiceScore": 0.8413946406878502,
-      "corpusVoiceScore": 0.8105497807753984,
+      "corpusVoiceScore": 0.8101866136102289,
       "conceptVoiceScore": 0.7491842932868108,
       "conceptAnchor": "echo-kammer"
     },
@@ -14096,7 +14096,7 @@
         "MPUSJLQF-F4BBBDD9"
       ],
       "werkVoiceScore": 0.7772813398809612,
-      "corpusVoiceScore": 0.7566562621279216,
+      "corpusVoiceScore": 0.7522593012912769,
       "conceptVoiceScore": 0.6816967920576144,
       "conceptAnchor": "lm-grenze"
     },
@@ -14133,7 +14133,7 @@
         "MWJ1DBD5-7CEE18D5"
       ],
       "werkVoiceScore": 0.8197040242770541,
-      "corpusVoiceScore": 0.8061123871183238,
+      "corpusVoiceScore": 0.8076014050417311,
       "conceptVoiceScore": 0.7087109012181969,
       "conceptAnchor": "antwort"
     },
@@ -14166,7 +14166,7 @@
         "MWP942PY-5EF7032A"
       ],
       "werkVoiceScore": 0.8148807294659041,
-      "corpusVoiceScore": 0.7661042896886379,
+      "corpusVoiceScore": 0.7649192535506807,
       "conceptVoiceScore": 0.6965972395775599,
       "conceptAnchor": "stimme"
     },
@@ -14238,7 +14238,7 @@
         "MPMSSG1X-8451DE38"
       ],
       "werkVoiceScore": 0.8861733809799374,
-      "corpusVoiceScore": 0.8540450760966177,
+      "corpusVoiceScore": 0.8531031107733869,
       "conceptVoiceScore": 0.7528083329729818,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -14278,7 +14278,7 @@
         "MTNB77VP-6A85F255"
       ],
       "werkVoiceScore": 0.848986349966048,
-      "corpusVoiceScore": 0.7952866521709104,
+      "corpusVoiceScore": 0.791078687076953,
       "conceptVoiceScore": 0.708960848367004,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -14338,7 +14338,7 @@
         "MASTER-2ED05C0A"
       ],
       "werkVoiceScore": 0.937120200706699,
-      "corpusVoiceScore": 0.9030195644176656,
+      "corpusVoiceScore": 0.9049336474341269,
       "conceptVoiceScore": 0.786010493835866,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -14410,7 +14410,7 @@
         "MWCBEOXU-0DAB7EAA"
       ],
       "werkVoiceScore": 0.8676766052925501,
-      "corpusVoiceScore": 0.836935016377595,
+      "corpusVoiceScore": 0.8360828416828199,
       "conceptVoiceScore": 0.7280525955095638,
       "conceptAnchor": "transformatives-drittes"
     },
@@ -14476,7 +14476,7 @@
         "MPK0H3SM-B25CFBB3"
       ],
       "werkVoiceScore": 0.8793652961677337,
-      "corpusVoiceScore": 0.8414945414359324,
+      "corpusVoiceScore": 0.8399016635197268,
       "conceptVoiceScore": 0.7330110427994261,
       "conceptAnchor": "dazwischenintelligenz"
     },
@@ -14508,7 +14508,7 @@
         "MX06I5D0-9E6FDB2F"
       ],
       "werkVoiceScore": 0.8390210892399839,
-      "corpusVoiceScore": 0.8255141377970074,
+      "corpusVoiceScore": 0.8265615674473769,
       "conceptVoiceScore": 0.7434114538778088,
       "conceptAnchor": "antwort"
     },
@@ -14537,7 +14537,7 @@
         "MQASO35V-115DA081"
       ],
       "werkVoiceScore": 0.8448568428343903,
-      "corpusVoiceScore": 0.8288737695394426,
+      "corpusVoiceScore": 0.8243477354001841,
       "conceptVoiceScore": 0.7768954475866636,
       "conceptAnchor": "antwort"
     },
@@ -14566,7 +14566,7 @@
         "MWZHKZA6-A56A24E4"
       ],
       "werkVoiceScore": 0.8453730878896792,
-      "corpusVoiceScore": 0.783642575978887,
+      "corpusVoiceScore": 0.7823239051480969,
       "conceptVoiceScore": 0.7290066322647174,
       "conceptAnchor": "stimme"
     },
@@ -14590,7 +14590,7 @@
         "MWP942Q1-AC6D25E4"
       ],
       "werkVoiceScore": 0.7876607745611399,
-      "corpusVoiceScore": 0.7612715095017243,
+      "corpusVoiceScore": 0.7578884461357305,
       "conceptVoiceScore": 0.6643088935455957,
       "conceptAnchor": "echo-kammer"
     },
@@ -14655,7 +14655,7 @@
         "MPMSSG1X-8451DE38"
       ],
       "werkVoiceScore": 0.8958935080889937,
-      "corpusVoiceScore": 0.8483530564940966,
+      "corpusVoiceScore": 0.8497390773414708,
       "conceptVoiceScore": 0.7503790563964273,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -14686,7 +14686,7 @@
         "MTDD82FW-BAE0F4B4"
       ],
       "werkVoiceScore": 0.8541654101971856,
-      "corpusVoiceScore": 0.845330712010152,
+      "corpusVoiceScore": 0.8459351381512634,
       "conceptVoiceScore": 0.7752357619667691,
       "conceptAnchor": "sein"
     },
@@ -14717,7 +14717,7 @@
         "MP0ZE9C8-A9D02716"
       ],
       "werkVoiceScore": 0.8551023997123066,
-      "corpusVoiceScore": 0.775073957882452,
+      "corpusVoiceScore": 0.7720901054909991,
       "conceptVoiceScore": 0.736808767293225,
       "conceptAnchor": "welt"
     },
@@ -14759,7 +14759,7 @@
         "MX7BXYH8-FC21DF44"
       ],
       "werkVoiceScore": 0.8444396170099429,
-      "corpusVoiceScore": 0.7885706716398165,
+      "corpusVoiceScore": 0.7824554395046344,
       "conceptVoiceScore": 0.7487799588628878,
       "conceptAnchor": "selbst"
     },
@@ -14801,7 +14801,7 @@
         "MOQIAGXM-397A1F22"
       ],
       "werkVoiceScore": 0.8803432058457304,
-      "corpusVoiceScore": 0.8280899950092956,
+      "corpusVoiceScore": 0.8280250266205372,
       "conceptVoiceScore": 0.8128933984761418,
       "conceptAnchor": "echo-kammer"
     },
@@ -14841,7 +14841,7 @@
         "MQ5XLW2D-D3E90BBC"
       ],
       "werkVoiceScore": 0.8329099055105361,
-      "corpusVoiceScore": 0.7773349879438743,
+      "corpusVoiceScore": 0.7747065820256407,
       "conceptVoiceScore": 0.7204786483203328,
       "conceptAnchor": "resonanz"
     },
@@ -14881,7 +14881,7 @@
         "MQ5XNFSV-CD34905C"
       ],
       "werkVoiceScore": 0.8348187297309274,
-      "corpusVoiceScore": 0.8118498033115799,
+      "corpusVoiceScore": 0.8092354770179987,
       "conceptVoiceScore": 0.7512990264976785,
       "conceptAnchor": "resonanzimperativ"
     },
@@ -14921,7 +14921,7 @@
         "MTNB93L6-1411E014"
       ],
       "werkVoiceScore": 0.8133069190512352,
-      "corpusVoiceScore": 0.7728878556863653,
+      "corpusVoiceScore": 0.7707267439577569,
       "conceptVoiceScore": 0.6872288077246025,
       "conceptAnchor": "resonanzimperativ"
     },
@@ -14960,7 +14960,7 @@
         "MV9NMWL2-5669B857"
       ],
       "werkVoiceScore": 0.8326093227385244,
-      "corpusVoiceScore": 0.7889376401419044,
+      "corpusVoiceScore": 0.784712143601733,
       "conceptVoiceScore": 0.6964245336552364,
       "conceptAnchor": "resonanzimperativ"
     },
@@ -15002,7 +15002,7 @@
         "MTNB5V7Q-3B5123E8"
       ],
       "werkVoiceScore": 0.8479420452197423,
-      "corpusVoiceScore": 0.7935192158703428,
+      "corpusVoiceScore": 0.7908130268217023,
       "conceptVoiceScore": 0.7010899726953829,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -15044,7 +15044,7 @@
         "MOU9KSV9-70260D9B"
       ],
       "werkVoiceScore": 0.9031043893689226,
-      "corpusVoiceScore": 0.8475219541422726,
+      "corpusVoiceScore": 0.8452576003280596,
       "conceptVoiceScore": 0.7341428908733891,
       "conceptAnchor": "sprache"
     },
@@ -15084,7 +15084,7 @@
         "MASTER-53BE22D7"
       ],
       "werkVoiceScore": 0.8855272473686072,
-      "corpusVoiceScore": 0.838819802630307,
+      "corpusVoiceScore": 0.8348584445443621,
       "conceptVoiceScore": 0.7547283408106329,
       "conceptAnchor": "sprache"
     },
@@ -15124,7 +15124,7 @@
         "MPMSSG1X-8451DE38"
       ],
       "werkVoiceScore": 0.8818369025006021,
-      "corpusVoiceScore": 0.8071298623399297,
+      "corpusVoiceScore": 0.8074295517931772,
       "conceptVoiceScore": 0.8066937843876791,
       "conceptAnchor": "moment"
     },
@@ -15184,7 +15184,7 @@
         "MPK0H3SM-B25CFBB3"
       ],
       "werkVoiceScore": 0.8916957212263702,
-      "corpusVoiceScore": 0.8446167984345149,
+      "corpusVoiceScore": 0.8433934079794102,
       "conceptVoiceScore": 0.7458436893347927,
       "conceptAnchor": "antwort"
     },
@@ -15232,7 +15232,7 @@
         "MXJ7SW7D-B274ECCD"
       ],
       "werkVoiceScore": 0.9082803407814091,
-      "corpusVoiceScore": 0.871571558860875,
+      "corpusVoiceScore": 0.8732090044184643,
       "conceptVoiceScore": 0.8569957939309659,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -15268,7 +15268,7 @@
         "MWHLUQV4-26DFD984"
       ],
       "werkVoiceScore": 0.8147007075535657,
-      "corpusVoiceScore": 0.7626446762123442,
+      "corpusVoiceScore": 0.7626115629615999,
       "conceptVoiceScore": 0.7870675845756617,
       "conceptAnchor": "andere"
     },
@@ -15299,7 +15299,7 @@
         "MX967I71-57685838"
       ],
       "werkVoiceScore": 0.8510078228220613,
-      "corpusVoiceScore": 0.7917642409016804,
+      "corpusVoiceScore": 0.7926197775739547,
       "conceptVoiceScore": 0.6867397657838895,
       "conceptAnchor": "antwort"
     },
@@ -15332,7 +15332,7 @@
         "MOQ5A1GS-413BDE6F"
       ],
       "werkVoiceScore": 0.8855754148082178,
-      "corpusVoiceScore": 0.8438850137321094,
+      "corpusVoiceScore": 0.8392053029682215,
       "conceptVoiceScore": 0.7537333348892582,
       "conceptAnchor": "sein"
     },
@@ -15364,7 +15364,7 @@
         "MOQ5A1GS-413BDE6F"
       ],
       "werkVoiceScore": 0.8916357805720272,
-      "corpusVoiceScore": 0.8541398629052264,
+      "corpusVoiceScore": 0.847100472813231,
       "conceptVoiceScore": 0.7474760685569328,
       "conceptAnchor": "sein"
     },
@@ -15392,7 +15392,7 @@
         "MPUU1101-EDF34032"
       ],
       "werkVoiceScore": 0.8194479796232779,
-      "corpusVoiceScore": 0.7600257837447822,
+      "corpusVoiceScore": 0.7647254106503646,
       "conceptVoiceScore": 0.6999619972735244,
       "conceptAnchor": "erkenntnis"
     },
@@ -15420,7 +15420,7 @@
         "MPUSPBKZ-D7CCA690"
       ],
       "werkVoiceScore": 0.8112942445418994,
-      "corpusVoiceScore": 0.7487222507910494,
+      "corpusVoiceScore": 0.7477025002168081,
       "conceptVoiceScore": 0.7164550665662519,
       "conceptAnchor": "lm-scheitern"
     },
@@ -15459,7 +15459,7 @@
         "MPARZ5F0-A9FD6F70"
       ],
       "werkVoiceScore": 0.8925712614011103,
-      "corpusVoiceScore": 0.8484600367911596,
+      "corpusVoiceScore": 0.8445550374595865,
       "conceptVoiceScore": 0.7754270766819767,
       "conceptAnchor": "erkenntnis"
     },
@@ -15498,7 +15498,7 @@
         "MASTER-AC8C7EC2"
       ],
       "werkVoiceScore": 0.8948130791436596,
-      "corpusVoiceScore": 0.8357648925097121,
+      "corpusVoiceScore": 0.837617256530293,
       "conceptVoiceScore": 0.7900611408875902,
       "conceptAnchor": "unverfuegbarkeit"
     },
@@ -15534,7 +15534,7 @@
         "MWCAXJFR-BBBF2760"
       ],
       "werkVoiceScore": 0.8877341714112496,
-      "corpusVoiceScore": 0.8505214733635602,
+      "corpusVoiceScore": 0.84683837266234,
       "conceptVoiceScore": 0.7888181351501703,
       "conceptAnchor": "lm-spiegel"
     },
@@ -15590,7 +15590,7 @@
         "MTL33KWJ-642DD246"
       ],
       "werkVoiceScore": 0.8542573786963481,
-      "corpusVoiceScore": 0.7908544537879593,
+      "corpusVoiceScore": 0.790489494952047,
       "conceptVoiceScore": 0.77684997840696,
       "conceptAnchor": "unverfuegbarkeit"
     },
@@ -15622,7 +15622,7 @@
         "MP74X3EJ-72CDDB9F"
       ],
       "werkVoiceScore": 0.894583441458892,
-      "corpusVoiceScore": 0.8466119301748601,
+      "corpusVoiceScore": 0.8497558014204037,
       "conceptVoiceScore": 0.8342904988971281,
       "conceptAnchor": "resonanz"
     },
@@ -15662,7 +15662,7 @@
         "MOPFJTND-AAE76B2B"
       ],
       "werkVoiceScore": 0.9107629390551919,
-      "corpusVoiceScore": 0.8827322801798821,
+      "corpusVoiceScore": 0.886709954729398,
       "conceptVoiceScore": 0.8494194636825602,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -15695,7 +15695,7 @@
         "MASTER-456B1D6E"
       ],
       "werkVoiceScore": 0.8600956658810787,
-      "corpusVoiceScore": 0.7970785850186514,
+      "corpusVoiceScore": 0.8021960953490038,
       "conceptVoiceScore": 0.7477795356758488,
       "conceptAnchor": "antwort"
     },
@@ -15726,7 +15726,7 @@
         "MQ68LVS7-240568F5"
       ],
       "werkVoiceScore": 0.8540425364260583,
-      "corpusVoiceScore": 0.8054556032317667,
+      "corpusVoiceScore": 0.805721629403116,
       "conceptVoiceScore": 0.7965772472520537,
       "conceptAnchor": "schweigen"
     },
@@ -15766,7 +15766,7 @@
         "MX7BSPJZ-3DB7DBBE"
       ],
       "werkVoiceScore": 0.8600109593557457,
-      "corpusVoiceScore": 0.8035640902837926,
+      "corpusVoiceScore": 0.7983288148486521,
       "conceptVoiceScore": 0.7599646132779463,
       "conceptAnchor": "antwort"
     },
@@ -15808,7 +15808,7 @@
         "MWJ1FKY5-9E97D903"
       ],
       "werkVoiceScore": 0.8366842463326555,
-      "corpusVoiceScore": 0.7744239774799988,
+      "corpusVoiceScore": 0.7767566815324091,
       "conceptVoiceScore": 0.7157233122767434,
       "conceptAnchor": "sein"
     },
@@ -15850,7 +15850,7 @@
         "MWCBCP5M-8C02E420"
       ],
       "werkVoiceScore": 0.839691178396106,
-      "corpusVoiceScore": 0.771812410109481,
+      "corpusVoiceScore": 0.7740078171502126,
       "conceptVoiceScore": 0.7031221814704967,
       "conceptAnchor": "sein"
     },
@@ -15888,7 +15888,7 @@
         "MASTER-5476DCEA"
       ],
       "werkVoiceScore": 0.8457383187767413,
-      "corpusVoiceScore": 0.779398219130687,
+      "corpusVoiceScore": 0.7762018628487871,
       "conceptVoiceScore": 0.6985300622148882,
       "conceptAnchor": "werden"
     },
@@ -15926,7 +15926,7 @@
         "MON602G2-9C9A59E5"
       ],
       "werkVoiceScore": 0.8189240179582976,
-      "corpusVoiceScore": 0.7699651848980394,
+      "corpusVoiceScore": 0.7675118885672875,
       "conceptVoiceScore": 0.7050195435609288,
       "conceptAnchor": "wesen"
     },
@@ -15964,7 +15964,7 @@
         "MQ5XJ3VO-378AA1AB"
       ],
       "werkVoiceScore": 0.8420601295877854,
-      "corpusVoiceScore": 0.7911463112849222,
+      "corpusVoiceScore": 0.7836470973570875,
       "conceptVoiceScore": 0.7236493684738816,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -15999,7 +15999,7 @@
         "MQ5XK9H2-8A6837CC"
       ],
       "werkVoiceScore": 0.8395347063463188,
-      "corpusVoiceScore": 0.7797325867119826,
+      "corpusVoiceScore": 0.7796913818490102,
       "conceptVoiceScore": 0.7154593476596748,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -16034,7 +16034,7 @@
         "MOPHZPQ7-B63879B5"
       ],
       "werkVoiceScore": 0.8447077440682086,
-      "corpusVoiceScore": 0.778253530208889,
+      "corpusVoiceScore": 0.776614517323867,
       "conceptVoiceScore": 0.6914439176037359,
       "conceptAnchor": "wesen"
     },
@@ -16069,7 +16069,7 @@
         "MXEUDVBX-405DFCA5"
       ],
       "werkVoiceScore": 0.8062773275295476,
-      "corpusVoiceScore": 0.7318158893417867,
+      "corpusVoiceScore": 0.7304269215281924,
       "conceptVoiceScore": 0.6903374277235209,
       "conceptAnchor": "öffnung"
     },
@@ -16104,7 +16104,7 @@
         "MASTER-649038AE"
       ],
       "werkVoiceScore": 0.771222622939873,
-      "corpusVoiceScore": 0.699969794676874,
+      "corpusVoiceScore": 0.6937454397337194,
       "conceptVoiceScore": 0.6807549221677272,
       "conceptAnchor": "dialog"
     },
@@ -16139,7 +16139,7 @@
         "MASTER-2C637ECA"
       ],
       "werkVoiceScore": 0.815098856009288,
-      "corpusVoiceScore": 0.7595698745775823,
+      "corpusVoiceScore": 0.7584913703449465,
       "conceptVoiceScore": 0.6944710914315719,
       "conceptAnchor": "resonanzimperativ"
     },
@@ -16174,7 +16174,7 @@
         "MWP7OI4B-71BADB55"
       ],
       "werkVoiceScore": 0.8201109213982112,
-      "corpusVoiceScore": 0.7785131843566914,
+      "corpusVoiceScore": 0.7709044758894588,
       "conceptVoiceScore": 0.6849305741863487,
       "conceptAnchor": "antwort"
     },
@@ -16209,7 +16209,7 @@
         "MWJEY6W3-C4E77F94"
       ],
       "werkVoiceScore": 0.8309639654604654,
-      "corpusVoiceScore": 0.7822247121274889,
+      "corpusVoiceScore": 0.7819995837770131,
       "conceptVoiceScore": 0.7024814958383377,
       "conceptAnchor": "öffnung"
     },
@@ -16244,7 +16244,7 @@
         "MQ5WZZPN-8051E5FF"
       ],
       "werkVoiceScore": 0.8318350980043225,
-      "corpusVoiceScore": 0.7538900918584922,
+      "corpusVoiceScore": 0.7553044386099287,
       "conceptVoiceScore": 0.6914482561696691,
       "conceptAnchor": "werden"
     },
@@ -16279,7 +16279,7 @@
         "MXI1HT8Y-62E7EAF3"
       ],
       "werkVoiceScore": 0.7952988197015243,
-      "corpusVoiceScore": 0.7124066429768365,
+      "corpusVoiceScore": 0.7125436562909185,
       "conceptVoiceScore": 0.7442300980126331,
       "conceptAnchor": "freiheit"
     },
@@ -16314,7 +16314,7 @@
         "MASTER-08AD1D33"
       ],
       "werkVoiceScore": 0.8305579581485214,
-      "corpusVoiceScore": 0.7737009126142952,
+      "corpusVoiceScore": 0.773698205478464,
       "conceptVoiceScore": 0.7559911671563205,
       "conceptAnchor": "werden"
     },
@@ -16349,7 +16349,7 @@
         "MASTER-08AD1D33"
       ],
       "werkVoiceScore": 0.8239751835965137,
-      "corpusVoiceScore": 0.7615354846974832,
+      "corpusVoiceScore": 0.7587575293904754,
       "conceptVoiceScore": 0.7465783271417104,
       "conceptAnchor": "spannung"
     },
@@ -16387,7 +16387,7 @@
         "MTKI1YQW-CD0EEDF3"
       ],
       "werkVoiceScore": 0.8296868330721393,
-      "corpusVoiceScore": 0.7847145100457724,
+      "corpusVoiceScore": 0.7829944149892991,
       "conceptVoiceScore": 0.75647014862375,
       "conceptAnchor": "spannung"
     },
@@ -16427,7 +16427,7 @@
         "MPARZ5F0-A9FD6F70"
       ],
       "werkVoiceScore": 0.8343212727140129,
-      "corpusVoiceScore": 0.7943339349772838,
+      "corpusVoiceScore": 0.7937806132459941,
       "conceptVoiceScore": 0.7896788258136016,
       "conceptAnchor": "erkenntnis"
     },
@@ -16467,7 +16467,7 @@
         "MOIXN434-9D5CBFC0"
       ],
       "werkVoiceScore": 0.877180239789954,
-      "corpusVoiceScore": 0.8260262670301919,
+      "corpusVoiceScore": 0.8244958625672085,
       "conceptVoiceScore": 0.7846326633942189,
       "conceptAnchor": "erkenntnis"
     },
@@ -16508,7 +16508,7 @@
         "MWDQ2THL-B9BA920A"
       ],
       "werkVoiceScore": 0.8907295238230257,
-      "corpusVoiceScore": 0.8492641470205872,
+      "corpusVoiceScore": 0.8500206014628038,
       "conceptVoiceScore": 0.79470931254504,
       "conceptAnchor": "lm-verwandlung"
     },
@@ -16542,7 +16542,7 @@
         "MASTER-280F1380"
       ],
       "werkVoiceScore": 0.839362951551359,
-      "corpusVoiceScore": 0.8242350028447074,
+      "corpusVoiceScore": 0.8401979825843897,
       "conceptVoiceScore": 0.8794286702188606,
       "conceptAnchor": "entfremdung"
     },
@@ -16577,7 +16577,7 @@
         "MQ5KBJMQ-5C523141"
       ],
       "werkVoiceScore": 0.8551164519568631,
-      "corpusVoiceScore": 0.8410715414272475,
+      "corpusVoiceScore": 0.8455416034132074,
       "conceptVoiceScore": 0.8519859920418561,
       "conceptAnchor": "entfremdung"
     },
@@ -16611,7 +16611,7 @@
         "MOUBETTU-F31C5206"
       ],
       "werkVoiceScore": 0.8910677841321634,
-      "corpusVoiceScore": 0.8368965813880282,
+      "corpusVoiceScore": 0.8389463396309943,
       "conceptVoiceScore": 0.8380817374130851,
       "conceptAnchor": "resonanz"
     },
@@ -16644,7 +16644,7 @@
         "MWS6DN7U-8C8768E3"
       ],
       "werkVoiceScore": 0.8477676926753789,
-      "corpusVoiceScore": 0.787838464842294,
+      "corpusVoiceScore": 0.7862666032192525,
       "conceptVoiceScore": 0.8808246517849194,
       "conceptAnchor": "resonanz"
     },
@@ -16675,7 +16675,7 @@
         "MPURLTCS-5FDDD890"
       ],
       "werkVoiceScore": 0.8533860622992158,
-      "corpusVoiceScore": 0.8001168772810445,
+      "corpusVoiceScore": 0.7994108992683455,
       "conceptVoiceScore": 0.8149601702032278,
       "conceptAnchor": "resonanz"
     },
@@ -16703,7 +16703,7 @@
         "MPUSLPSI-07DACE56"
       ],
       "werkVoiceScore": 0.8102090990145898,
-      "corpusVoiceScore": 0.7953042130298721,
+      "corpusVoiceScore": 0.798509744342994,
       "conceptVoiceScore": 0.7248868994472616,
       "conceptAnchor": "wahrheit"
     },
@@ -16742,7 +16742,7 @@
         "MOQIGG2B-2F0C3F5D"
       ],
       "werkVoiceScore": 0.8697618409379672,
-      "corpusVoiceScore": 0.8056390501784358,
+      "corpusVoiceScore": 0.8080644428049393,
       "conceptVoiceScore": 0.7236329922811765,
       "conceptAnchor": "lm-grenze"
     },
@@ -16769,7 +16769,7 @@
         "MWG6HW56-B5802350"
       ],
       "werkVoiceScore": 0.8091554381381069,
-      "corpusVoiceScore": 0.7482797340049727,
+      "corpusVoiceScore": 0.748050581122841,
       "conceptVoiceScore": 0.7654003576332833,
       "conceptAnchor": "selbst"
     },
@@ -16800,7 +16800,7 @@
         "MWP80SJC-31660D4D"
       ],
       "werkVoiceScore": 0.7529215667411651,
-      "corpusVoiceScore": 0.7243215073509851,
+      "corpusVoiceScore": 0.7269725123297381,
       "conceptVoiceScore": 0.6357600105675699,
       "conceptAnchor": "antwort"
     },
@@ -16831,7 +16831,7 @@
         "MASTER-4EFD4AA4"
       ],
       "werkVoiceScore": 0.7623305561227155,
-      "corpusVoiceScore": 0.6959086975575606,
+      "corpusVoiceScore": 0.6923203623938348,
       "conceptVoiceScore": 0.6692532340016563,
       "conceptAnchor": "existenz"
     },
@@ -16908,7 +16908,7 @@
         "MWHLXY8O-BE8E6409"
       ],
       "werkVoiceScore": 0.885068317288934,
-      "corpusVoiceScore": 0.8316969712648757,
+      "corpusVoiceScore": 0.8317475144166966,
       "conceptVoiceScore": 0.7200979901743241,
       "conceptAnchor": "echo-kammer"
     },
@@ -16976,7 +16976,7 @@
         "MWCAUU1H-558EDB1E"
       ],
       "werkVoiceScore": 0.877414672938054,
-      "corpusVoiceScore": 0.8129448250644302,
+      "corpusVoiceScore": 0.8115919400293992,
       "conceptVoiceScore": 0.6833389872888335,
       "conceptAnchor": "freiheit"
     },
@@ -17001,7 +17001,7 @@
         "MASTER-556F1581"
       ],
       "werkVoiceScore": 0.8558864013166988,
-      "corpusVoiceScore": 0.8196628197321066,
+      "corpusVoiceScore": 0.8264589495226323,
       "conceptVoiceScore": 0.7570731231728168,
       "conceptAnchor": "gelassenheit"
     },
@@ -17029,7 +17029,7 @@
         "MOOU6X9D-4A49EE98"
       ],
       "werkVoiceScore": 0.8207377585265482,
-      "corpusVoiceScore": 0.744531358348851,
+      "corpusVoiceScore": 0.7428731787773089,
       "conceptVoiceScore": 0.7054783532737118,
       "conceptAnchor": "lm-begegnung"
     },
@@ -17057,7 +17057,7 @@
         "MPUTX4K2-55A3272E"
       ],
       "werkVoiceScore": 0.7961609694763173,
-      "corpusVoiceScore": 0.7608177786407245,
+      "corpusVoiceScore": 0.7661347908340375,
       "conceptVoiceScore": 0.6640561828011459,
       "conceptAnchor": "dazwischenintelligenz"
     },
@@ -17085,7 +17085,7 @@
         "MTDCKR2Q-05DCEB69"
       ],
       "werkVoiceScore": 0.8084118709335173,
-      "corpusVoiceScore": 0.749808021511361,
+      "corpusVoiceScore": 0.7496934908990023,
       "conceptVoiceScore": 0.6908640601055785,
       "conceptAnchor": "wahrheit"
     },
@@ -17113,7 +17113,7 @@
         "MPUTT58G-25E5A1AC"
       ],
       "werkVoiceScore": 0.8262408579856306,
-      "corpusVoiceScore": 0.7701967567980407,
+      "corpusVoiceScore": 0.7628823749035313,
       "conceptVoiceScore": 0.6874514983683142,
       "conceptAnchor": "dazwischenintelligenz"
     },
@@ -17141,7 +17141,7 @@
         "MPUU1101-EDF34032"
       ],
       "werkVoiceScore": 0.7996907045238351,
-      "corpusVoiceScore": 0.7512798652758467,
+      "corpusVoiceScore": 0.7537219146511558,
       "conceptVoiceScore": 0.6543553394379242,
       "conceptAnchor": "dazwischenintelligenz"
     },
@@ -17169,7 +17169,7 @@
         "MPUSPBKZ-D7CCA690"
       ],
       "werkVoiceScore": 0.7944188646253403,
-      "corpusVoiceScore": 0.7393577498204229,
+      "corpusVoiceScore": 0.7411651349424639,
       "conceptVoiceScore": 0.6821802919865275,
       "conceptAnchor": "lm-scheitern"
     },
@@ -17197,7 +17197,7 @@
         "MPUTMB0F-76443E92"
       ],
       "werkVoiceScore": 0.7892374324079351,
-      "corpusVoiceScore": 0.7631465077988911,
+      "corpusVoiceScore": 0.7645231077589542,
       "conceptVoiceScore": 0.6696700004402901,
       "conceptAnchor": "transaufklaerung"
     },
@@ -17225,7 +17225,7 @@
         "MPUU5523-0E325028"
       ],
       "werkVoiceScore": 0.7891141618043296,
-      "corpusVoiceScore": 0.732628488890907,
+      "corpusVoiceScore": 0.7358803856273387,
       "conceptVoiceScore": 0.6726174856498658,
       "conceptAnchor": "erkenntnis"
     },
@@ -17256,7 +17256,7 @@
         "MPUU3ASH-7093F1A3"
       ],
       "werkVoiceScore": 0.8137793426917391,
-      "corpusVoiceScore": 0.7580508155321248,
+      "corpusVoiceScore": 0.7560681015548604,
       "conceptVoiceScore": 0.6678225368456261,
       "conceptAnchor": "dazwischenintelligenz"
     },
@@ -17287,7 +17287,7 @@
         "MTDCKR2Q-05DCEB69"
       ],
       "werkVoiceScore": 0.804194514801134,
-      "corpusVoiceScore": 0.7615713707176791,
+      "corpusVoiceScore": 0.7586130433917282,
       "conceptVoiceScore": 0.6680541690389539,
       "conceptAnchor": "dazwischenintelligenz"
     },
@@ -17315,7 +17315,7 @@
         "MPMU7YZH-2C9CBFE8"
       ],
       "werkVoiceScore": 0.7982683405442123,
-      "corpusVoiceScore": 0.732946789146644,
+      "corpusVoiceScore": 0.7558019158317203,
       "conceptVoiceScore": 0.7372351486102898,
       "conceptAnchor": "lm-scheitern"
     },
@@ -17343,7 +17343,7 @@
         "MPUT47UR-103C16A3"
       ],
       "werkVoiceScore": 0.8320479200083781,
-      "corpusVoiceScore": 0.7873068627867666,
+      "corpusVoiceScore": 0.7847009023460836,
       "conceptVoiceScore": 0.7076649402037638,
       "conceptAnchor": "antwort"
     },
@@ -17371,7 +17371,7 @@
         "MPUS94IT-9CEEC40A"
       ],
       "werkVoiceScore": 0.774985489158447,
-      "corpusVoiceScore": 0.7635530189501053,
+      "corpusVoiceScore": 0.7627439555489035,
       "conceptVoiceScore": 0.6497264943866083,
       "conceptAnchor": "freiheit"
     },
@@ -17399,7 +17399,7 @@
         "MPUSR6XO-4FE2D10B"
       ],
       "werkVoiceScore": 0.7810266261704648,
-      "corpusVoiceScore": 0.739949297287778,
+      "corpusVoiceScore": 0.7365766927666665,
       "conceptVoiceScore": 0.6450358407355502,
       "conceptAnchor": "dazwischenintelligenz"
     },
@@ -17427,7 +17427,7 @@
         "MPUTFPG6-02308248"
       ],
       "werkVoiceScore": 0.7999436364849861,
-      "corpusVoiceScore": 0.7359515705732836,
+      "corpusVoiceScore": 0.7327093885538574,
       "conceptVoiceScore": 0.6610565444263734,
       "conceptAnchor": "dazwischenintelligenz"
     },
@@ -17455,7 +17455,7 @@
         "MPUTC3HP-C68436E5"
       ],
       "werkVoiceScore": 0.7875278792925393,
-      "corpusVoiceScore": 0.7187449983975599,
+      "corpusVoiceScore": 0.7151349619324198,
       "conceptVoiceScore": 0.6543303599977588,
       "conceptAnchor": "lm-begegnung"
     },
@@ -17483,7 +17483,7 @@
         "MPUTKZI1-F10F9444"
       ],
       "werkVoiceScore": 0.8205627970345286,
-      "corpusVoiceScore": 0.7776528026052563,
+      "corpusVoiceScore": 0.7775605521451717,
       "conceptVoiceScore": 0.6850363996153694,
       "conceptAnchor": "resonanzimperativ"
     },
@@ -17511,7 +17511,7 @@
         "MPUT47UR-103C16A3"
       ],
       "werkVoiceScore": 0.7690705828142402,
-      "corpusVoiceScore": 0.7322710451160508,
+      "corpusVoiceScore": 0.7305689793710677,
       "conceptVoiceScore": 0.6802349029834819,
       "conceptAnchor": "freiheit"
     },
@@ -17542,7 +17542,7 @@
         "MWP7PN8N-3498F800"
       ],
       "werkVoiceScore": 0.8272632971337166,
-      "corpusVoiceScore": 0.7746821910090878,
+      "corpusVoiceScore": 0.774270713919278,
       "conceptVoiceScore": 0.7274792799960699,
       "conceptAnchor": "lm-grenze"
     },
@@ -17569,7 +17569,7 @@
         "MPJEBNX3-042F2A69"
       ],
       "werkVoiceScore": 0.8609793480794327,
-      "corpusVoiceScore": 0.8246554647779413,
+      "corpusVoiceScore": 0.8154500327244191,
       "conceptVoiceScore": 0.7380259845565063,
       "conceptAnchor": "dazwischenintelligenz"
     },
@@ -17597,7 +17597,7 @@
         "MPUTFPG6-02308248"
       ],
       "werkVoiceScore": 0.7976650084453893,
-      "corpusVoiceScore": 0.7296732236590087,
+      "corpusVoiceScore": 0.7285871363956,
       "conceptVoiceScore": 0.6387510067500007,
       "conceptAnchor": "lm-begegnung"
     },
@@ -17625,7 +17625,7 @@
         "MPUT10KT-E7C5E32F"
       ],
       "werkVoiceScore": 0.7628484780173518,
-      "corpusVoiceScore": 0.7067806449903187,
+      "corpusVoiceScore": 0.7046439542860184,
       "conceptVoiceScore": 0.6385458767002874,
       "conceptAnchor": "dialog"
     },
@@ -17653,7 +17653,7 @@
         "MWJ1CFX6-DB36677A"
       ],
       "werkVoiceScore": 0.8105793867752304,
-      "corpusVoiceScore": 0.7547972106478343,
+      "corpusVoiceScore": 0.756160463584659,
       "conceptVoiceScore": 0.6640872101055871,
       "conceptAnchor": "lm-scheitern"
     },
@@ -17681,7 +17681,7 @@
         "MPUTAYGM-514978C5"
       ],
       "werkVoiceScore": 0.8134693705338433,
-      "corpusVoiceScore": 0.7514726130969173,
+      "corpusVoiceScore": 0.7497614789452645,
       "conceptVoiceScore": 0.6658960292123906,
       "conceptAnchor": "transaufklaerung"
     },
@@ -17709,7 +17709,7 @@
         "MPUSR6XO-4FE2D10B"
       ],
       "werkVoiceScore": 0.7587027955237695,
-      "corpusVoiceScore": 0.7123747295856998,
+      "corpusVoiceScore": 0.708597702187244,
       "conceptVoiceScore": 0.6337071846782794,
       "conceptAnchor": "dazwischenintelligenz"
     },
@@ -17737,7 +17737,7 @@
         "MPUSLPSI-07DACE56"
       ],
       "werkVoiceScore": 0.7848782376349244,
-      "corpusVoiceScore": 0.7282792786262369,
+      "corpusVoiceScore": 0.7229166956332286,
       "conceptVoiceScore": 0.6393087969113483,
       "conceptAnchor": "dazwischenintelligenz"
     },
@@ -17765,7 +17765,7 @@
         "MWP7PN8N-3498F800"
       ],
       "werkVoiceScore": 0.7756883679044897,
-      "corpusVoiceScore": 0.7172151697142788,
+      "corpusVoiceScore": 0.7174787628006153,
       "conceptVoiceScore": 0.6415581161840134,
       "conceptAnchor": "transaufklaerung"
     },
@@ -17793,7 +17793,7 @@
         "MTDDMUMA-CCA9033A"
       ],
       "werkVoiceScore": 0.8046797172987441,
-      "corpusVoiceScore": 0.7452267766969792,
+      "corpusVoiceScore": 0.7466062708374447,
       "conceptVoiceScore": 0.6612935573823802,
       "conceptAnchor": "echo"
     },
@@ -17821,7 +17821,7 @@
         "MPUST44L-BB7FEA00"
       ],
       "werkVoiceScore": 0.7799705766739679,
-      "corpusVoiceScore": 0.7928080243544705,
+      "corpusVoiceScore": 0.7933997739195061,
       "conceptVoiceScore": 0.6383999300451885,
       "conceptAnchor": "dazwischenintelligenz"
     },
@@ -17849,7 +17849,7 @@
         "MPUTX4K2-55A3272E"
       ],
       "werkVoiceScore": 0.7963696251954476,
-      "corpusVoiceScore": 0.7608327769689643,
+      "corpusVoiceScore": 0.7611839831079736,
       "conceptVoiceScore": 0.6441356272828239,
       "conceptAnchor": "dialog"
     },
@@ -17910,7 +17910,7 @@
         "MOOMPCI0-262176C2"
       ],
       "werkVoiceScore": 0.8935110005046274,
-      "corpusVoiceScore": 0.8248334036948817,
+      "corpusVoiceScore": 0.8254390047845311,
       "conceptVoiceScore": 0.7492808673368815,
       "conceptAnchor": "unverfuegbarkeit"
     },
@@ -17939,7 +17939,7 @@
         "MP756UV9-FF3838F7"
       ],
       "werkVoiceScore": 0.8766921774978076,
-      "corpusVoiceScore": 0.8451615284264681,
+      "corpusVoiceScore": 0.8470413637086968,
       "conceptVoiceScore": 0.7828765942783641,
       "conceptAnchor": "resonanz"
     },
@@ -18010,7 +18010,7 @@
         "MWP84DL5-F07ACB7E"
       ],
       "werkVoiceScore": 0.8943750027530978,
-      "corpusVoiceScore": 0.8442772496974191,
+      "corpusVoiceScore": 0.8433758773220955,
       "conceptVoiceScore": 0.7253281988158194,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -18076,7 +18076,7 @@
         "MWP84DL5-F07ACB7E"
       ],
       "werkVoiceScore": 0.8745937915585872,
-      "corpusVoiceScore": 0.819550890045381,
+      "corpusVoiceScore": 0.8211710523316724,
       "conceptVoiceScore": 0.709861217487282,
       "conceptAnchor": "lm-verwandlung"
     },
@@ -18136,7 +18136,7 @@
         "MWCATA4K-58BFC31C"
       ],
       "werkVoiceScore": 0.8766679242824921,
-      "corpusVoiceScore": 0.8187774203964588,
+      "corpusVoiceScore": 0.8178822796171062,
       "conceptVoiceScore": 0.7071491972147488,
       "conceptAnchor": "lm-verwandlung"
     },
@@ -18172,7 +18172,7 @@
         "MPJUHM1L-0BA3DF6E"
       ],
       "werkVoiceScore": 0.8918875401787424,
-      "corpusVoiceScore": 0.8434238719281085,
+      "corpusVoiceScore": 0.84187203193269,
       "conceptVoiceScore": 0.7602318952642484,
       "conceptAnchor": "sein"
     },
@@ -18200,7 +18200,7 @@
         "MX2HY7YU-1FCDA804"
       ],
       "werkVoiceScore": 0.8807221992025395,
-      "corpusVoiceScore": 0.8549771724273816,
+      "corpusVoiceScore": 0.8555767251273858,
       "conceptVoiceScore": 0.7764624784294709,
       "conceptAnchor": "gelassenheit"
     },
@@ -18228,7 +18228,7 @@
         "MOQIHEM5-82D69E4F"
       ],
       "werkVoiceScore": 0.851012794448214,
-      "corpusVoiceScore": 0.8272634457179648,
+      "corpusVoiceScore": 0.828114351539844,
       "conceptVoiceScore": 0.8278965415605979,
       "conceptAnchor": "gelassenheit"
     },
@@ -18256,7 +18256,7 @@
         "MASTER-BC195439"
       ],
       "werkVoiceScore": 0.8831240642550476,
-      "corpusVoiceScore": 0.8810682340286247,
+      "corpusVoiceScore": 0.8812991007396863,
       "conceptVoiceScore": 0.7556164253338176,
       "conceptAnchor": "antwort"
     },
@@ -18285,7 +18285,7 @@
         "MWCB73AG-666D352F"
       ],
       "werkVoiceScore": 0.7700643055808498,
-      "corpusVoiceScore": 0.7687173349569797,
+      "corpusVoiceScore": 0.7678330963327626,
       "conceptVoiceScore": 0.6983534796566558,
       "conceptAnchor": "echo"
     },
@@ -18314,7 +18314,7 @@
         "MWXU5CEB-AC672D3F"
       ],
       "werkVoiceScore": 0.8062291502816958,
-      "corpusVoiceScore": 0.8063800967911912,
+      "corpusVoiceScore": 0.8067410083959415,
       "conceptVoiceScore": 0.6758318445230767,
       "conceptAnchor": "schweigen"
     },
@@ -18347,7 +18347,7 @@
         "MPAGOCGB-FB54D923"
       ],
       "werkVoiceScore": 0.9091151944939275,
-      "corpusVoiceScore": 0.8555448542707926,
+      "corpusVoiceScore": 0.8533681285592208,
       "conceptVoiceScore": 0.799630604620798,
       "conceptAnchor": "resonanzimperativ"
     },
@@ -18376,7 +18376,7 @@
         "MASTER-4EFD4AA4"
       ],
       "werkVoiceScore": 0.8688826158874923,
-      "corpusVoiceScore": 0.816265535663423,
+      "corpusVoiceScore": 0.8132188838494477,
       "conceptVoiceScore": 0.7327470706296478,
       "conceptAnchor": "lm-verwandlung"
     },
@@ -18411,7 +18411,7 @@
         "MASTER-08AD1D33"
       ],
       "werkVoiceScore": 0.8690192833248894,
-      "corpusVoiceScore": 0.8030136531468325,
+      "corpusVoiceScore": 0.7996511619688867,
       "conceptVoiceScore": 0.7407635547306723,
       "conceptAnchor": "lm-scheitern"
     },
@@ -18444,7 +18444,7 @@
         "MASTER-08AD1D33"
       ],
       "werkVoiceScore": 0.8690192833248894,
-      "corpusVoiceScore": 0.8030136531468325,
+      "corpusVoiceScore": 0.7996511619688867,
       "conceptVoiceScore": 0.7407635547306723,
       "conceptAnchor": "lm-scheitern"
     },
@@ -18475,7 +18475,7 @@
         "MASTER-08AD1D33"
       ],
       "werkVoiceScore": 0.892249881181364,
-      "corpusVoiceScore": 0.8274760938180875,
+      "corpusVoiceScore": 0.8242589945611438,
       "conceptVoiceScore": 0.7439159376801433,
       "conceptAnchor": "lm-verwandlung"
     },
@@ -18504,7 +18504,7 @@
         "MASTER-08AD1D33"
       ],
       "werkVoiceScore": 0.892249881181364,
-      "corpusVoiceScore": 0.8274760938180875,
+      "corpusVoiceScore": 0.8242589945611438,
       "conceptVoiceScore": 0.7439159376801433,
       "conceptAnchor": "lm-verwandlung"
     },
@@ -18549,7 +18549,7 @@
         "MPEV1D2J-55138734"
       ],
       "werkVoiceScore": 0.9044869808806292,
-      "corpusVoiceScore": 0.866322002910527,
+      "corpusVoiceScore": 0.8699531055904676,
       "conceptVoiceScore": 0.782730234726344,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -18591,7 +18591,7 @@
         "MX2ZLQ4E-115D33F5"
       ],
       "werkVoiceScore": 0.8814199262856867,
-      "corpusVoiceScore": 0.819889867493325,
+      "corpusVoiceScore": 0.8218616642507048,
       "conceptVoiceScore": 0.7960499522900026,
       "conceptAnchor": "raumfaltung"
     },
@@ -18628,7 +18628,7 @@
         "MP0X62X5-535AF7A8"
       ],
       "werkVoiceScore": 0.8906759031782515,
-      "corpusVoiceScore": 0.8226480748472929,
+      "corpusVoiceScore": 0.8194194440812985,
       "conceptVoiceScore": 0.8123043756466576,
       "conceptAnchor": "selbst"
     },
@@ -18657,7 +18657,7 @@
         "MQ5XNFSV-CD34905C"
       ],
       "werkVoiceScore": 0.8697305707742878,
-      "corpusVoiceScore": 0.8125862291583752,
+      "corpusVoiceScore": 0.8091638636421659,
       "conceptVoiceScore": 0.7482252503641728,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -18685,7 +18685,7 @@
         "MOOU3TYC-FE290C2B"
       ],
       "werkVoiceScore": 0.80406727773793,
-      "corpusVoiceScore": 0.7423857841641152,
+      "corpusVoiceScore": 0.7436288240975605,
       "conceptVoiceScore": 0.6892822181482081,
       "conceptAnchor": "lm-spiegel"
     },
@@ -18713,7 +18713,7 @@
         "MTDDMUMA-CCA9033A"
       ],
       "werkVoiceScore": 0.8128885086494971,
-      "corpusVoiceScore": 0.751611287165579,
+      "corpusVoiceScore": 0.7540045801671548,
       "conceptVoiceScore": 0.660538307533382,
       "conceptAnchor": "lm-begegnung"
     },
@@ -18741,7 +18741,7 @@
         "MPMM90CV-98ADD627"
       ],
       "werkVoiceScore": 0.782240490813064,
-      "corpusVoiceScore": 0.7923255742600792,
+      "corpusVoiceScore": 0.7915632565760279,
       "conceptVoiceScore": 0.6418231478941848,
       "conceptAnchor": "raumfaltung"
     },
@@ -18769,7 +18769,7 @@
         "MWP7PN8N-3498F800"
       ],
       "werkVoiceScore": 0.7680726420969252,
-      "corpusVoiceScore": 0.7607751189190772,
+      "corpusVoiceScore": 0.7760073685932671,
       "conceptVoiceScore": 0.702309375969595,
       "conceptAnchor": "moment"
     },
@@ -18797,7 +18797,7 @@
         "MOHV99XP-6917F19F"
       ],
       "werkVoiceScore": 0.7968955059940043,
-      "corpusVoiceScore": 0.7455394725823973,
+      "corpusVoiceScore": 0.7470511253961191,
       "conceptVoiceScore": 0.6813051542700502,
       "conceptAnchor": "selbst"
     },
@@ -18822,7 +18822,7 @@
         "MPMJC8TR-592D4EF0"
       ],
       "werkVoiceScore": 0.869347125694285,
-      "corpusVoiceScore": 0.8458003440972992,
+      "corpusVoiceScore": 0.8453398141529499,
       "conceptVoiceScore": 0.7751026935226573,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -18860,7 +18860,7 @@
         "MTNB6SUG-2922AE66"
       ],
       "werkVoiceScore": 0.8755315848866942,
-      "corpusVoiceScore": 0.8140817016591323,
+      "corpusVoiceScore": 0.8089086265917257,
       "conceptVoiceScore": 0.7988350430671799,
       "conceptAnchor": "sprache"
     },
@@ -18892,7 +18892,7 @@
         "MTNB6SUG-2922AE66"
       ],
       "werkVoiceScore": 0.8755315848866942,
-      "corpusVoiceScore": 0.8140817016591323,
+      "corpusVoiceScore": 0.8089086265917257,
       "conceptVoiceScore": 0.7988350430671799,
       "conceptAnchor": "sprache"
     },
@@ -18935,7 +18935,7 @@
         "MTDD82FW-BAE0F4B4"
       ],
       "werkVoiceScore": 0.8982515732513864,
-      "corpusVoiceScore": 0.8420099230515455,
+      "corpusVoiceScore": 0.8419173318987159,
       "conceptVoiceScore": 0.7533689088060548,
       "conceptAnchor": "wahrheit"
     },
@@ -18967,7 +18967,7 @@
         "MOHLZBVK-2FBBAD2F"
       ],
       "werkVoiceScore": 0.8744678814600476,
-      "corpusVoiceScore": 0.8230763213546941,
+      "corpusVoiceScore": 0.8198290931333123,
       "conceptVoiceScore": 0.8254154749187752,
       "conceptAnchor": "zeit"
     },
@@ -19026,7 +19026,7 @@
         "MXJ7U3OD-BA54D117"
       ],
       "werkVoiceScore": 0.8908827335189983,
-      "corpusVoiceScore": 0.8261719577114349,
+      "corpusVoiceScore": 0.8267498158851873,
       "conceptVoiceScore": 0.7532944234712404,
       "conceptAnchor": "lm-verwandlung"
     },
@@ -19067,7 +19067,7 @@
         "MOHAUYTH-CD1E3227"
       ],
       "werkVoiceScore": 0.8913157172411553,
-      "corpusVoiceScore": 0.8420461864169214,
+      "corpusVoiceScore": 0.8469899325526836,
       "conceptVoiceScore": 0.7558037775963005,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -19108,7 +19108,7 @@
         "MOOK20R3-62E609BA"
       ],
       "werkVoiceScore": 0.8978314039933648,
-      "corpusVoiceScore": 0.8628914740358753,
+      "corpusVoiceScore": 0.8614336031920448,
       "conceptVoiceScore": 0.7784946213090138,
       "conceptAnchor": "dazwischenintelligenz"
     },
@@ -19146,7 +19146,7 @@
         "MP2LIW43-E8ADC59E"
       ],
       "werkVoiceScore": 0.8986934645680104,
-      "corpusVoiceScore": 0.852551168478792,
+      "corpusVoiceScore": 0.8498889451965486,
       "conceptVoiceScore": 0.7764902369995651,
       "conceptAnchor": "dazwischenintelligenz"
     },
@@ -19179,7 +19179,7 @@
         "MOJ7Q5HM-89F62E3F"
       ],
       "werkVoiceScore": 0.8702181687680193,
-      "corpusVoiceScore": 0.8197109655556623,
+      "corpusVoiceScore": 0.8196225825896579,
       "conceptVoiceScore": 0.7848917756902267,
       "conceptAnchor": "lm-grenze"
     },
@@ -19219,7 +19219,7 @@
         "MWHLUQV4-26DFD984"
       ],
       "werkVoiceScore": 0.8859674314898397,
-      "corpusVoiceScore": 0.8476835642604702,
+      "corpusVoiceScore": 0.8505177200487929,
       "conceptVoiceScore": 0.8000220399358956,
       "conceptAnchor": "echo-kammer"
     },
@@ -19293,7 +19293,7 @@
         "MWCBEOXU-0DAB7EAA"
       ],
       "werkVoiceScore": 0.8723488188965228,
-      "corpusVoiceScore": 0.8292360290984353,
+      "corpusVoiceScore": 0.827445214034747,
       "conceptVoiceScore": 0.7285782022538764,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -19357,7 +19357,7 @@
         "MX7BUSGU-B5300F89"
       ],
       "werkVoiceScore": 0.8846161123297116,
-      "corpusVoiceScore": 0.8390289187540348,
+      "corpusVoiceScore": 0.8406061532789779,
       "conceptVoiceScore": 0.7346304166011928,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -19394,7 +19394,7 @@
         "MOQ7HGW3-608EA4FA"
       ],
       "werkVoiceScore": 0.8658199861391617,
-      "corpusVoiceScore": 0.8183351110654212,
+      "corpusVoiceScore": 0.815309127677342,
       "conceptVoiceScore": 0.7527432815571503,
       "conceptAnchor": "sein"
     },
@@ -19437,7 +19437,7 @@
         "MOHLZBVK-2FBBAD2F"
       ],
       "werkVoiceScore": 0.8765358603582959,
-      "corpusVoiceScore": 0.8356616327627125,
+      "corpusVoiceScore": 0.8398317276578806,
       "conceptVoiceScore": 0.7629754741619102,
       "conceptAnchor": "welt"
     },
@@ -19478,7 +19478,7 @@
         "MWCBEOXU-0DAB7EAA"
       ],
       "werkVoiceScore": 0.8677369362954666,
-      "corpusVoiceScore": 0.8182458030698297,
+      "corpusVoiceScore": 0.816235210899109,
       "conceptVoiceScore": 0.7839612801902477,
       "conceptAnchor": "lm-spiegel"
     },
@@ -19518,7 +19518,7 @@
         "MOPHZPQ7-B63879B5"
       ],
       "werkVoiceScore": 0.8924810262682563,
-      "corpusVoiceScore": 0.8492784093001999,
+      "corpusVoiceScore": 0.8546781422308746,
       "conceptVoiceScore": 0.7807275957583572,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -19559,7 +19559,7 @@
         "MOOMPCI0-262176C2"
       ],
       "werkVoiceScore": 0.8804987330276726,
-      "corpusVoiceScore": 0.8219096553517871,
+      "corpusVoiceScore": 0.8245209786464944,
       "conceptVoiceScore": 0.7559468159978411,
       "conceptAnchor": "lm-verwandlung"
     },
@@ -19596,7 +19596,7 @@
         "MOOMJDPP-1F336D7D"
       ],
       "werkVoiceScore": 0.9015230755398407,
-      "corpusVoiceScore": 0.8763181935433474,
+      "corpusVoiceScore": 0.8746428096337036,
       "conceptVoiceScore": 0.819184613436272,
       "conceptAnchor": "antwort"
     },
@@ -19634,7 +19634,7 @@
         "MWJ1BIHJ-2DFCE3F3"
       ],
       "werkVoiceScore": 0.8949833485600253,
-      "corpusVoiceScore": 0.8468101676223182,
+      "corpusVoiceScore": 0.8459089299484917,
       "conceptVoiceScore": 0.7885971047586282,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -19670,7 +19670,7 @@
         "MX968HRC-F28FDFF8"
       ],
       "werkVoiceScore": 0.8767036921144717,
-      "corpusVoiceScore": 0.8118187412488284,
+      "corpusVoiceScore": 0.8207888986164557,
       "conceptVoiceScore": 0.8238943093767881,
       "conceptAnchor": "entfremdung"
     },
@@ -19741,7 +19741,7 @@
         "MXJ7U3OD-BA54D117"
       ],
       "werkVoiceScore": 0.8904905419190436,
-      "corpusVoiceScore": 0.8321518011866103,
+      "corpusVoiceScore": 0.8338163833060361,
       "conceptVoiceScore": 0.7636942560891811,
       "conceptAnchor": "spannung"
     },
@@ -19780,7 +19780,7 @@
         "MOUBETTU-F31C5206"
       ],
       "werkVoiceScore": 0.8629006307399409,
-      "corpusVoiceScore": 0.8009181763311235,
+      "corpusVoiceScore": 0.8021527160822816,
       "conceptVoiceScore": 0.8333415803306309,
       "conceptAnchor": "raumfaltung"
     },
@@ -19809,7 +19809,7 @@
         "MTKI1YQW-CD0EEDF3"
       ],
       "werkVoiceScore": 0.8136077949293973,
-      "corpusVoiceScore": 0.7893139002231817,
+      "corpusVoiceScore": 0.7834067284823263,
       "conceptVoiceScore": 0.7949333121158699,
       "conceptAnchor": "antwort"
     },
@@ -19838,7 +19838,7 @@
         "MP0Q5FDJ-F2C015AF"
       ],
       "werkVoiceScore": 0.8493113357451334,
-      "corpusVoiceScore": 0.8556507175051826,
+      "corpusVoiceScore": 0.856153029541263,
       "conceptVoiceScore": 0.7914260826773867,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -19867,7 +19867,7 @@
         "MTKI1YQW-CD0EEDF3"
       ],
       "werkVoiceScore": 0.7654663776776227,
-      "corpusVoiceScore": 0.7587762761339842,
+      "corpusVoiceScore": 0.7642065161396383,
       "conceptVoiceScore": 0.7499854659165432,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -19899,7 +19899,7 @@
         "MQ68LVS7-240568F5"
       ],
       "werkVoiceScore": 0.8893324949102038,
-      "corpusVoiceScore": 0.8537999864253631,
+      "corpusVoiceScore": 0.8568667682526181,
       "conceptVoiceScore": 0.786521955077986,
       "conceptAnchor": "antwort"
     },
@@ -19928,7 +19928,7 @@
         "MOHST017-5C4320E1"
       ],
       "werkVoiceScore": 0.8981098354656091,
-      "corpusVoiceScore": 0.8706240939496968,
+      "corpusVoiceScore": 0.871353328442568,
       "conceptVoiceScore": 0.788007781233533,
       "conceptAnchor": "antwort"
     },
@@ -19957,7 +19957,7 @@
         "MOIXN434-9D5CBFC0"
       ],
       "werkVoiceScore": 0.861427963774135,
-      "corpusVoiceScore": 0.8272952107217729,
+      "corpusVoiceScore": 0.8246820092421111,
       "conceptVoiceScore": 0.7428290033038539,
       "conceptAnchor": "entfremdung"
     },
@@ -19996,7 +19996,7 @@
         "MXJ7S081-986D356E"
       ],
       "werkVoiceScore": 0.8804243925176723,
-      "corpusVoiceScore": 0.8305516294995712,
+      "corpusVoiceScore": 0.8312435748846413,
       "conceptVoiceScore": 0.7869889664132579,
       "conceptAnchor": "sein"
     },
@@ -20064,7 +20064,7 @@
         "MX967Z23-9A06A4B9"
       ],
       "werkVoiceScore": 0.876107934712422,
-      "corpusVoiceScore": 0.8345791580551037,
+      "corpusVoiceScore": 0.8348380491008125,
       "conceptVoiceScore": 0.7080940500569484,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -20132,7 +20132,7 @@
         "MWCB0LFQ-99B6D838"
       ],
       "werkVoiceScore": 0.8757303641874583,
-      "corpusVoiceScore": 0.8321400581168664,
+      "corpusVoiceScore": 0.8336867849167354,
       "conceptVoiceScore": 0.7534575326374158,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -20176,7 +20176,7 @@
         "MPNDAPRT-D64D197A"
       ],
       "werkVoiceScore": 0.9154631700526281,
-      "corpusVoiceScore": 0.88034186561705,
+      "corpusVoiceScore": 0.8816205296090255,
       "conceptVoiceScore": 0.8351773554250853,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -20211,7 +20211,7 @@
         "MOQ5EOBY-82AD9EEE"
       ],
       "werkVoiceScore": 0.8839187696152006,
-      "corpusVoiceScore": 0.8268586629740838,
+      "corpusVoiceScore": 0.8234665573532427,
       "conceptVoiceScore": 0.7861286801955576,
       "conceptAnchor": "raum"
     },
@@ -20276,7 +20276,7 @@
         "MOQ531J2-4FC329D4"
       ],
       "werkVoiceScore": 0.8928794539667653,
-      "corpusVoiceScore": 0.8237746685632218,
+      "corpusVoiceScore": 0.8215719607279874,
       "conceptVoiceScore": 0.7115058054842804,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -20315,7 +20315,7 @@
         "MOP0P7DE-3C823F7E"
       ],
       "werkVoiceScore": 0.9026673135319475,
-      "corpusVoiceScore": 0.8511613079016082,
+      "corpusVoiceScore": 0.850757720934059,
       "conceptVoiceScore": 0.7499877769058968,
       "conceptAnchor": "spannung"
     },
@@ -20356,7 +20356,7 @@
         "MX06HBI1-8CC15174"
       ],
       "werkVoiceScore": 0.8868132405107978,
-      "corpusVoiceScore": 0.8519915137439816,
+      "corpusVoiceScore": 0.8527990365019558,
       "conceptVoiceScore": 0.7703234212877522,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -20397,7 +20397,7 @@
         "MTL5HMEK-8E3F01EF"
       ],
       "werkVoiceScore": 0.8725978624317079,
-      "corpusVoiceScore": 0.8029021386912341,
+      "corpusVoiceScore": 0.8025533014622575,
       "conceptVoiceScore": 0.7297081049191321,
       "conceptAnchor": "moment"
     },
@@ -20464,7 +20464,7 @@
         "MX06IL40-4EA50D3D"
       ],
       "werkVoiceScore": 0.8796231972450048,
-      "corpusVoiceScore": 0.8324455137399284,
+      "corpusVoiceScore": 0.8292871340511512,
       "conceptVoiceScore": 0.7253161165727021,
       "conceptAnchor": "dazwischenintelligenz"
     },
@@ -20496,7 +20496,7 @@
         "MOPFJTND-AAE76B2B"
       ],
       "werkVoiceScore": 0.8421479675786954,
-      "corpusVoiceScore": 0.8528672780950506,
+      "corpusVoiceScore": 0.8617547757342725,
       "conceptVoiceScore": 0.7553528754789008,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -20565,7 +20565,7 @@
         "MASTER-4C9C8B25"
       ],
       "werkVoiceScore": 0.8735043117849814,
-      "corpusVoiceScore": 0.8348860645341197,
+      "corpusVoiceScore": 0.8346253052485963,
       "conceptVoiceScore": 0.7074787136697108,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -20604,7 +20604,7 @@
         "MWCAX4JR-B3C15760"
       ],
       "werkVoiceScore": 0.891343409697893,
-      "corpusVoiceScore": 0.8470744720506619,
+      "corpusVoiceScore": 0.8513014920228135,
       "conceptVoiceScore": 0.7926014266166583,
       "conceptAnchor": "echo-kammer"
     },
@@ -20643,7 +20643,7 @@
         "MOUBIHOK-27900555"
       ],
       "werkVoiceScore": 0.9082299217563512,
-      "corpusVoiceScore": 0.8536901983383712,
+      "corpusVoiceScore": 0.857613079770533,
       "conceptVoiceScore": 0.7820157110383921,
       "conceptAnchor": "lm-verwandlung"
     },
@@ -20707,7 +20707,7 @@
         "MPURYS56-11F5308C"
       ],
       "werkVoiceScore": 0.8725813527340411,
-      "corpusVoiceScore": 0.8274347691964364,
+      "corpusVoiceScore": 0.826646926936394,
       "conceptVoiceScore": 0.7254135425086226,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -20743,7 +20743,7 @@
         "MOHLZBVK-2FBBAD2F"
       ],
       "werkVoiceScore": 0.894893030683978,
-      "corpusVoiceScore": 0.8564712928883921,
+      "corpusVoiceScore": 0.855845212117402,
       "conceptVoiceScore": 0.8075674787713527,
       "conceptAnchor": "vernunft"
     },
@@ -20771,7 +20771,7 @@
         "MOHV84M5-1825A399"
       ],
       "werkVoiceScore": 0.8677195260611965,
-      "corpusVoiceScore": 0.838305166874545,
+      "corpusVoiceScore": 0.8344082763029395,
       "conceptVoiceScore": 0.7462399826414149,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -20808,7 +20808,7 @@
         "MOOMJDPP-1F336D7D"
       ],
       "werkVoiceScore": 0.8897926532713928,
-      "corpusVoiceScore": 0.833143255617417,
+      "corpusVoiceScore": 0.8337401583638104,
       "conceptVoiceScore": 0.822243579964931,
       "conceptAnchor": "spannung"
     },
@@ -20875,7 +20875,7 @@
         "MWP7N8UD-6C99565B"
       ],
       "werkVoiceScore": 0.8782703171430286,
-      "corpusVoiceScore": 0.8134219466625775,
+      "corpusVoiceScore": 0.812383615129658,
       "conceptVoiceScore": 0.6915966641159731,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -20918,7 +20918,7 @@
         "MOIXN7OL-B18642AC"
       ],
       "werkVoiceScore": 0.8906917956810443,
-      "corpusVoiceScore": 0.8483622256900598,
+      "corpusVoiceScore": 0.8486573971131768,
       "conceptVoiceScore": 0.7467359035645111,
       "conceptAnchor": "gelassenheit"
     },
@@ -20959,7 +20959,7 @@
         "MOPFJTND-AAE76B2B"
       ],
       "werkVoiceScore": 0.8816412344252084,
-      "corpusVoiceScore": 0.8220656308397191,
+      "corpusVoiceScore": 0.8206297987517608,
       "conceptVoiceScore": 0.7504600843786156,
       "conceptAnchor": "gelassenheit"
     },
@@ -21030,7 +21030,7 @@
         "MX7BUSGU-B5300F89"
       ],
       "werkVoiceScore": 0.8823817505801826,
-      "corpusVoiceScore": 0.82242643651912,
+      "corpusVoiceScore": 0.8237011061598398,
       "conceptVoiceScore": 0.7007785140805561,
       "conceptAnchor": "lm-verwandlung"
     },
@@ -21071,7 +21071,7 @@
         "MOHV84M5-1825A399"
       ],
       "werkVoiceScore": 0.9028006713000717,
-      "corpusVoiceScore": 0.8397355688124739,
+      "corpusVoiceScore": 0.8406398914063873,
       "conceptVoiceScore": 0.7993467856534515,
       "conceptAnchor": "öffnung"
     },
@@ -21132,7 +21132,7 @@
         "MPUQSMLJ-1B726CC4"
       ],
       "werkVoiceScore": 0.8728844956358852,
-      "corpusVoiceScore": 0.837858588683394,
+      "corpusVoiceScore": 0.8384697958232789,
       "conceptVoiceScore": 0.7298188096399295,
       "conceptAnchor": "transformatives-drittes"
     },
@@ -21202,7 +21202,7 @@
         "MWP83WJ0-89C4CB03"
       ],
       "werkVoiceScore": 0.884300993996644,
-      "corpusVoiceScore": 0.8246803139487086,
+      "corpusVoiceScore": 0.8246971325862588,
       "conceptVoiceScore": 0.7093576548964444,
       "conceptAnchor": "wahrheit"
     },
@@ -21235,7 +21235,7 @@
         "MP2LIW43-E8ADC59E"
       ],
       "werkVoiceScore": 0.8726186146902359,
-      "corpusVoiceScore": 0.8211992034822511,
+      "corpusVoiceScore": 0.8204533383053157,
       "conceptVoiceScore": 0.768646099982954,
       "conceptAnchor": "raumfaltung"
     },
@@ -21278,7 +21278,7 @@
         "MOLNG57A-2F155772"
       ],
       "werkVoiceScore": 0.9029130853423082,
-      "corpusVoiceScore": 0.8601448385566087,
+      "corpusVoiceScore": 0.8613963107662146,
       "conceptVoiceScore": 0.8056627265461517,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -21316,7 +21316,7 @@
         "MQ5WPJ3V-CF0A30C7"
       ],
       "werkVoiceScore": 0.8909277875357757,
-      "corpusVoiceScore": 0.864973587086228,
+      "corpusVoiceScore": 0.8639776983279528,
       "conceptVoiceScore": 0.8125797552420485,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -21353,7 +21353,7 @@
         "MWCAXJFR-BBBF2760"
       ],
       "werkVoiceScore": 0.8931571265402917,
-      "corpusVoiceScore": 0.8515350859357955,
+      "corpusVoiceScore": 0.8497660493092635,
       "conceptVoiceScore": 0.8092728844108485,
       "conceptAnchor": "wahrheit"
     },
@@ -21384,7 +21384,7 @@
         "MWG6FYD2-E6D90142"
       ],
       "werkVoiceScore": 0.8465353334979201,
-      "corpusVoiceScore": 0.8207231877952006,
+      "corpusVoiceScore": 0.8220010620479045,
       "conceptVoiceScore": 0.821430552918503,
       "conceptAnchor": "transformatives-drittes"
     },
@@ -21419,7 +21419,7 @@
         "MOHM21Y5-A3B5F539"
       ],
       "werkVoiceScore": 0.8990597821205749,
-      "corpusVoiceScore": 0.8354846667148854,
+      "corpusVoiceScore": 0.8356150538128952,
       "conceptVoiceScore": 0.7805193081580173,
       "conceptAnchor": "wesen"
     },
@@ -21458,7 +21458,7 @@
         "MOHM21Y5-A3B5F539"
       ],
       "werkVoiceScore": 0.8736356531566954,
-      "corpusVoiceScore": 0.8189154927331936,
+      "corpusVoiceScore": 0.8248268914340278,
       "conceptVoiceScore": 0.7707874187909382,
       "conceptAnchor": "spannung"
     },
@@ -21487,7 +21487,7 @@
         "MP74X3EJ-72CDDB9F"
       ],
       "werkVoiceScore": 0.8617643317149795,
-      "corpusVoiceScore": 0.8167490929712776,
+      "corpusVoiceScore": 0.8177896471127828,
       "conceptVoiceScore": 0.7613096377591527,
       "conceptAnchor": "lm-verwandlung"
     },
@@ -21516,7 +21516,7 @@
         "MP756UV9-FF3838F7"
       ],
       "werkVoiceScore": 0.8569006772625041,
-      "corpusVoiceScore": 0.7903611113456681,
+      "corpusVoiceScore": 0.789264308891801,
       "conceptVoiceScore": 0.7822547260503023,
       "conceptAnchor": "lm-scheitern"
     },
@@ -21545,7 +21545,7 @@
         "MWS6F9I8-00524756"
       ],
       "werkVoiceScore": 0.8618662278217585,
-      "corpusVoiceScore": 0.814172641489308,
+      "corpusVoiceScore": 0.8142564246307801,
       "conceptVoiceScore": 0.764762641525185,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -21581,7 +21581,7 @@
         "MOHLZBVK-2FBBAD2F"
       ],
       "werkVoiceScore": 0.8997580276328226,
-      "corpusVoiceScore": 0.8636794084017209,
+      "corpusVoiceScore": 0.8654767614837566,
       "conceptVoiceScore": 0.8087486275833763,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -21609,7 +21609,7 @@
         "MPMROCH7-EB9E6A9A"
       ],
       "werkVoiceScore": 0.8408454117332251,
-      "corpusVoiceScore": 0.8041334063815407,
+      "corpusVoiceScore": 0.8022043468081906,
       "conceptVoiceScore": 0.7982803857162739,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -21653,7 +21653,7 @@
         "MWCBAQN6-9D0CCC83"
       ],
       "werkVoiceScore": 0.9047421611126497,
-      "corpusVoiceScore": 0.866341575943378,
+      "corpusVoiceScore": 0.8695087009003845,
       "conceptVoiceScore": 0.8052930197647152,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -21681,7 +21681,7 @@
         "MPMROCH7-EB9E6A9A"
       ],
       "werkVoiceScore": 0.876227599130505,
-      "corpusVoiceScore": 0.8240891810880093,
+      "corpusVoiceScore": 0.8224210280657447,
       "conceptVoiceScore": 0.7906562972793493,
       "conceptAnchor": "sein"
     },
@@ -21717,7 +21717,7 @@
         "MOPHZPQ7-B63879B5"
       ],
       "werkVoiceScore": 0.8879172865728643,
-      "corpusVoiceScore": 0.8433240368824811,
+      "corpusVoiceScore": 0.843601984101418,
       "conceptVoiceScore": 0.8389525081510393,
       "conceptAnchor": "andere"
     },
@@ -21750,7 +21750,7 @@
         "MQASO35V-115DA081"
       ],
       "werkVoiceScore": 0.9035478747911315,
-      "corpusVoiceScore": 0.8803785649434941,
+      "corpusVoiceScore": 0.8821679091062277,
       "conceptVoiceScore": 0.8246720894542624,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -21783,7 +21783,7 @@
         "MOOMJDPP-1F336D7D"
       ],
       "werkVoiceScore": 0.8690560044235235,
-      "corpusVoiceScore": 0.8421250811014326,
+      "corpusVoiceScore": 0.8457027608047338,
       "conceptVoiceScore": 0.8010730327877151,
       "conceptAnchor": "transaufklaerung"
     },
@@ -21831,7 +21831,7 @@
         "MWDQ2THL-B9BA920A"
       ],
       "werkVoiceScore": 0.8981960616634163,
-      "corpusVoiceScore": 0.8618502428340072,
+      "corpusVoiceScore": 0.8652994292280785,
       "conceptVoiceScore": 0.8247064796112977,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -21872,7 +21872,7 @@
         "MOQ5IKR5-C67AAC15"
       ],
       "werkVoiceScore": 0.8942592051861289,
-      "corpusVoiceScore": 0.8390415362850238,
+      "corpusVoiceScore": 0.8382853810372987,
       "conceptVoiceScore": 0.8073261334660117,
       "conceptAnchor": "spannung"
     },
@@ -21913,7 +21913,7 @@
         "MPF4WM18-FF4843F1"
       ],
       "werkVoiceScore": 0.8668789944855988,
-      "corpusVoiceScore": 0.824638307908864,
+      "corpusVoiceScore": 0.8295617971077129,
       "conceptVoiceScore": 0.8167282809780949,
       "conceptAnchor": "raumfaltung"
     },
@@ -21941,7 +21941,7 @@
         "MWZEMKVK-BC44C005"
       ],
       "werkVoiceScore": 0.804639502755425,
-      "corpusVoiceScore": 0.7439176912597563,
+      "corpusVoiceScore": 0.744018968437346,
       "conceptVoiceScore": 0.6672528933037599,
       "conceptAnchor": "antwort"
     },
@@ -21969,7 +21969,7 @@
         "MWCASQWB-784A4D0A"
       ],
       "werkVoiceScore": 0.801420757490177,
-      "corpusVoiceScore": 0.7402867475674999,
+      "corpusVoiceScore": 0.7370953236138914,
       "conceptVoiceScore": 0.6887239465174959,
       "conceptAnchor": "antwort"
     },
@@ -21997,7 +21997,7 @@
         "MOHCIS4R-69B0D47B"
       ],
       "werkVoiceScore": 0.7877164489856582,
-      "corpusVoiceScore": 0.7291434927697894,
+      "corpusVoiceScore": 0.7218924376545467,
       "conceptVoiceScore": 0.6539184269374498,
       "conceptAnchor": "öffnung"
     },
@@ -22025,7 +22025,7 @@
         "MWCASQWB-784A4D0A"
       ],
       "werkVoiceScore": 0.8306501361021519,
-      "corpusVoiceScore": 0.7592029043671484,
+      "corpusVoiceScore": 0.7583108202561639,
       "conceptVoiceScore": 0.7234484402578737,
       "conceptAnchor": "dialog"
     },
@@ -22053,7 +22053,7 @@
         "MWCB5P7V-7DCEAAEA"
       ],
       "werkVoiceScore": 0.8053608240300715,
-      "corpusVoiceScore": 0.7707264196568571,
+      "corpusVoiceScore": 0.7634076885026398,
       "conceptVoiceScore": 0.7664195849936498,
       "conceptAnchor": "sein"
     },
@@ -22122,7 +22122,7 @@
         "MOIXN434-9D5CBFC0"
       ],
       "werkVoiceScore": 0.8860094500529174,
-      "corpusVoiceScore": 0.8422227852814633,
+      "corpusVoiceScore": 0.8449881582694366,
       "conceptVoiceScore": 0.7633665481840699,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -22159,7 +22159,7 @@
         "MOJ7Q5HM-89F62E3F"
       ],
       "werkVoiceScore": 0.8969474552094047,
-      "corpusVoiceScore": 0.8469966728785608,
+      "corpusVoiceScore": 0.8483623580450628,
       "conceptVoiceScore": 0.7839062208707293,
       "conceptAnchor": "spannung"
     },
@@ -22225,7 +22225,7 @@
         "MX06IL40-4EA50D3D"
       ],
       "werkVoiceScore": 0.8763224548174229,
-      "corpusVoiceScore": 0.8247894132063388,
+      "corpusVoiceScore": 0.8251184107069598,
       "conceptVoiceScore": 0.7385901963229954,
       "conceptAnchor": "transaufklaerung"
     },
@@ -22261,7 +22261,7 @@
         "MWG6FYD2-E6D90142"
       ],
       "werkVoiceScore": 0.8837284939905642,
-      "corpusVoiceScore": 0.8276312792556586,
+      "corpusVoiceScore": 0.8252601454139811,
       "conceptVoiceScore": 0.782911519546709,
       "conceptAnchor": "schatten"
     },
@@ -22290,7 +22290,7 @@
         "MTKI1YQW-CD0EEDF3"
       ],
       "werkVoiceScore": 0.8468078459077653,
-      "corpusVoiceScore": 0.821211478640837,
+      "corpusVoiceScore": 0.8236093221272974,
       "conceptVoiceScore": 0.7964290597789543,
       "conceptAnchor": "transaufklaerung"
     },
@@ -22318,7 +22318,7 @@
         "MOP0LEAL-E2568DCC"
       ],
       "werkVoiceScore": 0.8727714050275994,
-      "corpusVoiceScore": 0.8709040791754808,
+      "corpusVoiceScore": 0.8720582680864516,
       "conceptVoiceScore": 0.7557596722605441,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -22362,7 +22362,7 @@
         "MPURYS56-11F5308C"
       ],
       "werkVoiceScore": 0.9077685556105176,
-      "corpusVoiceScore": 0.8535323297870271,
+      "corpusVoiceScore": 0.8495412582299284,
       "conceptVoiceScore": 0.8157010275149741,
       "conceptAnchor": "unverfuegbarkeit"
     },
@@ -22390,7 +22390,7 @@
         "MOOU3TYC-FE290C2B"
       ],
       "werkVoiceScore": 0.7460120593058894,
-      "corpusVoiceScore": 0.6870323209612492,
+      "corpusVoiceScore": 0.6970662570585626,
       "conceptVoiceScore": 0.7549272303255188,
       "conceptAnchor": "lm-spiegel"
     },
@@ -22418,7 +22418,7 @@
         "MPUTYL5L-4C0B344F"
       ],
       "werkVoiceScore": 0.783706006959707,
-      "corpusVoiceScore": 0.7054661778827901,
+      "corpusVoiceScore": 0.7163494007397679,
       "conceptVoiceScore": 0.686094465184663,
       "conceptAnchor": "lm-grenze"
     },
@@ -22446,7 +22446,7 @@
         "MOOUGMII-D6D90141"
       ],
       "werkVoiceScore": 0.7766109391478448,
-      "corpusVoiceScore": 0.728703999726574,
+      "corpusVoiceScore": 0.7225000910667234,
       "conceptVoiceScore": 0.7231780040420996,
       "conceptAnchor": "zwischen"
     },
@@ -22474,7 +22474,7 @@
         "MOOJTBA1-24F2F762"
       ],
       "werkVoiceScore": 0.7675585263153325,
-      "corpusVoiceScore": 0.7147360895512171,
+      "corpusVoiceScore": 0.7374271251784098,
       "conceptVoiceScore": 0.7630261655051546,
       "conceptAnchor": "zwischen"
     },
@@ -22502,7 +22502,7 @@
         "MOOK5A30-F596F31D"
       ],
       "werkVoiceScore": 0.7222310641395474,
-      "corpusVoiceScore": 0.6648550341687155,
+      "corpusVoiceScore": 0.6667422240218791,
       "conceptVoiceScore": 0.6744678224164923,
       "conceptAnchor": "gegenwart"
     },
@@ -22531,7 +22531,7 @@
         "MP0ZE9C8-A9D02716"
       ],
       "werkVoiceScore": 0.8256703496920255,
-      "corpusVoiceScore": 0.8367774612716379,
+      "corpusVoiceScore": 0.8348663937959672,
       "conceptVoiceScore": 0.7132683398373653,
       "conceptAnchor": "transformatives-drittes"
     },
@@ -22560,7 +22560,7 @@
         "MON6GME8-A2CB2CF7"
       ],
       "werkVoiceScore": 0.8521320512872457,
-      "corpusVoiceScore": 0.8927085745260525,
+      "corpusVoiceScore": 0.8858874604290365,
       "conceptVoiceScore": 0.744321567151144,
       "conceptAnchor": "dazwischenintelligenz"
     },
@@ -22592,7 +22592,7 @@
         "MOHDAOFD-2C20D4F5"
       ],
       "werkVoiceScore": 0.782993351510503,
-      "corpusVoiceScore": 0.7596905673705555,
+      "corpusVoiceScore": 0.7504651717404264,
       "conceptVoiceScore": 0.6646477298668916,
       "conceptAnchor": "echo-kammer"
     },
@@ -22621,7 +22621,7 @@
         "MASTER-BC195439"
       ],
       "werkVoiceScore": 0.8161798963781368,
-      "corpusVoiceScore": 0.825521298922267,
+      "corpusVoiceScore": 0.819916237089987,
       "conceptVoiceScore": 0.7002368849948689,
       "conceptAnchor": "antwort"
     },
@@ -22650,7 +22650,7 @@
         "MPNDAPRT-D64D197A"
       ],
       "werkVoiceScore": 0.8565839611467425,
-      "corpusVoiceScore": 0.8264618915348431,
+      "corpusVoiceScore": 0.8197947316218732,
       "conceptVoiceScore": 0.7257577346760352,
       "conceptAnchor": "antwort"
     },
@@ -22691,7 +22691,7 @@
         "MPMROCH7-EB9E6A9A"
       ],
       "werkVoiceScore": 0.8837012678346708,
-      "corpusVoiceScore": 0.8302629127829745,
+      "corpusVoiceScore": 0.8291312983712819,
       "conceptVoiceScore": 0.754293579805905,
       "conceptAnchor": "sein"
     },
@@ -22728,7 +22728,7 @@
         "MP4HT65S-E31FDB00"
       ],
       "werkVoiceScore": 0.8733089745257585,
-      "corpusVoiceScore": 0.8251593094284356,
+      "corpusVoiceScore": 0.8238181894808266,
       "conceptVoiceScore": 0.7624506062805168,
       "conceptAnchor": "sprache"
     },
@@ -22769,7 +22769,7 @@
         "MOQ7HGW3-608EA4FA"
       ],
       "werkVoiceScore": 0.9088691483929772,
-      "corpusVoiceScore": 0.8684801262484196,
+      "corpusVoiceScore": 0.8686841811249539,
       "conceptVoiceScore": 0.801409846384435,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -22806,7 +22806,7 @@
         "MOQ5EOBY-82AD9EEE"
       ],
       "werkVoiceScore": 0.8838529253708914,
-      "corpusVoiceScore": 0.8314897082385229,
+      "corpusVoiceScore": 0.8332211513291953,
       "conceptVoiceScore": 0.7835760801110782,
       "conceptAnchor": "lm-verwandlung"
     },
@@ -22846,7 +22846,7 @@
         "MPMSSG1X-8451DE38"
       ],
       "werkVoiceScore": 0.9052304993699439,
-      "corpusVoiceScore": 0.8517523571086317,
+      "corpusVoiceScore": 0.8540705076066045,
       "conceptVoiceScore": 0.7735965026805753,
       "conceptAnchor": "lm-verwandlung"
     },
@@ -22881,7 +22881,7 @@
         "MPMROCH7-EB9E6A9A"
       ],
       "werkVoiceScore": 0.8787352138254045,
-      "corpusVoiceScore": 0.8102513068177379,
+      "corpusVoiceScore": 0.8096648111639304,
       "conceptVoiceScore": 0.7836272234239691,
       "conceptAnchor": "lm-verwandlung"
     },
@@ -22909,7 +22909,7 @@
         "MWJ1F278-2DA1CA58"
       ],
       "werkVoiceScore": 0.859996837802684,
-      "corpusVoiceScore": 0.8054066732425451,
+      "corpusVoiceScore": 0.8058051428488113,
       "conceptVoiceScore": 0.7492493222686841,
       "conceptAnchor": "lm-begegnung"
     },
@@ -22949,7 +22949,7 @@
         "MPMI3ZF2-2F83F425"
       ],
       "werkVoiceScore": 0.9221498357496603,
-      "corpusVoiceScore": 0.8829057108775878,
+      "corpusVoiceScore": 0.8871077547784512,
       "conceptVoiceScore": 0.8436307027763663,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -22981,7 +22981,7 @@
         "MOHDAOFD-2C20D4F5"
       ],
       "werkVoiceScore": 0.7932969210331346,
-      "corpusVoiceScore": 0.8794087721040585,
+      "corpusVoiceScore": 0.8798701544194112,
       "conceptVoiceScore": 0.7116954022482623,
       "conceptAnchor": "resonanzimperativ"
     },
@@ -23012,7 +23012,7 @@
         "MQ683DMX-13D6C54F"
       ],
       "werkVoiceScore": 0.9046843178767445,
-      "corpusVoiceScore": 0.8818679449021445,
+      "corpusVoiceScore": 0.8834972882170942,
       "conceptVoiceScore": 0.8379883097936188,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -23048,7 +23048,7 @@
         "MQXDVN1C-CAA3081A"
       ],
       "werkVoiceScore": 0.8813766610634481,
-      "corpusVoiceScore": 0.8143640857218256,
+      "corpusVoiceScore": 0.8139796993758073,
       "conceptVoiceScore": 0.7882686033733077,
       "conceptAnchor": "unverfuegbarkeit"
     },
@@ -23085,7 +23085,7 @@
         "MASTER-AC8C7EC2"
       ],
       "werkVoiceScore": 0.8831807252701358,
-      "corpusVoiceScore": 0.8336879437503882,
+      "corpusVoiceScore": 0.8303293128547466,
       "conceptVoiceScore": 0.7926502908005383,
       "conceptAnchor": "unverfuegbarkeit"
     },
@@ -23117,7 +23117,7 @@
         "MOPFJTND-AAE76B2B"
       ],
       "werkVoiceScore": 0.8873913857630726,
-      "corpusVoiceScore": 0.8214118171240415,
+      "corpusVoiceScore": 0.8232681370993157,
       "conceptVoiceScore": 0.8121038460872453,
       "conceptAnchor": "welt"
     },
@@ -23157,7 +23157,7 @@
         "MWS6F9I8-00524756"
       ],
       "werkVoiceScore": 0.9087736386810438,
-      "corpusVoiceScore": 0.8795651005543104,
+      "corpusVoiceScore": 0.882841422046386,
       "conceptVoiceScore": 0.8595134151553117,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -23185,7 +23185,7 @@
         "MASTER-2C637ECA"
       ],
       "werkVoiceScore": 0.8371642708104342,
-      "corpusVoiceScore": 0.8148846599354822,
+      "corpusVoiceScore": 0.8158802708591449,
       "conceptVoiceScore": 0.7928394899074598,
       "conceptAnchor": "resonanzimperativ"
     },
@@ -23213,7 +23213,7 @@
         "MWS6DN7U-8C8768E3"
       ],
       "werkVoiceScore": 0.8327780418687379,
-      "corpusVoiceScore": 0.7944299668961942,
+      "corpusVoiceScore": 0.7920724613083289,
       "conceptVoiceScore": 0.7363968380083551,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -23241,7 +23241,7 @@
         "MP74X3EJ-72CDDB9F"
       ],
       "werkVoiceScore": 0.8671176158717145,
-      "corpusVoiceScore": 0.8109905495187711,
+      "corpusVoiceScore": 0.808552685120784,
       "conceptVoiceScore": 0.7564238274028284,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -23269,7 +23269,7 @@
         "MWS6IJ29-DD378DC7"
       ],
       "werkVoiceScore": 0.8942525982095993,
-      "corpusVoiceScore": 0.8635831870333144,
+      "corpusVoiceScore": 0.8627474485821782,
       "conceptVoiceScore": 0.7680375901172971,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -23297,7 +23297,7 @@
         "MPMTT6GB-1AF44EE4"
       ],
       "werkVoiceScore": 0.8269692190640099,
-      "corpusVoiceScore": 0.7805345956236511,
+      "corpusVoiceScore": 0.7800877140220138,
       "conceptVoiceScore": 0.7102450422635099,
       "conceptAnchor": "antwort"
     },
@@ -23325,7 +23325,7 @@
         "MPMTQZIN-7863D6D2"
       ],
       "werkVoiceScore": 0.8670558151881891,
-      "corpusVoiceScore": 0.8272411212206331,
+      "corpusVoiceScore": 0.827938915461018,
       "conceptVoiceScore": 0.7723976885724719,
       "conceptAnchor": "resonanzimperativ"
     },
@@ -23356,7 +23356,7 @@
         "MASTER-4EFD4AA4"
       ],
       "werkVoiceScore": 0.8668946231521891,
-      "corpusVoiceScore": 0.8083376307492673,
+      "corpusVoiceScore": 0.8073055126768167,
       "conceptVoiceScore": 0.7075350877605425,
       "conceptAnchor": "antwort"
     },
@@ -23384,7 +23384,7 @@
         "MASTER-4EFD4AA4"
       ],
       "werkVoiceScore": 0.8701804952561475,
-      "corpusVoiceScore": 0.8210630540804612,
+      "corpusVoiceScore": 0.8200047895159729,
       "conceptVoiceScore": 0.7279312720363111,
       "conceptAnchor": "dazwischenintelligenz"
     },
@@ -23412,7 +23412,7 @@
         "MOHDLJ25-7A6B620C"
       ],
       "werkVoiceScore": 0.8475895613527717,
-      "corpusVoiceScore": 0.8424444265306802,
+      "corpusVoiceScore": 0.8458704855846777,
       "conceptVoiceScore": 0.760827413605074,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -23440,7 +23440,7 @@
         "MOHD4STN-8490D410"
       ],
       "werkVoiceScore": 0.8719127622606707,
-      "corpusVoiceScore": 0.8184670176391102,
+      "corpusVoiceScore": 0.8179609314261977,
       "conceptVoiceScore": 0.7520362150316258,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -23468,7 +23468,7 @@
         "MOHDW91N-D9BDFDB1"
       ],
       "werkVoiceScore": 0.8570342538276838,
-      "corpusVoiceScore": 0.8264599196776744,
+      "corpusVoiceScore": 0.8263350942485883,
       "conceptVoiceScore": 0.7493029110300827,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -23499,7 +23499,7 @@
         "MWJEWOY7-62FCEE55"
       ],
       "werkVoiceScore": 0.8974766587321306,
-      "corpusVoiceScore": 0.861296848501673,
+      "corpusVoiceScore": 0.8578529452562424,
       "conceptVoiceScore": 0.812308101809088,
       "conceptAnchor": "antwort"
     },
@@ -23530,7 +23530,7 @@
         "MASTER-BC195439"
       ],
       "werkVoiceScore": 0.8760213528098015,
-      "corpusVoiceScore": 0.8285581009452082,
+      "corpusVoiceScore": 0.825692561670333,
       "conceptVoiceScore": 0.7919015450382377,
       "conceptAnchor": "antwort"
     },
@@ -23558,7 +23558,7 @@
         "MASTER-456B1D6E"
       ],
       "werkVoiceScore": 0.8353256442148616,
-      "corpusVoiceScore": 0.7724328745176743,
+      "corpusVoiceScore": 0.7724139624383538,
       "conceptVoiceScore": 0.8001753122380895,
       "conceptAnchor": "antwort"
     },
@@ -23590,7 +23590,7 @@
         "MP74X3EJ-72CDDB9F"
       ],
       "werkVoiceScore": 0.8616281177662125,
-      "corpusVoiceScore": 0.8689673784247252,
+      "corpusVoiceScore": 0.870010923395712,
       "conceptVoiceScore": 0.7039701049218925,
       "conceptAnchor": "moment"
     },
@@ -23622,7 +23622,7 @@
         "MOUBETTU-F31C5206"
       ],
       "werkVoiceScore": 0.8348767921306901,
-      "corpusVoiceScore": 0.8301076604579839,
+      "corpusVoiceScore": 0.8318740414701162,
       "conceptVoiceScore": 0.7085791103472774,
       "conceptAnchor": "antwort"
     },
@@ -23651,7 +23651,7 @@
         "MP74X3EJ-72CDDB9F"
       ],
       "werkVoiceScore": 0.8335895890506395,
-      "corpusVoiceScore": 0.8148744176415634,
+      "corpusVoiceScore": 0.8179339645291815,
       "conceptVoiceScore": 0.6627447750200988,
       "conceptAnchor": "resonanzvernunft"
     },
@@ -23679,7 +23679,7 @@
         "MWJ1F278-2DA1CA58"
       ],
       "werkVoiceScore": 0.8025723609630331,
-      "corpusVoiceScore": 0.7503636054607462,
+      "corpusVoiceScore": 0.7564549504617105,
       "conceptVoiceScore": 0.6757495425548062,
       "conceptAnchor": "dazwischenintelligenz"
     },
@@ -23707,7 +23707,7 @@
         "MPMM90CV-98ADD627"
       ],
       "werkVoiceScore": 0.7828153614871987,
-      "corpusVoiceScore": 0.7314770566230143,
+      "corpusVoiceScore": 0.7337340037884491,
       "conceptVoiceScore": 0.6539714221328458,
       "conceptAnchor": "antwort"
     },
@@ -23735,7 +23735,7 @@
         "MPMM5NAF-D744437C"
       ],
       "werkVoiceScore": 0.7666075078179302,
-      "corpusVoiceScore": 0.702152676750192,
+      "corpusVoiceScore": 0.7054724088762568,
       "conceptVoiceScore": 0.6819960525341343,
       "conceptAnchor": "lm-spiegel"
     },
@@ -23763,7 +23763,7 @@
         "MX7BYC9K-0453074E"
       ],
       "werkVoiceScore": 0.7785912870413654,
-      "corpusVoiceScore": 0.7394540552181625,
+      "corpusVoiceScore": 0.7454446856503567,
       "conceptVoiceScore": 0.7032433878559667,
       "conceptAnchor": "lm-verwandlung"
     },
@@ -23791,7 +23791,7 @@
         "MX96A230-A03BEA8A"
       ],
       "werkVoiceScore": 0.7777887251377731,
-      "corpusVoiceScore": 0.805665380786495,
+      "corpusVoiceScore": 0.805864901191786,
       "conceptVoiceScore": 0.6546606753184007,
       "conceptAnchor": "gelassenheit"
     },
@@ -23819,7 +23819,7 @@
         "MOHB6DLO-355115A6"
       ],
       "werkVoiceScore": 0.7734028086107557,
-      "corpusVoiceScore": 0.7849404871364605,
+      "corpusVoiceScore": 0.7775008156744037,
       "conceptVoiceScore": 0.6849591399830899,
       "conceptAnchor": "lm-verwandlung"
     },
@@ -23850,7 +23850,7 @@
         "MOHLZBVK-2FBBAD2F"
       ],
       "werkVoiceScore": 0.890323790837849,
-      "corpusVoiceScore": 0.8296355620398833,
+      "corpusVoiceScore": 0.8292897580342992,
       "conceptVoiceScore": 0.8147240086227101,
       "conceptAnchor": "andere"
     },
@@ -23881,7 +23881,7 @@
         "MOHMET94-3799557A"
       ],
       "werkVoiceScore": 0.8916459346117838,
-      "corpusVoiceScore": 0.8189992626615301,
+      "corpusVoiceScore": 0.8167360043192664,
       "conceptVoiceScore": 0.7632074608521344,
       "conceptAnchor": "unverfuegbarkeit"
     },
@@ -23909,7 +23909,7 @@
         "MPURYS56-11F5308C"
       ],
       "werkVoiceScore": 0.8650689116152012,
-      "corpusVoiceScore": 0.7968388087652221,
+      "corpusVoiceScore": 0.7956187564456974,
       "conceptVoiceScore": 0.7388482943073685,
       "conceptAnchor": "zeit"
     },
@@ -23947,7 +23947,7 @@
         "MWP83JAQ-7B75BF9B"
       ],
       "werkVoiceScore": 0.8870489115798675,
-      "corpusVoiceScore": 0.8161806450288979,
+      "corpusVoiceScore": 0.8170955624882269,
       "conceptVoiceScore": 0.7573030991032509,
       "conceptAnchor": "ich-du"
     },
@@ -23988,7 +23988,7 @@
         "MOHLZBVK-2FBBAD2F"
       ],
       "werkVoiceScore": 0.8894534610498745,
-      "corpusVoiceScore": 0.8322709049348642,
+      "corpusVoiceScore": 0.8316153557099139,
       "conceptVoiceScore": 0.8376579063862165,
       "conceptAnchor": "selbst"
     }
