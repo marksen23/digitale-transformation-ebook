@@ -10,8 +10,8 @@ import { Bm25, dedupeOverlapping, hybridSearch, type Hit } from "./retrieval.js"
 import { fillTemplate, type ParsedOutput } from "./output.js";
 import { bewegungenFor, keywordsFor, spannungAnker, type MetawerkSpec, type SpannungSpec } from "./spec.js";
 import {
-  GEPRUEFT, bestimmungId, hashBestimmung, hashResonanz, resonanzId, validateBestimmung, validateResonanz,
-  type AnkerKontext, type BestimmungRecord, type ImpulsRecord, type Problem, type ResonanzRecord,
+  GEPRUEFT, ankerFingerprints, bestimmungId, hashBestimmung, hashResonanz, resonanzId, validateBestimmung, validateResonanz,
+  type AnkerFingerprints, type AnkerKontext, type BestimmungRecord, type ImpulsRecord, type Problem, type ResonanzRecord,
 } from "./schema.js";
 import { begriffDocs, erkDocs, korpusDocs, werkDocs, type Kontext, type loadRecords } from "./store.js";
 
@@ -228,6 +228,12 @@ export function ergaenzeSpannungsanker(parsed: ParsedOutput, erlaubt: string[], 
 }
 
 
+/** Text-Fingerabdrücke der werk:-Anker als Frontmatter-Feld (leer, wenn keine Chunk-Texte vorliegen). */
+function fpFeld(anker: string[], ctx: AnkerKontext): { anker_fingerprints?: AnkerFingerprints } {
+  const fp = ankerFingerprints(anker, ctx);
+  return fp ? { anker_fingerprints: fp } : {};
+}
+
 export interface GuardResult<T> { record: T; befunde: Befund[]; probleme: Problem[]; ok: boolean }
 
 function formBefunde(spec: MetawerkSpec, parsed: ParsedOutput, art: "resonanz" | "bestimmung", erlaubt: string[], fugenAusnahmen: string[] = []): Befund[] {
@@ -252,7 +258,7 @@ export function guardResonanz(spec: MetawerkSpec, parsed: ParsedOutput, asm: Ass
   const hash = hashResonanz(impuls.text, parsed.vorbemerkung, parsed.text);
   const record: ResonanzRecord = {
     art: "resonanz", id: resonanzId(ts, impuls.id, parsed.text), ts, impuls_id: impuls.id, herkunft: "human-made-resonanz",
-    model, status: "raw", spannungen: parsed.spannungen, anker: parsed.anker, offene_fragen: parsed.offeneFragen,
+    model, status: "raw", spannungen: parsed.spannungen, anker: parsed.anker, ...fpFeld(parsed.anker, ctx), offene_fragen: parsed.offeneFragen,
     content_hash: hash, schutzwall: schutzwall(spec, spec.prompts.resonanzstelle.version, versuche, befunde),
     audit_trail: [{ event: "created", ts, actor: "metawerk-pipeline", content_hash: hash }],
     impuls_text: impuls.text, vorbemerkung: parsed.vorbemerkung, text: parsed.text,
@@ -268,11 +274,12 @@ export function guardBestimmung(spec: MetawerkSpec, parsed: ParsedOutput, asm: A
   if (!parsed.titel) befunde.push({ regel: "format", prinzip: "Ausgabeformat", schwere: "fehler", detail: "TITEL fehlt" });
   const hash = hashBestimmung(parsed.titel, parsed.vorbemerkung, parsed.text);
   const id = bestimmungId(plan.slug);
+  const bestAnker = parsed.anker.filter(a => a.startsWith("werk:") || a.startsWith("begriff:"));
   // Grundlage = was dem Modell als geprüfte Grundlage vorlag; Anker aus der Grundlage zählen als Genealogie
   const record: BestimmungRecord = {
     art: "bestimmung", id, slug: plan.slug, version: plan.version, vorgaenger: plan.vorgaenger ? `${id}@v${plan.vorgaenger.version}` : null,
     vorlaeufig: true, ts, herkunft: "meta-verarbeitung", model, status: "raw", thema: plan.thema,
-    spannungen: parsed.spannungen, anker: parsed.anker.filter(a => a.startsWith("werk:") || a.startsWith("begriff:")),
+    spannungen: parsed.spannungen, anker: bestAnker, ...fpFeld(bestAnker, ctx),
     grundlage: asm.grundlage, offene_fragen: parsed.offeneFragen, content_hash: hash,
     schutzwall: schutzwall(spec, spec.prompts.werkfortschreibung.version, versuche, befunde),
     audit_trail: [{ event: "created", ts, actor: "metawerk-pipeline", content_hash: hash }],
