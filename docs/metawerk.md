@@ -310,3 +310,22 @@ echten Bestand.
   die nur `aufgenommen`e Bestimmungen mit Vorbemerkung und Versionsverlauf
   zeigt, sowie Leser-Impulse nach dem Muster des bestehenden Vorschlags-Wegs
   (`/api/vorschlag`, #109: einreichen, ablegen, menschlich prüfen).
+
+
+## Werkstellen-Anker und Neuschnitt des Grundwerks
+
+`werk:<id>` ist `sha1(Chunk-Text)`. Wird `werk-chunks.json` neu geschnitten (z. B. nach `pnpm build:ebook` oder einem Lauf von validate-corpus), verschwinden IDs, obwohl die Stelle im Grundwerk steht — `validate` und CI würden rot.
+
+Darum trägt jeder Datensatz zu jedem `werk:`-Anker einen **Text-Fingerabdruck** (optionales Frontmatter-Feld `anker_fingerprints`, abwärtskompatibel):
+
+```yaml
+anker_fingerprints:
+  werk:4bf95981164b:
+    fp: 10627224d5dff45c      # sha256 des normalisierten Chunk-Textes (16 Hex)
+    anfang: der mensch wird durch die begegnung …   # erste 12 Wörter, normalisiert
+```
+
+- Fehlt eine ID, sucht `validate` den Chunk mit gleichem `fp` (oder, wenn kein Chunk mehr identisch ist, den **eindeutigen** Chunk, der mit `anfang` beginnt) und meldet eine **Warnung** mit der neuen ID. Löst weder ID noch Fingerabdruck auf, bleibt es ein **Fehler**.
+- `pnpm metawerk validate --fix-anchors` stellt solche Anker um, ergänzt fehlende Fingerabdrücke und hängt je Datensatz ein `korrektur`-Event (actor `metawerk-pipeline`, unveränderter `content_hash`) an. Text, Status und Hash bleiben; `compareRevision` erlaubt Änderungen an `anker`/`anker_fingerprints` nur zusammen mit einem neuen `korrektur`-Event.
+- Neu erzeugte Resonanzen und Bestimmungen schreiben die Fingerabdrücke selbst.
+- `prompts/metawerk/spannungen.json` führt pro Werk-Anker ein `zitat`; `metawerkSpec.test.ts` prüft, dass es im Chunk steht. Nach einem Neuschnitt dort die Chunk-ID per Zitat nachziehen.

@@ -8,7 +8,7 @@ import { loadSpec, parseFormprinzipien } from "../metawerk/lib/spec";
 import { loadKontext, loadRecords, ankerKontext } from "../metawerk/lib/store";
 import { assembleFortschreibung, assembleResonanz, guardResonanz, planFortschreibung } from "../metawerk/lib/pipeline";
 import { parseModelOutput } from "../metawerk/lib/output";
-import { hashImpuls, impulsId, validateResonanz, type ImpulsRecord } from "../metawerk/lib/schema";
+import { hashImpuls, impulsId, validateResonanz, werkFingerprint, type ImpulsRecord } from "../metawerk/lib/schema";
 import fs from "node:fs";
 
 const ROOT = path.resolve(__dirname, "../..");
@@ -85,7 +85,7 @@ describe("Resonanzstelle: Montage (Dry-Run)", () => {
   });
   it("die Spannungs-Anker der Fokus-Spannungen sind erlaubt", () => {
     expect(a.fokusSpannungen).toContain("relationale-ontologie-asymmetrie");
-    expect(a.erlaubteAnker).toContain("werk:06c921c0f134");
+    expect(a.erlaubteAnker).toContain("werk:4bf95981164b");
   });
   it("eine formtreue Antwort wird zum gültigen raw-Datensatz (Fixture, kein Modell-Output)", () => {
     const prose = fs.readFileSync(path.join(__dirname, "fixtures/metawerk/gute-resonanz.txt"), "utf8");
@@ -93,7 +93,7 @@ describe("Resonanzstelle: Montage (Dry-Run)", () => {
       "=== VORBEMERKUNG ===", "Maschinelle Resonanz auf einen humanen Impuls; ungeprüft.",
       "=== TEXT ===", prose,
       "=== SPANNUNGEN ===", "relationale-ontologie-asymmetrie",
-      "=== ANKER ===", "werk:06c921c0f134", "begriff:zwischen",
+      "=== ANKER ===", "werk:4bf95981164b", "begriff:zwischen",
       "=== OFFENE_FRAGEN ===", "Ersetzt die Erzählung den Stand?",
     ].join("\n");
     const ctx = ankerKontext(k, { ...recs, impulse: [{ file: "x", md: "", rec: IMP }] });
@@ -104,6 +104,9 @@ describe("Resonanzstelle: Montage (Dry-Run)", () => {
     expect(g.record.status).toBe("raw");
     expect(g.record.herkunft).toBe("human-made-resonanz");
     expect(validateResonanz(g.record, spec.spannungen, ctx, 6)).toEqual([]);
+    // Neu erzeugte Datensätze tragen den Text-Fingerabdruck jedes werk:-Ankers
+    expect(Object.keys(g.record.anker_fingerprints ?? {})).toEqual(["werk:4bf95981164b"]);
+    expect(g.record.anker_fingerprints?.["werk:4bf95981164b"].fp).toBe(werkFingerprint(k.werk.find(c => c.id === "4bf95981164b")!.text));
   });
   it("unerlaubte und erfundene Anker werden abgewiesen", () => {
     const out = "=== VORBEMERKUNG ===\nMaschinell.\n=== TEXT ===\nx\n=== SPANNUNGEN ===\nrelationale-ontologie-asymmetrie\n=== ANKER ===\nwerk:ffffffffffff\nbegriff:gibtsnicht\n";

@@ -11,7 +11,7 @@ import { NODES, PRINZIP_GROUPS } from "../../../client/src/data/conceptGraph.js"
 import { parseFrontmatter as parseCorpusFm, extractFrageAntwort } from "../../lib/frontmatter.js";
 import { splitFrontmatter } from "./spec.js";
 import {
-  parseRecord, type AnkerKontext, type Art, type AuditEvent, type BestimmungRecord, type ImpulsRecord,
+  parseRecord, ankerFingerprints, parseAnker, resolveWerkViaFingerprint, type AnkerKontext, type Art, type AuditEvent, type BestimmungRecord, type ImpulsRecord,
   type ResonanzRecord, type Status, canTransition,
 } from "./schema.js";
 import type { Doc } from "./retrieval.js";
@@ -90,6 +90,7 @@ export function loadRecords(): {
 export function ankerKontext(k: Kontext, recs: ReturnType<typeof loadRecords>): AnkerKontext {
   return {
     werkChunks: new Set(k.werk.map(c => c.id)),
+    werkTexte: new Map(k.werk.map(c => [c.id, c.text])),
     begriffe: new Set(k.begriffe.map(b => b.id)),
     korpus: new Map(k.korpus.map(e => [e.id, e.status])),
     erkenntnisse: new Set(k.erkenntnisse.map(e => e.id)),
@@ -119,6 +120,48 @@ export function changeStatus(md: string, to: Status, actor: string, notiz: strin
   const ev: AuditEvent = { event: "status-changed", ts, actor, from, to, ...(notiz ? { notiz } : {}) };
   const next = { ...fm, status: to, audit_trail: [...((fm.audit_trail as AuditEvent[]) ?? []), ev] };
   return `---\n${stringifyYaml(next, { lineWidth: 0 }).trimEnd()}\n---\n${m[2]}`;
+}
+
+/**
+ * Referenzkorrektur: stellt werk:-Anker eines bestehenden Datensatzes um
+ * (`mapping`: werk:alt → werk:neu), schreibt die Text-Fingerabdrücke aller
+ * werk:-Anker neu und hängt ein korrektur-Event an. Der Body, status, Hash
+ * und alle anderen Felder bleiben unverändert (content_hash zählt nur Text,
+ * nicht Anker). Liefert null, wenn sich nichts ändert.
+ */
+export function korrigiereAnker(md: string, mapping: Map<string, string>, ctx: AnkerKontext, actor: string, notiz: string, ts: string): string | null {
+  const s = md.replace(/\r\n?/g, "\n");
+  const m = s.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  if (!m) throw new Error("Frontmatter fehlt");
+  const { fm } = splitFrontmatter(s);
+  const alt = (fm.anker as string[] | undefined) ?? [];
+  const neu = [...new Set(alt.map(a => mapping.get(a) ?? a))];
+  const fps = ankerFingerprints(neu, ctx);
+  const gleicheAnker = JSON.stringify(alt) === JSON.stringify(neu);
+  const gleicheFp = JSON.stringify(fm.anker_fingerprints ?? undefined) === JSON.stringify(fps);
+  if (gleicheAnker && gleicheFp) return null;
+  const next: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(fm)) {
+    if (k === "anker_fingerprints") continue;
+    next[k] = k === "anker" ? neu : v;
+    if (k === "anker" && fps) next.anker_fingerprints = fps;
+  }
+  const ev: AuditEvent = { event: "korrektur", ts, actor, content_hash: String(fm.content_hash), notiz };
+  next.audit_trail = [...((fm.audit_trail as AuditEvent[]) ?? []), ev];
+  return `---\n${stringifyYaml(next, { lineWidth: 0 }).trimEnd()}\n---\n${m[2]}`;
+}
+
+/** Für `validate --fix-anchors`: fehlende werk:-Anker eines Datensatzes über den Fingerabdruck auflösen. */
+export function ankerMappingPerFingerprint(fm: Record<string, unknown>, ctx: AnkerKontext): Map<string, string> {
+  const out = new Map<string, string>();
+  const fps = (fm.anker_fingerprints ?? {}) as Record<string, { fp: string; anfang: string }>;
+  for (const a of (fm.anker as string[] | undefined) ?? []) {
+    const p = parseAnker(a);
+    if (p?.typ !== "werk" || ctx.werkChunks.has(p.id)) continue;
+    const neu = resolveWerkViaFingerprint(fps[a], ctx);
+    if (neu) out.set(a, `werk:${neu.id}`);
+  }
+  return out;
 }
 
 // ─── Korpus-Hilfen ──────────────────────────────────────────────────────────
