@@ -1,3 +1,4 @@
+import { aktuelleChunksFuer, loadWerkStellenRegister } from "./werkAnker.js";
 /**
  * pipeline.ts — Prompt-Montage und Schutzwall-Prüfung für beide Dienste.
  * Ohne Netz-Zugriff: bekommt den geladenen Kontext und liefert System-/User-
@@ -13,7 +14,7 @@ import {
   GEPRUEFT, bestimmungId, hashBestimmung, hashResonanz, resonanzId, validateBestimmung, validateResonanz,
   type AnkerKontext, type BestimmungRecord, type ImpulsRecord, type Problem, type ResonanzRecord,
 } from "./schema.js";
-import { begriffDocs, erkDocs, korpusDocs, werkDocs, type Kontext, type loadRecords } from "./store.js";
+import { ROOT, begriffDocs, erkDocs, korpusDocs, werkDocs, type Kontext, type loadRecords } from "./store.js";
 
 type Records = ReturnType<typeof loadRecords>;
 
@@ -78,8 +79,10 @@ function baseVars(spec: MetawerkSpec, art: "resonanz" | "bestimmung") {
 
 function werkBlock(k: Kontext, ids: string[]): string {
   const byId = new Map(k.werk.map(c => [c.id, c]));
+  const reg = loadWerkStellenRegister(ROOT);
   return ids.map(id => {
-    const c = byId.get(id);
+    // Alte Chunk-ID: die Stelle über das Werkstellen-Register im aktuellen Index finden.
+    const c = byId.get(id) ?? byId.get(aktuelleChunksFuer(id, reg, k.werk)[0] ?? "");
     return c ? `[werk:${id}] (${c.chapterTitle ?? c.part}) ${clip(c.text, 700)}` : "";
   }).filter(Boolean).join("\n\n");
 }

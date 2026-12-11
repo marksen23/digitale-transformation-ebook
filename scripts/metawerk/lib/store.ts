@@ -87,9 +87,11 @@ export function loadRecords(): {
   };
 }
 
+import { gueltigeWerkIds, loadWerkStellenRegister } from "./werkAnker.js";
+
 export function ankerKontext(k: Kontext, recs: ReturnType<typeof loadRecords>): AnkerKontext {
   return {
-    werkChunks: new Set(k.werk.map(c => c.id)),
+    werkChunks: gueltigeWerkIds(k.werk, loadWerkStellenRegister(ROOT)),
     begriffe: new Set(k.begriffe.map(b => b.id)),
     korpus: new Map(k.korpus.map(e => [e.id, e.status])),
     erkenntnisse: new Set(k.erkenntnisse.map(e => e.id)),

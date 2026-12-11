@@ -6,6 +6,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { loadSpec, parseFormprinzipien } from "../metawerk/lib/spec";
 import { loadKontext, loadRecords, ankerKontext } from "../metawerk/lib/store";
+import { loadWerkStellenRegister, zitatAnWerkstelle } from "../metawerk/lib/werkAnker";
 import { assembleFortschreibung, assembleResonanz, guardResonanz, planFortschreibung } from "../metawerk/lib/pipeline";
 import { parseModelOutput } from "../metawerk/lib/output";
 import { hashImpuls, impulsId, validateResonanz, type ImpulsRecord } from "../metawerk/lib/schema";
@@ -51,8 +52,8 @@ describe("Spezifikation", () => {
       expect(s.begriffe.length).toBeGreaterThan(0);
       for (const b of s.begriffe) expect(begriffe.has(b), `${s.id}: Begriff ${b}`).toBe(true);
       for (const w of s.werkAnker) {
-        expect(werk.has(w.chunk), `${s.id}: Chunk ${w.chunk}`).toBe(true);
-        expect(werk.get(w.chunk), `${s.id}: Zitat in ${w.chunk}`).toContain(norm(w.zitat));
+        expect(ankerKontext(k, loadRecords()).werkChunks.has(w.chunk), `${s.id}: Chunk ${w.chunk}`).toBe(true);
+        expect(zitatAnWerkstelle(w.chunk, w.zitat, loadWerkStellenRegister(ROOT), k.werk), `${s.id}: Zitat in ${w.chunk}`).toBe(true);
       }
     }
   });

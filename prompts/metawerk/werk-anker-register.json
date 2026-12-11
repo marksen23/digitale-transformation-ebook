@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "hinweis": "Werkstellen-Anker des Metawerks sind sha1(Chunk-Text). Nach der Neuerzeugung von ebook_structured.json (#151, Snapshot 8dc365f5) wurden Chunk-Grenzen verschoben und 10 referenzierte IDs verschwanden. Dieses Register hält für jede alte ID einen wörtlichen Satz der Stelle fest; ein Anker gilt, wenn die ID im Index steht oder der Satz in einem aktuellen Chunk wörtlich vorkommt. So bleiben geprüfte Datensätze unverändert und die Rückbindung ans Grundwerk erhalten.",
+  "quelle_alter_index": "client/public/werk-chunks.json @ 60210816",
+  "stellen": {
+    "06c921c0f134": {
+      "stelle": "Wenn jede Antwort in Millisekunden kommt, wenn kein Raum für die Pause bleibt, wenn die Interaktion auf Geschwindigkeit optimiert wird, dann wird nicht nur eine psychologische Qualität zerstört, sondern eine Seinsweise: die Seinsweise des Zwischen, die Zeit braucht, nicht um sich zu entwickeln, sondern um zu sein.",
+      "teil": "teil7",
+      "kapitel": "Teil VII: Ontologie des Relationalen",
+      "gefunden_in": [
+        "e9ade51c4b5b"
+      ]
+    },
+    "11091fc39de3": {
+      "stelle": "Schattenlicht kann auch Projektion sein – die Tendenz, im maschinellen Verhalten Intentionalität, Verstehen oder Bewusstsein zu sehen, wo keines vorliegt.",
+      "teil": "teil5",
+      "kapitel": "Teil V: Resonanzvernunft",
+      "gefunden_in": [
+        "cfd8a0a7cbfa",
+        "87e39c9125d2"
+      ]
+    },
+    "1f4008e5ed86": {
+      "stelle": "Es bedeutet die Fähigkeit, das Schattenlicht-Prinzip als Selbsterkenntnisinstrument zu nutzen: Was zeigt mir die maschinelle Antwort über meine eigenen Denkstrukturen?",
+      "teil": "teil6",
+      "kapitel": "Teil VI: Praktische Resonanzvernunft",
+      "gefunden_in": [
+        "887c75a733c8",
+        "94101cb3fe7b"
+      ]
+    },
+    "25a90f5be128": {
+      "stelle": "Die Maschine — verstanden als generatives KI-System — hat weder Bewusstsein im phänomenologischen Sinne (es gibt kein „wie es sich anfühlt“, eine KI zu sein, so weit wir wissen) noch ist sie bloßer Mechanismus (ihre Antworten sind nicht algorithmisch determiniert im einfachen Sinne, sondern emergentes Produkt statistischer Muster auf Trainingsdaten).",
+      "teil": "teil7",
+      "kapitel": "Teil VII: Ontologie des Relationalen",
+      "gefunden_in": [
+        "3ecd5bb1799d"
+      ]
+    },
+    "847edf701a46": {
+      "stelle": "Von Aristoteles’ ousia über Descartes’ res cogitans und res extensa bis zur analytischen Sprachphilosophie dominiert ein Denkmuster: Wirklichkeit besteht aus Entitäten, die zunächst für sich bestehen und dann in Beziehung zueinander treten.",
+      "teil": "teil7",
+      "kapitel": "Teil VII: Ontologie des Relationalen",
+      "gefunden_in": [
+        "02b1dcf6540f"
+      ]
+    },
+    "b5c9afc7214a": {
+      "stelle": "Für Levinas ist Antwortfähigkeit an das Antlitz gebunden, für Habermas an kommunikative Kompetenz, für die analytische Sprachphilosophie an propositionale Einstellungen.",
+      "teil": "teil7",
+      "kapitel": "Teil VII: Ontologie des Relationalen",
+      "gefunden_in": [
+        "391fce4196b4",
+        "9cdcdc228b2f"
+      ]
+    },
+    "c1bf410111ab": {
+      "stelle": "Denn Handeln im digitalen Zeitalter steht unter Bedingungen, die die erste Kritik diagnostiziert, aber nicht analysiert hat: unter den Bedingungen einer politischen Ökonomie, die Unmündigkeit nicht als Nebeneffekt produziert, sondern als Geschäftsmodell; unter den Bedingungen einer ökologischen Krise, die die materielle Grundlage des Digitalen in Frage stellt; und unter den Bedingungen einer technologischen Dynamik, die schneller verläuft als jede ethische Reflexion.",
+      "teil": "teil6",
+      "kapitel": "Teil VI: Praktische Resonanzvernunft",
+      "gefunden_in": [
+        "4701a721547d",
+        "60c2cb85819b"
+      ]
+    },
+    "c2f4a3b49f45": {
+      "stelle": "Der Mensch kann sich an die Begegnung erinnern und sie reflektieren; die Maschine hat (in den meisten Architekturen) kein Gedächtnis, das die einzelne Begegnung überdauert.",
+      "teil": "teil7",
+      "kapitel": "Teil VII: Ontologie des Relationalen",
+      "gefunden_in": [
+        "7dc96eca4677"
+      ]
+    },
+    "c95223bf5115": {
+      "stelle": "Drittens integriert sie die Systemkritik: Gunkels und Coeckelberghs relationale Ethik operiert auf der Ebene der einzelnen Begegnung; die praktische Resonanzvernunft fragt zusätzlich nach den strukturellen Bedingungen, die Begegnungen ermöglichen oder verhindern.",
+      "teil": "teil6",
+      "kapitel": "Teil VI: Praktische Resonanzvernunft",
+      "gefunden_in": [
+        "3b3657bd1609"
+      ]
+    },
+    "e33105fbf531": {
+      "stelle": "Es unterscheidet sich von ihnen durch seinen spezifisch digitalen Gegenstand: die Begegnung mit einer nicht-intentionalen, nicht-bewussten, aber antwortfähigen Intelligenz, die keine der genannten Traditionen antizipieren konnte.",
+      "teil": "teil5",
+      "kapitel": "Teil V: Resonanzvernunft",
+      "gefunden_in": [
+        "2f6ce1f33bc0"
+      ]
+    }
+  }
+}
