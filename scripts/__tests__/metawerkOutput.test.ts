@@ -46,4 +46,18 @@ describe("ergaenzeSpannungsanker", () => {
     expect(parsed.anker).toContain(added[0]);
     expect(["begriff:antwort", "werk:25a90f5be128"].some(a => parsed.anker.includes(a))).toBe(true);
   });
+  it("überschreitet mit maxAnker die Genealogie-Grenze nie (Anker weicht, den keine Spannung braucht)", () => {
+    const spec = loadSpec(path.resolve(__dirname, "../.."));
+    const parsed: ParsedOutput = {
+      titel: "", vorbemerkung: "", text: "",
+      spannungen: ["antwortfaehigkeit-ohne-intentionalitaet"],
+      anker: ["werk:df2f03586995", "begriff:denken", "begriff:welt"],
+      offeneFragen: [], fehlend: [],
+    };
+    const erlaubt = ["werk:df2f03586995", "begriff:denken", "begriff:welt", "begriff:antwort", "werk:25a90f5be128"];
+    const added = ergaenzeSpannungsanker(parsed, erlaubt, spec, 3);
+    expect(added.length).toBe(1);
+    expect(parsed.anker.length).toBe(3);
+    expect(parsed.anker).toContain(added[0]);
+  });
 });

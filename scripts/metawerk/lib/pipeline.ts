@@ -198,16 +198,31 @@ export function assembleFortschreibung(spec: MetawerkSpec, k: Kontext, recs: Rec
 // ─── Prüfung der Modellantwort ──────────────────────────────────────────────
 
 
-/** Fehlende Pflichtanker einer deklarierten Spannung aus der erlaubten Liste ergänzen. */
-export function ergaenzeSpannungsanker(parsed: ParsedOutput, erlaubt: string[], spec: MetawerkSpec): string[] {
+/**
+ * Fehlende Pflichtanker einer deklarierten Spannung aus der erlaubten Liste ergänzen.
+ * Mit `maxAnker` überschreitet die Ergänzung die Genealogie-Grenze nie: ist die Liste voll,
+ * weicht der letzte Anker, den keine deklarierte Spannung braucht; gibt es keinen, bleibt die Ergänzung aus.
+ */
+export function ergaenzeSpannungsanker(parsed: ParsedOutput, erlaubt: string[], spec: MetawerkSpec, maxAnker = Number.POSITIVE_INFINITY): string[] {
   const added: string[] = [];
+  const gebraucht = new Set(parsed.spannungen.flatMap(sid => {
+    const s = spec.spannungen.spannungen.find(x => x.id === sid);
+    return s ? spannungAnker(s) : [];
+  }));
   for (const sid of parsed.spannungen) {
     const s = spec.spannungen.spannungen.find(x => x.id === sid);
     if (!s) continue;
     const need = spannungAnker(s);
     if (need.some(a => parsed.anker.includes(a))) continue;
     const add = need.find(a => erlaubt.includes(a));
-    if (add) { parsed.anker.push(add); added.push(add); }
+    if (!add) continue;
+    if (parsed.anker.length >= maxAnker) {
+      let weg = -1;
+      for (let i = parsed.anker.length - 1; i >= 0; i--) if (!gebraucht.has(parsed.anker[i]!)) { weg = i; break; }
+      if (weg < 0) continue;
+      parsed.anker.splice(weg, 1);
+    }
+    parsed.anker.push(add); added.push(add);
   }
   return added;
 }
@@ -232,7 +247,7 @@ function schutzwall(spec: MetawerkSpec, promptVersion: number, versuche: number,
 }
 
 export function guardResonanz(spec: MetawerkSpec, parsed: ParsedOutput, asm: Assembly, ctx: AnkerKontext, impuls: ImpulsRecord, model: string, ts: string, versuche: number): GuardResult<ResonanzRecord> {
-  ergaenzeSpannungsanker(parsed, asm.erlaubteAnker, spec);
+  ergaenzeSpannungsanker(parsed, asm.erlaubteAnker, spec, LIMITS.resonanz.maxAnker);
   const befunde = formBefunde(spec, parsed, "resonanz", asm.erlaubteAnker, asm.fugenAusnahmen);
   const hash = hashResonanz(impuls.text, parsed.vorbemerkung, parsed.text);
   const record: ResonanzRecord = {
@@ -248,7 +263,7 @@ export function guardResonanz(spec: MetawerkSpec, parsed: ParsedOutput, asm: Ass
 }
 
 export function guardBestimmung(spec: MetawerkSpec, parsed: ParsedOutput, asm: Assembly, ctx: AnkerKontext, plan: FortschreibungPlan, model: string, ts: string, versuche: number): GuardResult<BestimmungRecord> {
-  ergaenzeSpannungsanker(parsed, asm.erlaubteAnker, spec);
+  ergaenzeSpannungsanker(parsed, asm.erlaubteAnker, spec, LIMITS.bestimmung.maxAnker);
   const befunde = formBefunde(spec, parsed, "bestimmung", asm.erlaubteAnker, asm.fugenAusnahmen);
   if (!parsed.titel) befunde.push({ regel: "format", prinzip: "Ausgabeformat", schwere: "fehler", detail: "TITEL fehlt" });
   const hash = hashBestimmung(parsed.titel, parsed.vorbemerkung, parsed.text);
