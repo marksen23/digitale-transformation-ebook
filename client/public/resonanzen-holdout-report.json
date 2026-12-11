@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-10T21:06:46.986Z",
+  "generatedAt": "2026-12-11T16:45:07.679Z",
   "checked": 78,
-  "stable": 26,
-  "shifted": 29,
+  "stable": 24,
+  "shifted": 31,
   "drifted": 23,
   "details": [
     {
@@ -85,9 +85,9 @@
       "current": [
         "MX7BU2GD-6F44F153",
         "MX7BSPJZ-3DB7DBBE",
-        "MX966KKB-340AFE7D"
+        "MXJ7Q059-6355C2AD"
       ],
-      "overlap": 3
+      "overlap": 2
     },
     {
       "id": "MASTER-66481FCB",
@@ -267,9 +267,9 @@
       "current": [
         "MPUFUBU5-A4BC72BE",
         "MP4HT65S-E31FDB00",
-        "MOHVDNEU-D3F7EEB5"
+        "MXJ7S081-986D356E"
       ],
-      "overlap": 3
+      "overlap": 2
     },
     {
       "id": "MWXURIG0-8075679A",

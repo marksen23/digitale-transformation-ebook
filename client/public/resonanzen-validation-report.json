@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-10T21:06:34.908Z",
-  "filesChecked": 650,
+  "generatedAt": "2026-12-11T16:44:39.224Z",
+  "filesChecked": 662,
   "errors": 0,
-  "warnings": 125,
+  "warnings": 130,
   "issues": [
     {
       "level": "warning",
@@ -498,6 +498,12 @@
     },
     {
       "level": "warning",
+      "file": "content/resonanzen/raw/dialog/freiheit+selbst/2026-12-11-MXJ7RIB9-1F96470F.md",
+      "rule": "content-hash-mismatch",
+      "detail": "expected 4507df577e466598, computed 6707171d91e51d32 — Tampering oder nachträgliche Edit?"
+    },
+    {
+      "level": "warning",
       "file": "content/resonanzen/raw/dialog/gelassenheit/2026-11-20-MWP86WNM-ADEDD949.md",
       "rule": "content-hash-mismatch",
       "detail": "expected a55b006fdaef5d3e, computed d12babe0cd22b651 — Tampering oder nachträgliche Edit?"
@@ -555,6 +561,12 @@
       "file": "content/resonanzen/raw/dialog/lm-begegnung+entfremdung/2026-11-28-MX06GDPU-3E16CF3B.md",
       "rule": "content-hash-mismatch",
       "detail": "expected d0d32cfdacf46061, computed ab66ebf3eac171c9 — Tampering oder nachträgliche Edit?"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/raw/dialog/lm-spiegel+andere/2026-12-11-MXJ7SHNN-B950B27D.md",
+      "rule": "content-hash-mismatch",
+      "detail": "expected 0316b0ed58f77e95, computed e1ee35af473e256e — Tampering oder nachträgliche Edit?"
     },
     {
       "level": "warning",
@@ -618,9 +630,21 @@
     },
     {
       "level": "warning",
+      "file": "content/resonanzen/raw/dialog/schweigen+gelassenheit/2026-12-11-MXJ7Q059-6355C2AD.md",
+      "rule": "content-hash-mismatch",
+      "detail": "expected 008a4273a6d4a03d, computed 21da6b8c8c714310 — Tampering oder nachträgliche Edit?"
+    },
+    {
+      "level": "warning",
       "file": "content/resonanzen/raw/dialog/schweigen+wahrheit/2026-11-28-MX06F24A-8E9E95EB.md",
       "rule": "content-hash-mismatch",
       "detail": "expected cda0356bed1ad11a, computed ecfe46f5058cb0b9 — Tampering oder nachträgliche Edit?"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/raw/dialog/schweigen+zeit/2026-12-11-MXJ7QLOB-3A2EA672.md",
+      "rule": "content-hash-mismatch",
+      "detail": "expected a26eef439e98e29e, computed bb084dda5e12bef4 — Tampering oder nachträgliche Edit?"
     },
     {
       "level": "warning",
@@ -696,6 +720,12 @@
     },
     {
       "level": "warning",
+      "file": "content/resonanzen/raw/dialog/wesen+antwort/2026-12-11-MXJ7T77M-2C528A89.md",
+      "rule": "content-hash-mismatch",
+      "detail": "expected ca57dc60bf9a72a0, computed 129dc0e1f2f5db4b — Tampering oder nachträgliche Edit?"
+    },
+    {
+      "level": "warning",
       "file": "content/resonanzen/raw/dialog/zeit+schweigen/2026-12-04-MX966KKB-340AFE7D.md",
       "rule": "content-hash-mismatch",
       "detail": "expected 1a6bfaa610ce36b7, computed 327d7cd6fccbbca4 — Tampering oder nachträgliche Edit?"
@@ -757,18 +787,18 @@
   ],
   "aggregates": {
     "byEndpoint": {
-      "analyse": 167,
+      "analyse": 170,
       "chapter": 70,
-      "dialog": 164,
-      "path-analyse": 84,
+      "dialog": 169,
+      "path-analyse": 87,
       "enkidu": 73,
-      "graph-chat": 61,
+      "graph-chat": 62,
       "passage": 22,
       "translate": 9
     },
     "byStatus": {
       "published": 307,
-      "raw": 265,
+      "raw": 277,
       "rejected": 28,
       "approved": 50
     },

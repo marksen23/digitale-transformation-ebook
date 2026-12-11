@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T21:06:48.284Z",
+  "generatedAt": "2026-12-11T16:45:14.281Z",
   "clusters": [
     {
       "anchor": "dialog:lm-spiegel+zeit+sein+werden",
@@ -680,7 +680,7 @@
     }
   ],
   "stats": {
-    "totalAnchors": 320,
+    "totalAnchors": 331,
     "withMultipleVariants": 49,
     "withMaster": 49,
     "staleMasters": 3
