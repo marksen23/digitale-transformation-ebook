@@ -7,7 +7,9 @@
  *   pnpm metawerk resonanz --impuls <IMP-…> [--dry-run] [--embed] [--backend auto|gemini|claude]
  *   pnpm metawerk fortschreibung [--spannung <id>] [--thema "…"] [--slug <slug>] [--dry-run]
  *   pnpm metawerk review <RST-…|BST-slug@vN|IMP-…> --status geprueft|aufgenommen|verworfen|raw --actor <Name> [--notiz "…"]
- *   pnpm metawerk validate [--base origin/main]
+ *   pnpm metawerk validate [--base origin/main] [--fix-anchors]
+ *        --fix-anchors: stellt veraltete werk:-Anker per Text-Fingerabdruck um und ergänzt fehlende
+ *        Fingerabdrücke (hängt je Datensatz ein korrektur-Event an; Text/Status/Hash bleiben)
  *   pnpm metawerk status
  *   pnpm metawerk kandidaten [--spannung <id>] [--limit n|0=alle] [--md <datei>]
  *   pnpm metawerk pruefe-text <datei> [--art resonanz|bestimmung] [--spannungen a,b]
@@ -24,7 +26,7 @@ import {
   hashImpuls, impulsId, renderBestimmung, renderImpuls, renderResonanz, slugify, tensionCoverage,
   nextTension, validateImpuls, type ImpulsRecord, type Problem, type Status, STATUS,
 } from "./lib/schema.js";
-import { DIRS, MW, ROOT, ankerKontext, changeStatus, corpusHumanQuestion, loadKontext, loadRecords, writeNew } from "./lib/store.js";
+import { DIRS, MW, ROOT, ankerKontext, ankerMappingPerFingerprint, changeStatus, corpusHumanQuestion, korrigiereAnker, loadKontext, loadRecords, writeNew } from "./lib/store.js";
 import { validateAll } from "./lib/validate.js";
 import { waehleKandidaten, type KandidatQuelle } from "./lib/kandidaten.js";
 import { assembleFortschreibung, assembleResonanz, guardBestimmung, guardResonanz, planFortschreibung, type Assembly } from "./lib/pipeline.js";
@@ -234,6 +236,28 @@ function cmdReview(): void {
 
 // ─── validate ───────────────────────────────────────────────────────────────
 
+/** Stellt werk:-Anker per Fingerabdruck um und ergänzt fehlende Fingerabdrücke. Schreibt nur Frontmatter. */
+function fixAnchors(): number {
+  const k = loadKontext();
+  const recs = loadRecords();
+  const ctx = ankerKontext(k, recs);
+  let n = 0;
+  for (const r of [...recs.resonanzen, ...recs.bestimmungen]) {
+    const { fm } = splitFrontmatter(r.md.replace(/\r\n?/g, "\n"));
+    const mapping = ankerMappingPerFingerprint(fm, ctx);
+    const notiz = mapping.size
+      ? "Werkstellen-Anker per Text-Fingerabdruck auf aktuelle Chunk-IDs umgestellt; Inhalt unverändert"
+      : "Text-Fingerabdrücke der Werkstellen-Anker ergänzt; Inhalt unverändert";
+    const next = korrigiereAnker(r.md, mapping, ctx, "metawerk-pipeline", notiz, now());
+    if (!next) continue;
+    fs.writeFileSync(r.file, next, "utf8");
+    n++;
+    console.log(`  ✎ ${rel(r.file)}: ${mapping.size ? [...mapping].map(([a, b]) => `${a} → ${b}`).join(", ") : "Fingerabdrücke ergänzt"}`);
+  }
+  console.log(n ? `✓ ${n} Datensätze korrigiert (Referenzkorrektur, Inhalt unverändert)` : "✓ nichts zu korrigieren");
+  return n;
+}
+
 function runValidate(base?: string): { fehler: number; warnungen: number } {
   const recs = loadRecords();
   const probs = validateAll(base);
@@ -378,7 +402,7 @@ async function main(): Promise<void> {
     case "resonanz": return cmdResonanz();
     case "fortschreibung": return cmdFortschreibung();
     case "review": return cmdReview();
-    case "validate": { const r = runValidate(flag("base")); if (r.fehler) process.exit(1); return; }
+    case "validate": { if (has("fix-anchors")) fixAnchors(); const r = runValidate(flag("base")); if (r.fehler) process.exit(1); return; }
     case "status": return cmdStatus();
     case "kandidaten": return cmdKandidaten();
     case "pruefe-text": return cmdPruefeText();

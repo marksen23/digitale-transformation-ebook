@@ -31,6 +31,69 @@ export function hashBestimmung(titel: string, vorbemerkung: string, text: string
   return contentHashFor(titel.trim(), `${vorbemerkung.trim()}\n\n${text.trim()}`);
 }
 
+// ─── Text-Fingerabdruck der Werkstellen ─────────────────────────────────────
+
+/**
+ * Werk-Chunk-IDs sind sha1(Chunk-Text). Ändert sich die Segmentierung
+ * (Neuerzeugung von ebook_structured.json / werk-chunks.json), verschwinden
+ * IDs, obwohl die Stelle im Grundwerk steht. Deshalb trägt jeder Datensatz
+ * zu jedem werk:-Anker einen Text-Fingerabdruck (optionales Feld
+ * `anker_fingerprints`, abwärtskompatibel): fp = Hash des normalisierten
+ * Chunk-Textes, anfang = die ersten Wörter des normalisierten Textes.
+ */
+export interface AnkerFingerprint { fp: string; anfang: string }
+export type AnkerFingerprints = Record<string, AnkerFingerprint>;
+
+/** Normalisierung: klein, Anführungs-/Gedankenstriche vereinheitlicht, alles Nicht-Alphanumerische → Leerzeichen. */
+export function normWerkText(t: string): string {
+  return t.toLowerCase()
+    .replace(/[\u2010-\u2015\u2212]/g, "-")
+    .replace(/[^a-zäöüß0-9]+/g, " ")
+    .trim();
+}
+export function werkFingerprint(text: string): string {
+  return crypto.createHash("sha256").update(normWerkText(text)).digest("hex").slice(0, 16);
+}
+const ANFANG_WOERTER = 12;
+export function werkAnfang(text: string): string {
+  return normWerkText(text).split(" ").slice(0, ANFANG_WOERTER).join(" ");
+}
+export function fingerprintFor(text: string): AnkerFingerprint {
+  return { fp: werkFingerprint(text), anfang: werkAnfang(text) };
+}
+
+/** Fingerabdrücke für alle werk:-Anker einer Liste (nur wo der Chunk-Text bekannt ist). */
+export function ankerFingerprints(anker: string[], ctx: AnkerKontext): AnkerFingerprints | undefined {
+  if (!ctx.werkTexte) return undefined;
+  const out: AnkerFingerprints = {};
+  for (const a of anker) {
+    const p = parseAnker(a);
+    if (p?.typ !== "werk") continue;
+    const t = ctx.werkTexte.get(p.id);
+    if (t !== undefined) out[a] = fingerprintFor(t);
+  }
+  return Object.keys(out).length ? out : undefined;
+}
+
+/**
+ * Löst einen fehlenden Werk-Anker über den gespeicherten Fingerabdruck auf:
+ * 1. exakter Text-Fingerabdruck eines aktuellen Chunks,
+ * 2. sonst eindeutiger Chunk, dessen Text mit dem gespeicherten Anfang beginnt.
+ * Liefert die vorgeschlagene neue ID oder null.
+ */
+export function resolveWerkViaFingerprint(fp: AnkerFingerprint | undefined, ctx: AnkerKontext): { id: string; via: "fingerprint" | "anfang" } | null {
+  if (!fp || !ctx.werkTexte) return null;
+  const exact: string[] = [];
+  const begin: string[] = [];
+  for (const [id, text] of ctx.werkTexte) {
+    if (fp.fp && werkFingerprint(text) === fp.fp) exact.push(id);
+    else if (fp.anfang && normWerkText(text).startsWith(fp.anfang)) begin.push(id);
+  }
+  if (exact.length === 1) return { id: exact[0], via: "fingerprint" };
+  if (exact.length === 0 && begin.length === 1) return { id: begin[0], via: "anfang" };
+  return null;
+}
+
 // ─── Status-Gate ────────────────────────────────────────────────────────────
 
 export const STATUS = ["raw", "geprueft", "aufgenommen", "verworfen"] as const;
@@ -112,6 +175,8 @@ export interface ResonanzRecord {
   status: Status;
   spannungen: string[];
   anker: string[];
+  /** Optional (abwärtskompatibel): Text-Fingerabdruck je werk:-Anker, siehe oben. */
+  anker_fingerprints?: AnkerFingerprints;
   offene_fragen: string[];
   content_hash: string;
   schutzwall: Schutzwall;
@@ -135,6 +200,8 @@ export interface BestimmungRecord {
   thema: string;
   spannungen: string[];
   anker: string[];
+  /** Optional (abwärtskompatibel): Text-Fingerabdruck je werk:-Anker, siehe oben. */
+  anker_fingerprints?: AnkerFingerprints;
   grundlage: string[];
   offene_fragen: string[];
   content_hash: string;
@@ -207,6 +274,8 @@ export function immutableBody(md: string): string {
 
 export interface AnkerKontext {
   werkChunks: Set<string>;
+  /** id → Chunk-Text (optional; ohne ihn greift der Fingerabdruck-Fallback nicht). */
+  werkTexte?: Map<string, string>;
   begriffe: Set<string>;
   /** id → status für den Resonanz-Korpus (resonanzen-index.json) */
   korpus: Map<string, string>;
@@ -298,7 +367,19 @@ function checkCommon(out: Problem[], r: ResonanzRecord | BestimmungRecord, art: 
   if (anker.length > maxAnker) prob(out, r.id, "genealogie", `${anker.length} Anker > ${maxAnker} (sparsame Genealogie)`);
   if (!anker.some(a => a.startsWith("begriff:"))) prob(out, r.id, "kopplung", "kein Begriffsnetz-Anker (Kopplung ans Grundwerk)");
   if (!anker.some(a => a.startsWith("werk:"))) prob(out, r.id, "kopplung", "keine Werkstelle als Anker");
-  for (const a of anker) { const e = resolveAnker(a, ctx); if (e) prob(out, r.id, "anker", e); }
+  for (const a of anker) {
+    const e = resolveAnker(a, ctx);
+    if (!e) continue;
+    if (a.startsWith("werk:")) {
+      // Segmentierung geändert? Dann über den Text-Fingerabdruck auflösen: nur Warnung mit neuem ID-Vorschlag.
+      const neu = resolveWerkViaFingerprint(r.anker_fingerprints?.[a], ctx);
+      if (neu) {
+        prob(out, r.id, "anker-fingerprint", `${e}; Text steht jetzt in werk:${neu.id} (per ${neu.via === "fingerprint" ? "Text-Fingerabdruck" : "Textanfang"}) — \`pnpm metawerk validate --fix-anchors\` stellt um`, "warnung");
+        continue;
+      }
+    }
+    prob(out, r.id, "anker", e);
+  }
   // Jede deklarierte Spannung ist über ihre Begriffe/Werkstellen angebunden
   for (const sid of r.spannungen ?? []) {
     const s = spec.spannungen.find(x => x.id === sid);
@@ -367,6 +448,8 @@ export function validateVersionChain(slug: string, versions: number[]): Problem[
 
 /** Frontmatter-Felder, die sich nach der Erzeugung ändern dürfen (Review). */
 const MUTABLE_FM = new Set(["status", "audit_trail"]);
+/** Referenzfelder: dürfen sich nur ändern, wenn dazu ein neues korrektur-Event angehängt wurde (Inhalt bleibt, Verweis wird nachgezogen). */
+const KORREKTUR_FM = new Set(["anker", "anker_fingerprints"]);
 
 /**
  * Vergleicht eine Datei mit ihrem Stand auf der Basis (z. B. origin/main).
@@ -381,11 +464,15 @@ export function compareRevision(art: Art, oldMd: string, newMd: string): string[
   }
   if (immutableBody(oldMd) !== immutableBody(newMd)) errs.push("Text einer bestehenden Fassung wurde überschrieben (neue Fassung als neue Version anlegen)");
   const a = splitFrontmatter(oldMd).fm, b = splitFrontmatter(newMd).fm;
+  const ta = (a.audit_trail as unknown[]) ?? [], tb = (b.audit_trail as unknown[]) ?? [];
+  const neueKorrektur = tb.slice(ta.length).some(e => (e as AuditEvent)?.event === "korrektur");
   for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
     if (MUTABLE_FM.has(k)) continue;
-    if (JSON.stringify(a[k]) !== JSON.stringify(b[k])) errs.push(`Feld „${k}“ einer bestehenden Fassung geändert`);
+    if (KORREKTUR_FM.has(k) && neueKorrektur) continue;
+    if (JSON.stringify(a[k]) !== JSON.stringify(b[k])) errs.push(KORREKTUR_FM.has(k)
+      ? `Feld „${k}“ einer bestehenden Fassung geändert, ohne dass ein korrektur-Event im audit_trail es begründet`
+      : `Feld „${k}“ einer bestehenden Fassung geändert`);
   }
-  const ta = (a.audit_trail as unknown[]) ?? [], tb = (b.audit_trail as unknown[]) ?? [];
   if (tb.length < ta.length || ta.some((e, i) => JSON.stringify(e) !== JSON.stringify(tb[i]))) errs.push("audit_trail wurde umgeschrieben statt ergänzt");
   return errs;
 }
