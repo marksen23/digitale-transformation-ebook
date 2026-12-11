@@ -18,6 +18,12 @@
 import { loadIndex, type IndexEntry } from "./indexUpdater.js";
 import { findPublicErkenntnis } from "./erkenntnisPublic.js";
 import { chapterLanding, conceptLanding, listChapters, listConcepts } from "./landings.js";
+import {
+  BESTIMMUNGEN_PATH,
+  DIRECTION_PATH,
+  bridgeHref,
+  serverBridgeConfig,
+} from "../../shared/resonanzvernunftBridge.js";
 
 export const SITE_URL = (
   process.env.SITE_URL ?? "https://digitale-transformation-ebook.de"
@@ -415,6 +421,14 @@ export async function renderSeoHtml(template: string, rawPath: string): Promise<
   let snapshot: string;
   let robots: string | undefined;
   let ogImage: string | undefined;
+  // Metawerk-Bestimmungen haben hier keine HTML-Route. Sie liegen als
+  // Markdown unter content/metawerk/ und werden auf resonanzvernunft.com
+  // veröffentlicht (`/bestimmungen/<slug>/`). Solange diese Seite den Text
+  // nicht ausliefert, gibt es nichts, dessen Canonical umzuziehen wäre.
+  // Buch, Begriffe und Resonanzen bleiben hier kanonisch — das Begriffsnetz
+  // ist die Quelle, die andere Seite die lesende Ansicht.
+  // Vertrag für eine künftige Route: bestimmungCanonical() in
+  // shared/resonanzvernunftBridge.ts (nur bei angeschalteter Brücke).
   const canonical = `${SITE_URL}${path === "/" ? "/" : path}`;
 
   const m = path.match(/^\/resonanz\/([A-Za-z0-9-]+)$/);
@@ -515,6 +529,16 @@ export async function renderSeoHtml(template: string, rawPath: string): Promise<
     .replace("<!--SEO-BODY-->", snapshot);
 }
 
+/** Hinweis auf die Denkrichtung, nur wenn die Brücke an ist. */
+function bridgeLlmsLines(): string[] {
+  const cfg = serverBridgeConfig();
+  if (!cfg.live) return [];
+  return [
+    `> Denkrichtung und Metawerk: ${bridgeHref(cfg.origin, DIRECTION_PATH)}`,
+    `> Veröffentlichte Bestimmungen: ${bridgeHref(cfg.origin, BESTIMMUNGEN_PATH)}`,
+  ];
+}
+
 // ─── llms-full.txt (GEO: kuratierter Volltext-Dump für KI-Agenten) ───────
 /**
  * llmstxt.org-Konvention: llms-full.txt = die Inhalte selbst (nicht nur Links).
@@ -534,6 +558,7 @@ export async function buildLlmsFullText(): Promise<string> {
     `> Autor: ${AUTHOR}. Sprache: Deutsch. Stand: ${new Date().toISOString().slice(0, 10)}.`,
     `> ${curated.length} kuratierte Resonanzen. Permalink-Schema: ${SITE_URL}/resonanz/{id}`,
     `> Struktur/Navigation: ${SITE_URL}/llms.txt · Maschinenlesbar: ${SITE_URL}/resonanzen-index.json`,
+    ...bridgeLlmsLines(),
     ``,
   ];
   const blocks = curated.map((e) => {

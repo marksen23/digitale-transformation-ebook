@@ -44,8 +44,8 @@ export default function MobileCover() {
 
   return (
     <div style={{
-      position: "fixed", inset: 0, overflowY: "auto", background: coverBg,
-      paddingTop: "calc(20px + env(safe-area-inset-top, 0px))",
+      position: "fixed", top: "var(--bridge-h, 0px)", left: 0, right: 0, bottom: 0, overflowY: "auto", background: coverBg,
+      paddingTop: "calc(20px + var(--bridge-safe, env(safe-area-inset-top, 0px)))",
       paddingBottom: "calc(20px + env(safe-area-inset-bottom, 0px))",
     }}>
       <div style={{

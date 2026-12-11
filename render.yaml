@@ -53,6 +53,15 @@ services:
         value: https://digitale-transformation-ebook.de
       - key: VITE_SITE_URL
         value: https://digitale-transformation-ebook.de
+      # Brücke zu resonanzvernunft.com. Sichtbar erst bei LIVE=1 und einem
+      # Neubau (Vite brennt beides ins Frontend). Default verborgen, bis die
+      # Domain live ist. Der Server liest dieselben Namen zur Laufzeit
+      # (Hinweis in llms-full.txt). Der Deploy-Hook der anderen Seite ist
+      # ein GitHub-Actions-Secret, nicht diese Umgebung.
+      - key: VITE_RESONANZVERNUNFT_URL
+        value: https://resonanzvernunft.com
+      - key: VITE_RESONANZVERNUNFT_LIVE
+        value: "0"
       # LAUNCH-SCHALTER: erst NACH dem DNS-Flip auf "1" setzen. Dann leiten
       # *.onrender.com / *.netlify.app per 301 auf die de-Domain um (bündelt
       # SEO-Signale). Vorher AUS lassen — sonst leitet onrender auf eine noch

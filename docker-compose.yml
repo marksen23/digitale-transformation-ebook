@@ -15,6 +15,8 @@ services:
         VITE_ANALYTICS_WEBSITE_ID: ${VITE_ANALYTICS_WEBSITE_ID:-}
         VITE_OAUTH_PORTAL_URL: ${VITE_OAUTH_PORTAL_URL:-}
         VITE_APP_ID: ${VITE_APP_ID:-}
+        VITE_RESONANZVERNUNFT_URL: ${VITE_RESONANZVERNUNFT_URL:-https://resonanzvernunft.com}
+        VITE_RESONANZVERNUNFT_LIVE: ${VITE_RESONANZVERNUNFT_LIVE:-}
     image: digitale-transformation-ebook:local
     restart: unless-stopped
     # Laufzeit auf dem ASUS (16 GB, davon WSL). Der Build liegt außerhalb
@@ -31,6 +33,8 @@ services:
       PORT: ${PORT:-3000}
       SITE_URL: ${SITE_URL:-https://digitale-transformation-ebook.de}
       CANONICAL_REDIRECT: ${CANONICAL_REDIRECT:-0}
+      VITE_RESONANZVERNUNFT_URL: ${VITE_RESONANZVERNUNFT_URL:-https://resonanzvernunft.com}
+      VITE_RESONANZVERNUNFT_LIVE: ${VITE_RESONANZVERNUNFT_LIVE:-0}
       # Privater Speicher (Newsletter, Werkstatt, Duelle, Vorschläge, Aufrufe).
       # Liegt auf dem benannten Volume, nicht im Container-Dateisystem.
       DATA_DIR: /data

@@ -7,6 +7,7 @@ import { useTheme } from "@/contexts/ThemeContext";
 import { EDGES, NODES } from "@/data/conceptGraph";
 import { C_DARK, C_LIGHT, DISPLAY, MONO, SERIF, type Palette } from "@/lib/theme";
 import SiteFooter from "@/components/SiteFooter";
+import AufResonanzvernunft from "@/components/AufResonanzvernunft";
 
 function relatedOf(id: string): Array<{ id: string; fullLabel: string }> {
   const ids = new Set<string>();
@@ -75,6 +76,7 @@ function Concept({ C, id, node }: { C: Palette; id: string; node: (typeof NODES)
         <Link href="/begriffe" style={{ color: C.accentText, textDecoration: "none" }}>Alle Begriffe</Link>
       </p>
       <h1 style={{ fontFamily: DISPLAY, fontSize: "2rem", color: C.textBright, marginTop: 0 }}>{node.fullLabel}</h1>
+      <AufResonanzvernunft surfaceId={node.id} />
       <p style={{ fontFamily: SERIF, fontSize: "1.08rem", lineHeight: 1.55 }}>{node.description}</p>
       <p>
         <Link href={`/landkarte?begriff=${encodeURIComponent(node.id)}`} style={{ color: C.accentText }}>In der Landkarte</Link>

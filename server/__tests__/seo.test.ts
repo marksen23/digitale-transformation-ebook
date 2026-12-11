@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { buildSitemap, hreflangLinks, renderSeoHtml, SITE_URL } from "../lib/seo.js";
+import { afterEach, describe, expect, it } from "vitest";
+import { buildLlmsFullText, buildSitemap, hreflangLinks, renderSeoHtml, SITE_URL } from "../lib/seo.js";
 
 const TEMPLATE =
   '<!doctype html><html><head><title>raw</title><meta name="description" content="raw" /><!--SEO-HEAD--></head><body><div id="root"><!--SEO-BODY--></div></body></html>';
@@ -97,4 +97,27 @@ describe("SEO-Route-Meta", () => {
     expect(missing).toContain("noindex");
     expect(xml).not.toContain(`${SITE_URL}/admin`);
   });
+
+  it("lässt Buch, Begriff und Resonanz hier kanonisch, auch wenn die Brücke an ist", async () => {
+    process.env.VITE_RESONANZVERNUNFT_LIVE = "1";
+    process.env.VITE_RESONANZVERNUNFT_URL = "https://resonanzvernunft.com";
+    try {
+      for (const path of ["/", "/werk", "/begriff/resonanzvernunft", "/begriffsnetz", "/resonanzen"]) {
+        const html = await renderSeoHtml(TEMPLATE, path);
+        expect(canonicalOf(html), path).toBe(`${SITE_URL}${path === "/" ? "/" : path}`);
+        expect(canonicalOf(html), path).not.toContain("resonanzvernunft.com");
+      }
+      const llms = await buildLlmsFullText();
+      expect(llms).toContain("https://resonanzvernunft.com/");
+      expect(llms).toContain("https://resonanzvernunft.com/bestimmungen/");
+    } finally {
+      delete process.env.VITE_RESONANZVERNUNFT_LIVE;
+      delete process.env.VITE_RESONANZVERNUNFT_URL;
+    }
+  });
+});
+
+afterEach(() => {
+  delete process.env.VITE_RESONANZVERNUNFT_LIVE;
+  delete process.env.VITE_RESONANZVERNUNFT_URL;
 });

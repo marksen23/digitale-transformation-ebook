@@ -465,14 +465,14 @@ export default function EnkiduPage({ onClose }: EnkiduPageProps) {
 
   // ─── Overlay container ────────────────────────────────────────
   const overlayStyle: React.CSSProperties = {
-    position: "fixed", inset: 0, zIndex: 50,
+    position: "fixed", top: "var(--bridge-h, 0px)", left: 0, right: 0, bottom: 0, zIndex: 50,
     background: C.void, color: C.text,
     fontFamily: C.serif, fontSize: "1.1rem", lineHeight: "1.7",
     overflowX: "hidden",
     // Landing-Screen: kein Scrollen — fixer Vollbild-Screen
     overflowY: screen === "landing" ? "hidden" : undefined,
     // Safe Area: Nav-Leiste oben, Android-Systemleiste unten freistellen
-    paddingTop: "env(safe-area-inset-top, 0px)",
+    paddingTop: "var(--bridge-safe, env(safe-area-inset-top, 0px))",
     paddingBottom: "env(safe-area-inset-bottom, 0px)",
   };
 
@@ -756,7 +756,7 @@ export default function EnkiduPage({ onClose }: EnkiduPageProps) {
 
   return (
     <div className="enkidu-grain" style={overlayStyle}>
-      <nav className="enkidu-nav" style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, display: "flex", alignItems: "center", justifyContent: "space-between", borderBottom: `1px solid ${screen !== "landing" ? C.border : "transparent"}`, background: screen !== "landing" ? (isDark ? "rgba(8,8,8,0.92)" : "rgba(240,236,228,0.92)") : "transparent", backdropFilter: screen !== "landing" ? "blur(12px)" : "none", transition: "border-color 0.4s, background 0.4s" }}>
+      <nav className="enkidu-nav" style={{ position: "fixed", top: "var(--bridge-h, 0px)", left: 0, right: 0, zIndex: 100, display: "flex", alignItems: "center", justifyContent: "space-between", borderBottom: `1px solid ${screen !== "landing" ? C.border : "transparent"}`, background: screen !== "landing" ? (isDark ? "rgba(8,8,8,0.92)" : "rgba(240,236,228,0.92)") : "transparent", backdropFilter: screen !== "landing" ? "blur(12px)" : "none", transition: "border-color 0.4s, background 0.4s" }}>
         <span style={{ fontFamily: C.mono, fontSize: "0.8rem", letterSpacing: "0.18em", color: C.accent, textTransform: "uppercase", flexShrink: 0, display: "inline-flex", alignItems: "center", gap: "0.3em" }}>
           Enkidu
           <BlinkCursor style={{ width: "0.45em", height: "0.85em" }} />

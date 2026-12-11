@@ -140,6 +140,8 @@ die Woche. Blueprint-Default ist `0` (nur der Knopf im Admin).
 | Variable | Default | Wozu |
 |---|---|---|
 | `SITE_URL`, `VITE_SITE_URL` | `https://digitale-transformation-ebook.de` | Kanonische Links, Mails, Zitate. `VITE_` gilt zur Build-Zeit |
+| `VITE_RESONANZVERNUNFT_URL` | `https://resonanzvernunft.com` | Ziel der Brücke zur Denkrichtung. `VITE_` gilt zur Build-Zeit, der Server liest denselben Namen zur Laufzeit |
+| `VITE_RESONANZVERNUNFT_LIVE` | `0` | `1` zeigt die Bereichsleiste und die Begriffs-Links. Erst setzen, wenn die Domain live ist, dann neu bauen |
 | `CANONICAL_REDIRECT` | `0` | `1` erst nach dem DNS-Flip: 301 von onrender/netlify auf die de-Domain |
 | `NODE_ENV` | `production` auf Render | HSTS und statische Pfade |
 | `PORT` | `3000` | Listen-Port |
@@ -152,6 +154,22 @@ die Woche. Blueprint-Default ist `0` (nur der Knopf im Admin).
 Schwellen der Kuratierung (`AUTO_CURATE_*`, `PRESCORE_*`, `SYNTHESIS_*`,
 `CONCEPT_NEW_*`) haben Defaults im Code und lassen sich über die Umgebung
 oder `/admin/settings` verschieben. Sie stehen nicht im Blueprint.
+
+### Brücke nach resonanzvernunft.com
+
+Die Denkrichtung und das Metawerk haben eine eigene Seite. Hier bleibt das
+Werk. Die Leiste und die Links „Auf resonanzvernunft.com“ unter Resonanzvernunft,
+Resonanzimperativ, Weltfaltung und der Prinzip-Gruppe Schattenlicht sind aus,
+bis `VITE_RESONANZVERNUNFT_LIVE=1` beim Frontend-Build gesetzt ist.
+
+Bestimmungen aus `content/metawerk/` erscheinen auf dieser Seite nicht als
+HTML. Ihr Canonical liegt deshalb nicht hier. Steht die Brücke an, nennt
+`llms-full.txt` die andere Adresse.
+
+Ein Push auf `main`, der `content/metawerk/**`, `prompts/metawerk/spannungen.json`
+oder `client/src/data/conceptGraph.ts` trifft, ruft den Deploy-Hook der
+anderen Seite. Secret `RENDER_DEPLOY_HOOK_RESONANZVERNUNFT` (GitHub Actions).
+Fehlt es, passiert nichts.
 
 ## Lizenz
 

@@ -34,6 +34,44 @@
   transform: translateY(0);
 }
 
+/* Brücke zu resonanzvernunft.com. --bridge-h bleibt 0, solange <html>
+   kein data-rv-bridge trägt (Flag aus). --bridge-safe übernimmt dann
+   die Notch; ist die Leiste da, steckt die Notch in ihrer Höhe. */
+html[data-rv-bridge="1"] {
+  --bridge-h: calc(1.75rem + env(safe-area-inset-top, 0px));
+  --bridge-safe: 0px;
+}
+
+.rv-bridge {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  box-sizing: border-box;
+  height: var(--bridge-h, 1.75rem);
+  padding: env(safe-area-inset-top, 0px) 1rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+
+.rv-bridge a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+@media print {
+  .rv-bridge { display: none !important; }
+  html[data-rv-bridge="1"] {
+    --bridge-h: 0px;
+    --bridge-safe: 0px;
+  }
+}
+
 /* ── Mobile overlay Einblend-Animationen ────────────────────────────────────
    Vollbild-Overlays (Inhaltsverzeichnis, Suche) kommen von rechts; Bottom-
    Sheets verwenden CSS-Transform-Transition direkt in den Komponenten. */

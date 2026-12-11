@@ -348,7 +348,7 @@ export default function WerkPage() {
       ref={scrollRef}
       data-scroll
       style={{
-        position: "fixed", top: 0, left: 0, right: 0, bottom: 0,
+        position: "fixed", top: "var(--bridge-h, 0px)", left: 0, right: 0, bottom: 0,
         overflowY: "auto", WebkitOverflowScrolling: "touch",
         background: isDark ? PAPER.warmDark : PAPER.warmLight,
         paddingBottom: "env(safe-area-inset-bottom, 0px)",

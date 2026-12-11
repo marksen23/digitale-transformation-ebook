@@ -71,6 +71,10 @@ export default function AppFrame({ children }: { children: React.ReactNode }) {
   const locale = useLocale();
   const isReading = isReadingPath(location);
   const FRAME_HEIGHT = isReading ? FRAME_HEIGHT_READING : FRAME_HEIGHT_TOOL;
+  // Brücke aus: beide Variablen fallen auf den bisherigen Rahmen zurück.
+  const bridgeOffset = "var(--bridge-h, 0px)";
+  const frameSafe = "var(--bridge-safe, env(safe-area-inset-top, 0px))";
+  const frameBlock = `calc(${FRAME_HEIGHT}px + ${bridgeOffset} + ${frameSafe})`;
   // Reader-first-Kern (Mobile-Design): der Werk-Reader übernimmt auf dem
   // Telefon selbst die volle Fläche (kein Header, eigene schmale Fußzeile
   // mit Inhalt/Suche/Aa) — MobileReader (in WerkPage) ersetzt Header +
@@ -121,7 +125,7 @@ export default function AppFrame({ children }: { children: React.ReactNode }) {
     <>
       <header
         style={{
-          position: "fixed", top: 0, left: 0, right: 0, zIndex: 300,
+          position: "fixed", top: bridgeOffset, left: 0, right: 0, zIndex: 300,
           height: FRAME_HEIGHT,
           display: "flex", alignItems: "center", gap: "0.5rem",
           padding: "0 1rem",
@@ -133,7 +137,7 @@ export default function AppFrame({ children }: { children: React.ReactNode }) {
           // border-Lines, weil border bei position:fixed wackeln kann.
           borderBottom: `1px solid ${C.border}`,
           boxShadow: `0 1px 0 ${isDark ? "rgba(245,158,11,0.08)" : "rgba(180,83,9,0.08)"}, 0 2px 4px rgba(0,0,0,0.04)`,
-          paddingTop: "env(safe-area-inset-top, 0px)",
+          paddingTop: frameSafe,
         }}
       >
         {/* Logo-Mark — Initial-Glyphe (Inkunabel-Geste) + gesperrter Werktitel.
@@ -331,7 +335,7 @@ export default function AppFrame({ children }: { children: React.ReactNode }) {
         aria-hidden={!drawerOpen}
         style={{
           position: "fixed",
-          top: `calc(${FRAME_HEIGHT}px + env(safe-area-inset-top, 0px))`,
+          top: frameBlock,
           left: 0, right: 0, zIndex: 295,
           background: headerBg,
           backdropFilter: "blur(14px) saturate(140%)",
@@ -415,7 +419,7 @@ export default function AppFrame({ children }: { children: React.ReactNode }) {
         onClick={() => setDrawerOpen(false)}
         style={{
           position: "fixed",
-          top: `calc(${FRAME_HEIGHT}px + env(safe-area-inset-top, 0px))`,
+          top: frameBlock,
           left: 0, right: 0, bottom: 0,
           zIndex: 290,
           background: backdropColor,
@@ -435,9 +439,9 @@ export default function AppFrame({ children }: { children: React.ReactNode }) {
       <main
         id="main"
         style={{
-          paddingTop: `calc(${FRAME_HEIGHT}px + env(safe-area-inset-top, 0px))`,
+          paddingTop: frameBlock,
           minHeight: "100dvh",
-          ["--app-frame-h" as string]: `calc(${FRAME_HEIGHT}px + env(safe-area-inset-top, 0px))`,
+          ["--app-frame-h" as string]: frameBlock,
         }}
       >
         <OnboardingHint />
