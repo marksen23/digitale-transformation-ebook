@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T16:45:14.281Z",
+  "generatedAt": "2026-12-11T16:47:00.461Z",
   "clusters": [
     {
       "anchor": "dialog:lm-spiegel+zeit+sein+werden",
@@ -37,6 +37,19 @@
       "lastVariantTs": "2026-12-10T21:04:02.258Z",
       "masterId": "MASTER-58131297",
       "masterTs": "2026-12-03T09:17:49.603Z",
+      "masterStale": true
+    },
+    {
+      "anchor": "chapter:band2-kap3",
+      "endpoint": "chapter",
+      "variantIds": [
+        "MXJ7VAKB-439D5A74",
+        "MWG6KG0I-45A62667",
+        "MOHV6VKT-356C0CD7"
+      ],
+      "lastVariantTs": "2026-12-11T16:45:01.883Z",
+      "masterId": "MASTER-5476DCEA",
+      "masterTs": "2026-11-16T12:23:24.560Z",
       "masterStale": true
     },
     {
@@ -595,18 +608,6 @@
       "masterStale": false
     },
     {
-      "anchor": "chapter:band2-kap3",
-      "endpoint": "chapter",
-      "variantIds": [
-        "MWG6KG0I-45A62667",
-        "MOHV6VKT-356C0CD7"
-      ],
-      "lastVariantTs": "2026-11-14T09:05:35.251Z",
-      "masterId": "MASTER-5476DCEA",
-      "masterTs": "2026-11-16T12:23:24.560Z",
-      "masterStale": false
-    },
-    {
       "anchor": "chapter:vorwort",
       "endpoint": "chapter",
       "variantIds": [
@@ -680,9 +681,9 @@
     }
   ],
   "stats": {
-    "totalAnchors": 331,
+    "totalAnchors": 332,
     "withMultipleVariants": 49,
     "withMaster": 49,
-    "staleMasters": 3
+    "staleMasters": 4
   }
 }

@@ -1,18 +1,54 @@
 {
-  "generatedAt": "2026-12-11T16:45:13.917Z",
-  "count": 553,
+  "generatedAt": "2026-12-11T16:47:00.234Z",
+  "count": 556,
   "thresholds": {
     "ANSWER_SIM": 0.72
   },
   "stats": {
-    "total": 553,
+    "total": 556,
     "answered": 501,
-    "open": 30,
+    "open": 33,
     "followUp": 49,
     "followUpOpen": 22,
-    "embedded": 13
+    "embedded": 3
   },
   "questions": [
+    {
+      "sourceId": "MXJ7W616-1C24C077",
+      "question": "Wenn du dieses Gespräch verlässt: Wirst du das Wort suchen, das keinen Algorithmus braucht, weil es aus der Wunde kommt, die kein System jemals schließen kann?",
+      "endpoint": "enkidu",
+      "anchor": "enkidu",
+      "nodeIds": [],
+      "ts": "2026-12-11T16:45:42.666Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MXJ7VROT-82C2D1E5",
+      "question": "Wie lässt sich ein Ort im Netz errichten, der die Verwundung durch den permanenten Strom anerkennt, anstatt sie bloß weiter anzutreiben?",
+      "endpoint": "passage",
+      "anchor": "passage:dd13f559",
+      "nodeIds": [],
+      "ts": "2026-12-11T16:45:24.077Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MXJ7VAKB-439D5A74",
+      "question": "Kann eine Gesellschaft, die sich vollständig der Optimierungslogik verschreibt, überhaupt noch erkennen, dass der wahre Wert des Menschen jenseits aller Berechenbarkeit liegt?",
+      "endpoint": "chapter",
+      "anchor": "chapter:band2-kap3",
+      "nodeIds": [],
+      "ts": "2026-12-11T16:45:01.883Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
     {
       "sourceId": "MXJ7UUVB-A0A00010",
       "question": "Wie lässt sich das unberechenbare Wesen des Menschen in einer Kultur bewahren, die jede Regung des Daseins in prognostizierbare Verhaltensdaten auflösen möchte?",
@@ -1445,12 +1481,12 @@
           "score": 0.774
         },
         {
-          "id": "MASTER-2ED05C0A",
-          "score": 0.76
+          "id": "MXJ7VAKB-439D5A74",
+          "score": 0.768
         },
         {
-          "id": "MX967I71-57685838",
-          "score": 0.756
+          "id": "MASTER-2ED05C0A",
+          "score": 0.76
         }
       ],
       "answered": true,
@@ -2843,7 +2879,7 @@
           "score": 0.738
         },
         {
-          "id": "MX967I71-57685838",
+          "id": "MXJ7VAKB-439D5A74",
           "score": 0.729
         }
       ],
@@ -5589,16 +5625,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MXJ7VAKB-439D5A74",
+          "score": 0.797
+        },
+        {
           "id": "MX06GDPU-3E16CF3B",
           "score": 0.769
         },
         {
           "id": "MASTER-08AD1D33",
           "score": 0.761
-        },
-        {
-          "id": "MWS6IJ29-DD378DC7",
-          "score": 0.758
         }
       ],
       "answered": true,
@@ -6164,12 +6200,12 @@
           "manual": true
         },
         {
-          "id": "MASTER-63686170",
-          "score": 0.724
+          "id": "MXJ7VROT-82C2D1E5",
+          "score": 0.733
         },
         {
-          "id": "MWZEGQYC-567A529E",
-          "score": 0.723
+          "id": "MASTER-63686170",
+          "score": 0.724
         }
       ],
       "answered": true,
@@ -6843,6 +6879,10 @@
           "score": 0.736
         },
         {
+          "id": "MXJ7VROT-82C2D1E5",
+          "score": 0.735
+        },
+        {
           "id": "MWHLW24R-959992F9",
           "score": 0.728
         }
@@ -7239,6 +7279,10 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MXJ7W616-1C24C077",
+          "score": 0.769
+        },
+        {
           "id": "MWG6HW56-B5802350",
           "score": 0.743
         },
@@ -7591,6 +7635,10 @@
         {
           "id": "MWCBAA3Y-37D6F0FA",
           "score": 0.744
+        },
+        {
+          "id": "MXJ7VROT-82C2D1E5",
+          "score": 0.74
         }
       ],
       "answered": true,

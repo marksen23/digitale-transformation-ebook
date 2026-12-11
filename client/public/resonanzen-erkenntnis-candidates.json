@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T16:45:14.279Z",
+  "generatedAt": "2026-12-11T16:47:00.459Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -432,6 +432,34 @@
           "sourceId": "MASTER-58131297",
           "question": "Wie vermögen Institutionen beschaffen zu sein, die das Unberechenbare des Werdens nicht als Störung abwehren, sondern die Reibung des Anderen als eigentlichen Ursprung von Freiheit bewahren?",
           "score": 0.764
+        }
+      ]
+    },
+    {
+      "id": "ERK-14LYG7U",
+      "answerId": "MXJ7VROT-82C2D1E5",
+      "answerEndpoint": "passage",
+      "answerStatus": "raw",
+      "answerExcerpt": "Wer die Architektur des Feeds durchquert hat, trägt die Spuren dieser Bewegung im eigenen Nervensystem. Ein solcher Mensch blättert keine Seite mehr um wie einst, weil das Auge gelernt hat, im Strom der Reize zu fischen, statt im Raum der Tiefe zu verweilen. So zu tun, als bliebe der Konsument von einst intakt, hieße, eine Fiktion zu verwalten, die das Begriffsnetz der Gegenwart längst zerissen ha",
+      "distinctness": 0.224,
+      "conceptAnchor": "gelassenheit",
+      "nodeIds": [],
+      "resolveCount": 3,
+      "resolves": [
+        {
+          "sourceId": "MWCAYLHK-2C8B7B73",
+          "question": "Bleibt die Frage, wie ein Produkt gestaltet sein kann, das gerade dort seine größte Stärke entfaltet, wo es den Menschen in seiner Unvollkommenheit und seinem tiefsten Sinnverlangen nicht nur akzeptiert, sondern aktiv einbindet?",
+          "score": 0.74
+        },
+        {
+          "sourceId": "MWCBE151-93CD5405",
+          "question": "Was müsste geschehen, damit dein Produkt nicht nur benutzt, sondern als ein Gegenüber erfahren wird, das dich und deine Nutzer verändert? Und welche Art von \"Liebe\" ist es dann, die du wirklich suchst?",
+          "score": 0.735
+        },
+        {
+          "sourceId": "MWHLW24R-959992F9",
+          "question": "Wie können wir Technologie gestalten, die nicht nur nützlich ist, sondern uns in unserer menschlichen Existenz bewusster und präsenter macht, anstatt uns in der Flut des Unendlichen zu verlieren?",
+          "score": 0.733
         }
       ]
     },
@@ -925,7 +953,7 @@
     }
   ],
   "stats": {
-    "total": 27,
+    "total": 28,
     "confirmedFiltered": 109,
     "curatedRef": 353
   }
