@@ -11,6 +11,7 @@ import {
   NODES, EDGES, CAT_COLOR, categoryLabel, CANVAS_W, CANVAS_H, type ConceptNode,
 } from "@/data/conceptGraph";
 import BegriffVorschlag from "@/components/BegriffVorschlag";
+import AufResonanzvernunft from "@/components/AufResonanzvernunft";
 import type { ResonanzEntry } from "@/lib/resonanzenIndex";
 import type { PromotedEdge } from "@/lib/promotedEdges";
 import { useInteractiveCanvas } from "@/hooks/useInteractiveCanvas";
@@ -96,9 +97,9 @@ export default function MobileLandkarte({
 
   return (
     <div style={{
-      position: "fixed", inset: 0, display: "flex", flexDirection: "column",
+      position: "fixed", top: "var(--bridge-h, 0px)", left: 0, right: 0, bottom: 0, display: "flex", flexDirection: "column",
       background: C.void, color: C.text,
-      paddingTop: "env(safe-area-inset-top, 0px)",
+      paddingTop: "var(--bridge-safe, env(safe-area-inset-top, 0px))",
     }}>
       {/* ── Header ── */}
       <div style={{
@@ -378,6 +379,7 @@ export default function MobileLandkarte({
                 {sheetNode.description}
               </p>
             )}
+            <AufResonanzvernunft surfaceId={sheetNode.id} />
 
             <div style={{ height: 1, background: C.border, marginBottom: 12 }} />
 

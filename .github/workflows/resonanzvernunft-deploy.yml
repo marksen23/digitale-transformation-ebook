@@ -1,0 +1,41 @@
+name: Resonanzvernunft neu ausliefern
+
+# Push auf main, der das Metawerk oder das Begriffsnetz ändert, stößt den
+# Render-Deploy der statischen Seite resonanzvernunft.com an. Die Seite
+# holt diese Daten beim Build aus diesem Repository.
+#
+# Bewusst nicht dabei: client/public/werk-chunks.json. Der Korpus-Bot
+# schreibt die Datei bei fast jedem Lauf neu; jeder solche Push würde die
+# andere Seite neu bauen. Absatz-Links dort ziehen beim nächsten Metawerk-
+# oder Begriffsnetz-Push nach.
+#
+# Der Hook ist das Actions-Secret RENDER_DEPLOY_HOOK_RESONANZVERNUNFT
+# (Render → Static Site → Deploy Hook). Fehlt es, endet der Schritt mit
+# Exit 0 und ohne Meldung — die Domain ist noch nicht live.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "content/metawerk/**"
+      - "prompts/metawerk/spannungen.json"
+      - "client/src/data/conceptGraph.ts"
+
+permissions:
+  contents: read
+
+jobs:
+  hook:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Deploy-Hook
+        env:
+          RENDER_DEPLOY_HOOK_RESONANZVERNUNFT: ${{ secrets.RENDER_DEPLOY_HOOK_RESONANZVERNUNFT }}
+        run: |
+          set -euo pipefail
+          if [ -z "${RENDER_DEPLOY_HOOK_RESONANZVERNUNFT}" ]; then
+            exit 0
+          fi
+          curl -fsS --max-time 30 -X POST -o /dev/null --retry 2 --retry-delay 3 \
+            "${RENDER_DEPLOY_HOOK_RESONANZVERNUNFT}"

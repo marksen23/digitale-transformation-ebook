@@ -47,6 +47,8 @@ jobs:
           build-args: |
             VITE_ANALYTICS_ENDPOINT=${{ vars.VITE_ANALYTICS_ENDPOINT }}
             VITE_ANALYTICS_WEBSITE_ID=${{ vars.VITE_ANALYTICS_WEBSITE_ID }}
+            VITE_RESONANZVERNUNFT_URL=${{ vars.VITE_RESONANZVERNUNFT_URL }}
+            VITE_RESONANZVERNUNFT_LIVE=${{ vars.VITE_RESONANZVERNUNFT_LIVE }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 

@@ -7,6 +7,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import AppFrame from "./components/AppFrame";
+import BridgeBand from "./components/BridgeBand";
 import InstallBanner from "./components/InstallBanner";
 import OfflineNotice from "./components/OfflineNotice";
 import { SERIF_BODY } from "@/lib/theme";
@@ -245,6 +246,7 @@ function App() {
           <Toaster />
           <OfflineNotice />
           <InstallBanner />
+          <BridgeBand />
           <Router />
         </TooltipProvider>
       </ThemeProvider>

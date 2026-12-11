@@ -1375,7 +1375,7 @@ export default function Home() {
   }
 
   return (
-    <div className={`h-dvh flex flex-col ${darkMode ? 'bg-stone-950 text-stone-200' : 'bg-stone-50 text-stone-800'}`}>
+    <div className={`h-dvh flex flex-col ${darkMode ? 'bg-stone-950 text-stone-200' : 'bg-stone-50 text-stone-800'}`} style={{ paddingTop: "var(--bridge-h, 0px)" }}>
       {/* ─── Service-Worker-Update-Toast ──────────────────────── */}
       <AnimatePresence>
         {swNeedsRefresh && (

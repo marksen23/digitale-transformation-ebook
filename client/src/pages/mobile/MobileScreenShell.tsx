@@ -23,8 +23,8 @@ interface Props {
 export default function MobileScreenShell({ C, title, meta, onBack, isDark, children }: Props) {
   return (
     <div className="mobile-fade-in" style={{
-      position: "fixed", inset: 0, display: "flex", flexDirection: "column",
-      background: C.void, paddingTop: "env(safe-area-inset-top, 0px)",
+      position: "fixed", top: "var(--bridge-h, 0px)", left: 0, right: 0, bottom: 0, display: "flex", flexDirection: "column",
+      background: C.void, paddingTop: "var(--bridge-safe, env(safe-area-inset-top, 0px))",
       paddingBottom: "env(safe-area-inset-bottom, 0px)",
     }}>
       <div style={{ display: "flex", alignItems: "center", gap: 6, padding: "10px 12px", flexShrink: 0 }}>

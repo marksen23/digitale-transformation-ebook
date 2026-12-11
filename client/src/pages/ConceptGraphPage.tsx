@@ -26,6 +26,7 @@ import { loadPromotedEdges, type PromotedEdge } from "@/lib/promotedEdges";
 import { loadDynamicNodes, type DynamicConceptNode } from "@/lib/dynamicNodes";
 import { consumeSSE } from "@/lib/sseClient";
 import { findPassageForConcept, type ConceptPassageLink } from "@/lib/conceptPassageLink";
+import AufResonanzvernunft from "@/components/AufResonanzvernunft";
 
 const PR_COLOR = "#8ea8b8";
 const PR_GLOW  = "#c4d6e0";
@@ -2604,6 +2605,8 @@ export default function ConceptGraphPage({ onClose }: ConceptGraphPageProps) {
               ) : selectedNode.description}
             </p>
 
+            <AufResonanzvernunft surfaceId={selectedNode.id} />
+
             {/* Connected concepts */}
             {connectedNodes.length > 0 && (
               <>
@@ -2925,6 +2928,7 @@ export default function ConceptGraphPage({ onClose }: ConceptGraphPageProps) {
           <p style={{ fontSize: "0.88rem", lineHeight: 1.7, color: C.text, marginBottom: "0.8rem" }}>
             {selectedNode.description}
           </p>
+          <AufResonanzvernunft surfaceId={selectedNode.id} />
           {connectedNodes.length > 0 && (
             <div style={{ display: "flex", flexWrap: "wrap", gap: "0.35rem", marginBottom: "0.6rem" }}>
               {connectedNodes.map(cn => (
@@ -3836,6 +3840,7 @@ function PrinzipLegendSection({
                   <span style={{ fontFamily: c.mono, fontSize: "0.48rem", letterSpacing: "0.08em", color: c.ghost, border: `1px solid ${c.border}`, padding: "0.04rem 0.26rem", borderRadius: 2 }}>aus</span>
                 )}
               </button>
+              <AufResonanzvernunft surfaceId={group.id} />
               {group.memberIds.length > 1 && (
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "0.15rem 0.6rem", paddingLeft: compact ? "0.9rem" : "1.2rem", marginTop: "0.1rem" }}>
                   {group.memberIds.map(mid => {

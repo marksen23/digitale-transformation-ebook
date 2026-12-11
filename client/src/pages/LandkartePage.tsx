@@ -35,6 +35,7 @@ import { useIsMobile } from "@/hooks/useMobile";
 import { useInteractiveCanvas } from "@/hooks/useInteractiveCanvas";
 import MobileLandkarte from "@/pages/mobile/MobileLandkarte";
 import BegriffVorschlag from "@/components/BegriffVorschlag";
+import AufResonanzvernunft from "@/components/AufResonanzvernunft";
 
 const CURATED = new Set(["approved", "published"]);
 const MIN_CO = 2;  // Min. gemeinsame Erkenntnisse, damit eine Verbindung „wird".
@@ -360,7 +361,8 @@ export default function LandkartePage() {
             <div key={selNode.id} className="panel-appear">
               <SectionLabel c={C} size="sm" tracking="open" variant="arbeit">{categoryLabel(selNode.category)}</SectionLabel>
               <h2 style={{ margin: "0.3rem 0 0.2rem", fontFamily: SERIF, fontSize: "1.25rem", color: C.textBright }}>{selNode.fullLabel}</h2>
-              <p style={{ margin: 0, fontFamily: SERIF, fontStyle: "italic", fontSize: "0.82rem", color: C.textDim, lineHeight: 1.5 }}>{selNode.description}</p>
+              <p style={{ margin: "0 0 0.45rem", fontFamily: SERIF, fontStyle: "italic", fontSize: "0.82rem", color: C.textDim, lineHeight: 1.5 }}>{selNode.description}</p>
+              <AufResonanzvernunft surfaceId={selNode.id} />
               <button onClick={() => navigate(`/begriffsnetz?node=${encodeURIComponent(selNode.id)}`)} style={linkBtn(C)}>im Begriffsnetz öffnen →</button>
               <button onClick={() => navigate(`/dialoge/${encodeURIComponent(selNode.id)}`)} style={linkBtn(C)}>Leser-Dialoge →</button>
               <button onClick={() => navigate(`/werkstatt?begriff=${encodeURIComponent(selNode.id)}`)} style={linkBtn(C)}>Werkstatt zu diesem Begriff →</button>

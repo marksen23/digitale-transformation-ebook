@@ -74,6 +74,8 @@ Server liest `process.env.PORT`.
 | `NODE_VERSION` | `24` | Blueprint (und Dashboard) |
 | `SITE_URL` | `https://digitale-transformation-ebook.de` | Blueprint |
 | `VITE_SITE_URL` | `https://digitale-transformation-ebook.de` | Blueprint (Vite-Build) |
+| `VITE_RESONANZVERNUNFT_URL` | `https://resonanzvernunft.com` | Blueprint. Ziel der Brücke. Vite-Build und Laufzeit |
+| `VITE_RESONANZVERNUNFT_LIVE` | `"0"` | Blueprint. `1` erst, wenn resonanzvernunft.com live ist, dann neu bauen. Zeigt Leiste und Begriffs-Links |
 | `CANONICAL_REDIRECT` | `"0"` | Blueprint. Erst **nach** dem DNS-Flip auf `1` setzen, sonst leitet onrender auf eine noch nicht live Domain um. |
 | `ANTHROPIC_API_KEY` | Dashboard | `sync: false` |
 | `GEMINI_API_KEY` | Dashboard | `sync: false` |
