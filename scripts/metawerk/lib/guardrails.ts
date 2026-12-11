@@ -162,6 +162,14 @@ const SCHLIESSUNG: Array<{ re: RegExp; prinzip: string; negierbar?: boolean; sch
 ];
 
 const NEGATION_VOR = /(?:\bohne|\bnicht|\bkein\w*|\bnie|\bniemals|\bweder|\bnoch)(?:\s+(?:\S+\s+){0,3}|-)$/i;
+/** „ohne dass …“ verneint den ganzen Nebensatz (bis Satzzeichen), nicht nur die drei folgenden Wörter. */
+const OHNE_DASS = /\bohne\s+dass\b[^.!?;:]*$/i;
+
+/** Steht der Treffer an `idx` in verneinter Verwendung („ohne“, „nicht“, „ohne dass …“)? */
+function istVerneint(t: string, idx: number): boolean {
+  if (NEGATION_VOR.test(t.slice(Math.max(0, idx - 40), idx))) return true;
+  return OHNE_DASS.test(t.slice(Math.max(0, idx - 160), idx));
+}
 
 /** Belegstil statt Spannungsmoment (Prinzip 4). */
 const BELEG: RegExp[] = [
@@ -280,7 +288,7 @@ export function checkProse(
     const g = new RegExp(re.source, re.flags.includes("g") ? re.flags : re.flags + "g");
     for (const m of t.matchAll(g)) {
       const idx = m.index ?? 0;
-      if (negierbar && NEGATION_VOR.test(t.slice(Math.max(0, idx - 40), idx))) continue;
+      if (negierbar && istVerneint(t, idx)) continue;
       const hinweis = regel === "dialektik"
         ? " — unverneint weist das auf eine Aufhebung hin; verneinen oder die Spannung offen halten"
         : "";

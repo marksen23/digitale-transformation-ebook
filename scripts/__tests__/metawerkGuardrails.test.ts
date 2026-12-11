@@ -50,6 +50,13 @@ describe("Prinzip 3: Bewegung ohne Aufhebung", () => {
   it("verneint ist erlaubt: „ohne Aufhebung“, „keine Synthese“", () => {
     expect(regeln(inject("eine Bewegung ohne Aufhebung, keine Synthese"))).not.toContain("schliessung");
   });
+  it("„ohne dass …“ verneint den ganzen Nebensatz, auch über mehr als drei Wörter", () => {
+    expect(regeln(inject("ohne dass darin schon eine Aufhebung des Widerspruchs greifbar wäre"))).not.toContain("schliessung");
+    expect(regeln(inject("ohne dass dieser Konflikt sogleich in eine versöhnende Synthese münden könnte"))).not.toContain("schliessung");
+  });
+  it("„ohne dass“ reicht nicht über das Satzende hinaus", () => {
+    expect(regeln(inject("ohne dass etwas feststünde. Dies mündet in eine Synthese"))).toContain("schliessung");
+  });
   it("letzter Absatz darf nicht schließen", () => {
     const zu = "So wird deutlich, dass das Subjekt aus der Beziehung hervorgeht und ihr gegenüber seinen Stand im erinnerten Abstand gewinnt, den die Asymmetrie zwischen Mensch und Maschine eröffnet und der das Zwischen trägt.";
     expect(regeln(withLast(zu))).toContain("schlussabsatz");
