@@ -1,0 +1,38 @@
+name: agent-policy
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  agent-policy:
+    name: agent-policy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Action-SHAs gepinnt (Repo-Policy: keine Tag-Refs). Gleiche Versionen
+      # wie ci.yml. Node 24 wie .nvmrc und der CI-Job check.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v5
+        with:
+          fetch-depth: 0
+
+      - name: Node einrichten
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        with:
+          node-version: "24"
+
+      - name: Tests
+        run: node --test .github/scripts/agent-policy.test.mjs
+
+      # PR-Text und Autor liest agent-policy.mjs aus der Event-Datei
+      # (GITHUB_EVENT_PATH). Beides wird nicht in die Shell eingesetzt.
+      - name: Pull-Request-Text prüfen
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: node .github/scripts/agent-policy.mjs
