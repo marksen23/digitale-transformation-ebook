@@ -1,8 +1,8 @@
 ---
 kind: metawerk-prompt
 dienst: resonanzstelle
-version: 4
-stand: 2026-12-04
+version: 5
+stand: 2026-12-11
 benutzt: [formprinzipien.md, spannungen.json]
 ---
 
@@ -70,5 +70,7 @@ GEPRÜFTE RESONANZEN AUS DEM KORPUS (Nachbarschaft, nicht wiederholen):
 
 ERLAUBTE ANKER:
 {{ANKER_LISTE}}
+
+{{HINWEIS}}
 
 {{KORREKTUR}}

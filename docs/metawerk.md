@@ -52,8 +52,8 @@ pnpm metawerk impuls --art frage --text "…" --von "Name"          # humaner Im
 pnpm metawerk impuls --aus-korpus <ID>                            # Leserfrage aus dem Korpus übernehmen
 pnpm metawerk impuls --aus-werk <chunkId> --zitat "…"             # Passage aus dem Grundwerk (wörtlich geprüft)
 pnpm metawerk resonanz --impuls IMP-… --dry-run                   # Prompt-Montage ohne Modell → tmp/metawerk/
-pnpm metawerk resonanz --impuls IMP-… [--embed] [--backend auto|gemini|claude]
-pnpm metawerk fortschreibung [--spannung <id>] [--thema "…"] [--slug <slug>] [--dry-run]
+pnpm metawerk resonanz --impuls IMP-… [--embed] [--backend auto|gemini|claude] [--hinweis "…"]
+pnpm metawerk fortschreibung [--spannung <id>] [--thema "…"] [--slug <slug>] [--dry-run] [--hinweis "…"]
 pnpm metawerk review RST-… --status geprueft --actor markus [--notiz "…"]
 pnpm metawerk review BST-<slug>@v1 --status aufgenommen --actor markus
 pnpm metawerk validate [--base origin/main]                       # alle Schutzwälle, auch Unveränderlichkeit
@@ -73,7 +73,16 @@ Notnagel. `--embed` mischt die vorhandenen Gemini-Embeddings
 Auf GitHub: Workflow **Metawerk** (`.github/workflows/metawerk.yml`,
 manuell). Er erzeugt einen Entwurf mit den Repo-Secrets, prüft ihn und legt
 einen **Draft-PR** an. Er schreibt nie nach `main`, veröffentlicht und merged
-nichts. Starten lässt er sich erst, wenn die Datei auf `main` liegt.
+nichts. Starten lässt er sich erst, wenn die Datei auf `main` liegt. Die
+Eingabe `hinweis` entspricht `--hinweis`.
+
+Ein **Prüfhinweis** ist Meta-Verarbeitung, kein humaner Impuls. Er steuert,
+welche Spannung im Text sichtbar bleiben soll, wird dem Modell als eigener
+Block gegeben (nicht in `<USER_INPUT>`, nicht als Quelle) und im `audit_trail`
+als Event `hinweis` vermerkt: actor `metawerk-pipeline`, Notiz beginnt mit
+„Meta-Verarbeitung, Prüfhinweis“. Er ändert weder Hash noch Status, steht
+nicht im Fließtext und setzt keine Formprinzipien außer Kraft. Ohne Hinweis
+bleibt der Prompt wie bisher leer an dieser Stelle.
 
 ## Woher die Impulse kommen
 
@@ -214,11 +223,12 @@ Der Fix selbst war zunächst nicht belegbar: `metawerk.yml` checkte fest
 sich also erst *nach* dem Merge laufen lassen. Seitdem baut der Workflow den
 Ref, auf dem der Dispatch sitzt, und trennt wie `validate-corpus.yml`:
 
-- **Dispatch auf `main`** — wie bisher: Entwurf erzeugen, Schutzwälle, Draft-PR.
-- **Dispatch auf jedem anderen Ref** — reiner Prüf-Lauf. Der PR-Step ist
-  übersprungen (`if: github.ref == 'refs/heads/main'`), der Entwurf liegt als
-  Artefakt `metawerk-pruef-<run_id>` am Lauf. Ein `::notice::` sagt im Log,
-  dass kein PR kommt.
+- **Dispatch auf `main`** — Entwurf erzeugen, Schutzwälle, Draft-PR.
+- **Dispatch auf jedem anderen Ref** — derselbe Entwurf, zusätzlich als
+  Artefakt `metawerk-pruef-<run_id>`. Der Draft-PR wird von `origin/main`
+  geschnitten und enthält nur `content/metawerk`, nicht die Commits des
+  Refs. Ein `::notice::` sagt das im Log. So lässt sich eine Änderung an
+  Prompt oder Pipeline belegen, ohne sie mit dem Entwurf zu vermischen.
 
 Der Step „Build-Basis nennen" loggt `[base] ref=… sha=…` und holt `main`
 flach nach, weil `metawerk validate --base origin/main` die Vergleichsbasis

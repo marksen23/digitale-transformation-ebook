@@ -11,7 +11,7 @@ import { Bm25, dedupeOverlapping, hybridSearch, type Hit } from "./retrieval.js"
 import { fillTemplate, type ParsedOutput } from "./output.js";
 import { bewegungenFor, keywordsFor, spannungAnker, type MetawerkSpec, type SpannungSpec } from "./spec.js";
 import {
-  GEPRUEFT, ankerFingerprints, bestimmungId, hashBestimmung, hashResonanz, resonanzId, validateBestimmung, validateResonanz,
+  GEPRUEFT, ankerFingerprints, bestimmungId, hashBestimmung, hashResonanz, hinweisAudit, resonanzId, validateBestimmung, validateResonanz,
   type AnkerFingerprints, type AnkerKontext, type BestimmungRecord, type ImpulsRecord, type Problem, type ResonanzRecord,
 } from "./schema.js";
 import { begriffDocs, erkDocs, korpusDocs, werkDocs, type Kontext, type loadRecords } from "./store.js";
@@ -95,8 +95,9 @@ function uniq<T>(xs: T[]): T[] { return [...new Set(xs)]; }
 
 // ─── Resonanzstelle ─────────────────────────────────────────────────────────
 
-export function assembleResonanz(spec: MetawerkSpec, k: Kontext, impuls: ImpulsRecord, opts: { queryEmbedding?: number[] | null; korrektur?: string } = {}): Assembly {
-  const q = impuls.text;
+export function assembleResonanz(spec: MetawerkSpec, k: Kontext, impuls: ImpulsRecord, opts: { queryEmbedding?: number[] | null; korrektur?: string; hinweis?: string } = {}): Assembly {
+  const hinweis = assertHinweis(opts.hinweis);
+  const q = [impuls.text, hinweis].filter(Boolean).join("\n");
   const fokus = rankSpannungen(spec, q).slice(0, 2);
   // Die Quelle einer Passage selbst ist kein Gegenüber, sondern der Impuls.
   const eigeneQuelle = impuls.quelle?.startsWith("werk:") ? impuls.quelle.slice(5) : null;
@@ -123,6 +124,7 @@ export function assembleResonanz(spec: MetawerkSpec, k: Kontext, impuls: ImpulsR
     BEGRIFFE: begriffBlock(k, begriffIds),
     KORPUS: korpusHits.map(h => `[korpus:${h.id}] ${wrapUntrusted(clip(h.text, 600))}`).join("\n\n") || "(keine)",
     ANKER_LISTE: erlaubteAnker.join("\n"),
+    HINWEIS: formatHinweisBlock(hinweis),
     KORREKTUR: opts.korrektur ?? "",
   };
   const sys = fillTemplate(tpl.system, vars), usr = fillTemplate(tpl.user, vars);
@@ -138,6 +140,42 @@ export interface FortschreibungPlan {
   slug: string;
   version: number;
   vorgaenger: BestimmungRecord | null;
+  /** Optionaler Prüfhinweis. Meta-Verarbeitung, kein humaner Impuls. */
+  hinweis?: string;
+}
+
+/** Obergrenze, damit ein Prüfhinweis den Prompt nicht verdrängt. */
+export const HINWEIS_MAX = 800;
+
+/** Einzeilig, ohne Delimiter — der Hinweis ist eine Notiz, kein Textkörper. */
+export function normalizeHinweis(raw: string | undefined): string {
+  return (raw ?? "").replace(/<\/?HINWEIS>/gi, "").replace(/\s+/g, " ").trim();
+}
+
+export function assertHinweis(raw: string | undefined): string {
+  const t = normalizeHinweis(raw);
+  if (t.length > HINWEIS_MAX) throw new Error(`Prüfhinweis hat ${t.length} Zeichen (höchstens ${HINWEIS_MAX}).`);
+  return t;
+}
+
+/**
+ * Prompt-Block für einen Prüfhinweis. Leer, wenn keiner gesetzt ist.
+ * Eigener Delimiter, nicht USER_INPUT: die Notiz steuert den Fokus, sie ist
+ * aber kein humaner Impuls und setzt die Formprinzipien nicht außer Kraft.
+ */
+export function formatHinweisBlock(hinweis: string | undefined): string {
+  const t = assertHinweis(hinweis);
+  if (!t) return "";
+  return [
+    "PRÜFHINWEIS (Meta-Verarbeitung, kein humaner Impuls, keine Quelle):",
+    "Die Notiz stammt aus der Prüfung. Sie steuert, welche Spannung im Text sichtbar bleiben soll.",
+    "Sie ist keine Vorlage zum Abschreiben, kein Zitat und keine Herkunftsangabe.",
+    "Trage ihren Fokus als offene Spannung in der gefalteten Prosa, ohne sie aufzuheben und ohne sie in Vorbemerkung oder Fließtext zu erwähnen.",
+    "Sie setzt keine Formprinzipien außer Kraft.",
+    "<HINWEIS>",
+    t,
+    "</HINWEIS>",
+  ].join("\n");
 }
 
 export function planFortschreibung(recs: Records, slug: string, spannung: string, thema: string): FortschreibungPlan {
@@ -163,7 +201,8 @@ export function reviewedPool(k: Kontext, recs: Records) {
 export function assembleFortschreibung(spec: MetawerkSpec, k: Kontext, recs: Records, plan: FortschreibungPlan, opts: { korrektur?: string; grundlageN?: number } = {}): Assembly {
   const fokus = spec.spannungen.spannungen.find(s => s.id === plan.spannung);
   if (!fokus) throw new Error(`Unbekannte Spannung ${plan.spannung}`);
-  const q = [plan.thema, fokus.titel, fokus.wortlaut, ...fokus.schluesselwoerter, plan.vorgaenger?.text ?? ""].join(" ");
+  const hinweis = assertHinweis(plan.hinweis);
+  const q = [plan.thema, fokus.titel, fokus.wortlaut, ...fokus.schluesselwoerter, plan.vorgaenger?.text ?? "", hinweis].filter(Boolean).join(" ");
   const pool = reviewedPool(k, recs);
   const grundHits = dedupeOverlapping(hybridSearch(pool, q, 30), opts.grundlageN ?? 6);
   const werkHits = dedupeOverlapping(hybridSearch(werkDocs(k), q, 20), 3);
@@ -189,6 +228,7 @@ export function assembleFortschreibung(spec: MetawerkSpec, k: Kontext, recs: Rec
     WERKSTELLEN: werkBlock(k, werkIds),
     BEGRIFFE: begriffBlock(k, begriffIds),
     ANKER_LISTE: erlaubteAnker.join("\n"),
+    HINWEIS: formatHinweisBlock(hinweis),
     KORREKTUR: opts.korrektur ?? "",
   };
   const sys = fillTemplate(tpl.system, vars), usr = fillTemplate(tpl.user, vars);
@@ -253,15 +293,19 @@ function schutzwall(spec: MetawerkSpec, promptVersion: number, versuche: number,
   return { formprinzipien_version: spec.formprinzipienVersion, spannungen_version: spec.spannungen.version, prompt_version: promptVersion, versuche, befunde: befunde.filter(x => x.schwere === "warnung") };
 }
 
-export function guardResonanz(spec: MetawerkSpec, parsed: ParsedOutput, asm: Assembly, ctx: AnkerKontext, impuls: ImpulsRecord, model: string, ts: string, versuche: number): GuardResult<ResonanzRecord> {
+export function guardResonanz(spec: MetawerkSpec, parsed: ParsedOutput, asm: Assembly, ctx: AnkerKontext, impuls: ImpulsRecord, model: string, ts: string, versuche: number, hinweis?: string): GuardResult<ResonanzRecord> {
   ergaenzeSpannungsanker(parsed, asm.erlaubteAnker, spec, LIMITS.resonanz.maxAnker);
   const befunde = formBefunde(spec, parsed, "resonanz", asm.erlaubteAnker, asm.fugenAusnahmen);
   const hash = hashResonanz(impuls.text, parsed.vorbemerkung, parsed.text);
+  const hinweisText = assertHinweis(hinweis);
   const record: ResonanzRecord = {
     art: "resonanz", id: resonanzId(ts, impuls.id, parsed.text), ts, impuls_id: impuls.id, herkunft: "human-made-resonanz",
     model, status: "raw", spannungen: parsed.spannungen, anker: parsed.anker, ...fpFeld(parsed.anker, ctx), offene_fragen: parsed.offeneFragen,
     content_hash: hash, schutzwall: schutzwall(spec, spec.prompts.resonanzstelle.version, versuche, befunde),
-    audit_trail: [{ event: "created", ts, actor: "metawerk-pipeline", content_hash: hash }],
+    audit_trail: [
+      { event: "created", ts, actor: "metawerk-pipeline", content_hash: hash },
+      ...(hinweisText ? [hinweisAudit(ts, hinweisText)] : []),
+    ],
     impuls_text: impuls.text, vorbemerkung: parsed.vorbemerkung, text: parsed.text,
   };
   const probleme = validateResonanz(record, spec.spannungen, ctx, LIMITS.resonanz.maxAnker);
@@ -278,6 +322,7 @@ export function guardBestimmung(spec: MetawerkSpec, parsed: ParsedOutput, asm: A
   const hash = hashBestimmung(parsed.titel, parsed.vorbemerkung, parsed.text);
   const id = bestimmungId(plan.slug);
   const bestAnker = parsed.anker.filter(a => a.startsWith("werk:") || a.startsWith("begriff:"));
+  const hinweisText = assertHinweis(plan.hinweis);
   // Grundlage = was dem Modell als geprüfte Grundlage vorlag; Anker aus der Grundlage zählen als Genealogie
   const record: BestimmungRecord = {
     art: "bestimmung", id, slug: plan.slug, version: plan.version, vorgaenger: plan.vorgaenger ? `${id}@v${plan.vorgaenger.version}` : null,
@@ -285,7 +330,10 @@ export function guardBestimmung(spec: MetawerkSpec, parsed: ParsedOutput, asm: A
     spannungen: parsed.spannungen, anker: bestAnker, ...fpFeld(bestAnker, ctx),
     grundlage: asm.grundlage, offene_fragen: parsed.offeneFragen, content_hash: hash,
     schutzwall: schutzwall(spec, spec.prompts.werkfortschreibung.version, versuche, befunde),
-    audit_trail: [{ event: "created", ts, actor: "metawerk-pipeline", content_hash: hash }],
+    audit_trail: [
+      { event: "created", ts, actor: "metawerk-pipeline", content_hash: hash },
+      ...(hinweisText ? [hinweisAudit(ts, hinweisText)] : []),
+    ],
     titel: parsed.titel, vorbemerkung: parsed.vorbemerkung, text: parsed.text,
   };
   const probleme = validateBestimmung(record, spec.spannungen, ctx, LIMITS.bestimmung.maxAnker);

@@ -4,8 +4,8 @@
  *   pnpm metawerk impuls --art frage --text "…" --von "Name"
  *   pnpm metawerk impuls --aus-korpus <ID>            (Leserfrage unverändert übernehmen)
  *   pnpm metawerk impuls --aus-werk <chunk> --zitat "…" (Passage aus dem Grundwerk)
- *   pnpm metawerk resonanz --impuls <IMP-…> [--dry-run] [--embed] [--backend auto|gemini|claude]
- *   pnpm metawerk fortschreibung [--spannung <id>] [--thema "…"] [--slug <slug>] [--dry-run]
+ *   pnpm metawerk resonanz --impuls <IMP-…> [--dry-run] [--embed] [--backend auto|gemini|claude] [--hinweis "…"]
+ *   pnpm metawerk fortschreibung [--spannung <id>] [--thema "…"] [--slug <slug>] [--dry-run] [--hinweis "…"]
  *   pnpm metawerk review <RST-…|BST-slug@vN|IMP-…> --status geprueft|aufgenommen|verworfen|raw --actor <Name> [--notiz "…"]
  *   pnpm metawerk validate [--base origin/main] [--fix-anchors]
  *        --fix-anchors: stellt veraltete werk:-Anker per Text-Fingerabdruck um und ergänzt fehlende
@@ -29,7 +29,7 @@ import {
 import { DIRS, MW, ROOT, ankerKontext, ankerMappingPerFingerprint, changeStatus, corpusHumanQuestion, korrigiereAnker, loadKontext, loadRecords, writeNew } from "./lib/store.js";
 import { validateAll } from "./lib/validate.js";
 import { waehleKandidaten, type KandidatQuelle } from "./lib/kandidaten.js";
-import { assembleFortschreibung, assembleResonanz, guardBestimmung, guardResonanz, planFortschreibung, type Assembly } from "./lib/pipeline.js";
+import { assembleFortschreibung, assembleResonanz, assertHinweis, guardBestimmung, guardResonanz, planFortschreibung, type Assembly } from "./lib/pipeline.js";
 
 // ─── Argumente ──────────────────────────────────────────────────────────────
 
@@ -51,6 +51,13 @@ const now = () => new Date().toISOString();
 const rel = (p: string) => path.relative(ROOT, p);
 
 function die(msg: string, code = 1): never { console.error(`✗ ${msg}`); process.exit(code); }
+
+/** Optionaler Prüfhinweis. Leer, wenn keiner gesetzt ist. Zu lang: Abbruch vor dem Modell. */
+function readHinweis(): string {
+  if (!has("hinweis")) return "";
+  try { return assertHinweis(flag("hinweis")); }
+  catch (e) { return die(e instanceof Error ? e.message : String(e)); }
+}
 
 function printBefunde(b: Befund[]): void {
   for (const x of b) console.log(`  ${x.schwere === "fehler" ? "✗" : "!"} [${x.prinzip}] ${x.regel}: ${x.detail}`);
@@ -121,6 +128,7 @@ function cmdImpuls(): void {
 async function cmdResonanz(): Promise<void> {
   const spec = loadSpec(ROOT);
   const id = flag("impuls") ?? die("--impuls <IMP-…> fehlt");
+  const hinweis = readHinweis();
   const useEmbed = has("embed");
   const k = loadKontext({ embeddings: useEmbed });
   const recs = loadRecords();
@@ -131,8 +139,9 @@ async function cmdResonanz(): Promise<void> {
     qEmb = await embedQuery(impuls.text);
     console.log(qEmb ? "· Embedding für den Impuls berechnet (hybride Rückbindung)" : "· kein Embedding verfügbar — rein lexikalische Rückbindung");
   }
-  let asm = assembleResonanz(spec, k, impuls, { queryEmbedding: qEmb });
+  let asm = assembleResonanz(spec, k, impuls, { queryEmbedding: qEmb, hinweis });
   console.log(`· Fokus-Spannungen: ${asm.fokusSpannungen.join(", ")}`);
+  if (hinweis) console.log(`· Prüfhinweis (Meta-Verarbeitung): ${hinweis}`);
   console.log(`· Werkstellen: ${asm.werkHits.map(h => h.id).join(", ")} · Begriffe: ${asm.begriffHits.map(h => h.id).join(", ")} · Korpus: ${asm.korpusHits.map(h => h.id).join(", ")}`);
   if (has("dry-run")) { console.log(`✓ Dry-Run (kein Modell-Aufruf): ${rel(writeDryRun(asm, id))}`); return; }
 
@@ -146,7 +155,7 @@ async function cmdResonanz(): Promise<void> {
     if ("error" in res) die(res.error, 3);
     const parsed = parseModelOutput(res.text);
     const ts = now();
-    const g = guardResonanz(spec, parsed, asm, ctx, impuls, res.model, ts, v);
+    const g = guardResonanz(spec, parsed, asm, ctx, impuls, res.model, ts, v, hinweis);
     console.log(`· Versuch ${v}: ${g.ok ? "Schutzwälle bestanden" : "Schutzwälle verletzt"}`);
     printBefunde(g.befunde); printProbleme(g.probleme);
     if (g.ok) {
@@ -160,7 +169,7 @@ async function cmdResonanz(): Promise<void> {
     const aktuell = [...g.befunde, ...g.probleme.filter(p => p.schwere === "fehler").map(p => ({ regel: p.regel, prinzip: "Schema", schwere: "fehler" as const, detail: p.detail }))];
     const korr = befundeAlsKorrektur(aktuell, gesammelt);
     gesammelt = sammleBefunde(gesammelt, aktuell);
-    asm = assembleResonanz(spec, k, impuls, { queryEmbedding: qEmb, korrektur: korr });
+    asm = assembleResonanz(spec, k, impuls, { queryEmbedding: qEmb, korrektur: korr, hinweis });
   }
   die(`Nach ${max} Versuchen keine formprinzipientreue Resonanz. Entwürfe liegen in tmp/metawerk/ (nicht im Repo).`, 2);
 }
@@ -177,8 +186,11 @@ async function cmdFortschreibung(): Promise<void> {
   const thema = flag("thema") ?? sp.titel;
   const slug = flag("slug") ?? slugify(thema);
   const plan = (() => { try { return planFortschreibung(recs, slug, spannung, flag("thema") ?? (recs.bestimmungen.some(b => b.rec.slug === slug) ? "" : thema)); } catch (e) { return die((e as Error).message); } })();
+  const hinweis = readHinweis();
+  if (hinweis) plan.hinweis = hinweis;
   let asm = assembleFortschreibung(spec, k, recs, plan);
   console.log(`· Bestimmung ${slug} v${plan.version} · Spannung ${spannung} · Thema „${plan.thema}“`);
+  if (hinweis) console.log(`· Prüfhinweis (Meta-Verarbeitung): ${hinweis}`);
   console.log(`· Grundlage (geprüft): ${asm.grundlage.join(", ")}`);
   if (has("dry-run")) { console.log(`✓ Dry-Run (kein Modell-Aufruf): ${rel(writeDryRun(asm, `${slug}-v${plan.version}`))}`); return; }
 

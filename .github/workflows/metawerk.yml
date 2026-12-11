@@ -7,11 +7,13 @@ name: Metawerk (Resonanzstelle / Werkfortschreibung)
 #
 # workflow_dispatch funktioniert erst, wenn diese Datei auf main liegt.
 #
-# Der Lauf baut den Ref, auf dem der Dispatch sitzt. Nur ein Lauf auf main
-# legt einen Draft-PR an; jeder andere Ref ist ein reiner Prüf-Lauf und legt
-# den Entwurf als Artefakt ab. So lässt sich eine Änderung an Prompts,
-# Schutzwällen oder Pipeline auf ihrem Branch belegen, bevor sie gemerged ist
-# (dieselbe Trennung wie in validate-corpus.yml, siehe CLAUDE.md #11).
+# Der Lauf baut den Ref, auf dem der Dispatch sitzt. Der Draft-PR enthält
+# immer nur content/metawerk und ist von origin/main geschnitten — auch wenn
+# der Dispatch auf einem anderen Ref sitzt. So bleibt eine Pipeline-Änderung
+# in ihrem eigenen PR, und der Entwurf liegt getrennt zur Prüfung vor.
+# Zusätzlich sichert ein Lauf außerhalb von main den Entwurf als Artefakt
+# (dieselbe Trennung von Prüf-Lauf und main wie in validate-corpus.yml,
+# siehe CLAUDE.md #11).
 
 on:
   workflow_dispatch:
@@ -43,6 +45,9 @@ on:
       slug:
         description: "Werkfortschreibung: bestehende Bestimmung fortschreiben (slug)"
         required: false
+      hinweis:
+        description: "Optionaler Prüfhinweis (Meta-Verarbeitung, kein Impuls). Steuert den Fokus, wird im Audit vermerkt."
+        required: false
 
 permissions:
   contents: write
@@ -72,7 +77,7 @@ jobs:
           # den eigenen Ref.
           git fetch --no-tags --depth=1 origin +refs/heads/main:refs/remotes/origin/main
           if [ "${{ github.ref }}" != "refs/heads/main" ]; then
-            echo "::notice title=Prüf-Lauf::Dispatch auf ${{ github.ref_name }}, nicht main. Es wird kein PR angelegt; der Entwurf liegt als Artefakt am Lauf."
+            echo "::notice title=Prüf-Lauf::Dispatch auf ${{ github.ref_name }}, nicht main. Der Draft-PR enthält nur content/metawerk (Branch von origin/main); der Entwurf liegt zusätzlich als Artefakt am Lauf."
           fi
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115  # v6.1.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
@@ -95,8 +100,11 @@ jobs:
           IN_SPANNUNG: ${{ inputs.spannung }}
           IN_THEMA: ${{ inputs.thema }}
           IN_SLUG: ${{ inputs.slug }}
+          IN_HINWEIS: ${{ inputs.hinweis }}
         run: |
           set -euo pipefail
+          HINWEIS_ARGS=()
+          [ -n "${IN_HINWEIS:-}" ] && HINWEIS_ARGS+=(--hinweis "$IN_HINWEIS")
           if [ "$IN_DIENST" = "resonanzstelle" ]; then
             ID="$IN_IMPULS_ID"
             if [ -n "$IN_IMPULS_TEXT" ]; then
@@ -106,13 +114,13 @@ jobs:
               ID=$(echo "$OUT" | grep -o 'IMP-[0-9]*-[0-9A-F]*' | head -1)
             fi
             [ -n "$ID" ] || { echo "::error::impuls_id oder impuls_text angeben"; exit 1; }
-            pnpm metawerk resonanz --impuls "$ID" --embed
+            pnpm metawerk resonanz --impuls "$ID" --embed "${HINWEIS_ARGS[@]}"
           else
             ARGS=()
             [ -n "$IN_SPANNUNG" ] && ARGS+=(--spannung "$IN_SPANNUNG")
             [ -n "$IN_THEMA" ] && ARGS+=(--thema "$IN_THEMA")
             [ -n "$IN_SLUG" ] && ARGS+=(--slug "$IN_SLUG")
-            pnpm metawerk fortschreibung "${ARGS[@]}"
+            pnpm metawerk fortschreibung "${ARGS[@]}" "${HINWEIS_ARGS[@]}"
           fi
 
       - name: Entwürfe sichern (bei Fehlschlag)
@@ -143,20 +151,57 @@ jobs:
           if-no-files-found: ignore
 
       - name: Draft-PR zur Prüfung
-        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          IN_HINWEIS: ${{ inputs.hinweis }}
+          IN_SPANNUNG: ${{ inputs.spannung }}
         run: |
           set -euo pipefail
           git config user.name "metawerk-bot"
           git config user.email "metawerk-bot@users.noreply.github.com"
+          # Nur den erzeugten Entwurf mitnehmen. Der Branch wird von origin/main
+          # geschnitten, damit ein Dispatch auf einem Feature-Branch nicht die
+          # Pipeline-Änderung in den Entwurfs-PR zieht.
+          STAGE=$(mktemp -d)
+          touch "$STAGE/list"
+          while IFS= read -r -d '' f; do
+            if ! git cat-file -e "origin/main:$f" 2>/dev/null || ! cmp -s "$f" <(git show "origin/main:$f"); then
+              mkdir -p "$STAGE/$(dirname "$f")"
+              cp "$f" "$STAGE/$f"
+              printf '%s\n' "$f" >> "$STAGE/list"
+            fi
+          done < <(find content/metawerk -type f -print0)
+          if [ ! -s "$STAGE/list" ]; then echo "Nichts erzeugt."; exit 0; fi
+          git checkout -- content/metawerk
+          git clean -fd content/metawerk
           BR="metawerk/${{ inputs.dienst }}-${{ github.run_id }}"
-          git switch -c "$BR"
+          git switch -c "$BR" origin/main
+          while IFS= read -r f; do
+            mkdir -p "$(dirname "$f")"
+            cp "$STAGE/$f" "$f"
+          done < "$STAGE/list"
           git add content/metawerk
           git diff --cached --quiet && { echo "Nichts erzeugt."; exit 0; }
           git commit -m "metawerk(${{ inputs.dienst }}): neuer Entwurf (raw, ungeprüft)"
           git push origin "$BR"
+          SUBJECT="${IN_SPANNUNG:-${{ inputs.dienst }}}"
+          BODY=$(mktemp)
+          {
+            echo "Maschinell erzeugt, Status raw, nicht geprüft."
+            echo
+            echo "Erzeugt auf Ref \`${{ github.ref_name }}\` (\`${GITHUB_SHA}\`). Der Branch ist von \`origin/main\` geschnitten und enthält nur \`content/metawerk\`."
+            echo
+            echo "Lesen, dann mit \`pnpm metawerk review <ID> --status geprueft|verworfen --actor <Name>\` entscheiden. Andere Entwürfe bleiben offen."
+            echo
+            echo "Lauf: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            if [ -n "${IN_HINWEIS:-}" ]; then
+              echo
+              echo "Prüfhinweis (Meta-Verarbeitung, im Audit vermerkt, kein humaner Impuls):"
+              echo
+              printf '%s\n' "$IN_HINWEIS" | sed 's/^/> /'
+            fi
+          } > "$BODY"
           gh pr create --draft --base main --head "$BR" \
-            --title "metawerk(${{ inputs.dienst }}): Entwurf zur Prüfung (raw)" \
-            --body "Maschinell erzeugt, Status raw, nicht geprüft. Lesen, dann mit \`pnpm metawerk review <ID> --status geprueft|verworfen --actor <Name>\` entscheiden. Lauf: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            --title "metawerk(${{ inputs.dienst }}): ${SUBJECT} (raw, ungeprüft)" \
+            --body-file "$BODY" \
             || echo "::warning::PR konnte nicht angelegt werden (Actions dürfen evtl. keine PRs erstellen). Branch $BR ist gepusht."

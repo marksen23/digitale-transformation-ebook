@@ -3,7 +3,7 @@
  */
 import { describe, expect, it } from "vitest";
 import {
-  STATUS, canTransition, compareRevision, hashBestimmung, hashImpuls, impulsId, nextTension, renderBestimmung, renderImpuls,
+  HINWEIS_NOTIZ_PREFIX, STATUS, canTransition, compareRevision, hashBestimmung, hashImpuls, impulsId, nextTension, renderBestimmung, renderImpuls,
   resolveGrundlage, tensionCoverage, validateBestimmung, validateImpuls, validateVersionChain, type AnkerKontext, type BestimmungRecord, type ImpulsRecord,
 } from "../metawerk/lib/schema";
 import { changeStatus } from "../metawerk/lib/store";
@@ -130,5 +130,24 @@ describe("Korrektur am Text (Tippfehler)", () => {
     const rec = { ...orig, content_hash: "anders" };
     const ctx2 = { ...ctx, korpus: new Map([["A", "published"]]) };
     expect(validateBestimmung(rec, spec, ctx2, 8).map(p => p.regel)).toContain("audit");
+  });
+  it("ein Prüfhinweis ist Meta-Verarbeitung und ändert Hash und Status nicht", () => {
+    const orig = bestimmung({ anker: ["werk:w1", "begriff:b1"], spannungen: ["a"], grundlage: ["korpus:A"] });
+    const ctx2 = { ...ctx, korpus: new Map([["A", "published"]]) };
+    const notiz = `${HINWEIS_NOTIZ_PREFIX}Asymmetrie offen halten`;
+    const rec = {
+      ...orig,
+      audit_trail: [
+        ...orig.audit_trail,
+        { event: "hinweis" as const, ts: TS, actor: "metawerk-pipeline", notiz },
+      ],
+    };
+    expect(validateBestimmung(rec, spec, ctx2, 8).filter(p => p.regel === "audit")).toEqual([]);
+    expect(rec.status).toBe("raw");
+    expect(rec.content_hash).toBe(orig.content_hash);
+    const mensch = { ...rec, audit_trail: [rec.audit_trail[0]!, { event: "hinweis" as const, ts: TS, actor: "markus", notiz }] };
+    expect(validateBestimmung(mensch, spec, ctx2, 8).map(p => p.detail).join(" ")).toMatch(/metawerk-pipeline/);
+    const ohnePrefix = { ...rec, audit_trail: [rec.audit_trail[0]!, { event: "hinweis" as const, ts: TS, actor: "metawerk-pipeline", notiz: "bitte Asymmetrie" }] };
+    expect(validateBestimmung(ohnePrefix, spec, ctx2, 8).map(p => p.detail).join(" ")).toMatch(/Meta-Verarbeitung/);
   });
 });
