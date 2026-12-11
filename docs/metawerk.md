@@ -148,7 +148,7 @@ liegt in `scripts/metawerk/lib/guardrails.ts` (Text) und
 |---|---|---|---|---|
 | 1 Gefaltete Prosa | Schreibregeln: Nebensätze, Einschübe, kein Merksatz | Ø Wörter/Satz ≥ 22 (Bestimmung 24), höchstens 15 % (12 %) Sätze unter 10 Wörtern, kein Einzelsatz-Absatz unter 18 Wörtern; zusammengezogene Wörter („dasEcho“) verboten, 2–6 (3–8) Absätze, 1200–4800 (1800–6500) Zeichen | — | Ob sich der Satz wirklich faltet und wieder öffnet |
 | 2 Sichtbare Vorläufigkeit | „hier zeigt sich“, „bleibt offen“, „was sich entzieht“ | mindestens 2 (3) Vorläufigkeitsmarker; Gewissheitsfloskeln („zweifellos“, „offensichtlich“) verboten | `offene_fragen` nur als Metadaten | Offenheit lebt in der Prosa |
-| 3 Bewegung ohne Aufhebung | keine Synthese, keine Vollendung | „Synthese“, „aufgehoben“, „Aufhebung“, „Vollendung“ verboten (außer verneint: „ohne Aufhebung“); unverneintes „dialektisch/Dialektik“ nur Warnung (Hinweis auf Aufhebung); letzter Absatz ohne Schlussgeste („So …“, „Damit …“), außer er öffnet selbst | Status ohne Endzustand | — |
+| 3 Bewegung ohne Aufhebung | keine Synthese, keine Vollendung | „Synthese“, „aufgehoben“, „Aufhebung“, „Vollendung“ verboten (außer verneint: „ohne Aufhebung“); unverneintes „dialektisch/Dialektik“ nur Warnung (Hinweis auf Aufhebung); letzter Absatz ohne Schlussgeste („So …“, „Damit …“), außer er öffnet selbst; **Fortschreibung ab v2** (`lib/fortschreibung.ts`): höchstens 30 % wörtlich übernommene Sätze, 4-Wort-Shingle-Jaccard ≤ 0,3, keine Kopie eines Vorgängerabsatzes (besonders des Schlussabsatzes), die offene Frage der Vorgängerfassung muss wiederkehren (nur Warnung, da lexikalisch) | Status ohne Endzustand | — |
 | 4 Sparsame Genealogie | Anker nur als Spannungsmoment | kein „wie X zeigt“, „vgl.“, „siehe“, Abschnitts-/Teil-/Seitenverweis, keine Kennungen im Text; höchstens 3 (4) Namen der Tradition; Rosa höchstens einmal; höchstens 6 (8) Anker; nur Anker aus der erlaubten Liste | `anker` | — |
 | 5 Begrenzte Herkunftsmarkierung | Herkunft nur in der Vorbemerkung | im Fließtext verboten: „KI“, „künstliche Intelligenz“, „Modell“, „Sprachmodell“, „Gemini“, „Claude“, „LLM“, „Prompt“, „generiert“, „Verfahren“; Vorbemerkung Pflicht, ≤ 320 Zeichen, benennt die maschinelle Herkunft | `vorbemerkung` (eigener Abschnitt), `herkunft`, `model` | — |
 | 6 Verzicht auf Schließungsformen | keine Listen, Merksätze, Fazit | keine Listenzeilen, Überschriften, Fett-Etiketten, Zählwörter („Erstens“); „Fazit“, „Kernaussage“, „Merke“, „zusammenfassend“, „letztlich“, „somit ist“ u. a. verboten | — | — |
@@ -329,3 +329,19 @@ anker_fingerprints:
 - `pnpm metawerk validate --fix-anchors` stellt solche Anker um, ergänzt fehlende Fingerabdrücke und hängt je Datensatz ein `korrektur`-Event (actor `metawerk-pipeline`, unveränderter `content_hash`) an. Text, Status und Hash bleiben; `compareRevision` erlaubt Änderungen an `anker`/`anker_fingerprints` nur zusammen mit einem neuen `korrektur`-Event.
 - Neu erzeugte Resonanzen und Bestimmungen schreiben die Fingerabdrücke selbst.
 - `prompts/metawerk/spannungen.json` führt pro Werk-Anker ein `zitat`; `metawerkSpec.test.ts` prüft, dass es im Chunk steht. Nach einem Neuschnitt dort die Chunk-ID per Zitat nachziehen.
+
+
+### Fortschreibungs-Schutzwall (ab Bestimmung v2)
+
+Eine Fortschreibung soll weiterbewegen, nicht abschreiben. Der Lauf Rosa v2 (#161, verworfen am 11.12.2026) übernahm v1 zu über 60 % wörtlich, ohne dass eine Regel anschlug. `lib/fortschreibung.ts` prüft deshalb rein lexikalisch gegen die Vorgängerfassung:
+
+| Prüfung | Maß | Schwelle | Wirkung |
+|---|---|---|---|
+| Abschrift | Wortanteil in (fast) wörtlich übernommenen Sätzen (3-Shingle-Jaccard ≥ 0,7 zu einem Vorgängersatz) | > 30 % | Fehler |
+| Ähnlichkeit | Jaccard der 4-Wort-Shingles, Gesamttext | > 0,3 | Fehler |
+| Absatzkopie | 3-Shingle-Jaccard eines Absatzes zu einem Vorgängerabsatz | ≥ 0,6 (Schlussabsatz gesondert gemeldet) | Fehler |
+| Aufnahme der Offenheit | Anteil der Schlüsselwörter (≥ 6 Zeichen, ohne Funktionswörter) aus Schlussabsatz und offenen Fragen von vN-1, die in neu geschriebenen Sätzen wiederkehren | < 30 % | Warnung |
+
+Die Aufnahme der Offenheit bleibt Warnung, weil eine Wortprobe Aufnahme nicht beweist; als Fehler würde sie Fortschreibungen ablehnen, die die Frage mit anderen Worten aufnehmen. Bei jedem Fehler gehen die Warnungen mit in die Korrekturrunde, zusammen mit dem Hinweis „Schreibe fort statt zu wiederholen“.
+
+Eichung: Rosa v1 → v2 (#161): 60 % übernommen, Jaccard 0,71, Schlussabsatz 0,95 ähnlich, Aufnahme der Offenheit 4 % → fällt durch. Schattenlicht v1 → v2 (main): 0 % übernommen, Jaccard 0,0025, keine Absatzkopie, Aufnahme 51 % → besteht. Beide Fälle sind Tests (`metawerkFortschreibung.test.ts`, Fixture des verworfenen Textes).

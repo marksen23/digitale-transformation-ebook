@@ -1,3 +1,4 @@
+import { checkFortschreibung } from "./fortschreibung.js";
 /**
  * pipeline.ts — Prompt-Montage und Schutzwall-Prüfung für beide Dienste.
  * Ohne Netz-Zugriff: bekommt den geladenen Kontext und liefert System-/User-
@@ -181,7 +182,7 @@ export function assembleFortschreibung(spec: MetawerkSpec, k: Kontext, recs: Rec
     THEMA: plan.thema,
     FOKUS_SPANNUNG: `[${fokus.id}] ${fokus.titel}`,
     VORGAENGER_REGEL: vorg
-      ? `FORTSCHREIBUNG EINER FASSUNG: Es gibt eine geprüfte Vorgängerfassung (v${vorg.version}). Schreibe sie fort, statt sie zu ersetzen: nimm ihre Bewegung auf, verschiebe sie, lass ihre Offenheit offen oder anders offen werden. Glätte nicht, was sie unentschieden ließ. Die Vorgängerfassung bleibt unverändert bestehen.`
+      ? `FORTSCHREIBUNG EINER FASSUNG: Es gibt eine geprüfte Vorgängerfassung (v${vorg.version}). Schreibe sie fort, statt sie zu ersetzen: nimm ihre Bewegung auf, verschiebe sie, lass ihre Offenheit offen oder anders offen werden. Glätte nicht, was sie unentschieden ließ. Übernimm keinen Satz und keinen Absatz (auch nicht den Schluss) wörtlich oder fast wörtlich; nimm die offen gebliebene Frage der Vorgängerfassung auf und verschiebe sie. Die Vorgängerfassung bleibt unverändert bestehen.`
       : "ERSTE FASSUNG: Es gibt noch keine Fassung zu diesem Thema. Lege eine erste vorläufige Bestimmung an, die weitere Fassungen zulässt.",
     VORGAENGER: vorg ? `VORGÄNGERFASSUNG v${vorg.version} „${vorg.titel}“:\n${vorg.text}\n\nOffen gebliebene Fragen der Vorgängerfassung:\n${(vorg.offene_fragen ?? []).join("\n") || "(keine notiert)"}` : "",
     GRUNDLAGE: grundHits.map(h => `[${h.id}] ${wrapUntrusted(clip(h.text, 900))}`).join("\n\n"),
@@ -271,6 +272,8 @@ export function guardResonanz(spec: MetawerkSpec, parsed: ParsedOutput, asm: Ass
 export function guardBestimmung(spec: MetawerkSpec, parsed: ParsedOutput, asm: Assembly, ctx: AnkerKontext, plan: FortschreibungPlan, model: string, ts: string, versuche: number): GuardResult<BestimmungRecord> {
   ergaenzeSpannungsanker(parsed, asm.erlaubteAnker, spec, LIMITS.bestimmung.maxAnker);
   const befunde = formBefunde(spec, parsed, "bestimmung", asm.erlaubteAnker, asm.fugenAusnahmen);
+  // Ab Fassung 2: fortschreiben statt abschreiben (Gesamtähnlichkeit, Absatzkopie, Aufnahme der Offenheit).
+  if (plan.vorgaenger) befunde.push(...checkFortschreibung(plan.vorgaenger.text, plan.vorgaenger.offene_fragen ?? [], parsed.text));
   if (!parsed.titel) befunde.push({ regel: "format", prinzip: "Ausgabeformat", schwere: "fehler", detail: "TITEL fehlt" });
   const hash = hashBestimmung(parsed.titel, parsed.vorbemerkung, parsed.text);
   const id = bestimmungId(plan.slug);

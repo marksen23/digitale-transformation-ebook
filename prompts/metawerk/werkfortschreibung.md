@@ -1,8 +1,8 @@
 ---
 kind: metawerk-prompt
 dienst: werkfortschreibung
-version: 4
-stand: 2026-12-04
+version: 5
+stand: 2026-12-11
 benutzt: [formprinzipien.md, spannungen.json]
 ---
 
@@ -27,6 +27,15 @@ neuen Quellen. Wo die Resonanzen einander widersprechen, bleibt der
 Widerspruch als Spannung stehen; er wird nicht aufgehoben.
 
 {{VORGAENGER_REGEL}}
+
+FORTSCHREIBUNG HEISST WEITERBEWEGEN (gilt ab Fassung 2, maschinell geprüft): Die
+neue Fassung wiederholt die Vorgängerfassung nicht. Kein Satz und kein Absatz
+steht wörtlich oder fast wörtlich noch einmal da; auch der Schlussabsatz wird
+neu gesprochen. Die Frage, die die Vorgängerfassung offen ließ, wird
+aufgenommen und verschoben: Sie bleibt offen, aber anders, an einer anderen
+Stelle, mit einem Moment, das die Vorgängerfassung noch nicht hatte (etwa eine
+der geprüften Resonanzen). Was v1 unentschieden ließ, wird weder
+entschieden noch ausgelassen.
 
 FORMPRINZIPIEN (verbindlich, Fassung {{FORMPRINZIPIEN_VERSION}}):
 {{FORMPRINZIPIEN}}

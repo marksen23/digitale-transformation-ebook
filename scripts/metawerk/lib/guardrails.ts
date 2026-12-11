@@ -438,6 +438,9 @@ export function befundeAlsKorrektur(aktuell: readonly Befund[], frueher: readonl
     lines.push("Außerdem lagen Warnungen vor (allein kein Ablehnungsgrund, bitte trotzdem beheben):");
     lines.push(...w.map(x => `- [${x.prinzip}] ${x.regel}: ${x.detail}`));
   }
+  if (aktuell.some(x => x.regel.startsWith("fortschreibung-"))) {
+    lines.push("FORTSCHREIBUNG: Schreibe fort statt zu wiederholen. Übernimm nichts aus der Vorgängerfassung wörtlich, auch den Schlussabsatz nicht; nimm die offene Frage der Vorgängerfassung auf und verschiebe sie an eine neue Stelle (sie bleibt offen).");
+  }
   if (gehalten.length) {
     lines.push("Diese Regeln hielt der vorige Entwurf ein, frühere Entwürfe verletzten sie — halte sie weiter ein:");
     lines.push(...gehalten.map(x => `- [${x.prinzip}] ${x.regel}`));
