@@ -156,7 +156,7 @@ Render's `buildCommand` darf **nicht** `pnpm build` / `npm run build` sein
 (das ruft auch den Index-Build mit Gemini-Calls auf). Render baut Frontend
 + Server mit dem gefrorenen Lockfile — die Zeile steht in `render.yaml`
 (`corepack` + `pnpm@10.4.1` + `pnpm install --frozen-lockfile` +
-`pnpm build:frontend && pnpm build:server`). Node-Version dort: `22.13.0`.
+`pnpm build:frontend && pnpm build:server`). Node-Version dort: `24` (wie CI und `.nvmrc`). Der Render-Service ist nicht mit der Blueprint verknüpft: Build Command und Node-Version gelten, wie sie im Dashboard stehen (siehe `RENDER_DEPLOY.md`).
 
 ### 6. „Netlify-Deploy-Kosten explodieren / Gemini-Quota wird bei jedem Deploy verbraucht"
 
