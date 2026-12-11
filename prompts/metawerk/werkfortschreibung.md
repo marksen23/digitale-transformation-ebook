@@ -1,7 +1,7 @@
 ---
 kind: metawerk-prompt
 dienst: werkfortschreibung
-version: 5
+version: 6
 stand: 2026-12-11
 benutzt: [formprinzipien.md, spannungen.json]
 ---
@@ -84,5 +84,7 @@ BEGRIFFE AUS DEM BEGRIFFSNETZ:
 
 ERLAUBTE ANKER:
 {{ANKER_LISTE}}
+
+{{HINWEIS}}
 
 {{KORREKTUR}}

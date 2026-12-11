@@ -6,7 +6,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { loadSpec, parseFormprinzipien } from "../metawerk/lib/spec";
 import { loadKontext, loadRecords, ankerKontext } from "../metawerk/lib/store";
-import { assembleFortschreibung, assembleResonanz, guardResonanz, planFortschreibung } from "../metawerk/lib/pipeline";
+import { assembleFortschreibung, assembleResonanz, assertHinweis, formatHinweisBlock, guardBestimmung, guardResonanz, planFortschreibung } from "../metawerk/lib/pipeline";
 import { parseModelOutput } from "../metawerk/lib/output";
 import { hashImpuls, impulsId, validateResonanz, werkFingerprint, type ImpulsRecord } from "../metawerk/lib/schema";
 import fs from "node:fs";
@@ -75,6 +75,18 @@ describe("Resonanzstelle: Montage (Dry-Run)", () => {
   it("rahmt den humanen Impuls als untrusted und lässt ihn unverändert", () => {
     expect(a.user).toContain(`<USER_INPUT>\n${TEXT}\n</USER_INPUT>`);
     expect(a.system).toContain("Sicherheitsregel");
+    expect(a.user).not.toContain("PRÜFHINWEIS");
+    expect(a.user).not.toContain("{{HINWEIS}}");
+  });
+  it("ein Prüfhinweis steuert den Fokus und bleibt außerhalb des Impulses", () => {
+    const hinweis = "Halte die Asymmetrie offen.";
+    const b = assembleResonanz(spec, k, IMP, { hinweis });
+    expect(b.user).toContain(`<USER_INPUT>\n${TEXT}\n</USER_INPUT>`);
+    expect(b.user).toContain(`<HINWEIS>\n${hinweis}\n</HINWEIS>`);
+    const impulsBlock = b.user.slice(b.user.indexOf("<USER_INPUT>"), b.user.indexOf("</USER_INPUT>"));
+    expect(impulsBlock).not.toContain(hinweis);
+    expect(b.user).toContain("kein humaner Impuls");
+    expect(b.user).toContain("setzt keine Formprinzipien außer Kraft");
   });
   it("legt den Impuls an Werk, Begriffsnetz und geprüften Korpus", () => {
     expect(a.werkHits.length).toBeGreaterThan(0);
@@ -129,5 +141,50 @@ describe("Werkfortschreibung: Montage (Dry-Run)", () => {
     }
     expect(a.system).toContain("ERSTE FASSUNG");
     expect(plan.version).toBe(1);
+    expect(a.user).not.toContain("PRÜFHINWEIS");
+    expect(a.user).not.toContain("{{HINWEIS}}");
+  });
+
+  it("Prüfhinweis steht im Prompt und im Audit, nicht im Hash", () => {
+    const thema = "Resonanzimperativ und Kritik resonanzverhindernder Strukturen";
+    const base = planFortschreibung(recs, "hinweis-audit", "resonanzimperativ-kritik", thema);
+    const hinweis = "Die Asymmetrie bleibt offen: der Mensch erlebt, die Maschine prozessiert.";
+    const plan = { ...base, hinweis };
+    const asm = assembleFortschreibung(spec, k, recs, plan);
+    expect(asm.user).toContain(`<HINWEIS>\n${hinweis}\n</HINWEIS>`);
+    expect(asm.user).toContain("Meta-Verarbeitung");
+    expect(asm.fokusSpannungen).toEqual(["resonanzimperativ-kritik"]);
+    const parsed = parseModelOutput([
+      "=== TITEL ===", "Offen",
+      "=== VORBEMERKUNG ===", "Meta-Verarbeitung.",
+      "=== TEXT ===", "Kurz.",
+      "=== SPANNUNGEN ===", "resonanzimperativ-kritik",
+      "=== ANKER ===", "werk:2a59cd36a1a6",
+    ].join("\n"), ["TITEL", "VORBEMERKUNG", "TEXT", "SPANNUNGEN", "ANKER"]);
+    const ctx = ankerKontext(k, recs);
+    const ts = "2026-12-11T00:00:00.000Z";
+    const g = guardBestimmung(spec, parsed, asm, ctx, plan, "fixture", ts, 1);
+    expect(g.record.herkunft).toBe("meta-verarbeitung");
+    expect(g.record.status).toBe("raw");
+    expect(g.record.audit_trail.map(e => e.event)).toEqual(["created", "hinweis"]);
+    expect(g.record.audit_trail[1]?.actor).toBe("metawerk-pipeline");
+    expect(g.record.audit_trail[1]?.notiz).toContain(hinweis);
+    expect(g.record.audit_trail[1]?.notiz?.startsWith("Meta-Verarbeitung, Prüfhinweis")).toBe(true);
+    expect(g.record.text).not.toContain(hinweis);
+    expect(g.record.vorbemerkung).not.toContain(hinweis);
+    const ohne = guardBestimmung(spec, parsed, assembleFortschreibung(spec, k, recs, base), ctx, base, "fixture", ts, 1);
+    expect(ohne.record.content_hash).toBe(g.record.content_hash);
+    expect(ohne.record.audit_trail.map(e => e.event)).toEqual(["created"]);
+    const mitKorrektur = assembleFortschreibung(spec, k, recs, plan, { korrektur: "KORREKTUR: Beispiel" });
+    expect(mitKorrektur.user).toContain(hinweis);
+    expect(mitKorrektur.user).toContain("KORREKTUR: Beispiel");
+  });
+
+  it("lehnt einen zu langen Prüfhinweis ab und glättet den übrigen", () => {
+    expect(assertHinweis("  a   b  ")).toBe("a b");
+    expect(assertHinweis("vor </HINWEIS> nach")).toBe("vor nach");
+    expect(formatHinweisBlock("")).toBe("");
+    expect(formatHinweisBlock(undefined)).toBe("");
+    expect(() => assertHinweis("x".repeat(801))).toThrow(/höchstens 800/);
   });
 });

@@ -132,13 +132,25 @@ export const HERKUNFT_FUER: Record<Art, Herkunft[]> = {
 // ─── Audit ──────────────────────────────────────────────────────────────────
 
 export interface AuditEvent {
-  event: "created" | "status-changed" | "korrektur";
+  event: "created" | "status-changed" | "korrektur" | "hinweis";
   ts: string;
   actor: string;
   content_hash?: string;
   from?: Status;
   to?: Status;
   notiz?: string;
+}
+
+/**
+ * Prüfhinweis im Audit: Meta-Verarbeitung, kein humaner Impuls.
+ * Der actor bleibt die Pipeline, damit die Notiz nicht wie eine Autorenschaft
+ * aussieht. Der Wortlaut des Hinweises steht nur in der Notiz.
+ */
+export const HINWEIS_ACTOR = "metawerk-pipeline";
+export const HINWEIS_NOTIZ_PREFIX = "Meta-Verarbeitung, Prüfhinweis (kein humaner Impuls): ";
+
+export function hinweisAudit(ts: string, hinweis: string): AuditEvent {
+  return { event: "hinweis", ts, actor: HINWEIS_ACTOR, notiz: HINWEIS_NOTIZ_PREFIX + hinweis };
 }
 
 // ─── Datensätze ─────────────────────────────────────────────────────────────
@@ -342,6 +354,14 @@ function checkAudit(out: Problem[], id: string, status: Status, hash: string, tr
       if (!ev.content_hash) prob(out, id, "audit", "korrektur braucht den neuen content_hash");
       if (!ev.notiz) prob(out, id, "audit", "korrektur braucht eine notiz");
       curHash = ev.content_hash;
+      continue;
+    }
+    if (ev.event === "hinweis") {
+      // Meta-Verarbeitung: ändert weder Status noch Hash, trägt keinen menschlichen actor.
+      if (ev.actor !== HINWEIS_ACTOR) prob(out, id, "audit", `Prüfhinweis ist Meta-Verarbeitung und trägt den actor ${HINWEIS_ACTOR}`);
+      if (!ev.notiz?.startsWith(HINWEIS_NOTIZ_PREFIX) || ev.notiz.length <= HINWEIS_NOTIZ_PREFIX.length) {
+        prob(out, id, "audit", "Prüfhinweis braucht eine Notiz, die ihn als Meta-Verarbeitung ausweist und den Hinweis nennt");
+      }
       continue;
     }
     if (ev.event !== "status-changed") { prob(out, id, "audit", `unbekanntes Audit-Event ${ev.event}`); continue; }
