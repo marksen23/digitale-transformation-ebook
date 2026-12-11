@@ -109,6 +109,7 @@ export function createPdfRouter(staticPath: string): Router {
         /^Gesang von Uruk/, /^Zweite Kritik/, /^Dritte Kritik/, /^\(Erste Kritik\)$/,
         /^Epistemologische Grundlegung$/, /^Handeln im Zwischen$/, /^Sein im Zwischen$/,
         /^Das Gesamtwerk$/,
+        /^Mythos$/, // zweite Zeile der umbrochenen Überschrift "Reflexion zu Band I: … Arbeit am / Mythos"
       ];
 
       const chapters: PdfSection[] = found.map((entry, idx) => {

@@ -178,7 +178,9 @@ export function parseEbookMarkdown(raw: string): EbookData {
         /^Epistemologische Grundlegung$/.test(l) ||
         /^Handeln im Zwischen$/.test(l) ||
         /^Sein im Zwischen$/.test(l) ||
-        /^Das Gesamtwerk$/.test(l)
+        /^Das Gesamtwerk$/.test(l) ||
+        // zweite Zeile der umbrochenen Überschrift "Reflexion zu Band I: … Arbeit am / Mythos"
+        /^Mythos$/.test(l)
       ) {
         skipTo = j + 1;
       } else {

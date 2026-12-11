@@ -45,7 +45,8 @@ describe("SEO-Route-Meta", () => {
       { path: "/erkunden", title: "Erkunden — Ein Begriffsraum, drei Linsen · Resonanzvernunft – Digitale Transformation" },
       { path: "/en/erkunden", title: "Erkunden — Ein Begriffsraum, drei Linsen · Resonanzvernunft – Digitale Transformation", canonical: `${SITE_URL}/en/erkunden` },
       { path: "/mein-werk", title: "Mein Werk — Resonanzvernunft – Digitale Transformation" },
-      { path: "/werk/band1-intro", title: "Band I: Die Überführung — Resonanzvernunft – Digitale Transformation", canonical: `${SITE_URL}/werk/band1-intro` },
+      { path: "/werk/band1-prolog", title: "Prolog: Die Überführung beginnt — Resonanzvernunft – Digitale Transformation", canonical: `${SITE_URL}/werk/band1-prolog` },
+      { path: "/werk/band3-reflexion", title: "Reflexion zu Band III — Resonanzvernunft – Digitale Transformation", canonical: `${SITE_URL}/werk/band3-reflexion` },
       { path: "/404", title: "Seite nicht gefunden — Resonanzvernunft – Digitale Transformation" },
       { path: "/status", title: "Status — Resonanzvernunft – Digitale Transformation" },
     ];

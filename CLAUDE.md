@@ -450,6 +450,28 @@ anderen Ref ein reiner Prüf-Lauf mit Artefakt `metawerk-pruef-<run_id>` und
 ohne PR — dieselbe Trennung wie in `validate-corpus.yml` (#11).
 ---
 
+### 17. „Im Werk-Reader fehlen Reflexionen / Kapitel, oder eine Reflexion steht beim falschen Band“
+
+**Symptom:** `/werk` zeigt nach Band II und Band III eine zweite bzw. dritte „Reflexion zu Band I“;
+Band III Kapitel 1 („Das Man der Plattformen“) fehlt; `/werk/band2-reflexion` und
+`/werk/band3-reflexion` landen auf einem anderen Kapitel.
+
+**Ursache (Dez 2026 behoben):** `client/public/ebook_structured.json` (Quelle für `/werk`,
+Hören, Landing-Seiten, RAG-Chunks) war einmal am 2026-05-16 mit dem ursprünglichen
+`parse-ebook.mjs` erzeugt worden — mit unverankertem „Reflexion zu Band I“-Muster, Inhaltsverzeichnis-
+Phantomkapiteln und einem ASCII-Anführungszeichen im Muster für Band III Kapitel 1. Die Parser-Fixes
+vom 2026-09-02 (#390dd36c) landeten nur im Skript, die JSON wurde nie neu erzeugt.
+
+**Regel:** `ebook_structured.json` nie von Hand ändern. Quelle ist `client/public/ebook_content.md`
+(das Duplikat im Repo-Root ist veraltet und wird nicht mehr gelesen). Neu erzeugen mit
+`pnpm build:ebook` (Logik: `scripts/lib/ebook-structure.ts`, läuft auch am Anfang von `pnpm build`).
+`scripts/__tests__/ebookStructure.test.ts` prüft: jede Reflexion steht im eigenen Band, danach folgt der
+nächste Band, persönliche Passagen sind da, die committete JSON ist aktuell und deckt sich mit dem
+Reader-Parser `client/src/lib/parseEbook.ts`. Neue Abschnitte im Werktext müssen in **beiden** Parsern
+(`parseEbook.ts`, `ebook-structure.ts`) und in `server/routes/pdf.ts` ergänzt werden.
+Nach einer Änderung der JSON: `validate-corpus` (workflow_dispatch) neu laufen lassen, damit
+`werk-chunks.json` mit Embeddings nachgezogen wird (lokal ohne Gemini-Key nicht möglich).
+
 ## Korpus-Datenfluss
 
 ```
