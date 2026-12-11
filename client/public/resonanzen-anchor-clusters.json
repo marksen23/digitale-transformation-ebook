@@ -1,44 +1,6 @@
 {
-  "generatedAt": "2026-12-11T16:47:00.461Z",
+  "generatedAt": "2026-12-11T16:49:56.618Z",
   "clusters": [
-    {
-      "anchor": "dialog:lm-spiegel+zeit+sein+werden",
-      "endpoint": "dialog",
-      "variantIds": [
-        "MXI1OIXE-01C7E1E0",
-        "MXI1MVEC-BFA39671",
-        "MXI1L50W-C92E95C4",
-        "MXI1J49O-D1BF5075",
-        "MXI1HT8Y-62E7EAF3",
-        "MXEVA77P-B0E87324",
-        "MXEUZ122-1D727566",
-        "MXEUX67A-9AD65D28",
-        "MXEUV7UZ-55667DAB",
-        "MXEUTPHL-0907D043",
-        "MXEUQGG1-716F8A85",
-        "MXEUO1OJ-2D812EEC",
-        "MXEUMEJ3-68F79EB6",
-        "MXEUKMLB-11F521B2",
-        "MXEUITVK-87F0D9F9",
-        "MXEUH6RS-06EF15EF",
-        "MXEUFL92-CCE983A4",
-        "MXEUDVBX-405DFCA5",
-        "MXEUCBEY-066AAFA6",
-        "MXEUA8VF-603754F5",
-        "MXEU7LJP-CD02711D",
-        "MXEU5TCZ-F56A3103",
-        "MXEU3EHI-4CB3D378",
-        "MXEU1PY8-678C0535",
-        "MXEU0D54-9A61222C",
-        "MXETYPH4-4D590F4D",
-        "MX2ZI6SO-0FA9EDC1",
-        "MX2ZH7VN-B3967764"
-      ],
-      "lastVariantTs": "2026-12-10T21:04:02.258Z",
-      "masterId": "MASTER-58131297",
-      "masterTs": "2026-12-03T09:17:49.603Z",
-      "masterStale": true
-    },
     {
       "anchor": "chapter:band2-kap3",
       "endpoint": "chapter",
@@ -77,6 +39,44 @@
       "masterId": "MASTER-AC8C7EC2",
       "masterTs": "2026-11-27T20:04:26.600Z",
       "masterStale": true
+    },
+    {
+      "anchor": "dialog:lm-spiegel+zeit+sein+werden",
+      "endpoint": "dialog",
+      "variantIds": [
+        "MXI1OIXE-01C7E1E0",
+        "MXI1MVEC-BFA39671",
+        "MXI1L50W-C92E95C4",
+        "MXI1J49O-D1BF5075",
+        "MXI1HT8Y-62E7EAF3",
+        "MXEVA77P-B0E87324",
+        "MXEUZ122-1D727566",
+        "MXEUX67A-9AD65D28",
+        "MXEUV7UZ-55667DAB",
+        "MXEUTPHL-0907D043",
+        "MXEUQGG1-716F8A85",
+        "MXEUO1OJ-2D812EEC",
+        "MXEUMEJ3-68F79EB6",
+        "MXEUKMLB-11F521B2",
+        "MXEUITVK-87F0D9F9",
+        "MXEUH6RS-06EF15EF",
+        "MXEUFL92-CCE983A4",
+        "MXEUDVBX-405DFCA5",
+        "MXEUCBEY-066AAFA6",
+        "MXEUA8VF-603754F5",
+        "MXEU7LJP-CD02711D",
+        "MXEU5TCZ-F56A3103",
+        "MXEU3EHI-4CB3D378",
+        "MXEU1PY8-678C0535",
+        "MXEU0D54-9A61222C",
+        "MXETYPH4-4D590F4D",
+        "MX2ZI6SO-0FA9EDC1",
+        "MX2ZH7VN-B3967764"
+      ],
+      "lastVariantTs": "2026-12-10T21:04:02.258Z",
+      "masterId": "MASTER-58131297",
+      "masterTs": "2026-12-11T16:49:48.354Z",
+      "masterStale": false
     },
     {
       "anchor": "dialog:erkenntnis+lm-verwandlung",
@@ -684,6 +684,6 @@
     "totalAnchors": 332,
     "withMultipleVariants": 49,
     "withMaster": 49,
-    "staleMasters": 4
+    "staleMasters": 3
   }
 }

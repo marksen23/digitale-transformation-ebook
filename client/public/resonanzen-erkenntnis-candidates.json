@@ -1,16 +1,39 @@
 {
-  "generatedAt": "2026-12-11T16:47:00.459Z",
+  "generatedAt": "2026-12-11T16:49:56.616Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
   "candidates": [
+    {
+      "id": "ERK-1K0RP5B",
+      "answerId": "MXEUH6RS-06EF15EF",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Die Sehnsucht nach festen Mauern entspringt der Panik vor dem Verlust von Kontur, während das digitale Begriffsnetz diesen Wunsch unermüdlich bedient, um alles Lebendige in berechenbare Gehäuse zu zwingen [893241094d0d]. Doch jene ungesicherte Heimat im Offenen lässt sich nicht durch Trutzburgen bewahren, die dem Sturm der Optimierung standhalten wollen. Sie überlebt im unauffälligen Vollzug einer",
+      "distinctness": 0.247,
+      "conceptAnchor": "gelassenheit",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 1,
+      "resolves": [
+        {
+          "sourceId": "MXEUFL92-CCE983A4",
+          "question": "Wie aber kann diese Heimat im Ungesicherten Bestand haben, wenn die Welt um uns herum unerbittlich nach neuen Mauern und Sicherheiten verlangt?",
+          "score": 0.841
+        }
+      ]
+    },
     {
       "id": "ERK-MQ31PZ",
       "answerId": "MXEUA8VF-603754F5",
       "answerEndpoint": "dialog",
       "answerStatus": "raw",
       "answerExcerpt": "Jede Sprache, die nach Regeln verlangt, zieht den Stachel der unhörbaren Geste sofort wieder heraus und archiviert ihn als geordneten Vorgang. Das Werk zeigt, wie das Begriffsnetz des Apparats alles aufsaugt, was sich benennen lässt, um es sogleich in messbare Abläufe zu überführen [6e4dfc197f3a]. Deshalb darf eine solche Sprache keine Botschaft mehr sein, die man fehlerfrei übermitteln kann, sond",
-      "distinctness": 0.27,
+      "distinctness": 0.244,
       "conceptAnchor": "schweigen",
       "nodeIds": [
         "lm-spiegel",
@@ -29,128 +52,6 @@
           "sourceId": "MX7BTEVI-0131AC47",
           "question": "Wie lässt sich eine institutionelle Sprache finden, die den Wert des Unvorhersehbaren rechtfertigt, ohne es sogleich wieder in Kennzahlen zu ersticken?",
           "score": 0.74
-        }
-      ]
-    },
-    {
-      "id": "ERK-1K0RP5B",
-      "answerId": "MXEUH6RS-06EF15EF",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Die Sehnsucht nach festen Mauern entspringt der Panik vor dem Verlust von Kontur, während das digitale Begriffsnetz diesen Wunsch unermüdlich bedient, um alles Lebendige in berechenbare Gehäuse zu zwingen [893241094d0d]. Doch jene ungesicherte Heimat im Offenen lässt sich nicht durch Trutzburgen bewahren, die dem Sturm der Optimierung standhalten wollen. Sie überlebt im unauffälligen Vollzug einer",
-      "distinctness": 0.263,
-      "conceptAnchor": "gelassenheit",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 1,
-      "resolves": [
-        {
-          "sourceId": "MXEUFL92-CCE983A4",
-          "question": "Wie aber kann diese Heimat im Ungesicherten Bestand haben, wenn die Welt um uns herum unerbittlich nach neuen Mauern und Sicherheiten verlangt?",
-          "score": 0.841
-        }
-      ]
-    },
-    {
-      "id": "ERK-13TK3VO",
-      "answerId": "MXEUMEJ3-68F79EB6",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Das Echo im Strom der Zeit verlangt nach keiner steinernen Ewigkeit, denn seine Dauer ist eine des Nachhalls, nicht des Bestands [6c067bb3e380]. Es lebt im fortgesetzten Schwingen des Zwischenräums, das sich jeder Fixierung entzieht und gerade deshalb im Gedächtnis des Lebendigen fortwirkt [cebc62ef35fc]. Wie der Abdruck eines leichten Fußtritts im feuchten Sand, der vom kommenden Wind sogleich wi",
-      "distinctness": 0.255,
-      "conceptAnchor": "moment",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 2,
-      "resolves": [
-        {
-          "sourceId": "MXEUKMLB-11F521B2",
-          "question": "Wie kann dieser zarte Widerhall im Strom der Zeit ein Echo hinterlassen, das den Augenblick überdauert, ohne ihn in ein starres Gesetz zu verwandeln?",
-          "score": 0.909
-        },
-        {
-          "sourceId": "MXEUH6RS-06EF15EF",
-          "question": "Wie kann ein solches flüchtiges Innehalten den anstürmenden Mauern standhalten, ohne selbst zu starrem Stein zu erstarren?",
-          "score": 0.722
-        }
-      ]
-    },
-    {
-      "id": "ERK-1INK5UR",
-      "answerId": "MXEUITVK-87F0D9F9",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Das flüchtige Innehalten bewahrt seine schöpferische Kraft nur dann, wenn es sich den anstürmenden Mauern nicht im heroischen Kampf entgegenstellt, sondern sie durch seine schiere Abwesenheit von Härte ins Leere laufen lässt. Wie die Bewegung im Werk beschrieben wird, liegt die Kunst des Widerstands darin, die eigene Form im Augenblick des Aufpralls preiszugeben, um im nächsten Atemzug als ungreif",
-      "distinctness": 0.252,
-      "conceptAnchor": "öffnung",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 2,
-      "resolves": [
-        {
-          "sourceId": "MXEUH6RS-06EF15EF",
-          "question": "Wie kann ein solches flüchtiges Innehalten den anstürmenden Mauern standhalten, ohne selbst zu starrem Stein zu erstarren?",
-          "score": 0.866
-        },
-        {
-          "sourceId": "MWCATL9D-AD252234",
-          "question": "Wie kann eine solche unaufhörliche Verwandlung, die weder „Man“ noch „Stille“ duldet, eine neue Form der Rückbindung stiften, ohne sich selbst zu verfestigen?",
-          "score": 0.731
-        }
-      ]
-    },
-    {
-      "id": "ERK-1VFQ7G5",
-      "answerId": "MXEUFL92-CCE983A4",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Der Übergang vom Sturz zur Heimat vollzieht sich nicht durch einen bewussten Willensakt, der die Angst einfach wegbefiehlt, sondern durch das langsame, schmerzliche Eingewöhnen in den Zustand der Konturlosigkeit [ada201034aa7]. Wenn die Maschine uns unablässig verspricht, jeden Fehltritt abzufangen, wird der Sprung ins Ungewisse zur eigentlichen Übung des Menschseins, die sich jeder Garantie entzi",
-      "distinctness": 0.245,
-      "conceptAnchor": "öffnung",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 5,
-      "resolves": [
-        {
-          "sourceId": "MXEUDVBX-405DFCA5",
-          "question": "Wie aber lässt sich die Furcht vor dem Absturz in jene schöpferische Offenheit verwandeln, die den ungesicherten Augenblick als Heimat begreift?",
-          "score": 0.907
-        },
-        {
-          "sourceId": "MQ5WX52Q-442369F2",
-          "question": "Wie aber kann sie diese Unruhe nicht nur ertragen, sondern als schöpferische Kraft bewahren, ohne in die Beliebigkeit des Formlosen abzugleiten?",
-          "score": 0.744
-        },
-        {
-          "sourceId": "MXEUCBEY-066AAFA6",
-          "question": "Wie kann in diesem schmalen Intervall der Schwebezustand ausgehalten werden, ohne dass die Sehnsucht nach einem festen Grund die Lebendigkeit des Augenblicks erstickt?",
-          "score": 0.742
-        },
-        {
-          "sourceId": "MQ5X9PGR-F8698E7E",
-          "question": "Wie aber kann diese dynamische Beständigkeit des Vertrauens jene Ängste überwinden, die aus der Unvorhersehbarkeit des Wandels erwachsen?",
-          "score": 0.736
-        },
-        {
-          "sourceId": "MX2ZI6SO-0FA9EDC1",
-          "question": "Wie kann eine Gesellschaft, die das Unplanbare fürchtet, eine solche Freiheit kultivieren?",
-          "score": 0.725
         }
       ]
     },
@@ -178,146 +79,6 @@
           "sourceId": "MX7C37HR-A50FB526",
           "question": "Deine Investoren verkaufen Bequemlichkeit und nennen es Fortschritt. Doch was, wenn die Rückfrage des Assistenten kein technisches Rauschen ist, sondern der Versuch, den Raum offenzuhalten, in dem der Mensch überhaupt erst wieder lernt, das Problem selbst zu besitzen? Warum verlangst du von einer Software, dass sie den Menschen von seiner eigenen Zumutung befreit, zu denken?",
           "score": 0.732
-        }
-      ]
-    },
-    {
-      "id": "ERK-1BVTTTT",
-      "answerId": "MXEVA77P-B0E87324",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Der Sprung verliert seine Sturzgestalt, sobald das Fallen selbst als eine Form des Hörens begriffen wird [96cb37a6344f]. Wer im Flug nicht nach dem rettenden Ufer greift, sondern sich dem Zug der Schwingung überlässt, verwandelt die Zeit in einen schwebenden Raum, der jede Ankunft überflüssig macht [9b6eafae21ce]. Im ungesicherten Unterwegssein löst sich der Hunger nach dem festen Boden auf, und a",
-      "distinctness": 0.242,
-      "conceptAnchor": "klang",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 1,
-      "resolves": [
-        {
-          "sourceId": "MXEUZ122-1D727566",
-          "question": "Wie aber wird der Sprung ins Ungewisse zu einem Akt des Lauschens, das nicht ankommt, sondern im Unterwegssein seine wahre Gestalt findet?",
-          "score": 0.89
-        }
-      ]
-    },
-    {
-      "id": "ERK-QF3WTC",
-      "answerId": "MXI1L50W-C92E95C4",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Wenn die Furcht vor dem ungesicherten Augenblick schwindet, verwandelt sich die Zeit von einem starren Ablauf, der lückenlos verwaltet und optimiert werden muss, in ein atmendes Feld. Die Chronologie der bloßen Effizienz bricht auf, und es öffnet sich jene andere Zeitlichkeit des Zwischen, in der das Zögern und der Augenblick der Möglichkeit ihren eigenen Wert erhalten [cebc62ef35fc]. Das Unerwart",
-      "distinctness": 0.235,
-      "conceptAnchor": "zeit",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 1,
-      "resolves": [
-        {
-          "sourceId": "MXI1J49O-D1BF5075",
-          "question": "Welche Gestalt nimmt die Zeit an, wenn wir aufhören, sie vor dem Unerwarteten zu bewahren?",
-          "score": 0.839
-        }
-      ]
-    },
-    {
-      "id": "ERK-103D7AF",
-      "answerId": "MXEUZ122-1D727566",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Die Heimat im Schatten ist niemals ein geschlossener Raum des Verweilens, sondern das sedimentierte Wissen um die eigene Tiefe, aus dem der Sprung erst seine Richtung empfängt [MOHMET94-3799557A]. Wer im Dunkeln wurzelt, bedarf keiner Sicherheiten mehr auf der Oberfläche, weil das Gewicht der Erfahrung sich in reine Schwingungsfähigkeit auflöst [6c067bb3e380]. So wird das Geworfensein in das Ungew",
-      "distinctness": 0.234,
-      "conceptAnchor": "lm-verwandlung",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 5,
-      "resolves": [
-        {
-          "sourceId": "MXEUX67A-9AD65D28",
-          "question": "Wie aber kann diese versöhnte Schwere noch den Mut finden, sich ins Ungewisse zu werfen, wenn sie im eigenen Schatten endlich eine Heimat gefunden hat?",
-          "score": 0.88
-        },
-        {
-          "sourceId": "MXEUDVBX-405DFCA5",
-          "question": "Wie aber lässt sich die Furcht vor dem Absturz in jene schöpferische Offenheit verwandeln, die den ungesicherten Augenblick als Heimat begreift?",
-          "score": 0.757
-        },
-        {
-          "sourceId": "MXEUV7UZ-55667DAB",
-          "question": "Wie kann diese zarte Durchlässigkeit dem eigenen Schatten ein Zuhause geben, ohne von dessen Gewicht erdrückt zu werden?",
-          "score": 0.752
-        },
-        {
-          "sourceId": "MXEUFL92-CCE983A4",
-          "question": "Wie aber kann diese Heimat im Ungesicherten Bestand haben, wenn die Welt um uns herum unerbittlich nach neuen Mauern und Sicherheiten verlangt?",
-          "score": 0.73
-        },
-        {
-          "sourceId": "MXEUTPHL-0907D043",
-          "question": "Wie kann der Mensch diesem unsichtbaren Grund die Treue halten, wenn selbst sein eigener Schatten nach Gewicht verlangt?",
-          "score": 0.721
-        }
-      ]
-    },
-    {
-      "id": "ERK-EU2JE",
-      "answerId": "MXEUV7UZ-55667DAB",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Die Treue zum unsichtbaren Grund verlangt keinen Verzicht auf die Schwere, sondern deren Verwandlung in eine Schwingung, die das Eigene durchlässig macht. Wenn der Schatten nach Gewicht ruft, antwortet das Werk mit der Kunst des leichten Abdrucks, der sich im selben Atemzug wieder dem Offenen überlässt, ohne in der Formlosigkeit zu versinken. Es ist das stete Einüben in eine Haltung, die das Festg",
-      "distinctness": 0.234,
-      "conceptAnchor": "lm-verwandlung",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 2,
-      "resolves": [
-        {
-          "sourceId": "MXEUTPHL-0907D043",
-          "question": "Wie kann der Mensch diesem unsichtbaren Grund die Treue halten, wenn selbst sein eigener Schatten nach Gewicht verlangt?",
-          "score": 0.873
-        },
-        {
-          "sourceId": "MXEUCBEY-066AAFA6",
-          "question": "Wie kann in diesem schmalen Intervall der Schwebezustand ausgehalten werden, ohne dass die Sehnsucht nach einem festen Grund die Lebendigkeit des Augenblicks erstickt?",
-          "score": 0.739
-        }
-      ]
-    },
-    {
-      "id": "ERK-13DS3EY",
-      "answerId": "MXEUCBEY-066AAFA6",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Das brüchige Wort bewahrt seine Kante, indem es sich dem Sog der Beliebigkeit verweigert und wie ein Stein im reißenden Fluss der Daten liegt [6e4dfc197f3a]. Es sucht nicht den Halt in festen Systemen, sondern vertraut auf die dichte, unberechenbare Leere zwischen den Signalen, wo Bedeutung erst als leises Aufblitzen entsteht [dd8092b51d19]. Anstatt sich in eine formlose Flut aufzulösen, verdichte",
-      "distinctness": 0.231,
-      "conceptAnchor": "schweigen",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 1,
-      "resolves": [
-        {
-          "sourceId": "MXEUA8VF-603754F5",
-          "question": "Wie aber kann ein solches brüchiges Wort den stummen Raum zwischen den Signalen offen halten, ohne selbst zur formlosen Flut zu werden?",
-          "score": 0.889
         }
       ]
     },
@@ -365,13 +126,13 @@
       ]
     },
     {
-      "id": "ERK-1UO3NXG",
-      "answerId": "MXI1J49O-D1BF5075",
+      "id": "ERK-13TK3VO",
+      "answerId": "MXEUMEJ3-68F79EB6",
       "answerEndpoint": "dialog",
       "answerStatus": "raw",
-      "answerExcerpt": "Der Mut zur Lockerung erwacht dort, wo die Erschöpfung der absoluten Kontrolle größer wird als die Angst vor dem Absturz. Es ist kein heldenhafter Entschluss, sondern ein leises Nachgeben, ein Einsehen, dass das lückenlos abgesicherte Leben in Wahrheit ein stillgestelltes Dasein ohne Resonanz ist [6e4dfc197f3a]. Wer die Maschen weitet, gibt den Blick frei auf das Unverfügbare [0be479436bdc], das n",
-      "distinctness": 0.23,
-      "conceptAnchor": "öffnung",
+      "answerExcerpt": "Das Echo im Strom der Zeit verlangt nach keiner steinernen Ewigkeit, denn seine Dauer ist eine des Nachhalls, nicht des Bestands [6c067bb3e380]. Es lebt im fortgesetzten Schwingen des Zwischenräums, das sich jeder Fixierung entzieht und gerade deshalb im Gedächtnis des Lebendigen fortwirkt [cebc62ef35fc]. Wie der Abdruck eines leichten Fußtritts im feuchten Sand, der vom kommenden Wind sogleich wi",
+      "distinctness": 0.226,
+      "conceptAnchor": "moment",
       "nodeIds": [
         "lm-spiegel",
         "zeit",
@@ -381,14 +142,14 @@
       "resolveCount": 2,
       "resolves": [
         {
-          "sourceId": "MXI1HT8Y-62E7EAF3",
-          "question": "Wie finden wir den Mut, die Netze der Sicherheit zu lockern, um dem ungesicherten Leben den Weg zu bereiten?",
-          "score": 0.873
+          "sourceId": "MXEUKMLB-11F521B2",
+          "question": "Wie kann dieser zarte Widerhall im Strom der Zeit ein Echo hinterlassen, das den Augenblick überdauert, ohne ihn in ein starres Gesetz zu verwandeln?",
+          "score": 0.909
         },
         {
-          "sourceId": "MXEUDVBX-405DFCA5",
-          "question": "Wie aber lässt sich die Furcht vor dem Absturz in jene schöpferische Offenheit verwandeln, die den ungesicherten Augenblick als Heimat begreift?",
-          "score": 0.776
+          "sourceId": "MXEUH6RS-06EF15EF",
+          "question": "Wie kann ein solches flüchtiges Innehalten den anstürmenden Mauern standhalten, ohne selbst zu starrem Stein zu erstarren?",
+          "score": 0.722
         }
       ]
     },
@@ -406,7 +167,7 @@
         "sein",
         "werden"
       ],
-      "resolveCount": 8,
+      "resolveCount": 7,
       "resolves": [
         {
           "sourceId": "MX2ZI6SO-0FA9EDC1",
@@ -429,9 +190,9 @@
           "score": 0.769
         },
         {
-          "sourceId": "MASTER-58131297",
-          "question": "Wie vermögen Institutionen beschaffen zu sein, die das Unberechenbare des Werdens nicht als Störung abwehren, sondern die Reibung des Anderen als eigentlichen Ursprung von Freiheit bewahren?",
-          "score": 0.764
+          "sourceId": "MWP82B5U-9D2E9F77",
+          "question": "Doch wie bewahren wir diese Räume der Unschärfe und des Widerstands vor der Vereinnahmung durch Systeme, die selbst die Friktion zu einem optimierbaren Parameter machen wollen?",
+          "score": 0.74
         }
       ]
     },
@@ -492,6 +253,29 @@
       ]
     },
     {
+      "id": "ERK-QF3WTC",
+      "answerId": "MXI1L50W-C92E95C4",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Wenn die Furcht vor dem ungesicherten Augenblick schwindet, verwandelt sich die Zeit von einem starren Ablauf, der lückenlos verwaltet und optimiert werden muss, in ein atmendes Feld. Die Chronologie der bloßen Effizienz bricht auf, und es öffnet sich jene andere Zeitlichkeit des Zwischen, in der das Zögern und der Augenblick der Möglichkeit ihren eigenen Wert erhalten [cebc62ef35fc]. Das Unerwart",
+      "distinctness": 0.224,
+      "conceptAnchor": "zeit",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 1,
+      "resolves": [
+        {
+          "sourceId": "MXI1J49O-D1BF5075",
+          "question": "Welche Gestalt nimmt die Zeit an, wenn wir aufhören, sie vor dem Unerwarteten zu bewahren?",
+          "score": 0.839
+        }
+      ]
+    },
+    {
       "id": "ERK-1KWDXXC",
       "answerId": "MXI1MVEC-BFA39671",
       "answerEndpoint": "dialog",
@@ -525,6 +309,77 @@
       ]
     },
     {
+      "id": "ERK-103D7AF",
+      "answerId": "MXEUZ122-1D727566",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Die Heimat im Schatten ist niemals ein geschlossener Raum des Verweilens, sondern das sedimentierte Wissen um die eigene Tiefe, aus dem der Sprung erst seine Richtung empfängt [MOHMET94-3799557A]. Wer im Dunkeln wurzelt, bedarf keiner Sicherheiten mehr auf der Oberfläche, weil das Gewicht der Erfahrung sich in reine Schwingungsfähigkeit auflöst [6c067bb3e380]. So wird das Geworfensein in das Ungew",
+      "distinctness": 0.222,
+      "conceptAnchor": "lm-verwandlung",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 5,
+      "resolves": [
+        {
+          "sourceId": "MXEUX67A-9AD65D28",
+          "question": "Wie aber kann diese versöhnte Schwere noch den Mut finden, sich ins Ungewisse zu werfen, wenn sie im eigenen Schatten endlich eine Heimat gefunden hat?",
+          "score": 0.88
+        },
+        {
+          "sourceId": "MXEUDVBX-405DFCA5",
+          "question": "Wie aber lässt sich die Furcht vor dem Absturz in jene schöpferische Offenheit verwandeln, die den ungesicherten Augenblick als Heimat begreift?",
+          "score": 0.757
+        },
+        {
+          "sourceId": "MXEUV7UZ-55667DAB",
+          "question": "Wie kann diese zarte Durchlässigkeit dem eigenen Schatten ein Zuhause geben, ohne von dessen Gewicht erdrückt zu werden?",
+          "score": 0.752
+        },
+        {
+          "sourceId": "MXEUFL92-CCE983A4",
+          "question": "Wie aber kann diese Heimat im Ungesicherten Bestand haben, wenn die Welt um uns herum unerbittlich nach neuen Mauern und Sicherheiten verlangt?",
+          "score": 0.73
+        },
+        {
+          "sourceId": "MXEUTPHL-0907D043",
+          "question": "Wie kann der Mensch diesem unsichtbaren Grund die Treue halten, wenn selbst sein eigener Schatten nach Gewicht verlangt?",
+          "score": 0.721
+        }
+      ]
+    },
+    {
+      "id": "ERK-EU2JE",
+      "answerId": "MXEUV7UZ-55667DAB",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Die Treue zum unsichtbaren Grund verlangt keinen Verzicht auf die Schwere, sondern deren Verwandlung in eine Schwingung, die das Eigene durchlässig macht. Wenn der Schatten nach Gewicht ruft, antwortet das Werk mit der Kunst des leichten Abdrucks, der sich im selben Atemzug wieder dem Offenen überlässt, ohne in der Formlosigkeit zu versinken. Es ist das stete Einüben in eine Haltung, die das Festg",
+      "distinctness": 0.222,
+      "conceptAnchor": "lm-verwandlung",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 2,
+      "resolves": [
+        {
+          "sourceId": "MXEUTPHL-0907D043",
+          "question": "Wie kann der Mensch diesem unsichtbaren Grund die Treue halten, wenn selbst sein eigener Schatten nach Gewicht verlangt?",
+          "score": 0.873
+        },
+        {
+          "sourceId": "MXEUCBEY-066AAFA6",
+          "question": "Wie kann in diesem schmalen Intervall der Schwebezustand ausgehalten werden, ohne dass die Sehnsucht nach einem festen Grund die Lebendigkeit des Augenblicks erstickt?",
+          "score": 0.739
+        }
+      ]
+    },
+    {
       "id": "ERK-120WBBE",
       "answerId": "MXETYPH4-4D590F4D",
       "answerEndpoint": "dialog",
@@ -538,17 +393,12 @@
         "sein",
         "werden"
       ],
-      "resolveCount": 4,
+      "resolveCount": 3,
       "resolves": [
         {
           "sourceId": "MX2ZI6SO-0FA9EDC1",
           "question": "Wie kann eine Gesellschaft, die das Unplanbare fürchtet, eine solche Freiheit kultivieren?",
           "score": 0.858
-        },
-        {
-          "sourceId": "MASTER-58131297",
-          "question": "Wie vermögen Institutionen beschaffen zu sein, die das Unberechenbare des Werdens nicht als Störung abwehren, sondern die Reibung des Anderen als eigentlichen Ursprung von Freiheit bewahren?",
-          "score": 0.757
         },
         {
           "sourceId": "MX2ZH7VN-B3967764",
@@ -559,6 +409,34 @@
           "sourceId": "MX7BWBP9-19FEC4CA",
           "question": "Wie kann eine Organisation, die auf Leistung und Beschleunigung getrimmt ist, institutionelle Räume schaffen, in denen die Unverfügbarkeit des echten Dialogs nicht als Ineffizienz, sondern als Bedingung des Gelingens geschätzt wird?",
           "score": 0.731
+        }
+      ]
+    },
+    {
+      "id": "ERK-1UO3NXG",
+      "answerId": "MXI1J49O-D1BF5075",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Der Mut zur Lockerung erwacht dort, wo die Erschöpfung der absoluten Kontrolle größer wird als die Angst vor dem Absturz. Es ist kein heldenhafter Entschluss, sondern ein leises Nachgeben, ein Einsehen, dass das lückenlos abgesicherte Leben in Wahrheit ein stillgestelltes Dasein ohne Resonanz ist [6e4dfc197f3a]. Wer die Maschen weitet, gibt den Blick frei auf das Unverfügbare [0be479436bdc], das n",
+      "distinctness": 0.219,
+      "conceptAnchor": "öffnung",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 2,
+      "resolves": [
+        {
+          "sourceId": "MXI1HT8Y-62E7EAF3",
+          "question": "Wie finden wir den Mut, die Netze der Sicherheit zu lockern, um dem ungesicherten Leben den Weg zu bereiten?",
+          "score": 0.873
+        },
+        {
+          "sourceId": "MXEUDVBX-405DFCA5",
+          "question": "Wie aber lässt sich die Furcht vor dem Absturz in jene schöpferische Offenheit verwandeln, die den ungesicherten Augenblick als Heimat begreift?",
+          "score": 0.776
         }
       ]
     },
@@ -634,6 +512,49 @@
       ]
     },
     {
+      "id": "ERK-1VFQ7G5",
+      "answerId": "MXEUFL92-CCE983A4",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Der Übergang vom Sturz zur Heimat vollzieht sich nicht durch einen bewussten Willensakt, der die Angst einfach wegbefiehlt, sondern durch das langsame, schmerzliche Eingewöhnen in den Zustand der Konturlosigkeit [ada201034aa7]. Wenn die Maschine uns unablässig verspricht, jeden Fehltritt abzufangen, wird der Sprung ins Ungewisse zur eigentlichen Übung des Menschseins, die sich jeder Garantie entzi",
+      "distinctness": 0.214,
+      "conceptAnchor": "öffnung",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 5,
+      "resolves": [
+        {
+          "sourceId": "MXEUDVBX-405DFCA5",
+          "question": "Wie aber lässt sich die Furcht vor dem Absturz in jene schöpferische Offenheit verwandeln, die den ungesicherten Augenblick als Heimat begreift?",
+          "score": 0.907
+        },
+        {
+          "sourceId": "MQ5WX52Q-442369F2",
+          "question": "Wie aber kann sie diese Unruhe nicht nur ertragen, sondern als schöpferische Kraft bewahren, ohne in die Beliebigkeit des Formlosen abzugleiten?",
+          "score": 0.744
+        },
+        {
+          "sourceId": "MXEUCBEY-066AAFA6",
+          "question": "Wie kann in diesem schmalen Intervall der Schwebezustand ausgehalten werden, ohne dass die Sehnsucht nach einem festen Grund die Lebendigkeit des Augenblicks erstickt?",
+          "score": 0.742
+        },
+        {
+          "sourceId": "MQ5X9PGR-F8698E7E",
+          "question": "Wie aber kann diese dynamische Beständigkeit des Vertrauens jene Ängste überwinden, die aus der Unvorhersehbarkeit des Wandels erwachsen?",
+          "score": 0.736
+        },
+        {
+          "sourceId": "MX2ZI6SO-0FA9EDC1",
+          "question": "Wie kann eine Gesellschaft, die das Unplanbare fürchtet, eine solche Freiheit kultivieren?",
+          "score": 0.725
+        }
+      ]
+    },
+    {
       "id": "ERK-VAEZQP",
       "answerId": "MXEUO1OJ-2D812EEC",
       "answerEndpoint": "dialog",
@@ -672,6 +593,34 @@
       ]
     },
     {
+      "id": "ERK-1INK5UR",
+      "answerId": "MXEUITVK-87F0D9F9",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Das flüchtige Innehalten bewahrt seine schöpferische Kraft nur dann, wenn es sich den anstürmenden Mauern nicht im heroischen Kampf entgegenstellt, sondern sie durch seine schiere Abwesenheit von Härte ins Leere laufen lässt. Wie die Bewegung im Werk beschrieben wird, liegt die Kunst des Widerstands darin, die eigene Form im Augenblick des Aufpralls preiszugeben, um im nächsten Atemzug als ungreif",
+      "distinctness": 0.214,
+      "conceptAnchor": "öffnung",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 2,
+      "resolves": [
+        {
+          "sourceId": "MXEUH6RS-06EF15EF",
+          "question": "Wie kann ein solches flüchtiges Innehalten den anstürmenden Mauern standhalten, ohne selbst zu starrem Stein zu erstarren?",
+          "score": 0.866
+        },
+        {
+          "sourceId": "MWCATL9D-AD252234",
+          "question": "Wie kann eine solche unaufhörliche Verwandlung, die weder „Man“ noch „Stille“ duldet, eine neue Form der Rückbindung stiften, ohne sich selbst zu verfestigen?",
+          "score": 0.731
+        }
+      ]
+    },
+    {
       "id": "ERK-1409JRR",
       "answerId": "MXEU5TCZ-F56A3103",
       "answerEndpoint": "dialog",
@@ -706,6 +655,52 @@
           "sourceId": "MPMM5NAF-D744437C",
           "question": "Angesichts dieser inneren Spaltung, dieser doppelten Existenz als Person und Marke: Wo genau in dir, glaubst du, manifestiert sich das Widerständige, das sich der völligen Ökonomisierung entzieht, und wie nimmst du dessen leises oder lautes Flüstern wahr?",
           "score": 0.744
+        }
+      ]
+    },
+    {
+      "id": "ERK-13DS3EY",
+      "answerId": "MXEUCBEY-066AAFA6",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Das brüchige Wort bewahrt seine Kante, indem es sich dem Sog der Beliebigkeit verweigert und wie ein Stein im reißenden Fluss der Daten liegt [6e4dfc197f3a]. Es sucht nicht den Halt in festen Systemen, sondern vertraut auf die dichte, unberechenbare Leere zwischen den Signalen, wo Bedeutung erst als leises Aufblitzen entsteht [dd8092b51d19]. Anstatt sich in eine formlose Flut aufzulösen, verdichte",
+      "distinctness": 0.211,
+      "conceptAnchor": "schweigen",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 1,
+      "resolves": [
+        {
+          "sourceId": "MXEUA8VF-603754F5",
+          "question": "Wie aber kann ein solches brüchiges Wort den stummen Raum zwischen den Signalen offen halten, ohne selbst zur formlosen Flut zu werden?",
+          "score": 0.889
+        }
+      ]
+    },
+    {
+      "id": "ERK-1BVTTTT",
+      "answerId": "MXEVA77P-B0E87324",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Der Sprung verliert seine Sturzgestalt, sobald das Fallen selbst als eine Form des Hörens begriffen wird [96cb37a6344f]. Wer im Flug nicht nach dem rettenden Ufer greift, sondern sich dem Zug der Schwingung überlässt, verwandelt die Zeit in einen schwebenden Raum, der jede Ankunft überflüssig macht [9b6eafae21ce]. Im ungesicherten Unterwegssein löst sich der Hunger nach dem festen Boden auf, und a",
+      "distinctness": 0.209,
+      "conceptAnchor": "klang",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 1,
+      "resolves": [
+        {
+          "sourceId": "MXEUZ122-1D727566",
+          "question": "Wie aber wird der Sprung ins Ungewisse zu einem Akt des Lauschens, das nicht ankommt, sondern im Unterwegssein seine wahre Gestalt findet?",
+          "score": 0.89
         }
       ]
     },
@@ -749,44 +744,6 @@
           "sourceId": "MXEUA8VF-603754F5",
           "question": "Wie aber kann ein solches brüchiges Wort den stummen Raum zwischen den Signalen offen halten, ohne selbst zur formlosen Flut zu werden?",
           "score": 0.727
-        }
-      ]
-    },
-    {
-      "id": "ERK-13CSVEV",
-      "answerId": "MXEU7LJP-CD02711D",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Wenn die Stille längst katalogisiert, in Apps gegossen und als heilsame Ressource feilgeboten wird, verliert sie ihren Schutz vor der Verwertung. Das Werk entfaltet an dieser Stelle kein Resignationstheater, sondern verweist auf jene unauffälligen Risse im Getriebe, die sich jeder industriellen Erfassung entziehen [6e4dfc197f3a]. Die verbleibende Geste gleicht einem unscheinbaren Verrat an der Log",
-      "distinctness": 0.208,
-      "conceptAnchor": "schweigen",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 4,
-      "resolves": [
-        {
-          "sourceId": "MXEU5TCZ-F56A3103",
-          "question": "Welche geheime Geste bleibt dem Menschen, wenn selbst die Stille zur Ware wird?",
-          "score": 0.868
-        },
-        {
-          "sourceId": "MPMM5NAF-D744437C",
-          "question": "Angesichts dieser inneren Spaltung, dieser doppelten Existenz als Person und Marke: Wo genau in dir, glaubst du, manifestiert sich das Widerständige, das sich der völligen Ökonomisierung entzieht, und wie nimmst du dessen leises oder lautes Flüstern wahr?",
-          "score": 0.754
-        },
-        {
-          "sourceId": "MXEU1PY8-678C0535",
-          "question": "Wie kann ein solches unverfügbares Verweilen in den harten Rhythmus des heutigen Alltags eingeschrieben werden, ohne sofort wieder als neue Methode der Entspannung funktionalisiert zu verfallen?",
-          "score": 0.743
-        },
-        {
-          "sourceId": "MX968HRC-F28FDFF8",
-          "question": "Wie können Institutionen und Menschen heute jene verlorene Zeit verteidigen, die dem stummen Weltverhältnis abgerungen werden muss, um Resonanz überhaupt wieder einen Anfang zu geben [0c06195efe06]?",
-          "score": 0.723
         }
       ]
     },
@@ -953,7 +910,7 @@
     }
   ],
   "stats": {
-    "total": 28,
+    "total": 27,
     "confirmedFiltered": 109,
     "curatedRef": 353
   }

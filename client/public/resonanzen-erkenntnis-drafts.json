@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T16:07:45.013Z",
+  "generatedAt": "2026-12-11T16:49:48.354Z",
   "drafts": [
     {
       "id": "ERK-10IDUCZ",
@@ -44,6 +44,17 @@
       "distilledAt": "2026-12-03T09:16:35.664Z",
       "distilledModel": "gemini-2.5-pro",
       "sourceHash": "066de1e01b9a3ff2"
+    },
+    {
+      "id": "ERK-13TK3VO",
+      "answerId": "MXEUMEJ3-68F79EB6",
+      "questionSourceId": "MXEUKMLB-11F521B2",
+      "kernsatz": "Wahre Dauer stiftet kein denkmalhafter Bestand, sondern das schwerelose Nachklingen im Werden, das sich erst durch die fortgesetzte Resonanz des Kommenden vollendet.",
+      "conceptAnchor": "moment",
+      "distinctness": 0.255,
+      "distilledAt": "2026-12-11T16:49:27.041Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "ce785259fa4d564f"
     },
     {
       "id": "ERK-142WMBD",
@@ -167,6 +178,17 @@
       "sourceHash": "93c1c248438f1acb"
     },
     {
+      "id": "ERK-1BVTTTT",
+      "answerId": "MXEVA77P-B0E87324",
+      "questionSourceId": "MXEUZ122-1D727566",
+      "kernsatz": "Indem das Fallen als lauschende Resonanz erfahren wird, verwandelt sich der bodenlose Sturz in eine schwebende Gegenwart, die jedes rettende Ankommen überflüssig macht.",
+      "conceptAnchor": "klang",
+      "distinctness": 0.242,
+      "distilledAt": "2026-12-11T16:49:35.897Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "cb75cc05ee434096"
+    },
+    {
       "id": "ERK-1CIINM7",
       "answerId": "MWXUUN2P-97518949",
       "questionSourceId": "MWXURIG0-8075679A",
@@ -255,6 +277,17 @@
       "sourceHash": "316de3db70b2de8a"
     },
     {
+      "id": "ERK-1INK5UR",
+      "answerId": "MXEUITVK-87F0D9F9",
+      "questionSourceId": "MXEUH6RS-06EF15EF",
+      "kernsatz": "Widerstand bewahrt seine schöpferische Kraft nicht im Erstarren gegen den Anprall, sondern indem er die eigene Form preisgibt und die Härte der Welt durch radikale Durchlässigkeit ins Leere laufen lässt.",
+      "conceptAnchor": "öffnung",
+      "distinctness": 0.252,
+      "distilledAt": "2026-12-11T16:49:29.075Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "b3042ba589c38983"
+    },
+    {
       "id": "ERK-1JDQP20",
       "answerId": "MWZEGQYC-567A529E",
       "questionSourceId": "MWP85762-03FEE922",
@@ -286,6 +319,17 @@
       "distilledAt": "2026-11-27T20:02:16.250Z",
       "distilledModel": "gemini-2.5-pro",
       "sourceHash": "3485f03791d558eb"
+    },
+    {
+      "id": "ERK-1K0RP5B",
+      "answerId": "MXEUH6RS-06EF15EF",
+      "questionSourceId": "MXEUFL92-CCE983A4",
+      "kernsatz": "Wahre Beheimatung behauptet sich nicht im Errichten starrer Abwehrburgen gegen die Beschleunigung, sondern allein im gelassenen Offenhalten eines unsteuerbaren Raumes, der sich der Zurichtung durch das Gehäuse entzieht.",
+      "conceptAnchor": "gelassenheit",
+      "distinctness": 0.263,
+      "distilledAt": "2026-12-11T16:49:23.169Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "fd3b69fcd34fb020"
     },
     {
       "id": "ERK-1KVSIXE",
@@ -363,6 +407,17 @@
       "distilledAt": "2026-11-16T12:21:54.062Z",
       "distilledModel": "gemini-2.5-pro",
       "sourceHash": "09bb6bf4aca938bb"
+    },
+    {
+      "id": "ERK-1VFQ7G5",
+      "answerId": "MXEUFL92-CCE983A4",
+      "questionSourceId": "MXEUDVBX-405DFCA5",
+      "kernsatz": "Wahre Behausung gewinnt die Existenz erst im Loslassen aller Absicherung, indem sie das haltlose Stürzen nicht abwehrt, sondern als Resonanzraum des Offenen einwohnt.",
+      "conceptAnchor": "öffnung",
+      "distinctness": 0.245,
+      "distilledAt": "2026-12-11T16:49:31.394Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "d40b96304c31d436"
     },
     {
       "id": "ERK-1WD0VNP",
@@ -607,6 +662,17 @@
       "sourceHash": "6ff35087965e16fe"
     },
     {
+      "id": "ERK-MQ31PZ",
+      "answerId": "MXEUA8VF-603754F5",
+      "questionSourceId": "MXEU7LJP-CD02711D",
+      "kernsatz": "Indem das Wort abbricht, bevor es zum Instrument erstarrt, unterläuft sein Stammeln die Grammatik der Verwertung und bewahrt das Unverfügbare vor dem Zugriff des apparativen Netzes.",
+      "conceptAnchor": "schweigen",
+      "distinctness": 0.27,
+      "distilledAt": "2026-12-11T16:49:20.142Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "a993db3483390df8"
+    },
+    {
       "id": "ERK-MZWD4R",
       "answerId": "MWP89KE3-1A78C2BB",
       "questionSourceId": "MWP7O1LR-9E27750E",
@@ -673,6 +739,17 @@
       "sourceHash": "c678f6789268534c"
     },
     {
+      "id": "ERK-QF3WTC",
+      "answerId": "MXI1L50W-C92E95C4",
+      "questionSourceId": "MXI1J49O-D1BF5075",
+      "kernsatz": "Indem das Unerwartete seine Bedrohlichkeit verliert, wandelt sich die verwaltete Chronologie in ein atmendes Resonanzfeld, das den Augenblick als offenes Gegenüber erfahrbar macht.",
+      "conceptAnchor": "zeit",
+      "distinctness": 0.235,
+      "distilledAt": "2026-12-11T16:49:38.059Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "cd0dcedf9532a2a8"
+    },
+    {
       "id": "ERK-S38FB",
       "answerId": "MWJ1CFX6-DB36677A",
       "questionSourceId": "MPUSPBKZ-D7CCA690",
@@ -715,6 +792,17 @@
       "distilledAt": "2026-11-20T17:08:04.920Z",
       "distilledModel": "gemini-2.5-pro",
       "sourceHash": "2cf5281bf46894a7"
+    },
+    {
+      "id": "ERK-XRAFIQ",
+      "answerId": "MXJ7RIB9-1F96470F",
+      "questionSourceId": "MX96A230-A03BEA8A",
+      "kernsatz": "Resonanz ereignet sich erst dort, wo vollendete Bequemlichkeit im Vollzug des Handelns abbricht und das Wagnis des Zielsetzens unnachgiebig an die menschliche Urteilskraft zurückfällt.",
+      "conceptAnchor": "öffnung",
+      "distinctness": 0.244,
+      "distilledAt": "2026-12-11T16:49:33.793Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "6707171d91e51d32"
     },
     {
       "id": "ERK-Y6IVQB",

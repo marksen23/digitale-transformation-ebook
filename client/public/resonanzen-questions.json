@@ -1,18 +1,35 @@
 {
-  "generatedAt": "2026-12-11T16:47:00.234Z",
+  "generatedAt": "2026-12-11T16:49:56.260Z",
   "count": 556,
   "thresholds": {
     "ANSWER_SIM": 0.72
   },
   "stats": {
     "total": 556,
-    "answered": 501,
-    "open": 33,
+    "answered": 500,
+    "open": 34,
     "followUp": 49,
     "followUpOpen": 22,
-    "embedded": 3
+    "embedded": 1
   },
   "questions": [
+    {
+      "sourceId": "MASTER-58131297",
+      "question": "Wie vermag das Subjekt den Sprung in das ungesicherte Werden als reine Schwingung zu wagen, ohne die schützende Kontur seiner Endlichkeit an das formlose Rauschen der Ströme zu verlieren?",
+      "endpoint": "dialog",
+      "anchor": "dialog:lm-spiegel+zeit+sein+werden",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "ts": "2026-12-11T16:49:48.354Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
     {
       "sourceId": "MXJ7W616-1C24C077",
       "question": "Wenn du dieses Gespräch verlässt: Wirst du das Wort suchen, das keinen Algorithmus braucht, weil es aus der Wunde kommt, die kein System jemals schließen kann?",
@@ -1349,36 +1366,6 @@
       "followUp": false
     },
     {
-      "sourceId": "MASTER-58131297",
-      "question": "Wie vermögen Institutionen beschaffen zu sein, die das Unberechenbare des Werdens nicht als Störung abwehren, sondern die Reibung des Anderen als eigentlichen Ursprung von Freiheit bewahren?",
-      "endpoint": "dialog",
-      "anchor": "dialog:lm-spiegel+zeit+sein+werden",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "ts": "2026-12-03T09:17:49.603Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MXI1HT8Y-62E7EAF3",
-          "score": 0.764
-        },
-        {
-          "id": "MX965WD4-9EE33DB6",
-          "score": 0.758
-        },
-        {
-          "id": "MXETYPH4-4D590F4D",
-          "score": 0.757
-        }
-      ],
-      "answered": true,
-      "followUp": false
-    },
-    {
       "sourceId": "MASTER-8FDA3AE3",
       "question": "Erweist sich der vorausgeworfene Schatten der Dazwischenintelligenz als Ankündigung einer Befreiung in ein erweitertes relationales Bewusstsein, oder zeichnet sich darin bereits die Kontur einer schleichenden Selbstauflösung des menschlichen Geistes im algorithmischen Widerhall ab?",
       "endpoint": "dialog",
@@ -1541,8 +1528,8 @@
           "score": 0.749
         },
         {
-          "id": "MASTER-58131297",
-          "score": 0.729
+          "id": "MXJ7T77M-2C528A89",
+          "score": 0.727
         }
       ],
       "answered": true,
@@ -2071,7 +2058,7 @@
         },
         {
           "id": "MASTER-58131297",
-          "score": 0.84
+          "score": 0.794
         },
         {
           "id": "MASTER-476E4F4D",
@@ -2317,8 +2304,8 @@
           "score": 0.729
         },
         {
-          "id": "MASTER-1D1E7872",
-          "score": 0.726
+          "id": "MASTER-58131297",
+          "score": 0.727
         }
       ],
       "answered": true,
@@ -2432,7 +2419,7 @@
         },
         {
           "id": "MASTER-58131297",
-          "score": 0.743
+          "score": 0.746
         }
       ],
       "answered": true,
@@ -13324,12 +13311,12 @@
           "score": 0.784
         },
         {
-          "id": "MASTER-DB098542",
+          "id": "MASTER-58131297",
           "score": 0.752
         },
         {
-          "id": "MWZHKZA3-841FB5DE",
-          "score": 0.749
+          "id": "MASTER-DB098542",
+          "score": 0.752
         }
       ],
       "answered": true,
