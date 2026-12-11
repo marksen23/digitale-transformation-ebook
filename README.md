@@ -84,7 +84,7 @@ Aufrufe an `/api` fängt der Smoke ab. Kein Gemini, kein Schreibrecht.
 
 Render, Blueprint `render.yaml`. Nicht `pnpm build` auf Render: das würde
 den Korpus neu einbetten. Der Dienst baut `pnpm build:frontend && pnpm build:server`
-und startet `node dist/index.js`. Node im Blueprint: `22.13.0`.
+und startet `node dist/index.js`. Node im Blueprint: `24`.
 
 `netlify.toml` leitet nur noch weiter. Details zum Dienst: `RENDER_DEPLOY.md`.
 Eigenes Hosting daneben: `SELF_HOSTING.md`.

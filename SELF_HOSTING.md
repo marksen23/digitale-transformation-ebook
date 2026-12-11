@@ -1,7 +1,7 @@
 # Self-Hosting mit Docker (Coolify, VPS, Raspberry Pi 400)
 
 Das Image läuft **parallel** zum bestehenden Render-Dienst. `render.yaml` bleibt
-die Quelle für den Render-Build (Befehl, Node `22.13.0`, Start `node dist/index.js`).
+die Quelle für den Render-Build (Befehl, Node `24`, Start `node dist/index.js`).
 Dieses Setup wiederholt dieselben Schritte in einem schlanken Mehrstufen-Image
 und ändert das Render-Verhalten nicht.
 
@@ -16,7 +16,7 @@ pnpm build:frontend && pnpm build:server
 node dist/index.js
 ```
 
-Die Basis `node:22.13.0-bookworm-slim` ist ein Multi-Arch-Image (`linux/amd64`
+Die Basis `node:24.24.0-bookworm-slim` ist ein Multi-Arch-Image (`linux/amd64`
 und `linux/arm64`). Ein Build auf dem Raspberry Pi 400 mit **64-bit**-OS erzeugt
 arm64 nativ. 32-bit-Raspberry-Pi-OS ist kein Ziel.
 
@@ -375,7 +375,7 @@ Korpus lokal oder in GitHub Actions neu baut.
 | `OPENAI_API_KEY` | — | `scripts/generate-timestamps.mjs`. |
 
 `NODE_VERSION` steht in `render.yaml` und steuert dort die Node-Version.
-Das Docker-Image pinnt davon unabhängig Node 22.13.0 im `FROM`
+Das Docker-Image pinnt Node 24.24.0 im `FROM`
 (Render/CI/`.nvmrc`: 24). Die Variable selbst liest der Server nicht.
 
 ---

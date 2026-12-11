@@ -5,15 +5,15 @@
 # ändern. Nicht `pnpm build` — das würde Korpus-Index, Embeddings und PDF
 # neu rechnen (macht die GitHub-Action).
 #
-# Basis node:22.13.0-bookworm-slim ist ein Multi-Arch-Manifest (linux/amd64
+# Basis node:24.24.0-bookworm-slim ist ein Multi-Arch-Manifest (linux/amd64
 # und linux/arm64). Kein --platform-Pin, damit `docker build` auf dem Pi 400
 # (64-bit-OS) nativ arm64 erzeugt.
 
-FROM node:22.13.0-bookworm-slim AS base
+FROM node:24.24.0-bookworm-slim AS base
 WORKDIR /app
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \
     COREPACK_INTEGRITY_KEYS=0
-# Node 22.13 bringt Corepack mit. Die Signaturprüfung dieses Bundles scheitert
+# Node 24 bringt Corepack mit. Die Signaturprüfung dieses Bundles scheitert
 # gelegentlich am pnpm-Release (derselbe Fall wie in RENDER_DEPLOY.md) — deshalb
 # COREPACK_INTEGRITY_KEYS=0, nur im Image, nicht auf Render.
 RUN corepack enable && corepack prepare pnpm@10.4.1 --activate \
@@ -65,7 +65,7 @@ RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
  && node --input-type=module -e "import 'express'; import 'pdf-lib'; import '@anthropic-ai/sdk'"
 
 # --- Laufzeit ---
-FROM node:22.13.0-bookworm-slim AS runtime
+FROM node:24.24.0-bookworm-slim AS runtime
 WORKDIR /app
 ENV NODE_ENV=production \
     PORT=3000 \
