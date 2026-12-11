@@ -10,7 +10,8 @@ neue Claude-Sessions — egal ob Desktop, Web (claude.ai/code) oder Mobile.
 
 - **Frontend**: React 19 + TypeScript + Vite (PWA via vite-plugin-pwa)
 - **Backend**: Express (auf Render gehostet) — API + Frontend-Auslieferung
-- **Hosting-Topologie (Render-only seit 2026-06-23, Netlify abgelöst)**:
+- **Hosting-Topologie (öffentliches Hosting: Render seit 2026-06-23, Netlify abgelöst)**:
+  - **Nur lokale Tests, nie öffentlich**: Coolify-Route auf Markus' ASUS, `ebook.localhost`.
   - **Render** hostet ALLES — `digitale-transformation-ebook.onrender.com`
     (bezahlter Always-On-Plan, kein Cold-Start). Express serviert das Frontend
     (`express.static` + SPA-Fallback) UND die API (`/api/*` same-origin, kein Proxy).
