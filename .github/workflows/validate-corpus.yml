@@ -15,13 +15,6 @@ on:
     branches: [main]
     paths:
       - "content/resonanzen/**"
-      - "scripts/validate-resonanzen.ts"
-      - "scripts/build-resonanzen-index.ts"
-      - "scripts/build-search-index.ts"
-      - "scripts/check-corpus-drift.ts"
-      - "scripts/check-concept-graph.ts"
-      - "scripts/verify-concept-voice.mjs"
-      - "scripts/build-kernsatz-en.ts"
       # Kernsatz-Übersetzungen: die deutsche Quelle wird von der Admin-API
       # direkt nach client/public/ geschrieben, die englische von Hand in
       # content/i18n/. Ohne diese beiden Pfade lief bei einem neu
@@ -29,7 +22,37 @@ on:
       # rückstand wuchs so unbemerkt auf 15 (Stand 2026-12-02).
       - "client/public/resonanzen-erkenntnisse.json"
       - "content/i18n/**"
-      - "scripts/lib/concept-graph-utils.ts"
+      # Der Werktext als Struktur: Eingabe von build-werk-chunks (RAG-Chunks
+      # + Embeddings), vom Rebuild gelesen und nie geschrieben — kein
+      # Selbst-Trigger. Ohne diesen Pfad musste man nach einer Änderung
+      # per workflow_dispatch nachhelfen (CLAUDE.md #17).
+      - "client/public/ebook_structured.json"
+      # Was der Rebuild AUSFÜHRT, triggert ihn auch — als Muster, nicht als
+      # Namensliste. Die Liste stand hier zweieinhalb Monate und hinkte dem
+      # Workflow nach: gemessen am 12.12.2026 fehlten 5 der 12 ausgeführten
+      # Skripte (build-werk-chunks, build-corpus-timeline, build-werk-pdf,
+      # verify-concept-candidates, verify-concept-gravitation) und 8 der 9
+      # geteilten Module, die die Build-Kette importiert — von scripts/lib
+      # stand genau eines (concept-graph-utils) drin.
+      #
+      # Was das kostete: vier Commits änderten geteilte Build-Logik und
+      # lösten NULL Läufe aus (39d56bde, bd6388c0, 73e7c401, 40a0fd72,
+      # per API geprüft). Der erste ist PR #151, der ebook-structure.ts
+      # reparierte — weshalb CLAUDE.md #17 bis heute sagt, man müsse
+      # validate-corpus danach „von Hand neu laufen lassen". Diese
+      # Handarbeit war nie nötig, es fehlte ein Pfad.
+      #
+      # Zusätzliche Läufe sind der Preis und er ist klein: in den letzten
+      # 100 main-Commits berührten 12 scripts/lib und 7 shared/, während
+      # content/resonanzen/** in 100 von 100 ohnehin triggerte. Und ein
+      # Lauf ohne Textänderung kostet dank Embedding-Reuse (CLAUDE.md #9)
+      # keine Gemini-Calls, nur CI-Minuten.
+      - "scripts/build-*.ts"
+      - "scripts/check-*.ts"
+      - "scripts/validate-resonanzen.ts"
+      - "scripts/verify-*"
+      - "scripts/lib/**"
+      - "shared/**"
       - "client/src/data/conceptGraph.ts"
       - "client/src/data/philosophyMap.ts"
   workflow_dispatch:  # manuell triggerbar zum Auf-Verlangen-Check
