@@ -32,9 +32,27 @@ Das ist dasselbe Muster, das dieses Repo an fünf anderen Stellen gesammelt hat
 (CLAUDE.md #14, #16, #18, #19): ein Mechanismus, der im Fehlerfall schweigt,
 statt zu schreien. Nur dass ich es diesmal selbst gebaut habe.
 
+## 2026-12-12 — Eine Aufzählung von Namen altert, ein Muster nicht
+
+**Was passierte.** Der `paths`-Trigger von `validate-corpus.yml` listete
+einzelne Dateien auf. Der Workflow wuchs, die Liste nicht: 5 von 12
+ausgeführten Skripten und 8 von 9 importierten Modulen fehlten. Vier Commits
+änderten Build-Logik und lösten null Läufe aus; für einen davon stand in
+CLAUDE.md #17 eine Anleitung, den Workflow von Hand nachzustarten — die
+Handarbeit ersetzte einen fehlenden Pfad.
+
+**Regel.** Wo eine Liste beschreibt, was ein Mechanismus tut, nimm ein Muster
+(`scripts/build-*.ts`, `scripts/lib/**`) und stelle einen Test daneben, der die
+**Deckung** prüft, nicht die Liste. Der Test muss am alten Zustand fehlschlagen
+— sonst ist er Dekoration. Hier nachgestellt: 2 Tests rot mit genau den 5 + 8
+Namen.
+
+**Und:** eine Anleitung zur Handarbeit ist ein Symptom. Wenn die Doku sagt
+„danach von Hand nachstarten", ist die Frage nicht, ob der Satz stimmt, sondern
+warum die Handarbeit nötig ist.
 ---
 
-## Einen Wächter prüft man, indem man ihn brechen lässt
+## 2026-12-12 — Einen Wächter prüft man, indem man ihn brechen lässt
 
 **12.12.2026, Phase B.** Der neue Test `corpusArtifacts.test.ts` hat zwei
 Zusicherungen. Die erste habe ich gegengeprüft (Eintrag aus der add-Liste

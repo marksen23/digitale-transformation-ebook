@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T22:30:18.335Z",
+  "generatedAt": "2026-12-12T19:16:19.654Z",
   "status": "ok",
   "totals": {
     "nodes": 50,
@@ -9,7 +9,8 @@
     "reachableFromMain": 50,
     "unreachableFromMain": 0,
     "danglingEdges": 0,
-    "redundantPromotedEdges": 0
+    "redundantPromotedEdges": 0,
+    "isolatedPromotedNodes": 0
   },
   "mainComponentSize": 50,
   "detachedComponents": [],

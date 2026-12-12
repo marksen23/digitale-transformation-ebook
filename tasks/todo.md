@@ -147,9 +147,12 @@ Drei Befunde, alle an diesen Zahlen ablesbar:
 - [x] `scripts/verify-concept-gravitation.ts` (`pnpm verify:concept-gravitation`),
       rein lesend, advisory im Rebuild. Erster gemessener Stand: 52 Begriffe,
       50 berührt, 48 werdende Verbindungen, 353/657 kuratiert.
-- [ ] **Offen, bewusst:** die erste Zeile der Datei schreibt der nächste
-      Rebuild auf `main` — ein Punkt aus einem Lauf ohne Gemini-Key wäre kein
-      Punkt des Mechanismus, sondern einer von Hand.
+- [x] Die erste Zeile der Datei hat der Rebuild auf `main` geschrieben
+      (Lauf `49013885977` auf `711939e7`, Guardian-Commit `947365e0`): ein
+      Punkt, 2026-12-12, 353/657 kuratiert, 50/52 Begriffe berührt, 48
+      werdende Verbindungen — deckungsgleich mit der lokalen Messung. Bewusst
+      kein Punkt von Hand: ein Lauf ohne Gemini-Key wäre keiner des
+      Mechanismus gewesen.
 
 ### Phase B — Reifegrade messen
 
@@ -177,10 +180,17 @@ Drei Befunde, alle an diesen Zahlen ablesbar:
 
 ### Phase C — Schutzwall unter dem Erhebungsweg
 
-- [ ] Anker-Kante beim Erheben eines Knotens mitschreiben
-      (`/api/admin/propose-concept`).
-- [ ] Regel `isolated-promoted-node` als **Fehler** (dynamische Knoten),
-      `isolated-node` bleibt `warning` (handgesetzte).
+- [x] Anker-Kante beim Erheben eines Knotens mitschreiben
+      (`/api/admin/propose-concept`): `promoteEdge` gegen den `anchorId` im
+      selben Vorgang, der gerade geschriebene Knoten explizit in `validIds`
+      (der Raw-Cache kennt ihn noch nicht). Scheitert nur die Kante, bleibt
+      der Knoten und die Antwort trägt `anchorEdge` — das Panel warnt
+      sichtbar, statt den Zustand dem CI zu überlassen.
+- [x] Regel `isolated-promoted-node` als **Alarm** (Exit 1) für erhobene
+      Knoten, `isolated-node` bleibt `warning` für handgesetzte. Die
+      Asymmetrie ist die Aussage: beim handgesetzten ist Isolation eine
+      offene Frage, beim erhobenen ein abgebrochener Schreibvorgang. 7 Tests,
+      dazu zwei, die den Mechanismus selbst festhalten.
 
 ### Danach, erst wenn A1 existiert
 

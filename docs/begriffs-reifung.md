@@ -498,6 +498,75 @@ liest, das noch keine Grundlage hat.
 Und sie zeigt nichts an. Die Landkarte rechnet weiter pro Render; eine Ansicht
 des Verlaufs ist eine eigene Entscheidung, keine Folge dieser Datei.
 
+
+---
+
+## 9. Umsetzung Phase C (12.12.2026): verhindern vor erkennen
+
+Phase C stand im Plan als Punkt 4 der Leitgedanken: „Ein erhobener Knoten sitzt
+schon jetzt deterministisch an einem Anker-Begriff. Diese Anbindung soll beim
+Erheben als Kante mitgeschrieben werden; die Validator-Regel ist das Netz
+darunter, nicht der Mechanismus."
+
+### Was war
+
+`/api/admin/propose-concept` berechnet die Position eines neuen Begriffs aus
+seinem `anchorId` — Winkel aus einem Hash der ID, Abstand aus dem Radius des
+Ankers. Die Verwandtschaft war damit **eine Koordinate und sonst nichts**: im
+Netz hing der erhobene Begriff ohne eine einzige Kante, war über die Adjazenz
+nicht erreichbar, und `check-concept-graph` konnte das nur als `warning`
+melden — zu Recht, denn die Regel kannte den Unterschied nicht.
+
+### Was jetzt
+
+**Die Kante entsteht im selben Vorgang.** Nach `acceptConceptNode` ruft die
+Route `promoteEdge({ source: anchorId, target: cleanId })` mit einer Notiz, die
+sagt, woher die Kante kommt, und der Evidenz des Gates. Der gerade geschriebene
+Knoten steht explizit in `validIds` — der Raw-Cache kennt ihn noch nicht.
+
+**Scheitert nur die Kante, wird das gesagt, nicht verschluckt.** Der Knoten
+bleibt (er ist geschrieben), die Antwort trägt `anchorEdge: { ok: false, error }`,
+und das Admin-Panel schreibt „ACHTUNG: die Anker-Kante … wurde NICHT
+geschrieben … der Begriff hängt ohne Verbindung im Netz". Stillschweigen würde
+genau den Zustand erzeugen, den der Wächter danach anschlägt — und ihn dem
+Autor erst im CI zeigen.
+
+**Die Regel unterscheidet jetzt zwei Arten von Einsamkeit.**
+
+| | Regel | Stufe |
+|---|---|---|
+| handgesetzter Begriff ohne Kante | `isolated-node` | `warning` |
+| **erhobener** Begriff ohne Kante | `isolated-promoted-node` | **`alarm`**, Exit 1 |
+
+Die Asymmetrie ist die ganze Aussage. Ein handgesetzter Knoten ohne Kanten ist
+eine offene Frage: ob er angebunden gehört, ist Begriffsarbeit, und die
+entscheidet ein Mensch. Ein erhobener Knoten ohne Kanten ist keine Frage,
+sondern ein abgebrochener Schreibvorgang — der Mechanismus kannte den Anker und
+hat ihn nicht eingetragen. Der Alarm-Text sagt auch, wie es nachzutragen ist
+(`/api/admin/promote-edge` gegen den `anchorId` des Knotens), statt nur „ist
+isoliert" zu rufen.
+
+### Dass es hält
+
+`scripts/__tests__/concept-graph-utils.test.ts`, 7 neue Tests: der erhobene
+Knoten ohne Kante ist Alarm und wird **nicht doppelt** gemeldet; der
+handgesetzte bleibt Warnung; mit Anker-Kante ist er kein Befund; beide Arten
+zugleich ergeben Alarm plus Warnung; und ohne Angabe erhobener Knoten verhält
+sich alles wie vorher (ältere Aufrufer bleiben gültig).
+
+Dazu zwei Tests, die den **Mechanismus** festhalten statt nur die Regel: dass
+in der Route nach `acceptConceptNode` ein `promoteEdge` gegen den Anker folgt
+und sein Ergebnis in der Antwort landet, und dass das Panel ein Scheitern
+anzeigt. Sie lesen den Quelltext, weil die Route GitHub und Gemini braucht —
+weniger schön als ein Lauf, aber mehr als nichts, und sie fangen genau den
+Rückschritt, der hier zu befürchten ist: dass jemand die Kante wieder
+herausnimmt oder ihr Scheitern verschweigt.
+
+### Was Phase C **nicht** tut
+
+Sie trägt die fehlenden Kanten bestehender erhobener Knoten nicht nach — es
+gibt zurzeit keine (`concept-nodes.json` ist leer). Käme der Alarm je, wäre er
+ein echter Befund und kein Altlastenrauschen.
 ---
 
 ## 10. Phase B — Reifegrade werdender Verbindungen (12.12.2026)

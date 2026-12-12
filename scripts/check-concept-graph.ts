@@ -89,7 +89,9 @@ function main(): void {
     ...promoted.map(e => ({ source: e.source, target: e.target, layer: "concept-edges.json" })),
   ];
 
-  const analysis = analyseGraph(nodeIds, edges);
+  // Die erhobenen Knoten gesondert: ihre Isolation ist ein Fehler, nicht
+  // eine offene Frage (Phase C).
+  const analysis = analyseGraph(nodeIds, edges, { promotedNodeIds: dynamic.map(n => n.id) });
 
   const report = {
     generatedAt: new Date().toISOString(),
