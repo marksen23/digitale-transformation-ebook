@@ -125,10 +125,28 @@ Drei Befunde, alle an diesen Zahlen ablesbar:
 
 ### Phase A — Gravitation akkumulieren
 
-- [ ] `client/public/concept-gravitation.json`, append-only: was heute
-      `LandkartePage.tsx:150` pro Render neu rechnet und vergisst, wird ein
-      Verlauf. Ohne das kann nichts „reifen", weil nichts sich sammelt.
-- [ ] Im `validate-corpus`-Rebuild fortschreiben, nie überschreiben.
+- [x] `client/public/concept-gravitation.json`, append-only. **Der Plan war
+      halb richtig:** der Build rechnet beide Größen längst
+      (`writeNodeDensity`, `writeLinkPredictions`) — und **überschreibt** sie
+      jeden Lauf. Es fehlte nicht die Rechnung, sondern das Gedächtnis.
+      Ein Tagespunkt, Basis **kuratierter** Korpus (wie der RAG-Rückkanal),
+      ein Punkt pro Zeile (ein neuer Tag = eine Zeile im Diff).
+- [x] Im `validate-corpus`-Rebuild fortschreiben, nie überschreiben: ältere
+      Punkte eingefroren, der heutige präzisierbar, ein älterer Snapshot wird
+      **abgelehnt** statt eingefügt. Bei unlesbarer Datei oder null
+      kuratierten Einträgen schreibt der Build nichts und warnt — die Datei
+      ist die einzige im Korpus, die kein Rebuild zurückholt.
+- [x] **Die Stelle, die es erfahren musste:** der Commit-Step addet eine
+      explizite Liste plus einen Glob auf `resonanzen-*.json`. Der Verlauf
+      heißt nicht so, fiel also durch — jetzt in der Liste, und ein Test hält
+      Build-Pfad, Workflow-Eintrag und Mess-Lauf an einem Namen zusammen.
+      Sechstes Vorkommen desselben Musters (#14, #16, #18, #19).
+- [x] `scripts/verify-concept-gravitation.ts` (`pnpm verify:concept-gravitation`),
+      rein lesend, advisory im Rebuild. Erster gemessener Stand: 52 Begriffe,
+      50 berührt, 48 werdende Verbindungen, 353/657 kuratiert.
+- [ ] **Offen, bewusst:** die erste Zeile der Datei schreibt der nächste
+      Rebuild auf `main` — ein Punkt aus einem Lauf ohne Gemini-Key wäre kein
+      Punkt des Mechanismus, sondern einer von Hand.
 
 ### Phase B — Reifegrade messen
 

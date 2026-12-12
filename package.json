@@ -32,7 +32,8 @@
     "snapshot:history": "tsx scripts/snapshot-history.ts",
     "eval:rag": "tsx scripts/eval-rag.ts",
     "metawerk": "tsx scripts/metawerk/cli.ts",
-    "metawerk:validate": "tsx scripts/metawerk/cli.ts validate"
+    "metawerk:validate": "tsx scripts/metawerk/cli.ts validate",
+    "verify:concept-gravitation": "tsx scripts/verify-concept-gravitation.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",

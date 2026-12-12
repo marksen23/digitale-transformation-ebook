@@ -117,6 +117,7 @@ Browser (Netlify)                  Render-Server (Express)
 | `AUTO_CURATE_*` | optional Render Env | nein | Schwellen für `/api/admin/auto-curate`: `AI_MIN` (4), `CORPUS_MIN` (0.55), `AI_REJECT` (2), `CORPUS_REJECT` (0.30), `WERK_MIN` (0.55), `CONCEPT_MIN` (0.65 — seit 2026-06-22 von 0.68 gesenkt: bei 0.68 saßen 29 sonst freigabefähige Einträge in der Totzone [0.62,0.68), cn-Median im Pool ist 0.703), `CONCEPT_REJECT` (0.62). Niedriger = aggressivere Auto-Freigabe. Default konservativ. `CONCEPT_*` = dritter (Begriffs-)Anker des triangulierten Schutzwalls. |
 | `CONCEPT_NEW_*` | optional Render Env | nein | Schutzwall für **neue Begriffe** (`/api/admin/propose-concept`, Phase 5c): `DISTINCT_MIN` (0.10 — min. Distinktheit `1−maxCosine` zu bestehenden Begriffen, kein Beinah-Duplikat), `EVIDENCE_SIM` (0.70 — Cosine-Schwelle, ab der eine kuratierte Resonanz den Begriff „trägt"), `EVIDENCE_MIN` (1 — min. Anzahl tragender kuratierter Erkenntnisse). Höher = strenger. |
 | `CONCEPT_CAND_*` | optional (Build/CI Env) | nein | Schwellen der **Auto-Begriffs-Kandidaten** (`scripts/lib/concept-candidates-utils.ts:computeConceptCandidates`, geschrieben von `build-resonanzen-index.ts:writeConceptCandidates` → `resonanzen-concept-candidates.json`): `DISTINCT_Q` (**0.25** — Quantil der gemessenen Distinktheits-Verteilung, das schneidet; seit 12.12.2026 **statt** einer absoluten Schwelle, siehe Fallstrick #19), `DISTINCT_MIN` (ungesetzt; gesetzt = absoluter Notausgang, übergeht `DISTINCT_Q`), `EVIDENCE_MIN` (3 — min. Clustergröße), `CLUSTER_SIM` (0.78 — Greedy-Cosine-Schwelle), `MAX_FRACTION` (0.20 — Cluster, die einen größeren Bruchteil des kuratierten Korpus spannen, werden als Prompt-Template-Moden verworfen), `NOUN_SHARE` (0.40 — Mindest-Nomen-Anteil des Labels in diesem Korpus; gemessene Lücke 32 % → 49 %). Advisory-Artefakt, nur Vorbefüllung fürs Propose-Formular. |
+| `GRAVITATION_MIN_CO` | optional (Build/CI Env) | nein | Mindest-Kookkurrenz (Default 2), ab der ein Begriffspaar im **Gravitations-Verlauf** (`client/public/concept-gravitation.json`, Phase A) als werdende Verbindung zählt — gleiche Schwelle wie `MIN_CO` in `LandkartePage.tsx`. Eine Änderung macht ältere Punkte unvergleichbar; der Build warnt dann sichtbar und schreibt den Verlauf trotzdem weiter. |
 | `QUESTIONS_ANSWER_SIM` | optional (Build/CI Env) | nein | Cosine-Schwelle (Default 0.72), ab der ein *späterer* Eintrag als „Antwort" auf die Schlussfrage eines früheren gilt (`build-resonanzen-index.ts:writeQuestions` → `resonanzen-questions.json`, Fragenansicht `/fragen`, Erkenntnisse-Phase 1). Höher = strenger (weniger „beantwortet"). |
 | `ERKENNTNIS_CAND_DISTINCT_MIN` | optional (Build/CI Env) | nein | Distinktheits-Schwelle (Default 0.20; `1−maxCosine` der Antwort zum kuratierten Kanon) für **Erkenntnis-Kandidaten** (`build-resonanzen-index.ts:writeErkenntnisCandidates` → `resonanzen-erkenntnis-candidates.json`, Erkenntnisse-Phase 2). Antwort-zentrisch: eine Antwort, die offene Fragen löst + distinkt ist. Admin destilliert Kernsatz + bestätigt (`/api/admin/{distill,confirm}-erkenntnis` → `resonanzen-erkenntnisse.json`). Höher = selektiver. |
 | `PRESCORE_*` / `SYNTHESIS_*` | optional Render Env | nein | **LLM-Anbieter** für Pre-Scoring bzw. Master-Synthese. `_BACKEND` = `gemini` (Default) \| `claude`. `PRESCORE_MODEL` (Default `gemini-2.5-pro`) / `SYNTHESIS_MODEL` (Default `gemini-2.5-pro`) wählt das Gemini-Modell. **Bewusst `pro` (nicht `flash`):** die Resonanzen erzeugt `gemini-2.5-flash` — ein stärkeres, anderes Modell als Richter vermeidet Selbst-Bewertungs-Bias. `GEMINI_TEXT_MODEL` setzt den globalen `callGemini`-Default. Provider-Wechsel deploy-frei via ENV (`server/lib/geminiText.ts`, `claudeClient.ts`). |
@@ -785,6 +786,26 @@ JSON-Schichten lagern sich an:
   `pickLabel`, `dedupeByLabel`, `thresholdsFromEnv`). Rein, ohne IO. Build und
   Verify-Script rufen dieselbe Funktion auf. Tests:
   `scripts/__tests__/conceptCandidates.test.ts`.
+- `scripts/lib/concept-gravitation-utils.ts` — der **Gravitations-Verlauf**
+  (Phase A): `computeGravitationSnapshot`, `appendSnapshot`, `parseHistory`,
+  `serializeHistory` (rein), `advanceGravitation` (entscheidet, **ob**
+  geschrieben wird) + `loadGravitationContext` (die einzige IO-Stelle).
+  `writeConceptGravitation` im Build ist nur noch IO — die Schutzregeln für
+  eine nicht rekonstruierbare Datei gehören geprüft, nicht gehofft.
+  Schreibt `client/public/concept-gravitation.json` fort: einen Tagespunkt mit
+  Gravitation pro Begriff und werdenden Verbindungen, **Basis kuratierter
+  Korpus**. Die Datei ist die einzige im Korpus, die **kein Rebuild
+  zurückholt** — bei Unlesbarkeit oder null kuratierten Einträgen schreibt der
+  Build nichts und warnt. Ältere Punkte sind eingefroren, der heutige darf sich
+  präzisieren. Tests: `scripts/__tests__/conceptGravitation.test.ts` (auch
+  darauf, dass der Commit-Step des Workflows ihn addet — der Glob auf
+  `resonanzen-*.json` fängt ihn nicht).
+- `scripts/verify-concept-gravitation.ts` — misst den Verlauf
+  (`pnpm verify:concept-gravitation`): was der nächste Rebuild als Punkt
+  schreiben würde, wie lang die Reihe ist, welche werdenden Verbindungen in
+  **jedem** Punkt stehen. Rein lesend, läuft advisory im
+  `validate-corpus`-Rebuild, `::notice::` solange die Reihe unter drei Punkten
+  liegt (Phase B braucht eine Reihe, nicht einen Stand).
 - `scripts/verify-concept-candidates.ts` — Kalibrierung der Begriffs-Kandidaten
   (`pnpm verify:concept-candidates`): Verteilung der Distinktheit, Vorschläge
   vs. Gravitation vs. ohne Label, Nomen-Anteil der Labels, und was sich
@@ -832,6 +853,13 @@ lagern sich an.
   (→ `resonanzen-concept-candidates.json`) + `client/src/lib/conceptCandidates.ts`
   + `components/admin/ConceptCandidatesPanel.tsx` (befüllt `ProposeConceptPanel`
   vor; Definition + Autorisierung bleiben menschlich). Schwellen `CONCEPT_CAND_*`.
+- **Gravitations-Verlauf (Phase A, 12.12.2026):** `client/public/concept-gravitation.json`
+  — ein Tagespunkt pro Rebuild mit Gravitation pro Begriff und werdenden
+  Verbindungen über dem **kuratierten** Korpus, fortgeschrieben statt
+  überschrieben. `writeNodeDensity`/`writeLinkPredictions` rechnen dieselben
+  Größen schon, überschreiben sie aber jeden Lauf; ohne Reihe lässt sich
+  „trägt seit Wochen" nicht von „blitzte gestern auf" unterscheiden, und genau
+  das will Phase B (Reifegrade) messen. Siehe `docs/begriffs-reifung.md` → 8.
 - **Lese-Komfort (Phase 6):** `client/src/lib/readingSettings.ts` + „Aa Lesen"-
   Regler in `WerkPage.tsx`.
 - **Onboarding/A11y (Phase 6):** `OnboardingHint.tsx`; `theme.ts:accentText`
