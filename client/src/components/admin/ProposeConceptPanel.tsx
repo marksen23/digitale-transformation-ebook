@@ -9,6 +9,7 @@ import { useEffect, useMemo, useState } from "react";
 import { NODES, CAT_LABEL, type NodeCategory } from "@/data/conceptGraph";
 import { callAdminAction } from "@/lib/adminAuth";
 import { invalidateDynamicNodes } from "@/lib/dynamicNodes";
+import { invalidatePromotedEdges } from "@/lib/promotedEdges";
 import { MONO, SERIF, type Palette } from "@/lib/theme";
 import SectionLabel from "@/components/SectionLabel";
 
@@ -73,15 +74,28 @@ export default function ProposeConceptPanel({ C, prefill }: { C: Palette; prefil
   async function run(mode: "preview" | "accept") {
     setLoading(mode);
     setMsg(null);
-    const r = await callAdminAction<{ verdict?: Verdict; applied?: boolean; node?: { id: string } }>(
-      "propose-concept", { mode, ...body() },
-    );
+    const r = await callAdminAction<{
+      verdict?: Verdict; applied?: boolean; node?: { id: string };
+      anchorEdge?: { ok: boolean; already?: boolean; canonical?: boolean; error?: string };
+    }>("propose-concept", { mode, ...body() });
     setLoading(null);
     if (r.ok && r.data) {
       if (r.data.verdict) setVerdict(r.data.verdict);
       if (mode === "accept" && r.data.applied) {
-        setMsg(`„${fullLabel.trim()}" in den Kanon aufgenommen. Erscheint in Landkarte + Begriffsnetz.`);
+        // Die Anker-Kante entsteht im selben Vorgang (Phase C). Schlägt NUR
+        // sie fehl, steht der Begriff im Netz ohne Verbindung — das muss hier
+        // stehen, sonst erfährt es erst der Topologie-Wächter im CI.
+        const edge = r.data.anchorEdge;
+        const anchorHint = !edge
+          ? ""
+          : edge.ok
+            ? (edge.canonical || edge.already ? " Die Anker-Kante bestand schon." : ` Anker-Kante zu „${anchorId}" mit erhoben.`)
+            : ` ACHTUNG: die Anker-Kante zu „${anchorId}" wurde NICHT geschrieben (${edge.error ?? "unbekannt"}) — der Begriff hängt ohne Verbindung im Netz. Bitte über „Werdende Verbindungen" nachtragen.`;
+        setMsg(`„${fullLabel.trim()}" in den Kanon aufgenommen. Erscheint in Landkarte + Begriffsnetz.${anchorHint}`);
         invalidateDynamicNodes();
+        // Die Erhebung schreibt auch eine Kante — ohne das zeigte die
+        // Landkarte den neuen Begriff weiter unverbunden.
+        invalidatePromotedEdges();
         setId(""); setFullLabel(""); setDescription(""); setAnchorId(""); setVerdict(null);
       }
     } else {

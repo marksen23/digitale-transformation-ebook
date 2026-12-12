@@ -752,7 +752,12 @@ JSON-Schichten lagern sich an:
   `/api/admin/propose-concept`). Schutzwall: **Distinktheit** (`1−maxCosine` zu
   bestehenden Begriffen) + **Korpus-Evidenz** (Zahl kuratierter Resonanzen, die
   den Begriff semantisch tragen) + menschliche Autorisierung. Position
-  deterministisch am Anker-Begriff. `build-search-index.ts` embeddet neue
+  deterministisch am Anker-Begriff — und seit 12.12.2026 (Phase C) entsteht die
+  **Anker-Kante im selben Vorgang**: die Verwandtschaft war vorher nur eine
+  Koordinate, im Netz hing der Begriff ohne Verbindung. Scheitert nur die
+  Kante, bleibt der Knoten und die Antwort (`anchorEdge`) sagt es — das
+  Admin-Panel warnt sichtbar, und `check-concept-graph` schlägt mit
+  `isolated-promoted-node` an. `build-search-index.ts` embeddet neue
   Begriffe mit → `conceptVoiceScore` bezieht sie ein; `validate-resonanzen.ts`
   erkennt sie als gültige `nodeId`. Konsumenten (`ConceptGraphPage`,
   `LandkartePage`) mergen statisch + dynamisch (`client/src/lib/dynamicNodes.ts`).
@@ -787,9 +792,18 @@ JSON-Schichten lagern sich an:
   (Zusammenhangskomponenten, isolierte Knoten, Kanten ins Leere, Dubletten).
   Rechnung in `scripts/lib/concept-graph-utils.ts`, Report nach
   `client/public/concept-graph-report.json`. Exit 1 nur bei Datenfehler;
-  Isolation ist `warning` — ob ein Begriff angebunden gehört, ist Begriffsarbeit.
-  **Stand 2026-11-17: `status: ok`** — 50 Knoten, 138 Kanten, eine einzige
-  Zusammenhangskomponente, keine Warnung. Die 6 Prinzip-Knoten (`schatten`,
+  Isolation eines **handgesetzten** Begriffs ist `warning` — ob er angebunden
+  gehört, ist Begriffsarbeit. Isolation eines **erhobenen** Begriffs
+  (`concept-nodes.json`) ist seit 12.12.2026 ein **Alarm**
+  (`isolated-promoted-node`, Exit 1): so ein Knoten entsteht nicht durch
+  Nachdenken, sondern durch `/api/admin/propose-concept`, und das kennt seinen
+  Anker — es setzt die Position daraus. Ohne Kante hat der Mechanismus seine
+  Anker-Kante nicht geschrieben; da ist nichts abzuwägen. Die Kante entsteht
+  seitdem im selben Vorgang (Phase C), die Regel ist das Netz darunter.
+  **Zuletzt gemessen `status: ok`** — eine einzige Zusammenhangskomponente,
+  keine Warnung. (Die genauen Knoten- und Kantenzahlen stehen hier bewusst
+  nicht mehr: `pnpm tsx scripts/check-concept-graph.ts` sagt sie in einer
+  Sekunde genauer, und zweimal war die Zahl hier nach Wochen falsch.) Die 6 Prinzip-Knoten (`schatten`,
   `licht`, `weltfaltung`, `raumfaltung`, `wirklichkeit`, `moeglichkeit`) hingen
   bis dahin als eigene Inseln neben dem Netz; sie sind mit 18 Kanten angebunden,
   jede durch einen Satz aus den Begriffsbeschreibungen belegt (der Beleg steht

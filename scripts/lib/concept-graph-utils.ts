@@ -41,6 +41,9 @@ export interface GraphAnalysis {
     unreachableFromMain: number;
     danglingEdges: number;
     redundantPromotedEdges: number;
+    /** Isolierte Knoten, die ERHOBEN wurden — anders als handgesetzte ein
+     *  Fehler, siehe `isolated-promoted-node`. */
+    isolatedPromotedNodes: number;
   };
   mainComponentSize: number;
   detachedComponents: Component[];
@@ -99,10 +102,21 @@ export function findComponents(adjacency: Map<string, Set<string>>): Component[]
  *   warning — inhaltliche Entscheidung (Isolation, abgetrennte Komponente,
  *             gewachsene Kante, die eine statische wiederholt)
  *
- * Isolation ist bewusst kein Alarm: ob ein Begriff angebunden gehört, ist
- * Begriffsarbeit, kein Bug.
+ * Isolation eines HANDGESETZTEN Begriffs ist bewusst kein Alarm: ob er
+ * angebunden gehört, ist Begriffsarbeit, kein Bug.
+ *
+ * Bei einem ERHOBENEN Begriff (`promotedNodeIds`, aus concept-nodes.json) ist
+ * sie einer. Er entsteht nicht durch Nachdenken, sondern durch
+ * `/api/admin/propose-concept` — und das kennt seinen Anker-Begriff, es setzt
+ * die Position daraus. Hat ein erhobener Knoten keine Kante, hat der
+ * Mechanismus seine Anker-Kante nicht geschrieben; da ist nichts abzuwägen.
+ * Deshalb `isolated-promoted-node` als Alarm (Phase C).
  */
-export function analyseGraph(nodeIdList: Iterable<string>, edges: TaggedEdge[]): GraphAnalysis {
+export function analyseGraph(
+  nodeIdList: Iterable<string>,
+  edges: TaggedEdge[],
+  opts: { promotedNodeIds?: Iterable<string> } = {},
+): GraphAnalysis {
   const nodeIds = new Set(nodeIdList);
   const issues: Issue[] = [];
 
@@ -153,8 +167,21 @@ export function analyseGraph(nodeIdList: Iterable<string>, edges: TaggedEdge[]):
   const mainComponent = components[0] ?? { size: 0, nodeIds: [] };
   const detached = components.slice(1);
 
+  const promotedNodes = new Set(opts.promotedNodeIds ?? []);
   const isolated = [...nodeIds].filter(id => (adjacency.get(id)?.size ?? 0) === 0).sort();
+  let isolatedPromoted = 0;
   for (const id of isolated) {
+    if (promotedNodes.has(id)) {
+      isolatedPromoted++;
+      issues.push({
+        level: "alarm",
+        rule: "isolated-promoted-node",
+        detail: `${id} wurde erhoben, hat aber keine einzige Kante — die Anker-Kante fehlt. `
+          + `Erhebung schreibt sie mit (/api/admin/propose-concept); fehlt sie, ist der Schreibvorgang `
+          + `abgebrochen. Nachtragbar per /api/admin/promote-edge gegen den anchorId des Knotens.`,
+      });
+      continue;
+    }
     issues.push({
       level: "warning",
       rule: "isolated-node",
@@ -186,6 +213,7 @@ export function analyseGraph(nodeIdList: Iterable<string>, edges: TaggedEdge[]):
       unreachableFromMain: nodeIds.size - mainComponent.size,
       danglingEdges: dangling.length,
       redundantPromotedEdges: redundantPromoted,
+      isolatedPromotedNodes: isolatedPromoted,
     },
     mainComponentSize: mainComponent.size,
     detachedComponents: detached,

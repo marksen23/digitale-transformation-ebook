@@ -160,10 +160,17 @@ Drei Befunde, alle an diesen Zahlen ablesbar:
 
 ### Phase C — Schutzwall unter dem Erhebungsweg
 
-- [ ] Anker-Kante beim Erheben eines Knotens mitschreiben
-      (`/api/admin/propose-concept`).
-- [ ] Regel `isolated-promoted-node` als **Fehler** (dynamische Knoten),
-      `isolated-node` bleibt `warning` (handgesetzte).
+- [x] Anker-Kante beim Erheben eines Knotens mitschreiben
+      (`/api/admin/propose-concept`): `promoteEdge` gegen den `anchorId` im
+      selben Vorgang, der gerade geschriebene Knoten explizit in `validIds`
+      (der Raw-Cache kennt ihn noch nicht). Scheitert nur die Kante, bleibt
+      der Knoten und die Antwort trägt `anchorEdge` — das Panel warnt
+      sichtbar, statt den Zustand dem CI zu überlassen.
+- [x] Regel `isolated-promoted-node` als **Alarm** (Exit 1) für erhobene
+      Knoten, `isolated-node` bleibt `warning` für handgesetzte. Die
+      Asymmetrie ist die Aussage: beim handgesetzten ist Isolation eine
+      offene Frage, beim erhobenen ein abgebrochener Schreibvorgang. 7 Tests,
+      dazu zwei, die den Mechanismus selbst festhalten.
 
 ### Danach, erst wenn A1 existiert
 
