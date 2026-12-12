@@ -11,7 +11,7 @@ import { NODES, PRINZIP_GROUPS } from "../../../client/src/data/conceptGraph.js"
 import { parseFrontmatter as parseCorpusFm, extractFrageAntwort } from "../../lib/frontmatter.js";
 import { splitFrontmatter } from "./spec.js";
 import {
-  parseRecord, ankerFingerprints, parseAnker, resolveWerkViaFingerprint, type AnkerKontext, type Art, type AuditEvent, type BestimmungRecord, type ImpulsRecord,
+  parseRecord, ankerFingerprints, parseAnker, resolveWerkViaFingerprint, type AnkerKontext, type Art, type AuditEvent, type AusgabeRecord, type BestimmungRecord, type ImpulsRecord,
   type ResonanzRecord, type Status, canTransition,
 } from "./schema.js";
 import type { Doc } from "./retrieval.js";
@@ -23,6 +23,7 @@ export const DIRS = {
   impulse: path.join(MW, "impulse"),
   resonanzen: path.join(MW, "resonanzen"),
   bestimmungen: path.join(MW, "bestimmungen"),
+  ausgaben: path.join(MW, "ausgaben"),
 };
 
 export interface WerkChunk { id: string; chapter: string; part: string; chapterTitle?: string; text: string; embedding?: number[] }
@@ -75,6 +76,7 @@ export function loadRecords(): {
   impulse: RecordFile<ImpulsRecord>[];
   resonanzen: RecordFile<ResonanzRecord>[];
   bestimmungen: RecordFile<BestimmungRecord>[];
+  ausgaben: RecordFile<AusgabeRecord>[];
 } {
   const read = <T>(art: Art, dir: string) => listMd(dir).map(file => {
     const md = fs.readFileSync(file, "utf8");
@@ -84,6 +86,8 @@ export function loadRecords(): {
     impulse: read<ImpulsRecord>("impuls", DIRS.impulse),
     resonanzen: read<ResonanzRecord>("resonanz", DIRS.resonanzen),
     bestimmungen: read<BestimmungRecord>("bestimmung", DIRS.bestimmungen),
+    // Ausgaben nach Nummer, nicht nach Dateiname (A10 käme sonst vor A2).
+    ausgaben: read<AusgabeRecord>("ausgabe", DIRS.ausgaben).sort((a, b) => a.rec.nummer - b.rec.nummer),
   };
 }
 

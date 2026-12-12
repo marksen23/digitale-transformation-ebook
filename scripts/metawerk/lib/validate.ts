@@ -7,17 +7,23 @@ import { execFileSync } from "node:child_process";
 import { loadSpec, keywordsFor, bewegungenFor } from "./spec.js";
 import { checkProse, LIMITS, type TextArt } from "./guardrails.js";
 import {
-  compareRevision, tensionCoverage, validateBestimmung, validateImpuls, validateResonanz, validateVersionChain,
-  type Art, type Problem,
+  ausgabeKatalog, compareRevision, tensionCoverage, validateAusgabe, validateAusgabenKette, validateBestimmung, validateImpuls,
+  validateResonanz, validateVersionChain, type Art, type Problem,
 } from "./schema.js";
 import { ROOT, ankerKontext, loadKontext, loadRecords } from "./store.js";
 
 const rel = (p: string) => path.relative(ROOT, p);
 
-function artForFile(f: string): Art | null {
+/**
+ * Pfad → Art für die Basis-Vergleiche. Exportiert, weil eine Art, die hier
+ * fehlt, stillschweigend ungeprüft bleibt (`st === "M"` fällt durch) — genau
+ * das Muster, das in diesem Repo schon dreimal zugeschlagen hat.
+ */
+export function artForFile(f: string): Art | null {
   if (f.startsWith("content/metawerk/impulse/")) return "impuls";
   if (f.startsWith("content/metawerk/resonanzen/")) return "resonanz";
   if (f.startsWith("content/metawerk/bestimmungen/")) return "bestimmung";
+  if (f.startsWith("content/metawerk/ausgaben/")) return "ausgabe";
   return null;
 }
 
@@ -54,6 +60,13 @@ export function validateAll(base?: string): Problem[] {
     slugs.set(pfadSlug, [...(slugs.get(pfadSlug) ?? []), pfadVersion]);
   }
   for (const [slug, vs] of slugs) probs.push(...validateVersionChain(slug, vs));
+  // Ausgaben: der erklärte Werkstand (docs/metawerk-ausgaben.md)
+  const kat = ausgabeKatalog({ impulse: recs.impulse.map(r => r.rec), resonanzen: recs.resonanzen.map(r => r.rec), bestimmungen: recs.bestimmungen.map(r => r.rec) });
+  for (const a of recs.ausgaben) {
+    const pfadNummer = Number(path.basename(a.file, ".md").replace(/^A/, ""));
+    probs.push(...validateAusgabe(a.rec, kat, Number.isInteger(pfadNummer) ? pfadNummer : undefined));
+  }
+  if (recs.ausgaben.length) probs.push(...validateAusgabenKette(recs.ausgaben.map(a => a.rec.nummer)));
   // Abdeckung der Spannungen über die Zeit (Warnung, kein Fehler)
   if (recs.bestimmungen.length) {
     const cov = tensionCoverage(spec.spannungen, recs.bestimmungen.map(b => b.rec));

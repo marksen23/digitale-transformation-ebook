@@ -408,6 +408,16 @@ nie, bei Resonanzen und Bestimmungen dürfen sich nach der Erzeugung nur
 neue Datei `bestimmungen/<slug>/v(N+1).md`. `ci.yml` prüft das bei jedem PR
 mit `pnpm metawerk validate --base HEAD^1`.
 
+**Ausgaben** (`ausgaben/A<N>.md`, seit 12.12.2026) sind der erklärte Werkstand:
+ein Manifest auf geprüfte Fassungen (`BST-<slug>@v<N>`) plus menschliches
+Vorwort, erzeugt mit `pnpm metawerk ausgabe --anlass … --vorwort … --actor …`.
+Sie ändern sich **gar nicht** mehr — auch nicht `status` (sie haben keinen) —
+und eine Rücknahme ist A(N+1), die auf die ältere Fassung zeigt. Es gilt
+dieselbe Status-Regel wie auf der Seite: nur `geprueft`/`aufgenommen` darf
+gelistet werden (`PUBLISH_STATUSES` in `marksen23/resonanzvernunft`) — wer sie
+ändert, muss **beide** Repos anfassen. Plan: `docs/metawerk-ausgaben.md`,
+Regeln: `docs/metawerk.md` → „Ausgaben".
+
 Weitere Regeln: kein Status `final` (das Metawerk ist nie vollendet);
 Fortgeschrieben wird nur aus geprüftem Material (Korpus `approved`/`published`,
 bestätigte Erkenntnisse, Metawerk-Resonanzen `geprueft`/`aufgenommen`). Die

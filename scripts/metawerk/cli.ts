@@ -7,6 +7,10 @@
  *   pnpm metawerk resonanz --impuls <IMP-…> [--dry-run] [--embed] [--backend auto|gemini|claude] [--hinweis "…"]
  *   pnpm metawerk fortschreibung [--spannung <id>] [--thema "…"] [--slug <slug>] [--dry-run] [--hinweis "…"]
  *   pnpm metawerk review <RST-…|BST-slug@vN|IMP-…> --status geprueft|aufgenommen|verworfen|raw --actor <Name> [--notiz "…"]
+ *   pnpm metawerk ausgabe [--dry-run]                 (zeigt den geprüften Werkstand)
+ *   pnpm metawerk ausgabe --anlass "…" --vorwort <datei> --actor <Name> [--titel "…"] [--bestimmungen BST-a@v1,BST-b@v2]
+ *        erklärt den Werkstand als Ausgabe A(N). --bestimmungen setzt die Liste
+ *        selbst (eine Rücknahme zeigt auf eine ältere Fassung, siehe docs/metawerk-ausgaben.md)
  *   pnpm metawerk validate [--base origin/main] [--fix-anchors]
  *        --fix-anchors: stellt veraltete werk:-Anker per Text-Fingerabdruck um und ergänzt fehlende
  *        Fingerabdrücke (hängt je Datensatz ein korrektur-Event an; Text/Status/Hash bleiben)
@@ -19,12 +23,13 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 import { loadSpec, keywordsFor, bewegungenFor, splitFrontmatter } from "./lib/spec.js";
 import { checkProse, befundeAlsKorrektur, sammleBefunde, type Befund, type TextArt } from "./lib/guardrails.js";
 import { parseModelOutput } from "./lib/output.js";
 import {
-  hashImpuls, impulsId, renderBestimmung, renderImpuls, renderResonanz, slugify, tensionCoverage,
-  nextTension, validateImpuls, type ImpulsRecord, type Problem, type Status, STATUS,
+  ausgabeId, ausgabeKatalog, hashAusgabe, hashImpuls, impulsId, renderAusgabe, renderBestimmung, renderImpuls, renderResonanz, slugify,
+  tensionCoverage, nextTension, validateAusgabe, validateImpuls, werkstand, type AusgabeRecord, type ImpulsRecord, type Problem, type Status, STATUS,
 } from "./lib/schema.js";
 import { DIRS, MW, ROOT, ankerKontext, ankerMappingPerFingerprint, changeStatus, corpusHumanQuestion, korrigiereAnker, loadKontext, loadRecords, writeNew } from "./lib/store.js";
 import { validateAll } from "./lib/validate.js";
@@ -246,6 +251,64 @@ function cmdReview(): void {
   console.log(`✓ ${target} → ${to} (${actor}) · ${rel(file)}`);
 }
 
+// ─── ausgabe ────────────────────────────────────────────────────────────────
+
+/**
+ * Erklärt den geprüften Werkstand als Ausgabe A(N): ein Manifest, das auf
+ * Fassungen zeigt, plus Vorwort. Der Stand wird gelesen, der Grund wird
+ * geschrieben — ohne `--anlass` und `--vorwort` gibt es keine Ausgabe, denn
+ * eine automatisch erzeugte Ausgabe wäre Buchhaltung (docs/metawerk-ausgaben.md).
+ */
+function cmdAusgabe(): void {
+  const spec = loadSpec(ROOT);
+  const recs = loadRecords();
+  const stand = werkstand(recs.bestimmungen.map(b => b.rec), recs.resonanzen.map(r => r.rec));
+  const nummer = (recs.ausgaben.at(-1)?.rec.nummer ?? 0) + 1;
+  const refs = (flag("bestimmungen") ?? "").split(",").map(x => x.trim()).filter(Boolean);
+  const bestimmungen = refs.length ? refs : stand.bestimmungen;
+  const gelistet = recs.bestimmungen.filter(b => bestimmungen.includes(`${b.rec.id}@v${b.rec.version}`)).map(b => b.rec);
+  const cov = tensionCoverage(spec.spannungen, gelistet);
+  const offeneSpannungen = [...cov.entries()].filter(([, n]) => n === 0).map(([id]) => id);
+
+  console.log(`Ausgabe A${nummer}${recs.ausgaben.length ? ` (Vorgänger ${ausgabeId(nummer - 1)})` : " (erste)"}`);
+  console.log(`  Bestimmungen${refs.length ? " (selbst gesetzt)" : " (jüngste geprüfte je Thema)"}: ${bestimmungen.join(", ") || "—"}`);
+  console.log(`  Resonanzen (geprüft): ${stand.resonanzen.join(", ") || "—"}`);
+  console.log(`  Impulse dazu:         ${stand.impulse.join(", ") || "—"}`);
+  if (stand.offeneThemen.length) console.log(`  Themen ohne geprüfte Fassung (nicht in der Ausgabe): ${stand.offeneThemen.join(", ")}`);
+  console.log(`  Spannungen ohne Bestimmung in dieser Ausgabe: ${offeneSpannungen.join(", ") || "keine"}`);
+  if (has("dry-run") || !has("anlass")) {
+    console.log(`\n  Was die Ausgabe offen lässt, gehört ins Vorwort — nicht ins Schweigen.`);
+    console.log(`  Erklären: pnpm metawerk ausgabe --anlass "…" --vorwort <datei> --actor <Name>`);
+    return;
+  }
+
+  const anlass = flag("anlass") ?? die("--anlass fehlt");
+  const vorwortDatei = flag("vorwort") ?? die("--vorwort <datei> fehlt: eine Ausgabe erklärt sich selbst (Prosa, von dir)");
+  const vorwort = fs.readFileSync(vorwortDatei, "utf8").trim();
+  const actor = flag("actor") ?? die("--actor fehlt (wer erklärt diese Ausgabe?)");
+  const titel = flag("titel") ?? `Zur ${nummer}. Ausgabe`;
+  const ts = now();
+  const commit = execFileSync("git", ["rev-parse", "HEAD"], { cwd: ROOT, encoding: "utf8" }).trim();
+  const kuratiert = loadKontext().korpus.filter(e => e.status === "approved" || e.status === "published").length;
+  const content_hash = hashAusgabe(titel, anlass, vorwort);
+  const rec: AusgabeRecord = {
+    art: "ausgabe", id: ausgabeId(nummer), nummer, ts, herkunft: "human-redaktion", actor,
+    vorgaenger: nummer > 1 ? ausgabeId(nummer - 1) : null, anlass,
+    bestimmungen, resonanzen: stand.resonanzen, impulse: stand.impulse,
+    grundlage_korpus: { commit, kuratiert }, content_hash,
+    audit_trail: [{ event: "created", ts, actor, content_hash }],
+    titel, vorwort,
+  };
+  const probs = validateAusgabe(rec, ausgabeKatalog({
+    impulse: recs.impulse.map(r => r.rec), resonanzen: recs.resonanzen.map(r => r.rec), bestimmungen: recs.bestimmungen.map(r => r.rec),
+  }));
+  printProbleme(probs);
+  if (probs.some(x => x.schwere === "fehler")) die("Ausgabe ungültig — nichts geschrieben");
+  const file = path.join(DIRS.ausgaben, `A${nummer}.md`);
+  writeNew(file, renderAusgabe(rec));
+  console.log(`✓ Ausgabe ${rec.id} → ${rel(file)} (Korpus ${commit.slice(0, 7)}, ${kuratiert} kuratiert)`);
+}
+
 // ─── validate ───────────────────────────────────────────────────────────────
 
 /** Stellt werk:-Anker per Fingerabdruck um und ergänzt fehlende Fingerabdrücke. Schreibt nur Frontmatter. */
@@ -276,7 +339,7 @@ function runValidate(base?: string): { fehler: number; warnungen: number } {
   printProbleme(probs);
   const fehler = probs.filter(p => p.schwere === "fehler").length;
   const warnungen = probs.length - fehler;
-  console.log(`${fehler ? "✗" : "✓"} Metawerk: ${recs.impulse.length} Impulse, ${recs.resonanzen.length} Resonanzen, ${recs.bestimmungen.length} Bestimmungs-Fassungen · ${fehler} Fehler, ${warnungen} Warnungen${base ? ` · Basis ${base}` : ""}`);
+  console.log(`${fehler ? "✗" : "✓"} Metawerk: ${recs.impulse.length} Impulse, ${recs.resonanzen.length} Resonanzen, ${recs.bestimmungen.length} Bestimmungs-Fassungen, ${recs.ausgaben.length} Ausgaben · ${fehler} Fehler, ${warnungen} Warnungen${base ? ` · Basis ${base}` : ""}`);
   return { fehler, warnungen };
 }
 
@@ -290,6 +353,8 @@ function cmdStatus(): void {
   console.log(`  Impulse (human):            ${recs.impulse.length}`);
   console.log(`  Resonanzen (human made):    ${recs.resonanzen.length}  [${count(recs.resonanzen)}]`);
   console.log(`  Bestimmungen (meta):        ${new Set(recs.bestimmungen.map(b => b.rec.slug)).size} Themen, ${recs.bestimmungen.length} Fassungen  [${count(recs.bestimmungen)}]`);
+  const ausgaben = recs.ausgaben.map(a => `A${a.rec.nummer}`).join(", ");
+  console.log(`  Ausgaben (Werkstände):      ${recs.ausgaben.length}${ausgaben ? `  [${ausgaben}]` : "  — noch keine erklärt"}`);
   const cov = tensionCoverage(spec.spannungen, recs.bestimmungen.map(b => b.rec));
   console.log("  Abdeckung der Spannungen (jüngste Fassung je Thema, ohne verworfene):");
   for (const s of spec.spannungen.spannungen) console.log(`    ${String(cov.get(s.id) ?? 0).padStart(2)} · ${s.nummer} ${s.titel}`);
@@ -414,6 +479,7 @@ async function main(): Promise<void> {
     case "resonanz": return cmdResonanz();
     case "fortschreibung": return cmdFortschreibung();
     case "review": return cmdReview();
+    case "ausgabe": return cmdAusgabe();
     case "validate": { if (has("fix-anchors")) fixAnchors(); const r = runValidate(flag("base")); if (r.fehler) process.exit(1); return; }
     case "status": return cmdStatus();
     case "kandidaten": return cmdKandidaten();

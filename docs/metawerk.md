@@ -56,6 +56,8 @@ pnpm metawerk resonanz --impuls IMP-… [--embed] [--backend auto|gemini|claude]
 pnpm metawerk fortschreibung [--spannung <id>] [--thema "…"] [--slug <slug>] [--dry-run] [--hinweis "…"]
 pnpm metawerk review RST-… --status geprueft --actor markus [--notiz "…"]
 pnpm metawerk review BST-<slug>@v1 --status aufgenommen --actor markus
+pnpm metawerk ausgabe                                             # zeigt den geprüften Werkstand (schreibt nichts)
+pnpm metawerk ausgabe --anlass "…" --vorwort vorwort.md --actor markus  # erklärt ihn als Ausgabe A(N)
 pnpm metawerk validate [--base origin/main]                       # alle Schutzwälle, auch Unveränderlichkeit
 pnpm metawerk status                                              # Bestand, Prüf-Warteschlange, Spannungs-Abdeckung
 pnpm metawerk kandidaten [--spannung <id>] [--limit n|0=alle] [--md <datei>]  # Leserfragen als Impuls-Kandidaten
@@ -133,6 +135,7 @@ IO), die Ausgabe in `cli.ts:cmdKandidaten`.
 | Impuls | `content/metawerk/impulse/IMP-YYYYMMDD-XXXXXX.md` | `human-impuls` | keiner (unveränderlich) | `sha256("" + "\n---\n" + text)` |
 | Resonanz | `content/metawerk/resonanzen/RST-YYYYMMDD-XXXXXX.md` | `human-made-resonanz` | `raw → geprueft → aufgenommen`, `verworfen` | `sha256(impuls + "\n---\n" + vorbemerkung + "\n\n" + text)` |
 | Bestimmung | `content/metawerk/bestimmungen/<slug>/vN.md` | `meta-verarbeitung` (oder `human-redaktion`) | wie oben, dazu immer `vorlaeufig: true` | `sha256(titel + "\n---\n" + vorbemerkung + "\n\n" + text)` |
+| Ausgabe | `content/metawerk/ausgaben/A<N>.md` | `human-redaktion` | keiner (unveränderlich) | `sha256(titel + "\n---\n" + anlass + "\n\n" + vorwort)` |
 
 Der Hash folgt der Korpus-Konvention (`sha256(prompt + "\n---\n" + response)`, 16 Hex).
 Jede Datei trägt `audit_trail` wie der Korpus (`created` mit Hash, dann
@@ -143,7 +146,9 @@ Jede Datei trägt `audit_trail` wie der Korpus (`created` mit Hash, dann
 - `grundlage` (nur Bestimmungen): die geprüften Resonanzen, aus denen die Fassung entstand (`korpus:`, `erk:`, `rst:`).
 - `offene_fragen`: Metadaten für die Kuratierung, nie im Fließtext.
 - `schutzwall`: Fassung von Formprinzipien, Spannungen und Prompt, Zahl der Versuche, verbleibende Warnungen.
-- `vorgaenger` (Bestimmungen ab v2): `BST-<slug>@v(N-1)`.
+- `vorgaenger` (Bestimmungen ab v2): `BST-<slug>@v(N-1)`; bei Ausgaben ab A2: `MWA-A(N-1)`.
+- `anlass` + `grundlage_korpus` (nur Ausgaben): der Grund der Ausgabe und der
+  Korpus-Stand, aus dem das Metawerk gespeist wurde (`commit`, `kuratiert`).
 
 ## Wie die Festlegungen umgesetzt sind
 
@@ -264,10 +269,65 @@ Vollendung.
 
 CI (`ci.yml`) führt bei jedem PR `pnpm metawerk validate --base HEAD^1` aus:
 Formprinzipien, Anker, Status-Gate, Hashes und die Unveränderlichkeit aller
-bestehenden Dateien. Dazu prüfen fünf Vitest-Dateien
-(`scripts/__tests__/metawerk*.test.ts`) die Schutzwälle, die Spezifikation
+bestehenden Dateien. Dazu prüfen die Vitest-Dateien
+`scripts/__tests__/metawerk*.test.ts` die Schutzwälle, die Spezifikation
 (jedes Zitat steht im Grundwerk, jeder Begriff im Begriffsnetz) und den
-echten Bestand.
+echten Bestand. (Hier stand eine Anzahl; sie war nach zwei Monaten falsch.
+`pnpm test` zählt genauer.)
+
+## Ausgaben: der erklärte Werkstand
+
+Eine Fassung ist nachvollziehbar, ein **Werkstand** war es bis Dezember 2026
+nicht: die Seite zeigt je Thema die jüngste veröffentlichte Fassung, und wenn
+A auf v3 steht und B noch auf v1, ist dieser Zustand eine Mischung, die
+niemand so verantwortet hat. Eine Ausgabe verantwortet sie.
+
+Sie kopiert keinen Text, sondern zeigt auf Fassungen, die schon unveränderlich
+daliegen:
+
+```yaml
+id: MWA-A1
+nummer: 1
+herkunft: human-redaktion
+actor: Markus
+vorgaenger: null
+anlass: <warum es diese Ausgabe gibt — mindestens 40 Zeichen>
+bestimmungen: [BST-<slug>@v1, …]   # je Thema genau eine Fassung
+resonanzen:   [RST-…]
+impulse:      [IMP-…]
+grundlage_korpus: { commit: <sha>, kuratiert: <N> }
+```
+
+Darunter steht `# <Titel>` und das **Vorwort**: Prosa, von einem Menschen.
+Ohne `--anlass` und `--vorwort` legt die CLI nichts an. Das ist Absicht — eine
+automatisch erzeugte Ausgabe wäre Buchhaltung, eine Ausgabe, die sagt *warum*
+sie nötig wurde, ist selbst Teil des Werks. Plan und Begründung:
+[`docs/metawerk-ausgaben.md`](metawerk-ausgaben.md).
+
+Fünf Regeln erzwingt `validateAusgabe` (`scripts/metawerk/lib/schema.ts`):
+
+1. **Nie geändert.** Nicht nur der Text, die ganze Datei: der `audit_trail`
+   trägt allein das `created`-Event, und `compareRevision` lässt an einer
+   bestehenden Ausgabe keine Änderung durch (wie bei humanen Impulsen).
+2. **Nur `geprueft`/`aufgenommen` darf gelistet werden** — dieselbe Linie wie
+   `PUBLISH_STATUSES` in `marksen23/resonanzvernunft`. Wer sie ändert, muss
+   beide Repos anfassen.
+3. **Jede gelistete Referenz existiert**, Fassung inklusive
+   (`BST-<slug>@v<N>` → `bestimmungen/<slug>/v<N>.md`).
+4. **Die Kette ist lückenlos**: `nummer` fortlaufend ab 1, `vorgaenger` =
+   A(N−1), keine Ausgabe verschwindet (ein Löschen meldet der Validator).
+5. **Je Thema genau eine Fassung** in einer Ausgabe.
+
+`pnpm metawerk ausgabe` ohne Argumente liest den Stand und schreibt nichts: je
+Thema die jüngste geprüfte Fassung, die geprüften Resonanzen, deren Impulse —
+und ausdrücklich, was fehlt (Themen ohne geprüfte Fassung, Spannungen ohne
+Bestimmung in dieser Ausgabe). Das gehört ins Vorwort, nicht ins Schweigen.
+
+**Zurückdrehen** heißt hier nicht löschen, sondern A(N+1), die auf die ältere
+Fassung zeigt, mit einem `anlass`, der sagt warum
+(`--bestimmungen BST-a@v1,BST-b@v2` setzt die Liste selbst). Die Rücknahme
+wird sichtbar statt rückgängig — dieselbe Haltung wie das fehlende `final` und
+die Anlagerung im Begriffsnetz.
 
 ## Anschluss an das Vorhandene
 

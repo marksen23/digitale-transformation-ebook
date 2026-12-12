@@ -121,12 +121,13 @@ const VERBOTENE_STATUS = /^(final|fertig|abgeschlossen|vollendet|kanonisch|endgu
 export const HERKUNFT = ["human-impuls", "human-made-resonanz", "meta-verarbeitung", "human-redaktion"] as const;
 export type Herkunft = typeof HERKUNFT[number];
 
-export type Art = "impuls" | "resonanz" | "bestimmung";
+export type Art = "impuls" | "resonanz" | "bestimmung" | "ausgabe";
 
 export const HERKUNFT_FUER: Record<Art, Herkunft[]> = {
   impuls: ["human-impuls"],
   resonanz: ["human-made-resonanz"],
   bestimmung: ["meta-verarbeitung", "human-redaktion"],
+  ausgabe: ["human-redaktion"],
 };
 
 // ─── Audit ──────────────────────────────────────────────────────────────────
@@ -224,7 +225,7 @@ export interface BestimmungRecord {
   text: string;
 }
 
-export type AnyRecord = ImpulsRecord | ResonanzRecord | BestimmungRecord;
+export type AnyRecord = ImpulsRecord | ResonanzRecord | BestimmungRecord | AusgabeRecord;
 
 // ─── IDs ────────────────────────────────────────────────────────────────────
 
@@ -263,6 +264,11 @@ export function renderBestimmung(r: BestimmungRecord): string {
   return `${fmBlock(fm)}\n# ${titel.trim()}\n\n## Vorbemerkung\n\n${vorbemerkung.trim()}\n\n## Bestimmung\n\n${text.trim()}\n`;
 }
 
+export function renderAusgabe(r: AusgabeRecord): string {
+  const { titel, vorwort, art: _a, ...fm } = r;
+  return `${fmBlock(fm)}\n# ${titel.trim()}\n\n${vorwort.trim()}\n`;
+}
+
 export function parseRecord(art: Art, md: string): AnyRecord {
   const { fm, body } = splitFrontmatter(md);
   const base = fm as Record<string, unknown>;
@@ -272,6 +278,10 @@ export function parseRecord(art: Art, md: string): AnyRecord {
       ...(base as object), art,
       impuls_text: section(body, "Impuls"), vorbemerkung: section(body, "Vorbemerkung"), text: section(body, "Resonanz"),
     } as ResonanzRecord;
+  }
+  if (art === "ausgabe") {
+    const { titel, vorwort } = ausgabeBody(body);
+    return { ...(base as object), art, titel, vorwort } as AusgabeRecord;
   }
   const titel = (body.match(/^# (.+)$/m)?.[1] ?? "").trim();
   return { ...(base as object), art, titel, vorbemerkung: section(body, "Vorbemerkung"), text: section(body, "Bestimmung") } as BestimmungRecord;
@@ -478,8 +488,14 @@ const KORREKTUR_FM = new Set(["anker", "anker_fingerprints"]);
  */
 export function compareRevision(art: Art, oldMd: string, newMd: string): string[] {
   const errs: string[] = [];
-  if (art === "impuls") {
-    if (oldMd.replace(/\r\n?/g, "\n") !== newMd.replace(/\r\n?/g, "\n")) errs.push("humaner Impuls wurde verändert (Impulse sind unveränderlich)");
+  if (art === "impuls" || art === "ausgabe") {
+    // Impulse sind humaner Input, Ausgaben ein erklärter Werkstand: beide ändern
+    // sich nach der Erzeugung nicht. Eine Korrektur ist die nächste Ausgabe.
+    if (oldMd.replace(/\r\n?/g, "\n") !== newMd.replace(/\r\n?/g, "\n")) {
+      errs.push(art === "impuls"
+        ? "humaner Impuls wurde verändert (Impulse sind unveränderlich)"
+        : "bestehende Ausgabe wurde verändert (eine Korrektur ist die nächste Ausgabe A(N+1))");
+    }
     return errs;
   }
   if (immutableBody(oldMd) !== immutableBody(newMd)) errs.push("Text einer bestehenden Fassung wurde überschrieben (neue Fassung als neue Version anlegen)");
@@ -516,4 +532,188 @@ export function tensionCoverage(spec: SpannungenSpec, bestimmungen: BestimmungRe
 /** Nächste Spannung für die Werkfortschreibung: die am wenigsten abgedeckte (stabil nach Nummer). */
 export function nextTension(spec: SpannungenSpec, cov: Map<string, number>): string {
   return [...spec.spannungen].sort((a, b) => (cov.get(a.id) ?? 0) - (cov.get(b.id) ?? 0) || a.nummer - b.nummer)[0].id;
+}
+
+// ─── Ausgabe: der erklärte Werkstand ────────────────────────────────────────
+
+/**
+ * Eine Ausgabe (`content/metawerk/ausgaben/A<N>.md`) kopiert keinen Text. Sie
+ * zeigt auf Fassungen, die schon unveränderlich daliegen, und bündelt sie zu
+ * einem Stand, den ein Mensch erklärt hat: „so stand das Metawerk am …“.
+ *
+ * Der Grund für diese Art: ein Werk ist nicht die Summe seiner jüngsten Teile.
+ * Steht Bestimmung A auf v3 und B noch auf v1, ist der heutige Zustand eine
+ * Mischung, die niemand so verantwortet hat. Erst die Ausgabe tut das — und
+ * weil sie ein Akt mit einem Grund ist (`anlass`, Vorwort), trägt sie Prosa
+ * und keinen Zeitstempel. Plan und Begründung: docs/metawerk-ausgaben.md.
+ *
+ * Eine Ausgabe wird nie geändert. Eine Rücknahme ist A(N+1), die auf die
+ * ältere Fassung zeigt — sichtbar statt rückgängig, dieselbe Haltung wie das
+ * fehlende `final` und die Anlagerung im Begriffsnetz.
+ */
+export interface AusgabeRecord {
+  art: "ausgabe";
+  id: string; // MWA-A<N>
+  nummer: number;
+  ts: string;
+  herkunft: Herkunft; // human-redaktion: eine Ausgabe ist ein Autoren-Akt
+  actor: string;
+  vorgaenger: string | null; // MWA-A<N-1>
+  anlass: string;
+  /** Fassungs-Referenzen BST-<slug>@v<N>, je slug genau eine. */
+  bestimmungen: string[];
+  resonanzen: string[];
+  impulse: string[];
+  /** Abdruck des Korpus-Zustands, aus dem das Metawerk gespeist wurde. */
+  grundlage_korpus: { commit: string; kuratiert: number };
+  content_hash: string;
+  audit_trail: AuditEvent[];
+  titel: string;
+  vorwort: string;
+}
+
+export function ausgabeId(nummer: number): string { return `MWA-A${nummer}`; }
+export function hashAusgabe(titel: string, anlass: string, vorwort: string): string {
+  return contentHashFor(titel.trim(), `${anlass.trim()}\n\n${vorwort.trim()}`);
+}
+
+/** Titel und Vorwort aus dem Body (eine Ausgabe hat keine Abschnitts-Überschriften). */
+export function ausgabeBody(body: string): { titel: string; vorwort: string } {
+  const m = body.match(/^#\s+(.+)$/m);
+  if (!m) return { titel: "", vorwort: body.trim() };
+  return { titel: m[1].trim(), vorwort: body.slice((m.index ?? 0) + m[0].length).trim() };
+}
+
+/** Mindestlänge des Anlasses: eine Ausgabe, die nicht sagt warum, ist Buchhaltung. */
+export const ANLASS_MIN = 40;
+/** Darunter ist das Vorwort kürzer als ein Absatz — Warnung, kein Fehler. */
+export const VORWORT_KURZ = 400;
+
+const MASCHINEN_ACTOR = /^system$|bot|pipeline|automat|agent/i;
+const BESTIMMUNG_REF = /^(BST-([a-z0-9-]+))@v(\d+)$/;
+
+export function parseBestimmungRef(ref: string): { id: string; slug: string; version: number } | null {
+  const m = ref.trim().match(BESTIMMUNG_REF);
+  return m ? { id: m[1], slug: m[2], version: Number(m[3]) } : null;
+}
+
+/** Was eine Ausgabe listen darf: Fassungs-Schlüssel → Status. */
+export interface AusgabeKatalog {
+  bestimmungen: Map<string, Status>; // "BST-<slug>@v<N>"
+  resonanzen: Map<string, Status>;
+  impulse: Set<string>;
+}
+
+export function ausgabeKatalog(recs: {
+  impulse: ImpulsRecord[]; resonanzen: ResonanzRecord[]; bestimmungen: BestimmungRecord[];
+}): AusgabeKatalog {
+  return {
+    bestimmungen: new Map(recs.bestimmungen.map(b => [`${b.id}@v${b.version}`, b.status])),
+    resonanzen: new Map(recs.resonanzen.map(r => [r.id, r.status])),
+    impulse: new Set(recs.impulse.map(i => i.id)),
+  };
+}
+
+function checkAusgabeAudit(out: Problem[], id: string, actor: string, hash: string, trail: AuditEvent[] | undefined): void {
+  if (!Array.isArray(trail) || trail.length === 0) { prob(out, id, "audit", "audit_trail fehlt"); return; }
+  const first = trail[0];
+  if (first.event !== "created") prob(out, id, "audit", "erstes Audit-Event ist nicht „created“");
+  if (first.content_hash !== hash) prob(out, id, "audit", `content_hash ${hash} ≠ Audit-Hash ${first.content_hash}`);
+  if (first.actor !== actor) prob(out, id, "audit", `created.actor ${first.actor} ≠ actor ${actor}`);
+  if (trail.length > 1) prob(out, id, "unveraendert", "eine Ausgabe wird nie geändert: der audit_trail trägt nur das created-Event (Korrektur = nächste Ausgabe)");
+}
+
+/**
+ * Prüft eine Ausgabe. Die fünf Regeln aus docs/metawerk-ausgaben.md:
+ * nie geändert (compareRevision + Audit), nur Geprüftes gelistet, jede
+ * Referenz existiert, Kette lückenlos (validateAusgabenKette), je slug
+ * genau eine Fassung.
+ *
+ * Regel 2 (nur `geprueft`/`aufgenommen`) liegt auf derselben Linie wie
+ * PUBLISH_STATUSES in marksen23/resonanzvernunft (scripts/lib/content.mjs).
+ * Wer sie hier ändert, muss sie dort mitändern — sonst listet eine Ausgabe
+ * Texte, welche die Seite nicht zeigt.
+ */
+export function validateAusgabe(r: AusgabeRecord, kat: AusgabeKatalog, pfadNummer?: number): Problem[] {
+  const out: Problem[] = [];
+  const id = r.id;
+  if (!Number.isInteger(r.nummer) || r.nummer < 1) prob(out, id, "schema", "nummer muss ganze Zahl ≥ 1 sein");
+  if (r.id !== ausgabeId(r.nummer)) prob(out, id, "schema", `id ${r.id} ≠ ${ausgabeId(r.nummer)}`);
+  if (pfadNummer !== undefined && pfadNummer !== r.nummer) prob(out, id, "schema", `Datei A${pfadNummer} ≠ nummer ${r.nummer}`);
+  if (r.nummer === 1 && r.vorgaenger) prob(out, id, "kette", "A1 hat keinen Vorgänger");
+  if (r.nummer > 1 && r.vorgaenger !== ausgabeId(r.nummer - 1)) prob(out, id, "kette", `vorgaenger muss ${ausgabeId(r.nummer - 1)} sein`);
+  if (!HERKUNFT_FUER.ausgabe.includes(r.herkunft)) prob(out, id, "herkunft", `herkunft „${r.herkunft}“ passt nicht zu einer Ausgabe (${HERKUNFT_FUER.ausgabe.join("|")})`);
+  if (!r.actor || MASCHINEN_ACTOR.test(r.actor)) prob(out, id, "herkunft", "eine Ausgabe ist ein Autoren-Akt und braucht einen menschlichen actor");
+  if (!/^\d{4}-\d{2}-\d{2}T/.test(String(r.ts))) prob(out, id, "schema", "ts fehlt oder ist kein ISO-Zeitstempel");
+  if (!r.titel?.trim()) prob(out, id, "schema", "Titel fehlt");
+  else if (/:/.test(r.titel)) prob(out, id, "form", "Titel trägt ein Doppelpunkt-Etikett");
+  if ((r.anlass ?? "").trim().length < ANLASS_MIN) prob(out, id, "anlass", `anlass fehlt oder ist kürzer als ${ANLASS_MIN} Zeichen (warum gibt es diese Ausgabe?)`);
+  if (!r.vorwort?.trim()) prob(out, id, "vorwort", "Vorwort fehlt (eine Ausgabe erklärt sich selbst)");
+  else if (r.vorwort.trim().length < VORWORT_KURZ) prob(out, id, "vorwort", `Vorwort ist kürzer als ${VORWORT_KURZ} Zeichen`, "warnung");
+  const h = hashAusgabe(r.titel ?? "", r.anlass ?? "", r.vorwort ?? "");
+  if (h !== r.content_hash) prob(out, id, "hash", `content_hash ${r.content_hash} ≠ berechnet ${h}`);
+  const gk = r.grundlage_korpus;
+  if (!gk || !/^[0-9a-f]{7,40}$/.test(String(gk.commit ?? "")) || !Number.isInteger(gk.kuratiert) || gk.kuratiert < 0) {
+    prob(out, id, "grundlage", "grundlage_korpus braucht commit (Hex-SHA) und kuratiert (Anzahl) — ohne sie ist die Differenz zweier Ausgaben nicht deutbar");
+  }
+  // Bestimmungen: Format, Existenz, geprüft, je slug genau eine Fassung
+  if (!Array.isArray(r.bestimmungen) || r.bestimmungen.length === 0) prob(out, id, "werkstand", "eine Ausgabe listet mindestens eine Bestimmungs-Fassung");
+  const slugs = new Map<string, string>();
+  for (const ref of r.bestimmungen ?? []) {
+    const p = parseBestimmungRef(ref);
+    if (!p) { prob(out, id, "werkstand", `„${ref}“ ist keine Fassungs-Referenz (BST-<slug>@v<N>)`); continue; }
+    const st = kat.bestimmungen.get(ref);
+    if (st === undefined) { prob(out, id, "werkstand", `Fassung ${ref} existiert nicht`); continue; }
+    if (!GEPRUEFT.includes(st)) prob(out, id, "nur-geprueft", `Fassung ${ref} ist „${st}“ — eine Ausgabe listet nur ${GEPRUEFT.join("/")}`);
+    const vorher = slugs.get(p.slug);
+    if (vorher) prob(out, id, "werkstand", `zwei Fassungen desselben Themas: ${vorher} und ${ref} (ein Werkstand enthält von jeder Bestimmung genau eine)`);
+    else slugs.set(p.slug, ref);
+  }
+  for (const rid of r.resonanzen ?? []) {
+    const st = kat.resonanzen.get(rid);
+    if (st === undefined) prob(out, id, "werkstand", `Resonanz ${rid} existiert nicht`);
+    else if (!GEPRUEFT.includes(st)) prob(out, id, "nur-geprueft", `Resonanz ${rid} ist „${st}“ — eine Ausgabe listet nur ${GEPRUEFT.join("/")}`);
+  }
+  for (const iid of r.impulse ?? []) {
+    if (!kat.impulse.has(iid)) prob(out, id, "werkstand", `Impuls ${iid} existiert nicht`);
+  }
+  for (const feld of ["bestimmungen", "resonanzen", "impulse"] as const) {
+    const xs = r[feld] ?? [];
+    if (new Set(xs).size !== xs.length) prob(out, id, "werkstand", `${feld} nennt eine ID doppelt`);
+  }
+  checkAusgabeAudit(out, id, r.actor, r.content_hash, r.audit_trail);
+  return out;
+}
+
+/** Die Ausgaben-Kette: A1..AN lückenlos, keine Ausgabe verschwindet. */
+export function validateAusgabenKette(nummern: number[]): Problem[] {
+  const out: Problem[] = [];
+  const sorted = [...nummern].sort((a, b) => a - b);
+  if (sorted.some((n, i) => n !== i + 1)) prob(out, "metawerk", "kette", `Ausgaben-Kette lückenhaft: A${sorted.join(", A")} (erwartet A1..A${sorted.length})`);
+  return out;
+}
+
+/**
+ * Der prüfbare Werkstand von jetzt: je Thema die jüngste **geprüfte** Fassung,
+ * dazu die geprüften Resonanzen und die Impulse, auf die sie antworten.
+ * Vorbefüllung für `pnpm metawerk ausgabe` — `anlass` und Vorwort bleiben beim
+ * Menschen. `offeneThemen` nennt, was die Ausgabe auslässt, weil nichts daran
+ * geprüft ist; das gehört ins Vorwort und nicht in das Schweigen.
+ */
+export function werkstand(bestimmungen: BestimmungRecord[], resonanzen: ResonanzRecord[]): {
+  bestimmungen: string[]; resonanzen: string[]; impulse: string[]; offeneThemen: string[];
+} {
+  const neueste = new Map<string, BestimmungRecord>();
+  for (const b of bestimmungen) {
+    if (!GEPRUEFT.includes(b.status)) continue;
+    const cur = neueste.get(b.slug);
+    if (!cur || b.version > cur.version) neueste.set(b.slug, b);
+  }
+  const res = resonanzen.filter(r => GEPRUEFT.includes(r.status));
+  return {
+    bestimmungen: [...neueste.values()].sort((a, b) => a.slug.localeCompare(b.slug)).map(b => `${b.id}@v${b.version}`),
+    resonanzen: res.map(r => r.id).sort(),
+    impulse: [...new Set(res.map(r => r.impuls_id))].sort(),
+    offeneThemen: [...new Set(bestimmungen.map(b => b.slug))].filter(s => !neueste.has(s)).sort(),
+  };
 }
