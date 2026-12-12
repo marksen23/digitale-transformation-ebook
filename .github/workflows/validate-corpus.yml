@@ -316,6 +316,18 @@ jobs:
         continue-on-error: true
         run: node scripts/verify-concept-voice.mjs
 
+      # Begriffs-Kandidaten kalibrieren. Ebenfalls rein messend, und es ruft
+      # DIESELBE Funktion auf, die der Build gerade geschrieben hat
+      # (computeConceptCandidates) — eine Messung, die den Mechanismus
+      # nachbaut, misst irgendwann etwas anderes als das, was läuft. Sie
+      # meldet per ::notice::, wenn die Distinktheits-Schwelle wieder zum
+      # No-Op wird, wenn Vorschläge bestehende Begriffe nennen, wenn Labels
+      # doppelt stehen oder keine Nomen sind. Advisory wie oben.
+      - name: Begriffs-Kandidaten kalibrieren (resonanzen-concept-candidates)
+        if: success()
+        continue-on-error: true
+        run: pnpm verify:concept-candidates
+
       # M4: Wenn ein Embedding-Build-Step fehlschlug, eine prominente
       # ::error::-Annotation mit der wahrscheinlichen Ursache + Remedy
       # ausgeben. Macht den Billing-Block in der CI-UI sofort lesbar, statt

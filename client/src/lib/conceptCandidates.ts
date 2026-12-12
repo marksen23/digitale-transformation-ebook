@@ -10,8 +10,19 @@ import { fetchCorpus } from "./corpusFetch";
  * die Annahme/Autorisierung bleibt menschlich. Fail-soft: fehlt/kaputt → leer.
  */
 export interface ConceptCandidate {
-  /** Vorschlag für das Label (Top-Keyword) — der Mensch finalisiert ihn. */
+  /** Vorschlag für das Label (häufigstes nomenartiges Keyword) — der Mensch
+   *  finalisiert ihn. */
   suggestedLabel: string;
+  /** Gesetzt, wenn das Label einen BESTEHENDEN Begriff nennt: dann ist das
+   *  Cluster Gravitation zu ihm und kein neuer Begriff. Nur in `gravitation`. */
+  belongsTo?: string | null;
+  /** Warum kein Label trug (nur bei Clustern, die es nicht in die Listen
+   *  schaffen — sie stehen gezählt in `stats`, nicht hier). */
+  labelReason?: "kein-nomen" | "keine-keywords" | null;
+  /** Anteil kuratierter Einträge, die das Label enthalten. Hoch = sagt wenig. */
+  docFrequency?: number;
+  /** Anteil der Vorkommen, die in Satzmitte großgeschrieben sind → Nomen. */
+  nounShare?: number;
   keywords: Array<{ word: string; count: number }>;
   /** Clustergröße = Zahl tragender kuratierter Resonanzen. */
   evidence: number;
@@ -22,12 +33,22 @@ export interface ConceptCandidate {
   nearestSim: number;
   /** Bis 5 Beispiel-Resonanzen aus dem Cluster (Permalink-fähig). */
   sampleEntryIds: string[];
+  /** Weitere Cluster mit demselben Label, die zusammengefasst wurden. */
+  siblingClusters?: number;
 }
 
 export interface ConceptCandidatesFile {
   generatedAt: string;
-  thresholds: Record<string, number>;
+  /** Konfigurierte Schwellen; `DISTINCT_Q`-Werte können Text sein
+   *  („übergangen"), darum nicht nur `number`. */
+  thresholds: Record<string, number | string>;
+  /** Tatsächlich angewandte Schwellen inkl. der aus dem Quantil abgeleiteten
+   *  Distinktheit. Fehlt in Dateien aus Builds vor dem 12.12.2026. */
+  applied?: { distinctMinApplied: number; distinctFromQuantile: boolean; distinctQ: number };
   candidates: ConceptCandidate[];
+  /** Cluster, deren Label ein bestehender Begriff ist: Material, das sich um
+   *  ihn sammelt — kein Vorschlag. Fehlt in älteren Dateien. */
+  gravitation?: ConceptCandidate[];
   stats: Record<string, unknown>;
 }
 

@@ -275,3 +275,107 @@ Kandidaten sichtbar, nicht richtig.
 D meldet. Gelesen werden muss die Meldung trotzdem — und die Erfahrung dieses
 Repos ist, dass genau das die Stelle ist, an der Dinge liegen bleiben: 16
 Kandidaten seit Monaten, 0 erhobene Knoten.
+
+---
+
+## 7. Umsetzung Phase 0 (12.12.2026): die Liste ist benutzbar
+
+Abschnitt 3.1 und 3.2 sind behoben. Was vorher stand und was jetzt steht,
+gemessen mit `pnpm verify:concept-candidates` über 353 kuratierte Einträge und
+50 Begriffe:
+
+| | vorher | nachher |
+|---|---|---|
+| Vorschläge | 21 | **8** |
+| davon Kanon-Begriffe | 6 (`freiheit`, `erkenntnis`, `vernunft`, `denken`, `selbst`, `echo`) | 0 |
+| davon keine Nomen | 6 (`soll`, `bedeutet`, `scheint`, `deine`, `synthese`, `analyse`) | 0 |
+| Duplikate | 1 (`triade`) | 0 |
+| Gravitation (eigene Liste) | — | 3 (`beziehung → ich-du`, `andere → andere`, `freiheit → freiheit`) |
+
+Die acht Vorschläge, sortiert nach Distinktheit: `urteil` (3 Einträge, 0.298),
+`gilgamesch` (7, 0.286), `sache` (4, 0.281), `frage` (3, 0.265),
+`rückbindung` (5, 0.240), `prinzip` (13, 0.220), `pfad` (36, 0.212),
+`erschrecken` (3, 0.211).
+
+### Was geändert wurde
+
+**Die Schwelle ist ein Quantil, keine Zahl mehr.** `CONCEPT_CAND_DISTINCT_MIN
+= 0.10` lag unter dem **Minimum** der gemessenen Verteilung (min 0.119, p25
+0.210, median 0.245, p75 0.274, max 0.386) und ließ 353 von 353 Einträgen
+durch. Das war das in 3.1 beschriebene wirkungslose Gate, nur schärfer belegt:
+nicht „fast alles", sondern alles. Ursache ist ein Domänen-Bruch — ein
+Begriffs-Embedding fasst Label plus zwei Sätze, ein Eintrag lange Q&A-Prosa;
+zwischen beiden ist die Kosinus-Nähe strukturell niedrig, eine absolute Zahl
+trifft dort nichts Bestimmtes. Jetzt schneidet `CONCEPT_CAND_DISTINCT_Q`
+(Default **0.25**) ein Quantil der Verteilung: ein Quantil kann nicht wieder
+stillschweigend zum No-Op werden, weil es per Konstruktion einen Anteil
+wegnimmt. `CONCEPT_CAND_DISTINCT_MIN` bleibt als absoluter Notausgang, und die
+Datei trägt unter `applied` den tatsächlich angewandten Wert.
+
+Gemessene Empfindlichkeit: q0 → 15 Vorschläge, q0.25 → 8, q0.5 → 4, q0.75 → 3.
+**0.25 ist eine Entscheidung, keine Ableitung.** Sie schneidet das Viertel weg,
+das den bestehenden Begriffen am nächsten liegt, und hält die Liste lesbar; die
+Arbeit an der Qualität leistet der Label-Filter. Wer tiefer schneiden will,
+setzt eine ENV.
+
+**Ein Label muss in diesem Korpus ein Nomen sein.** Die Keyword-Extraktion
+nimmt `toLowerCase()` und wirft damit das Signal weg, das Deutsch gratis
+liefert. Der naheliegende Ausweg — eine Dokumentfrequenz-Schwelle gegen
+Füllwörter — ist gemessen und **widerlegt**: `bedeutet` hat df 13,5 %,
+`scheint` 3,8 %, `soll` 2,4 %. Keine df-Schwelle fängt die drei, ohne halb
+den Korpus mitzunehmen. Es trennt der Anteil der Vorkommen, die in Satzmitte
+großgeschrieben sind:
+
+```
+  soll 0 % · bedeutet 0 % · scheint 0 % · deine 3 % · synthese 10 % · analyse 24 %
+  selbst 32 %   ← Lücke →   prinzip 49 % · gilgamesch 58 % · triade 71 %
+  freiheit 77 % · pfad 80 % · frage 81 % · erkenntnis 84 % · vernunft 86 % · urteil 98 %
+```
+
+`CONCEPT_CAND_NOUN_SHARE` = **0.40** liegt in dieser Lücke. Eine runde 0.5 oder
+0.3 wäre dieselbe Trennung mit weniger Grund.
+
+**Kanon-Treffer sind Gravitation, nicht Müll.** Ein Cluster, dessen stärkstes
+nomenartiges Wort `freiheit` ist, handelt von Freiheit. Es als neuen Begriff
+vorzuschlagen ist falsch; weiterzusuchen, bis ein unbekanntes Wort kommt, wäre
+schlimmer — das erfände Neuheit. Es steht darum als `gravitation` im JSON und
+als eigener Block im Admin-Panel, ohne Übernehmen-Knopf: ein Hinweis, wo sich
+Material um einen bestehenden Begriff sammelt. Der Abgleich (`canonWordMap`)
+nimmt IDs, Labels, deren **Wortteile** — `echo-kammer` trägt `echo` und
+`kammer` bei — und die erhobenen dynamischen Knoten aus `concept-nodes.json`.
+Letztere, damit ein gerade erhobener Begriff nicht im nächsten Build wieder
+als „neu" erscheint.
+
+### Wo die Rechnung liegt, und warum dort
+
+`scripts/lib/concept-candidates-utils.ts` (`computeConceptCandidates`) — rein,
+ohne IO, mit Tests in `scripts/__tests__/conceptCandidates.test.ts`. Zwei
+Stellen rufen **dieselbe Funktion** auf: `build-resonanzen-index.ts`
+(schreibt die JSON) und `scripts/verify-concept-candidates.ts` (misst). Das ist
+der Punkt. Eine Messung, die den Mechanismus nachbaut, misst irgendwann etwas
+anderes als das, was läuft — und dieses Repo hat dieses Muster oft genug
+gesehen: `verify-concept-voice.mjs` lief in keinem Workflow, `minVorlaeufigkeit`
+stand in keinem Prompt, der `auto-curate`-Gate-Step brach mit Exit 0 ab,
+`artForFile` kannte eine Art nicht, Bot-PRs starteten kein CI.
+
+Der Verify-Lauf hängt seitdem advisory (`continue-on-error`) im
+`validate-corpus`-Rebuild und meldet per `::notice::` und Step-Summary, wenn
+die Schwelle wieder alles durchlässt, Vorschläge bestehende Begriffe nennen,
+Labels doppelt stehen oder keine Nomen sind. Er läuft auch lokal ohne
+Gemini-Key und zeigt dann, was der nächste Build schreiben würde — das ist der
+einzige Weg, diese Änderung ohne Schlüssel zu belegen.
+
+**Beiläufiger Befund.** Bis zu dieser Arbeit prüfte `pnpm check` nur
+`client/src`, `shared`, `server` und `scripts/metawerk` — **nicht**
+`scripts/**`. Der ganze Build-Pfad war nie typgeprüft. `tsconfig.json` deckt
+jetzt `scripts/**/*` ab; die drei Fehler, die dabei auffielen, stehen in
+CLAUDE.md beim Quality-Gate.
+
+### Was Phase 0 **nicht** tut
+
+Die Liste ist lesbar, nicht beurteilt. Ob `pfad` (36 Einträge, 10 % des
+kuratierten Korpus) ein Begriff oder eine häufige Formulierung der
+`analyse/path`-Prompts ist, sagt kein Maß in diesem Abschnitt — das ist die
+Frage, die Abschnitt B (Richtungszahl statt Clustergröße) stellt. Und niemand
+ist dadurch verpflichtet hinzusehen; es sind jetzt 8 statt 21 Zeilen, die
+liegen bleiben können.

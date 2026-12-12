@@ -19,6 +19,7 @@
     "start": "node dist/index.js",
     "preview": "vite preview --host",
     "verify:concept-voice": "node scripts/verify-concept-voice.mjs",
+    "verify:concept-candidates": "tsx scripts/verify-concept-candidates.ts",
     "check": "tsc --noEmit",
     "check:graph": "tsx scripts/check-concept-graph.ts",
     "test": "vitest run",

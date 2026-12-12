@@ -60,6 +60,19 @@ Zusammen mit `pnpm check` (= `tsc --noEmit`) bilden die Tests das Quality-Gate:
 `.github/workflows/ci.yml` führt bei **jedem** Pull Request beide aus, und ein
 roter `pnpm check` blockiert damit jeden PR im Repo.
 
+Seit 12.12.2026 deckt `pnpm check` auch **`scripts/**`** ab. Davor stand in
+`tsconfig.json` nur `scripts/metawerk/**/*`: die Build- und CLI-Skripte — also
+`build-resonanzen-index.ts`, `build-werk-chunks.ts`, `build-search-index.ts`,
+alle `scripts/lib/*` — wurden **nie** typgeprüft, und ein grünes `pnpm check`
+sagte über sie nichts. Beim Umstellen fielen genau drei Fehler an: `API_BASE`
+und `APPLY` kollidierten zwischen `auto-curate.ts` und `dedup-corpus.ts` (beide
+Dateien hatten kein einziges `import`/`export`, TypeScript behandelte sie als
+globale Skripte — ein `export {}` am Ende macht sie zu Modulen, ohne
+Laufzeit-Effekt), und `MAX_CHUNK_CHARS` in `build-werk-chunks.ts` war toter
+Code: die im Kommentar beschriebene Solo-Chunk-Regel für Sätze über 600 Zeichen
+war nie implementiert. Der Kommentar sagt das jetzt; die Regel nachzubauen
+würde jede Chunk-ID ändern und ein Re-Embedding des Werks erzwingen.
+
 ---
 
 ## Architektur in einer Folie
@@ -103,7 +116,7 @@ Browser (Netlify)                  Render-Server (Express)
 | `GEMINI_EMBED_MODEL` | optional ENV-Overwrite | nein | Default `gemini-embedding-001`. Falls Google das Modell deprecaten: hier umschalten ohne Code-Change. |
 | `AUTO_CURATE_*` | optional Render Env | nein | Schwellen für `/api/admin/auto-curate`: `AI_MIN` (4), `CORPUS_MIN` (0.55), `AI_REJECT` (2), `CORPUS_REJECT` (0.30), `WERK_MIN` (0.55), `CONCEPT_MIN` (0.65 — seit 2026-06-22 von 0.68 gesenkt: bei 0.68 saßen 29 sonst freigabefähige Einträge in der Totzone [0.62,0.68), cn-Median im Pool ist 0.703), `CONCEPT_REJECT` (0.62). Niedriger = aggressivere Auto-Freigabe. Default konservativ. `CONCEPT_*` = dritter (Begriffs-)Anker des triangulierten Schutzwalls. |
 | `CONCEPT_NEW_*` | optional Render Env | nein | Schutzwall für **neue Begriffe** (`/api/admin/propose-concept`, Phase 5c): `DISTINCT_MIN` (0.10 — min. Distinktheit `1−maxCosine` zu bestehenden Begriffen, kein Beinah-Duplikat), `EVIDENCE_SIM` (0.70 — Cosine-Schwelle, ab der eine kuratierte Resonanz den Begriff „trägt"), `EVIDENCE_MIN` (1 — min. Anzahl tragender kuratierter Erkenntnisse). Höher = strenger. |
-| `CONCEPT_CAND_*` | optional (Build/CI Env) | nein | Schwellen der **Auto-Begriffs-Kandidaten** (`build-resonanzen-index.ts:writeConceptCandidates` → `resonanzen-concept-candidates.json`): `DISTINCT_MIN` (0.10), `EVIDENCE_MIN` (3 — min. Clustergröße), `CLUSTER_SIM` (0.78 — Greedy-Cosine-Schwelle), `MAX_FRACTION` (0.20 — Cluster, die einen größeren Bruchteil des kuratierten Korpus spannen, werden als Prompt-Template-Moden verworfen). Advisory-Artefakt, nur Vorbefüllung fürs Propose-Formular. |
+| `CONCEPT_CAND_*` | optional (Build/CI Env) | nein | Schwellen der **Auto-Begriffs-Kandidaten** (`scripts/lib/concept-candidates-utils.ts:computeConceptCandidates`, geschrieben von `build-resonanzen-index.ts:writeConceptCandidates` → `resonanzen-concept-candidates.json`): `DISTINCT_Q` (**0.25** — Quantil der gemessenen Distinktheits-Verteilung, das schneidet; seit 12.12.2026 **statt** einer absoluten Schwelle, siehe Fallstrick #19), `DISTINCT_MIN` (ungesetzt; gesetzt = absoluter Notausgang, übergeht `DISTINCT_Q`), `EVIDENCE_MIN` (3 — min. Clustergröße), `CLUSTER_SIM` (0.78 — Greedy-Cosine-Schwelle), `MAX_FRACTION` (0.20 — Cluster, die einen größeren Bruchteil des kuratierten Korpus spannen, werden als Prompt-Template-Moden verworfen), `NOUN_SHARE` (0.40 — Mindest-Nomen-Anteil des Labels in diesem Korpus; gemessene Lücke 32 % → 49 %). Advisory-Artefakt, nur Vorbefüllung fürs Propose-Formular. |
 | `QUESTIONS_ANSWER_SIM` | optional (Build/CI Env) | nein | Cosine-Schwelle (Default 0.72), ab der ein *späterer* Eintrag als „Antwort" auf die Schlussfrage eines früheren gilt (`build-resonanzen-index.ts:writeQuestions` → `resonanzen-questions.json`, Fragenansicht `/fragen`, Erkenntnisse-Phase 1). Höher = strenger (weniger „beantwortet"). |
 | `ERKENNTNIS_CAND_DISTINCT_MIN` | optional (Build/CI Env) | nein | Distinktheits-Schwelle (Default 0.20; `1−maxCosine` der Antwort zum kuratierten Kanon) für **Erkenntnis-Kandidaten** (`build-resonanzen-index.ts:writeErkenntnisCandidates` → `resonanzen-erkenntnis-candidates.json`, Erkenntnisse-Phase 2). Antwort-zentrisch: eine Antwort, die offene Fragen löst + distinkt ist. Admin destilliert Kernsatz + bestätigt (`/api/admin/{distill,confirm}-erkenntnis` → `resonanzen-erkenntnisse.json`). Höher = selektiver. |
 | `PRESCORE_*` / `SYNTHESIS_*` | optional Render Env | nein | **LLM-Anbieter** für Pre-Scoring bzw. Master-Synthese. `_BACKEND` = `gemini` (Default) \| `claude`. `PRESCORE_MODEL` (Default `gemini-2.5-pro`) / `SYNTHESIS_MODEL` (Default `gemini-2.5-pro`) wählt das Gemini-Modell. **Bewusst `pro` (nicht `flash`):** die Resonanzen erzeugt `gemini-2.5-flash` — ein stärkeres, anderes Modell als Richter vermeidet Selbst-Bewertungs-Bias. `GEMINI_TEXT_MODEL` setzt den globalen `callGemini`-Default. Provider-Wechsel deploy-frei via ENV (`server/lib/geminiText.ts`, `claudeClient.ts`). |
@@ -508,6 +521,50 @@ Zustand (dieselbe Lehre wie Fallstrick #14).
 Der Klick-Weg bleibt gültig: wer keinen PAT im Repo will, klickt pro Lauf
 „Approve and run". Dann sind null Checks erwartbar und kein Befund.
 
+### 19. „Begriffs-Kandidaten sind unbenutzbar: `bedeutet`, `scheint`, `deine`, bestehende Begriffe, Duplikate"
+
+Die Liste in `/admin` → „Begriffs-Kandidaten" stand am 12.12.2026 bei **21
+Vorschlägen**, von denen 6 bestehende Begriffe nannten (`freiheit`,
+`erkenntnis`, `vernunft`, `denken`, `selbst`, `echo`), 6 keine Nomen waren
+(`soll`, `bedeutet`, `scheint`, `deine`, `synthese`, `analyse`) und einer
+doppelt stand (`triade`). Drei Ursachen, alle gemessen
+(`pnpm verify:concept-candidates`), keine geraten:
+
+1. **Die Schwelle war ein No-Op.** `CONCEPT_CAND_DISTINCT_MIN=0.10` lag
+   **unter dem Minimum** der gemessenen Verteilung (0.119 · median 0.245 ·
+   max 0.386) und ließ 353 von 353 kuratierten Einträgen durch. Grund ist ein
+   Domänen-Bruch: Begriffs-Embeddings fassen Label + zwei Sätze, die Einträge
+   lange Q&A-Prosa — die Kosinus-Nähe ist strukturell niedrig, eine absolute
+   Zahl trifft hier nichts. Seitdem schneidet ein **Quantil** (`DISTINCT_Q`,
+   Default 0.25): das kann konstruktionsbedingt nicht wieder stillschweigend
+   zum No-Op werden. Empfindlichkeit: q0 → 15 Vorschläge, q0.25 → 8, q0.5 → 4,
+   q0.75 → 3. Wie tief geschnitten wird, ist eine Autoren-Entscheidung.
+2. **Das Top-Token ist oft kein Nomen.** `candidateKeywords` nimmt
+   `toLowerCase()` und wirft damit das Signal weg, das Deutsch gratis liefert.
+   Eine Dokumentfrequenz-Schwelle fängt die Fälle **nicht** (`bedeutet` df
+   13,5 %, `scheint` 3,8 %, `soll` 2,4 %) — diese naheliegende Annahme ist
+   gemessen und widerlegt. Es trennt der **Nomen-Anteil** (Anteil der
+   Vorkommen, die in Satzmitte großgeschrieben sind), mit einer Lücke in den
+   Daten: `selbst` 32 % → `prinzip` 49 %. Schwelle `NOUN_SHARE` = 0.40, in
+   dieser Lücke und nicht auf einer runden Zahl.
+3. **Ein Kanon-Label ist kein neuer Begriff, aber kein Müll.** Solche Cluster
+   stehen jetzt als `gravitation` im JSON und als eigener Block im Admin-Panel
+   (ohne Übernehmen-Knopf): Material, das sich um einen bestehenden Begriff
+   sammelt. Der Kanon-Abgleich (`canonWordMap`) nimmt IDs, Labels, deren
+   **Wortteile** (`echo-kammer` trägt `echo` und `kammer` bei) und die
+   erhobenen dynamischen Knoten — sonst schlägt ein gerade erhobener Begriff
+   im nächsten Build wieder als „neu" vor.
+
+Stand danach: **8 Vorschläge, 3 Gravitation, 0 Kollisionen, 0 Duplikate, 0
+Nicht-Nomen.** Die Rechnung liegt in
+`scripts/lib/concept-candidates-utils.ts` (`computeConceptCandidates`) und
+wird von zwei Stellen aufgerufen: dem Build und
+`scripts/verify-concept-candidates.ts`. Das ist Absicht — eine Messung, die
+den Mechanismus nachbaut, misst irgendwann etwas anderes als das, was läuft.
+Der Verify-Lauf hängt advisory im `validate-corpus`-Rebuild und meldet per
+`::notice::`, wenn die Schwelle wieder alles durchlässt, Labels kollidieren,
+doppelt stehen oder keine Nomen sind.
+
 ---
 
 ## Korpus-Datenfluss
@@ -548,9 +605,14 @@ rotiert automatisch; Live-Status auf `/admin/health` → „Embedding-Pipeline"
 (klassifiziert Billing-Block / Quota / Auth).
 
 `werkVoiceScore` braucht ≥10 Einträge mit `status: approved`/`published`.
-Stand 2026-06-22: **135 kuratiert** (117 published + 18 approved) — die Schwelle
-ist also erreicht, `werkVoiceScore` wird berechnet und die Auto-Kuratierung kann
-ihn als zusätzlichen Anker nutzen.
+Stand 2026-12-11 (`resonanzen-index.json`): **353 kuratiert** (304 published +
+49 approved) von 657 Einträgen, dazu 276 `raw` und 28 `rejected` — die Schwelle
+ist weit überschritten, `werkVoiceScore` wird berechnet und die Auto-Kuratierung
+kann ihn als zusätzlichen Anker nutzen. (Hier stand bis 12.12.2026 „135
+kuratiert, Stand 2026-06-22"; wie bei der Test-Anzahl weiter oben veraltet so
+eine Zahl schneller, als das Dokument gepflegt wird. Sie steht hier, weil die
+Reifegrad-Aussage ohne sie nichts bedeutet — die aktuelle sagt
+`jq '[.entries[].status] | group_by(.) | map({(.[0]): length})' client/public/resonanzen-index.json`.)
 
 **Chapter-Resonanzen-Policy (bewusst):** Einträge mit `endpoint: "chapter"`
 (Kapitel-Q&A aus `/api/ask` im WerkPage) werden **ohne `nodeIds`** geloggt —
@@ -718,6 +780,16 @@ JSON-Schichten lagern sich an:
   einen schwächeren, nur morphologischen Beleg und ist im Code so markiert.
   `promoteEdge` dedupliziert seitdem auch gegen den statischen Kanon
   (`graphContext.canonicalEdgeKeys`), damit keine Kante doppelt erhoben wird.
+- `scripts/lib/concept-candidates-utils.ts` — die Rechnung hinter den
+  Begriffs-Kandidaten (`computeConceptCandidates`, `wordStats`, `canonWordMap`,
+  `pickLabel`, `dedupeByLabel`, `thresholdsFromEnv`). Rein, ohne IO. Build und
+  Verify-Script rufen dieselbe Funktion auf. Tests:
+  `scripts/__tests__/conceptCandidates.test.ts`.
+- `scripts/verify-concept-candidates.ts` — Kalibrierung der Begriffs-Kandidaten
+  (`pnpm verify:concept-candidates`): Verteilung der Distinktheit, Vorschläge
+  vs. Gravitation vs. ohne Label, Nomen-Anteil der Labels, und was sich
+  gegenüber der committeten Datei ändern würde. Rein messend; läuft advisory im
+  `validate-corpus`-Rebuild. Siehe Fallstrick #19.
 - `scripts/verify-concept-voice.mjs` — Kalibrierung des Begriffs-Ankers
   (`pnpm verify:concept-voice`): Verteilung von `conceptVoiceScore` + die
   divergenten Fälle (begriffs-nah/prosa-fern). Rein messend. Läuft im
@@ -892,7 +964,7 @@ am Billing (Fallstrick #4).
 
 **Korpus-abhängige Reife:** Wachstums-Features skalieren mit dem **kuratierten**
 Korpus (Landkarte-Gravitation, conceptVoiceScore-Evidenz, 5c-Begriffs-Evidenz).
-Stand 2026-06-22: **135 kuratiert** (117 published + 18 approved) von ~240 — die
+Stand 2026-12-11: **353 kuratiert** (304 published + 49 approved) von 657 — die
 ≥10-Schwelle für `werkVoiceScore` ist erreicht. Weiterer organischer Hebel bleibt
 **Kuratierung** (`/admin` → Auto-Kuratierung/Bulk).
 
