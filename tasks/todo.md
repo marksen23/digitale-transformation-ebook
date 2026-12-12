@@ -80,23 +80,37 @@ Drei Befunde, alle an diesen Zahlen ablesbar:
 
 ### Phase 0 — die Kandidatenliste brauchbar machen (dieses Repo, belegbar)
 
-- [ ] `scripts/verify-concept-candidates.mjs`: Verteilung von `1−maxCosine`
-      über die kuratierten Einträge (Quantile), Kollisions- und
-      Funktionswort-Anteil der aktuellen Liste. Rein messend, wie
-      `verify-concept-voice.mjs`; läuft im `validate-corpus`-Rebuild advisory.
-- [ ] `DISTINCT_MIN` auf ein begründetes Quantil umstellen (Wert aus der
-      Messung, nicht geraten) — oder, wenn die Messung zeigt, dass der
-      Vorfilter nichts beitragen kann, ihn **ersatzlos streichen** und nur die
-      Centroid-Distinktheit behalten. Welches von beiden, entscheidet die Zahl.
-- [ ] Labels gegen den Kanon prüfen (Begriffs-IDs, Labels, Wortteile, **plus**
-      dynamische Knoten) → `belongsTo` statt Vorschlag.
-- [ ] Datengetriebene Stoppwort-Schwelle (Dokumentfrequenz) gegen `deine`,
-      `bedeutet`, `scheint`.
-- [ ] Kandidaten nach Label deduplizieren (`triade` zweimal).
-- [ ] Tests in `scripts/__tests__/` auf der reinen Logik (Kollision, Stoppwort,
-      Dedupe, Quantil) — Rechnung nach `scripts/lib/`, damit sie ohne IO läuft.
-- [ ] `ConceptCandidatesPanel.tsx`: `belongsTo`-Fälle getrennt zeigen, nicht
-      als neue Begriffe.
+- [x] `scripts/verify-concept-candidates.**ts**` (nicht `.mjs`): Verteilung von
+      `1−maxCosine` über die kuratierten Einträge, Vorschläge vs. Gravitation
+      vs. ohne Label, Nomen-Anteil. Rein messend; läuft advisory im
+      `validate-corpus`-Rebuild. **TypeScript statt `.mjs`, damit es
+      `computeConceptCandidates` importieren kann** — eine Messung, die den
+      Mechanismus nachbaut, driftet von ihm weg.
+- [x] Quantil (`CONCEPT_CAND_DISTINCT_Q`, Default 0.25) statt absoluter
+      Schwelle. Die Zahl hat entschieden: 0.10 lag **unter dem Minimum** der
+      Verteilung (0.119) und ließ 353/353 durch. `DISTINCT_MIN` bleibt als
+      Notausgang, `applied` trägt den tatsächlichen Wert.
+- [x] Labels gegen den Kanon (IDs, Labels, Wortteile, dynamische Knoten) →
+      `belongsTo`, eigene `gravitation`-Liste. Ein Test fand dabei, dass
+      `canonWordMap` Wortteile übersah (`echo-kammer` trug `echo`/`kammer`
+      nicht bei) — in der Funktion behoben, nicht im Test.
+- [x] **Verworfen, weil gemessen widerlegt** — und durch das Nomen-Signal
+      ersetzt. Die Dokumentfrequenz fängt genau diese drei **nicht**:
+      `bedeutet` 13,5 %, `scheint` 3,8 %, `deine` 3,1 %. Es trennt der Anteil
+      der Vorkommen, die in Satzmitte großgeschrieben sind, mit einer Lücke in
+      den Daten (`selbst` 32 % → `prinzip` 49 %): `CONCEPT_CAND_NOUN_SHARE`
+      = 0.40. Die df steht weiter pro Label im JSON, als Hinweis, nicht als
+      Filter.
+- [x] `dedupeByLabel`: es bleibt das distinkteste Cluster, die Zahl der
+      gleichnamigen steht als `siblingClusters` statt verschwiegen.
+- [x] `scripts/__tests__/conceptCandidates.test.ts`, 25 Tests. Die ganze
+      Rechnung liegt in `scripts/lib/concept-candidates-utils.ts`
+      (`computeConceptCandidates`) — `writeConceptCandidates` im Build ist
+      jetzt nur noch IO.
+- [x] `ConceptCandidatesPanel.tsx`: eigener Block „Gravitation zu bestehenden
+      Begriffen", ohne Übernehmen-Knopf; Nomen-Anteil und gleichnamige Cluster
+      in der Kopfzeile. Ältere JSONs ohne `gravitation` zeigen einfach nur die
+      Vorschläge.
 
 ### Phase 0b — zwei kleine, belegte Schulden (billig, unabhängig)
 
@@ -105,9 +119,9 @@ Drei Befunde, alle an diesen Zahlen ablesbar:
       obwohl „höchstens 8" im Prompt steht — dasselbe Muster wie
       `minVorlaeufigkeit` (Fallstrick #16). Mit Test, dass beide Zahlen aus
       `LIMITS` stammen.
-- [ ] CLAUDE.md-Zahlen entstauben: „135 kuratiert (Stand 2026-06-22)" — es sind
-      **353**. Das Dokument hält seine eigene Lehre nicht (vgl. den Absatz über
-      die Test-Anzahl). Zahl nennen oder weglassen, nicht veralten lassen.
+- [x] CLAUDE.md-Zahlen entstaubt: an beiden Stellen **353 kuratiert** (304
+      published + 49 approved) von 657, Stand 2026-12-11, mit dem `jq`-Einzeiler
+      daneben, der die aktuelle Zahl sagt.
 
 ### Phase A — Gravitation akkumulieren
 
@@ -149,4 +163,50 @@ Drei Befunde, alle an diesen Zahlen ablesbar:
 
 ## Review
 
-(wird nach der Umsetzung gefüllt)
+### Phase 0 — umgesetzt, PR #176 (gemerget 12.12.2026)
+
+Gemessen mit `pnpm verify:concept-candidates` über 353 kuratierte Einträge und
+50 Begriffe:
+
+| | vorher | nachher |
+|---|---|---|
+| Vorschläge | 21 | **8** |
+| davon Kanon-Begriffe | 6 | 0 |
+| davon keine Nomen | 6 | 0 |
+| Duplikate | 1 | 0 |
+| Gravitation (eigene Liste) | — | 3 |
+
+Die acht: `urteil` (3 Einträge, dist 0.298), `gilgamesch` (7, 0.286), `sache`
+(4, 0.281), `frage` (3, 0.265), `rückbindung` (5, 0.240), `prinzip` (13,
+0.220), `pfad` (36, 0.212), `erschrecken` (3, 0.211). Die Grenze oben sagte
+„von 21 bleiben vielleicht fünf" — es sind acht, und das ist das Ergebnis,
+nicht das Ziel.
+
+`pnpm check` grün, `pnpm test` 92 Files / 699 Tests grün. Dokumentiert in
+CLAUDE.md (Fallstrick #19, ENV-Zeile, Quality-Gate) und
+`docs/begriffs-reifung.md` Abschnitt 7.
+
+### Was dabei auffiel und nicht geplant war
+
+**`pnpm check` prüfte `scripts/**` nie.** `tsconfig.json` listete nur
+`scripts/metawerk/**/*` — der ganze Build-Pfad war nicht typgeprüft, und ein
+grünes `pnpm check` sagte über ihn nichts. Das traf auch meine eigene Arbeit an
+diesem Branch: die ersten grünen Checks über die neuen Dateien waren wertlos.
+Config deckt jetzt `scripts/**/*` ab, drei Fehler fielen an:
+
+- `API_BASE`/`APPLY` kollidierten zwischen `auto-curate.ts` und
+  `dedup-corpus.ts` — beide ohne ein einziges `import`/`export`, also globale
+  Skripte. `export {}` am Ende, kein Laufzeit-Effekt.
+- `MAX_CHUNK_CHARS` in `build-werk-chunks.ts` war toter Code: die im Kommentar
+  beschriebene Solo-Chunk-Regel für Sätze über 600 Zeichen ist **nie
+  implementiert** worden. Der Kommentar sagt das jetzt. Die Regel nachzubauen
+  würde jede Chunk-ID ändern und ein Re-Embedding des Werks erzwingen — eigene
+  Entscheidung, nicht hier.
+
+### Offen aus Phase 0
+
+- `client/public/resonanzen-concept-candidates.json` ist bis zum nächsten
+  `validate-corpus`-Rebuild die alte Datei (21 Vorschläge, kein
+  `gravitation`-Feld). Lokal nicht neu baubar: der Index-Build braucht die
+  GitHub-Tree-API und einen Gemini-Key. Der Client liest sie fail-soft.
+- Phase 0b, erster Punkt (Anker-Obergrenze in beiden Dienst-Prompts) steht noch.
