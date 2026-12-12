@@ -379,3 +379,121 @@ kuratierten Korpus) ein Begriff oder eine häufige Formulierung der
 Frage, die Abschnitt B (Richtungszahl statt Clustergröße) stellt. Und niemand
 ist dadurch verpflichtet hinzusehen; es sind jetzt 8 statt 21 Zeilen, die
 liegen bleiben können.
+
+---
+
+## 8. Umsetzung Phase A (12.12.2026): der Verlauf, ohne den nichts reifen kann
+
+Der Plan sagte: „was heute `LandkartePage.tsx:150` pro Render neu rechnet und
+vergisst, wird ein Verlauf." Beim Nachsehen war das **halb richtig** — und die
+andere Hälfte ist der eigentliche Befund:
+
+Der Build rechnet dieselben zwei Größen längst. `writeNodeDensity` schreibt die
+Gravitation pro Begriff nach `resonanzen-node-density.json`, und
+`writeLinkPredictions` die Kookkurrenz der Paare nach
+`resonanzen-link-predictions.json`. Beide **überschreiben** dabei den vorigen
+Stand. Nach dem Guardian-Commit liegt der alte Wert nur noch in der
+Git-Historie, also nicht als Reihe, die ein Maß lesen kann.
+
+Es fehlte also nicht die Rechnung, sondern das Gedächtnis. Aus einer
+Momentaufnahme ist nicht zu unterscheiden, ob eine werdende Verbindung seit
+Wochen trägt oder gestern einmal aufblitzte — und genau das ist die Frage, die
+Phase B (`persistence`) stellen will.
+
+### Was jetzt da ist
+
+`client/public/concept-gravitation.json`: eine Reihe von Tagespunkten. Jeder
+Punkt hält, wie viele kuratierte Erkenntnisse jeden Begriff berühren und
+welche Begriffspaare gemeinsam berührt werden, ohne schon eine Kante zu sein.
+
+Der erste gemessene Stand (12.12.2026, `pnpm verify:concept-gravitation`,
+353 kuratierte von 657 Einträgen):
+
+| | |
+|---|---|
+| Begriffe im Netz | 52 eindeutig (50 Knoten, 3 Prinzip-Gruppen, 0 erhoben; eine Gruppe heißt wie ein Knoten) |
+| davon berührt | 50 — zwei Begriffe hat der kuratierte Korpus nie berührt |
+| Verbindungen | 134 kanonisch, 7 erhoben |
+| werdende Verbindungen | 48 (ab 2 gemeinsamen Erkenntnissen) |
+| stärkste Begriffe | `lm-verwandlung` 39 · `erkenntnis` 37 · `resonanzvernunft` 31 · `resonanz` 19 |
+| stärkste werdende | `erkenntnis—sprache` 8 · `entfremdung—resonanzimperativ` 6 · `erkenntnis—raum` 6 |
+
+### Vier Entscheidungen, die begründet gehören
+
+**1. Basis ist der kuratierte Korpus, nicht alle Einträge.** Reifung mündet in
+eine Erhebung in den Kanon, und dafür gilt dieselbe Regel wie für den
+RAG-Rückkanal: nur Geprüftes wirkt zurück. Die Zahlen in
+`resonanzen-node-density.json` (alle Einträge) sind deshalb bewusst andere und
+bleiben, wie sie sind — die Heatmap der blinden Flecken fragt etwas anderes als
+die Reifung.
+
+**2. Ein Punkt pro Kalendertag, der heutige darf sich präzisieren.** Der
+Rebuild läuft mehrmals täglich; ein Punkt pro Lauf wäre Rauschen und
+Dateiwachstum ohne Erkenntnis. Jeder ältere Punkt ist eingefroren, und
+`appendSnapshot` weigert sich, einen Snapshot einzufügen, der älter ist als der
+jüngste Punkt (Uhr-Versatz, Lauf auf altem Checkout) — ein Test hält, dass
+ältere Punkte Zeichen für Zeichen stehen bleiben.
+
+**3. Bei Unlesbarkeit wird nicht geschrieben.** Diese Datei ist die einzige im
+Korpus, die **kein Rebuild zurückholt**. Ist sie kaputt, gibt es eine
+`::warning::` und der Build lässt sie in Ruhe, statt sie „zu reparieren", indem
+er sie neu anlegt. Dasselbe bei null kuratierten Einträgen: ein Nullpunkt wäre
+nicht die Messung „nichts kuratiert", sondern die Spur eines Laufs, dem der
+Index fehlte — im Verlauf sehen beide gleich aus.
+
+**4. Ein Punkt pro Zeile im JSON.** Ein neuer Tag ist damit genau eine
+hinzugefügte Zeile im Diff. Durchformatiert wären es hundert, und der Verlauf
+würde in den Guardian-Commits untergehen.
+
+Ein Punkt wiegt beim heutigen Stand (52 Begriffe, 48 werdende Verbindungen)
+etwa **1,9 KB**; ein Jahr täglicher Punkte also rund 700 KB. Das ist der Preis
+und er ist genannt — wenn er einmal drückt, ist die Antwort nicht „kürzen",
+sondern ältere Punkte zu verdichten (wöchentlich statt täglich), und das wäre
+eine eigene Entscheidung mit eigener Begründung.
+
+### Die Stelle, die es erfahren musste
+
+Der Commit-Step von `validate-corpus.yml` addet eine **explizite Liste** von
+Dateien plus einen Glob auf `client/public/resonanzen-*.json`. Der Verlauf
+heißt nicht `resonanzen-*`, fällt also durch den Glob — er stand in der Liste
+zu ergänzen, sonst hätte jeder Lauf ihn neu gebaut und der Commit ihn
+vergessen. Ein Verlauf, der bei jedem Lauf von vorn beginnt, ist keiner.
+
+Das ist zum sechsten Mal dasselbe Muster (vgl. CLAUDE.md #14, #16, #18, #19),
+deshalb hält es hier ein Test: `scripts/__tests__/conceptGravitation.test.ts`
+prüft, dass der Build genau diesen Pfad schreibt, der Workflow genau diesen
+Pfad addet und den Mess-Lauf aufruft — und hält als dritte Zeile fest, *warum*
+der Glob ihn nicht fängt.
+
+### Wo die Rechnung liegt
+
+`scripts/lib/concept-gravitation-utils.ts`: `computeGravitationSnapshot`,
+`appendSnapshot`, `parseHistory`, `serializeHistory` — rein, ohne IO. Dazu
+`advanceGravitation`, das entscheidet, **ob** geschrieben wird, und
+`loadGravitationContext`, der einzige Teil mit Dateizugriff (die beiden
+gewachsenen JSON-Schichten; die statischen Begriffe und Kanten kommen als
+Argument herein, damit auch er prüfbar bleibt).
+
+Die Entscheidung liegt absichtlich dort und nicht im Build: es sind die
+Schutzregeln für die eine Datei, die niemand zurückbauen kann — die gehören
+geprüft, nicht gehofft. `writeConceptGravitation` im Build macht nur noch IO
+(lesen, schreiben, loggen), wie `writeConceptCandidates` seit Phase 0. 37 Tests
+in `scripts/__tests__/conceptGravitation.test.ts`, davon neun allein auf die
+Regeln: unlesbar → nicht überschreiben, null kuratiert → kein Nullpunkt,
+gleicher Tag gleiche Zahlen → kein Schreiben, älterer Lauf → abgelehnt,
+geändertes `minCo` → sichtbar, und jeder Fall mit einer Log-Zeile, damit es
+keinen stillen Zustand gibt.
+
+Build und `pnpm verify:concept-gravitation` rufen **dieselben** Funktionen auf,
+aus dem Grund, der in Abschnitt 7 steht.
+
+### Was Phase A **nicht** tut
+
+Sie misst keine Reife. `degree`, `spread`, `persistence`, `distinctness`,
+`evidence` sind Phase B, und sie brauchen eine Reihe: mit einem Punkt ist jede
+`persistence` 1,0 und sagt nichts. Der Mess-Lauf sagt das von sich aus per
+`::notice::`, solange weniger als drei Punkte da sind — damit niemand ein Maß
+liest, das noch keine Grundlage hat.
+
+Und sie zeigt nichts an. Die Landkarte rechnet weiter pro Render; eine Ansicht
+des Verlaufs ist eine eigene Entscheidung, keine Folge dieser Datei.

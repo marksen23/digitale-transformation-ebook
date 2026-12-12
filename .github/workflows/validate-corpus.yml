@@ -328,6 +328,16 @@ jobs:
         continue-on-error: true
         run: pnpm verify:concept-candidates
 
+      # Gravitations-Verlauf messen (Phase A). Rein lesend — den Punkt selbst
+      # hat der Build oben schon fortgeschrieben; dieser Step sagt, was drin
+      # steht und wann die Reihe lang genug ist, um Phase B (Reifegrade) zu
+      # tragen. Ruft dieselben Funktionen auf wie der Build, nicht eine
+      # Nachbildung davon (Fallstrick #19). Advisory.
+      - name: Gravitations-Verlauf messen (concept-gravitation)
+        if: success()
+        continue-on-error: true
+        run: pnpm verify:concept-gravitation
+
       # M4: Wenn ein Embedding-Build-Step fehlschlug, eine prominente
       # ::error::-Annotation mit der wahrscheinlichen Ursache + Remedy
       # ausgeben. Macht den Billing-Block in der CI-UI sofort lesbar, statt
@@ -453,6 +463,7 @@ jobs:
                 client/public/resonanzen-chapter-hashes.json \
                 client/public/resonanzen-node-density.json \
                 client/public/resonanzen-link-predictions.json \
+                client/public/concept-gravitation.json \
                 client/public/resonanzen-anchor-clusters.json \
                 client/public/resonanzen-corpus-map.json \
                 client/public/werk-chunks.json \

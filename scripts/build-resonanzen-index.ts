@@ -23,11 +23,14 @@ import {
   applyAnswerOverrides, loadAnswerOverrides, collectQuestions, foldMasterQuestions,
   isSelfAnswer, normalizeQuestion, isFollowUpQuestion, summarizeQuestions,
 } from "./lib/questionAnswers.js";
-import { NODES, PRINZIP_GROUPS } from "../client/src/data/conceptGraph.js";
+import { NODES, EDGES, LEITMOTIV_EDGES, PRINZIP_GROUPS } from "../client/src/data/conceptGraph.js";
 import {
   canonWordMap, computeConceptCandidates, thresholdsFromEnv,
   type CandidateEntry,
 } from "./lib/concept-candidates-utils.js";
+import {
+  advanceGravitation, computeGravitationSnapshot, loadGravitationContext,
+} from "./lib/concept-gravitation-utils.js";
 import { applyPrinzipGroupDensity, canonicalDensityStats } from "../shared/prinzipDensity.js";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -43,6 +46,12 @@ const LINK_PREDICTIONS_OUTPUT = path.join(ROOT, "client/public/resonanzen-link-p
 const CONCEPT_CANDIDATES_OUTPUT = path.join(ROOT, "client/public/resonanzen-concept-candidates.json");
 // Erhobene (dynamische) Begriffe — zählen beim Label-Abgleich zum Kanon.
 const CONCEPT_NODES_FILE = path.join(ROOT, "client/public/concept-nodes.json");
+// Erhobene Kanten — zaehlen als bestehende Verbindung, also nicht als werdende.
+const CONCEPT_EDGES_FILE = path.join(ROOT, "client/public/concept-edges.json");
+// Der fortgeschriebene Gravitations-Verlauf (Phase A). Die EINZIGE Datei hier,
+// die kein Rebuild zurueckholt — deshalb wird sie nie neu geschrieben, nur
+// ergaenzt, und bei Unlesbarkeit gar nicht angefasst.
+const GRAVITATION_OUTPUT = path.join(ROOT, "client/public/concept-gravitation.json");
 const ANCHOR_CLUSTERS_OUTPUT = path.join(ROOT, "client/public/resonanzen-anchor-clusters.json");
 const CORPUS_MAP_OUTPUT = path.join(ROOT, "client/public/resonanzen-corpus-map.json");
 const QUESTIONS_OUTPUT = path.join(ROOT, "client/public/resonanzen-questions.json");
@@ -416,6 +425,7 @@ async function main() {
   writeLinkPredictions(entries);
   // Begriffs-Kandidaten brauchen die Vektoren (mit Gemini-Path: `embeddings`,
   // sonst der von-Platte-geladene `mapEmbeddings`-Fallback wie die corpus-map).
+  writeConceptGravitation(entries);
   writeConceptCandidates(entries, embeddings ?? mapEmbeddings);
   const questionChains = await writeQuestions(entries, embeddings ?? mapEmbeddings);
   writeErkenntnisCandidates(entries, embeddings ?? mapEmbeddings, questionChains);
@@ -600,6 +610,72 @@ function writeLinkPredictions(entries: ResonanzEntry[]): void {
     `(MIN_COOC=${MIN_COOCCURRENCE}, max=${out.stats.maxCooccurrence}, ` +
     `existingEdges=${existingEdges.size}, totalPairs=${co.size})`
   );
+}
+
+/** Gravitations-Verlauf (Phase A) → client/public/concept-gravitation.json.
+ *
+ *  Die beiden Größen gab es längst — aber nur als Momentaufnahme:
+ *  `writeNodeDensity` und `writeLinkPredictions` oben schreiben sie und
+ *  ÜBERSCHREIBEN damit jeden Rebuild den vorigen Stand; die Landkarte rechnet
+ *  sie pro Render neu und vergisst sie mit dem Render. Aus einer
+ *  Momentaufnahme ist nicht zu unterscheiden, ob eine werdende Verbindung seit
+ *  Wochen trägt oder gestern einmal aufblitzte — also kann nichts reifen.
+ *
+ *  Diese Datei ist deshalb die einzige hier, die NICHT neu berechnet wird:
+ *  sie wird fortgeschrieben. Drei Folgen, alle absichtlich:
+ *
+ *  - Ist die Datei unlesbar, wird NICHT geschrieben (sonst wäre der Verlauf
+ *    weg, und kein Rebuild holt ihn zurück). Es gibt eine ::warning::.
+ *  - Sind null kuratierte Einträge da, obwohl der Verlauf schon Punkte hat,
+ *    wird NICHT geschrieben — das wäre ein falscher Nullpunkt, kein Befund.
+ *  - Basis ist der KURATIERTE Korpus, nicht alle Einträge. Reifung mündet in
+ *    eine Erhebung in den Kanon, und dafür gilt dieselbe Regel wie für den
+ *    RAG-Rückkanal: nur Geprüftes wirkt zurück. Die Zahlen in
+ *    resonanzen-node-density.json sind daher bewusst andere.
+ *
+ *  Rechnung UND Entscheidung stehen in scripts/lib/concept-gravitation-utils.ts
+ *  (computeGravitationSnapshot, advanceGravitation) — hier bleibt nur das IO.
+ *  Die drei Regeln oben sind dort geprüft, nicht hier gehofft. */
+function writeConceptGravitation(entries: ResonanzEntry[]): void {
+  const minCo = parseInt(process.env.GRAVITATION_MIN_CO ?? "2", 10);
+  const read = (f: string) => (fs.existsSync(f) ? fs.readFileSync(f, "utf-8") : null);
+
+  // Was das Netz schon führt — dieselbe Funktion, die
+  // `pnpm verify:concept-gravitation` benutzt.
+  const ctx = loadGravitationContext({
+    nodes: NODES,
+    prinzipGroups: PRINZIP_GROUPS,
+    edges: [...EDGES, ...LEITMOTIV_EDGES],
+    dynamicNodesFile: CONCEPT_NODES_FILE,
+    promotedEdgesFile: CONCEPT_EDGES_FILE,
+    readFile: read,
+  });
+  if (ctx.knownNodeIds.size === 0) {
+    console.warn("[build-resonanzen-index] gravitation: keine Begriffs-IDs gefunden — nicht geschrieben");
+    return;
+  }
+
+  const res = advanceGravitation({
+    existing: read(GRAVITATION_OUTPUT),
+    snapshot: computeGravitationSnapshot({
+      entries: entries.map(e => ({ status: e.status, nodeIds: e.nodeIds })),
+      knownNodeIds: ctx.knownNodeIds,
+      canonicalPairs: ctx.canonicalPairs,
+      promotedPairs: ctx.promotedPairs,
+      date: new Date().toISOString().slice(0, 10),
+      commit: (process.env.GITHUB_SHA ?? "").slice(0, 8) || undefined,
+      minCo,
+    }),
+    minCo,
+    generatedAt: new Date().toISOString(),
+  });
+
+  if (res.text) fs.writeFileSync(GRAVITATION_OUTPUT, res.text);
+  if (res.warning) {
+    console.warn(`[build-resonanzen-index] gravitation: ${res.warning}`);
+    if (process.env.GITHUB_ACTIONS) console.log(`::warning::Gravitations-Verlauf: ${res.warning}`);
+  }
+  console.log(`[build-resonanzen-index] gravitation: ${res.log}`);
 }
 
 /** Wort → Begriffs-ID für alles, was das Netz schon führt: statische Begriffe,
