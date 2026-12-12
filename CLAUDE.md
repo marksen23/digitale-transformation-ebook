@@ -514,8 +514,12 @@ vom 2026-09-02 (#390dd36c) landeten nur im Skript, die JSON wurde nie neu erzeug
 nächste Band, persönliche Passagen sind da, die committete JSON ist aktuell und deckt sich mit dem
 Reader-Parser `client/src/lib/parseEbook.ts`. Neue Abschnitte im Werktext müssen in **beiden** Parsern
 (`parseEbook.ts`, `ebook-structure.ts`) und in `server/routes/pdf.ts` ergänzt werden.
-Nach einer Änderung der JSON: `validate-corpus` (workflow_dispatch) neu laufen lassen, damit
-`werk-chunks.json` mit Embeddings nachgezogen wird (lokal ohne Gemini-Key nicht möglich).
+Nach einer Änderung der JSON zieht `validate-corpus` `werk-chunks.json` mit Embeddings selbst nach
+(lokal ohne Gemini-Key nicht möglich). **Hier stand bis 12.12.2026, man müsse den Workflow von Hand
+per `workflow_dispatch` nachstarten.** Das war richtig beschrieben und falsch verursacht: die
+`paths`-Liste des Workflows kannte `client/public/ebook_structured.json` nicht, und auch
+`scripts/lib/ebook-structure.ts` nicht — PR #151 änderte genau die und löste **null** Läufe aus.
+Beide Pfade sind jetzt im Trigger; die Handarbeit entfällt. Siehe Fallstrick #20.
 
 ### 18. „Metawerk-Draft-PR zeigt null Checks und `unstable` — sieht aus wie „wartet auf Review""
 
@@ -581,6 +585,49 @@ den Mechanismus nachbaut, misst irgendwann etwas anderes als das, was läuft.
 Der Verify-Lauf hängt advisory im `validate-corpus`-Rebuild und meldet per
 `::notice::`, wenn die Schwelle wieder alles durchlässt, Labels kollidieren,
 doppelt stehen oder keine Nomen sind.
+
+---
+
+### 20. „Ich habe Build-Logik geändert, aber kein Rebuild lief"
+
+Der Trigger von `validate-corpus.yml` war eine **Namensliste** einzelner
+Dateien und hinkte dem Workflow zweieinhalb Monate nach. Gemessen am
+12.12.2026: von den **12 Skripten, die der Rebuild ausführt**, standen 7 drin —
+es fehlten `build-werk-chunks`, `build-corpus-timeline`, `build-werk-pdf`,
+`verify-concept-candidates`, `verify-concept-gravitation`. Von den **9
+geteilten Modulen**, die die Build-Kette importiert, stand genau eines drin
+(`scripts/lib/concept-graph-utils.ts`).
+
+**Was das kostete**, per API geprüft, nicht vermutet: vier Commits änderten
+geteilte Build-Logik und lösten **null** `validate-corpus`-Läufe aus —
+`39d56bde` (PR #151, `ebook-structure.ts`), `bd6388c0`, `73e7c401`, `40a0fd72`.
+Der erste ist der Grund, warum in Fallstrick #17 bis heute ein manueller
+`workflow_dispatch` stand: die Handarbeit ersetzte einen fehlenden Pfad.
+
+Seitdem triggert **was der Rebuild ausführt**, als Muster statt als Liste:
+`scripts/build-*.ts`, `scripts/check-*.ts`, `scripts/verify-*`,
+`scripts/lib/**`, `shared/**`, dazu `client/public/ebook_structured.json` (vom
+Rebuild gelesen, nie geschrieben — kein Selbst-Trigger).
+
+**Der Wächter ist der Punkt, nicht die Liste.**
+`scripts/__tests__/rebuildTrigger.test.ts` liest die `run:`-Zeilen des
+Workflows, löst `pnpm`-Aliase über `package.json` auf, sammelt die importierten
+Module und prüft, dass jedes davon von einem `paths`-Muster gedeckt ist. Am
+alten Zustand schlägt er mit genau diesen 5 + 8 Namen fehl (nachgestellt und
+belegt). Er prüft außerdem, dass **nicht** alles triggert: ein Commit in
+`client/src/pages/**`, `server/**` oder `tasks/**` baut den Korpus nicht neu.
+
+Der Preis ist klein: in den letzten 100 `main`-Commits berührten 12
+`scripts/lib` und 7 `shared/`, während `content/resonanzen/**` in 100 von 100
+ohnehin triggerte. Ein Lauf ohne Textänderung kostet dank Embedding-Reuse
+(#9) keine Gemini-Calls, nur CI-Minuten.
+
+Siebtes Vorkommen desselben Musters (#14, #16, #18, #19 und der
+Gravitations-Verlauf, der durch den `git add`-Glob fiel): eine Regel existiert,
+aber die Stelle, die sie auslösen soll, erfährt es nicht. Hier war die Lehre
+noch einmal spezifischer — **eine Aufzählung von Namen altert, ein Muster
+nicht.** Wo eine Liste beschreibt, was ein Mechanismus tut, gehört ein Test
+daneben, der beides zusammenhält.
 
 ---
 
