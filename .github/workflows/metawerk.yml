@@ -14,6 +14,12 @@ name: Metawerk (Resonanzstelle / Werkfortschreibung)
 # Zusätzlich sichert ein Lauf außerhalb von main den Entwurf als Artefakt
 # (dieselbe Trennung von Prüf-Lauf und main wie in validate-corpus.yml,
 # siehe CLAUDE.md #11).
+#
+# Token: optionales Repo-Secret METAWERK_PAT, sonst GITHUB_TOKEN. GitHub
+# startet an einem PR, den GITHUB_TOKEN angelegt hat, keine Workflows —
+# ci.yml bleibt dann bei null Checks, bis jemand im Actions-Tab
+# „Approve and run" klickt. Mit dem PAT läuft CI wie bei einem Menschen.
+# Siehe CLAUDE.md #18.
 
 on:
   workflow_dispatch:
@@ -67,6 +73,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v5
         with:
           ref: ${{ github.ref_name }}
+          # Dieselbe Identität, die später pusht: der Push muss vom PAT
+          # kommen, sonst startet GitHub an seinem PR keine Workflows.
+          token: ${{ secrets.METAWERK_PAT || secrets.GITHUB_TOKEN }}
 
       - name: Build-Basis nennen
         run: |
@@ -152,11 +161,17 @@ jobs:
 
       - name: Draft-PR zur Prüfung
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.METAWERK_PAT || secrets.GITHUB_TOKEN }}
+          HAS_PAT: ${{ secrets.METAWERK_PAT != '' }}
           IN_HINWEIS: ${{ inputs.hinweis }}
           IN_SPANNUNG: ${{ inputs.spannung }}
         run: |
           set -euo pipefail
+          if [ "${HAS_PAT:-false}" = "true" ]; then
+            echo "[token] METAWERK_PAT — CI läuft am Draft-PR wie bei einem Menschen"
+          else
+            echo "::warning title=Kein METAWERK_PAT::PR und Push laufen über GITHUB_TOKEN. GitHub startet an einem so erzeugten PR keine Workflows: ci.yml bleibt bei null Checks (Zustand unstable, sieht aus wie „wartet auf Review"), bis jemand im Actions-Tab „Approve and run" klickt. Abhilfe: Repo-Secret METAWERK_PAT setzen (fine-grained PAT auf dieses Repo, Contents: write + Pull requests: write)."
+          fi
           git config user.name "metawerk-bot"
           git config user.email "metawerk-bot@users.noreply.github.com"
           # Nur den erzeugten Entwurf mitnehmen. Der Branch wird von origin/main

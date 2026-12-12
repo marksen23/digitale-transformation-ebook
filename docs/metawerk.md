@@ -76,6 +76,12 @@ einen **Draft-PR** an. Er schreibt nie nach `main`, veröffentlicht und merged
 nichts. Starten lässt er sich erst, wenn die Datei auf `main` liegt. Die
 Eingabe `hinweis` entspricht `--hinweis`.
 
+Push und PR laufen über das optionale Repo-Secret `METAWERK_PAT`, sonst über
+`GITHUB_TOKEN`. Das ist nicht Kosmetik: an einem PR, den `GITHUB_TOKEN`
+anlegt, startet GitHub keine Workflows, `ci.yml` bleibt bei null Checks und
+der PR sieht aus wie ein unfertiger Review (CLAUDE.md #18). Ohne das Secret
+läuft der Workflow unverändert weiter und sagt es mit einer Warnung.
+
 Ein **Prüfhinweis** ist Meta-Verarbeitung, kein humaner Impuls. Er steuert,
 welche Spannung im Text sichtbar bleiben soll, wird dem Modell als eigener
 Block gegeben (nicht in `<USER_INPUT>`, nicht als Quelle) und im `audit_trail`
