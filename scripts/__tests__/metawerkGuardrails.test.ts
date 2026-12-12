@@ -7,8 +7,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { checkProse, checkVorbemerkung, countVorlaeufigkeit, sentences, hasFehler, befundeAlsKorrektur, sammleBefunde, LIMITS, VORLAEUFIGKEIT, type Befund } from "../metawerk/lib/guardrails";
-import path from "node:path";
 import { loadSpec, bewegungenFor } from "../metawerk/lib/spec";
+import { promptLimitVars } from "../metawerk/lib/pipeline";
+import { fillTemplate } from "../metawerk/lib/output";
+import { validateResonanz, validateBestimmung } from "../metawerk/lib/schema";
 
 const GOOD = fs.readFileSync(path.join(__dirname, "fixtures/metawerk/gute-resonanz.txt"), "utf8");
 const KW = { "relationale-ontologie-asymmetrie": ["Asymmetrie", "Zwischen"] };
@@ -284,5 +286,77 @@ describe("Prompts nennen die zählbaren Quoten", () => {
 
   it("VORLAEUFIGKEIT ist nicht leer (sonst wäre die Quote unerfüllbar)", () => {
     expect(VORLAEUFIGKEIT.length).toBeGreaterThan(0);
+  });
+});
+
+// ─── Anker-Obergrenze: Prüfer, Prompt und Ausgabeformat an einer Zahl ───────
+//
+// `genealogie: 9 Anker > 8` kam in drei Läufen in Folge, obwohl „höchstens 8"
+// im Prompt stand — im ANKER-Abschnitt, aber NICHT in der Zeile des
+// Ausgabeformats, die sagt, was in den `=== ANKER ===`-Block gehört. Dort steht
+// die Grenze seit 12.12.2026 ebenfalls. Dasselbe Muster wie
+// `minVorlaeufigkeit` (Fallstrick #16) und wie jede andere Regel in diesem
+// Repo, die existierte, geprüft wurde und die erfüllende Stelle nie erreichte.
+//
+// Diese Tests halten drei Dinge an EINER Zahl zusammen: `LIMITS[art].maxAnker`,
+// die Zahl im gerenderten Prompt, und die Grenze, ab der der Prüfer verwirft.
+describe("Anker-Obergrenze erreicht den Prompt", () => {
+  const tpl = (n: string) => fs.readFileSync(path.join(__dirname, "../../prompts/metawerk", n), "utf8");
+  const dienste: Array<[string, "resonanz" | "bestimmung"]> = [
+    ["resonanzstelle.md", "resonanz"],
+    ["werkfortschreibung.md", "bestimmung"],
+  ];
+
+  /** Die Zeile des Ausgabeformats, die den ANKER-Block beschreibt. */
+  const ankerFormatZeile = (text: string): string | undefined => {
+    const zeilen = text.split("\n");
+    const i = zeilen.findIndex(l => l.trim() === "=== ANKER ===");
+    return i >= 0 ? zeilen.slice(i + 1).find(l => l.trim().length > 0) : undefined;
+  };
+
+  it.each(dienste)("%s nennt die Grenze im Ausgabeformat, nicht nur weiter oben", (n) => {
+    const zeile = ankerFormatZeile(tpl(n));
+    expect(zeile, "keine Zeile nach === ANKER === gefunden").toBeDefined();
+    expect(zeile).toContain("{{MAX_ANKER}}");
+  });
+
+  it.each(dienste)("%s: die gerenderte Zahl ist die des Prüfers", (n, art) => {
+    // promptLimitVars ist die einzige Stelle, die LIMITS an Platzhalter bindet.
+    const vars = promptLimitVars({ formprinzipienVersion: 0, formprinzipienText: "", spannungen: { version: 0, spannungen: [] } } as never, art);
+    expect(vars.MAX_ANKER).toBe(LIMITS[art].maxAnker);
+    const zeile = fillTemplate(ankerFormatZeile(tpl(n)) as string, vars).text;
+    expect(zeile).toContain(String(LIMITS[art].maxAnker));
+    expect(zeile).not.toContain("{{");
+  });
+
+  it("der Prüfer verwirft genau eins über der Grenze", () => {
+    // Leerer Kontext: die übrigen Befunde (Hash, Impuls, unbekannte Anker)
+    // entstehen zwangsläufig und werden weggefiltert — geprüft wird allein die
+    // Genealogie-Regel, also die Zahl.
+    const ctx = {
+      werkChunks: new Set<string>(), begriffe: new Set<string>(), korpus: new Map<string, string>(),
+      erkenntnisse: new Set<string>(), metawerkResonanzen: new Map(), impulse: new Map(),
+    } as never;
+    const spec = { version: 0, spannungen: [] } as never;
+    const anker = (k: number) => Array.from({ length: k }, (_, i) => `begriff:b${i}`);
+    const genealogie = (probs: unknown[]) => probs.filter(pr => JSON.stringify(pr).includes("genealogie"));
+
+    const res = (k: number) => ({
+      id: "RST-20261212-ABCDEF", art: "resonanz", status: "raw", herkunft: "maschinelle-resonanz",
+      model: "test", impuls_id: "IMP-1", impuls_text: "x", vorbemerkung: "x", text: "x",
+      content_hash: "x", anker: anker(k), spannungen: [], audit_trail: [],
+    }) as never;
+    const n = LIMITS.resonanz.maxAnker;
+    expect(genealogie(validateResonanz(res(n), spec, ctx, n))).toHaveLength(0);
+    expect(genealogie(validateResonanz(res(n + 1), spec, ctx, n))).toHaveLength(1);
+
+    const bst = (k: number) => ({
+      id: "BST-test", slug: "test", version: 1, vorlaeufig: true, titel: "Test",
+      art: "bestimmung", status: "raw", herkunft: "werkfortschreibung", model: "test",
+      vorbemerkung: "x", text: "x", content_hash: "x", anker: anker(k), spannungen: [], audit_trail: [],
+    }) as never;
+    const m = LIMITS.bestimmung.maxAnker;
+    expect(genealogie(validateBestimmung(bst(m), spec, ctx, m))).toHaveLength(0);
+    expect(genealogie(validateBestimmung(bst(m + 1), spec, ctx, m))).toHaveLength(1);
   });
 });

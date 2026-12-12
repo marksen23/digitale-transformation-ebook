@@ -1,8 +1,8 @@
 ---
 kind: metawerk-prompt
 dienst: resonanzstelle
-version: 5
-stand: 2026-12-11
+version: 6
+stand: 2026-12-12
 benutzt: [formprinzipien.md, spannungen.json]
 ---
 
@@ -48,7 +48,7 @@ Ein bis zwei knappe Sätze zur Herkunft (maschinelle Resonanz auf einen humanen 
 === SPANNUNGEN ===
 Komma-getrennte IDs der Spannungen, in denen sich der Text bewegt.
 === ANKER ===
-Ein Anker pro Zeile, nur aus der erlaubten Liste.
+Ein Anker pro Zeile, nur aus der erlaubten Liste, **höchstens {{MAX_ANKER}} Zeilen** — mehr verwirft der Schutzwall als zu dichte Genealogie. Fehlt dir ein passender Anker, nimm weniger; die Liste muss nicht gefüllt werden.
 === OFFENE_FRAGEN ===
 Null bis drei Fragen, die der Text offen lässt, eine pro Zeile. Sie sind Metadaten für die Kuratierung und erscheinen nicht im Text.
 
