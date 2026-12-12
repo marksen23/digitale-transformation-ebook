@@ -111,6 +111,43 @@ router.post("/api/admin/propose-concept", async (req, res) => {
     payload: { fullLabel: record.fullLabel, category, anchorId },
   });
   if (!r.ok) return res.status(502).json({ ok: false, verdict, error: r.error });
-  return res.json({ ok: true, verdict, applied: true, already: r.already ?? false, node: record });
+
+  // ─── Anker-Kante mitschreiben (Phase C) ─────────────────────────────────
+  // Der Knoten sitzt deterministisch an seinem anchorId — die Position kommt
+  // daraus. Diese Verwandtschaft war bisher nur eine Koordinate: im Netz blieb
+  // der erhobene Begriff ohne Kante, also unerreichbar, und der
+  // Topologie-Wächter konnte das nur als „offene Frage" melden. Jetzt
+  // entsteht die Kante im selben Vorgang.
+  //
+  // Verhindern vor Erkennen: `isolated-promoted-node` (Alarm in
+  // check-concept-graph) ist das Netz darunter, nicht der Mechanismus.
+  //
+  // Schlägt NUR die Kante fehl, bleibt der Knoten bestehen und die Antwort
+  // sagt es — stillschweigend verschlucken würde genau den Zustand erzeugen,
+  // den der Wächter dann anschlägt.
+  const { promoteEdge } = await import("../../lib/conceptEdges.js");
+  const anchorValidIds = new Set<string>([
+    ...Array.from(nodeSrv.keys()),
+    ...Array.from(await loadDynamicNodeIds().catch(() => new Set<string>())),
+    cleanId,  // gerade geschrieben; der Raw-Cache kennt ihn noch nicht
+  ]);
+  const edgeRes = await promoteEdge({
+    source: anchorId, target: cleanId,
+    note: `Anker-Kante der Erhebung von „${record.fullLabel}"`,
+    evidence: gate.evidence, actor: "admin",
+    validIds: anchorValidIds, canonicalKeys: canonicalEdgeKeys,
+  });
+  recordAdminAction({
+    type: "promote-edge", actor: "admin", targetId: `${anchorId}→${cleanId}`, ok: edgeRes.ok,
+    reason: edgeRes.ok ? undefined : edgeRes.error,
+    payload: { source: anchorId, target: cleanId, viaProposeConcept: true },
+  });
+  const anchorEdge = edgeRes.ok
+    ? { ok: true as const, already: edgeRes.already ?? false, canonical: edgeRes.canonical ?? false }
+    : { ok: false as const, error: edgeRes.error };
+
+  return res.json({
+    ok: true, verdict, applied: true, already: r.already ?? false, node: record, anchorEdge,
+  });
 });
 }
