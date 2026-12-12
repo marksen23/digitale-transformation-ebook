@@ -153,10 +153,27 @@ Drei Befunde, alle an diesen Zahlen ablesbar:
 
 ### Phase B — Reifegrade messen
 
-- [ ] Fünf Maße je werdender Verbindung/Begriff: `degree`, `spread`,
-      `persistence`, `distinctness`, `evidence`. Reif ab `degree ≥ 3`.
-- [ ] `::notice::` im Rebuild, sobald etwas reif ist — das Signal, nicht die
-      Tat (Muster aus #119).
+- [x] Sechs Maße je werdender Verbindung: `evidence`, `degree`, `spread`,
+      `endpointSpread`, `persistence`, `lift`. Reif = alle sechs halten.
+      `scripts/lib/concept-ripeness-utils.ts` → `concept-ripeness.json`.
+      Zwei Abweichungen vom Plan, beide gemessen und begründet in
+      `docs/begriffs-reifung.md` → 10: `distinctness` (`1−maxCosine`) ist für
+      ein Begriffs-**Paar** nicht definiert und durch `lift` ersetzt; `spread`
+      schneidet heute nichts, was `degree` nicht schon schneidet (12
+      verworfene Paare, alle mit degree 1), und der Zweck „Schutz gegen die
+      Fälschung" wird von `endpointSpread` getragen — 14 der 25 Paare über der
+      `degree`-Schwelle beziehen ihre ganze Evidenz aus einem einzigen
+      Endpoint.
+- [x] `::notice::` im Rebuild, sobald etwas reif ist — das Signal, nicht die
+      Tat (Muster aus #119). Reif sind heute **0 von 48**, weil
+      `persistence ≥ 3` bei einem Verlaufspunkt nicht erfüllbar ist; ohne
+      diese Bedingung wären es 6. Der Lauf sagt das selbst, damit die Null
+      nicht als Befund gelesen wird.
+- [x] Nebenbefund, eigener Wächter: `concept-ripeness.json` fällt wie
+      `concept-gravitation.json` **nicht** unter den `git add`-Glob
+      `client/public/resonanzen-*.json`. `scripts/__tests__/corpusArtifacts.test.ts`
+      verlangt jetzt für JEDEN `client/public/`-Pfad eines Build-Skripts einen
+      Eintrag in der add-Liste oder einen begründeten in `READ_ONLY`.
 
 ### Phase C — Schutzwall unter dem Erhebungsweg
 

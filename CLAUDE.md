@@ -118,6 +118,7 @@ Browser (Netlify)                  Render-Server (Express)
 | `CONCEPT_NEW_*` | optional Render Env | nein | Schutzwall für **neue Begriffe** (`/api/admin/propose-concept`, Phase 5c): `DISTINCT_MIN` (0.10 — min. Distinktheit `1−maxCosine` zu bestehenden Begriffen, kein Beinah-Duplikat), `EVIDENCE_SIM` (0.70 — Cosine-Schwelle, ab der eine kuratierte Resonanz den Begriff „trägt"), `EVIDENCE_MIN` (1 — min. Anzahl tragender kuratierter Erkenntnisse). Höher = strenger. |
 | `CONCEPT_CAND_*` | optional (Build/CI Env) | nein | Schwellen der **Auto-Begriffs-Kandidaten** (`scripts/lib/concept-candidates-utils.ts:computeConceptCandidates`, geschrieben von `build-resonanzen-index.ts:writeConceptCandidates` → `resonanzen-concept-candidates.json`): `DISTINCT_Q` (**0.25** — Quantil der gemessenen Distinktheits-Verteilung, das schneidet; seit 12.12.2026 **statt** einer absoluten Schwelle, siehe Fallstrick #19), `DISTINCT_MIN` (ungesetzt; gesetzt = absoluter Notausgang, übergeht `DISTINCT_Q`), `EVIDENCE_MIN` (3 — min. Clustergröße), `CLUSTER_SIM` (0.78 — Greedy-Cosine-Schwelle), `MAX_FRACTION` (0.20 — Cluster, die einen größeren Bruchteil des kuratierten Korpus spannen, werden als Prompt-Template-Moden verworfen), `NOUN_SHARE` (0.40 — Mindest-Nomen-Anteil des Labels in diesem Korpus; gemessene Lücke 32 % → 49 %). Advisory-Artefakt, nur Vorbefüllung fürs Propose-Formular. |
 | `GRAVITATION_MIN_CO` | optional (Build/CI Env) | nein | Mindest-Kookkurrenz (Default 2), ab der ein Begriffspaar im **Gravitations-Verlauf** (`client/public/concept-gravitation.json`, Phase A) als werdende Verbindung zählt — gleiche Schwelle wie `MIN_CO` in `LandkartePage.tsx`. Eine Änderung macht ältere Punkte unvergleichbar; der Build warnt dann sichtbar und schreibt den Verlauf trotzdem weiter. |
+| `RIPENESS_*` | optional (Build/CI Env) | nein | Schwellen der **Reifegrade werdender Verbindungen** (`scripts/lib/concept-ripeness-utils.ts:computeEdgeRipeness` → `client/public/concept-ripeness.json`, Phase B): `DEGREE_MIN` (3 — Zahl verschiedener weiterer Begriffe, die die tragenden Einträge berühren), `SPREAD_MIN` (0.5), `ENDPOINT_SPREAD_MIN` (**0.5** — Gleichmäßigkeit über die `endpoint`-Felder; die Bedingung, die den Zweck heute tatsächlich erfüllt), `PERSISTENCE_MIN` (3 — aufeinanderfolgende Tagespunkte am Ende des Gravitations-Verlaufs), `EVIDENCE_MIN` (3), `LIFT_MIN` (1.5 — beobachtet/erwartet). **`SPREAD_MIN` schneidet heute nichts**, was `DEGREE_MIN` nicht schon schneidet (gemessen: 12 verworfene Paare, alle mit degree 1; die 25 darüber liegen bei 0.890–1.000) — siehe `docs/begriffs-reifung.md` → 10. Advisory: `::notice::` im Rebuild, kein Gate. |
 | `QUESTIONS_ANSWER_SIM` | optional (Build/CI Env) | nein | Cosine-Schwelle (Default 0.72), ab der ein *späterer* Eintrag als „Antwort" auf die Schlussfrage eines früheren gilt (`build-resonanzen-index.ts:writeQuestions` → `resonanzen-questions.json`, Fragenansicht `/fragen`, Erkenntnisse-Phase 1). Höher = strenger (weniger „beantwortet"). |
 | `ERKENNTNIS_CAND_DISTINCT_MIN` | optional (Build/CI Env) | nein | Distinktheits-Schwelle (Default 0.20; `1−maxCosine` der Antwort zum kuratierten Kanon) für **Erkenntnis-Kandidaten** (`build-resonanzen-index.ts:writeErkenntnisCandidates` → `resonanzen-erkenntnis-candidates.json`, Erkenntnisse-Phase 2). Antwort-zentrisch: eine Antwort, die offene Fragen löst + distinkt ist. Admin destilliert Kernsatz + bestätigt (`/api/admin/{distill,confirm}-erkenntnis` → `resonanzen-erkenntnisse.json`). Höher = selektiver. |
 | `PRESCORE_*` / `SYNTHESIS_*` | optional Render Env | nein | **LLM-Anbieter** für Pre-Scoring bzw. Master-Synthese. `_BACKEND` = `gemini` (Default) \| `claude`. `PRESCORE_MODEL` (Default `gemini-2.5-pro`) / `SYNTHESIS_MODEL` (Default `gemini-2.5-pro`) wählt das Gemini-Modell. **Bewusst `pro` (nicht `flash`):** die Resonanzen erzeugt `gemini-2.5-flash` — ein stärkeres, anderes Modell als Richter vermeidet Selbst-Bewertungs-Bias. `GEMINI_TEXT_MODEL` setzt den globalen `callGemini`-Default. Provider-Wechsel deploy-frei via ENV (`server/lib/geminiText.ts`, `claudeClient.ts`). |
@@ -816,6 +817,25 @@ JSON-Schichten lagern sich an:
   präzisieren. Tests: `scripts/__tests__/conceptGravitation.test.ts` (auch
   darauf, dass der Commit-Step des Workflows ihn addet — der Glob auf
   `resonanzen-*.json` fängt ihn nicht).
+- `scripts/lib/concept-ripeness-utils.ts` — die **Reifegrade** (Phase B):
+  `computeEdgeRipeness`, `evenness`, `trailingPersistence`, `ripeNotices`,
+  `ripenessThresholdsFromEnv`. Rein, ohne IO. Sechs Maße je werdender
+  Verbindung (`evidence`, `degree`, `spread`, `endpointSpread`, `persistence`,
+  `lift`) → `client/public/concept-ripeness.json`, geschrieben von
+  `build-resonanzen-index.ts:writeEdgeRipeness`. Reif = alle sechs Bedingungen.
+  Das Ergebnis ist ein **Signal** (`::notice::`), keine Tat: erhoben wird von
+  Hand über `/api/admin/promote-edge`. Der Plan nennt als fünftes Maß
+  `distinctness` (`1−maxCosine`) — das ist für ein Begriffs-PAAR nicht
+  definiert und durch `lift` ersetzt; der Dateikopf sagt, warum. Tests:
+  `scripts/__tests__/conceptRipeness.test.ts`.
+- `scripts/__tests__/corpusArtifacts.test.ts` — Wächter: jeder
+  `client/public/`-Pfad, den ein Build-Skript nennt, muss in der `git add`-Liste
+  von `validate-corpus.yml` stehen, sonst in `READ_ONLY` **mit Grund**. Anlass:
+  `concept-gravitation.json` und `concept-ripeness.json` fallen beide nicht
+  unter den Glob `client/public/resonanzen-*.json`. Die Voreinstellung ist
+  bewusst „muss committet werden" — ein erster Entwurf sammelte nur wörtliche
+  `writeFileSync(KONSTANTE)`-Stellen und übersah damit beide Skripte, die
+  anders schreiben.
 - `scripts/verify-concept-gravitation.ts` — misst den Verlauf
   (`pnpm verify:concept-gravitation`): was der nächste Rebuild als Punkt
   schreiben würde, wie lang die Reihe ist, welche werdenden Verbindungen in
@@ -876,6 +896,12 @@ lagern sich an.
   Größen schon, überschreiben sie aber jeden Lauf; ohne Reihe lässt sich
   „trägt seit Wochen" nicht von „blitzte gestern auf" unterscheiden, und genau
   das will Phase B (Reifegrade) messen. Siehe `docs/begriffs-reifung.md` → 8.
+- **Reifegrade (Phase B, 12.12.2026):** `client/public/concept-ripeness.json`
+  — sechs Maße je werdender Verbindung über dem Gravitations-Verlauf aus
+  Phase A. Beantwortet die Frage, die eine einzelne Kookkurrenz-Zahl nicht
+  beantworten kann: trägt diese Verbindung, oder treffen sich nur zwei häufige
+  Begriffe? `persistence` ist der Grund, warum Phase A überhaupt gebaut wurde.
+  Reife meldet der Rebuild als `::notice::` — erhoben wird von Hand.
 - **Lese-Komfort (Phase 6):** `client/src/lib/readingSettings.ts` + „Aa Lesen"-
   Regler in `WerkPage.tsx`.
 - **Onboarding/A11y (Phase 6):** `OnboardingHint.tsx`; `theme.ts:accentText`

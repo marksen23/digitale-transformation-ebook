@@ -497,3 +497,103 @@ liest, das noch keine Grundlage hat.
 
 Und sie zeigt nichts an. Die Landkarte rechnet weiter pro Render; eine Ansicht
 des Verlaufs ist eine eigene Entscheidung, keine Folge dieser Datei.
+
+---
+
+## 10. Phase B — Reifegrade werdender Verbindungen (12.12.2026)
+
+`client/public/concept-ripeness.json`, gerechnet von
+`scripts/lib/concept-ripeness-utils.ts:computeEdgeRipeness`, geschrieben von
+`build-resonanzen-index.ts:writeEdgeRipeness`. Grundlage ist der
+Gravitations-Verlauf aus Phase A.
+
+Die Frage: eine werdende Verbindung steht mit einer Zahl da — zwei Begriffe, N
+gemeinsame kuratierte Erkenntnisse. Trägt sie, oder treffen sich nur zwei
+häufige Begriffe so oft, wie der Zufall es vorsieht?
+
+### Die sechs Maße
+
+| Maß | Was es misst |
+|---|---|
+| `evidence` | kuratierte Einträge, die **beide** Begriffe berühren |
+| `degree` | Zahl **verschiedener** weiterer Begriffe, die diese Einträge berühren |
+| `spread` | Gleichmäßigkeit dieser Richtungen (normierte Entropie) |
+| `endpointSpread` | dieselbe Rechnung über die `endpoint`-Felder |
+| `persistence` | aufeinanderfolgende Tagespunkte **am Ende** der Reihe |
+| `lift` | beobachtet / erwartet, mit erwartet = n(a)·n(b)/N |
+
+Reif heißt: **alle sechs** Bedingungen halten. `missing` nennt sonst jede
+fehlende einzeln, mit Zahl und Schwelle — eine Ablehnung ohne Grund wäre ein
+stiller Zustand.
+
+### Zwei Dinge, die anders sind als im Plan — und warum
+
+**`lift` statt `distinctness`.** Der Plan (Abschnitt B) nennt als fünftes Maß
+`1 − maxCosine`. Das ist das Maß eines *Begriffs-Kandidaten* und für ein
+Begriffs-**Paar** nicht definiert: es gibt kein Embedding einer Kante. Die
+Frage, die hier dieselbe Rolle spielt — ist das Zusammentreffen
+überzufällig? —, beantwortet `lift`. Ein `lift` um 1 heißt: so oft, wie zwei
+Begriffe dieser Häufigkeit sich ohnehin treffen würden.
+
+**`spread` schneidet heute nichts.** Der Plan nennt `spread` „den Schutz gegen
+die Fälschung". Gemessen am 12.12.2026 über 48 werdende Paare:
+
+- verworfen hat `spread ≥ 0.5` **12 Paare — alle mit `degree` 1**, die
+  `degree ≥ 3` schon verwirft. **Kein einziges** Paar fällt nur an `spread`.
+- die 25 Paare über der `degree`-Schwelle liegen bei `spread` **0.890–1.000**.
+
+Der Grund ist strukturell, nicht zufällig: bei `evidence` 2–8 erscheint jeder
+Nachbar ein- bis zweimal, die Verteilung ist per Konstruktion fast
+gleichmäßig. Normierte Entropie über drei Richtungen liegt selbst bei 4-zu-1-zu-1
+noch bei 0.79; erst eine 18-zu-1-zu-1-Konzentration drückt sie unter 0.5 — und
+so viel Evidenz hat heute kein Paar. Die Schwelle bleibt als Boden stehen, sie
+wird beißen, wenn die Evidenzzahlen wachsen (ein Test hält diesen Fall fest).
+Aber **heute ist sie kein Schutz**, und wer sich auf sie verlässt, verlässt
+sich auf nichts.
+
+Das ist dasselbe Muster wie Fallstrick #19 (`CONCEPT_CAND_DISTINCT_MIN` lag
+unter dem Minimum der gemessenen Verteilung und ließ 353 von 353 durch) — hier
+**vor** der Inbetriebnahme gemessen statt nach einem Jahr unbrauchbarer
+Vorschläge.
+
+### Was den Zweck des Plans tatsächlich erfüllt: `endpointSpread`
+
+Dieselbe Messung zeigt die Bedingung, die trägt: **14 der 25** Paare über der
+`degree`-Schwelle haben `endpointSpread` **genau 0.00** — ihre ganze Evidenz
+kommt aus einem **einzigen** Endpoint, also aus einer Prompt-Schablone. Genau
+die Fälschung, die der Plan fürchtete, nur an einer anderen Achse.
+
+Die Daten haben dort eine Lücke: **0.00 → 0.81, nichts dazwischen.** Die
+Schwelle 0.5 liegt in dieser Lücke, nicht auf einer runden Zahl am Rand der
+Verteilung — dieselbe Begründungsform wie `NOUN_SHARE` 0.40 in Fallstrick #19.
+Sie schneidet 4 der 10 Paare, die ohne die `persistence`-Bedingung reif wären,
+darunter `antwort ↔ zwischen`: das stärkste Paar nach `evidence` (5), dessen
+ganze Evidenz aus einem Endpoint kommt. `spread` hätte es durchgelassen.
+
+### Stand der Messung (12.12.2026)
+
+48 werdende Paare, 353 kuratierte Einträge, **ein** Punkt im Verlauf.
+
+| Maß | min | p25 | Median | p75 | max |
+|---|---|---|---|---|---|
+| `degree` | 1 | 1 | 3 | 5 | 8 |
+| `spread` | 0 | 0 | 0.98 | 1 | 1 |
+| `endpointSpread` | 0 | 0 | 0.811 | 1 | 1 |
+| `lift` | 1.34 | 3.25 | 8.02 | 11.21 | 22.06 |
+
+**Reif: 0 von 48** — und das ist richtig, nicht ein Fehler. `persistence ≥ 3`
+ist bei einem Punkt für keine Verbindung erfüllbar. Ohne diese Bedingung wären
+**6** reif. Der Mess-Lauf sagt das von sich aus per `::notice::`, damit niemand
+die Null als Befund liest.
+
+### Was Phase B nicht tut
+
+Sie erhebt nichts. Reife meldet der Rebuild als `::notice::` — erhoben wird
+über `/api/admin/promote-edge`, von Hand. Der Satz aus Abschnitt B gilt
+unverändert: *der Mechanismus kann einen Kandidaten reif machen und laut
+melden; aber ein Begriff wird gesetzt, nicht extrahiert.*
+
+Und sie rührt die **Begriffs**-Kandidaten nicht an. Die behalten ihre Maße aus
+Phase 0, bis die Entscheidung über `pfad` (36 Einträge) und `prinzip` (13)
+gefallen ist — ob das Begriffe sind oder Prompt-Schablonen-Moden. Diese
+Entscheidung ändert, was in der Liste stehen soll, und sie ist nicht meine.

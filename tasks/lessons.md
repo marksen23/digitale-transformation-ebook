@@ -31,3 +31,38 @@ tut das (`WARNUNG: keine Läufe zu $SHA gefunden`).
 Das ist dasselbe Muster, das dieses Repo an fünf anderen Stellen gesammelt hat
 (CLAUDE.md #14, #16, #18, #19): ein Mechanismus, der im Fehlerfall schweigt,
 statt zu schreien. Nur dass ich es diesmal selbst gebaut habe.
+
+---
+
+## Einen Wächter prüft man, indem man ihn brechen lässt
+
+**12.12.2026, Phase B.** Der neue Test `corpusArtifacts.test.ts` hat zwei
+Zusicherungen. Die erste habe ich gegengeprüft (Eintrag aus der add-Liste
+entfernt → rot, gut). Die zweite — „nichts in `READ_ONLY` wird tatsächlich
+geschrieben" — habe ich ebenfalls gegengeprüft, und sie blieb **grün**. Sie
+konnte gar nicht fehlschlagen: in
+
+```
+path\.join\([^)]*["']([^"']+)["']
+```
+
+ist `[^)]*` gierig, verschluckt den Pfad mitsamt öffnendem
+Anführungszeichen, und das erste `["']` landet auf dem **schließenden**. Die
+Fundstelle war der Dateitext danach. Die Menge der „geschriebenen" Artefakte
+bestand aus Interface-Fragmenten, und der Vergleich lief gegen nichts.
+
+Ein grüner Test sagt zwei Dinge, die man nicht verwechseln darf: *die Regel
+hält* — oder *die Prüfung greift nicht*. Von außen sehen beide gleich aus.
+
+**Regel:** Zu jeder neuen Zusicherung gehört ein Lauf, in dem sie rot ist.
+Nicht als Nachweis der Korrektheit, sondern als Nachweis, dass sie überhaupt
+etwas prüft. Konkret: die Bedingung absichtlich verletzen, roten Lauf samt
+Meldung ansehen, zurücknehmen. Erst dann zählt grün.
+
+Zweitens, kleiner: in einer Regex über Quelltext ist `[^x]*` vor einem
+Trennzeichen fast immer falsch — faul (`*?`) quantifizieren und das Ende
+mit-verankern.
+
+Das ist die Schwester der ersten Lehre in dieser Datei. Dort hieß es „Stille
+ist kein Erfolg" (keine Workflow-Läufe ≠ fertig); hier heißt es: ein grüner
+Wächter ist kein Beweis, solange er nie rot war.
