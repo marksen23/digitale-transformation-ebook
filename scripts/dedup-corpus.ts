@@ -102,3 +102,8 @@ async function main() {
 }
 
 main().catch(err => { console.error("[dedup] FAILED:", err instanceof Error ? err.stack : err); process.exit(1); });
+
+// Modul-Marker: ohne ein einziges import/export behandelt TypeScript diese
+// Datei als globales Skript, und ihre Top-Level-Konstanten kollidieren mit
+// denen der anderen CLI-Skripte (API_BASE, APPLY). Kein Laufzeit-Effekt.
+export {};

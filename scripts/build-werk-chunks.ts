@@ -42,7 +42,6 @@ const fetchEmbedding = (text: string) => sharedFetchEmbedding(text, { maxRetries
 // Jetzt: Satz-Window-Chunking innerhalb jedes Absatzes — 3-Satz-Fenster
 // mit 1-Satz-Overlap, ~250-500 chars pro Chunk, ~300 Chunks total.
 const MIN_CHUNK_CHARS = 80;
-const MAX_CHUNK_CHARS = 600;
 const WINDOW_SENTENCES = 3;
 const WINDOW_STRIDE = 2;     // 1-Satz-Overlap zwischen aufeinander folgenden Fenstern
 
@@ -73,9 +72,12 @@ function sha1Short(s: string): string {
  *  3-Satz-Fenster mit 1-Satz-Overlap. Jedes Fenster ist ein Chunk.
  *
  *  - Kürzere Absätze (≤3 Sätze) → ein einziger Chunk = der Absatz.
- *  - Lange Sätze (>MAX_CHUNK_CHARS) werden als Solo-Chunk gerendert,
- *    auch wenn das den max-char-Bound bricht — lieber ein langer Satz
- *    als ein abgeschnittener.
+ *  - Eine Obergrenze pro Chunk gibt es NICHT: ein Fenster aus drei langen
+ *    Sätzen wird so lang, wie es wird — lieber ein langer Satz als ein
+ *    abgeschnittener. (Hier stand bis 12.12.2026 eine Solo-Chunk-Regel für
+ *    Sätze über 600 Zeichen; die Konstante war da, die Regel nie
+ *    implementiert. Sie nachzubauen ändert jede Chunk-ID und erzwingt ein
+ *    Re-Embedding des Werks — das ist eine eigene Entscheidung.)
  *
  *  Sentence-Splitting: heuristisch an [.!?]+space+Großbuchstabe oder
  *  Zeilenende. Deutsche Abkürzungen (z.B. „z.B.", „bzw.") wären
