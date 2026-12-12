@@ -111,6 +111,7 @@ Browser (Netlify)                  Render-Server (Express)
 | `VITE_RESONANZVERNUNFT_URL` | Render Env (Build + Laufzeit), Default `https://resonanzvernunft.com` | nein | Ziel der Brücke zur Denkrichtung. Ungültige Werte fallen auf die Default-Domain zurück. |
 | `VITE_RESONANZVERNUNFT_LIVE` | Render Env, Blueprint-Default `0` | nein | `1`/`true`/`yes`/`on` zeigt die Bereichsleiste und die Links „Auf resonanzvernunft.com“ an Resonanzvernunft, Resonanzimperativ, Weltfaltung und der Prinzip-Gruppe Schattenlicht. Vite brennt das ins Frontend — nach dem Umschalten neu bauen. Der Server liest dasselbe Flag zur Laufzeit (`llms-full.txt`). |
 | `RENDER_DEPLOY_HOOK_RESONANZVERNUNFT` | GitHub Actions Secret, nicht Render | nein | Deploy-Hook der Static Site resonanzvernunft.com. Workflow `.github/workflows/resonanzvernunft-deploy.yml` postet ihn bei Push auf `main`, der `content/metawerk/**`, `prompts/metawerk/spannungen.json` oder `client/src/data/conceptGraph.ts` trifft. Fehlt das Secret, endet der Schritt mit Exit 0 und ohne Meldung. Die URL nie loggen. |
+| `METAWERK_PAT` | GitHub Actions Secret, nicht Render | nein | Fine-grained PAT auf dieses Repo (Contents: write + Pull requests: write) für `.github/workflows/metawerk.yml`. Fehlt es, laufen Push und Draft-PR über `GITHUB_TOKEN`; GitHub startet an so erzeugten PRs keine Workflows → `ci.yml` bleibt bei null Checks. Der Workflow warnt dann sichtbar. Siehe Fallstrick #18. |
 
 ---
 
@@ -485,6 +486,29 @@ Reader-Parser `client/src/lib/parseEbook.ts`. Neue Abschnitte im Werktext müsse
 (`parseEbook.ts`, `ebook-structure.ts`) und in `server/routes/pdf.ts` ergänzt werden.
 Nach einer Änderung der JSON: `validate-corpus` (workflow_dispatch) neu laufen lassen, damit
 `werk-chunks.json` mit Embeddings nachgezogen wird (lokal ohne Gemini-Key nicht möglich).
+
+### 18. „Metawerk-Draft-PR zeigt null Checks und `unstable` — sieht aus wie „wartet auf Review""
+
+Ein PR, den der Actions-`GITHUB_TOKEN` anlegt, löst **keine** weiteren
+Workflows aus (GitHubs Schutz gegen rekursive Läufe). Folge am Metawerk-PR:
+`mergeable_state: unstable`, kombinierter Status `pending` mit **0** Checks,
+und im Actions-Tab ein `ci.yml`-Lauf mit `conclusion: action_required` und
+**null Jobs** — er wartet auf „Approve and run". Belegt an PR #144
+(Lauf `47813338565`, `actor: github-actions[bot]`). Der PR sieht dadurch aus
+wie ein unfertiger Review, obwohl nie etwas lief.
+
+Seit 12.12.2026 nimmt `metawerk.yml` für Checkout, Push und `gh pr create`
+`secrets.METAWERK_PAT || secrets.GITHUB_TOKEN`. Mit dem PAT (fine-grained,
+dieses Repo, Contents + Pull requests: write) startet CI wie bei einem
+Menschen; der Commit bleibt von `metawerk-bot` signiert, also bleibt die
+Herkunft sichtbar. Ohne das Secret läuft alles wie bisher, aber der Schritt
+sagt mit `::warning::`, dass CI nicht startet und was fehlt — kein stiller
+Zustand (dieselbe Lehre wie Fallstrick #14).
+
+Der Klick-Weg bleibt gültig: wer keinen PAT im Repo will, klickt pro Lauf
+„Approve and run". Dann sind null Checks erwartbar und kein Befund.
+
+---
 
 ## Korpus-Datenfluss
 
