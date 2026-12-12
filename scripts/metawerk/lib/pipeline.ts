@@ -59,7 +59,15 @@ export function rankSpannungen(spec: MetawerkSpec, query: string): SpannungSpec[
   return [...spec.spannungen.spannungen].sort((a, b) => (sc.get(b.id) ?? 0) - (sc.get(a.id) ?? 0) || a.nummer - b.nummer);
 }
 
-function baseVars(spec: MetawerkSpec, art: "resonanz" | "bestimmung") {
+/**
+ * Die zählbaren Quoten aus `LIMITS` als Prompt-Platzhalter. EINE Stelle, an der
+ * Prüfer-Grenze und Prompt-Zahl zusammenhängen — exportiert, damit ein Test das
+ * prüfen kann, statt die Bindung nachzubauen. Dass eine Grenze geprüft wird,
+ * ohne dass der Prompt sie nennt, ist in diesem Repo mehrfach passiert
+ * (`minVorlaeufigkeit`, Fallstrick #16; die Anker-Obergrenze stand nur im
+ * ANKER-Abschnitt, nicht in der Ausgabe-Format-Zeile).
+ */
+export function promptLimitVars(spec: MetawerkSpec, art: "resonanz" | "bestimmung") {
   const L = LIMITS[art];
   return {
     FORMPRINZIPIEN_VERSION: spec.formprinzipienVersion,
@@ -117,7 +125,7 @@ export function assembleResonanz(spec: MetawerkSpec, k: Kontext, impuls: ImpulsR
   ]);
   const tpl = spec.prompts.resonanzstelle;
   const vars = {
-    ...baseVars(spec, "resonanz"),
+    ...promptLimitVars(spec, "resonanz"),
     ART: impuls.impuls_art,
     IMPULS: wrapUntrusted(impuls.text),
     WERKSTELLEN: werkBlock(k, werkIds),
@@ -217,7 +225,7 @@ export function assembleFortschreibung(spec: MetawerkSpec, k: Kontext, recs: Rec
   const tpl = spec.prompts.werkfortschreibung;
   const vorg = plan.vorgaenger;
   const vars = {
-    ...baseVars(spec, "bestimmung"),
+    ...promptLimitVars(spec, "bestimmung"),
     THEMA: plan.thema,
     FOKUS_SPANNUNG: `[${fokus.id}] ${fokus.titel}`,
     VORGAENGER_REGEL: vorg

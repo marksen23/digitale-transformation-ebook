@@ -454,10 +454,26 @@ dokumentiert in `docs/metawerk.md` → „Wenn die Schutzwälle dreimal ablehnen
   (`vorlaeufigkeit` → `schliessung`+`genealogie` → `vorlaeufigkeit`). Jetzt
   sammelt `sammleBefunde` über alle Versuche, und der Prompt trägt eine
   Halte-Liste.
-- `minVorlaeufigkeit` wurde geprüft, aber **keinem Prompt gesagt** (die
-  Anker-Obergrenze stand längst drin). Jetzt steht `{{MIN_VORLAEUFIGKEIT}}`
-  aus `LIMITS[art]` in beiden Dienst-Prompts, samt der Wendungen, die der
-  Prüfer zählt; ein Test hält Prompt und Prüfer zusammen.
+- `minVorlaeufigkeit` wurde geprüft, aber **keinem Prompt gesagt**. Jetzt
+  steht `{{MIN_VORLAEUFIGKEIT}}` aus `LIMITS[art]` in beiden Dienst-Prompts,
+  samt der Wendungen, die der Prüfer zählt; ein Test hält Prompt und Prüfer
+  zusammen.
+
+Hier stand, die Anker-Obergrenze habe „längst drin" gestanden. Das war halb
+wahr: `höchstens {{MAX_ANKER}}` stand im ANKER-Abschnitt, aber **nicht** in
+der Zeile des Ausgabeformats unter `=== ANKER ===`, die das Modell beim
+Schreiben des Blocks liest — und `genealogie: 9 Anker > 8` kam in drei Läufen
+in Folge. Seit 12.12.2026 trägt die Format-Zeile die Grenze ebenfalls
+(Prompt-`version` 6 bzw. 7). `promptLimitVars` (`scripts/metawerk/lib/pipeline.ts`,
+vorher privates `baseVars`) ist die einzige Stelle, die `LIMITS` an Prompt-
+Platzhalter bindet; drei Tests in `metawerkGuardrails.test.ts` halten
+Prüfergrenze, gerenderte Zahl und die Zurückweisung bei genau eins darüber
+zusammen. Belegt per `pnpm metawerk {resonanz,fortschreibung} --dry-run`: die
+Format-Zeile liest „höchstens 6" bzw. „höchstens 8 Zeilen".
+
+**Die Lehre ist feiner als „die Regel muss im Prompt stehen":** sie muss an
+der Stelle stehen, die sie erfüllt. Ein Prompt ist kein Fließtext, den ein
+Modell als Ganzes gleich gewichtet.
 
 **Beim Ändern:** die Dienst-Prompts (`prompts/metawerk/{resonanzstelle,
 werkfortschreibung}.md`) tragen eine eigene `version` — die hochzuzählen ist

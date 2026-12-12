@@ -1,8 +1,8 @@
 ---
 kind: metawerk-prompt
 dienst: werkfortschreibung
-version: 6
-stand: 2026-12-11
+version: 7
+stand: 2026-12-12
 benutzt: [formprinzipien.md, spannungen.json]
 ---
 
@@ -63,7 +63,7 @@ Ein bis zwei knappe Sätze zur Herkunft (Meta-Verarbeitung geprüfter Resonanzen
 === SPANNUNGEN ===
 Komma-getrennte IDs der Spannungen.
 === ANKER ===
-Ein Anker pro Zeile, nur aus der erlaubten Liste.
+Ein Anker pro Zeile, nur aus der erlaubten Liste, **höchstens {{MAX_ANKER}} Zeilen** — mehr verwirft der Schutzwall als zu dichte Genealogie. Fehlt dir ein passender Anker, nimm weniger; die Liste muss nicht gefüllt werden.
 === OFFENE_FRAGEN ===
 Null bis drei Fragen, die die Bestimmung offen lässt, eine pro Zeile (Metadaten, nicht im Text).
 

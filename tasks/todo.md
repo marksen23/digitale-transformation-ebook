@@ -114,11 +114,14 @@ Drei Befunde, alle an diesen Zahlen ablesbar:
 
 ### Phase 0b — zwei kleine, belegte Schulden (billig, unabhängig)
 
-- [ ] Anker-Obergrenze in der Ausgabe-Format-Zeile beider Dienst-Prompts
-      wiederholen. `genealogie: 9 Anker > 8` kam in **drei** Läufen in Folge,
-      obwohl „höchstens 8" im Prompt steht — dasselbe Muster wie
-      `minVorlaeufigkeit` (Fallstrick #16). Mit Test, dass beide Zahlen aus
-      `LIMITS` stammen.
+- [x] Anker-Obergrenze steht jetzt auch in der Ausgabe-Format-Zeile beider
+      Dienst-Prompts (`version` 6 bzw. 7). `baseVars` → exportiertes
+      `promptLimitVars`: die einzige Stelle, die `LIMITS` an Platzhalter
+      bindet. Drei Tests halten Prüfergrenze, gerenderte Zahl und die
+      Zurückweisung bei genau eins darüber zusammen; per `--dry-run` belegt,
+      dass die Zeile „höchstens 6" bzw. „höchstens 8 Zeilen" liest. Die
+      Doku-Behauptung, die Grenze stehe „seit immer" im Prompt, war halb wahr
+      und ist in CLAUDE.md #16 und `docs/metawerk.md` korrigiert.
 - [x] CLAUDE.md-Zahlen entstaubt: an beiden Stellen **353 kuratiert** (304
       published + 49 approved) von 657, Stand 2026-12-11, mit dem `jq`-Einzeiler
       daneben, der die aktuelle Zahl sagt.

@@ -209,18 +209,29 @@ vorige eingehalten hatte. Zwei Ursachen, beide behoben:
   alle Versuche, und der Korrekturtext trägt eine **Halte-Liste**: Regeln,
   die der letzte Entwurf einhielt, die frühere aber verletzten, stehen
   weiter da — ohne ihre veralteten Zahlen.
-- **Eine geprüfte Regel stand in keinem Prompt.** Die Anker nennen ihre
-  Obergrenze seit immer (`höchstens {{MAX_ANKER}}`), die
-  Vorläufigkeitsmarker nannten ihre Untergrenze nie — und der Prüfer zählt
-  nur seine eigenen Wendungen, nicht Offenheit überhaupt. Beides steht
-  jetzt in beiden Dienst-Prompts: `{{MIN_VORLAEUFIGKEIT}}` (aus
-  `LIMITS[art]`, kann also nicht driften) und die gezählten Wendungen als
-  Beispielliste. Ein Test prüft, dass jedes genannte Beispiel vom Prüfer
-  tatsächlich gezählt wird, damit Prompt und Prüfer zusammenbleiben.
+- **Eine geprüfte Regel stand in keinem Prompt.** Die Vorläufigkeitsmarker
+  nannten ihre Untergrenze nie — und der Prüfer zählt nur seine eigenen
+  Wendungen, nicht Offenheit überhaupt. Beides steht jetzt in beiden
+  Dienst-Prompts: `{{MIN_VORLAEUFIGKEIT}}` (aus `LIMITS[art]`, kann also
+  nicht driften) und die gezählten Wendungen als Beispielliste. Ein Test
+  prüft, dass jedes genannte Beispiel vom Prüfer tatsächlich gezählt wird,
+  damit Prompt und Prüfer zusammenbleiben.
+- **Die Anker-Obergrenze stand an der falschen Stelle** (korrigiert
+  12.12.2026). Hier stand, sie nenne sich „seit immer" — das war halb wahr
+  und darum irreführend: `höchstens {{MAX_ANKER}}` stand im **ANKER**-
+  Abschnitt, aber die Zeile des **Ausgabeformats** unter `=== ANKER ===`
+  sagte nur „Ein Anker pro Zeile, nur aus der erlaubten Liste". Das Modell
+  liest sie beim Schreiben des Blocks, und `genealogie: 9 Anker > 8` kam in
+  drei Läufen in Folge. Jetzt trägt die Format-Zeile die Grenze ebenfalls.
+  `promptLimitVars` (`pipeline.ts`) ist die einzige Stelle, die `LIMITS` an
+  Platzhalter bindet; drei Tests halten Prüfergrenze, gerenderte Zahl und
+  die Zurückweisung bei genau eins darüber zusammen. Eine Regel kann im
+  Prompt stehen und die Stelle doch nicht erreichen, die sie erfüllt —
+  deshalb prüft der Test die Format-Zeile, nicht die Datei.
 
 Die Formprinzipien selbst (`prompts/metawerk/formprinzipien.md`, wörtlich
 festgelegt) blieben unberührt: geändert wurden nur die Dienst-Prompts
-(`version` 3 → 4). Das ist wichtig, weil eine höhere
+(`version` 3 → 4, am 12.12.2026 weiter auf 6 bzw. 7). Das ist wichtig, weil eine höhere
 `formprinzipien_version` ältere Texte nur noch mit Warnungen messen würde
 (`validate.ts`) — eine Prompt-Version tut das nicht.
 
