@@ -1,97 +1,152 @@
-# Claude als Notnagel für die lebensnotwendigen KI-Funktionen
+# Fortsetzung nach den Ausgaben: das Begriffsnetz wieder zum Wachsen bringen
 
-**Auftrag (Markus):** Claude bleibt Notnagel, damit die Seite bei Gemini-
-Engpässen weiterläuft — aber **nicht** für alle KI-Funktionen, nur für die
-lebensnotwendigen. Gewählter Umfang: **`ask`, `enkidu`, `analyse`, `dialog`**.
-Ohne Notnagel bleiben bewusst `passage`, `translate` und der interne
-`werkRetrieval`-Pfad.
+**Stand 12.12.2026**, `main` = `846a8b2c`. Gemergt: Ausgaben-Plan (#172),
+Ausgaben-Schema + Validator (#173), `METAWERK_PAT` (#174), Bestimmung zu
+Spannung 4 (#171). Damit sind **alle fünf Spannungen abgedeckt** und Schritt 1
+des Ausgaben-Plans steht.
 
-## Ausgangslage (geprüft, nicht erinnert)
+## Was auf wen wartet (nicht auf mich)
 
-| Gruppe | Claude-Notnagel heute |
-|---|---|
-| Leser-KI (ask, enkidu, analyse, dialog, passage, translate) | **keiner** |
-| Admin-Kuratierung (Pre-Scoring, Synthese) | ja, via `*_BACKEND=claude` |
-| `rerankWithClaude` | optional, hinter `RAG_RERANK=1`, degradiert sauber |
+| offen | bei wem | warum |
+|---|---|---|
+| 3 `raw`-Bestimmungen prüfen | Markus | `pnpm metawerk review BST-…@vN --status geprueft --actor markus` |
+| A1 erklären (`anlass` + Vorwort) | Markus | Autoren-Akt; die CLI verweigert ohne beides |
+| `METAWERK_PAT` setzen | Markus | Repo-Secret; gehört nicht in Claudes Hände |
+| Begriffs-Anker AND → OR | Markus | 3 divergente Fälle sind dünn; Autoren-Entscheidung |
+| #160 schließen | Markus | nach #171 nicht mergebar (gleiche `v1.md`) |
 
-Die Lage ist also invers zur Absicht: Claude kann nur dort einspringen, wo es
-die Seite **nicht** rettet. `_claudeFailLogged` in `geminiText.ts` sieht wie ein
-Failover aus, ist aber ein Namensrest — nur ein Log-Zähler.
+Daraus folgt die Reihenfolge: die **Ausgaben-Fortsetzung** (Schritt 3, Routen
+`/ausgaben/` im Seiten-Repo) hat erst Sinn, wenn A1 existiert — sonst baue ich
+eine Ansicht auf nichts. Also zuerst das, was ganz in diesem Repo liegt und
+belegbar kaputt ist: die Begriffs-Reifung.
 
-## Zwei Engstellen
+## Ausgangslage (gemessen, nicht erinnert)
 
-- `generateFlashContent` (`geminiText.ts`) — von allen vier genutzt, **aber auch**
-  von `passage`, `translate`, `werkRetrieval`. Der Notnagel darf deshalb nicht
-  pauschal hinein, sondern muss pro Aufrufstelle gewählt werden.
-- `streamGeminiSSE` (`geminiStream.ts`) — nur `analyse` + `dialog`.
+`client/public/resonanzen-concept-candidates.json`, erzeugt 2026-12-11:
+
+```
+stats: curated 353 · uncovered 353 · candidatesCount 21 · concepts 50
+thresholds: DISTINCT_MIN 0.10 · EVIDENCE_MIN 3 · CLUSTER_SIM 0.78 · MAX_FRACTION 0.20
+```
+
+Die 21 Vorschläge im Wortlaut:
+
+> urteil, gilgamesch, soll, frage, **freiheit**, **erkenntnis**, analyse, deine,
+> prinzip, **vernunft**, pfad, bedeutet, **denken**, vorwort, levinas, synthese,
+> **selbst**, **echo**, triade, triade, scheint
+
+Drei Befunde, alle an diesen Zahlen ablesbar:
+
+1. **`DISTINCT_MIN` ist ein No-Op.** `uncovered 353` von `curated 353`: der
+   Vorfilter lässt **100 %** durch. Grund ist kein Tippfehler, sondern ein
+   Domänen-Bruch: die Begriffs-Embeddings fassen Label + kurze Beschreibung,
+   die Einträge lange Q&A-Prosa. Die Kosinus-Nähe zwischen beiden liegt
+   strukturell unter 0.90, also ist `1−sim ≥ 0.10` immer wahr. Eine Schwelle,
+   die nie greift, sieht aus wie ein Schutzwall und ist keiner.
+2. **Labels kollidieren mit dem Kanon.** 6 der 21 — `freiheit`, `erkenntnis`,
+   `vernunft`, `denken`, `selbst`, `echo` — sind **bestehende** Begriffe
+   (`conceptGraph.ts`). Dazu Funktions- und Meta-Wörter (`deine`, `bedeutet`,
+   `scheint`, `soll`, `frage`, `vorwort`, `analyse`) und ein Duplikat
+   (`triade` zweimal). Brauchbar bleiben vielleicht fünf.
+3. **Ein erhobener Knoten ohne Kante ist nur eine Warnung.**
+   `concept-graph-utils.ts` prüft `isolated-node` über **alle** Knoten gleich,
+   und Isolation ist absichtlich `warning` (ob ein handgesetzter Begriff
+   angebunden gehört, ist Begriffsarbeit). Für einen **erhobenen** Knoten gilt
+   das nicht: dass er unverbunden bleibt, ist ein Fehler des Erhebungswegs.
+   Heute fällt das nicht auf — es sind 0 dynamische Knoten da (7 Kanten).
 
 ## Entwurfsentscheidungen
 
-1. **Auslöser nur Erschöpfung, nicht jeder Fehler.** `classifyError` liefert
-   bereits `billing | quota | auth | transient`. Der Notnagel greift nur bei
-   `billing`/`quota` — sonst zahlt man Anthropic für jeden Netzwerkhänger.
-2. **Beim Streaming nur VOR dem ersten Token.** `streamGeminiSSE` scheitert
-   genau an einer Stelle vor dem Flush (`if (!upstream)`), dort liegt `lastCls`
-   schon vor. Nach dem ersten Delta wird **nicht** gewechselt — sonst entstünde
-   eine halb-Gemini/halb-Claude-Antwort.
-3. **Wahrheit im Korpus.** Die Routen loggen `model: "gemini-2.5-flash"` fest
-   verdrahtet. Antwortet Claude, muss das im Eintrag stehen — der Korpus fließt
-   über RAG zurück und in die Voice-Scores; eine Falschzuschreibung würde das
-   Werk verfälschen. Darum trägt das Ergebnis `servedBy`, und die Routen loggen
-   dieses Feld.
-4. **`temperature` geht verloren.** Die Leser-Routen setzen bewusst hohe Werte
-   (Enkidu 0.9, Dialog 0.85). Die Anthropic-API nimmt `temperature` seit
-   2026-10-21 nicht mehr an. Notnagel-Antworten klingen also etwas anders —
-   besser als eine tote Seite, aber kein stiller Ersatz. Wird dokumentiert.
-5. **Default an.** Ein Notnagel, der erst eingeschaltet werden muss, hilft im
-   Ernstfall nicht. Abschaltbar via `VITAL_CLAUDE_FALLBACK=0`.
+1. **Kollision ist kein Müll, sondern Gravitation.** Ein Cluster, dessen Label
+   auf `freiheit` zeigt, ist Evidenz, dass sich Korpus-Material um einen
+   **bestehenden** Begriff sammelt. Es gehört nicht verworfen, sondern als
+   `belongsTo: freiheit` ausgewiesen — genau das Material, das Phase A
+   akkumulieren soll. Nur echte neue Begriffe bleiben Kandidaten.
+2. **Stoppwörter aus den Daten, nicht aus einer Liste.** Ein Wort, das in mehr
+   als X % aller Einträge vorkommt, trägt keinen Begriff. Das ist messbar und
+   altert nicht, anders als eine gepflegte Verbotsliste.
+3. **Die Schwelle relativ, nicht absolut.** Statt eines Kosinus-Werts, der die
+   Domänen-Differenz ignoriert, ein Quantil der **gemessenen** Verteilung. Die
+   Kalibrierung gehört als Skript ins Repo (wie `verify-concept-voice.mjs`),
+   damit sie nachprüfbar bleibt statt einmalig zu stimmen.
+4. **Verhindern vor Erkennen.** Ein erhobener Knoten sitzt schon jetzt
+   deterministisch an einem Anker-Begriff. Diese Anbindung soll beim Erheben
+   als Kante mitgeschrieben werden; die Validator-Regel ist das Netz darunter,
+   nicht der Mechanismus.
+5. **Nichts wird überschrieben.** Alles additiv, wie das ganze Netz: keine
+   Zeile in `conceptGraph.ts`.
 
 ## Plan
 
-- [ ] `server/lib/vitalFallback.ts` — Schalter, Erschöpfungs-Erkennung,
-      contents→Claude-Prompt, `generateVitalContent`
-- [ ] `geminiStream.ts` — `vital`-Opt-in, Rettung vor dem ersten Token,
-      Rückgabe um `servedBy` erweitern
-- [ ] `ask`, `enkidu`, `analyse`, `dialog` umstellen + `servedBy` loggen
-- [ ] Tests (Auslöser, Nicht-Auslöser, Modell-Zuschreibung, Streaming)
-- [ ] `pnpm check` + `pnpm test`
-- [ ] CLAUDE.md: ENV + Politik dokumentieren
+### Phase 0 — die Kandidatenliste brauchbar machen (dieses Repo, belegbar)
+
+- [ ] `scripts/verify-concept-candidates.mjs`: Verteilung von `1−maxCosine`
+      über die kuratierten Einträge (Quantile), Kollisions- und
+      Funktionswort-Anteil der aktuellen Liste. Rein messend, wie
+      `verify-concept-voice.mjs`; läuft im `validate-corpus`-Rebuild advisory.
+- [ ] `DISTINCT_MIN` auf ein begründetes Quantil umstellen (Wert aus der
+      Messung, nicht geraten) — oder, wenn die Messung zeigt, dass der
+      Vorfilter nichts beitragen kann, ihn **ersatzlos streichen** und nur die
+      Centroid-Distinktheit behalten. Welches von beiden, entscheidet die Zahl.
+- [ ] Labels gegen den Kanon prüfen (Begriffs-IDs, Labels, Wortteile, **plus**
+      dynamische Knoten) → `belongsTo` statt Vorschlag.
+- [ ] Datengetriebene Stoppwort-Schwelle (Dokumentfrequenz) gegen `deine`,
+      `bedeutet`, `scheint`.
+- [ ] Kandidaten nach Label deduplizieren (`triade` zweimal).
+- [ ] Tests in `scripts/__tests__/` auf der reinen Logik (Kollision, Stoppwort,
+      Dedupe, Quantil) — Rechnung nach `scripts/lib/`, damit sie ohne IO läuft.
+- [ ] `ConceptCandidatesPanel.tsx`: `belongsTo`-Fälle getrennt zeigen, nicht
+      als neue Begriffe.
+
+### Phase 0b — zwei kleine, belegte Schulden (billig, unabhängig)
+
+- [ ] Anker-Obergrenze in der Ausgabe-Format-Zeile beider Dienst-Prompts
+      wiederholen. `genealogie: 9 Anker > 8` kam in **drei** Läufen in Folge,
+      obwohl „höchstens 8" im Prompt steht — dasselbe Muster wie
+      `minVorlaeufigkeit` (Fallstrick #16). Mit Test, dass beide Zahlen aus
+      `LIMITS` stammen.
+- [ ] CLAUDE.md-Zahlen entstauben: „135 kuratiert (Stand 2026-06-22)" — es sind
+      **353**. Das Dokument hält seine eigene Lehre nicht (vgl. den Absatz über
+      die Test-Anzahl). Zahl nennen oder weglassen, nicht veralten lassen.
+
+### Phase A — Gravitation akkumulieren
+
+- [ ] `client/public/concept-gravitation.json`, append-only: was heute
+      `LandkartePage.tsx:150` pro Render neu rechnet und vergisst, wird ein
+      Verlauf. Ohne das kann nichts „reifen", weil nichts sich sammelt.
+- [ ] Im `validate-corpus`-Rebuild fortschreiben, nie überschreiben.
+
+### Phase B — Reifegrade messen
+
+- [ ] Fünf Maße je werdender Verbindung/Begriff: `degree`, `spread`,
+      `persistence`, `distinctness`, `evidence`. Reif ab `degree ≥ 3`.
+- [ ] `::notice::` im Rebuild, sobald etwas reif ist — das Signal, nicht die
+      Tat (Muster aus #119).
+
+### Phase C — Schutzwall unter dem Erhebungsweg
+
+- [ ] Anker-Kante beim Erheben eines Knotens mitschreiben
+      (`/api/admin/propose-concept`).
+- [ ] Regel `isolated-promoted-node` als **Fehler** (dynamische Knoten),
+      `isolated-node` bleibt `warning` (handgesetzte).
+
+### Danach, erst wenn A1 existiert
+
+- [ ] Ausgaben-Plan Schritt 3: Routen `/ausgaben/`, `/ausgaben/<A>/` im Repo
+      `marksen23/resonanzvernunft` (Astro). Das Repo hängt nicht an dieser
+      Session — muss attachiert werden.
+- [ ] Schritt 4 (Differenz-Ansicht) braucht A2, Schritt 5 braucht Schritt 4.
+
+## Grenzen dieses Plans
+
+- **Er macht keinen Begriff.** Phase 0 macht die Vorschlagsliste lesbar; ob ein
+  Kandidat ein Begriff ist, entscheidet ein Mensch. Von 21 bleiben nach dem
+  Filter vielleicht fünf, und das ist das ehrliche Ergebnis, kein Verlust.
+- **Phase A und B zeigen sich erst mit Zeit.** Ein Verlauf mit einem Datenpunkt
+  ist kein Verlauf. Die Maße werden erst in Wochen aussagekräftig.
+- **Der Engpass bleibt die Kuratierung.** 353 von ~615 sind kuratiert. Alles
+  Wachstum skaliert damit, und daran ändert kein Mechanismus etwas.
 
 ## Review
 
-### Umgesetzt
-
-| Datei | Änderung |
-|---|---|
-| `server/lib/vitalFallback.ts` (neu) | Schalter, Erschöpfungs-Erkennung, `contentsToPrompt`, `claudeRescue`, `generateVitalContent`, Statistik |
-| `server/lib/geminiStream.ts` | `vital`-Opt-in; Rettung im Zweig `if (!upstream)`; Rückgabe jetzt `StreamResult {text, servedBy, rescued}` |
-| `ask`, `enkidu`, `analyse`, `dialog` | nutzen `generateVitalContent` / `vital: true` und loggen `servedBy` |
-| `server/__tests__/vitalFallback.test.ts` (neu) | 16 Tests |
-| `CLAUDE.md` | ENV-Zeile, Abschnitt „Notnagel-Politik“, Fallstrick #9 korrigiert |
-
-### Was die Tests zusichern
-
-- Gemini antwortet → **kein** Claude-Call (`expect(callClaudeMock).not.toHaveBeenCalled()`)
-- 500er/400er → **kein** Claude-Call (kein Geld ohne Engpass)
-- 402 → Claude antwortet, `servedBy` ist das Claude-Modell, **nicht** `gemini-2.5-flash`
-- `temperature` wird Claude **nicht** übergeben (die API lehnt sie ab)
-- abgeschaltet oder ohne Anthropic-Key → ursprünglicher Gemini-Fehler bleibt stehen
-- Streaming mit `vital` → Claude-Text als Delta; **ohne** `vital` weiterhin der
-  Kontingent-Hinweis (Beleg, dass `passage`/`translate` außen vor bleiben)
-
-### Verifikation
-
-- `pnpm check` grün
-- `pnpm vitest run` → 458 bestanden, **1 vorbestehender Fehlschlag**:
-  `kernsatzI18n` meldet `ERK-14FGSC7: expected undefined to be true` — ein
-  veröffentlichter Kernsatz ohne englische Übersetzung. Per `git stash` gegen
-  unveränderten `main` gegengeprüft: identisch. Inhaltslücke, kein Codefehler;
-  die Übersetzung ist Autorenarbeit und bleibt bei Markus.
-
-### Bewusst nicht getan
-
-- `/api/dialog/persist` loggt weiter fest `gemini-2.5-flash`. Dort liefert der
-  **Client** die Antwort; der Server weiß nicht, wer sie erzeugt hat. Das
-  sauber zu lösen hieße, das Modell im Client mitzuführen — eigener Umbau.
-- Keine Admin-Health-Kachel. `getVitalFallbackStats()` ist vorbereitet, aber
-  nicht angebunden — wäre eigener Scope.
+(wird nach der Umsetzung gefüllt)
