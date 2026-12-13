@@ -487,6 +487,7 @@ jobs:
                 client/public/resonanzen-node-density.json \
                 client/public/resonanzen-link-predictions.json \
                 client/public/concept-gravitation.json \
+                client/public/concept-ripeness.json \
                 client/public/resonanzen-anchor-clusters.json \
                 client/public/resonanzen-corpus-map.json \
                 client/public/werk-chunks.json \

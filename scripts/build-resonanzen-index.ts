@@ -29,8 +29,11 @@ import {
   type CandidateEntry,
 } from "./lib/concept-candidates-utils.js";
 import {
-  advanceGravitation, computeGravitationSnapshot, loadGravitationContext,
+  advanceGravitation, computeGravitationSnapshot, loadGravitationContext, parseHistory,
 } from "./lib/concept-gravitation-utils.js";
+import {
+  computeEdgeRipeness, ripeNotices, ripenessThresholdsFromEnv,
+} from "./lib/concept-ripeness-utils.js";
 import { applyPrinzipGroupDensity, canonicalDensityStats } from "../shared/prinzipDensity.js";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -52,6 +55,9 @@ const CONCEPT_EDGES_FILE = path.join(ROOT, "client/public/concept-edges.json");
 // die kein Rebuild zurueckholt — deshalb wird sie nie neu geschrieben, nur
 // ergaenzt, und bei Unlesbarkeit gar nicht angefasst.
 const GRAVITATION_OUTPUT = path.join(ROOT, "client/public/concept-gravitation.json");
+// Reifegrade der werdenden Verbindungen (Phase B). Jederzeit neu berechenbar
+// aus Verlauf + Index — anders als der Verlauf selbst.
+const RIPENESS_OUTPUT = path.join(ROOT, "client/public/concept-ripeness.json");
 const ANCHOR_CLUSTERS_OUTPUT = path.join(ROOT, "client/public/resonanzen-anchor-clusters.json");
 const CORPUS_MAP_OUTPUT = path.join(ROOT, "client/public/resonanzen-corpus-map.json");
 const QUESTIONS_OUTPUT = path.join(ROOT, "client/public/resonanzen-questions.json");
@@ -426,6 +432,7 @@ async function main() {
   // Begriffs-Kandidaten brauchen die Vektoren (mit Gemini-Path: `embeddings`,
   // sonst der von-Platte-geladene `mapEmbeddings`-Fallback wie die corpus-map).
   writeConceptGravitation(entries);
+  writeEdgeRipeness(entries);
   writeConceptCandidates(entries, embeddings ?? mapEmbeddings);
   const questionChains = await writeQuestions(entries, embeddings ?? mapEmbeddings);
   writeErkenntnisCandidates(entries, embeddings ?? mapEmbeddings, questionChains);
@@ -636,13 +643,16 @@ function writeLinkPredictions(entries: ResonanzEntry[]): void {
  *  Rechnung UND Entscheidung stehen in scripts/lib/concept-gravitation-utils.ts
  *  (computeGravitationSnapshot, advanceGravitation) — hier bleibt nur das IO.
  *  Die drei Regeln oben sind dort geprüft, nicht hier gehofft. */
-function writeConceptGravitation(entries: ResonanzEntry[]): void {
-  const minCo = parseInt(process.env.GRAVITATION_MIN_CO ?? "2", 10);
+/** Was das Netz schon führt — dieselbe Funktion, die
+ *  `pnpm verify:concept-gravitation` benutzt. Gravitation (Phase A) und
+ *  Reifegrade (Phase B) MÜSSEN denselben Begriffs-Bestand sehen: die Paare
+ *  der Reifegrade kommen aus dem Verlauf, und ein erhobener Begriff, den nur
+ *  eine der beiden Seiten kennt, bekäme dort falsche Nachbarschaften. Das
+ *  schließt `concept-nodes.json` ein, das `loadAllNodeIds()` (Regex über
+ *  `conceptGraph.ts`) nicht sieht. */
+function gravitationContext() {
   const read = (f: string) => (fs.existsSync(f) ? fs.readFileSync(f, "utf-8") : null);
-
-  // Was das Netz schon führt — dieselbe Funktion, die
-  // `pnpm verify:concept-gravitation` benutzt.
-  const ctx = loadGravitationContext({
+  return loadGravitationContext({
     nodes: NODES,
     prinzipGroups: PRINZIP_GROUPS,
     edges: [...EDGES, ...LEITMOTIV_EDGES],
@@ -650,6 +660,12 @@ function writeConceptGravitation(entries: ResonanzEntry[]): void {
     promotedEdgesFile: CONCEPT_EDGES_FILE,
     readFile: read,
   });
+}
+
+function writeConceptGravitation(entries: ResonanzEntry[]): void {
+  const minCo = parseInt(process.env.GRAVITATION_MIN_CO ?? "2", 10);
+  const read = (f: string) => (fs.existsSync(f) ? fs.readFileSync(f, "utf-8") : null);
+  const ctx = gravitationContext();
   if (ctx.knownNodeIds.size === 0) {
     console.warn("[build-resonanzen-index] gravitation: keine Begriffs-IDs gefunden — nicht geschrieben");
     return;
@@ -676,6 +692,56 @@ function writeConceptGravitation(entries: ResonanzEntry[]): void {
     if (process.env.GITHUB_ACTIONS) console.log(`::warning::Gravitations-Verlauf: ${res.warning}`);
   }
   console.log(`[build-resonanzen-index] gravitation: ${res.log}`);
+}
+
+/** Reifegrade der werdenden Verbindungen (Phase B)
+ *  → client/public/concept-ripeness.json.
+ *
+ *  Beantwortet die Frage, die der Verlauf allein nicht beantwortet: eine
+ *  werdende Verbindung steht mit einer Zahl da — trägt sie, oder treffen sich
+ *  nur zwei häufige Begriffe so oft, wie der Zufall es vorsieht?
+ *
+ *  Fünf Maße, Rechnung in scripts/lib/concept-ripeness-utils.ts. Reif ist das
+ *  SIGNAL, nicht die Tat: erhoben wird von Hand (/api/admin/promote-edge).
+ *  Diese Datei ist jederzeit neu berechenbar (Verlauf + Index) — sie darf
+ *  also überschrieben werden, anders als der Verlauf.
+ *
+ *  `persistence` braucht eine Reihe. Mit einem Punkt ist sie 1 und damit unter
+ *  jeder sinnvollen Schwelle; nichts ist reif, und das ist richtig so, nicht
+ *  ein Fehler. */
+function writeEdgeRipeness(entries: ResonanzEntry[]): void {
+  const existing = fs.existsSync(GRAVITATION_OUTPUT) ? fs.readFileSync(GRAVITATION_OUTPUT, "utf-8") : null;
+  const history = existing === null ? null : parseHistory(existing);
+  if (!history) {
+    console.log("[build-resonanzen-index] ripeness: kein lesbarer Verlauf — übersprungen");
+    return;
+  }
+  const result = computeEdgeRipeness({
+    history,
+    entries: entries.map(e => ({ status: e.status, endpoint: e.endpoint, nodeIds: e.nodeIds })),
+    knownNodeIds: gravitationContext().knownNodeIds,
+    thresholds: ripenessThresholdsFromEnv(process.env),
+  });
+  fs.writeFileSync(RIPENESS_OUTPUT, JSON.stringify({
+    generatedAt: new Date().toISOString(),
+    basis: "curated",
+    ...result,
+  }, null, 2));
+
+  const st = result.stats;
+  console.log(
+    `[build-resonanzen-index] ripeness: ${st.pairs} werdende Verbindungen, ${st.ripe} reif ` +
+    `(${st.points} Verlaufspunkte, maxPersistence=${st.maxPersistence}, maxDegree=${st.maxDegree}, ` +
+    `median degree=${st.medianDegree} spread=${st.medianSpread} lift=${st.medianLift})`,
+  );
+  // Das Signal gehört in die CI-Oberfläche, nicht nur ins Log.
+  for (const line of ripeNotices(result)) {
+    console.log(`[build-resonanzen-index] ripeness: REIF — ${line}`);
+    if (process.env.GITHUB_ACTIONS) console.log(`::notice::Reife Verbindung: ${line}`);
+  }
+  if (st.points < 2 && process.env.GITHUB_ACTIONS) {
+    console.log("::notice::Reifegrade: der Verlauf hat erst einen Punkt — `persistence` ist für alle 1 und sagt nichts.");
+  }
 }
 
 /** Wort → Begriffs-ID für alles, was das Netz schon führt: statische Begriffe,

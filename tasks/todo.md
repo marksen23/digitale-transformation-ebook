@@ -147,16 +147,36 @@ Drei Befunde, alle an diesen Zahlen ablesbar:
 - [x] `scripts/verify-concept-gravitation.ts` (`pnpm verify:concept-gravitation`),
       rein lesend, advisory im Rebuild. Erster gemessener Stand: 52 Begriffe,
       50 berührt, 48 werdende Verbindungen, 353/657 kuratiert.
-- [ ] **Offen, bewusst:** die erste Zeile der Datei schreibt der nächste
-      Rebuild auf `main` — ein Punkt aus einem Lauf ohne Gemini-Key wäre kein
-      Punkt des Mechanismus, sondern einer von Hand.
+- [x] Die erste Zeile der Datei hat der Rebuild auf `main` geschrieben
+      (Lauf `49013885977` auf `711939e7`, Guardian-Commit `947365e0`): ein
+      Punkt, 2026-12-12, 353/657 kuratiert, 50/52 Begriffe berührt, 48
+      werdende Verbindungen — deckungsgleich mit der lokalen Messung. Bewusst
+      kein Punkt von Hand: ein Lauf ohne Gemini-Key wäre keiner des
+      Mechanismus gewesen.
 
 ### Phase B — Reifegrade messen
 
-- [ ] Fünf Maße je werdender Verbindung/Begriff: `degree`, `spread`,
-      `persistence`, `distinctness`, `evidence`. Reif ab `degree ≥ 3`.
-- [ ] `::notice::` im Rebuild, sobald etwas reif ist — das Signal, nicht die
-      Tat (Muster aus #119).
+- [x] Sechs Maße je werdender Verbindung: `evidence`, `degree`, `spread`,
+      `endpointSpread`, `persistence`, `lift`. Reif = alle sechs halten.
+      `scripts/lib/concept-ripeness-utils.ts` → `concept-ripeness.json`.
+      Zwei Abweichungen vom Plan, beide gemessen und begründet in
+      `docs/begriffs-reifung.md` → 10: `distinctness` (`1−maxCosine`) ist für
+      ein Begriffs-**Paar** nicht definiert und durch `lift` ersetzt; `spread`
+      schneidet heute nichts, was `degree` nicht schon schneidet (12
+      verworfene Paare, alle mit degree 1), und der Zweck „Schutz gegen die
+      Fälschung" wird von `endpointSpread` getragen — 14 der 25 Paare über der
+      `degree`-Schwelle beziehen ihre ganze Evidenz aus einem einzigen
+      Endpoint.
+- [x] `::notice::` im Rebuild, sobald etwas reif ist — das Signal, nicht die
+      Tat (Muster aus #119). Reif sind heute **0 von 48**, weil
+      `persistence ≥ 3` bei einem Verlaufspunkt nicht erfüllbar ist; ohne
+      diese Bedingung wären es 6. Der Lauf sagt das selbst, damit die Null
+      nicht als Befund gelesen wird.
+- [x] Nebenbefund, eigener Wächter: `concept-ripeness.json` fällt wie
+      `concept-gravitation.json` **nicht** unter den `git add`-Glob
+      `client/public/resonanzen-*.json`. `scripts/__tests__/corpusArtifacts.test.ts`
+      verlangt jetzt für JEDEN `client/public/`-Pfad eines Build-Skripts einen
+      Eintrag in der add-Liste oder einen begründeten in `READ_ONLY`.
 
 ### Phase C — Schutzwall unter dem Erhebungsweg
 
