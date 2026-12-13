@@ -1,6 +1,17 @@
 {
-  "generatedAt": "2026-12-11T16:49:48.354Z",
+  "generatedAt": "2026-12-13T19:38:29.045Z",
   "drafts": [
+    {
+      "id": "ERK-103D7AF",
+      "answerId": "MXEUZ122-1D727566",
+      "questionSourceId": "MXEUX67A-9AD65D28",
+      "kernsatz": "Das sedimentierte Gewicht der im Dunkeln wurzelnden Erfahrung löst sich in reine Schwingungsfähigkeit auf und verwandelt den Sprung ins Ungewisse aus einem Sturz in die tragende Resonanz mit dem Neuen.",
+      "conceptAnchor": "lm-verwandlung",
+      "distinctness": 0.222,
+      "distilledAt": "2026-12-13T19:38:24.612Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "65eba5602ee52129"
+    },
     {
       "id": "ERK-10IDUCZ",
       "answerId": "MWP86K27-E36FC029",
@@ -11,6 +22,17 @@
       "distilledAt": "2026-11-20T17:07:42.098Z",
       "distilledModel": "gemini-2.5-pro",
       "sourceHash": "997d30d7559b93b7"
+    },
+    {
+      "id": "ERK-120WBBE",
+      "answerId": "MXETYPH4-4D590F4D",
+      "questionSourceId": "MX2ZI6SO-0FA9EDC1",
+      "kernsatz": "Erst wo das Scheitern lückenloser Steuerung als Einladung begriffen wird, verwandelt sich die Reibung des Unverfügbaren in den eigentlichen Freiheitsraum menschlicher Antwortfähigkeit.",
+      "conceptAnchor": "freiheit",
+      "distinctness": 0.22,
+      "distilledAt": "2026-12-13T19:38:28.645Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "3b03cc35b8188e2a"
     },
     {
       "id": "ERK-129GU6Q",
@@ -33,6 +55,17 @@
       "distilledAt": "2026-12-03T09:16:48.619Z",
       "distilledModel": "gemini-2.5-pro",
       "sourceHash": "7d2cb1156c263bb7"
+    },
+    {
+      "id": "ERK-12DWOX0",
+      "answerId": "MXI1HT8Y-62E7EAF3",
+      "questionSourceId": "MX2ZI6SO-0FA9EDC1",
+      "kernsatz": "Freiheit erwächst nicht aus verordneter Sicherheit, sondern verlangt eine Architektur des Zögerns, die das Unverfügbare gegen den Glättezwang digitaler Berechenbarkeit als fruchtbare Reibung freisetzt.",
+      "conceptAnchor": "freiheit",
+      "distinctness": 0.224,
+      "distilledAt": "2026-12-13T19:38:16.099Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "4e15fd6403c5b9ca"
     },
     {
       "id": "ERK-12X34M",
@@ -79,6 +112,17 @@
       "sourceHash": "09a94834e0d971b1"
     },
     {
+      "id": "ERK-14LYG7U",
+      "answerId": "MXJ7VROT-82C2D1E5",
+      "questionSourceId": "MWCAYLHK-2C8B7B73",
+      "kernsatz": "Weil der digitale Strom das Nervensystem unwiderruflich transformiert hat, greift jedes Gestalten ins Leere, das noch an die Fiktion einer unberührten, souveränen Vernunft vor der Maschine glaubt.",
+      "conceptAnchor": "gelassenheit",
+      "distinctness": 0.224,
+      "distilledAt": "2026-12-13T19:38:18.196Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "6701c1de6462af12"
+    },
+    {
       "id": "ERK-14ZTQW9",
       "answerId": "MWCBD76M-4F8E62A5",
       "questionSourceId": "MWCB6LYL-2D0E2114",
@@ -99,6 +143,17 @@
       "distilledAt": "2026-11-11T16:38:43.474Z",
       "distilledModel": "gemini-2.5-pro",
       "sourceHash": "95f6c4f307d42e6c"
+    },
+    {
+      "id": "ERK-16OOEPB",
+      "answerId": "MXEU3EHI-4CB3D378",
+      "questionSourceId": "MXEU1PY8-678C0535",
+      "kernsatz": "Unverfügbares Verweilen verweigert sich jeder methodischen Verplanung und befreit die Zeit aus dem Verwertungszwang, indem es als zweckfreie Unterbrechung mitten im Getriebe das bloße Erfahren wiedergewinnt.",
+      "conceptAnchor": "gelassenheit",
+      "distinctness": 0.23,
+      "distilledAt": "2026-12-13T19:38:14.026Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "d9e2267d0e3ec414"
     },
     {
       "id": "ERK-16ZTXXQ",
@@ -343,6 +398,17 @@
       "sourceHash": "75dc8f433559a7ee"
     },
     {
+      "id": "ERK-1KWDXXC",
+      "answerId": "MXI1MVEC-BFA39671",
+      "questionSourceId": "MXI1L50W-C92E95C4",
+      "kernsatz": "Indem das Verweilen die Monumente der Effizienz auflöst, sedimentiert die entlastete Gegenwart das Unverfügbare als tragenden Grund und verwandelt verhärtete Profile in durchlässige Resonanzfähigkeit für das Kommende.",
+      "conceptAnchor": "zeit",
+      "distinctness": 0.223,
+      "distilledAt": "2026-12-13T19:38:22.573Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "76fb25cf8204b9ff"
+    },
+    {
       "id": "ERK-1NB79CE",
       "answerId": "MWHLW24R-959992F9",
       "questionSourceId": "MWCASDSY-E712A809",
@@ -396,6 +462,17 @@
       "distilledAt": "2026-12-04T16:07:37.605Z",
       "distilledModel": "gemini-2.5-pro",
       "sourceHash": "0c21ebb53a24e9ef"
+    },
+    {
+      "id": "ERK-1UOH2C8",
+      "answerId": "MXEUKMLB-11F521B2",
+      "questionSourceId": "MXEUITVK-87F0D9F9",
+      "kernsatz": "Erst im tastenden Innehalten des Fließens empfängt die Existenz durch das Echo des Anderen eine gestaltende Bleibe, die den ungesicherten Augenblick ohne jede starre Konservierung beheimatet.",
+      "conceptAnchor": "moment",
+      "distinctness": 0.224,
+      "distilledAt": "2026-12-13T19:38:20.399Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "b6aae61506df2d40"
     },
     {
       "id": "ERK-1UZXIEF",
@@ -605,6 +682,17 @@
       "distilledAt": "2026-11-11T16:39:01.971Z",
       "distilledModel": "gemini-2.5-pro",
       "sourceHash": "bfacdd433df3c5a0"
+    },
+    {
+      "id": "ERK-EU2JE",
+      "answerId": "MXEUV7UZ-55667DAB",
+      "questionSourceId": "MXEUTPHL-0907D043",
+      "kernsatz": "Indem das Festhalten der Schwere sich in die Kunst des leichten Abdrucks verwandelt, wird die eigene Begrenztheit zur schützenden Kontur, an der das Unendliche lesbar hervortritt.",
+      "conceptAnchor": "lm-verwandlung",
+      "distinctness": 0.222,
+      "distilledAt": "2026-12-13T19:38:26.742Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "9d518c7ed3d605c1"
     },
     {
       "id": "ERK-H05RE1",
