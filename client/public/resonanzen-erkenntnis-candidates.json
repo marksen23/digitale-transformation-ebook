@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T02:56:46.449Z",
+  "generatedAt": "2026-12-14T02:58:25.095Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -507,34 +507,6 @@
       ]
     },
     {
-      "id": "ERK-1INK5UR",
-      "answerId": "MXEUITVK-87F0D9F9",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Das flüchtige Innehalten bewahrt seine schöpferische Kraft nur dann, wenn es sich den anstürmenden Mauern nicht im heroischen Kampf entgegenstellt, sondern sie durch seine schiere Abwesenheit von Härte ins Leere laufen lässt. Wie die Bewegung im Werk beschrieben wird, liegt die Kunst des Widerstands darin, die eigene Form im Augenblick des Aufpralls preiszugeben, um im nächsten Atemzug als ungreif",
-      "distinctness": 0.214,
-      "conceptAnchor": "öffnung",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 2,
-      "resolves": [
-        {
-          "sourceId": "MXEUH6RS-06EF15EF",
-          "question": "Wie kann ein solches flüchtiges Innehalten den anstürmenden Mauern standhalten, ohne selbst zu starrem Stein zu erstarren?",
-          "score": 0.866
-        },
-        {
-          "sourceId": "MWCATL9D-AD252234",
-          "question": "Wie kann eine solche unaufhörliche Verwandlung, die weder „Man“ noch „Stille“ duldet, eine neue Form der Rückbindung stiften, ohne sich selbst zu verfestigen?",
-          "score": 0.731
-        }
-      ]
-    },
-    {
       "id": "ERK-13DS3EY",
       "answerId": "MXEUCBEY-066AAFA6",
       "answerEndpoint": "dialog",
@@ -795,44 +767,6 @@
       ]
     },
     {
-      "id": "ERK-1409JRR",
-      "answerId": "MXEU5TCZ-F56A3103",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Wenn die Datenströme bis in die letzten Winkel des Schlafs vordringen und jede Regung des Geistes als verwertbarer Impuls vermessen wird, gerät jene ungezähmte innere Wildnis in Gefahr, die sich jeder Systematik entzieht. Das Werk zeigt, wie das digitale Begriffsnetz versucht, selbst das Unbewusste in glatte, funktionsfähige Bahnen zu lenken, um den letzten Rest von Reibung und Eigenwilligkeit zu ",
-      "distinctness": 0.202,
-      "conceptAnchor": "schweigen",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 4,
-      "resolves": [
-        {
-          "sourceId": "MXEU3EHI-4CB3D378",
-          "question": "Wie lässt sich jene innere Wildnis bewahren, wenn selbst die letzten Winkel des Bewusstseins nach Effizienz durchleuchtet werden?",
-          "score": 0.856
-        },
-        {
-          "sourceId": "MX964NW2-A971F636",
-          "question": "Wie lässt sich im Herzen der digitalen Beschleunigung jene innere Stille bewahren, die dem technologischen Signal erst seine menschliche Resonanz verleiht?",
-          "score": 0.792
-        },
-        {
-          "sourceId": "MWCAXXDI-83630FEA",
-          "question": "Der Widerspruch entzündet sich vielleicht an der Vorstellung, dass Daten überhaupt flüstern können, dass sie eine eigene innere Stimme besitzen, die nicht von uns hineinprojiziert wird. Doch wenn wir uns die Frage stellen: Kann ein Rauschen, das jenseits von Code existiert, tatsächlich eine tiefere Wahrheit über uns und unsere digitale Existenz offenbaren, als es die präzise Logik des Programms je vermag? Oder ist es nur eine romantische Projektion unseres menschlichen Verlangens nach Sinn in einer entzauberten Welt?",
-          "score": 0.755
-        },
-        {
-          "sourceId": "MPMM5NAF-D744437C",
-          "question": "Angesichts dieser inneren Spaltung, dieser doppelten Existenz als Person und Marke: Wo genau in dir, glaubst du, manifestiert sich das Widerständige, das sich der völligen Ökonomisierung entzieht, und wie nimmst du dessen leises oder lautes Flüstern wahr?",
-          "score": 0.744
-        }
-      ]
-    },
-    {
       "id": "ERK-16VT5R3",
       "answerId": "MXI1OIXE-01C7E1E0",
       "answerEndpoint": "dialog",
@@ -867,8 +801,8 @@
     }
   ],
   "stats": {
-    "total": 26,
-    "confirmedFiltered": 109,
+    "total": 24,
+    "confirmedFiltered": 111,
     "curatedRef": 383
   }
 }
