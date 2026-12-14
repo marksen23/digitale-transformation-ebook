@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T01:02:15.097Z",
+  "generatedAt": "2026-12-14T01:04:54.640Z",
   "thresholds": {
     "distinctQ": 0.25,
     "distinctMin": null,
@@ -23,8 +23,8 @@
       "suggestedLabel": "gilgamesch",
       "belongsTo": null,
       "labelReason": null,
-      "docFrequency": 0.026,
-      "nounShare": 0.607,
+      "docFrequency": 0.031,
+      "nounShare": 0.686,
       "keywords": [
         {
           "word": "gilgamesch",
@@ -112,8 +112,8 @@
       "suggestedLabel": "frage",
       "belongsTo": null,
       "labelReason": null,
-      "docFrequency": 0.208,
-      "nounShare": 0.816,
+      "docFrequency": 0.21,
+      "nounShare": 0.823,
       "keywords": [
         {
           "word": "frage",
@@ -155,7 +155,7 @@
       "suggestedLabel": "rückbindung",
       "belongsTo": null,
       "labelReason": null,
-      "docFrequency": 0.032,
+      "docFrequency": 0.031,
       "nounShare": 0.791,
       "keywords": [
         {
@@ -199,7 +199,7 @@
       "suggestedLabel": "kants",
       "belongsTo": null,
       "labelReason": null,
-      "docFrequency": 0.025,
+      "docFrequency": 0.024,
       "nounShare": 0.696,
       "keywords": [
         {
@@ -241,56 +241,11 @@
       "siblingClusters": 0
     },
     {
-      "suggestedLabel": "pfad",
-      "belongsTo": null,
-      "labelReason": null,
-      "docFrequency": 0.125,
-      "nounShare": 0.799,
-      "keywords": [
-        {
-          "word": "pfad",
-          "count": 27
-        },
-        {
-          "word": "resonanzvernunft",
-          "count": 26
-        },
-        {
-          "word": "vergleich",
-          "count": 26
-        },
-        {
-          "word": "resonanz",
-          "count": 14
-        },
-        {
-          "word": "verwandlung",
-          "count": 14
-        },
-        {
-          "word": "antwort",
-          "count": 9
-        }
-      ],
-      "evidence": 32,
-      "distinctness": 0.216,
-      "nearestConcept": "resonanzvernunft",
-      "nearestSim": 0.784,
-      "sampleEntryIds": [
-        "MX7BVXP5-0DD79817",
-        "MASTER-4C9C8B25",
-        "MX06KICB-81074BE1",
-        "MX06IL40-4EA50D3D",
-        "MWZEJQG6-E45FC6E3"
-      ],
-      "siblingClusters": 0
-    },
-    {
       "suggestedLabel": "prinzip",
       "belongsTo": null,
       "labelReason": null,
       "docFrequency": 0.067,
-      "nounShare": 0.486,
+      "nounShare": 0.479,
       "keywords": [
         {
           "word": "digitale",
@@ -306,7 +261,7 @@
         },
         {
           "word": "schatten",
-          "count": 4
+          "count": 5
         },
         {
           "word": "bloßen",
@@ -317,16 +272,61 @@
           "count": 3
         }
       ],
-      "evidence": 13,
-      "distinctness": 0.215,
+      "evidence": 14,
+      "distinctness": 0.219,
       "nearestConcept": "resonanzvernunft",
-      "nearestSim": 0.785,
+      "nearestSim": 0.781,
       "sampleEntryIds": [
         "MX303EE4-62020582",
         "MX2ZOJGG-E712BC4B",
         "MX2HY7YU-1FCDA804",
         "MX2HULQ4-35E39694",
         "MX06O7JR-1A03485A"
+      ],
+      "siblingClusters": 0
+    },
+    {
+      "suggestedLabel": "pfad",
+      "belongsTo": null,
+      "labelReason": null,
+      "docFrequency": 0.127,
+      "nounShare": 0.796,
+      "keywords": [
+        {
+          "word": "pfad",
+          "count": 28
+        },
+        {
+          "word": "resonanzvernunft",
+          "count": 27
+        },
+        {
+          "word": "vergleich",
+          "count": 27
+        },
+        {
+          "word": "resonanz",
+          "count": 14
+        },
+        {
+          "word": "verwandlung",
+          "count": 14
+        },
+        {
+          "word": "einsicht",
+          "count": 11
+        }
+      ],
+      "evidence": 33,
+      "distinctness": 0.216,
+      "nearestConcept": "resonanzvernunft",
+      "nearestSim": 0.784,
+      "sampleEntryIds": [
+        "MX7BVXP5-0DD79817",
+        "MX7BUSGU-B5300F89",
+        "MASTER-4C9C8B25",
+        "MX06KICB-81074BE1",
+        "MX06IL40-4EA50D3D"
       ],
       "siblingClusters": 0
     },
@@ -424,8 +424,8 @@
       "suggestedLabel": "andere",
       "belongsTo": "andere",
       "labelReason": null,
-      "docFrequency": 0.12,
-      "nounShare": 0.565,
+      "docFrequency": 0.119,
+      "nounShare": 0.556,
       "keywords": [
         {
           "word": "andere",
@@ -470,7 +470,7 @@
       "belongsTo": "resonanzvernunft",
       "labelReason": null,
       "docFrequency": 0.416,
-      "nounShare": 0.776,
+      "nounShare": 0.778,
       "keywords": [
         {
           "word": "resonanz",
@@ -514,7 +514,7 @@
       "suggestedLabel": "beziehung",
       "belongsTo": "ich-du",
       "labelReason": null,
-      "docFrequency": 0.127,
+      "docFrequency": 0.123,
       "nounShare": 0.516,
       "keywords": [
         {
@@ -556,11 +556,54 @@
       "siblingClusters": 0
     },
     {
+      "suggestedLabel": "bewusstsein",
+      "belongsTo": "bewusstsein",
+      "labelReason": null,
+      "docFrequency": 0.062,
+      "nounShare": 0.786,
+      "keywords": [
+        {
+          "word": "mich",
+          "count": 2
+        },
+        {
+          "word": "abschaltet",
+          "count": 1
+        },
+        {
+          "word": "alten",
+          "count": 1
+        },
+        {
+          "word": "bewusstsein",
+          "count": 1
+        },
+        {
+          "word": "dich",
+          "count": 1
+        },
+        {
+          "word": "dominieren",
+          "count": 1
+        }
+      ],
+      "evidence": 3,
+      "distinctness": 0.287,
+      "nearestConcept": "lm-begegnung",
+      "nearestSim": 0.713,
+      "sampleEntryIds": [
+        "MWJ1F278-2DA1CA58",
+        "MPMLZAEP-35849C9E",
+        "MOHB4ILW-65B37C41"
+      ],
+      "siblingClusters": 0
+    },
+    {
       "suggestedLabel": "freiheit",
       "belongsTo": "freiheit",
       "labelReason": null,
-      "docFrequency": 0.065,
-      "nounShare": 0.768,
+      "docFrequency": 0.064,
+      "nounShare": 0.771,
       "keywords": [
         {
           "word": "freiheit",
@@ -602,7 +645,7 @@
       "suggestedLabel": "stimme",
       "belongsTo": "stimme",
       "labelReason": null,
-      "docFrequency": 0.055,
+      "docFrequency": 0.054,
       "nounShare": 0.696,
       "keywords": [
         {
@@ -640,25 +683,68 @@
         "MUY7RXCI-E899056E"
       ],
       "siblingClusters": 0
+    },
+    {
+      "suggestedLabel": "echo",
+      "belongsTo": "echo",
+      "labelReason": null,
+      "docFrequency": 0.162,
+      "nounShare": 0.769,
+      "keywords": [
+        {
+          "word": "analyse",
+          "count": 2
+        },
+        {
+          "word": "echo",
+          "count": 2
+        },
+        {
+          "word": "synthese",
+          "count": 2
+        },
+        {
+          "word": "varianten",
+          "count": 2
+        },
+        {
+          "word": "dritte",
+          "count": 1
+        },
+        {
+          "word": "drittes",
+          "count": 1
+        }
+      ],
+      "evidence": 3,
+      "distinctness": 0.222,
+      "nearestConcept": "öffnung",
+      "nearestSim": 0.778,
+      "sampleEntryIds": [
+        "MASTER-0A1659B7",
+        "MASTER-C2AEB5BF",
+        "MW566TOA-BC003CB2"
+      ],
+      "siblingClusters": 0
     }
   ],
   "stats": {
-    "curated": 363,
-    "uncovered": 271,
-    "clusters": 15,
+    "curated": 373,
+    "uncovered": 279,
+    "clusters": 17,
     "candidatesCount": 9,
-    "gravitationCount": 5,
+    "gravitationCount": 7,
     "ohneLabel": 0,
     "keinNomen": 0,
     "keineKeywords": 0,
     "concepts": 50,
-    "maxEvidence": 32,
+    "maxEvidence": 33,
     "distinctness": {
       "min": 0.119,
       "p25": 0.21,
-      "median": 0.245,
+      "median": 0.246,
       "p75": 0.275,
-      "p95": 0.332,
+      "p95": 0.336,
       "max": 0.386
     }
   }
