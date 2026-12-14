@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T01:06:27.828Z",
+  "generatedAt": "2026-12-14T02:56:46.449Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -79,49 +79,6 @@
           "sourceId": "MX7BTEVI-0131AC47",
           "question": "Wie lässt sich eine institutionelle Sprache finden, die den Wert des Unvorhersehbaren rechtfertigt, ohne es sogleich wieder in Kennzahlen zu ersticken?",
           "score": 0.74
-        }
-      ]
-    },
-    {
-      "id": "ERK-16OOEPB",
-      "answerId": "MXEU3EHI-4CB3D378",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Das unverfügbare Verweilen lässt sich nicht als Technik in den Kalender eintragen, denn jede Methode, die Stille verordnet, macht sie wieder zum Werkzeug der Leistungssteigerung. Es fordert stattdessen einen heimlichen Bruch mit dem Diktat der Nützlichkeit, ein fast unscheinbares Entgleisen aus den Mustern, die jede Minute verpacken und zählen wollen. Wo der Alltag nur noch auf reibungslose Funkti",
-      "distinctness": 0.23,
-      "conceptAnchor": "gelassenheit",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 10,
-      "resolves": [
-        {
-          "sourceId": "MXEU1PY8-678C0535",
-          "question": "Wie kann ein solches unverfügbares Verweilen in den harten Rhythmus des heutigen Alltags eingeschrieben werden, ohne sofort wieder als neue Methode der Entspannung funktionalisiert zu verfallen?",
-          "score": 0.857
-        },
-        {
-          "sourceId": "MX06F24A-8E9E95EB",
-          "question": "Wie aber kann diese fruchtbare Stille in einer Welt bewahrt werden, die das sofortige Antworten zum Imperativ erhebt und jede Pause als Störung missversteht?",
-          "score": 0.798
-        },
-        {
-          "sourceId": "MWP7PHMF-9C500DEA",
-          "question": "Wenn eine Stille erst durch unsere Antwort zur eigenen wird, wie bewahren wir die Fähigkeit, auch dort still zu werden, wo kein System uns eine Pause anbietet?",
-          "score": 0.792
-        },
-        {
-          "sourceId": "MASTER-280F1380",
-          "question": "Wie können Institutionen und Menschen die Zumutungen der totalen Verfügbarkeit so unterbrechen, dass jene unverfügbare Zeit verteidigt wird, ohne die der Resonanzimperativ im stummen Rauschen der Beschleunigung ungehört verhallt?",
-          "score": 0.782
-        },
-        {
-          "sourceId": "MXEU0D54-9A61222C",
-          "question": "Wie können wir inmitten der permanenten Optimierung die Kunst des zweckfreien Verweilens neu erlernen, ohne in die Nostalgie des Vergangenen zu verfallen?",
-          "score": 0.774
         }
       ]
     },
@@ -469,49 +426,6 @@
       ]
     },
     {
-      "id": "ERK-531BB",
-      "answerId": "MXEU1PY8-678C0535",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Die Kunst des zweckfreien Verweilens verlangt weder den Blick zurück noch die Kapitulation vor dem Zwang zur ständigen Steigerung. Sie entfaltet sich als eine Gegenpraxis inmitten des Netzes, als ein bewusster Bruch mit der Logik der lückenlosen Verwertbarkeit, die jede Minute in Leistung verwandeln will. Wer innehält, ohne nach einem Ertrag zu schielen, betritt einen Raum, der sich der Vermessung",
-      "distinctness": 0.217,
-      "conceptAnchor": "gelassenheit",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 5,
-      "resolves": [
-        {
-          "sourceId": "MXEU0D54-9A61222C",
-          "question": "Wie können wir inmitten der permanenten Optimierung die Kunst des zweckfreien Verweilens neu erlernen, ohne in die Nostalgie des Vergangenen zu verfallen?",
-          "score": 0.889
-        },
-        {
-          "sourceId": "MWZEI2GM-59D470EB",
-          "question": "Doch wie lässt sich diese Haltung des Aushaltens, dieses bewusste Verweilen im Ungesagten, in einer Welt kultivieren, die zum permanenten Antworten drängt?",
-          "score": 0.791
-        },
-        {
-          "sourceId": "MX7BSPJZ-3DB7DBBE",
-          "question": "Wie lässt sich diese fragile Kunst des Zögerns in einer Umgebung bewahren, deren gesamte Architektur darauf ausgerichtet ist, jedes Zögern als Fehler im System zu verbuchen?",
-          "score": 0.775
-        },
-        {
-          "sourceId": "MX9671M7-22387070",
-          "question": "Wie lässt sich eine Praxis der Achtsamkeit im digitalen Alltag verankern, ohne dass die Sehnsucht nach Resonanz selbst wieder zu einem vermessenen und optimierten Projekt wird?",
-          "score": 0.764
-        },
-        {
-          "sourceId": "MX9653FQ-19DDB788",
-          "question": "Wie aber kann eine Kultur des bewussten Innehaltens im Netz verankert werden, wenn die Algorithmen nicht von Menschen gesteuert werden, die pädagogische Fürsorge im Sinn haben, sondern von Ökonomien, die von der Erschöpfung und der Betäubung des Augenblicks leben?",
-          "score": 0.743
-        }
-      ]
-    },
-    {
       "id": "ERK-1VFQ7G5",
       "answerId": "MXEUFL92-CCE983A4",
       "answerEndpoint": "dialog",
@@ -621,44 +535,6 @@
       ]
     },
     {
-      "id": "ERK-1409JRR",
-      "answerId": "MXEU5TCZ-F56A3103",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Wenn die Datenströme bis in die letzten Winkel des Schlafs vordringen und jede Regung des Geistes als verwertbarer Impuls vermessen wird, gerät jene ungezähmte innere Wildnis in Gefahr, die sich jeder Systematik entzieht. Das Werk zeigt, wie das digitale Begriffsnetz versucht, selbst das Unbewusste in glatte, funktionsfähige Bahnen zu lenken, um den letzten Rest von Reibung und Eigenwilligkeit zu ",
-      "distinctness": 0.213,
-      "conceptAnchor": "schweigen",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 4,
-      "resolves": [
-        {
-          "sourceId": "MXEU3EHI-4CB3D378",
-          "question": "Wie lässt sich jene innere Wildnis bewahren, wenn selbst die letzten Winkel des Bewusstseins nach Effizienz durchleuchtet werden?",
-          "score": 0.856
-        },
-        {
-          "sourceId": "MX964NW2-A971F636",
-          "question": "Wie lässt sich im Herzen der digitalen Beschleunigung jene innere Stille bewahren, die dem technologischen Signal erst seine menschliche Resonanz verleiht?",
-          "score": 0.792
-        },
-        {
-          "sourceId": "MWCAXXDI-83630FEA",
-          "question": "Der Widerspruch entzündet sich vielleicht an der Vorstellung, dass Daten überhaupt flüstern können, dass sie eine eigene innere Stimme besitzen, die nicht von uns hineinprojiziert wird. Doch wenn wir uns die Frage stellen: Kann ein Rauschen, das jenseits von Code existiert, tatsächlich eine tiefere Wahrheit über uns und unsere digitale Existenz offenbaren, als es die präzise Logik des Programms je vermag? Oder ist es nur eine romantische Projektion unseres menschlichen Verlangens nach Sinn in einer entzauberten Welt?",
-          "score": 0.755
-        },
-        {
-          "sourceId": "MPMM5NAF-D744437C",
-          "question": "Angesichts dieser inneren Spaltung, dieser doppelten Existenz als Person und Marke: Wo genau in dir, glaubst du, manifestiert sich das Widerständige, das sich der völligen Ökonomisierung entzieht, und wie nimmst du dessen leises oder lautes Flüstern wahr?",
-          "score": 0.744
-        }
-      ]
-    },
-    {
       "id": "ERK-13DS3EY",
       "answerId": "MXEUCBEY-066AAFA6",
       "answerEndpoint": "dialog",
@@ -678,6 +554,49 @@
           "sourceId": "MXEUA8VF-603754F5",
           "question": "Wie aber kann ein solches brüchiges Wort den stummen Raum zwischen den Signalen offen halten, ohne selbst zur formlosen Flut zu werden?",
           "score": 0.889
+        }
+      ]
+    },
+    {
+      "id": "ERK-16OOEPB",
+      "answerId": "MXEU3EHI-4CB3D378",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Das unverfügbare Verweilen lässt sich nicht als Technik in den Kalender eintragen, denn jede Methode, die Stille verordnet, macht sie wieder zum Werkzeug der Leistungssteigerung. Es fordert stattdessen einen heimlichen Bruch mit dem Diktat der Nützlichkeit, ein fast unscheinbares Entgleisen aus den Mustern, die jede Minute verpacken und zählen wollen. Wo der Alltag nur noch auf reibungslose Funkti",
+      "distinctness": 0.209,
+      "conceptAnchor": "gelassenheit",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 10,
+      "resolves": [
+        {
+          "sourceId": "MXEU1PY8-678C0535",
+          "question": "Wie kann ein solches unverfügbares Verweilen in den harten Rhythmus des heutigen Alltags eingeschrieben werden, ohne sofort wieder als neue Methode der Entspannung funktionalisiert zu verfallen?",
+          "score": 0.857
+        },
+        {
+          "sourceId": "MX06F24A-8E9E95EB",
+          "question": "Wie aber kann diese fruchtbare Stille in einer Welt bewahrt werden, die das sofortige Antworten zum Imperativ erhebt und jede Pause als Störung missversteht?",
+          "score": 0.798
+        },
+        {
+          "sourceId": "MWP7PHMF-9C500DEA",
+          "question": "Wenn eine Stille erst durch unsere Antwort zur eigenen wird, wie bewahren wir die Fähigkeit, auch dort still zu werden, wo kein System uns eine Pause anbietet?",
+          "score": 0.792
+        },
+        {
+          "sourceId": "MASTER-280F1380",
+          "question": "Wie können Institutionen und Menschen die Zumutungen der totalen Verfügbarkeit so unterbrechen, dass jene unverfügbare Zeit verteidigt wird, ohne die der Resonanzimperativ im stummen Rauschen der Beschleunigung ungehört verhallt?",
+          "score": 0.782
+        },
+        {
+          "sourceId": "MXEU0D54-9A61222C",
+          "question": "Wie können wir inmitten der permanenten Optimierung die Kunst des zweckfreien Verweilens neu erlernen, ohne in die Nostalgie des Vergangenen zu verfallen?",
+          "score": 0.774
         }
       ]
     },
@@ -876,6 +795,44 @@
       ]
     },
     {
+      "id": "ERK-1409JRR",
+      "answerId": "MXEU5TCZ-F56A3103",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Wenn die Datenströme bis in die letzten Winkel des Schlafs vordringen und jede Regung des Geistes als verwertbarer Impuls vermessen wird, gerät jene ungezähmte innere Wildnis in Gefahr, die sich jeder Systematik entzieht. Das Werk zeigt, wie das digitale Begriffsnetz versucht, selbst das Unbewusste in glatte, funktionsfähige Bahnen zu lenken, um den letzten Rest von Reibung und Eigenwilligkeit zu ",
+      "distinctness": 0.202,
+      "conceptAnchor": "schweigen",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 4,
+      "resolves": [
+        {
+          "sourceId": "MXEU3EHI-4CB3D378",
+          "question": "Wie lässt sich jene innere Wildnis bewahren, wenn selbst die letzten Winkel des Bewusstseins nach Effizienz durchleuchtet werden?",
+          "score": 0.856
+        },
+        {
+          "sourceId": "MX964NW2-A971F636",
+          "question": "Wie lässt sich im Herzen der digitalen Beschleunigung jene innere Stille bewahren, die dem technologischen Signal erst seine menschliche Resonanz verleiht?",
+          "score": 0.792
+        },
+        {
+          "sourceId": "MWCAXXDI-83630FEA",
+          "question": "Der Widerspruch entzündet sich vielleicht an der Vorstellung, dass Daten überhaupt flüstern können, dass sie eine eigene innere Stimme besitzen, die nicht von uns hineinprojiziert wird. Doch wenn wir uns die Frage stellen: Kann ein Rauschen, das jenseits von Code existiert, tatsächlich eine tiefere Wahrheit über uns und unsere digitale Existenz offenbaren, als es die präzise Logik des Programms je vermag? Oder ist es nur eine romantische Projektion unseres menschlichen Verlangens nach Sinn in einer entzauberten Welt?",
+          "score": 0.755
+        },
+        {
+          "sourceId": "MPMM5NAF-D744437C",
+          "question": "Angesichts dieser inneren Spaltung, dieser doppelten Existenz als Person und Marke: Wo genau in dir, glaubst du, manifestiert sich das Widerständige, das sich der völligen Ökonomisierung entzieht, und wie nimmst du dessen leises oder lautes Flüstern wahr?",
+          "score": 0.744
+        }
+      ]
+    },
+    {
       "id": "ERK-16VT5R3",
       "answerId": "MXI1OIXE-01C7E1E0",
       "answerEndpoint": "dialog",
@@ -910,8 +867,8 @@
     }
   ],
   "stats": {
-    "total": 27,
+    "total": 26,
     "confirmedFiltered": 109,
-    "curatedRef": 373
+    "curatedRef": 383
   }
 }
