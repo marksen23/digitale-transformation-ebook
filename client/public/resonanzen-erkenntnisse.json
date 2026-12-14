@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T16:07:45.013Z",
+  "generatedAt": "2026-12-14T02:57:18.325Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1136,6 +1136,17 @@
       "distinctness": 0.207,
       "createdAt": "2026-12-04T16:07:37.605Z",
       "actor": "auto"
+    },
+    {
+      "id": "ERK-1409JRR",
+      "kernsatz": "Die unberechenbare innere Wildnis widersteht der totalen algorithmischen Erfassung nicht durch offenen Kampf, sondern allein durch die beharrliche, absichtslose Pflege des Unnützen und des Nicht-Wissens.",
+      "questionSourceId": "MXEU3EHI-4CB3D378",
+      "answerId": "MXEU5TCZ-F56A3103",
+      "conceptAnchor": "schweigen",
+      "masterAnchor": null,
+      "distinctness": 0.213,
+      "createdAt": "2026-12-14T02:57:18.014Z",
+      "actor": "admin"
     }
   ]
 }
