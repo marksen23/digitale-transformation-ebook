@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T02:58:05.545Z",
+  "generatedAt": "2026-12-14T02:58:26.125Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1168,6 +1168,17 @@
       "masterAnchor": null,
       "distinctness": 0.214,
       "createdAt": "2026-12-14T02:58:05.335Z",
+      "actor": "admin"
+    },
+    {
+      "id": "ERK-1VFQ7G5",
+      "kernsatz": "Wirkliche Behausung erwächst erst dort, wo der Mensch das maschinelle Heilsversprechen lückenloser Sicherung ausschlägt und die bodenlose Konturlosigkeit des Offenen als ureigenen Resonanzraum seiner Existenz erfährt.",
+      "questionSourceId": "MXEUDVBX-405DFCA5",
+      "answerId": "MXEUFL92-CCE983A4",
+      "conceptAnchor": "öffnung",
+      "masterAnchor": null,
+      "distinctness": 0.214,
+      "createdAt": "2026-12-14T02:58:25.900Z",
       "actor": "admin"
     }
   ]
