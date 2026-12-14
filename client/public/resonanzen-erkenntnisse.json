@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T02:57:18.325Z",
+  "generatedAt": "2026-12-14T02:57:39.972Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1146,6 +1146,17 @@
       "masterAnchor": null,
       "distinctness": 0.213,
       "createdAt": "2026-12-14T02:57:18.014Z",
+      "actor": "admin"
+    },
+    {
+      "id": "ERK-1INK5UR",
+      "kernsatz": "Wahrer Widerstand behauptet sich nicht im starren Gegendruck, sondern überwindet die Härte der Welt, indem er im Augenblick des Aufpralls die eigene Form zugunsten unendlicher Wandelbarkeit preisgibt.",
+      "questionSourceId": "MXEUH6RS-06EF15EF",
+      "answerId": "MXEUITVK-87F0D9F9",
+      "conceptAnchor": "öffnung",
+      "masterAnchor": null,
+      "distinctness": 0.214,
+      "createdAt": "2026-12-14T02:57:39.769Z",
       "actor": "admin"
     }
   ]
