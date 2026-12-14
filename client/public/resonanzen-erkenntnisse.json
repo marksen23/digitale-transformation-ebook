@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T02:58:26.125Z",
+  "generatedAt": "2026-12-14T02:58:53.423Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1179,6 +1179,17 @@
       "masterAnchor": null,
       "distinctness": 0.214,
       "createdAt": "2026-12-14T02:58:25.900Z",
+      "actor": "admin"
+    },
+    {
+      "id": "ERK-531BB",
+      "kernsatz": "Indem das zweckfreie Verweilen die lückenlose Verwertbarkeit inmitten des Stroms verweigert, verwandelt es das Rauschen des Netzes in den kontrastierenden Hintergrund für eine unmessbare, subversive Resonanz der Gegenwart.",
+      "questionSourceId": "MXEU0D54-9A61222C",
+      "answerId": "MXEU1PY8-678C0535",
+      "conceptAnchor": "gelassenheit",
+      "masterAnchor": null,
+      "distinctness": 0.217,
+      "createdAt": "2026-12-14T02:58:53.200Z",
       "actor": "admin"
     }
   ]
