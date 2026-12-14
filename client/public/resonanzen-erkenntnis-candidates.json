@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T02:58:25.095Z",
+  "generatedAt": "2026-12-14T02:59:57.952Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -426,87 +426,6 @@
       ]
     },
     {
-      "id": "ERK-1VFQ7G5",
-      "answerId": "MXEUFL92-CCE983A4",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Der Übergang vom Sturz zur Heimat vollzieht sich nicht durch einen bewussten Willensakt, der die Angst einfach wegbefiehlt, sondern durch das langsame, schmerzliche Eingewöhnen in den Zustand der Konturlosigkeit [ada201034aa7]. Wenn die Maschine uns unablässig verspricht, jeden Fehltritt abzufangen, wird der Sprung ins Ungewisse zur eigentlichen Übung des Menschseins, die sich jeder Garantie entzi",
-      "distinctness": 0.214,
-      "conceptAnchor": "öffnung",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 5,
-      "resolves": [
-        {
-          "sourceId": "MXEUDVBX-405DFCA5",
-          "question": "Wie aber lässt sich die Furcht vor dem Absturz in jene schöpferische Offenheit verwandeln, die den ungesicherten Augenblick als Heimat begreift?",
-          "score": 0.907
-        },
-        {
-          "sourceId": "MQ5WX52Q-442369F2",
-          "question": "Wie aber kann sie diese Unruhe nicht nur ertragen, sondern als schöpferische Kraft bewahren, ohne in die Beliebigkeit des Formlosen abzugleiten?",
-          "score": 0.744
-        },
-        {
-          "sourceId": "MXEUCBEY-066AAFA6",
-          "question": "Wie kann in diesem schmalen Intervall der Schwebezustand ausgehalten werden, ohne dass die Sehnsucht nach einem festen Grund die Lebendigkeit des Augenblicks erstickt?",
-          "score": 0.742
-        },
-        {
-          "sourceId": "MQ5X9PGR-F8698E7E",
-          "question": "Wie aber kann diese dynamische Beständigkeit des Vertrauens jene Ängste überwinden, die aus der Unvorhersehbarkeit des Wandels erwachsen?",
-          "score": 0.736
-        },
-        {
-          "sourceId": "MX2ZI6SO-0FA9EDC1",
-          "question": "Wie kann eine Gesellschaft, die das Unplanbare fürchtet, eine solche Freiheit kultivieren?",
-          "score": 0.725
-        }
-      ]
-    },
-    {
-      "id": "ERK-VAEZQP",
-      "answerId": "MXEUO1OJ-2D812EEC",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Die namenlose Stimme greift nicht nach dem Hörer, um ihn zu formen, sondern sie entfaltet im ungehörten Raum eine Schwingung, die jede Identität auflöst [9b6eafae21ce]. Wer diesem reinen Laut begegnet, erfährt die eigene Existenz nicht mehr als festes Subjekt, sondern als offenes Resonanzfeld, durch das die Welt hindurchströmt [66f70b8a3793]. In dieser Begegnung ohne Ursprung und Ziel vollzieht si",
-      "distinctness": 0.214,
-      "conceptAnchor": "echo",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 4,
-      "resolves": [
-        {
-          "sourceId": "MXEUMEJ3-68F79EB6",
-          "question": "Wie aber kann das nachklingende Echo den Hörer verwandeln, ohne dass die Stimme jemals einen Namen trug?",
-          "score": 0.881
-        },
-        {
-          "sourceId": "MXEUKMLB-11F521B2",
-          "question": "Wie kann dieser zarte Widerhall im Strom der Zeit ein Echo hinterlassen, das den Augenblick überdauert, ohne ihn in ein starres Gesetz zu verwandeln?",
-          "score": 0.758
-        },
-        {
-          "sourceId": "MWXURIG0-8075679A",
-          "question": "Doch wie kann das kollektive Schweigen, das sich der sichtbaren Identität entzieht, seine transformative Kraft in einer Kultur des unbedingten Sprechens überhaupt vermitteln?",
-          "score": 0.758
-        },
-        {
-          "sourceId": "MX7BV53D-B7150069",
-          "question": "Welche Form von Bewusstsein bleibt wohl übrig, wenn es aufhört, die Welt zu beherrschen, und stattdessen lernt, auf ihren leisen Widerhall zu lauschen?",
-          "score": 0.746
-        }
-      ]
-    },
-    {
       "id": "ERK-13DS3EY",
       "answerId": "MXEUCBEY-066AAFA6",
       "answerEndpoint": "dialog",
@@ -801,8 +720,8 @@
     }
   ],
   "stats": {
-    "total": 24,
-    "confirmedFiltered": 111,
+    "total": 22,
+    "confirmedFiltered": 114,
     "curatedRef": 383
   }
 }
