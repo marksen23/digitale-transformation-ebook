@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T02:57:39.972Z",
+  "generatedAt": "2026-12-14T02:58:05.545Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1157,6 +1157,17 @@
       "masterAnchor": null,
       "distinctness": 0.214,
       "createdAt": "2026-12-14T02:57:39.769Z",
+      "actor": "admin"
+    },
+    {
+      "id": "ERK-VAEZQP",
+      "kernsatz": "Im Verhallen der Festigkeit wird das Subjekt zum urheberlosen Resonanzfeld, das die Welt nicht mehr als Gegenüber begreift, sondern als hindurchströmenden, sich selbst aneignenden Klang.",
+      "questionSourceId": "MXEUMEJ3-68F79EB6",
+      "answerId": "MXEUO1OJ-2D812EEC",
+      "conceptAnchor": "echo",
+      "masterAnchor": null,
+      "distinctness": 0.214,
+      "createdAt": "2026-12-14T02:58:05.335Z",
       "actor": "admin"
     }
   ]
