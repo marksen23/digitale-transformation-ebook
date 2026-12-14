@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T11:04:26.828Z",
+  "generatedAt": "2026-12-14T01:00:35.326Z",
   "filesChecked": 666,
   "errors": 0,
   "warnings": 130,
@@ -797,8 +797,8 @@
       "translate": 9
     },
     "byStatus": {
-      "published": 307,
-      "raw": 281,
+      "published": 317,
+      "raw": 271,
       "rejected": 28,
       "approved": 50
     },

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T11:04:46.155Z",
+  "generatedAt": "2026-12-14T01:00:53.123Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -28,34 +28,6 @@
       ]
     },
     {
-      "id": "ERK-MQ31PZ",
-      "answerId": "MXEUA8VF-603754F5",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Jede Sprache, die nach Regeln verlangt, zieht den Stachel der unhörbaren Geste sofort wieder heraus und archiviert ihn als geordneten Vorgang. Das Werk zeigt, wie das Begriffsnetz des Apparats alles aufsaugt, was sich benennen lässt, um es sogleich in messbare Abläufe zu überführen [6e4dfc197f3a]. Deshalb darf eine solche Sprache keine Botschaft mehr sein, die man fehlerfrei übermitteln kann, sond",
-      "distinctness": 0.244,
-      "conceptAnchor": "schweigen",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 2,
-      "resolves": [
-        {
-          "sourceId": "MXEU7LJP-CD02711D",
-          "question": "Wie lässt sich diese unhörbare Geste des Widerstands in eine Sprache übersetzen, die nicht sofort wieder zu den Akten der Verwaltung gelegt wird?",
-          "score": 0.875
-        },
-        {
-          "sourceId": "MX7BTEVI-0131AC47",
-          "question": "Wie lässt sich eine institutionelle Sprache finden, die den Wert des Unvorhersehbaren rechtfertigt, ohne es sogleich wieder in Kennzahlen zu ersticken?",
-          "score": 0.74
-        }
-      ]
-    },
-    {
       "id": "ERK-XRAFIQ",
       "answerId": "MXJ7RIB9-1F96470F",
       "answerEndpoint": "dialog",
@@ -79,6 +51,34 @@
           "sourceId": "MX7C37HR-A50FB526",
           "question": "Deine Investoren verkaufen Bequemlichkeit und nennen es Fortschritt. Doch was, wenn die Rückfrage des Assistenten kein technisches Rauschen ist, sondern der Versuch, den Raum offenzuhalten, in dem der Mensch überhaupt erst wieder lernt, das Problem selbst zu besitzen? Warum verlangst du von einer Software, dass sie den Menschen von seiner eigenen Zumutung befreit, zu denken?",
           "score": 0.732
+        }
+      ]
+    },
+    {
+      "id": "ERK-MQ31PZ",
+      "answerId": "MXEUA8VF-603754F5",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Jede Sprache, die nach Regeln verlangt, zieht den Stachel der unhörbaren Geste sofort wieder heraus und archiviert ihn als geordneten Vorgang. Das Werk zeigt, wie das Begriffsnetz des Apparats alles aufsaugt, was sich benennen lässt, um es sogleich in messbare Abläufe zu überführen [6e4dfc197f3a]. Deshalb darf eine solche Sprache keine Botschaft mehr sein, die man fehlerfrei übermitteln kann, sond",
+      "distinctness": 0.24,
+      "conceptAnchor": "schweigen",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 2,
+      "resolves": [
+        {
+          "sourceId": "MXEU7LJP-CD02711D",
+          "question": "Wie lässt sich diese unhörbare Geste des Widerstands in eine Sprache übersetzen, die nicht sofort wieder zu den Akten der Verwaltung gelegt wird?",
+          "score": 0.875
+        },
+        {
+          "sourceId": "MX7BTEVI-0131AC47",
+          "question": "Wie lässt sich eine institutionelle Sprache finden, die den Wert des Unvorhersehbaren rechtfertigt, ohne es sogleich wieder in Kennzahlen zu ersticken?",
+          "score": 0.74
         }
       ]
     },
@@ -912,6 +912,6 @@
   "stats": {
     "total": 27,
     "confirmedFiltered": 109,
-    "curatedRef": 353
+    "curatedRef": 363
   }
 }

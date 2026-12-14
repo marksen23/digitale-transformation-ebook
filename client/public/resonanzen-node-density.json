@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T11:04:44.335Z",
+  "generatedAt": "2026-12-14T01:00:51.334Z",
   "perNode": {
     "resonanzvernunft": {
       "count": 41,
@@ -10,10 +10,10 @@
       }
     },
     "resonanz": {
-      "count": 35,
+      "count": 34,
       "endpoints": {
-        "path-analyse": 22,
         "dialog": 7,
+        "path-analyse": 21,
         "analyse": 6
       }
     },
@@ -90,11 +90,11 @@
       }
     },
     "wahrheit": {
-      "count": 17,
+      "count": 16,
       "endpoints": {
-        "path-analyse": 5,
         "dialog": 2,
-        "analyse": 10
+        "analyse": 10,
+        "path-analyse": 4
       }
     },
     "denken": {
@@ -106,16 +106,16 @@
       }
     },
     "bewusstsein": {
-      "count": 16,
+      "count": 15,
       "endpoints": {
-        "path-analyse": 9,
+        "path-analyse": 8,
         "analyse": 7
       }
     },
     "moment": {
-      "count": 18,
+      "count": 17,
       "endpoints": {
-        "path-analyse": 14,
+        "path-analyse": 13,
         "analyse": 3,
         "dialog": 1
       }
@@ -169,10 +169,10 @@
       }
     },
     "sein": {
-      "count": 43,
+      "count": 42,
       "endpoints": {
         "dialog": 29,
-        "path-analyse": 8,
+        "path-analyse": 7,
         "analyse": 6
       }
     },
@@ -249,10 +249,10 @@
       }
     },
     "lm-spiegel": {
-      "count": 49,
+      "count": 48,
       "endpoints": {
         "dialog": 33,
-        "path-analyse": 8,
+        "path-analyse": 7,
         "analyse": 8
       }
     },
@@ -344,9 +344,9 @@
       }
     },
     "unverfuegbarkeit": {
-      "count": 43,
+      "count": 42,
       "endpoints": {
-        "path-analyse": 12,
+        "path-analyse": 11,
         "dialog": 18,
         "analyse": 13
       }
@@ -421,7 +421,7 @@
   "stats": {
     "minCount": 14,
     "maxCount": 50,
-    "median": 18,
+    "median": 17,
     "totalNodes": 50,
     "zeroResonanceNodes": []
   }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T11:04:44.338Z",
+  "generatedAt": "2026-12-14T01:00:51.337Z",
   "minCooccurrence": 2,
   "candidates": [
     {
@@ -19,23 +19,6 @@
       ]
     },
     {
-      "source": "lm-spiegel",
-      "target": "sein",
-      "cooccurrence": 31,
-      "endpoints": {
-        "dialog": 29,
-        "path-analyse": 1,
-        "analyse": 1
-      },
-      "sampleEntryIds": [
-        "MASTER-58131297",
-        "MXJ7U3OD-BA54D117",
-        "MXI1OIXE-01C7E1E0",
-        "MXI1MVEC-BFA39671",
-        "MXI1L50W-C92E95C4"
-      ]
-    },
-    {
       "source": "sein",
       "target": "zeit",
       "cooccurrence": 31,
@@ -43,6 +26,22 @@
         "dialog": 29,
         "analyse": 1,
         "path-analyse": 1
+      },
+      "sampleEntryIds": [
+        "MASTER-58131297",
+        "MXI1OIXE-01C7E1E0",
+        "MXI1MVEC-BFA39671",
+        "MXI1L50W-C92E95C4",
+        "MXI1J49O-D1BF5075"
+      ]
+    },
+    {
+      "source": "lm-spiegel",
+      "target": "sein",
+      "cooccurrence": 30,
+      "endpoints": {
+        "dialog": 29,
+        "analyse": 1
       },
       "sampleEntryIds": [
         "MASTER-58131297",
@@ -219,21 +218,6 @@
       ]
     },
     {
-      "source": "resonanz",
-      "target": "unverfuegbarkeit",
-      "cooccurrence": 5,
-      "endpoints": {
-        "path-analyse": 5
-      },
-      "sampleEntryIds": [
-        "MXJ7U3OD-BA54D117",
-        "MWAE3FJK-C7122206",
-        "MQ5B6CTT-AB0A3D97",
-        "MPURYS56-11F5308C",
-        "MPUQSMLJ-1B726CC4"
-      ]
-    },
-    {
       "source": "existenz",
       "target": "wesen",
       "cooccurrence": 5,
@@ -341,20 +325,6 @@
         "MUZTGAEK-432FB6BC",
         "MTL33KWJ-642DD246",
         "MP0QMSOR-C6EC1B5A"
-      ]
-    },
-    {
-      "source": "moment",
-      "target": "sein",
-      "cooccurrence": 4,
-      "endpoints": {
-        "path-analyse": 4
-      },
-      "sampleEntryIds": [
-        "MXJ7U3OD-BA54D117",
-        "MX06GV81-2A6524B3",
-        "MWCB3NW4-F13A863B",
-        "MPUQSMLJ-1B726CC4"
       ]
     },
     {
@@ -505,31 +475,17 @@
       ]
     },
     {
-      "source": "bewusstsein",
-      "target": "moment",
-      "cooccurrence": 3,
+      "source": "resonanz",
+      "target": "unverfuegbarkeit",
+      "cooccurrence": 4,
       "endpoints": {
-        "path-analyse": 2,
-        "analyse": 1
+        "path-analyse": 4
       },
       "sampleEntryIds": [
-        "MXJ7U3OD-BA54D117",
-        "MPCV5LR8-9AD1527C",
-        "MP0X2MFM-53C89506"
-      ]
-    },
-    {
-      "source": "bewusstsein",
-      "target": "resonanz",
-      "cooccurrence": 3,
-      "endpoints": {
-        "path-analyse": 2,
-        "analyse": 1
-      },
-      "sampleEntryIds": [
-        "MXJ7U3OD-BA54D117",
-        "MPUFUBU5-A4BC72BE",
-        "MP0X2MFM-53C89506"
+        "MWAE3FJK-C7122206",
+        "MQ5B6CTT-AB0A3D97",
+        "MPURYS56-11F5308C",
+        "MPUQSMLJ-1B726CC4"
       ]
     },
     {
@@ -789,6 +745,19 @@
       ]
     },
     {
+      "source": "moment",
+      "target": "sein",
+      "cooccurrence": 3,
+      "endpoints": {
+        "path-analyse": 3
+      },
+      "sampleEntryIds": [
+        "MX06GV81-2A6524B3",
+        "MWCB3NW4-F13A863B",
+        "MPUQSMLJ-1B726CC4"
+      ]
+    },
+    {
       "source": "gelassenheit",
       "target": "werden",
       "cooccurrence": 3,
@@ -1026,80 +995,6 @@
       "sampleEntryIds": [
         "MXJ7UGTH-65211DDB",
         "MWCB0LFQ-99B6D838"
-      ]
-    },
-    {
-      "source": "bewusstsein",
-      "target": "sein",
-      "cooccurrence": 2,
-      "endpoints": {
-        "path-analyse": 1,
-        "analyse": 1
-      },
-      "sampleEntryIds": [
-        "MXJ7U3OD-BA54D117",
-        "MOPEYJKU-C4711B5F"
-      ]
-    },
-    {
-      "source": "bewusstsein",
-      "target": "wahrheit",
-      "cooccurrence": 2,
-      "endpoints": {
-        "path-analyse": 1,
-        "analyse": 1
-      },
-      "sampleEntryIds": [
-        "MXJ7U3OD-BA54D117",
-        "MWCAXJFR-BBBF2760"
-      ]
-    },
-    {
-      "source": "lm-spiegel",
-      "target": "moment",
-      "cooccurrence": 2,
-      "endpoints": {
-        "path-analyse": 2
-      },
-      "sampleEntryIds": [
-        "MXJ7U3OD-BA54D117",
-        "MP0X2MFM-53C89506"
-      ]
-    },
-    {
-      "source": "resonanz",
-      "target": "sein",
-      "cooccurrence": 2,
-      "endpoints": {
-        "path-analyse": 2
-      },
-      "sampleEntryIds": [
-        "MXJ7U3OD-BA54D117",
-        "MPUQSMLJ-1B726CC4"
-      ]
-    },
-    {
-      "source": "resonanz",
-      "target": "wahrheit",
-      "cooccurrence": 2,
-      "endpoints": {
-        "path-analyse": 2
-      },
-      "sampleEntryIds": [
-        "MXJ7U3OD-BA54D117",
-        "MPMJC8TR-592D4EF0"
-      ]
-    },
-    {
-      "source": "unverfuegbarkeit",
-      "target": "wahrheit",
-      "cooccurrence": 2,
-      "endpoints": {
-        "path-analyse": 2
-      },
-      "sampleEntryIds": [
-        "MXJ7U3OD-BA54D117",
-        "MOQ7OBNT-57882C8D"
       ]
     },
     {
@@ -1787,6 +1682,19 @@
     },
     {
       "source": "bewusstsein",
+      "target": "resonanz",
+      "cooccurrence": 2,
+      "endpoints": {
+        "analyse": 1,
+        "path-analyse": 1
+      },
+      "sampleEntryIds": [
+        "MPUFUBU5-A4BC72BE",
+        "MP0X2MFM-53C89506"
+      ]
+    },
+    {
+      "source": "bewusstsein",
       "target": "welt",
       "cooccurrence": 2,
       "endpoints": {
@@ -1807,6 +1715,19 @@
       "sampleEntryIds": [
         "MPJUHM1L-0BA3DF6E",
         "MPJEBNX3-042F2A69"
+      ]
+    },
+    {
+      "source": "bewusstsein",
+      "target": "moment",
+      "cooccurrence": 2,
+      "endpoints": {
+        "analyse": 1,
+        "path-analyse": 1
+      },
+      "sampleEntryIds": [
+        "MPCV5LR8-9AD1527C",
+        "MP0X2MFM-53C89506"
       ]
     },
     {
@@ -1897,8 +1818,8 @@
     }
   ],
   "stats": {
-    "totalPairs": 529,
-    "candidatesCount": 141,
+    "totalPairs": 526,
+    "candidatesCount": 135,
     "existingEdges": 134,
     "maxCooccurrence": 33
   }

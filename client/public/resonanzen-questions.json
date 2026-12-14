@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T11:04:45.751Z",
+  "generatedAt": "2026-12-14T01:00:52.760Z",
   "count": 556,
   "thresholds": {
     "ANSWER_SIM": 0.72
@@ -102,15 +102,7 @@
       "question": "Welcher der beiden Pfade trägt wohl weiter, wenn man die Verluste des Digitalen nicht nur gedanklich erfassen, sondern im eigenen Erleben durchmessen möchte?",
       "endpoint": "path-analyse",
       "anchor": "path-analyse:bewusstsein+unverfuegbarkeit",
-      "nodeIds": [
-        "bewusstsein",
-        "lm-spiegel",
-        "moment",
-        "resonanz",
-        "sein",
-        "unverfuegbarkeit",
-        "wahrheit"
-      ],
+      "nodeIds": [],
       "ts": "2026-12-11T16:44:06.301Z",
       "dupCount": 0,
       "answeredBy": [],
