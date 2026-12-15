@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T19:38:29.045Z",
+  "generatedAt": "2026-12-15T09:15:09.213Z",
   "drafts": [
     {
       "id": "ERK-103D7AF",
@@ -77,6 +77,17 @@
       "distilledAt": "2026-12-03T09:16:35.664Z",
       "distilledModel": "gemini-2.5-pro",
       "sourceHash": "066de1e01b9a3ff2"
+    },
+    {
+      "id": "ERK-13DS3EY",
+      "answerId": "MXEUCBEY-066AAFA6",
+      "questionSourceId": "MXEUA8VF-603754F5",
+      "kernsatz": "Widerstand gegen die Beliebigkeit entsteht nicht durch feste Systeme, sondern indem das brüchige Wort als reine Präsenz den Zwischenraum des Möglichen aushält, statt ihn mit Gewissheiten zu ersticken.",
+      "conceptAnchor": "schweigen",
+      "distinctness": 0.211,
+      "distilledAt": "2026-12-15T09:14:35.897Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "e0dd0108a7f37c4d"
     },
     {
       "id": "ERK-13TK3VO",
@@ -189,6 +200,17 @@
       "sourceHash": "8eeb90727f4918de"
     },
     {
+      "id": "ERK-19GMT87",
+      "answerId": "MXOH7PHP-C12971BB",
+      "questionSourceId": "MXJ7T77M-2C528A89",
+      "kernsatz": "Erst die bewusste Weigerung, das Unbekannte sofort wegzuparametrisieren, entreißt die Maschine dem Zwang reiner Willensprojektion und verwandelt den Fehler vom Ineffizienzmakel in den rettenden Einspruch des Fremden.",
+      "conceptAnchor": "spannung",
+      "distinctness": 0.224,
+      "distilledAt": "2026-12-15T09:14:29.460Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "80a7c2ba7fdd274b"
+    },
+    {
       "id": "ERK-1A84TXA",
       "answerId": "MWP942PV-96D0E9F1",
       "questionSourceId": "MASTER-0ACC14CB",
@@ -299,6 +321,28 @@
       "sourceHash": "c49a666a6623b102"
     },
     {
+      "id": "ERK-1FWA5TL",
+      "answerId": "MXEUX67A-9AD65D28",
+      "questionSourceId": "MXEUV7UZ-55667DAB",
+      "kernsatz": "Indem der Schatten nicht als Fixierung bekämpft, sondern als erdende Tiefe im Licht behaust wird, wandelt sich seine Schwere in die tragende Resonanz des unaufhörlichen Werdens.",
+      "conceptAnchor": "schatten",
+      "distinctness": 0.218,
+      "distilledAt": "2026-12-15T09:14:33.683Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "9744ce8f367f4a5b"
+    },
+    {
+      "id": "ERK-1FY2CA5",
+      "answerId": "MXEUTPHL-0907D043",
+      "questionSourceId": "MXEUQGG1-716F8A85",
+      "kernsatz": "Indem das Unsichtbare als schwingende Leere die messbare Fülle unterwandert, verwandelt es den Mangel aus einer bloßen Abwesenheit in den tragenden, unverfügbaren Grund jeglicher Resonanz.",
+      "conceptAnchor": "schweigen",
+      "distinctness": 0.208,
+      "distilledAt": "2026-12-15T09:14:38.015Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "d96598ed424e55f7"
+    },
+    {
       "id": "ERK-1H6ZXLU",
       "answerId": "MWP89KE6-947D0134",
       "questionSourceId": "MWHLWXJ6-FBB227D8",
@@ -387,6 +431,17 @@
       "sourceHash": "fd3b69fcd34fb020"
     },
     {
+      "id": "ERK-1KDB0V5",
+      "answerId": "MXOH4LKY-C4CE315B",
+      "questionSourceId": "MXJ7Q059-6355C2AD",
+      "kernsatz": "Bedingungsloses Innehalten entzieht die Unterbrechung jeder Verwertung und stiftet mitten im Getriebe der Optimierung eine zweckfreie Zone der Unberechenbarkeit.",
+      "conceptAnchor": "resonanzimperativ",
+      "distinctness": 0.267,
+      "distilledAt": "2026-12-15T09:14:21.282Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "c26461b1ed475499"
+    },
+    {
       "id": "ERK-1KVSIXE",
       "answerId": "MWPA16O1-CC6EA6AD",
       "questionSourceId": "MOOVXCI4-822961D2",
@@ -442,6 +497,17 @@
       "sourceHash": "54c2dd3b3553ac47"
     },
     {
+      "id": "ERK-1TKXHDA",
+      "answerId": "MXOH64RJ-3FD405E8",
+      "questionSourceId": "MXJ7RIB9-1F96470F",
+      "kernsatz": "Der bewusste Umweg gegen die reibungslose Bequemlichkeit kalkulierter Vorschläge behauptet die eigene Urteilskraft als widerständigen Raum unprogrammierbarer Resonanz.",
+      "conceptAnchor": "gelassenheit",
+      "distinctness": 0.229,
+      "distilledAt": "2026-12-15T09:14:23.248Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "8e6a896bfdb83a06"
+    },
+    {
       "id": "ERK-1UAT90N",
       "answerId": "MWP942QA-90A0C107",
       "questionSourceId": "MWP82NI3-4EAF5580",
@@ -462,6 +528,17 @@
       "distilledAt": "2026-12-04T16:07:37.605Z",
       "distilledModel": "gemini-2.5-pro",
       "sourceHash": "0c21ebb53a24e9ef"
+    },
+    {
+      "id": "ERK-1UO3NXG",
+      "answerId": "MXI1J49O-D1BF5075",
+      "questionSourceId": "MXI1HT8Y-62E7EAF3",
+      "kernsatz": "Erst das leise Nachlassen der totalen Kontrolle wandelt die Lähmung lückenloser Absicherung in ein tragendes Vertrauen, das im unverfügbaren Wagnis den eigentlichen Raum für Resonanz und Verwandlung freigibt.",
+      "conceptAnchor": "öffnung",
+      "distinctness": 0.219,
+      "distilledAt": "2026-12-15T09:14:31.686Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "25af28681fe4c530"
     },
     {
       "id": "ERK-1UOH2C8",
@@ -660,6 +737,17 @@
       "distilledAt": "2026-11-20T17:07:32.892Z",
       "distilledModel": "gemini-2.5-pro",
       "sourceHash": "21184bdfae83e5ea"
+    },
+    {
+      "id": "ERK-CX6FIV",
+      "answerId": "MXOHBNAN-3525928A",
+      "questionSourceId": "MWP7PHMC-41844226",
+      "kernsatz": "Das Recht auf Vergessen ist kein Widersacher des Gedächtnisses, sondern dessen lebensnotwendige Grenze, die den Menschen davor bewahrt, von der unendlichen Last seiner eigenen Datenspuren erstickt zu werden.",
+      "conceptAnchor": "unverfuegbarkeit",
+      "distinctness": 0.225,
+      "distilledAt": "2026-12-15T09:14:25.251Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "6ef06b57e3086052"
     },
     {
       "id": "ERK-DB09P8",
