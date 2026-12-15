@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-15T09:06:37.001Z",
+  "generatedAt": "2026-12-15T09:09:00.569Z",
   "checked": 80,
-  "stable": 26,
-  "shifted": 31,
+  "stable": 24,
+  "shifted": 33,
   "drifted": 23,
   "details": [
     {
@@ -15,9 +15,9 @@
       "current": [
         "MP2LIW43-E8ADC59E",
         "MOHAGNGB-5330902E",
-        "MX7BTP5K-8ECB19AF"
+        "MXOHAX6J-390D6212"
       ],
-      "overlap": 3
+      "overlap": 2
     },
     {
       "id": "MXOH4LKY-C4CE315B",
@@ -97,11 +97,11 @@
         "MOUA3PLK-548F1A0A"
       ],
       "current": [
+        "MXOH9CKX-95B56BBF",
         "MX06IL40-4EA50D3D",
-        "MX7BUSGU-B5300F89",
-        "MOUA3PLK-548F1A0A"
+        "MX7BUSGU-B5300F89"
       ],
-      "overlap": 3
+      "overlap": 2
     },
     {
       "id": "MX9653FQ-19DDB788",

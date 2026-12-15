@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-15T09:06:13.907Z",
-  "filesChecked": 674,
+  "generatedAt": "2026-12-15T09:08:37.423Z",
+  "filesChecked": 680,
   "errors": 0,
-  "warnings": 134,
+  "warnings": 135,
   "issues": [
     {
       "level": "warning",
@@ -576,6 +576,12 @@
     },
     {
       "level": "warning",
+      "file": "content/resonanzen/raw/dialog/lm-spiegel+andere/2026-12-15-MXOH8J4Q-AF00207D.md",
+      "rule": "content-hash-mismatch",
+      "detail": "expected 9360221c6511b925, computed 4ae8aae4e7fa6f0f — Tampering oder nachträgliche Edit?"
+    },
+    {
+      "level": "warning",
       "file": "content/resonanzen/raw/dialog/moeglichkeit+raumfaltung/2026-11-16-MWJ1GVRC-945E92E3.md",
       "rule": "content-hash-mismatch",
       "detail": "expected 535586f2feab8a62, computed 429091adbcaa2f05 — Tampering oder nachträgliche Edit?"
@@ -811,18 +817,18 @@
   ],
   "aggregates": {
     "byEndpoint": {
-      "analyse": 173,
+      "analyse": 174,
       "chapter": 71,
-      "dialog": 173,
-      "path-analyse": 88,
+      "dialog": 174,
+      "path-analyse": 90,
       "enkidu": 74,
-      "graph-chat": 63,
+      "graph-chat": 65,
       "passage": 23,
       "translate": 9
     },
     "byStatus": {
       "published": 337,
-      "raw": 259,
+      "raw": 265,
       "rejected": 28,
       "approved": 50
     },

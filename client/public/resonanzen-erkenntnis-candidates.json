@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T09:06:40.747Z",
+  "generatedAt": "2026-12-15T09:09:38.778Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -191,6 +191,29 @@
           "sourceId": "MXEUH6RS-06EF15EF",
           "question": "Wie kann ein solches flüchtiges Innehalten den anstürmenden Mauern standhalten, ohne selbst zu starrem Stein zu erstarren?",
           "score": 0.722
+        }
+      ]
+    },
+    {
+      "id": "ERK-CX6FIV",
+      "answerId": "MXOHBNAN-3525928A",
+      "answerEndpoint": "chapter",
+      "answerStatus": "raw",
+      "answerExcerpt": "Die Passage spiegelt die ambivalente Natur des digitalen Raumes wider, in dem Protokolle und Berechtigungen gleichermaßen als Mauern der Ausgrenzung und als Mechanismen der Bewahrung fungieren können. Im dichten Begriffsnetz der Trilogie wird deutlich, dass Erinnerung nicht bloß das Anhäufen von Daten bedeutet, sondern ein lebendiger, beziehungsweiser Akt ist, während das Vergessen im Sinne der Ma",
+      "distinctness": 0.225,
+      "conceptAnchor": "unverfuegbarkeit",
+      "nodeIds": [],
+      "resolveCount": 2,
+      "resolves": [
+        {
+          "sourceId": "MWP7PHMC-41844226",
+          "question": "Wenn ein Gedächtnis mit Maß verklingen lassen soll, wer bewahrt das Maß selbst über die Generationen hinweg, und darf auch eine Begründung für das Vergessen irgendwann vergessen werden?",
+          "score": 0.732
+        },
+        {
+          "sourceId": "MASTER-5AF4690D",
+          "question": "Wenn das digitale Vergessen sowohl Schutz als auch Verlust sein kann, wie kultivieren wir eine gemeinsame Praxis der Unterscheidung, die nicht der Willkür von Algorithmen oder der Macht Einzelner überlassen bleibt?",
+          "score": 0.725
         }
       ]
     },
@@ -836,7 +859,7 @@
     }
   ],
   "stats": {
-    "total": 25,
+    "total": 26,
     "confirmedFiltered": 114,
     "curatedRef": 383
   }

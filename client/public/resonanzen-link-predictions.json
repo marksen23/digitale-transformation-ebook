@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T09:06:37.020Z",
+  "generatedAt": "2026-12-15T09:09:00.600Z",
   "minCooccurrence": 2,
   "candidates": [
     {
@@ -120,18 +120,18 @@
     {
       "source": "erkenntnis",
       "target": "sprache",
-      "cooccurrence": 12,
+      "cooccurrence": 13,
       "endpoints": {
-        "path-analyse": 3,
+        "path-analyse": 4,
         "dialog": 8,
         "analyse": 1
       },
       "sampleEntryIds": [
+        "MXOH9CKX-95B56BBF",
         "MX967Z23-9A06A4B9",
         "MX06IL40-4EA50D3D",
         "MASTER-53BE22D7",
-        "MV9NMWL2-5669B857",
-        "MTNB93L6-1411E014"
+        "MV9NMWL2-5669B857"
       ]
     },
     {
@@ -218,6 +218,22 @@
       ]
     },
     {
+      "source": "denken",
+      "target": "resonanzvernunft",
+      "cooccurrence": 6,
+      "endpoints": {
+        "path-analyse": 5,
+        "analyse": 1
+      },
+      "sampleEntryIds": [
+        "MXOH9CKX-95B56BBF",
+        "MX967Z23-9A06A4B9",
+        "MX06IL40-4EA50D3D",
+        "MPF4FISZ-67000E01",
+        "MP497SNT-5E1D2074"
+      ]
+    },
+    {
       "source": "moment",
       "target": "zwischen",
       "cooccurrence": 6,
@@ -296,22 +312,6 @@
       ]
     },
     {
-      "source": "denken",
-      "target": "resonanzvernunft",
-      "cooccurrence": 5,
-      "endpoints": {
-        "path-analyse": 4,
-        "analyse": 1
-      },
-      "sampleEntryIds": [
-        "MX967Z23-9A06A4B9",
-        "MX06IL40-4EA50D3D",
-        "MPF4FISZ-67000E01",
-        "MP497SNT-5E1D2074",
-        "MOHLZBVK-2FBBAD2F"
-      ]
-    },
-    {
       "source": "moeglichkeit",
       "target": "schatten",
       "cooccurrence": 5,
@@ -356,6 +356,21 @@
         "MUZTGAEK-432FB6BC",
         "MTL33KWJ-642DD246",
         "MP0QMSOR-C6EC1B5A"
+      ]
+    },
+    {
+      "source": "lm-spiegel",
+      "target": "resonanzvernunft",
+      "cooccurrence": 4,
+      "endpoints": {
+        "path-analyse": 3,
+        "analyse": 1
+      },
+      "sampleEntryIds": [
+        "MXOH9T7Y-ADBDA62B",
+        "MX7BXYH8-FC21DF44",
+        "MOUKLLK4-C38517C1",
+        "MOP0S479-373A2268"
       ]
     },
     {
@@ -521,6 +536,45 @@
       ]
     },
     {
+      "source": "dasein",
+      "target": "erkenntnis",
+      "cooccurrence": 3,
+      "endpoints": {
+        "path-analyse": 3
+      },
+      "sampleEntryIds": [
+        "MXOH9T7Y-ADBDA62B",
+        "MXJ7UGTH-65211DDB",
+        "MWCB0LFQ-99B6D838"
+      ]
+    },
+    {
+      "source": "erkenntnis",
+      "target": "lm-scheitern",
+      "cooccurrence": 3,
+      "endpoints": {
+        "path-analyse": 3
+      },
+      "sampleEntryIds": [
+        "MXOH9T7Y-ADBDA62B",
+        "MXJ7UGTH-65211DDB",
+        "MWCB0LFQ-99B6D838"
+      ]
+    },
+    {
+      "source": "lm-scheitern",
+      "target": "resonanzvernunft",
+      "cooccurrence": 3,
+      "endpoints": {
+        "path-analyse": 3
+      },
+      "sampleEntryIds": [
+        "MXOH9T7Y-ADBDA62B",
+        "MXJ7UGTH-65211DDB",
+        "MWCB0LFQ-99B6D838"
+      ]
+    },
+    {
       "source": "andere",
       "target": "lm-spiegel",
       "cooccurrence": 3,
@@ -678,20 +732,6 @@
         "MX7BXYH8-FC21DF44",
         "MWHLXY8O-BE8E6409",
         "MP2LIW43-E8ADC59E"
-      ]
-    },
-    {
-      "source": "lm-spiegel",
-      "target": "resonanzvernunft",
-      "cooccurrence": 3,
-      "endpoints": {
-        "path-analyse": 2,
-        "analyse": 1
-      },
-      "sampleEntryIds": [
-        "MX7BXYH8-FC21DF44",
-        "MOUKLLK4-C38517C1",
-        "MOP0S479-373A2268"
       ]
     },
     {
@@ -1034,6 +1074,43 @@
       ]
     },
     {
+      "source": "lm-scheitern",
+      "target": "lm-spiegel",
+      "cooccurrence": 2,
+      "endpoints": {
+        "path-analyse": 2
+      },
+      "sampleEntryIds": [
+        "MXOH9T7Y-ADBDA62B",
+        "MWP7MAWH-24EE3D77"
+      ]
+    },
+    {
+      "source": "entfremdung",
+      "target": "lm-begegnung",
+      "cooccurrence": 2,
+      "endpoints": {
+        "path-analyse": 1,
+        "dialog": 1
+      },
+      "sampleEntryIds": [
+        "MXOH9CKX-95B56BBF",
+        "MX06GDPU-3E16CF3B"
+      ]
+    },
+    {
+      "source": "erkenntnis",
+      "target": "lm-begegnung",
+      "cooccurrence": 2,
+      "endpoints": {
+        "path-analyse": 2
+      },
+      "sampleEntryIds": [
+        "MXOH9CKX-95B56BBF",
+        "MX7BXYH8-FC21DF44"
+      ]
+    },
+    {
       "source": "andere",
       "target": "erkenntnis",
       "cooccurrence": 2,
@@ -1218,30 +1295,6 @@
       ]
     },
     {
-      "source": "dasein",
-      "target": "erkenntnis",
-      "cooccurrence": 2,
-      "endpoints": {
-        "path-analyse": 2
-      },
-      "sampleEntryIds": [
-        "MXJ7UGTH-65211DDB",
-        "MWCB0LFQ-99B6D838"
-      ]
-    },
-    {
-      "source": "erkenntnis",
-      "target": "lm-scheitern",
-      "cooccurrence": 2,
-      "endpoints": {
-        "path-analyse": 2
-      },
-      "sampleEntryIds": [
-        "MXJ7UGTH-65211DDB",
-        "MWCB0LFQ-99B6D838"
-      ]
-    },
-    {
       "source": "existenz",
       "target": "resonanzvernunft",
       "cooccurrence": 2,
@@ -1251,18 +1304,6 @@
       "sampleEntryIds": [
         "MXJ7UGTH-65211DDB",
         "MWCBAQN6-9D0CCC83"
-      ]
-    },
-    {
-      "source": "lm-scheitern",
-      "target": "resonanzvernunft",
-      "cooccurrence": 2,
-      "endpoints": {
-        "path-analyse": 2
-      },
-      "sampleEntryIds": [
-        "MXJ7UGTH-65211DDB",
-        "MWCB0LFQ-99B6D838"
       ]
     },
     {
@@ -2013,8 +2054,8 @@
     }
   ],
   "stats": {
-    "totalPairs": 538,
-    "candidatesCount": 150,
+    "totalPairs": 552,
+    "candidatesCount": 153,
     "existingEdges": 134,
     "maxCooccurrence": 33
   }

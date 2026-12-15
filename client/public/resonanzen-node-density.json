@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-15T09:06:37.018Z",
+  "generatedAt": "2026-12-15T09:09:00.597Z",
   "perNode": {
     "resonanzvernunft": {
-      "count": 41,
+      "count": 43,
       "endpoints": {
-        "path-analyse": 26,
+        "path-analyse": 28,
         "dialog": 8,
         "analyse": 7
       }
@@ -34,17 +34,17 @@
       }
     },
     "sprache": {
-      "count": 23,
+      "count": 24,
       "endpoints": {
-        "path-analyse": 7,
+        "path-analyse": 8,
         "dialog": 10,
         "analyse": 6
       }
     },
     "dasein": {
-      "count": 22,
+      "count": 23,
       "endpoints": {
-        "path-analyse": 18,
+        "path-analyse": 19,
         "dialog": 1,
         "analyse": 3
       }
@@ -82,10 +82,10 @@
       }
     },
     "erkenntnis": {
-      "count": 51,
+      "count": 53,
       "endpoints": {
+        "path-analyse": 13,
         "dialog": 30,
-        "path-analyse": 11,
         "analyse": 10
       }
     },
@@ -98,9 +98,9 @@
       }
     },
     "denken": {
-      "count": 16,
+      "count": 17,
       "endpoints": {
-        "path-analyse": 6,
+        "path-analyse": 7,
         "analyse": 9,
         "dialog": 1
       }
@@ -137,17 +137,17 @@
       }
     },
     "gegenwart": {
-      "count": 16,
+      "count": 17,
       "endpoints": {
+        "analyse": 9,
         "dialog": 4,
-        "analyse": 8,
         "path-analyse": 4
       }
     },
     "dialog": {
-      "count": 19,
+      "count": 20,
       "endpoints": {
-        "path-analyse": 5,
+        "path-analyse": 6,
         "dialog": 9,
         "analyse": 5
       }
@@ -249,34 +249,34 @@
       }
     },
     "lm-spiegel": {
-      "count": 49,
+      "count": 50,
       "endpoints": {
+        "path-analyse": 8,
         "dialog": 34,
-        "path-analyse": 7,
         "analyse": 8
       }
     },
     "lm-begegnung": {
-      "count": 16,
+      "count": 17,
       "endpoints": {
+        "path-analyse": 10,
         "analyse": 5,
-        "path-analyse": 9,
         "dialog": 2
       }
     },
     "lm-scheitern": {
-      "count": 19,
+      "count": 20,
       "endpoints": {
-        "path-analyse": 7,
+        "path-analyse": 8,
         "dialog": 3,
         "analyse": 9
       }
     },
     "lm-grenze": {
-      "count": 16,
+      "count": 17,
       "endpoints": {
-        "path-analyse": 7,
-        "analyse": 9
+        "analyse": 10,
+        "path-analyse": 7
       }
     },
     "lm-verwandlung": {
@@ -304,11 +304,11 @@
       }
     },
     "entfremdung": {
-      "count": 17,
+      "count": 18,
       "endpoints": {
+        "path-analyse": 3,
         "analyse": 11,
-        "dialog": 4,
-        "path-analyse": 2
+        "dialog": 4
       }
     },
     "echo-kammer": {
@@ -368,11 +368,11 @@
       }
     },
     "licht": {
-      "count": 16,
+      "count": 17,
       "endpoints": {
+        "path-analyse": 2,
         "analyse": 7,
-        "dialog": 8,
-        "path-analyse": 1
+        "dialog": 8
       }
     },
     "raumfaltung": {
@@ -400,10 +400,10 @@
       }
     },
     "schattenlicht": {
-      "count": 39,
+      "count": 40,
       "endpoints": {
         "analyse": 16,
-        "path-analyse": 3,
+        "path-analyse": 4,
         "dialog": 20
       },
       "derived": true
@@ -420,7 +420,7 @@
   },
   "stats": {
     "minCount": 14,
-    "maxCount": 51,
+    "maxCount": 53,
     "median": 18,
     "totalNodes": 50,
     "zeroResonanceNodes": []

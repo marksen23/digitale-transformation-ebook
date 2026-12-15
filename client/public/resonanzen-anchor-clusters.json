@@ -1,6 +1,19 @@
 {
-  "generatedAt": "2026-12-15T09:06:40.748Z",
+  "generatedAt": "2026-12-15T09:09:38.780Z",
   "clusters": [
+    {
+      "anchor": "chapter:band1-kap5",
+      "endpoint": "chapter",
+      "variantIds": [
+        "MXOHBNAN-3525928A",
+        "MWJ1GEC3-E3430FB8",
+        "MWCAW9PI-E08E90ED"
+      ],
+      "lastVariantTs": "2026-12-15T09:08:32.303Z",
+      "masterId": "MASTER-5AF4690D",
+      "masterTs": "2026-11-16T12:23:24.560Z",
+      "masterStale": true
+    },
     {
       "anchor": "chapter:band2-kap3",
       "endpoint": "chapter",
@@ -644,18 +657,6 @@
       "masterStale": false
     },
     {
-      "anchor": "chapter:band1-kap5",
-      "endpoint": "chapter",
-      "variantIds": [
-        "MWJ1GEC3-E3430FB8",
-        "MWCAW9PI-E08E90ED"
-      ],
-      "lastVariantTs": "2026-11-16T09:05:46.899Z",
-      "masterId": "MASTER-5AF4690D",
-      "masterTs": "2026-11-16T12:23:24.560Z",
-      "masterStale": false
-    },
-    {
       "anchor": "chapter:schlussreflexion",
       "endpoint": "chapter",
       "variantIds": [
@@ -741,9 +742,9 @@
     }
   ],
   "stats": {
-    "totalAnchors": 336,
+    "totalAnchors": 339,
     "withMultipleVariants": 54,
     "withMaster": 49,
-    "staleMasters": 3
+    "staleMasters": 4
   }
 }
