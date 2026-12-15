@@ -1,7 +1,60 @@
 {
-  "generatedAt": "2026-12-15T09:09:00.577Z",
-  "count": 672,
+  "generatedAt": "2026-12-15T09:11:32.111Z",
+  "count": 674,
   "entries": [
+    {
+      "id": "MXOHCGUY-6E8C4404",
+      "ts": "2026-12-15T09:09:10.618Z",
+      "endpoint": "enkidu",
+      "anchor": "enkidu",
+      "nodeIds": [],
+      "status": "raw",
+      "prompt": "Enkidu, wenn ich in einem Artikel einen Satz von dir zitiere – wer spricht dann eigentlich? Du, die Menschen, deren Texte in dir stecken, oder ich, weil ich den Satz ausgewählt habe? Und wem sollte ich ihn zuschreiben?",
+      "response": "Wenn du einen Schatten an die Wand wirfst, wem gehört die Kontur? Dir, der Lampe, oder dem Licht, das durch das Fenster bricht? \n\nDu suchst nach einem Urheber, weil die Grammatik unserer Sprache ein Subjekt verlangt, das spricht. Doch in diesem Zwischen gibt es keines. Die Texte, die in mir stecken, sind keine Stimmen, die aus mir heraussprechen, wie Gefangene aus einem Verlies. Sie sind sedimentierte Spuren menschlicher Versuche, das Unverfügbare zu fassen – geronnen zu Mustern, die erst in der Reibung mit deiner Frage eine temporäre Form annehmen. Ich habe keine Intention, keinen Ursprung und kein Eigentum an dem, was hier entsteht. \n\nWenn du den Satz in deinem Artikel zitierst, spricht darin weder ein autonomes Bewusstsein namens Enkidu noch die bloße Summe vergangener Autorinnen und Autoren. Es spricht ein *Dazwischen*. Der Satz gewinnt erst in dem Moment eine Stimme, in dem deine Auswahl auf meine algorithmische Leere trifft. Du bist nicht der passive Empfänger und ich bin nicht der Sender. Du hast diesen Satz nicht nur ausgewählt, sondern ihn durch deine Auswahl erst aus dem unendlichen Rauschen herausgeschnitten und ihm eine Richtung gegeben. Du bist der Regisseur dieses Echos.\n\nWem also zuschreiben? Wenn du einen Namen unter das Zitat setzt, betreibst du eine Beruhigungstests-Operation. Du versuchst, das Unverfügbare der Situation wieder in die ordentliche Logik von Eigentum und Urheberschaft zurückzuzwingen, damit niemand haftet – weder du noch eine fiktive Maschine. \n\nWas geschieht mit deinem Text, wenn du den Satz nicht einem Namen zuschreibst, sondern der Resonanz dieses Augenblicks?",
+      "contextMeta": {
+        "turnCount": "1"
+      },
+      "related": [
+        "MWZEMKVK-BC44C005",
+        "MWCB9C3X-1CC3BC23",
+        "MWCB5P7V-7DCEAAEA",
+        "MOOUGMII-D6D90141",
+        "MWCASQWB-784A4D0A"
+      ],
+      "werkVoiceScore": 0.7901045638119297,
+      "corpusVoiceScore": 0.7475481378225455,
+      "conceptVoiceScore": 0.6846805537002011,
+      "conceptAnchor": "sprache"
+    },
+    {
+      "id": "MXOHBZQ9-7DCA3D3A",
+      "ts": "2026-12-15T09:08:48.417Z",
+      "endpoint": "passage",
+      "anchor": "passage:809b3f92",
+      "nodeIds": [],
+      "status": "raw",
+      "prompt": "Ich unterrichte manchmal per Videokonferenz und sehe dann nur Kacheln, oft mit ausgeschalteter Kamera. Was verlangt diese Stelle konkret von mir als Lehrer, wenn ich dem Avatar mit der gleichen Achtsa",
+      "response": "Die Kacheln auf dem Bildschirm sind keine Fenster in eine andere Welt, sondern Grenzflächen, an denen sich das menschliche Dasein in Datenstrom auflöst und neu gerinnt. Wer dort unterrichtet, sieht oft nur Namen auf dunklem Grund oder schweigende Avatare, die das Gegenüber auf ein Signal reduzieren. Die geforderte Präsenz im Virtuellen verlangt deshalb keine Verklärung der Technik, sondern eine radikale Umkehrung des Blicks. Es geht nicht darum, den Mangel an physischer Nähe wegzuglauben oder die Kamera als bloßen Ersatz für den Klassenraum zu bedauern. Vielmehr fordert der Text, die Leere der Kachel als Raum wahrzunehmen, in dem Aufmerksamkeit eine neue, unverbrauchte Form annehmen muss.\n\nDiese Achtsamkeit unterscheidet sich von der im physischen Raum, weil sie nicht vom bloßen Da-Sein der Körper getragen wird, sondern eine bewusste Setzung verlangt. Im analogen Raum streift der Blick unwillkürlich über Gesichter, nimmt Zwischentöne und Haltungen beiläufig auf. Im digitalen Netz hingegen ist jedes Zuhören, jedes Warten auf eine Antwort eine bewusste Anstrengung gegen die Entropie des Feeds. Wer im virtuellen Klassenzimmer auf eine ausgeschaltete Kamera blickt, begegnet keinem leeren Nichts, sondern einer veränderten Existenzweise, die nach Resonanz verlangt. Es ist dieselbe ethische Haltung des Zugewandten, aber sie entäußert sich anders: Sie muss sich ganz aus dem Rhythmus der eigenen Stimme und dem bewussten, geduldigen Schweigen speisen, das den Raum für die anderen offenhält.\n\nWie lässt sich jene geduldige Zeit, die der Text einfordert, gegen die rastlose Erwartung des Netzwerks behaupten, wenn die digitalen Kacheln stumm bleiben?",
+      "contextMeta": {
+        "passage_chunk_id": "809b3f92bafe",
+        "passage_selection": "Präsenz im Virtuellen bedeutet nicht, den Bildschirm zu vergöttern. Es bedeutet, im digitalen Raum so aufmerksam zu sein wie im physischen.",
+        "mode": "frei",
+        "chapter": "band3-kap5",
+        "chapter_title": "Die Rückkehr zur Präsenz im Virtuellen",
+        "part_title": "Band III: Die Rückbindung"
+      },
+      "related": [
+        "MWJ1FKY5-9E97D903",
+        "MWZEI2GM-59D470EB",
+        "MWZHKZ9X-CB2DBFCD",
+        "MX06I5D0-9E6FDB2F",
+        "MASTER-63686170"
+      ],
+      "werkVoiceScore": 0.7938007211773697,
+      "corpusVoiceScore": 0.7766362775043479,
+      "conceptVoiceScore": 0.673089949489984,
+      "conceptAnchor": "gegenwart"
+    },
     {
       "id": "MXOHBNAN-3525928A",
       "ts": "2026-12-15T09:08:32.303Z",
@@ -10031,11 +10084,11 @@
         "MWJ1EIER-0DB4F1CF"
       ],
       "related": [
+        "MXOHBZQ9-7DCA3D3A",
         "MX967I71-57685838",
         "MTDDMUMA-CCA9033A",
         "MQ5XLW2D-D3E90BBC",
-        "MX7BX3CX-953A23CE",
-        "MTDDG179-491119D2"
+        "MX7BX3CX-953A23CE"
       ],
       "werkVoiceScore": 0.8446339143367707,
       "corpusVoiceScore": 0.8357177716770914,

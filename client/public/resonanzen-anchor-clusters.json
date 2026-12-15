@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T09:09:38.780Z",
+  "generatedAt": "2026-12-15T09:11:33.721Z",
   "clusters": [
     {
       "anchor": "chapter:band1-kap5",
@@ -318,6 +318,18 @@
       "lastVariantTs": "2026-04-27T15:14:21.282Z",
       "masterId": "MASTER-556F1581",
       "masterTs": "2026-11-11T16:41:48.453Z",
+      "masterStale": false
+    },
+    {
+      "anchor": "passage:809b3f92",
+      "endpoint": "passage",
+      "variantIds": [
+        "MXOHBZQ9-7DCA3D3A",
+        "MWHLW24R-959992F9"
+      ],
+      "lastVariantTs": "2026-12-15T09:08:48.417Z",
+      "masterId": null,
+      "masterTs": null,
       "masterStale": false
     },
     {
@@ -743,7 +755,7 @@
   ],
   "stats": {
     "totalAnchors": 339,
-    "withMultipleVariants": 54,
+    "withMultipleVariants": 55,
     "withMaster": 49,
     "staleMasters": 4
   }
