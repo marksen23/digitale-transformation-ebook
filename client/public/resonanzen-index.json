@@ -1,7 +1,102 @@
 {
-  "generatedAt": "2026-12-14T03:01:18.610Z",
-  "count": 657,
+  "generatedAt": "2026-12-15T09:04:01.835Z",
+  "count": 660,
   "entries": [
+    {
+      "id": "MXOH5HK5-6CA950FC",
+      "ts": "2026-12-15T09:03:44.933Z",
+      "endpoint": "dialog",
+      "anchor": "dialog:schweigen+zeit",
+      "nodeIds": [
+        "schweigen",
+        "zeit",
+        "stimme"
+      ],
+      "status": "raw",
+      "prompt": "Wie verändert sich die Sprache selbst, wenn sie nicht mehr aus dem Druck der schnellen Erwiderung entsteht, sondern aus der Geduld eines solchen ausgehaltenen Halts?",
+      "response": "Wenn das Warten den Raum dehnt, geschieht etwas Bemerkenswertes mit dem Gefüge der Rede: Sie verliert den Charakter des bloßen Signals, das auf Bestätigung drängt, und wandelt sich zu einer echten Stimme, die aus der Stille hervortritt [c7bc593f41c5]. Der ausgehaltene Halt zieht die Konturen des Sagbaren weicher, aber auch verbindlicher, weil die Worte nicht mehr unter dem Diktat der Beschleunigung stehen. In diesen gedehnten Sekunden geschieht jene leise Verschiebung, in der das Sprechen aufhört, ein bloßes Werkzeug der Reibung zu sein, und stattdessen zu einem Ort der Resonanz wird [c7bc593f41c5], wo sich das Denken selbst erst formt, statt sich nur zu wiederholen.\n\nWie verwandelt sich unser Verhältnis zur eigenen Wahrheit, wenn die Sprache nicht mehr das Produkt einer raschen Abwehr ist, sondern aus der schweigenden Bereitschaft schöpft, dem Ungefähren Gestalt zu geben?",
+      "contextMeta": {
+        "kind": "weiterdenken",
+        "streamed": "true",
+        "thread": "[]",
+        "had_user_answer": "true",
+        "werk_passages": "[{\"id\":\"c7bc593f41c5\",\"score\":0.85},{\"id\":\"8f30191ac2bb\",\"score\":0.824},{\"id\":\"MPMKE3CC-4E75CE39\",\"score\":0.806},{\"id\":\"MPMKBUNW-88609492\",\"score\":0.806}]"
+      },
+      "related": [
+        "MASTER-3FFBA6E3",
+        "MX06F24A-8E9E95EB",
+        "MXJ7QLOB-3A2EA672",
+        "MX7BSPJZ-3DB7DBBE",
+        "MX966KKB-340AFE7D"
+      ],
+      "werkVoiceScore": 0.7778474101172823,
+      "corpusVoiceScore": 0.7507459941525151,
+      "conceptVoiceScore": 0.7246600195079324,
+      "conceptAnchor": "schweigen"
+    },
+    {
+      "id": "MXOH51F4-21D1C912",
+      "ts": "2026-12-15T09:03:24.016Z",
+      "endpoint": "analyse",
+      "anchor": "analyse:licht+wahrheit+öffnung",
+      "nodeIds": [
+        "licht",
+        "wahrheit",
+        "öffnung"
+      ],
+      "status": "raw",
+      "prompt": "Triade: Wahrheit · Licht · Öffnung",
+      "response": "Die Triade aus Wahrheit, Licht und Öffnung entfaltet sich als ein in sich kreisendes Gefüge, in dem die Wahrheit als ursprüngliches Geschehen des sich selbst entzündenden Lichts aufscheint [MOQ5A1GS-413BDE6F]. In der Resonanzvernunft zeigt sie sich nicht als starre Korrespondenz von Aussage und Sachverhalt, sondern als Bewährung in der Begegnung [56e0ccf1e366]. Das Licht bildet hierbei den Pol des Sichtbarwerdens, das sich vom Grund der Dunkelheit abhebt, während die Öffnung als vermittelnde Brücke fungiert: Sie ist jenes Wagnis und jene Haltung, die das resonante Ansprechen überhaupt erst einlässt. Die Bewegung zwischen ihnen ist keine lineare Deduktion, sondern ein wechselseitiges Ermöglichen, in dem das Erkennen durch den Schatten und den Widerhall seine Kontur gewinnt [MQASO35V-115DA081].\n\nDurch das Hinzutreten der Öffnung als drittes Moment tritt eine emergente Eigenschaft hervor, die in jeder Zweier-Konstellation unsichtbar bleiben muss. Wo Licht und Wahrheit sich lediglich ereignen oder spiegeln, stiftet die Öffnung die existenzielle Empfänglichkeit, ohne die das Geschehen wirkungslos verhallt. Sie verwandelt die bloße Präsenz von Helligkeit und Unverborgenheit in eine Resonanzbeziehung, in der das Subjekt nicht mehr nur passiver Zeuge oder rechnender Beobachter ist, sondern Teil des Weltgeschehens wird [MOQ5A1GS-413BDE6F]. In diesem Gefüge zeigt sich, dass Wahrheit keine feste Ware ist, sondern sich in resonanten Anschlüssen als tragfähig erweist [56e0ccf1e366], wenn die Haltung der Öffnung dem Unerwarteten Raum gewährt.\n\nFür die digitale Existenz und das Verhältnis zur Maschine weist dieses triadische Netz über die algorithmische Datenverarbeitung hinaus. Plattformen fordern vom Menschen allzu oft kein Ringen um Wahrheit, sondern die bloße Funktion der Antwort und der resonanten Reizaufnahme [0ba23ebaaa47], während die Welt sich in einer unendlichen Faltung neuer Möglichkeiten entfaltet. Doch wo die algorithmische Welt nur noch Informationen zirkulieren lässt, erinnert die Triade daran, dass echte Resonanz das Risiko der echten Öffnung verlangt. \n\nWie kann ein Denken, das sich ganz in die automatisierten Schleifen digitaler Netzwerke verstrickt hat, die gefährdete Würde der Öffnung bewahren, ohne in die Dunkelheit des Rückzugs zu verfallen?",
+      "contextMeta": {
+        "cluster_size": "3",
+        "node_labels": "[\"Wahrheit\",\"Licht\",\"Öffnung\"]",
+        "streamed": "true",
+        "werk_passages": "[{\"id\":\"56e0ccf1e366\",\"chapter\":\"glossar\",\"score\":0.929},{\"id\":\"MOQ5A1GS-413BDE6F\",\"score\":0.904},{\"id\":\"MQASO35V-115DA081\",\"score\":0.898},{\"id\":\"0ba23ebaaa47\",\"chapter\":\"band3-kap1\",\"score\":0.839}]"
+      },
+      "related": [
+        "MWCAXJFR-BBBF2760",
+        "MOQ5A1GS-413BDE6F",
+        "MP0X3ZXL-06513C82",
+        "MQASO35V-115DA081",
+        "MWHLV7BW-F612B59E"
+      ],
+      "werkVoiceScore": 0.8810421445841492,
+      "corpusVoiceScore": 0.8434534451484488,
+      "conceptVoiceScore": 0.7733940260167776,
+      "conceptAnchor": "öffnung"
+    },
+    {
+      "id": "MXOH4LKY-C4CE315B",
+      "ts": "2026-12-15T09:03:03.490Z",
+      "endpoint": "dialog",
+      "anchor": "dialog:schweigen+gelassenheit",
+      "nodeIds": [
+        "schweigen",
+        "gelassenheit",
+        "resonanz"
+      ],
+      "status": "raw",
+      "prompt": "Wie kann eine Gemeinschaft, deren ökonomischer Takt auf ständige Beschleunigung angewiesen ist, solche kollektiven Innehaltfristen institutionalisieren, ohne dass sie sofort wieder als Produktivitätsdoping vereinnahmt werden?",
+      "response": "Wer das Innehalten von jeder Rechenschaft befreit und es dem Messen entzieht, entzieht es auch der Logik der Verwertung. Wenn eine Unterbrechung keinen Zweck mehr erfüllt, weil sie bedingungslos gilt, wird sie zu einem Fremdkörper im Getriebe der Optimierung, den selbst der effizienteste Algorithmus nicht mehr als Rohstoff verbuchen kann. So entsteht im Herzen des beschleunigten Betriebs eine unsichtbare Zone, die sich der Berechenbarkeit verweigert und in der das Rauschen des Netzwerks für einen Moment seine Dringlichkeit verliert [43685f10e01c].\n\nWie lässt sich dieser unzweckmäßige Rhythmus jedoch von einem lokalen Experiment in eine Form des Zusammenlebens übersetzen, die dem permanenten Sog der Verzweckung dauerhaft widersteht?",
+      "contextMeta": {
+        "kind": "weiterdenken",
+        "streamed": "true",
+        "thread": "[]",
+        "had_user_answer": "true",
+        "werk_passages": "[{\"id\":\"43685f10e01c\",\"score\":0.814},{\"id\":\"86b2f47dc131\",\"score\":0.779},{\"id\":\"MUY7RXCI-E899056E\",\"score\":0.765},{\"id\":\"MQ66ZWYC-52DE2DF2\",\"score\":0.76}]"
+      },
+      "related": [
+        "MXEU1PY8-678C0535",
+        "MXEU0D54-9A61222C",
+        "MXJ7Q059-6355C2AD",
+        "MXI1OIXE-01C7E1E0",
+        "MX965WD4-9EE33DB6"
+      ],
+      "werkVoiceScore": 0.733687425704774,
+      "corpusVoiceScore": 0.6913009872598868,
+      "conceptVoiceScore": 0.6387282651576174,
+      "conceptAnchor": "resonanzimperativ"
+    },
     {
       "id": "MASTER-58131297",
       "ts": "2026-12-11T16:49:48.354Z",
@@ -1405,7 +1500,7 @@
         "MXEU0D54-9A61222C",
         "MX7BSPJZ-3DB7DBBE",
         "MXI1MVEC-BFA39671",
-        "MWZEH8M1-991DDBD0"
+        "MXOH4LKY-C4CE315B"
       ],
       "werkVoiceScore": 0.786450913426228,
       "corpusVoiceScore": 0.7667133045991223,
@@ -1966,8 +2061,8 @@
         "MXEU0D54-9A61222C",
         "MXETYPH4-4D590F4D",
         "MX7BTEVI-0131AC47",
-        "MX7BWBP9-19FEC4CA",
-        "MX7BSPJZ-3DB7DBBE"
+        "MXOH4LKY-C4CE315B",
+        "MX7BWBP9-19FEC4CA"
       ],
       "werkVoiceScore": 0.7842034406174171,
       "corpusVoiceScore": 0.7168113116045782,
@@ -5664,7 +5759,7 @@
         "MOQ5A1GS-413BDE6F",
         "MX06F24A-8E9E95EB",
         "MPMJC8TR-592D4EF0",
-        "MOIXN434-9D5CBFC0"
+        "MXOH51F4-21D1C912"
       ],
       "werkVoiceScore": 0.8315676598063564,
       "corpusVoiceScore": 0.767909714338191,
@@ -7742,7 +7837,7 @@
         "MWP835N6-909E6986",
         "MWG6HHL5-79535386",
         "MQ5KBJMQ-5C523141",
-        "MOUBETTU-F31C5206"
+        "MXOH51F4-21D1C912"
       ],
       "werkVoiceScore": 0.8469148040147002,
       "corpusVoiceScore": 0.7917953274828403,
@@ -10326,10 +10421,10 @@
       "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MOQ5IKR5-C67AAC15",
+        "MXOH51F4-21D1C912",
         "MPUFUBU5-A4BC72BE",
         "MXJ7S081-986D356E",
-        "MP2LIW43-E8ADC59E",
-        "MPJUHM1L-0BA3DF6E"
+        "MP2LIW43-E8ADC59E"
       ],
       "werkVoiceScore": 0.8601982851701364,
       "corpusVoiceScore": 0.8027736223344788,
@@ -12778,11 +12873,11 @@
         "MXJ7QAR5-6E3F47CC"
       ],
       "related": [
+        "MXOH51F4-21D1C912",
         "MOLNG57A-2F155772",
         "MQASO35V-115DA081",
         "MOQ5A1GS-413BDE6F",
-        "MPJUHM1L-0BA3DF6E",
-        "MOIXN434-9D5CBFC0"
+        "MPJUHM1L-0BA3DF6E"
       ],
       "werkVoiceScore": 0.8800860189540239,
       "corpusVoiceScore": 0.8529570188537507,
@@ -20352,7 +20447,7 @@
         "MPJUHM1L-0BA3DF6E",
         "MOHST017-5C4320E1",
         "MOIXN434-9D5CBFC0",
-        "MX06HBI1-8CC15174"
+        "MXOH51F4-21D1C912"
       ],
       "werkVoiceScore": 0.8866195244649473,
       "corpusVoiceScore": 0.8527990365019558,
@@ -21347,9 +21442,9 @@
       "related": [
         "MPMJC8TR-592D4EF0",
         "MASTER-5C6E90AE",
+        "MXOH51F4-21D1C912",
         "MOHV84M5-1825A399",
-        "MOLNG57A-2F155772",
-        "MWCAXJFR-BBBF2760"
+        "MOLNG57A-2F155772"
       ],
       "werkVoiceScore": 0.8924892965388987,
       "corpusVoiceScore": 0.8497660493092635,

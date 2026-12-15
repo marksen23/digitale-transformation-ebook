@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T03:01:18.630Z",
+  "generatedAt": "2026-12-15T09:04:01.848Z",
   "minCooccurrence": 2,
   "candidates": [
     {
@@ -328,6 +328,21 @@
       ]
     },
     {
+      "source": "gelassenheit",
+      "target": "schweigen",
+      "cooccurrence": 4,
+      "endpoints": {
+        "dialog": 3,
+        "analyse": 1
+      },
+      "sampleEntryIds": [
+        "MXOH4LKY-C4CE315B",
+        "MXJ7Q059-6355C2AD",
+        "MX966KKB-340AFE7D",
+        "MX964NW2-A971F636"
+      ]
+    },
+    {
       "source": "dialog",
       "target": "lm-spiegel",
       "cooccurrence": 4,
@@ -489,6 +504,33 @@
       ]
     },
     {
+      "source": "schweigen",
+      "target": "zeit",
+      "cooccurrence": 3,
+      "endpoints": {
+        "dialog": 3
+      },
+      "sampleEntryIds": [
+        "MXOH5HK5-6CA950FC",
+        "MXJ7QLOB-3A2EA672",
+        "MX966KKB-340AFE7D"
+      ]
+    },
+    {
+      "source": "wahrheit",
+      "target": "öffnung",
+      "cooccurrence": 3,
+      "endpoints": {
+        "analyse": 1,
+        "dialog": 2
+      },
+      "sampleEntryIds": [
+        "MXOH51F4-21D1C912",
+        "MX06F24A-8E9E95EB",
+        "MWZEGBTK-5C3DF512"
+      ]
+    },
+    {
       "source": "antwort",
       "target": "freiheit",
       "cooccurrence": 3,
@@ -553,20 +595,6 @@
         "MXJ7QAR5-6E3F47CC",
         "MX965IDR-0B5C688E",
         "MPJXEFVC-49A699FA"
-      ]
-    },
-    {
-      "source": "gelassenheit",
-      "target": "schweigen",
-      "cooccurrence": 3,
-      "endpoints": {
-        "dialog": 2,
-        "analyse": 1
-      },
-      "sampleEntryIds": [
-        "MXJ7Q059-6355C2AD",
-        "MX966KKB-340AFE7D",
-        "MX964NW2-A971F636"
       ]
     },
     {
@@ -950,6 +978,42 @@
       ]
     },
     {
+      "source": "stimme",
+      "target": "zeit",
+      "cooccurrence": 2,
+      "endpoints": {
+        "dialog": 2
+      },
+      "sampleEntryIds": [
+        "MXOH5HK5-6CA950FC",
+        "MXJ7QLOB-3A2EA672"
+      ]
+    },
+    {
+      "source": "gelassenheit",
+      "target": "resonanz",
+      "cooccurrence": 2,
+      "endpoints": {
+        "dialog": 2
+      },
+      "sampleEntryIds": [
+        "MXOH4LKY-C4CE315B",
+        "MXJ7Q059-6355C2AD"
+      ]
+    },
+    {
+      "source": "resonanz",
+      "target": "schweigen",
+      "cooccurrence": 2,
+      "endpoints": {
+        "dialog": 2
+      },
+      "sampleEntryIds": [
+        "MXOH4LKY-C4CE315B",
+        "MXJ7Q059-6355C2AD"
+      ]
+    },
+    {
       "source": "dasein",
       "target": "erkenntnis",
       "cooccurrence": 2,
@@ -1070,18 +1134,6 @@
       "sampleEntryIds": [
         "MXJ7R3S6-52B4510E",
         "MWCB64R5-D8B2CF9A"
-      ]
-    },
-    {
-      "source": "schweigen",
-      "target": "zeit",
-      "cooccurrence": 2,
-      "endpoints": {
-        "dialog": 2
-      },
-      "sampleEntryIds": [
-        "MXJ7QLOB-3A2EA672",
-        "MX966KKB-340AFE7D"
       ]
     },
     {
@@ -1321,18 +1373,6 @@
       "sampleEntryIds": [
         "MX06GV81-2A6524B3",
         "MWCB3NW4-F13A863B"
-      ]
-    },
-    {
-      "source": "wahrheit",
-      "target": "öffnung",
-      "cooccurrence": 2,
-      "endpoints": {
-        "dialog": 2
-      },
-      "sampleEntryIds": [
-        "MX06F24A-8E9E95EB",
-        "MWZEGBTK-5C3DF512"
       ]
     },
     {
@@ -1818,8 +1858,8 @@
     }
   ],
   "stats": {
-    "totalPairs": 526,
-    "candidatesCount": 135,
+    "totalPairs": 528,
+    "candidatesCount": 138,
     "existingEdges": 134,
     "maxCooccurrence": 33
   }

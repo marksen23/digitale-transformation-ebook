@@ -1,9 +1,51 @@
 {
-  "generatedAt": "2026-12-14T03:01:19.787Z",
+  "generatedAt": "2026-12-15T09:04:03.433Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
   "candidates": [
+    {
+      "id": "ERK-1KDB0V5",
+      "answerId": "MXOH4LKY-C4CE315B",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Wer das Innehalten von jeder Rechenschaft befreit und es dem Messen entzieht, entzieht es auch der Logik der Verwertung. Wenn eine Unterbrechung keinen Zweck mehr erfüllt, weil sie bedingungslos gilt, wird sie zu einem Fremdkörper im Getriebe der Optimierung, den selbst der effizienteste Algorithmus nicht mehr als Rohstoff verbuchen kann. So entsteht im Herzen des beschleunigten Betriebs eine unsi",
+      "distinctness": 0.267,
+      "conceptAnchor": "resonanzimperativ",
+      "nodeIds": [
+        "schweigen",
+        "gelassenheit",
+        "resonanz"
+      ],
+      "resolveCount": 6,
+      "resolves": [
+        {
+          "sourceId": "MXJ7Q059-6355C2AD",
+          "question": "Wie kann eine Gemeinschaft, deren ökonomischer Takt auf ständige Beschleunigung angewiesen ist, solche kollektiven Innehaltfristen institutionalisieren, ohne dass sie sofort wieder als Produktivitätsdoping vereinnahmt werden?",
+          "score": 0.896
+        },
+        {
+          "sourceId": "MXEU1PY8-678C0535",
+          "question": "Wie kann ein solches unverfügbares Verweilen in den harten Rhythmus des heutigen Alltags eingeschrieben werden, ohne sofort wieder als neue Methode der Entspannung funktionalisiert zu verfallen?",
+          "score": 0.794
+        },
+        {
+          "sourceId": "MASTER-280F1380",
+          "question": "Wie können Institutionen und Menschen die Zumutungen der totalen Verfügbarkeit so unterbrechen, dass jene unverfügbare Zeit verteidigt wird, ohne die der Resonanzimperativ im stummen Rauschen der Beschleunigung ungehört verhallt?",
+          "score": 0.789
+        },
+        {
+          "sourceId": "MX9653FQ-19DDB788",
+          "question": "Wie aber kann eine Kultur des bewussten Innehaltens im Netz verankert werden, wenn die Algorithmen nicht von Menschen gesteuert werden, die pädagogische Fürsorge im Sinn haben, sondern von Ökonomien, die von der Erschöpfung und der Betäubung des Augenblicks leben?",
+          "score": 0.763
+        },
+        {
+          "sourceId": "MX7BWBP9-19FEC4CA",
+          "question": "Wie kann eine Organisation, die auf Leistung und Beschleunigung getrimmt ist, institutionelle Räume schaffen, in denen die Unverfügbarkeit des echten Dialogs nicht als Ineffizienz, sondern als Bedingung des Gelingens geschätzt wird?",
+          "score": 0.735
+        }
+      ]
+    },
     {
       "id": "ERK-1K0RP5B",
       "answerId": "MXEUH6RS-06EF15EF",
@@ -350,7 +392,7 @@
         "sein",
         "werden"
       ],
-      "resolveCount": 3,
+      "resolveCount": 2,
       "resolves": [
         {
           "sourceId": "MX2ZI6SO-0FA9EDC1",
@@ -361,11 +403,6 @@
           "sourceId": "MX2ZH7VN-B3967764",
           "question": "Kann eine Gesellschaft, die auf Kontrolle und Vorhersagbarkeit ausgerichtet ist, die wahre Autonomie des Werdens überhaupt ertragen?",
           "score": 0.746
-        },
-        {
-          "sourceId": "MX7BWBP9-19FEC4CA",
-          "question": "Wie kann eine Organisation, die auf Leistung und Beschleunigung getrimmt ist, institutionelle Räume schaffen, in denen die Unverfügbarkeit des echten Dialogs nicht als Ineffizienz, sondern als Bedingung des Gelingens geschätzt wird?",
-          "score": 0.731
         }
       ]
     },
@@ -720,7 +757,7 @@
     }
   ],
   "stats": {
-    "total": 22,
+    "total": 23,
     "confirmedFiltered": 114,
     "curatedRef": 383
   }

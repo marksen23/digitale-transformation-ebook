@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-14T03:01:10.487Z",
-  "filesChecked": 666,
+  "generatedAt": "2026-12-15T09:03:44.922Z",
+  "filesChecked": 668,
   "errors": 0,
-  "warnings": 130,
+  "warnings": 131,
   "issues": [
     {
       "level": "warning",
@@ -636,6 +636,12 @@
     },
     {
       "level": "warning",
+      "file": "content/resonanzen/raw/dialog/schweigen+gelassenheit/2026-12-15-MXOH4LKY-C4CE315B.md",
+      "rule": "content-hash-mismatch",
+      "detail": "expected 45063a302d0b90c0, computed c26461b1ed475499 — Tampering oder nachträgliche Edit?"
+    },
+    {
+      "level": "warning",
       "file": "content/resonanzen/raw/dialog/schweigen+wahrheit/2026-11-28-MX06F24A-8E9E95EB.md",
       "rule": "content-hash-mismatch",
       "detail": "expected cda0356bed1ad11a, computed ecfe46f5058cb0b9 — Tampering oder nachträgliche Edit?"
@@ -787,9 +793,9 @@
   ],
   "aggregates": {
     "byEndpoint": {
-      "analyse": 170,
+      "analyse": 171,
       "chapter": 71,
-      "dialog": 169,
+      "dialog": 170,
       "path-analyse": 87,
       "enkidu": 74,
       "graph-chat": 63,
@@ -798,7 +804,7 @@
     },
     "byStatus": {
       "published": 337,
-      "raw": 251,
+      "raw": 253,
       "rejected": 28,
       "approved": 50
     },

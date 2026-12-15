@@ -1,18 +1,66 @@
 {
-  "generatedAt": "2026-12-14T03:01:19.575Z",
-  "count": 556,
+  "generatedAt": "2026-12-15T09:04:03.223Z",
+  "count": 559,
   "thresholds": {
     "ANSWER_SIM": 0.72
   },
   "stats": {
-    "total": 556,
-    "answered": 500,
-    "open": 34,
+    "total": 559,
+    "answered": 502,
+    "open": 35,
     "followUp": 49,
     "followUpOpen": 22,
-    "embedded": 0
+    "embedded": 3
   },
   "questions": [
+    {
+      "sourceId": "MXOH5HK5-6CA950FC",
+      "question": "Wie verwandelt sich unser Verhältnis zur eigenen Wahrheit, wenn die Sprache nicht mehr das Produkt einer raschen Abwehr ist, sondern aus der schweigenden Bereitschaft schöpft, dem Ungefähren Gestalt zu geben?",
+      "endpoint": "dialog",
+      "anchor": "dialog:schweigen+zeit",
+      "nodeIds": [
+        "schweigen",
+        "zeit",
+        "stimme"
+      ],
+      "ts": "2026-12-15T09:03:44.933Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MXOH51F4-21D1C912",
+      "question": "Wie kann ein Denken, das sich ganz in die automatisierten Schleifen digitaler Netzwerke verstrickt hat, die gefährdete Würde der Öffnung bewahren, ohne in die Dunkelheit des Rückzugs zu verfallen?",
+      "endpoint": "analyse",
+      "anchor": "analyse:licht+wahrheit+öffnung",
+      "nodeIds": [
+        "licht",
+        "wahrheit",
+        "öffnung"
+      ],
+      "ts": "2026-12-15T09:03:24.016Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MXOH4LKY-C4CE315B",
+      "question": "Wie lässt sich dieser unzweckmäßige Rhythmus jedoch von einem lokalen Experiment in eine Form des Zusammenlebens übersetzen, die dem permanenten Sog der Verzweckung dauerhaft widersteht?",
+      "endpoint": "dialog",
+      "anchor": "dialog:schweigen+gelassenheit",
+      "nodeIds": [
+        "schweigen",
+        "gelassenheit",
+        "resonanz"
+      ],
+      "ts": "2026-12-15T09:03:03.490Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
     {
       "sourceId": "MASTER-58131297",
       "question": "Wie vermag das Subjekt den Sprung in das ungesicherte Werden als reine Schwingung zu wagen, ohne die schützende Kontur seiner Endlichkeit an das formlose Rauschen der Ströme zu verlieren?",
@@ -152,6 +200,10 @@
         {
           "id": "MXJ7T77M-2C528A89",
           "score": 0.746
+        },
+        {
+          "id": "MXOH51F4-21D1C912",
+          "score": 0.729
         }
       ],
       "answered": true,
@@ -251,8 +303,13 @@
       ],
       "ts": "2026-12-11T16:41:23.003Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MXOH5HK5-6CA950FC",
+          "score": 0.894
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -283,8 +340,13 @@
       ],
       "ts": "2026-12-11T16:40:55.103Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MXOH4LKY-C4CE315B",
+          "score": 0.896
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -890,12 +952,12 @@
           "score": 0.857
         },
         {
-          "id": "MXJ7Q059-6355C2AD",
-          "score": 0.746
+          "id": "MXOH4LKY-C4CE315B",
+          "score": 0.794
         },
         {
-          "id": "MXEU7LJP-CD02711D",
-          "score": 0.743
+          "id": "MXJ7Q059-6355C2AD",
+          "score": 0.746
         }
       ],
       "answered": true,
@@ -978,12 +1040,12 @@
           "score": 0.828
         },
         {
-          "id": "MXEU3EHI-4CB3D378",
-          "score": 0.782
+          "id": "MXOH4LKY-C4CE315B",
+          "score": 0.789
         },
         {
-          "id": "MXJ7Q059-6355C2AD",
-          "score": 0.778
+          "id": "MXEU3EHI-4CB3D378",
+          "score": 0.782
         }
       ],
       "answered": true,
@@ -1228,12 +1290,12 @@
           "score": 0.742
         },
         {
-          "id": "MX967I71-57685838",
+          "id": "MXOH51F4-21D1C912",
           "score": 0.736
         },
         {
-          "id": "MXJ7T77M-2C528A89",
-          "score": 0.729
+          "id": "MX967I71-57685838",
+          "score": 0.736
         }
       ],
       "answered": true,
@@ -1253,16 +1315,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MXOH4LKY-C4CE315B",
+          "score": 0.763
+        },
+        {
           "id": "MX966KKB-340AFE7D",
           "score": 0.759
         },
         {
           "id": "MXJ7Q059-6355C2AD",
           "score": 0.754
-        },
-        {
-          "id": "MXEU1PY8-678C0535",
-          "score": 0.743
         }
       ],
       "answered": true,
@@ -1574,8 +1636,8 @@
           "score": 0.768
         },
         {
-          "id": "MXETYPH4-4D590F4D",
-          "score": 0.731
+          "id": "MXOH4LKY-C4CE315B",
+          "score": 0.735
         }
       ],
       "answered": true,
@@ -1963,8 +2025,8 @@
           "score": 0.818
         },
         {
-          "id": "MASTER-2ED05C0A",
-          "score": 0.795
+          "id": "MXOH51F4-21D1C912",
+          "score": 0.816
         }
       ],
       "answered": true,
@@ -3228,12 +3290,12 @@
           "score": 0.852
         },
         {
-          "id": "MASTER-3FFBA6E3",
-          "score": 0.733
+          "id": "MXOH51F4-21D1C912",
+          "score": 0.774
         },
         {
-          "id": "MASTER-63686170",
-          "score": 0.732
+          "id": "MASTER-3FFBA6E3",
+          "score": 0.733
         }
       ],
       "answered": true,
@@ -4098,6 +4160,10 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MXOH4LKY-C4CE315B",
+          "score": 0.731
+        },
+        {
           "id": "MXEU0D54-9A61222C",
           "score": 0.723
         }
@@ -4665,12 +4731,12 @@
           "score": 0.888
         },
         {
-          "id": "MWS6F9I8-00524756",
-          "score": 0.746
+          "id": "MXOH51F4-21D1C912",
+          "score": 0.775
         },
         {
-          "id": "MX06F24A-8E9E95EB",
-          "score": 0.741
+          "id": "MWS6F9I8-00524756",
+          "score": 0.746
         }
       ],
       "answered": true,
@@ -6236,16 +6302,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MXOH51F4-21D1C912",
+          "score": 0.825
+        },
+        {
           "id": "MWP835N6-909E6986",
           "score": 0.809
         },
         {
           "id": "MWJ1DBD5-7CEE18D5",
           "score": 0.808
-        },
-        {
-          "id": "MWXU31YF-DF1BC500",
-          "score": 0.8
         }
       ],
       "answered": true,
@@ -10985,12 +11051,12 @@
           "score": 0.78
         },
         {
-          "id": "MASTER-3FFBA6E3",
-          "score": 0.763
+          "id": "MXOH5HK5-6CA950FC",
+          "score": 0.773
         },
         {
-          "id": "MX06F24A-8E9E95EB",
-          "score": 0.752
+          "id": "MASTER-3FFBA6E3",
+          "score": 0.763
         }
       ],
       "answered": true,

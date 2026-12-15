@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T03:01:19.788Z",
+  "generatedAt": "2026-12-15T09:04:03.434Z",
   "clusters": [
     {
       "anchor": "chapter:band2-kap3",
@@ -305,6 +305,30 @@
       "lastVariantTs": "2026-04-27T15:14:21.282Z",
       "masterId": "MASTER-556F1581",
       "masterTs": "2026-11-11T16:41:48.453Z",
+      "masterStale": false
+    },
+    {
+      "anchor": "dialog:schweigen+zeit",
+      "endpoint": "dialog",
+      "variantIds": [
+        "MXOH5HK5-6CA950FC",
+        "MXJ7QLOB-3A2EA672"
+      ],
+      "lastVariantTs": "2026-12-15T09:03:44.933Z",
+      "masterId": null,
+      "masterTs": null,
+      "masterStale": false
+    },
+    {
+      "anchor": "dialog:schweigen+gelassenheit",
+      "endpoint": "dialog",
+      "variantIds": [
+        "MXOH4LKY-C4CE315B",
+        "MXJ7Q059-6355C2AD"
+      ],
+      "lastVariantTs": "2026-12-15T09:03:03.490Z",
+      "masterId": null,
+      "masterTs": null,
       "masterStale": false
     },
     {
@@ -681,8 +705,8 @@
     }
   ],
   "stats": {
-    "totalAnchors": 332,
-    "withMultipleVariants": 49,
+    "totalAnchors": 333,
+    "withMultipleVariants": 51,
     "withMaster": 49,
     "staleMasters": 3
   }
