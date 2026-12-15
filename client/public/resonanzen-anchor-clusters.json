@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T09:04:03.434Z",
+  "generatedAt": "2026-12-15T09:06:40.748Z",
   "clusters": [
     {
       "anchor": "chapter:band2-kap3",
@@ -305,6 +305,42 @@
       "lastVariantTs": "2026-04-27T15:14:21.282Z",
       "masterId": "MASTER-556F1581",
       "masterTs": "2026-11-11T16:41:48.453Z",
+      "masterStale": false
+    },
+    {
+      "anchor": "dialog:lm-spiegel+andere",
+      "endpoint": "dialog",
+      "variantIds": [
+        "MXOH8J4Q-AF00207D",
+        "MXJ7SHNN-B950B27D"
+      ],
+      "lastVariantTs": "2026-12-15T09:06:06.938Z",
+      "masterId": null,
+      "masterTs": null,
+      "masterStale": false
+    },
+    {
+      "anchor": "dialog:wesen+antwort",
+      "endpoint": "dialog",
+      "variantIds": [
+        "MXOH7PHP-C12971BB",
+        "MXJ7T77M-2C528A89"
+      ],
+      "lastVariantTs": "2026-12-15T09:05:28.525Z",
+      "masterId": null,
+      "masterTs": null,
+      "masterStale": false
+    },
+    {
+      "anchor": "dialog:freiheit+selbst",
+      "endpoint": "dialog",
+      "variantIds": [
+        "MXOH64RJ-3FD405E8",
+        "MXJ7RIB9-1F96470F"
+      ],
+      "lastVariantTs": "2026-12-15T09:04:15.007Z",
+      "masterId": null,
+      "masterTs": null,
       "masterStale": false
     },
     {
@@ -705,8 +741,8 @@
     }
   ],
   "stats": {
-    "totalAnchors": 333,
-    "withMultipleVariants": 51,
+    "totalAnchors": 336,
+    "withMultipleVariants": 54,
     "withMaster": 49,
     "staleMasters": 3
   }

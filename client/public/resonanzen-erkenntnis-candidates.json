@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T09:04:03.433Z",
+  "generatedAt": "2026-12-15T09:06:40.747Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -125,6 +125,48 @@
       ]
     },
     {
+      "id": "ERK-1TKXHDA",
+      "answerId": "MXOH64RJ-3FD405E8",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Die Beobachtung aus der journalistischen Praxis legt frei, wie sanft die Komfortzone des Vorhersagbaren [3aa28fea713b] die Ecken und Kanten der eigenen Urteilskraft abschleift. Wer den ersten Vorschlag übernimmt, weil er funktioniert, betritt eine Architektur der Bequemlichkeit, in der das Subjekt unbemerkt zum passiven Empfänger kalkulierter Wahrscheinlichkeiten [MX96A230-A03BEA8A] wird. Der bewu",
+      "distinctness": 0.229,
+      "conceptAnchor": "gelassenheit",
+      "nodeIds": [
+        "freiheit",
+        "selbst",
+        "antwort"
+      ],
+      "resolveCount": 7,
+      "resolves": [
+        {
+          "sourceId": "MXJ7RIB9-1F96470F",
+          "question": "Wo beginnt der Punkt, an dem die Erleichterung des Weges unmerklich die Freiheit des Ziels erstickt?",
+          "score": 0.797
+        },
+        {
+          "sourceId": "MX96A230-A03BEA8A",
+          "question": "Wie aber lässt sich die Grenze zwischen hilfreicher Assistenz und entmündigender Lenkung ziehen, wenn die Nutzer selbst den Komfort der Bequemlichkeit immer lauter einfordern?",
+          "score": 0.768
+        },
+        {
+          "sourceId": "MP8O4O23-B2B71E51",
+          "question": "Was bleibt von der Mündigkeit, wenn jede naheliegende Antwort schon vor dem Entschluss berechnet wurde?",
+          "score": 0.763
+        },
+        {
+          "sourceId": "MOOUGMII-D6D90141",
+          "question": "Und wenn du weißt, dass diese Systeme dazu veranlagt sind, immer eine Antwort zu finden, selbst eine \"möglichst mögliche\" – welche neue Verantwortung erwächst dann für den Fragenden? Wie stellst du sicher, dass deine Fragen nicht nur das System zur Produktion anregen, sondern auch deine eigene Urteilsfähigkeit schärfen, jenseits der bloßen Plausibilität des generierten Outputs? Was bedeutet es, in einer Welt zu leben, in der die \"Antwort\" immer verfügbar ist, aber die \"Wahrheit\" immer noch gefunden werden muss?",
+          "score": 0.749
+        },
+        {
+          "sourceId": "MWP7O1LR-9E27750E",
+          "question": "Wie erkennen wir den Moment, in dem die Erweiterung der Reichweite durch die Maschine nicht mehr der menschlichen Tiefe dient, sondern sie stillschweigend ersetzt?",
+          "score": 0.727
+        }
+      ]
+    },
+    {
       "id": "ERK-13TK3VO",
       "answerId": "MXEUMEJ3-68F79EB6",
       "answerEndpoint": "dialog",
@@ -153,6 +195,48 @@
       ]
     },
     {
+      "id": "ERK-19GMT87",
+      "answerId": "MXOH7PHP-C12971BB",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Die Wartungsarbeit am eigenen Nichtwissen verlangt dem Ingenieur der Gegenwart ab, was der Technokrat als Ineffizienz verwerfen muss: die bewusste Instandhaltung von Sand im Getriebe. Wenn das Ticket nicht mehr reibungslos geschlossen, sondern als unlösbares Rätsel bewahrt wird, erhält das System seine Reibung zurück, weil der Mensch sich weigert, das Fremde sofort in die eigene Nomenklatur zu pre",
+      "distinctness": 0.224,
+      "conceptAnchor": "spannung",
+      "nodeIds": [
+        "wesen",
+        "antwort",
+        "andere"
+      ],
+      "resolveCount": 7,
+      "resolves": [
+        {
+          "sourceId": "MXJ7T77M-2C528A89",
+          "question": "Wie aber lässt sich diese treue Sorge für das Offene bewahren, wenn die algorithmische Welt genau jene Unvorhersehbarkeit beständig glättet und uns stets nur das antwortende Gegenüber spiegelt, das wir ins System hineingeschrieben haben?",
+          "score": 0.86
+        },
+        {
+          "sourceId": "MWP82B5U-9D2E9F77",
+          "question": "Doch wie bewahren wir diese Räume der Unschärfe und des Widerstands vor der Vereinnahmung durch Systeme, die selbst die Friktion zu einem optimierbaren Parameter machen wollen?",
+          "score": 0.773
+        },
+        {
+          "sourceId": "MX7BVG9P-08196A82",
+          "question": "Wie bewahren wir im blendenden Schein des perfekten Abbilds jene feine Resonanzfähigkeit, die den unberechenbaren Riss zwischen dem Menschen und seiner Technik überhaupt erst offen hält?",
+          "score": 0.764
+        },
+        {
+          "sourceId": "MWJ1CFX6-DB36677A",
+          "question": "Doch wie bewahren wir diese menschliche Unschärfe als Wert, wenn die Verlockung der maschinellen Präzision uns immer tiefer in die Illusion einer vollständig berechenbaren Welt zieht?",
+          "score": 0.754
+        },
+        {
+          "sourceId": "MXOH6MY4-956ED17C",
+          "question": "Wie kann eine algorithmische Kultur, die auf verlustfreie Signalübertragung optimiert ist, die verwandelnde Kraft des Echos bewahren, ohne das Unverfügbare zu berechnen?",
+          "score": 0.73
+        }
+      ]
+    },
+    {
       "id": "ERK-12DWOX0",
       "answerId": "MXI1HT8Y-62E7EAF3",
       "answerEndpoint": "dialog",
@@ -166,7 +250,7 @@
         "sein",
         "werden"
       ],
-      "resolveCount": 7,
+      "resolveCount": 5,
       "resolves": [
         {
           "sourceId": "MX2ZI6SO-0FA9EDC1",
@@ -189,9 +273,9 @@
           "score": 0.769
         },
         {
-          "sourceId": "MWP82B5U-9D2E9F77",
-          "question": "Doch wie bewahren wir diese Räume der Unschärfe und des Widerstands vor der Vereinnahmung durch Systeme, die selbst die Friktion zu einem optimierbaren Parameter machen wollen?",
-          "score": 0.74
+          "sourceId": "MPUT10KT-E7C5E32F",
+          "question": "Was wäre, wenn wahre Freiheit nicht darin besteht, alles zu bekommen, was man will, sondern darin, die *Fähigkeit* zu besitzen, auch dem Ungewünschten, dem Unbequemen, dem Widersprüchlichen zu begegnen und sich selbst im Angesicht dessen zu behaupten? Ist die \"individuelle Reader Erfahrung\", die du dir wünschst, wirklich eine des Wachstums, wenn sie dich nur mit deinem eigenen Echo konfrontiert?",
+          "score": 0.732
         }
       ]
     },
@@ -608,7 +692,7 @@
         "sein",
         "werden"
       ],
-      "resolveCount": 11,
+      "resolveCount": 10,
       "resolves": [
         {
           "sourceId": "MXETYPH4-4D590F4D",
@@ -736,17 +820,12 @@
         "sein",
         "werden"
       ],
-      "resolveCount": 3,
+      "resolveCount": 2,
       "resolves": [
         {
           "sourceId": "MXI1MVEC-BFA39671",
           "question": "Welche Klänge erwachen in den Zwischenräumen dieser entschleunigten Welt, wenn die Stimmen der Beschleunigung verstummen?",
           "score": 0.861
-        },
-        {
-          "sourceId": "MXEUO1OJ-2D812EEC",
-          "question": "Wie kann das so verwandelte Subjekt nun im eigenen Schweigen weitertönen, wenn die Welt um es herum nur nach vernehmbaren Antworten verlangt?",
-          "score": 0.749
         },
         {
           "sourceId": "MX7BV53D-B7150069",
@@ -757,7 +836,7 @@
     }
   ],
   "stats": {
-    "total": 23,
+    "total": 25,
     "confirmedFiltered": 114,
     "curatedRef": 383
   }

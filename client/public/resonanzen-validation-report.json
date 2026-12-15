@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-15T09:03:44.922Z",
-  "filesChecked": 668,
+  "generatedAt": "2026-12-15T09:06:13.907Z",
+  "filesChecked": 674,
   "errors": 0,
-  "warnings": 131,
+  "warnings": 134,
   "issues": [
     {
       "level": "warning",
@@ -504,6 +504,12 @@
     },
     {
       "level": "warning",
+      "file": "content/resonanzen/raw/dialog/freiheit+selbst/2026-12-15-MXOH64RJ-3FD405E8.md",
+      "rule": "content-hash-mismatch",
+      "detail": "expected 2663b6ba23f3aa13, computed 8e6a896bfdb83a06 — Tampering oder nachträgliche Edit?"
+    },
+    {
+      "level": "warning",
       "file": "content/resonanzen/raw/dialog/gelassenheit/2026-11-20-MWP86WNM-ADEDD949.md",
       "rule": "content-hash-mismatch",
       "detail": "expected a55b006fdaef5d3e, computed d12babe0cd22b651 — Tampering oder nachträgliche Edit?"
@@ -654,6 +660,12 @@
     },
     {
       "level": "warning",
+      "file": "content/resonanzen/raw/dialog/schweigen+zeit/2026-12-15-MXOH5HK5-6CA950FC.md",
+      "rule": "content-hash-mismatch",
+      "detail": "expected cc5efdaacefc2d01, computed 063d8888a455fbb4 — Tampering oder nachträgliche Edit?"
+    },
+    {
+      "level": "warning",
       "file": "content/resonanzen/raw/dialog/sprache+unverfuegbarkeit/2026-12-04-MX96458Q-65EDEDF4.md",
       "rule": "content-hash-mismatch",
       "detail": "expected 02d9330211008597, computed c488f48fd3951894 — Tampering oder nachträgliche Edit?"
@@ -732,6 +744,12 @@
     },
     {
       "level": "warning",
+      "file": "content/resonanzen/raw/dialog/wesen+antwort/2026-12-15-MXOH7PHP-C12971BB.md",
+      "rule": "content-hash-mismatch",
+      "detail": "expected a99e89a45fd83c23, computed 80a7c2ba7fdd274b — Tampering oder nachträgliche Edit?"
+    },
+    {
+      "level": "warning",
       "file": "content/resonanzen/raw/dialog/zeit+schweigen/2026-12-04-MX966KKB-340AFE7D.md",
       "rule": "content-hash-mismatch",
       "detail": "expected 1a6bfaa610ce36b7, computed 327d7cd6fccbbca4 — Tampering oder nachträgliche Edit?"
@@ -793,10 +811,10 @@
   ],
   "aggregates": {
     "byEndpoint": {
-      "analyse": 171,
+      "analyse": 173,
       "chapter": 71,
-      "dialog": 170,
-      "path-analyse": 87,
+      "dialog": 173,
+      "path-analyse": 88,
       "enkidu": 74,
       "graph-chat": 63,
       "passage": 23,
@@ -804,7 +822,7 @@
     },
     "byStatus": {
       "published": 337,
-      "raw": 253,
+      "raw": 259,
       "rejected": 28,
       "approved": 50
     },

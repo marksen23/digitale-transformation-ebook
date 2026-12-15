@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T09:04:01.848Z",
+  "generatedAt": "2026-12-15T09:06:37.020Z",
   "minCooccurrence": 2,
   "candidates": [
     {
@@ -218,6 +218,52 @@
       ]
     },
     {
+      "source": "moment",
+      "target": "zwischen",
+      "cooccurrence": 6,
+      "endpoints": {
+        "path-analyse": 6
+      },
+      "sampleEntryIds": [
+        "MXOH5U36-526095F6",
+        "MWG6GP84-8E9CA50E",
+        "MWAE3FJK-C7122206",
+        "MQARZJDV-82F077DD",
+        "MQ5B6CTT-AB0A3D97"
+      ]
+    },
+    {
+      "source": "klang",
+      "target": "moment",
+      "cooccurrence": 5,
+      "endpoints": {
+        "path-analyse": 4,
+        "analyse": 1
+      },
+      "sampleEntryIds": [
+        "MXOH5U36-526095F6",
+        "MWP84DL5-F07ACB7E",
+        "MQ5B6CTT-AB0A3D97",
+        "MPURYS56-11F5308C",
+        "MPCV5LR8-9AD1527C"
+      ]
+    },
+    {
+      "source": "resonanz",
+      "target": "unverfuegbarkeit",
+      "cooccurrence": 5,
+      "endpoints": {
+        "path-analyse": 5
+      },
+      "sampleEntryIds": [
+        "MXOH5U36-526095F6",
+        "MWAE3FJK-C7122206",
+        "MQ5B6CTT-AB0A3D97",
+        "MPURYS56-11F5308C",
+        "MPUQSMLJ-1B726CC4"
+      ]
+    },
+    {
       "source": "existenz",
       "target": "wesen",
       "cooccurrence": 5,
@@ -298,21 +344,6 @@
       ]
     },
     {
-      "source": "moment",
-      "target": "zwischen",
-      "cooccurrence": 5,
-      "endpoints": {
-        "path-analyse": 5
-      },
-      "sampleEntryIds": [
-        "MWG6GP84-8E9CA50E",
-        "MWAE3FJK-C7122206",
-        "MQARZJDV-82F077DD",
-        "MQ5B6CTT-AB0A3D97",
-        "MPURYS56-11F5308C"
-      ]
-    },
-    {
       "source": "antwort",
       "target": "zwischen",
       "cooccurrence": 5,
@@ -325,6 +356,21 @@
         "MUZTGAEK-432FB6BC",
         "MTL33KWJ-642DD246",
         "MP0QMSOR-C6EC1B5A"
+      ]
+    },
+    {
+      "source": "antwort",
+      "target": "freiheit",
+      "cooccurrence": 4,
+      "endpoints": {
+        "dialog": 3,
+        "analyse": 1
+      },
+      "sampleEntryIds": [
+        "MXOH64RJ-3FD405E8",
+        "MXJ7RIB9-1F96470F",
+        "MX06IZYZ-0DB7387B",
+        "MWPA16NM-2C6538A1"
       ]
     },
     {
@@ -446,21 +492,6 @@
       ]
     },
     {
-      "source": "klang",
-      "target": "moment",
-      "cooccurrence": 4,
-      "endpoints": {
-        "path-analyse": 3,
-        "analyse": 1
-      },
-      "sampleEntryIds": [
-        "MWP84DL5-F07ACB7E",
-        "MQ5B6CTT-AB0A3D97",
-        "MPURYS56-11F5308C",
-        "MPCV5LR8-9AD1527C"
-      ]
-    },
-    {
       "source": "dasein",
       "target": "lm-grenze",
       "cooccurrence": 4,
@@ -490,17 +521,56 @@
       ]
     },
     {
-      "source": "resonanz",
-      "target": "unverfuegbarkeit",
-      "cooccurrence": 4,
+      "source": "andere",
+      "target": "lm-spiegel",
+      "cooccurrence": 3,
       "endpoints": {
-        "path-analyse": 4
+        "dialog": 2,
+        "analyse": 1
       },
       "sampleEntryIds": [
-        "MWAE3FJK-C7122206",
+        "MXOH8J4Q-AF00207D",
+        "MXJ7SHNN-B950B27D",
+        "MW566TO0-ABBD4330"
+      ]
+    },
+    {
+      "source": "klang",
+      "target": "unverfuegbarkeit",
+      "cooccurrence": 3,
+      "endpoints": {
+        "path-analyse": 3
+      },
+      "sampleEntryIds": [
+        "MXOH5U36-526095F6",
         "MQ5B6CTT-AB0A3D97",
-        "MPURYS56-11F5308C",
-        "MPUQSMLJ-1B726CC4"
+        "MPURYS56-11F5308C"
+      ]
+    },
+    {
+      "source": "klang",
+      "target": "zwischen",
+      "cooccurrence": 3,
+      "endpoints": {
+        "path-analyse": 3
+      },
+      "sampleEntryIds": [
+        "MXOH5U36-526095F6",
+        "MQ5B6CTT-AB0A3D97",
+        "MPURYS56-11F5308C"
+      ]
+    },
+    {
+      "source": "resonanz",
+      "target": "sprache",
+      "cooccurrence": 3,
+      "endpoints": {
+        "path-analyse": 3
+      },
+      "sampleEntryIds": [
+        "MXOH5U36-526095F6",
+        "MP0QMSOR-C6EC1B5A",
+        "MOUA3PLK-548F1A0A"
       ]
     },
     {
@@ -528,20 +598,6 @@
         "MXOH51F4-21D1C912",
         "MX06F24A-8E9E95EB",
         "MWZEGBTK-5C3DF512"
-      ]
-    },
-    {
-      "source": "antwort",
-      "target": "freiheit",
-      "cooccurrence": 3,
-      "endpoints": {
-        "dialog": 2,
-        "analyse": 1
-      },
-      "sampleEntryIds": [
-        "MXJ7RIB9-1F96470F",
-        "MX06IZYZ-0DB7387B",
-        "MWPA16NM-2C6538A1"
       ]
     },
     {
@@ -978,6 +1034,154 @@
       ]
     },
     {
+      "source": "andere",
+      "target": "erkenntnis",
+      "cooccurrence": 2,
+      "endpoints": {
+        "dialog": 2
+      },
+      "sampleEntryIds": [
+        "MXOH8J4Q-AF00207D",
+        "MXJ7SHNN-B950B27D"
+      ]
+    },
+    {
+      "source": "andere",
+      "target": "antwort",
+      "cooccurrence": 2,
+      "endpoints": {
+        "dialog": 2
+      },
+      "sampleEntryIds": [
+        "MXOH7PHP-C12971BB",
+        "MXJ7T77M-2C528A89"
+      ]
+    },
+    {
+      "source": "andere",
+      "target": "wesen",
+      "cooccurrence": 2,
+      "endpoints": {
+        "dialog": 2
+      },
+      "sampleEntryIds": [
+        "MXOH7PHP-C12971BB",
+        "MXJ7T77M-2C528A89"
+      ]
+    },
+    {
+      "source": "antwort",
+      "target": "wesen",
+      "cooccurrence": 2,
+      "endpoints": {
+        "dialog": 2
+      },
+      "sampleEntryIds": [
+        "MXOH7PHP-C12971BB",
+        "MXJ7T77M-2C528A89"
+      ]
+    },
+    {
+      "source": "echo",
+      "target": "ich-du",
+      "cooccurrence": 2,
+      "endpoints": {
+        "analyse": 1,
+        "dialog": 1
+      },
+      "sampleEntryIds": [
+        "MXOH6MY4-956ED17C",
+        "MX967I71-57685838"
+      ]
+    },
+    {
+      "source": "antwort",
+      "target": "selbst",
+      "cooccurrence": 2,
+      "endpoints": {
+        "dialog": 2
+      },
+      "sampleEntryIds": [
+        "MXOH64RJ-3FD405E8",
+        "MXJ7RIB9-1F96470F"
+      ]
+    },
+    {
+      "source": "dialog",
+      "target": "moment",
+      "cooccurrence": 2,
+      "endpoints": {
+        "path-analyse": 2
+      },
+      "sampleEntryIds": [
+        "MXOH5U36-526095F6",
+        "MWG6GP84-8E9CA50E"
+      ]
+    },
+    {
+      "source": "dialog",
+      "target": "resonanz",
+      "cooccurrence": 2,
+      "endpoints": {
+        "path-analyse": 2
+      },
+      "sampleEntryIds": [
+        "MXOH5U36-526095F6",
+        "MWG6GP84-8E9CA50E"
+      ]
+    },
+    {
+      "source": "dialog",
+      "target": "unverfuegbarkeit",
+      "cooccurrence": 2,
+      "endpoints": {
+        "path-analyse": 1,
+        "dialog": 1
+      },
+      "sampleEntryIds": [
+        "MXOH5U36-526095F6",
+        "MX965WD4-9EE33DB6"
+      ]
+    },
+    {
+      "source": "klang",
+      "target": "sprache",
+      "cooccurrence": 2,
+      "endpoints": {
+        "path-analyse": 1,
+        "analyse": 1
+      },
+      "sampleEntryIds": [
+        "MXOH5U36-526095F6",
+        "MOUBIHOK-27900555"
+      ]
+    },
+    {
+      "source": "sprache",
+      "target": "unverfuegbarkeit",
+      "cooccurrence": 2,
+      "endpoints": {
+        "path-analyse": 1,
+        "dialog": 1
+      },
+      "sampleEntryIds": [
+        "MXOH5U36-526095F6",
+        "MX96458Q-65EDEDF4"
+      ]
+    },
+    {
+      "source": "sprache",
+      "target": "zwischen",
+      "cooccurrence": 2,
+      "endpoints": {
+        "path-analyse": 2
+      },
+      "sampleEntryIds": [
+        "MXOH5U36-526095F6",
+        "MP0QMSOR-C6EC1B5A"
+      ]
+    },
+    {
       "source": "stimme",
       "target": "zeit",
       "cooccurrence": 2,
@@ -1072,19 +1276,6 @@
       "sampleEntryIds": [
         "MXJ7SW7D-B274ECCD",
         "MX7BTEVI-0131AC47"
-      ]
-    },
-    {
-      "source": "andere",
-      "target": "lm-spiegel",
-      "cooccurrence": 2,
-      "endpoints": {
-        "dialog": 1,
-        "analyse": 1
-      },
-      "sampleEntryIds": [
-        "MXJ7SHNN-B950B27D",
-        "MW566TO0-ABBD4330"
       ]
     },
     {
@@ -1685,30 +1876,6 @@
       ]
     },
     {
-      "source": "klang",
-      "target": "unverfuegbarkeit",
-      "cooccurrence": 2,
-      "endpoints": {
-        "path-analyse": 2
-      },
-      "sampleEntryIds": [
-        "MQ5B6CTT-AB0A3D97",
-        "MPURYS56-11F5308C"
-      ]
-    },
-    {
-      "source": "klang",
-      "target": "zwischen",
-      "cooccurrence": 2,
-      "endpoints": {
-        "path-analyse": 2
-      },
-      "sampleEntryIds": [
-        "MQ5B6CTT-AB0A3D97",
-        "MPURYS56-11F5308C"
-      ]
-    },
-    {
       "source": "resonanzvernunft",
       "target": "unverfuegbarkeit",
       "cooccurrence": 2,
@@ -1821,18 +1988,6 @@
       ]
     },
     {
-      "source": "resonanz",
-      "target": "sprache",
-      "cooccurrence": 2,
-      "endpoints": {
-        "path-analyse": 2
-      },
-      "sampleEntryIds": [
-        "MP0QMSOR-C6EC1B5A",
-        "MOUA3PLK-548F1A0A"
-      ]
-    },
-    {
       "source": "stimme",
       "target": "zwischen",
       "cooccurrence": 2,
@@ -1858,8 +2013,8 @@
     }
   ],
   "stats": {
-    "totalPairs": 528,
-    "candidatesCount": 138,
+    "totalPairs": 538,
+    "candidatesCount": 150,
     "existingEdges": 134,
     "maxCooccurrence": 33
   }
