@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T09:15:09.213Z",
+  "generatedAt": "2026-12-16T09:04:22.170Z",
   "drafts": [
     {
       "id": "ERK-103D7AF",
@@ -79,6 +79,17 @@
       "sourceHash": "066de1e01b9a3ff2"
     },
     {
+      "id": "ERK-132G9VM",
+      "answerId": "MXEUQGG1-716F8A85",
+      "questionSourceId": "MXEUO1OJ-2D812EEC",
+      "kernsatz": "Das Schweigen verweigert als verdichtete Präsenz den Signalzwang und stiftet im bewussten Unsichtbarwerden jenen unaufdringlichen Gegenklang, der dem Lärm der Welt seine Resonanzfähigkeit zurückgibt.",
+      "conceptAnchor": "schweigen",
+      "distinctness": 0.204,
+      "distilledAt": "2026-12-16T09:03:18.295Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "4284647dde1579a9"
+    },
+    {
       "id": "ERK-13DS3EY",
       "answerId": "MXEUCBEY-066AAFA6",
       "questionSourceId": "MXEUA8VF-603754F5",
@@ -143,6 +154,17 @@
       "distilledAt": "2026-11-16T12:22:12.495Z",
       "distilledModel": "gemini-2.5-pro",
       "sourceHash": "8b44499ae7f4e3e3"
+    },
+    {
+      "id": "ERK-155X0JZ",
+      "answerId": "MXJ7SHNN-B950B27D",
+      "questionSourceId": "MX9668HL-B79555F0",
+      "kernsatz": "Indem das prozessuale Dazwischen den Monolog übersteigt, konstituiert sich das Ich erst durch antwortende Verwebung mit dem Anderen als stetige Neugeburt aus der Begegnung.",
+      "conceptAnchor": "resonanzvernunft",
+      "distinctness": 0.206,
+      "distilledAt": "2026-12-16T09:03:15.797Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "e1ee35af473e256e"
     },
     {
       "id": "ERK-169DUH8",
@@ -233,6 +255,17 @@
       "sourceHash": "a433297e2f88b445"
     },
     {
+      "id": "ERK-1BDEDP0",
+      "answerId": "MXPW9O94-46B0E1C1",
+      "questionSourceId": "MXOH64RJ-3FD405E8",
+      "kernsatz": "Erst der Abbruch des antizipierten Stroms erzwingt jene Reibung, in der das Subjekt an den Kanten des eigenen Entschlusses die Grenze zur bloßen Werkzeugführung erkennt.",
+      "conceptAnchor": "gelassenheit",
+      "distinctness": 0.23,
+      "distilledAt": "2026-12-16T09:03:06.129Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "495788131ea25312"
+    },
+    {
       "id": "ERK-1BL9FKL",
       "answerId": "MWCAL7ON-CA4F38AF",
       "questionSourceId": "MPUS94IT-9CEEC40A",
@@ -308,6 +341,17 @@
       "distilledAt": "2026-12-04T16:07:28.629Z",
       "distilledModel": "gemini-2.5-pro",
       "sourceHash": "47a0c327e6cc19d0"
+    },
+    {
+      "id": "ERK-1E2THTH",
+      "answerId": "MXPWEY4X-924A128C",
+      "questionSourceId": "MWCB5P7V-7DCEAAEA",
+      "kernsatz": "Das Gebet entspringt erst der leiblichen Kontingenz und Sterblichkeit eines Subjekts, weshalb die unbedrohte Leere des Algorithmus niemals ein Du anrufen und keine Resonanz vor dem Unverfügbaren stiften kann.",
+      "conceptAnchor": "selbst",
+      "distinctness": 0.213,
+      "distilledAt": "2026-12-16T09:03:11.417Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "5f9be4a7fb2d3237"
     },
     {
       "id": "ERK-1F2VBDL",
@@ -475,6 +519,17 @@
       "sourceHash": "3fea8da49d91cb4e"
     },
     {
+      "id": "ERK-1O9CCCW",
+      "answerId": "MXPWADWU-D9C5134A",
+      "questionSourceId": "MXOH5HK5-6CA950FC",
+      "kernsatz": "Indem Sprache das Unfertige nicht länger beweisführend einhegt, wandelt sich das Schreiben vom Instrument der Abwehr in ein lauschendes Warten, dessen Sinn sich erst im Nachhall des Ungefähren vollendet.",
+      "conceptAnchor": "schweigen",
+      "distinctness": 0.218,
+      "distilledAt": "2026-12-16T09:03:09.251Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "bda19ea6af96014c"
+    },
+    {
       "id": "ERK-1PH8E5T",
       "answerId": "MWPA16O4-913B0D8F",
       "questionSourceId": "MWP89KE9-5CA26BFA",
@@ -596,6 +651,17 @@
       "sourceHash": "b730dc25eb8b8fee"
     },
     {
+      "id": "ERK-1XBJ6EE",
+      "answerId": "MXPWBX4Q-EE1B60B5",
+      "questionSourceId": "MXOH7PHP-C12971BB",
+      "kernsatz": "Erst eine unverhandelbare institutionelle Grenzziehung entzieht die Verlangsamung der Verwertung durch die Zweckrationalität und stiftet damit den geschützten, atmenden Freiraum für echte Begegnung.",
+      "conceptAnchor": "resonanzimperativ",
+      "distinctness": 0.234,
+      "distilledAt": "2026-12-16T09:03:02.834Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "af35e3777dffe390"
+    },
+    {
       "id": "ERK-24W4BJ",
       "answerId": "MWJ1EIER-0DB4F1CF",
       "questionSourceId": "MOHAUYTH-CD1E3227",
@@ -695,6 +761,17 @@
       "sourceHash": "d12babe0cd22b651"
     },
     {
+      "id": "ERK-AIHWMV",
+      "answerId": "MXPW8U2U-45E2124A",
+      "questionSourceId": "MXOH4LKY-C4CE315B",
+      "kernsatz": "Erst als empfangene Gabe und geteilte Ordnung stiftet die Unterbrechung jene zweckfreie Gegenzeitlichkeit, die sich dem totalen Zugriff der Verwertung entzieht und den Raum für unverfügbare Begegnung öffnet.",
+      "conceptAnchor": "unverfuegbarkeit",
+      "distinctness": 0.264,
+      "distilledAt": "2026-12-16T09:02:57.952Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "8fc677f219f94ac8"
+    },
+    {
       "id": "ERK-APWEMZ",
       "answerId": "MWP89KE9-5CA26BFA",
       "questionSourceId": "MWCBB8F1-DC8DD694",
@@ -781,6 +858,17 @@
       "distilledAt": "2026-12-13T19:38:26.742Z",
       "distilledModel": "gemini-2.5-pro",
       "sourceHash": "9d518c7ed3d605c1"
+    },
+    {
+      "id": "ERK-FPAQZ7",
+      "answerId": "MXEU0D54-9A61222C",
+      "questionSourceId": "MXETYPH4-4D590F4D",
+      "kernsatz": "Erst die bewusste Unterbrechung entreißt die Zeit dem Diktat der Verwertbarkeit und öffnet das Subjekt als unverfügbaren Ort echter Begegnung jenseits bloßer Funktionalität.",
+      "conceptAnchor": "öffnung",
+      "distinctness": 0.207,
+      "distilledAt": "2026-12-16T09:03:13.916Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "8e4ad8d6614bc1e8"
     },
     {
       "id": "ERK-H05RE1",
