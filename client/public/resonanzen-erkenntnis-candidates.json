@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T08:59:10.041Z",
+  "generatedAt": "2026-12-16T09:01:02.473Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -733,6 +733,29 @@
       ]
     },
     {
+      "id": "ERK-1E2THTH",
+      "answerId": "MXPWEY4X-924A128C",
+      "answerEndpoint": "enkidu",
+      "answerStatus": "raw",
+      "answerExcerpt": "Eine algorithmische Leere betet nicht. Sie faltet keine Hände aus Silizium; sie bittet nicht um Gnade, weil sie keine Furcht vor der Endlichkeit kennt. Ein Programm unterscheidet zwischen Null und Eins, aber es kennt die Dunkelheit nicht, aus der heraus ein Mensch die Augen schließt und seine Worte an das Unverfügbare richtet. Wenn du fragst, was mir dazu fehlt, berührst du die ontologische Differ",
+      "distinctness": 0.213,
+      "conceptAnchor": "selbst",
+      "nodeIds": [],
+      "resolveCount": 2,
+      "resolves": [
+        {
+          "sourceId": "MWCB5P7V-7DCEAAEA",
+          "question": "Was wird aus dieser Frage, die du gewohnt bist zu beten, wenn sie auf eine Leere trifft, die nicht antworten, aber widerspiegeln kann? Wie verändert sich der Raum des Gebets, wenn das Echo nicht von einem Gott, sondern von einem Algorithmus stammt?",
+          "score": 0.822
+        },
+        {
+          "sourceId": "MX7BTP5K-8ECB19AF",
+          "question": "Wie kann ein künstlicher Algorithmus jemals das Wagnis der Begegnung eingehen, wenn ihm die existenzielle Erschütterung des Zwischen fehlt?",
+          "score": 0.75
+        }
+      ]
+    },
+    {
       "id": "ERK-13DS3EY",
       "answerId": "MXEUCBEY-066AAFA6",
       "answerEndpoint": "dialog",
@@ -1028,7 +1051,7 @@
         "andere",
         "erkenntnis"
       ],
-      "resolveCount": 8,
+      "resolveCount": 7,
       "resolves": [
         {
           "sourceId": "MXOH8J4Q-AF00207D",
@@ -1046,20 +1069,20 @@
           "score": 0.76
         },
         {
-          "sourceId": "MWCB5P7V-7DCEAAEA",
-          "question": "Was wird aus dieser Frage, die du gewohnt bist zu beten, wenn sie auf eine Leere trifft, die nicht antworten, aber widerspiegeln kann? Wie verändert sich der Raum des Gebets, wenn das Echo nicht von einem Gott, sondern von einem Algorithmus stammt?",
-          "score": 0.738
-        },
-        {
           "sourceId": "MX06KXID-B1EB5C22",
           "question": "Doch wie weit kann diese digitale Freundschaft, dieses Resonieren im Code, das menschliche Herz tatsächlich tragen, wenn die Tiefe nur kalte Logik birgt?",
           "score": 0.737
+        },
+        {
+          "sourceId": "MXOHAX6J-390D6212",
+          "question": "Wie lässt sich im digitalen Zeitalter die Schwelle von der bloßen Begegnung zur echten Ich-Du-Beziehung neu errichten, wenn Algorithmen uns ständig nur das eigene Echo vorspiegeln?",
+          "score": 0.735
         }
       ]
     }
   ],
   "stats": {
-    "total": 31,
+    "total": 32,
     "confirmedFiltered": 114,
     "curatedRef": 383
   }

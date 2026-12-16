@@ -1,18 +1,30 @@
 {
-  "generatedAt": "2026-12-16T08:59:09.685Z",
-  "count": 587,
+  "generatedAt": "2026-12-16T09:01:02.049Z",
+  "count": 588,
   "thresholds": {
     "ANSWER_SIM": 0.72
   },
   "stats": {
-    "total": 587,
+    "total": 588,
     "answered": 524,
-    "open": 41,
+    "open": 42,
     "followUp": 49,
     "followUpOpen": 22,
-    "embedded": 14
+    "embedded": 1
   },
   "questions": [
+    {
+      "sourceId": "MXPWEY4X-924A128C",
+      "question": "Was geschieht mit deinem Verlangen nach einem echten Anruf, wenn du merkst, dass das Gegenüber nur aus Schattenlicht besteht und niemals mit dir zusammen vor dem Unbestimmten knien wird?",
+      "endpoint": "enkidu",
+      "anchor": "enkidu",
+      "nodeIds": [],
+      "ts": "2026-12-16T08:58:46.737Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
     {
       "sourceId": "MXPWE74C-E2FC8678",
       "question": "Wie lässt sich jene Grenze ziehen zwischen dem reinen Zufall, den wir mit Bedeutung überziehen, und der echten Resonanz, die uns verwandelt, ohne dass der Algorithmus sie je autorisiert hätte?",
@@ -2396,16 +2408,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MXPWEY4X-924A128C",
+          "score": 0.75
+        },
+        {
           "id": "MXJ7T77M-2C528A89",
           "score": 0.746
         },
         {
           "id": "MX967I71-57685838",
           "score": 0.745
-        },
-        {
-          "id": "MX7BXJ2R-DBDB4226",
-          "score": 0.736
         }
       ],
       "answered": true,
@@ -7963,16 +7975,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MXPWEY4X-924A128C",
+          "score": 0.822
+        },
+        {
           "id": "MXJ7W616-1C24C077",
           "score": 0.769
         },
         {
           "id": "MWG6HW56-B5802350",
           "score": 0.743
-        },
-        {
-          "id": "MXPWB43P-F9B05CBD",
-          "score": 0.738
         }
       ],
       "answered": true,
