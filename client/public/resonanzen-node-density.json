@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T21:33:56.905Z",
+  "generatedAt": "2026-12-16T21:41:16.978Z",
   "perNode": {
     "resonanzvernunft": {
       "count": 42,
@@ -346,9 +346,9 @@
     "unverfuegbarkeit": {
       "count": 42,
       "endpoints": {
+        "analyse": 13,
         "path-analyse": 11,
-        "dialog": 18,
-        "analyse": 13
+        "dialog": 18
       }
     },
     "weltfaltung": {

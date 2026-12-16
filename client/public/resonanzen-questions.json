@@ -1,18 +1,47 @@
 {
-  "generatedAt": "2026-12-16T21:33:58.313Z",
+  "generatedAt": "2026-12-16T21:41:18.625Z",
   "count": 588,
   "thresholds": {
     "ANSWER_SIM": 0.72
   },
   "stats": {
     "total": 588,
-    "answered": 524,
-    "open": 42,
+    "answered": 530,
+    "open": 36,
     "followUp": 49,
     "followUpOpen": 22,
-    "embedded": 0
+    "embedded": 2
   },
   "questions": [
+    {
+      "sourceId": "MASTER-B0197B46",
+      "question": "Wenn Anwesenheit sich nicht mehr am messbaren Signal bemisst, woran lässt sich ein wahrhaft gegenwärtiges, unverfügbares Gegenüber von einer bloß kalkulierten, algorithmisch geformten Pause unterscheiden?",
+      "endpoint": "analyse",
+      "anchor": "analyse:echo-kammer+unverfuegbarkeit",
+      "nodeIds": [
+        "echo-kammer",
+        "unverfuegbarkeit"
+      ],
+      "ts": "2026-12-16T21:40:14.982Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MASTER-165113D3",
+      "question": "Wie lässt sich das Gestalten digitaler Transformationsprozesse so begreifen, dass Berechenbarkeit nicht in den Zwang algorithmischer Beherrschung umschlägt, sondern als behutsame Rahmung dient, die den Raum für die Unverfügbarkeit und das Wagnis des Scheiterns offenlässt?",
+      "endpoint": "dialog",
+      "anchor": "dialog:freier",
+      "nodeIds": [
+        "freier"
+      ],
+      "ts": "2026-12-16T21:40:11.343Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
     {
       "sourceId": "MXPWEY4X-924A128C",
       "question": "Was geschieht mit deinem Verlangen nach einem echten Anruf, wenn du merkst, dass das Gegenüber nur aus Schattenlicht besteht und niemals mit dir zusammen vor dem Unbestimmten knien wird?",
@@ -33,8 +62,13 @@
       "nodeIds": [],
       "ts": "2026-12-16T08:58:11.724Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MASTER-165113D3",
+          "score": 0.765
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -47,8 +81,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MASTER-B0197B46",
+          "score": 0.741
+        },
+        {
           "id": "MXPWE74C-E2FC8678",
           "score": 0.73
+        },
+        {
+          "id": "MASTER-165113D3",
+          "score": 0.72
         }
       ],
       "answered": true,
@@ -114,8 +156,13 @@
       "nodeIds": [],
       "ts": "2026-12-16T08:56:08.023Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MASTER-165113D3",
+          "score": 0.757
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -130,8 +177,13 @@
       ],
       "ts": "2026-12-16T08:55:47.845Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MASTER-B0197B46",
+          "score": 0.733
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -176,8 +228,13 @@
       ],
       "ts": "2026-12-16T08:54:58.974Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MASTER-165113D3",
+          "score": 0.729
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -209,6 +266,10 @@
       "ts": "2026-12-16T08:54:20.562Z",
       "dupCount": 0,
       "answeredBy": [
+        {
+          "id": "MASTER-165113D3",
+          "score": 0.743
+        },
         {
           "id": "MXPW9O94-46B0E1C1",
           "score": 0.736
@@ -296,6 +357,10 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MASTER-165113D3",
+          "score": 0.737
+        },
+        {
           "id": "MXPWB43P-F9B05CBD",
           "score": 0.735
         }
@@ -345,8 +410,17 @@
       ],
       "ts": "2026-12-15T09:06:25.808Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MASTER-165113D3",
+          "score": 0.761
+        },
+        {
+          "id": "MASTER-B0197B46",
+          "score": 0.73
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -429,6 +503,14 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MASTER-B0197B46",
+          "score": 0.752
+        },
+        {
+          "id": "MASTER-165113D3",
+          "score": 0.737
+        },
+        {
           "id": "MXOH7PHP-C12971BB",
           "score": 0.73
         }
@@ -465,8 +547,13 @@
       "nodeIds": [],
       "ts": "2026-12-15T09:04:01.170Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MASTER-B0197B46",
+          "score": 0.765
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -506,8 +593,13 @@
       ],
       "ts": "2026-12-15T09:03:24.016Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MASTER-165113D3",
+          "score": 0.721
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -654,8 +746,13 @@
       "nodeIds": [],
       "ts": "2026-12-11T16:43:46.480Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MASTER-165113D3",
+          "score": 0.734
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -676,12 +773,12 @@
           "score": 0.86
         },
         {
-          "id": "MXPW9O94-46B0E1C1",
-          "score": 0.741
+          "id": "MASTER-165113D3",
+          "score": 0.761
         },
         {
-          "id": "MXOH64RJ-3FD405E8",
-          "score": 0.722
+          "id": "MXPW9O94-46B0E1C1",
+          "score": 0.741
         }
       ],
       "answered": true,
@@ -704,12 +801,12 @@
           "score": 0.772
         },
         {
-          "id": "MXPWBJO7-535E6D47",
+          "id": "MASTER-165113D3",
           "score": 0.747
         },
         {
-          "id": "MXJ7T77M-2C528A89",
-          "score": 0.746
+          "id": "MXPWBJO7-535E6D47",
+          "score": 0.747
         }
       ],
       "answered": true,
@@ -750,16 +847,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MASTER-165113D3",
+          "score": 0.816
+        },
+        {
           "id": "MXJ7T77M-2C528A89",
           "score": 0.804
         },
         {
           "id": "MXPWA2E6-E55CD847",
           "score": 0.799
-        },
-        {
-          "id": "MXOH6MY4-956ED17C",
-          "score": 0.798
         }
       ],
       "answered": true,
@@ -1721,6 +1818,10 @@
         {
           "id": "MXJ7Q059-6355C2AD",
           "score": 0.77
+        },
+        {
+          "id": "MASTER-165113D3",
+          "score": 0.721
         }
       ],
       "answered": true,
@@ -1840,16 +1941,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MASTER-165113D3",
+          "score": 0.77
+        },
+        {
           "id": "MXOH6MY4-956ED17C",
           "score": 0.745
         },
         {
           "id": "MXJ7QAR5-6E3F47CC",
           "score": 0.742
-        },
-        {
-          "id": "MXPWE74C-E2FC8678",
-          "score": 0.736
         }
       ],
       "answered": true,
@@ -2022,7 +2123,7 @@
           "score": 0.751
         },
         {
-          "id": "MXOH81PV-D9BBD73D",
+          "id": "MASTER-165113D3",
           "score": 0.747
         }
       ],
@@ -2084,8 +2185,8 @@
           "score": 0.768
         },
         {
-          "id": "MASTER-2ED05C0A",
-          "score": 0.76
+          "id": "MASTER-165113D3",
+          "score": 0.767
         }
       ],
       "answered": true,
@@ -2361,16 +2462,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MASTER-165113D3",
+          "score": 0.771
+        },
+        {
           "id": "MXPWEY4X-924A128C",
           "score": 0.75
         },
         {
           "id": "MXJ7T77M-2C528A89",
           "score": 0.746
-        },
-        {
-          "id": "MX967I71-57685838",
-          "score": 0.745
         }
       ],
       "answered": true,
@@ -2423,12 +2524,12 @@
           "score": 0.758
         },
         {
-          "id": "MXOH7PHP-C12971BB",
-          "score": 0.727
+          "id": "MASTER-165113D3",
+          "score": 0.757
         },
         {
-          "id": "MASTER-2ED05C0A",
-          "score": 0.726
+          "id": "MXOH7PHP-C12971BB",
+          "score": 0.727
         }
       ],
       "answered": true,
@@ -2481,12 +2582,12 @@
           "score": 0.791
         },
         {
-          "id": "MX9653FQ-19DDB788",
-          "score": 0.779
+          "id": "MASTER-B0197B46",
+          "score": 0.782
         },
         {
-          "id": "MX7BXJ2R-DBDB4226",
-          "score": 0.765
+          "id": "MX9653FQ-19DDB788",
+          "score": 0.779
         }
       ],
       "answered": true,
@@ -2510,12 +2611,12 @@
           "score": 0.93
         },
         {
-          "id": "MXOH8XOW-B8001E1B",
-          "score": 0.776
+          "id": "MASTER-B0197B46",
+          "score": 0.817
         },
         {
-          "id": "MASTER-476E4F4D",
-          "score": 0.767
+          "id": "MXOH8XOW-B8001E1B",
+          "score": 0.776
         }
       ],
       "answered": true,
@@ -2543,8 +2644,8 @@
           "score": 0.792
         },
         {
-          "id": "MASTER-476E4F4D",
-          "score": 0.73
+          "id": "MASTER-165113D3",
+          "score": 0.737
         }
       ],
       "answered": true,
@@ -2716,8 +2817,8 @@
           "score": 0.763
         },
         {
-          "id": "MXJ7T77M-2C528A89",
-          "score": 0.757
+          "id": "MASTER-B0197B46",
+          "score": 0.76
         }
       ],
       "answered": true,
@@ -2743,8 +2844,8 @@
           "score": 0.755
         },
         {
-          "id": "MXJ7QLOB-3A2EA672",
-          "score": 0.749
+          "id": "MASTER-165113D3",
+          "score": 0.75
         }
       ],
       "answered": true,
@@ -2877,6 +2978,10 @@
         {
           "id": "MXPWB43P-F9B05CBD",
           "score": 0.737
+        },
+        {
+          "id": "MASTER-165113D3",
+          "score": 0.721
         }
       ],
       "answered": true,
@@ -3052,12 +3157,12 @@
           "score": 0.789
         },
         {
-          "id": "MXJ7QAR5-6E3F47CC",
-          "score": 0.749
+          "id": "MASTER-165113D3",
+          "score": 0.757
         },
         {
-          "id": "MASTER-58131297",
-          "score": 0.746
+          "id": "MXJ7QAR5-6E3F47CC",
+          "score": 0.749
         }
       ],
       "answered": true,
@@ -3081,12 +3186,12 @@
           "score": 0.832
         },
         {
-          "id": "MX2ZOJGG-E712BC4B",
-          "score": 0.818
+          "id": "MASTER-165113D3",
+          "score": 0.831
         },
         {
-          "id": "MX7BTP5K-8ECB19AF",
-          "score": 0.814
+          "id": "MX2ZOJGG-E712BC4B",
+          "score": 0.818
         }
       ],
       "answered": true,
@@ -3145,7 +3250,7 @@
           "score": 0.736
         },
         {
-          "id": "MASTER-3980C193",
+          "id": "MASTER-B0197B46",
           "score": 0.735
         }
       ],
@@ -3372,34 +3477,6 @@
       "followUp": true
     },
     {
-      "sourceId": "MASTER-AC8C7EC2",
-      "question": "Wie kann das transformative Dritte in einer Welt aufblitzen, die sich zunehmend durch die Logik der Wiederholung und der algorithmischen Verfügbarmachung konstituiert?",
-      "endpoint": "analyse",
-      "anchor": "analyse:echo-kammer+unverfuegbarkeit",
-      "nodeIds": [
-        "echo-kammer",
-        "unverfuegbarkeit"
-      ],
-      "ts": "2026-11-27T20:04:26.600Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MXJ7TODR-513A1371",
-          "score": 0.746
-        },
-        {
-          "id": "MX7BTEVI-0131AC47",
-          "score": 0.729
-        },
-        {
-          "id": "MXJ7SW7D-B274ECCD",
-          "score": 0.725
-        }
-      ],
-      "answered": true,
-      "followUp": false
-    },
-    {
       "sourceId": "MASTER-63686170",
       "question": "Wenn die Stille im digitalen Rauschen der Ort ist, an dem das Unverfügbare aufscheint, wie kultivieren wir eine Praxis des Hörens, die der Beschleunigung widersteht, ohne sich ihr gänzlich zu entziehen?",
       "endpoint": "chapter",
@@ -3504,8 +3581,8 @@
           "score": 0.738
         },
         {
-          "id": "MXJ7VAKB-439D5A74",
-          "score": 0.729
+          "id": "MASTER-165113D3",
+          "score": 0.735
         }
       ],
       "answered": true,
@@ -4203,8 +4280,8 @@
           "score": 0.821
         },
         {
-          "id": "MASTER-AC8C7EC2",
-          "score": 0.81
+          "id": "MASTER-B0197B46",
+          "score": 0.82
         }
       ],
       "answered": true,
@@ -4849,12 +4926,12 @@
           "manual": true
         },
         {
-          "id": "MX06IZYZ-0DB7387B",
+          "id": "MASTER-B0197B46",
           "score": 0.741
         },
         {
-          "id": "MX3045IC-0CDBEB6A",
-          "score": 0.735
+          "id": "MX06IZYZ-0DB7387B",
+          "score": 0.741
         }
       ],
       "answered": true,
@@ -4959,8 +5036,8 @@
           "score": 0.764
         },
         {
-          "id": "MWXU73H7-77E91285",
-          "score": 0.745
+          "id": "MASTER-B0197B46",
+          "score": 0.761
         }
       ],
       "answered": true,
@@ -6302,8 +6379,8 @@
           "score": 0.76
         },
         {
-          "id": "MX7BU2GD-6F44F153",
-          "score": 0.757
+          "id": "MASTER-165113D3",
+          "score": 0.758
         }
       ],
       "answered": true,
@@ -6987,16 +7064,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MASTER-165113D3",
+          "score": 0.752
+        },
+        {
           "id": "MWP7O1LR-9E27750E",
           "score": 0.752
         },
         {
           "id": "MXPWASBZ-B77C3229",
           "score": 0.745
-        },
-        {
-          "id": "MASTER-70E7430C",
-          "score": 0.742
         }
       ],
       "answered": true,
@@ -7398,33 +7475,6 @@
           "id": "MWP89KEI-FACD63CA",
           "score": 0.848,
           "manual": true
-        }
-      ],
-      "answered": true,
-      "followUp": false
-    },
-    {
-      "sourceId": "MASTER-4EFD4AA4",
-      "question": "Wie kultivieren wir in einer Welt, die zunehmend auf Makellosigkeit und die algorithmische Vermeidung von Brüchen optimiert ist, die Gelassenheit und den Mut, die es braucht, um die Wunde als Tor zur Tiefe zu begreifen und die unverfügbare Alchemie des Scheiterns zuzulassen?",
-      "endpoint": "dialog",
-      "anchor": "dialog:freier",
-      "nodeIds": [
-        "freier"
-      ],
-      "ts": "2026-11-11T16:41:48.453Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MXI1HT8Y-62E7EAF3",
-          "score": 0.776
-        },
-        {
-          "id": "MX7BSPJZ-3DB7DBBE",
-          "score": 0.769
-        },
-        {
-          "id": "MWP82NI3-4EAF5580",
-          "score": 0.769
         }
       ],
       "answered": true,
@@ -7981,16 +8031,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MASTER-165113D3",
+          "score": 0.741
+        },
+        {
           "id": "MWCBCP5M-8C02E420",
           "score": 0.741
         },
         {
           "id": "MWXU31YF-DF1BC500",
           "score": 0.731
-        },
-        {
-          "id": "MX2HY7YU-1FCDA804",
-          "score": 0.73
         }
       ],
       "answered": true,
@@ -10831,12 +10881,12 @@
           "score": 0.775
         },
         {
-          "id": "MASTER-4EFD4AA4",
-          "score": 0.73
-        },
-        {
           "id": "MASTER-12D94089",
           "score": 0.725
+        },
+        {
+          "id": "MTDCKR2Q-05DCEB69",
+          "score": 0.724
         }
       ],
       "answered": true,
@@ -10860,8 +10910,8 @@
           "score": 0.784
         },
         {
-          "id": "MASTER-4EFD4AA4",
-          "score": 0.744
+          "id": "MWCAN1TI-4CF2326D",
+          "score": 0.737
         }
       ],
       "answered": true,
@@ -11031,12 +11081,12 @@
           "score": 0.765
         },
         {
-          "id": "MASTER-4EFD4AA4",
-          "score": 0.746
-        },
-        {
           "id": "MQXDVN1C-CAA3081A",
           "score": 0.743
+        },
+        {
+          "id": "MWG6K2GK-71CA57FA",
+          "score": 0.74
         }
       ],
       "answered": true,
@@ -11235,12 +11285,12 @@
           "score": 0.76
         },
         {
-          "id": "MASTER-4EFD4AA4",
-          "score": 0.736
-        },
-        {
           "id": "MWCBCP5M-8C02E420",
           "score": 0.734
+        },
+        {
+          "id": "MX7BYC9K-0453074E",
+          "score": 0.731
         }
       ],
       "answered": true,
@@ -11264,8 +11314,8 @@
           "score": 0.744
         },
         {
-          "id": "MASTER-4EFD4AA4",
-          "score": 0.743
+          "id": "MWS6Q97I-46A6ABEA",
+          "score": 0.741
         }
       ],
       "answered": true,
@@ -11498,12 +11548,12 @@
           "score": 0.827
         },
         {
-          "id": "MASTER-AC8C7EC2",
-          "score": 0.791
-        },
-        {
           "id": "MWXTZZPC-5F6A5744",
           "score": 0.788
+        },
+        {
+          "id": "MASTER-99747E65",
+          "score": 0.772
         }
       ],
       "answered": true,
@@ -11712,12 +11762,12 @@
           "score": 0.803
         },
         {
-          "id": "MQ5WZZPN-8051E5FF",
-          "score": 0.795
+          "id": "MASTER-165113D3",
+          "score": 0.798
         },
         {
-          "id": "MWS6JJMY-0D187AD0",
-          "score": 0.789
+          "id": "MQ5WZZPN-8051E5FF",
+          "score": 0.795
         }
       ],
       "answered": true,
@@ -12125,8 +12175,8 @@
           "score": 0.74
         },
         {
-          "id": "MX3045IC-0CDBEB6A",
-          "score": 0.734
+          "id": "MASTER-165113D3",
+          "score": 0.737
         }
       ],
       "answered": true,
@@ -13341,8 +13391,8 @@
       "dupCount": 0,
       "answeredBy": [
         {
-          "id": "MASTER-4EFD4AA4",
-          "score": 0.781
+          "id": "MASTER-165113D3",
+          "score": 0.776
         },
         {
           "id": "MWZEGBTK-5C3DF512",

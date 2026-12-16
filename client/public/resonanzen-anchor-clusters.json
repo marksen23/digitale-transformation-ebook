@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T21:33:58.674Z",
+  "generatedAt": "2026-12-16T21:41:18.960Z",
   "clusters": [
     {
       "anchor": "chapter:band2-kap3",
@@ -26,32 +26,6 @@
       "lastVariantTs": "2026-12-15T09:08:32.303Z",
       "masterId": "MASTER-5AF4690D",
       "masterTs": "2026-11-16T12:23:24.560Z",
-      "masterStale": true
-    },
-    {
-      "anchor": "dialog:freier",
-      "endpoint": "dialog",
-      "variantIds": [
-        "MX2HY7YU-1FCDA804",
-        "MPMU7YZH-2C9CBFE8",
-        "MPMTT6GB-1AF44EE4"
-      ],
-      "lastVariantTs": "2026-11-29T23:55:09.655Z",
-      "masterId": "MASTER-4EFD4AA4",
-      "masterTs": "2026-11-11T16:41:48.453Z",
-      "masterStale": true
-    },
-    {
-      "anchor": "analyse:echo-kammer+unverfuegbarkeit",
-      "endpoint": "analyse",
-      "variantIds": [
-        "MWZHKZ9X-CB2DBFCD",
-        "MWXTZZPC-5F6A5744",
-        "MTNBAIUZ-299AC7D8"
-      ],
-      "lastVariantTs": "2026-11-27T21:21:33.333Z",
-      "masterId": "MASTER-AC8C7EC2",
-      "masterTs": "2026-11-27T20:04:26.600Z",
       "masterStale": true
     },
     {
@@ -358,6 +332,32 @@
       "lastVariantTs": "2026-11-30T08:23:39.492Z",
       "masterId": "MASTER-2ED05C0A",
       "masterTs": "2026-12-03T09:17:49.603Z",
+      "masterStale": false
+    },
+    {
+      "anchor": "dialog:freier",
+      "endpoint": "dialog",
+      "variantIds": [
+        "MX2HY7YU-1FCDA804",
+        "MPMU7YZH-2C9CBFE8",
+        "MPMTT6GB-1AF44EE4"
+      ],
+      "lastVariantTs": "2026-11-29T23:55:09.655Z",
+      "masterId": "MASTER-165113D3",
+      "masterTs": "2026-12-16T21:40:11.343Z",
+      "masterStale": false
+    },
+    {
+      "anchor": "analyse:echo-kammer+unverfuegbarkeit",
+      "endpoint": "analyse",
+      "variantIds": [
+        "MWZHKZ9X-CB2DBFCD",
+        "MWXTZZPC-5F6A5744",
+        "MTNBAIUZ-299AC7D8"
+      ],
+      "lastVariantTs": "2026-11-27T21:21:33.333Z",
+      "masterId": "MASTER-B0197B46",
+      "masterTs": "2026-12-16T21:40:14.982Z",
       "masterStale": false
     },
     {
@@ -787,6 +787,6 @@
     "totalAnchors": 345,
     "withMultipleVariants": 57,
     "withMaster": 49,
-    "staleMasters": 4
+    "staleMasters": 2
   }
 }
