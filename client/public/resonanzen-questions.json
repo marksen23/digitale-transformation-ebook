@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T09:01:02.049Z",
+  "generatedAt": "2026-12-16T21:31:41.519Z",
   "count": 588,
   "thresholds": {
     "ANSWER_SIM": 0.72
@@ -10,7 +10,7 @@
     "open": 42,
     "followUp": 49,
     "followUpOpen": 22,
-    "embedded": 1
+    "embedded": 0
   },
   "questions": [
     {
@@ -71,15 +71,7 @@
       "question": "Wie verändert sich der Charakter der Einsicht, wenn sie einmal aus dem harten Kern der ontologischen Grundkategorie und einmal aus den verschlungenen Pfaden sprachlicher Responsivität herbeigeführt wird?",
       "endpoint": "path-analyse",
       "anchor": "path-analyse:dazwischenintelligenz+erkenntnis",
-      "nodeIds": [
-        "antwort",
-        "dazwischenintelligenz",
-        "denken",
-        "erkenntnis",
-        "resonanzvernunft",
-        "sprache",
-        "transformatives-drittes"
-      ],
+      "nodeIds": [],
       "ts": "2026-12-16T08:56:55.977Z",
       "dupCount": 0,
       "answeredBy": [],
@@ -91,14 +83,7 @@
       "question": "Wie verändert sich das Verständnis des Da-seins, wenn die Bewegung nicht über die Resonanz des *Zwischen* [MQ5JM1HD-9047C82F], sondern über die stumme Dauer des Werdens betreten wird?",
       "endpoint": "path-analyse",
       "anchor": "path-analyse:dasein+raumfaltung",
-      "nodeIds": [
-        "dasein",
-        "lm-begegnung",
-        "moeglichkeit",
-        "raumfaltung",
-        "resonanzvernunft",
-        "werden"
-      ],
+      "nodeIds": [],
       "ts": "2026-12-16T08:56:40.827Z",
       "dupCount": 0,
       "answeredBy": [],
@@ -126,13 +111,7 @@
       "question": "Welche Transformation des Denkens bleibt aus, wenn wir die Vernunft allein von ihrer logischen Genese her begreifen und den schwindelnden Sprung in das transformative Dritte auslassen?",
       "endpoint": "path-analyse",
       "anchor": "path-analyse:resonanzimperativ+resonanzvernunft",
-      "nodeIds": [
-        "andere",
-        "lm-begegnung",
-        "resonanzimperativ",
-        "resonanzvernunft",
-        "transformatives-drittes"
-      ],
+      "nodeIds": [],
       "ts": "2026-12-16T08:56:08.023Z",
       "dupCount": 0,
       "answeredBy": [],
@@ -348,15 +327,7 @@
       "question": "Wie kann das Denken seine eigene Sprachlichkeit als Wohnort begreifen, ohne dabei den Resonanzraum des lebendigen Du zu verlieren?",
       "endpoint": "path-analyse",
       "anchor": "path-analyse:entfremdung+erkenntnis",
-      "nodeIds": [
-        "denken",
-        "dialog",
-        "entfremdung",
-        "erkenntnis",
-        "lm-begegnung",
-        "resonanzvernunft",
-        "sprache"
-      ],
+      "nodeIds": [],
       "ts": "2026-12-15T09:06:45.105Z",
       "dupCount": 0,
       "answeredBy": [],
@@ -491,16 +462,7 @@
       "question": "Wie verändert sich das Verständnis der Unverfügbarkeit, wenn sie einmal von der physischen Schwingung und einmal vom sprachlichen Dialog her begründet wird?",
       "endpoint": "path-analyse",
       "anchor": "path-analyse:echo+unverfuegbarkeit",
-      "nodeIds": [
-        "dialog",
-        "echo",
-        "klang",
-        "moment",
-        "resonanz",
-        "sprache",
-        "unverfuegbarkeit",
-        "zwischen"
-      ],
+      "nodeIds": [],
       "ts": "2026-12-15T09:04:01.170Z",
       "dupCount": 0,
       "answeredBy": [],
@@ -829,16 +791,7 @@
       "question": "Wie verändern sich Bewusstsein und Selbst, wenn sie nicht länger als Ausgangspunkt des Erkennens begriffen werden, sondern als bloße Falten in einem sich selbst entfaltenden Raum?",
       "endpoint": "path-analyse",
       "anchor": "path-analyse:transaufklaerung+werden",
-      "nodeIds": [
-        "bewusstsein",
-        "dasein",
-        "denken",
-        "moeglichkeit",
-        "raumfaltung",
-        "selbst",
-        "transaufklaerung",
-        "werden"
-      ],
+      "nodeIds": [],
       "ts": "2026-12-11T16:41:46.470Z",
       "dupCount": 0,
       "answeredBy": [],

@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-16T09:00:43.436Z",
+  "generatedAt": "2026-12-16T21:31:20.549Z",
   "filesChecked": 700,
   "errors": 0,
-  "warnings": 140,
+  "warnings": 141,
   "issues": [
     {
       "level": "warning",
@@ -405,6 +405,12 @@
       "file": "content/resonanzen/raw/analyse/echo-kammer+transformatives-drittes/2026-11-06-MW566TOA-BC003CB2.md",
       "rule": "content-hash-mismatch",
       "detail": "expected 5a7770b33d1ff25d, computed fd733f59818fcc2a — Tampering oder nachträgliche Edit?"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/raw/analyse/existenz+wirklichkeit/2026-12-16-MXPWA2E6-E55CD847.md",
+      "rule": "content-hash-mismatch",
+      "detail": "expected 1.371952213581e+26, computed 1371952213581e14 — Tampering oder nachträgliche Edit?"
     },
     {
       "level": "warning",
