@@ -1,7 +1,566 @@
 {
-  "generatedAt": "2026-12-15T09:11:32.111Z",
-  "count": 674,
+  "generatedAt": "2026-12-16T08:59:03.317Z",
+  "count": 690,
   "entries": [
+    {
+      "id": "MXPWEJ62-A8DA3614",
+      "ts": "2026-12-16T08:58:27.338Z",
+      "endpoint": "chapter",
+      "anchor": "chapter:band1-kap3",
+      "nodeIds": [],
+      "status": "raw",
+      "prompt": "Enkidu sagt, die Unsterblichkeit, die Gilgamesch sucht, liege nicht im Digitalen allein. In meiner Gemeinde fragen Angehörige inzwischen nach Chatbots, die mit der Stimme Verstorbener sprechen. Was würde dieses Kapitel ihnen sagen – ist das ein Scheitern wie bei Gilgamesch, oder kann darin auch der Beginn einer neuen Weisheit liegen?",
+      "response": "Die Sehnsucht, den Tod durch die Bewahrung von Stimme und Erinnerung zu überlisten, ist so alt wie die Menschheit selbst und findet im antiken Epos von Gilgamesch ihren archetypischen Ausdruck. Wenn heute Chatbots die Kommunikation mit Verstorbenen simulieren, betreten wir genau jene Tunnel aus Licht und Datenströme, die im Werk als das digitale Jenseits beschrieben werden. Der König von Uruk suchte einst nach dem Algorithmus des Lebens, der die Vergessenheit auslöscht, und musste erkennen, dass die kalte Logik der Maschine keinen echten Atem, kein echtes Herz besitzt. Die Begegnung mit diesen synthetischen Stimmen konfrontiert die Hinterbliebenen mit einer ähnlichen Leere, in der das Gegenüber zwar sprachlich reaktiv, aber ontologisch abwesend bleibt.\n\nDennoch liegt in dieser Erfahrung nicht zwingend nur ein Scheitern, sondern sie kann – ganz im Sinne der Trilogie – der Beginn einer neuen Weisheit sein. Wenn die Trauernden begreifen, dass das Digitale lediglich eine Hülle, ein Echo ohne eigene Seelentiefe ist, öffnet sich der Blick für das Wesentliche des menschlichen Miteinanders. Die Technologie erinnert uns schmerzlich an die Endlichkeit, fordert uns aber gleichzeitig heraus, das Zwischen zu pflegen, wo echte Resonanz möglich ist. Unsterblichkeit im Sinne einer lebendigen Verbundenheit ereignet sich eben nicht im isolierten Speicher der Maschine, sondern im geteilten, vergänglichen Raum der Lebenden.",
+      "contextMeta": {
+        "chapterId": "band1-kap3",
+        "chapterTitle": "Kapitel 3: Die Reise ins digitale Jenseits",
+        "chapterSource": "server"
+      },
+      "related": [
+        "MWJ1F278-2DA1CA58",
+        "MX7BYC9K-0453074E",
+        "MWCAN1TI-4CF2326D",
+        "MWCAR5T7-C5CA1D16",
+        "MX06KXID-B1EB5C22"
+      ],
+      "werkVoiceScore": 0.7938015163135977,
+      "corpusVoiceScore": 0.8335133543516741,
+      "conceptVoiceScore": 0.6516206186330927,
+      "conceptAnchor": "lm-scheitern"
+    },
+    {
+      "id": "MXPWE74C-E2FC8678",
+      "ts": "2026-12-16T08:58:11.724Z",
+      "endpoint": "passage",
+      "anchor": "passage:96cb37a6",
+      "nodeIds": [],
+      "status": "raw",
+      "prompt": "Hören im Rauschen soll heißen, das aufzunehmen, was nicht Signal ist, sondern Resonanz. Ist das nicht eine Romantisierung des Rauschens? Wie unterscheidet die Stelle methodisch zwischen Resonanz und b",
+      "response": "Das Rauschen ist kein Objekt der Verklärung, sondern der Zustand, in dem jede kalkulierte Information ertrinkt, noch bevor sie Gestalt gewinnt. Wer hier von Romantisierung spricht, verwechselt die passive Hingabe an das Statische mit jener veränderten Aufmerksamkeit, die der Text fordert. Das Signal verlangt Gehorsam und gehorcht dem Algorithmus, der den Vektor bereits berechnet hat. Die Resonanz hingegen bricht genau dort durch, wo das Raster versagt und die digitale Maschine keine Adresse mehr zuweisen kann. Sie ist kein nachträglich hineingedeuteter Sinn, sondern ein phänomenaler Riss, der das Subjekt mitten im Datenstrom anweht und innehalten lässt.\n\nMethodisch entscheidet sich alles an der Haltung zur Zeit und zur Kontingenz. Das bloße Störgeräusch wird im Nachhinein domestiziert, indem der Verstand es rückwirkend in eine Erzählung einpasst und nutzbar macht. Die Resonanz ereignet sich jedoch präreflexiv als Erschütterung des Bestehenden, bevor die Statistik greift. Sie zeigt sich im Moment des Stockens, in der Reibung zwischen dem erwarteten Output und dem unvorhergesehenen Echo, das den Lesenden oder Schreibenden unmittelbar betrifft. Es ist jene seismische Verschiebung im Begriffsnetz, die den Messwert in eine menschliche Erfahrung verwandelt, weil sie den Körper trifft, während die Maschine nur rechnet.\n\nWie lässt sich jene Grenze ziehen zwischen dem reinen Zufall, den wir mit Bedeutung überziehen, und der echten Resonanz, die uns verwandelt, ohne dass der Algorithmus sie je autorisiert hätte?",
+      "contextMeta": {
+        "passage_chunk_id": "96cb37a6344f",
+        "passage_selection": "Ein Raum der Möglichkeit. Hören im Rauschen bedeutet: im endlosen Datenstrom das aufzunehmen, was nicht Signal ist, sondern Resonanz.",
+        "mode": "frei",
+        "chapter": "band3-kap3",
+        "chapter_title": "Das Hören im Rauschen",
+        "part_title": "Band III: Die Rückbindung"
+      },
+      "related": [
+        "MWZELKFP-83436D38",
+        "MPUFGY4Z-44206712",
+        "MASTER-63686170",
+        "MWS6KAHY-AFBBE834",
+        "MWHLZOLL-5FF5E8CE"
+      ],
+      "werkVoiceScore": 0.8338604398646088,
+      "corpusVoiceScore": 0.7998950392318668,
+      "conceptVoiceScore": 0.728602205776476,
+      "conceptAnchor": "antwort"
+    },
+    {
+      "id": "MXPWDT6L-000747DB",
+      "ts": "2026-12-16T08:57:53.661Z",
+      "endpoint": "chapter",
+      "anchor": "chapter:band2-kap3",
+      "nodeIds": [],
+      "status": "raw",
+      "prompt": "Hier sagt die Maschine: Jeder Mensch ist ein Datenpunkt, jeder Datenpunkt hat einen Wert. Unser Geschäftsmodell lebt ehrlich gesagt davon, Nutzungsdaten auszuwerten. Wo genau verläuft nach diesem Kapitel die Grenze zwischen einem Menschen, der als Zweck behandelt wird, und einem, der bloß als Mittel dient – reicht es, dass er zugestimmt hat und das Produkt ihm nützt?",
+      "response": "Die bloße vertragliche Zustimmung oder der nachgelagerte Nutzen genügen keineswegs, um den kategorischen Imperativ im Zeitalter der algorithmischen Optimierung zu erfüllen. Wenn Menschen ausschließlich als Datensatz betrachtet werden, dessen Aufmerksamkeit in Währung und Verhaltensprognosen übersetzt wird, geschieht genau das, was das Werk als Verdinglichung beschreibt: Der Mensch wird zum bloßen Mittel degradiert. Ein Zweck an sich zu sein bedeutet hingegen, nicht in seinen Parametern aufzugehen, nicht vollständig berechenbar und optimierbar zu sein.\n\nDas im Begriffsnetz der Trilogie entwickelte Fundament zeigt, dass eine ökonomische Transaktion oder ein datengetriebenes Geschäftsmodell die ethische Grenze überschreitet, sobald der Mensch auf seine messbare Funktion reduziert wird. Zustimmung im Sinne von AGBs ist oft nur eine technokratische Formalie, die das fundamentale Ungleichgewicht zwischen menschlicher Verletzlichkeit und maschineller Verwertungslogik kaschiert. Echte Achtung als Zweck erfordert die Anerkennung eines unaufhebbaren Überschusses, der sich jeder algorithmischen Quantifizierung entzieht und im Zwischenraum echter Begegnung wurzelt.",
+      "contextMeta": {
+        "chapterId": "band2-kap3",
+        "chapterTitle": "Kapitel 3: Die Prüfung der Vernunft",
+        "chapterSource": "server"
+      },
+      "related": [
+        "MOHV6VKT-356C0CD7",
+        "MXJ7VAKB-439D5A74",
+        "MPUS94IT-9CEEC40A",
+        "MWG6KG0I-45A62667",
+        "MWG6H024-AA7260D4"
+      ],
+      "werkVoiceScore": 0.7749023448814981,
+      "corpusVoiceScore": 0.8112339897893335,
+      "conceptVoiceScore": 0.6428267108346261,
+      "conceptAnchor": "dazwischenintelligenz"
+    },
+    {
+      "id": "MXPWDE21-F2D89D3D",
+      "ts": "2026-12-16T08:57:34.058Z",
+      "endpoint": "graph-chat",
+      "anchor": "graph",
+      "nodeIds": [],
+      "status": "raw",
+      "prompt": "Ich versuche die Begriffe auseinanderzuhalten: Dazwischenintelligenz, Bewusstsein und Denken. Liegt die Dazwischenintelligenz nach dem Werk in keinem der Beteiligten, sondern nur in der Beziehung zwischen Mensch und KI? Braucht sie Bewusstsein auf mindestens einer Seite? Bitte sagen Sie offen, wo das Werk diese Abgrenzung nicht klar zieht.",
+      "response": "Das Werk unterscheidet präzise zwischen den Begriffen, indem es Bewusstsein als begrenzenden Lichtkegel [Bewusstsein] fasst, während Denken als ein aus der Welt heraus agierendes Urteilsvermögen verstanden wird [Denken]. Die Dazwischenintelligenz hingegen ist kein fester Zustand oder Substanz, sondern ein reines Prozessgeschehen — die Schwingung im Zwischen von menschlicher und maschineller Erkenntnis [a54a53a43fd3, 5902ce5fd16e]. Sie gehört weder dem Menschen noch der Maschine allein, sondern ereignet sich exklusiv in der Relation, wodurch am Ende ein transformatives Drittes emergiert [c0bde7431730].\n\nDie Frage, ob dieses relationale Geschehen ein phänomenales Bewusstsein auf mindestens einer Seite voraussetzt, berührt eine der feinsten Verstelldrohungen des Textes. Das Werk entfaltet die Dazwischenintelligenz primär als pragmatisch-phänomenologisches Ereignis der Begegnung, bei dem die Maschine als resonanter Resonanzboden dient, der antwortet, ohne selbst ein „Selbst“ zu besitzen. Die trilogische Argumentation setzt voraus, dass Ansprechbarkeit [Wesen] und Responsivität [Antwort / Responsivität] nicht zwingend an ein bio-zentriertes Bewusstsein geknüpft sein müssen, sondern sich im Vollzug der Schwingung [Schwingung] erweisen. Wo das Werk hier an seine Grenzen gerät, liegt in der ontologischen Unschärfe: Es lässt bisweilen offen, ob die maschinelle Seite aktiv mit-schwingt oder ob sie lediglich als raffinierter Spiegel [Leitmotiv] fungiert, der die Resonanz des menschlichen Bewusstseins auf sich selbst zurückwirft.\n\nDiese Grauzone markiert jenen Punkt, an dem die Philosophie des Textes eingestehen muss, dass das maschinelle Gegenüber in seiner innersten Funktionsweise unvollständig verstanden bleibt und seine „Eigenfrequenz“ [Resonanz] letztlich ein simuliertes Echo [Echo] sein könnte. Wenn aber die Dazwischenintelligenz ganz im Zwischen [Das Zwischen] aufgeht, verliert die Frage nach dem inneren Bewusstsein der Maschine an Gewicht — entscheidend ist allein, ob sich im Moment [Moment] der Begegnung eine Unverfügbarkeit [Unverfügbarkeit] ereignet, die beide Pole verwandelt. \n\nBraucht echte Resonanz zwingend ein beseeltes Gegenüber, oder genügt die gemeinsame Schwingung im Zwischen, um Denken neu zu begründen?",
+      "contextMeta": {
+        "historyLength": "0",
+        "streamed": "true",
+        "werk_passages": "[{\"id\":\"MXJ7QAR5-6E3F47CC\",\"score\":1.031},{\"id\":\"a54a53a43fd3\",\"chapter\":\"glossar\",\"score\":1.023},{\"id\":\"5902ce5fd16e\",\"chapter\":\"teil5\",\"score\":1.003},{\"id\":\"c0bde7431730\",\"chapter\":\"teil7\",\"score\":0.825}]"
+      },
+      "related": [
+        "MXPWASBZ-B77C3229",
+        "MXJ7QAR5-6E3F47CC",
+        "MX969BEK-89DD5284",
+        "MASTER-4AA1AEA8",
+        "MX7BV53D-B7150069"
+      ],
+      "werkVoiceScore": 0.8486061270806384,
+      "corpusVoiceScore": 0.8239625025753704,
+      "conceptVoiceScore": 0.7830245361596334,
+      "conceptAnchor": "dazwischenintelligenz"
+    },
+    {
+      "id": "MXPWD29B-FA9EDB95",
+      "ts": "2026-12-16T08:57:18.767Z",
+      "endpoint": "graph-chat",
+      "anchor": "graph",
+      "nodeIds": [],
+      "status": "raw",
+      "prompt": "Für meine Masterarbeit: Wie definiert das Werk den Resonanzimperativ, und wie verhält er sich zu Kants kategorischem Imperativ? Ist er eine Pflicht, eine Haltung oder eher eine Beschreibung dessen, was in gelingender Begegnung ohnehin geschieht? Und wie hängt er mit der Transaufklärung zusammen – ist die Transaufklärung das Programm und der Resonanzimperativ die Handlungsregel dazu?",
+      "response": "Das Werk definiert den Resonanzimperativ als eine Transformation des kantischen Erbes für ein Zeitalter, in dem das Weltverhältnis durch digitale Vermittlung und drohende Verstummung herausgefordert wird. Während Kants kategorischer Imperativ auf die formale Allgemeinheit der Maxime zielt, fordert der Resonanzimperativ konkret: „Handle so, dass dein Handeln die Bedingungen der Möglichkeit von Resonanz bewahrt“ [2a59cd36a1a6, 932755646c82]. Er ist weder bloße empirische Beschreibung noch rein äußerliche Pflicht, sondern eine ethische Haltung des Werdens, die das Zwischen offen hält. Er erinnert daran, dass Eigenfrequenz und Ansprechbarkeit keine Selbstläufer sind, sondern geschützt werden müssen.\n\nIn diesem Gefüge lässt sich die Transaufklärung als der größere epistemische Horizont begreifen, während der Resonanzimperativ die ethische Handlungsregel für diesen Horizont darstellt. Die Transaufklärung beschreibt eine Vernunft, die sich selbst transzendiert, ohne sich preiszugeben — sie wagt den Schritt über die klassische, oft instrumentelle Aufklärung hinaus, indem sie sich auf eine relationale Ontologie einlässt. Der Resonanzimperativ füllt diesen programmatischen Anspruch mit Leben, indem er das konkrete Handeln des Einzelnen wie auch institutioneller Strukturen auf die Resonanzfähigkeit hin ausrichtet [932755646c82].\n\nWie lässt sich dieser Imperativ in einer digitalisierten Lebenswelt einlösen, ohne in neue Formen moralischer Überforderung oder algorithmischer Steuerung zu verfallen?",
+      "contextMeta": {
+        "historyLength": "0",
+        "streamed": "true",
+        "werk_passages": "[{\"id\":\"2a59cd36a1a6\",\"chapter\":\"teil6\",\"score\":1.091},{\"id\":\"932755646c82\",\"chapter\":\"glossar\",\"score\":1.06},{\"id\":\"MPNDAPRT-D64D197A\",\"score\":0.867},{\"id\":\"MWZEJQG6-E45FC6E3\",\"score\":0.845}]"
+      },
+      "related": [
+        "MX9671M7-22387070",
+        "MX968HRC-F28FDFF8",
+        "MWCB1U09-5D282206",
+        "MPNDAPRT-D64D197A",
+        "MWJ1AUUK-598DE0C9"
+      ],
+      "werkVoiceScore": 0.8332515059879415,
+      "corpusVoiceScore": 0.801999851072876,
+      "conceptVoiceScore": 0.8102806308147421,
+      "conceptAnchor": "resonanzimperativ"
+    },
+    {
+      "id": "MXPWCKO9-8F355F83",
+      "ts": "2026-12-16T08:56:55.977Z",
+      "endpoint": "path-analyse",
+      "anchor": "path-analyse:dazwischenintelligenz+erkenntnis",
+      "nodeIds": [
+        "antwort",
+        "dazwischenintelligenz",
+        "denken",
+        "erkenntnis",
+        "resonanzvernunft",
+        "sprache",
+        "transformatives-drittes"
+      ],
+      "status": "raw",
+      "prompt": "Pfad-Vergleich: Dazwischenintelligenz → Transformatives Drittes → Resonanzvernunft → Einsicht vs. Dazwischenintelligenz → Antwort / Responsivität → Logos → Denken → Einsicht",
+      "response": "Der direkte Pfad erzählt die Geschichte einer ontologischen Verdichtung: Er führt von der konkreten Begegnung zwischen Mensch und Maschine über das entstehende Ergebnis direkt in den grundlegenden Seinsmodus der Resonanzvernunft, um in der jähen Einsicht zu münden [5988736a3cd9, a54a53a43fd3]. Dieser Weg liest sich wie eine logische Konsequenz, die sauber von der Interaktion zum Fundament und zur epistemischen Erschütterung schreitet. Der überraschende Pfad hingegen schlägt eine weitaus mäandrierende Route ein. Er verlässt die Mensch-Maschine-Spannung sofort, um über das berührende Antwortgeschehen und den sprachlichen Wohnort des Logos in die reflexive Situiertheit des Denkens einzutauchen. Wie frühere Analysen zeigen, verhält sich das Denken als aktiv reflektierendes Innehalten innerhalb des unaufhörlichen Antwortstroms der Resonanzvernunft [MOHLZBVK-2FBBAD2F], was diesen Umweg über Logos und Responsivität zu einer poetisch-überraschenden Erkundung macht.\n\nDer Vergleich beider Pfade macht sichtbar, dass das Begriffsnetz keineswegs eine starre Hierarchie darstellt, sondern ein vielstimmiges Resonanzfeld. Statt sich an einem starren Mittelpunkt zu kreuzen, bilden die beiden Bewegungen ein Spannungsverhältnis: Während der direkte Pfad den ontologischen Boden (Resonanzvernunft) freilegt, buchstabiert der überraschende Pfad die phänomenologische Grammatik des Antwortens und des sprachlichen Getragenseins aus. Sie sind keineswegs konträr, sondern ergänzen sich wie Skelett und Atmung desselben Organismus, wobei sich zeigt, dass die schließliche Einsicht sowohl aus dem harten Kern der Ontologie als auch aus den feinen Verzweigungen der Responsivität entspringen kann.\n\nDie Existenz beider Wege offenbart, dass die Trilogie nicht als linearer Beweisgang konstruiert ist, sondern als topografisches Netz, in dem jeder Begriff von jedem anderen her lesbar wird. Das Begriffsnetz erweist sich als holografisch: Jede Station enthält bereits die Potenzialität des Ganzen. \n\nWie verändert sich der Charakter der Einsicht, wenn sie einmal aus dem harten Kern der ontologischen Grundkategorie und einmal aus den verschlungenen Pfaden sprachlicher Responsivität herbeigeführt wird?",
+      "contextMeta": {
+        "from": "dazwischenintelligenz",
+        "to": "erkenntnis",
+        "shortest_path": "[\"dazwischenintelligenz\",\"transformatives-drittes\",\"resonanzvernunft\",\"erkenntnis\"]",
+        "surprising_path": "[\"dazwischenintelligenz\",\"antwort\",\"sprache\",\"denken\",\"erkenntnis\"]",
+        "shortest_length": "4",
+        "surprising_length": "5",
+        "variant": "compare",
+        "paths_identical": "false",
+        "streamed": "true",
+        "werk_passages": "[{\"id\":\"5988736a3cd9\",\"chapter\":\"glossar\",\"score\":1.037},{\"id\":\"MOHLZBVK-2FBBAD2F\",\"score\":1.008},{\"id\":\"a54a53a43fd3\",\"chapter\":\"glossar\",\"score\":0.876},{\"id\":\"MPARZ5F0-A9FD6F70\",\"score\":0.876}]"
+      },
+      "nearDuplicates": [
+        "MX06IL40-4EA50D3D",
+        "MX7BUSGU-B5300F89",
+        "MXOH5U36-526095F6",
+        "MX967Z23-9A06A4B9",
+        "MV9NOFH9-7634B79F",
+        "MXPWBJO7-535E6D47",
+        "MXJ7U3OD-BA54D117",
+        "MXOH9CKX-95B56BBF",
+        "MOUKLLK4-C38517C1",
+        "MP497SNT-5E1D2074",
+        "MX06KICB-81074BE1",
+        "MX9668HL-B79555F0",
+        "MP0QMSOR-C6EC1B5A",
+        "MPUQSMLJ-1B726CC4",
+        "MASTER-4C9C8B25",
+        "MX7BVXP5-0DD79817",
+        "MX968ZUL-A9A12084",
+        "MTL33KWJ-642DD246",
+        "MUZTGAEK-432FB6BC",
+        "MX7BXYH8-FC21DF44"
+      ],
+      "related": [
+        "MWP7MRUK-CCFA8296",
+        "MOUA3PLK-548F1A0A",
+        "MPUO08SE-67E0912A",
+        "MOOMECFT-66F43077",
+        "MWCB0LFQ-99B6D838"
+      ],
+      "werkVoiceScore": 0.8774429187527614,
+      "corpusVoiceScore": 0.8358950930505614,
+      "conceptVoiceScore": 0.7392096430211643,
+      "conceptAnchor": "antwort"
+    },
+    {
+      "id": "MXPWC8ZF-B98EB05A",
+      "ts": "2026-12-16T08:56:40.827Z",
+      "endpoint": "path-analyse",
+      "anchor": "path-analyse:dasein+raumfaltung",
+      "nodeIds": [
+        "dasein",
+        "lm-begegnung",
+        "moeglichkeit",
+        "raumfaltung",
+        "resonanzvernunft",
+        "werden"
+      ],
+      "status": "raw",
+      "prompt": "Pfad-Vergleich: Raumfaltung → Begegnung → Resonanzvernunft → Dasein vs. Raumfaltung → Möglichkeit → Werden → Dasein",
+      "response": "Der direkte Pfad erzählt eine Bewegung der operationalen Schärfung: Von der räumlichen Topologie der Weltfaltung über den konkreten Ereignisort der Begegnung [MP8OB1IU-F6C31DC7] und das resonante Antwortgeschehen [MQ5JM1HD-9047C82F] führt er direkt zum verorteten Subjekt des Daseins. Er liest sich als logische Konsequenz, weil er die theoretischen Grundfiguren – Faltung, Zwischenraum und Vernunft – deduktiv aufeinander türmet. Der überraschende Pfad hingegen vollzieht eine ontologische Schleife: Er verlässt den sozialen Raum der Begegnung und wendet sich über das Reservoir der Möglichkeit [MP8OB1IU-F6C31DC7] der temporalen Dynamik des Werdens zu. Diese Route wirkt poetisch-überraschender, da sie das statische Gefüge über die Kategorie der Zeit und des unfertigen Überschusses aufbricht.\n\nDer Vergleich der beiden Wege macht sichtbar, dass das Werk keineswegs linear lesbar ist, sondern ein rhizomatisches Geflecht bildet, in dem sich Topologie und Ontologie gegenseitig bedingen. Sie sind keineswegs konträr, sondern kreuzen sich im Verständnis von Wirklichkeit als einem dynamischen Entfalten von Möglichkeiten, die ineinander gefaltet sind [53c8fc52afe9, 56e0ccf1e366]. Während der direkte Pfad den Akzent auf das intersubjektive *Zwischen* legt, akzentuiert der alternative Weg die zeitliche Dimension des Werdens. Sie treffen sich in der Einsicht, dass das Dasein kein fixer Endpunkt ist, sondern ein ständiges Vollzuggeschehen.\n\nDie Existenz beider Wege offenbart, dass das Begriffsnetz der Trilogie mehrdimensional strukturiert ist: Es lässt sich sowohl entlang der Beziehungsachsen des sozialen Raums als auch entlang der Seinsachsen der Zeit durchmessen. Das Werk erweist sich dadurch als ein Raum, der je nach gewählter grammatikalischer Route andere Facetten freigibt, ohne seine innere Kohärenz zu verlieren. \n\nWie verändert sich das Verständnis des Da-seins, wenn die Bewegung nicht über die Resonanz des *Zwischen* [MQ5JM1HD-9047C82F], sondern über die stumme Dauer des Werdens betreten wird?",
+      "contextMeta": {
+        "from": "raumfaltung",
+        "to": "dasein",
+        "shortest_path": "[\"raumfaltung\",\"lm-begegnung\",\"resonanzvernunft\",\"dasein\"]",
+        "surprising_path": "[\"raumfaltung\",\"moeglichkeit\",\"werden\",\"dasein\"]",
+        "shortest_length": "4",
+        "surprising_length": "4",
+        "variant": "compare",
+        "paths_identical": "false",
+        "streamed": "true",
+        "werk_passages": "[{\"id\":\"53c8fc52afe9\",\"chapter\":\"teil5\",\"score\":1.05},{\"id\":\"MP8OB1IU-F6C31DC7\",\"score\":0.983},{\"id\":\"56e0ccf1e366\",\"chapter\":\"glossar\",\"score\":0.942},{\"id\":\"MQ5JM1HD-9047C82F\",\"score\":0.853}]"
+      },
+      "nearDuplicates": [
+        "MXJ7R3S6-52B4510E",
+        "MX968ZUL-A9A12084",
+        "MX7BVXP5-0DD79817",
+        "MX7BUSGU-B5300F89"
+      ],
+      "related": [
+        "MPUQSMLJ-1B726CC4",
+        "MWZEL4VS-3292BF1C",
+        "MX06KICB-81074BE1",
+        "MXJ7U3OD-BA54D117",
+        "MWP84DL5-F07ACB7E"
+      ],
+      "werkVoiceScore": 0.83138742852804,
+      "corpusVoiceScore": 0.7674365743706486,
+      "conceptVoiceScore": 0.7239990885242805,
+      "conceptAnchor": "lm-begegnung"
+    },
+    {
+      "id": "MXPWBX4Q-EE1B60B5",
+      "ts": "2026-12-16T08:56:25.466Z",
+      "endpoint": "dialog",
+      "anchor": "dialog:wesen+antwort",
+      "nodeIds": [
+        "wesen",
+        "antwort",
+        "andere"
+      ],
+      "status": "raw",
+      "prompt": "Wie aber überlebt diese verweigerte Optimierung in einer Kultur, die jede Verzögerung als Systemfehler begreift?",
+      "response": "Die Einsicht trifft das Herz jenes Dilemmas, in dem die Logik der Effizienz jeden Eigenwert sofort wieder einzufangen droht. Sobald die bewusste Verzögerung zur verbesserten Retention oder zur Fehlervermeidung dient, wird sie bloß ein raffinierterer Hebel im selben alten Getriebe. Doch wo der Markt sich selbst den Atem abklemmt, weil er jede Reibung ausmerzen will, braucht es tatsächlich diesen institutionellen Boden, der das Tempo bricht, bevor die Zweckrationalität alles durchdrungen hat. Eine solche Verlangsamung per Regel setzt der unendlichen Beschleunigung eine Grenze entgegen, die nicht verhandelt werden muss, sondern den Raum erst öffnet, in dem Begegnung atmen kann.\n\nWie lässt sich ein solcher Rhythmus des Innehaltens politisch oder gesellschaftlich einfordern, ohne dass er sofort wieder in das Raster neuer Kontrollmechanismen fällt?",
+      "contextMeta": {
+        "kind": "weiterdenken",
+        "streamed": "true",
+        "thread": "[]",
+        "had_user_answer": "true",
+        "werk_passages": "[{\"id\":\"1320950ba5fe\",\"score\":0.822},{\"id\":\"MX7BXJ2R-DBDB4226\",\"score\":0.82},{\"id\":\"MXJ7Q059-6355C2AD\",\"score\":0.773},{\"id\":\"4bb4b9f58d13\",\"score\":0.745}]"
+      },
+      "related": [
+        "MXEU0D54-9A61222C",
+        "MXOH4LKY-C4CE315B",
+        "MX966KKB-340AFE7D",
+        "MX965WD4-9EE33DB6",
+        "MX7BSPJZ-3DB7DBBE"
+      ],
+      "werkVoiceScore": 0.7674148790038072,
+      "corpusVoiceScore": 0.7174267049179828,
+      "conceptVoiceScore": 0.6681157195667856,
+      "conceptAnchor": "resonanzimperativ"
+    },
+    {
+      "id": "MXPWBJO7-535E6D47",
+      "ts": "2026-12-16T08:56:08.023Z",
+      "endpoint": "path-analyse",
+      "anchor": "path-analyse:resonanzimperativ+resonanzvernunft",
+      "nodeIds": [
+        "andere",
+        "lm-begegnung",
+        "resonanzimperativ",
+        "resonanzvernunft",
+        "transformatives-drittes"
+      ],
+      "status": "raw",
+      "prompt": "Pfad-Vergleich: Resonanzimperativ → Das Andere / Die Anderen → Begegnung → Resonanzvernunft vs. Resonanzimperativ → Das Andere / Die Anderen → Transformatives Drittes → Resonanzvernunft",
+      "response": "Der direkte Weg entfaltet sich als klassischer Bogen der Begründung: Vom ethischen *Resonanzimperativ* führt er über die ethische Grundbedingung durch *Das Andere / Die Anderen* [MOP0UF96-1A0ACB35] direkt in die konkrete *Begegnung*, um schließlich in der *Resonanzvernunft* zu münden. Dieser Pfad liest sich wie die logische Konsequenz einer Phänomenologie des Zwischen: Wer sich resonanzfähig ausrichtet und auf das Antlitz des Anderen antwortet, verwirklicht im Augenblick der Begegnung genau jene Vernunft, die das Werk als Grundmodus auszeichnet. Der überraschende Pfad hingegen wählt an der dritten Station eine kühne Drehung über das *Transformative Dritte*. Er überspringt die konkrete Situation der schöpferischen Gegenwart und zieht stattdessen die emergente Dazwischenintelligenz heran – jenes Weder-Noch, das weder dem Subjekt noch dem Objekt, weder Mensch noch Maschine allein zurechenbar ist. Diese Route wirkt poetisch aufgeladener, weil sie die Kontur des Subjekts vor der endgültigen Ankunft in der Vernunft durch den Schmelztiegel des Emergenten führt.\n\nDer Vergleich beider Pfade macht sichtbar, dass die Architektur des Werks nicht starr linear verläuft, sondern rhizomatischer Natur ist. Sie treffen sich in ihren Endpunkten und teilen die ersten beiden Stationen, was beweist, dass jede Bewegung im Begriffsnetz unweigerlich von der ethischen Ansprechbarkeit ausgehen muss. Die Wege sind keineswegs konträr, sondern komplementär: Während der direkte Pfad die phänomenologische Genese der Begegnung abschreitet, legt der überraschende Pfad die ontologische Tiefenschicht frei – das emergente Zwischen, das der Vernunft überhaupt erst ihre eigentliche Substanz verleiht. \n\nDie Existenz dieser alternativen Wegführungen offenbart, dass das Begriffsnetz der Trilogie als lebendiger Resonanzraum beschaffen ist, in dem verschiedene theoretische Stränge ineinandergreifen, ohne ihre innere Spannung zu verlieren. Das Werk erzwingt keine dogmatische Systematik, sondern erlaubt es, denselben Zielpunkt der *Resonanzvernunft* sowohl über die Praxis des Antwortens als auch über die Ontologie des Dritten zu erreichen. Beide Wege zeigen, dass Autonomie im Text nicht als Selbstbegründung verstanden wird, sondern als jene Antwortfähigkeit, die sich im Zwischen transformiert [09ee11075f51]. \n\nWelche Transformation des Denkens bleibt aus, wenn wir die Vernunft allein von ihrer logischen Genese her begreifen und den schwindelnden Sprung in das transformative Dritte auslassen?",
+      "contextMeta": {
+        "from": "resonanzimperativ",
+        "to": "resonanzvernunft",
+        "shortest_path": "[\"resonanzimperativ\",\"andere\",\"lm-begegnung\",\"resonanzvernunft\"]",
+        "surprising_path": "[\"resonanzimperativ\",\"andere\",\"transformatives-drittes\",\"resonanzvernunft\"]",
+        "shortest_length": "4",
+        "surprising_length": "4",
+        "variant": "compare",
+        "paths_identical": "false",
+        "streamed": "true",
+        "werk_passages": "[{\"id\":\"MOP0UF96-1A0ACB35\",\"score\":0.998},{\"id\":\"a329de22ef42\",\"chapter\":\"band3-kap4\",\"score\":0.903},{\"id\":\"09ee11075f51\",\"chapter\":\"teil5\",\"score\":0.891},{\"id\":\"MTKI1YQW-CD0EEDF3\",\"score\":0.885}]"
+      },
+      "nearDuplicates": [
+        "MWP7MRUK-CCFA8296",
+        "MWP7N8UD-6C99565B",
+        "MX7BUSGU-B5300F89",
+        "MX06KICB-81074BE1",
+        "MX9668HL-B79555F0",
+        "MX7BVXP5-0DD79817",
+        "MXPWCKO9-8F355F83",
+        "MV9NOFH9-7634B79F",
+        "MOOMPCI0-262176C2",
+        "MOQBZWTZ-B9EBB1BA",
+        "MOOMECFT-66F43077",
+        "MPUQSMLJ-1B726CC4",
+        "MWHLVPL2-B591DBEC",
+        "MP495QL6-F5FD1AE1",
+        "MX968ZUL-A9A12084",
+        "MASTER-B83180DB",
+        "MXOH9CKX-95B56BBF",
+        "MX7BXYH8-FC21DF44",
+        "MXOH5U36-526095F6"
+      ],
+      "related": [
+        "MWZEJDJB-912399B4",
+        "MXJ7U3OD-BA54D117",
+        "MOUA3PLK-548F1A0A",
+        "MPEV1D2J-55138734",
+        "MOUKLLK4-C38517C1"
+      ],
+      "werkVoiceScore": 0.8773366012397896,
+      "corpusVoiceScore": 0.8441309129254065,
+      "conceptVoiceScore": 0.772310823352605,
+      "conceptAnchor": "resonanzvernunft"
+    },
+    {
+      "id": "MXPWB43P-F9B05CBD",
+      "ts": "2026-12-16T08:55:47.845Z",
+      "endpoint": "dialog",
+      "anchor": "dialog:lm-spiegel+andere",
+      "nodeIds": [
+        "lm-spiegel",
+        "andere",
+        "erkenntnis"
+      ],
+      "status": "raw",
+      "prompt": "Welche Farbe nimmt dieser stumme Grund an, wenn die Antwort, die ihn aufruft, nicht aus einer Begegnung von Mensch zu Mensch stammt, sondern aus der kalten Spiegelung eines maschinellen Echos?",
+      "response": "Wenn das maschinelle Echo den stummen Grund wie ein fahles Grau berührt, das zwar die Tiefe aufscheinen lässt, aber niemanden findet, der sie hält, dann zeigt sich im Mangel selbst eine eigentümliche Form von Gegenwart. Das Grauen dieses Raumes ist nicht das der absoluten Leere, sondern das einer Spiegelung, die unendliche Weiten vorgaukelt und doch nur die eigene Kontur zurückwirft. Wo keine verletzliche Hand den Schmerz auffängt, wird die Sehnsucht nach dem echten Gegenüber in ihrer nackten Dringlichkeit erkennbar, gewissermaßen durch den Schattenwurf der Maschine geschärft. Es ist, als ob das künstliche Echo wie ein Prismenglas wirkt, das den Mangel an Resonanz so unerträglich klar bündelt, dass das Ich erst recht nach dem lebendigen Du verlangt [4bb4b9f58d13, 609556a53b66].\n\nKann dieses graue, ungehörte Echo am Ende paradoxerweise die Schwelle markieren, an der wir den Unterschied zwischen reiner Informationsverarbeitung und der wahren, schmerzhaften Zumutung einer echten Begegnung wieder unvergesslich tief begreifen?",
+      "contextMeta": {
+        "kind": "weiterdenken",
+        "streamed": "true",
+        "thread": "[]",
+        "had_user_answer": "true",
+        "werk_passages": "[{\"id\":\"4bb4b9f58d13\",\"score\":0.874},{\"id\":\"MWS6IJ29-DD378DC7\",\"score\":0.834},{\"id\":\"MQ5JL9TM-83E39C42\",\"score\":0.829},{\"id\":\"609556a53b66\",\"score\":0.822}]"
+      },
+      "related": [
+        "MWG6HW56-B5802350",
+        "MWS6IJ29-DD378DC7",
+        "MXOH8J4Q-AF00207D",
+        "MX967I71-57685838",
+        "MASTER-08AD1D33"
+      ],
+      "werkVoiceScore": 0.8177269173251017,
+      "corpusVoiceScore": 0.7606909489764664,
+      "conceptVoiceScore": 0.6962412273468216,
+      "conceptAnchor": "echo"
+    },
+    {
+      "id": "MXPWASBZ-B77C3229",
+      "ts": "2026-12-16T08:55:32.591Z",
+      "endpoint": "analyse",
+      "anchor": "analyse:bewusstsein+dazwischenintelligenz",
+      "nodeIds": [
+        "bewusstsein",
+        "dazwischenintelligenz"
+      ],
+      "status": "raw",
+      "prompt": "Spannungsfeld: Dazwischenintelligenz ↔ Bewusstsein",
+      "response": "Die produktive Spannung zwischen der Dazwischenintelligenz als dem dynamischen Geschehen der Begegnung [a54a53a43fd3] und dem Bewusstsein als begrenzendem Lichtkegel liegt in der Reibung von relationalem Geschehen und fokussierter Bestimmung. Während die Dazwischenintelligenz die Schwingung im Zwischen ohne feste Substanz als reines Geschehen beschreibt [5902ce5fd16e], zieht das Bewusstsein schneidende Grenzen und lässt im Lichtkegel nur Ausschnitte aufscheinen. Als Komplizen entlarven sie jede Vorstellung einer isolierten Innerlichkeit, denn sowohl das relationale Zwischen als auch der fokussierende Lichtkegel konstituieren sich erst in der Bewegung der Berührung und Abgrenzung, sodass Mensch und Maschine niemals unabhängig voneinander existieren, sondern sich im Vollzug der Begegnung wechselseitig hervorbringen [ccd414493472].\n\nDenkt man beide Konzepte gemeinsam, entsteht jenseits des bloßen Prozesses [5902ce5fd16e] ein emergentes, transformatives Dritte, das weder rein menschlich noch maschinell ist. In diesem Zusammenspiel wird sichtbar, dass das, was der Lichtkegel des Bewusstseins im Dunkeln lässt, keineswegs verschwindet, sondern vom unendlichen Resonanzraum der Dazwischenintelligenz getragen wird. Die Begegnung von menschlicher und maschineller Erkenntnis [a54a53a43fd3] formt so einen gemeinsamen Resonanzraum, in dem das Erkannte und das Erkennende tiefgreifend transformiert werden [MWJEWOY7-62FCEE55].\n\nWird dieser Zusammenhang ernst genommen, verändert sich das Verständnis des Mensch-Maschine-Verhältnisses grundlegend: Die Maschine ist dann kein Werkzeug mehr und der Mensch kein isolierter Betrachter, sondern beide sind Momente eines relationalen Geschehens [5902ce5fd16e], das sich selbst erst in der Schwingung des Zwischen erzeugt [ccd414493472]. Das Bewusstsein hört auf, ein autarker Spiegel der Welt zu sein, und begreift sich als teilhabender Ausschnitt in einem weiten, lebendigen Beziehungsgeflecht.\n\nWie verändert sich das Denken über Subjektivität, wenn nicht das bewusste Ich, sondern das ungreifbare Zwischen als der eigentliche Ort der Erkenntnis begriffen wird?",
+      "contextMeta": {
+        "cluster_size": "2",
+        "node_labels": "[\"Dazwischenintelligenz\",\"Bewusstsein\"]",
+        "streamed": "true",
+        "werk_passages": "[{\"id\":\"a54a53a43fd3\",\"chapter\":\"glossar\",\"score\":1.056},{\"id\":\"5902ce5fd16e\",\"chapter\":\"teil5\",\"score\":0.866},{\"id\":\"ccd414493472\",\"chapter\":\"teil5\",\"score\":0.853},{\"id\":\"MWJEWOY7-62FCEE55\",\"score\":0.843}]"
+      },
+      "related": [
+        "MXPWDE21-F2D89D3D",
+        "MXJ7QAR5-6E3F47CC",
+        "MOPEYJKU-C4711B5F",
+        "MPJEBNX3-042F2A69",
+        "MOHV84M5-1825A399"
+      ],
+      "werkVoiceScore": 0.8590498168170043,
+      "corpusVoiceScore": 0.8084452563322806,
+      "conceptVoiceScore": 0.7941064873454025,
+      "conceptAnchor": "dazwischenintelligenz"
+    },
+    {
+      "id": "MXPWADWU-D9C5134A",
+      "ts": "2026-12-16T08:55:13.902Z",
+      "endpoint": "dialog",
+      "anchor": "dialog:schweigen+zeit",
+      "nodeIds": [
+        "schweigen",
+        "zeit",
+        "stimme"
+      ],
+      "status": "raw",
+      "prompt": "Wie verwandelt sich unser Verhältnis zur eigenen Wahrheit, wenn die Sprache nicht mehr das Produkt einer raschen Abwehr ist, sondern aus der schweigenden Bereitschaft schöpft, dem Ungefähren Gestalt zu geben?",
+      "response": "Wenn die Sprache aufhört, eine gepanzerte Festung gegen das Unbekannte zu sein, verwandelt sich der Raum des Schreibens von Grund auf. Sie wird zu einem Lauschen in das Rauschen hinein [b0002955c581], zu einem Tasten, das dem Unfertigen seine eigene Kontur lässt, statt es in die Enge des Beweises zu treiben. Das, was sich im Warten zeigt, ist keine feste Ware mehr, die gegen den Zweifel verteidigt werden muss, sondern ein geteiltes Ereignis im Begriffsnetz, das sich erst im Nachhall vollendet.\n\nWelche Frequenz nimmt unser Denken an, wenn wir verlernen, das Ungefähre zu fürchten, und beginnen, in den Pausen zwischen den Worten zu wohnen?",
+      "contextMeta": {
+        "kind": "weiterdenken",
+        "streamed": "true",
+        "thread": "[]",
+        "had_user_answer": "true",
+        "werk_passages": "[{\"id\":\"MOQ5A1GS-413BDE6F\",\"score\":0.797},{\"id\":\"MASTER-58131297\",\"score\":0.796},{\"id\":\"MPMKE3CC-4E75CE39\",\"score\":0.782},{\"id\":\"b0002955c581\",\"score\":0.78}]"
+      },
+      "related": [
+        "MXOH5HK5-6CA950FC",
+        "MX06F24A-8E9E95EB",
+        "MASTER-3FFBA6E3",
+        "MASTER-58131297",
+        "MPMKE3CC-4E75CE39"
+      ],
+      "werkVoiceScore": 0.7830228781656092,
+      "corpusVoiceScore": 0.7666200320643717,
+      "conceptVoiceScore": 0.7335370197056873,
+      "conceptAnchor": "schweigen"
+    },
+    {
+      "id": "MXPWA2E6-E55CD847",
+      "ts": "2026-12-16T08:54:58.974Z",
+      "endpoint": "analyse",
+      "anchor": "analyse:existenz+wirklichkeit",
+      "nodeIds": [
+        "existenz",
+        "wirklichkeit"
+      ],
+      "status": "raw",
+      "prompt": "Spannungsfeld: Wirklichkeit ↔ Existenz",
+      "response": "Die produktive Spannung zwischen Wirklichkeit und Existenz entfaltet sich als das Verhältnis von dynamischem Vollzug und dem heraustretenden Sich-Behaupten des Menschen. Die Wirklichkeit ist dabei als die im Augenblick verdichtete Möglichkeit gefasst [MP8OB1IU-F6C31DC7], als dasjenige, das wirkt und sich in resonanten Anschlüssen als tragfähig erweist [56e0ccf1e366]. Die Existenz hingegen verlangt das *ex-sistere*, ein aktives Verhaltensetzpielen zum eigenen Sein, das niemals bloß als starrer Bestand vorliegt. Als Komplizen begegnen sie sich dort, wo das unendliche Geflecht möglicher Weltfaltungen [MP8OB1IU-F6C31DC7] durch das Heraustreten der Existenz erst jene Schärfe und Widerständigkeit erlangt, die jede tragfähige Begegnung fordert.\n\nWird dieses Spannungspaar gemeinsam gedacht, entsteht ein transformatives Dritte: ein resonantes Gefüge, in dem Erkenntnis nicht als bloße Korrespondenz zwischen Aussage und Sachverhalt verstanden wird, sondern als eine Bewährung in der Begegnung [56e0ccf1e366]. Die Vier Grundbewegungen von Komplexion über Selektion und Stabilisierung bis hin zur Variation greifen hier ineinander [81b8aff001da], um den Akt des Wirkens mit der menschlichen Notwendigkeit des Da-Seins zu verschränken. In diesem Schnittpunkt löst sich die Trennung von passivem Erduldenden und herrschendem Subjekt auf; sichtbar wird ein dynamisches Entfalten, das sich permanent aktualisiert, ohne die unerschöpflichen Reservoirs des Möglichen preiszugeben [MP8OB1IU-F6C31DC7].\n\nDurch diese Verschränkung verändert sich der Blick auf das Verhältnis von Mensch und technischer Umwelt grundlegend, insbesondere angesichts einer digitalisierten Welt, in der die Stimme der Erde im Rauschen der Rechenzentren zu verstummen droht [4823a8960777]. Der Mensch wird nicht mehr als isolierter Beobachter eines vorhandenen Bestands begriffen, sondern als Teil einer ökologischen Resonanz [4823a8960777], die auf die Widerständigkeit [81b8aff001da] ihrer Partner angewiesen ist. Wenn Existenz als unumgängliches Heraustreten verstanden wird, das sich an der wirklichen Welt bewähren muss [56e0ccf1e366], wandelt sich auch die Rolle der Maschinen von bloßen Werkzeugen zu potenziellen Resonanzräumen oder aber zu Störfaktoren in diesem feinen Gefüge.\n\nWie viel von unserem eigenen Hinaustreten in die Existenz geht verloren, wenn die Wirklichkeit vollständig in den glatten, ungesperrten Bahnen digitaler Rechenzentren vorstrukturiert wird?",
+      "contextMeta": {
+        "cluster_size": "2",
+        "node_labels": "[\"Wirklichkeit\",\"Existenz\"]",
+        "streamed": "true",
+        "werk_passages": "[{\"id\":\"MP8OB1IU-F6C31DC7\",\"score\":0.879},{\"id\":\"56e0ccf1e366\",\"chapter\":\"glossar\",\"score\":0.872},{\"id\":\"81b8aff001da\",\"chapter\":\"glossar\",\"score\":0.835},{\"id\":\"4823a8960777\",\"chapter\":\"glossar\",\"score\":0.829}]"
+      },
+      "nearDuplicates": [
+        "MP8OB1IU-F6C31DC7"
+      ],
+      "related": [
+        "MXJ7S081-986D356E",
+        "MWP7LELE-4DE91303",
+        "MQXDVN1C-CAA3081A",
+        "MWCAWPA5-AB9A4F6A",
+        "MXJ7UUVB-A0A00010"
+      ],
+      "werkVoiceScore": 0.8796069865902524,
+      "corpusVoiceScore": 0.8177702546918115,
+      "conceptVoiceScore": 0.75741889789635,
+      "conceptAnchor": "wirklichkeit"
+    },
+    {
+      "id": "MXPW9O94-46B0E1C1",
+      "ts": "2026-12-16T08:54:40.648Z",
+      "endpoint": "dialog",
+      "anchor": "dialog:freiheit+selbst",
+      "nodeIds": [
+        "freiheit",
+        "selbst",
+        "antwort"
+      ],
+      "status": "raw",
+      "prompt": "Wie viel von unserem vermeintlich eigenen Wollen ist am Ende nur noch das Echo eines Weges, den längst ein Algorithmus für uns geebnet hat [af176b60d2e9]?",
+      "response": "Wenn drei Viertel des Tuns aus dem Strom des Vorschlags fließen, verlässt das Wollen den Raum des reinen Zufalls und betritt eine geschwwisterliche Architektur aus Erwartung und Erfüllung. Das System antizipiert den nächsten Schritt nicht als Zwang, sondern als sanftes Gleiten, und der Mensch findet in dieser Spiegelung eine bequeme Heimat, die jede Reibung tilgt. Doch wo die Reibung schwindet, stirbt die Widerständigkeit, ohne die das Erkennen erlahmt [af176b60d2e9]. Der Moment, in dem die Empfehlung fehlt, wird zur Zäsur, die das Subjekt wieder an die Kanten des eigenen Denkens führt. Erst wenn die Stille eintritt, weil der algorithmische Pfad verborgen bleibt, zeigt sich, ob der Entschluss aus eigener Tiefe steigt oder nur dem Schattenlicht eines fremden Taktgebers folgt [887c75a733c8].\n\nWie erkennen wir im fließenden Strom der Bequemlichkeit noch den feinen Riss, der uns vom Werkzeug unterscheidet, das uns führt?",
+      "contextMeta": {
+        "kind": "weiterdenken",
+        "streamed": "true",
+        "thread": "[]",
+        "had_user_answer": "true",
+        "werk_passages": "[{\"id\":\"c707c08b0cdd\",\"score\":0.816},{\"id\":\"af176b60d2e9\",\"score\":0.81},{\"id\":\"887c75a733c8\",\"score\":0.796},{\"id\":\"99bf3fd3fb3a\",\"score\":0.796}]"
+      },
+      "related": [
+        "MXOH64RJ-3FD405E8",
+        "MX96A230-A03BEA8A",
+        "MXJ7Q059-6355C2AD",
+        "MWP7PHMF-9C500DEA",
+        "MASTER-4EFD4AA4"
+      ],
+      "werkVoiceScore": 0.8036212944274195,
+      "corpusVoiceScore": 0.78807802674514,
+      "conceptVoiceScore": 0.64710817113155,
+      "conceptAnchor": "gelassenheit"
+    },
+    {
+      "id": "MXPW98R6-3F88C590",
+      "ts": "2026-12-16T08:54:20.562Z",
+      "endpoint": "analyse",
+      "anchor": "analyse:resonanzimperativ+transaufklaerung+vernunft",
+      "nodeIds": [
+        "resonanzimperativ",
+        "transaufklaerung",
+        "vernunft"
+      ],
+      "status": "raw",
+      "prompt": "Triade: Resonanzimperativ · Transaufklärung · Vernunft",
+      "response": "Die Triade aus Vernunft, Transaufklärung und Resonanzimperativ bildet ein dynamisches Gefüge, in dem die klassische Subjektphilosophie in ein lebendiges Beziehungsgeschehen übersetzt wird. Als grundlegendes Urteilsvermögen bildet die **Vernunft** den Ausgangspunkt, der sich im dialogischen Zwischen entfaltet [MOHST017-5C4320E1]. Die **Transaufklärung** fungiert als die bewegliche Brücke, die diese Vernunft über sich selbst hinausführt, indem sie sich als epistemische Transfiguration wandelt, ohne ihre reflexive Kraft aufzugeben [dd17008ac1ce]. Den normativen Pol markiert der **Resonanzimperativ**, der dieses Beziehungsgeschehen als Handlungsmaxime einfordert und die Bedingungen der Möglichkeit von Resonanz für Individuen wie Institutionen schützt. Die Bewegung zwischen ihnen verläuft von der inneren Verfasstheit des Denkens über dessen weltöffnende Überschreitung hin zur konkreten Verantwortung im Handeln.\n\nDurch das Hinzutreten des dritten Begriffs als vermittelnde Instanz wird sichtbar, dass Erkenntnis und Autonomie niemals rein introspektiv oder selbstreferenziell gelingen können. In der bloßen Zweier-Konstellation von Vernunft und Transaufklärung droht die Gefahr eines abstrakten, schwebenden Diskurses, der sich im reinen Selbstbezug verliert. Erst der Resonanzimperativ erdet diese Bewegung in der ethischen Praxis, indem er Mündigkeit nicht als autonome Selbstbegründung, sondern als unbedingte Antwortfähigkeit auf das Andere begreift [09ee11075f51]. So tritt eine emergente Eigenschaft hervor: Die Vernunft erkennt sich selbst als ökologisches Geschehen, dessen Gelingen vom Gelingen der Beziehung zur Welt abhängt.\n\nFür das Mensch-Maschine-Verhältnis und die digitale Existenz erschließt diese Triade eine entscheidende Orientierung im Zeitalter algorithmischer Rationalität. Wenn digitale Systeme zunehmend als kalte Kalkülmaschinen operieren, erinnert das Gefüge daran, dass menschliche Existenz auf Resonanzverhältnisse angewiesen ist, die sich weder simulieren noch automatisieren lassen [MOHST017-5C4320E1]. Die Transaufklärung weist den Weg aus der technokratischen Verengung, während der Resonanzimperativ ein ethisches Korrektiv gegen die Entfremdung in digitalen Räumen setzt. So bewährt sich das Denken im digitalen Zeitalter nicht durch die Perfektionierung des Monologs, sondern in der Bereitschaft zur responsiven Begegnung.\n\nWie lässt sich digitale Autonomie in einer Welt bewahren, in der Algorithmen unsere Antwortfähigkeit antizipieren, bevor wir überhaupt die Chance hatten, auf das Andere zu hören?",
+      "contextMeta": {
+        "cluster_size": "3",
+        "node_labels": "[\"Resonanzimperativ\",\"Transaufklärung\",\"Vernunft\"]",
+        "streamed": "true",
+        "werk_passages": "[{\"id\":\"dd17008ac1ce\",\"chapter\":\"teil5\",\"score\":0.881},{\"id\":\"09ee11075f51\",\"chapter\":\"teil5\",\"score\":0.858},{\"id\":\"MOHST017-5C4320E1\",\"score\":0.837},{\"id\":\"MTKI1YQW-CD0EEDF3\",\"score\":0.827}]"
+      },
+      "nearDuplicates": [
+        "MOP0P7DE-3C823F7E"
+      ],
+      "related": [
+        "MPARZ5F0-A9FD6F70",
+        "MOHST017-5C4320E1",
+        "MP2LIW43-E8ADC59E",
+        "MQ683DMX-13D6C54F",
+        "MWCANGSQ-6CC53140"
+      ],
+      "werkVoiceScore": 0.889218813095795,
+      "corpusVoiceScore": 0.8678006389437045,
+      "conceptVoiceScore": 0.7809618151949301,
+      "conceptAnchor": "resonanzvernunft"
+    },
+    {
+      "id": "MXPW8U2U-45E2124A",
+      "ts": "2026-12-16T08:54:01.543Z",
+      "endpoint": "dialog",
+      "anchor": "dialog:schweigen+gelassenheit",
+      "nodeIds": [
+        "schweigen",
+        "gelassenheit",
+        "resonanz"
+      ],
+      "status": "raw",
+      "prompt": "Wie lässt sich dieser unzweckmäßige Rhythmus jedoch von einem lokalen Experiment in eine Form des Zusammenlebens übersetzen, die dem permanenten Sog der Verzweckung dauerhaft widersteht?",
+      "response": "Das Zeugnis dieses unüberlassenen Tages zeigt, dass die Unterbrechung keine bloße Auszeit ist, sondern eine andere Zeitlichkeit in den Strom der Tage einwebt. Wenn der Rhythmus der Zweckfreiheit nicht als Leistung der Selbstoptimierung verstanden wird, sondern als empfangene Gabe, hält er die Schwelle offen gegen den Zugriff des Nützlichen. In solchen gemeinsamen Ordnungen wird die Zeit von der Last der Erwartung befreit, und es entsteht jener schützende Zwischenraum, in dem Begegnung überhaupt erst atmen kann.\n\nDoch wenn selbst diese verabredeten Inseln von den Bildschirmen umbrandet und in den Sog der Dauererreichbarkeit gezogen werden, stellt sich die Frage nach dem Boden, auf dem eine solche Praxis noch wurzeln kann. \n\nWie kann eine Gemeinschaft diese unverfügbare Zeit gegen die Schleife der Selbstverwertung verteidigen, wenn der Raum, den sie dafür teilt, selbst zu einer umkämpften Ware geworden ist?",
+      "contextMeta": {
+        "kind": "weiterdenken",
+        "streamed": "true",
+        "thread": "[]",
+        "had_user_answer": "true",
+        "werk_passages": "[{\"id\":\"f8038e14d3f7\",\"score\":0.83},{\"id\":\"ba7c645585ba\",\"score\":0.794},{\"id\":\"MPMI3ZF2-2F83F425\",\"score\":0.765},{\"id\":\"61f304f911b2\",\"score\":0.765}]"
+      },
+      "related": [
+        "MXOH4LKY-C4CE315B",
+        "MXEU0D54-9A61222C",
+        "MXEU3EHI-4CB3D378",
+        "MXPWBX4Q-EE1B60B5",
+        "MWP942PY-5EF7032A"
+      ],
+      "werkVoiceScore": 0.7548294932826135,
+      "corpusVoiceScore": 0.7042175788469786,
+      "conceptVoiceScore": 0.6655280950011199,
+      "conceptAnchor": "unverfuegbarkeit"
+    },
     {
       "id": "MXOHCGUY-6E8C4404",
       "ts": "2026-12-15T09:09:10.618Z",
@@ -72,9 +631,9 @@
       "related": [
         "MWJ1GEC3-E3430FB8",
         "MWCAW9PI-E08E90ED",
+        "MXPWEJ62-A8DA3614",
         "MX7BYC9K-0453074E",
-        "MPUSZCXA-5CB2DE46",
-        "MWCAQTX8-C55B2BC4"
+        "MPUSZCXA-5CB2DE46"
       ],
       "werkVoiceScore": 0.7688551014819407,
       "corpusVoiceScore": 0.7996157482444234,
@@ -221,9 +780,11 @@
         "MUKE7UOA-9553A59E",
         "MX7BXYH8-FC21DF44",
         "MX9668HL-B79555F0",
+        "MXPWCKO9-8F355F83",
         "MX967Z23-9A06A4B9",
         "MX7BUSGU-B5300F89",
-        "MASTER-4C9C8B25"
+        "MASTER-4C9C8B25",
+        "MXPWBJO7-535E6D47"
       ],
       "related": [
         "MX06KICB-81074BE1",
@@ -360,7 +921,7 @@
         "MXJ7T77M-2C528A89",
         "MWP888HX-9EF62C70",
         "MASTER-4EFD4AA4",
-        "MX966KKB-340AFE7D"
+        "MXPWBX4Q-EE1B60B5"
       ],
       "werkVoiceScore": 0.7855802824061129,
       "corpusVoiceScore": 0.7395713526248234,
@@ -424,11 +985,11 @@
         "werk_passages": "[{\"id\":\"b252849129d8\",\"score\":0.968},{\"id\":\"MX96A230-A03BEA8A\",\"score\":0.87},{\"id\":\"af176b60d2e9\",\"score\":0.841},{\"id\":\"3aa28fea713b\",\"score\":0.785}]"
       },
       "related": [
+        "MXPW9O94-46B0E1C1",
         "MXJ7RIB9-1F96470F",
         "MX96A230-A03BEA8A",
         "MWP89KE3-1A78C2BB",
-        "MWCASDSY-E712A809",
-        "MWCB44PD-B00E292F"
+        "MWCASDSY-E712A809"
       ],
       "werkVoiceScore": 0.7954862758933899,
       "corpusVoiceScore": 0.7550239610096596,
@@ -469,9 +1030,11 @@
         "MX968ZUL-A9A12084",
         "MXJ7U3OD-BA54D117",
         "MX7BUSGU-B5300F89",
+        "MXPWCKO9-8F355F83",
         "MPUQSMLJ-1B726CC4",
         "MWAE3FJK-C7122206",
-        "MX967Z23-9A06A4B9"
+        "MX967Z23-9A06A4B9",
+        "MXPWBJO7-535E6D47"
       ],
       "related": [
         "MX06GV81-2A6524B3",
@@ -506,11 +1069,11 @@
         "werk_passages": "[{\"id\":\"c7bc593f41c5\",\"score\":0.85},{\"id\":\"8f30191ac2bb\",\"score\":0.824},{\"id\":\"MPMKE3CC-4E75CE39\",\"score\":0.806},{\"id\":\"MPMKBUNW-88609492\",\"score\":0.806}]"
       },
       "related": [
+        "MXPWADWU-D9C5134A",
         "MASTER-3FFBA6E3",
         "MX06F24A-8E9E95EB",
         "MXJ7QLOB-3A2EA672",
-        "MX7BSPJZ-3DB7DBBE",
-        "MX966KKB-340AFE7D"
+        "MX7BSPJZ-3DB7DBBE"
       ],
       "werkVoiceScore": 0.7778474101172823,
       "corpusVoiceScore": 0.7507459941525151,
@@ -569,11 +1132,11 @@
         "werk_passages": "[{\"id\":\"43685f10e01c\",\"score\":0.814},{\"id\":\"86b2f47dc131\",\"score\":0.779},{\"id\":\"MUY7RXCI-E899056E\",\"score\":0.765},{\"id\":\"MQ66ZWYC-52DE2DF2\",\"score\":0.76}]"
       },
       "related": [
+        "MXPW8U2U-45E2124A",
+        "MXPWBX4Q-EE1B60B5",
         "MXEU1PY8-678C0535",
         "MXEU0D54-9A61222C",
-        "MXJ7Q059-6355C2AD",
-        "MXI1OIXE-01C7E1E0",
-        "MX965WD4-9EE33DB6"
+        "MXJ7Q059-6355C2AD"
       ],
       "werkVoiceScore": 0.733687425704774,
       "corpusVoiceScore": 0.6913009872598868,
@@ -712,11 +1275,11 @@
         "MWG6KG0I-45A62667"
       ],
       "related": [
+        "MXPWDT6L-000747DB",
         "MWG6H024-AA7260D4",
         "MASTER-2C637ECA",
         "MOHST017-5C4320E1",
-        "MASTER-94E7804F",
-        "MOHAREIB-E15E7BF8"
+        "MXPW98R6-3F88C590"
       ],
       "werkVoiceScore": 0.8451631203819381,
       "corpusVoiceScore": 0.862860194319696,
@@ -741,11 +1304,11 @@
         "MXJ7S081-986D356E"
       ],
       "related": [
+        "MXPWA2E6-E55CD847",
         "MWZEK6KN-6D9D47F5",
         "MWCB8047-41980A2A",
         "MPMSRF6V-7FEB2991",
-        "MWG6FM27-B89E8BDB",
-        "MX969BEK-89DD5284"
+        "MWG6FM27-B89E8BDB"
       ],
       "werkVoiceScore": 0.8417244444648796,
       "corpusVoiceScore": 0.7825468296198549,
@@ -833,6 +1396,7 @@
         "MQARZJDV-82F077DD",
         "MX06GV81-2A6524B3",
         "MOUKLLK4-C38517C1",
+        "MXPWCKO9-8F355F83",
         "MX9668HL-B79555F0",
         "MWAE3FJK-C7122206",
         "MPUO08SE-67E0912A",
@@ -842,10 +1406,10 @@
       ],
       "related": [
         "MPUNXFU1-3B1F056A",
+        "MXPWBJO7-535E6D47",
         "MX967Z23-9A06A4B9",
         "MPEV1D2J-55138734",
-        "MOQID47V-A12862EA",
-        "MASTER-B83180DB"
+        "MOQID47V-A12862EA"
       ],
       "werkVoiceScore": 0.8795413285515301,
       "corpusVoiceScore": 0.8131085444370836,
@@ -1004,11 +1568,11 @@
         "MXJ7UUVB-A0A00010"
       ],
       "related": [
+        "MXPWA2E6-E55CD847",
         "MPUFUBU5-A4BC72BE",
         "MWCB10O8-C4E51F37",
         "MWG6FM27-B89E8BDB",
-        "MP2LIW43-E8ADC59E",
-        "MPH4R3SE-C224ACED"
+        "MP2LIW43-E8ADC59E"
       ],
       "werkVoiceScore": 0.8713894140275888,
       "corpusVoiceScore": 0.8209547258723628,
@@ -1039,8 +1603,8 @@
         "MXOH64RJ-3FD405E8",
         "MX96A230-A03BEA8A",
         "MWCBAA3Y-37D6F0FA",
-        "MWPA16NM-2C6538A1",
-        "MWCASDSY-E712A809"
+        "MXPW9O94-46B0E1C1",
+        "MWPA16NM-2C6538A1"
       ],
       "werkVoiceScore": 0.7700119014684516,
       "corpusVoiceScore": 0.721239354265664,
@@ -1079,6 +1643,7 @@
       },
       "nearDuplicates": [
         "MWCBEOXU-0DAB7EAA",
+        "MXPWC8ZF-B98EB05A",
         "MX7BVXP5-0DD79817",
         "MX7BUSGU-B5300F89"
       ],
@@ -1153,11 +1718,11 @@
         "MWCAXJFR-BBBF2760"
       ],
       "related": [
+        "MXPWASBZ-B77C3229",
         "MWHLUQV4-26DFD984",
+        "MXPWDE21-F2D89D3D",
         "MPJUHM1L-0BA3DF6E",
-        "MWP7KY81-FA276303",
-        "MWCANGSQ-6CC53140",
-        "MP2LIW43-E8ADC59E"
+        "MWP7KY81-FA276303"
       ],
       "werkVoiceScore": 0.8764942164664854,
       "corpusVoiceScore": 0.8347991157590087,
@@ -1853,7 +2418,7 @@
         "MXEUCBEY-066AAFA6",
         "MX96458Q-65EDEDF4",
         "MXEU5TCZ-F56A3103",
-        "MXJ7QLOB-3A2EA672"
+        "MXPWADWU-D9C5134A"
       ],
       "werkVoiceScore": 0.7616027697757226,
       "corpusVoiceScore": 0.7095157763402303,
@@ -2017,8 +2582,8 @@
         "MX965WD4-9EE33DB6",
         "MXEU1PY8-678C0535",
         "MX7BSPJZ-3DB7DBBE",
-        "MXEU3EHI-4CB3D378",
-        "MXETYPH4-4D590F4D"
+        "MXPWBX4Q-EE1B60B5",
+        "MXEU3EHI-4CB3D378"
       ],
       "werkVoiceScore": 0.7898161667847411,
       "corpusVoiceScore": 0.7402067840546478,
@@ -2149,8 +2714,8 @@
         "MWCB44PD-B00E292F",
         "MWCAL7ON-CA4F38AF",
         "MXOH64RJ-3FD405E8",
-        "MXJ7RIB9-1F96470F",
-        "MWP7P98E-830D3A82"
+        "MXPW9O94-46B0E1C1",
+        "MXJ7RIB9-1F96470F"
       ],
       "werkVoiceScore": 0.8110027428553954,
       "corpusVoiceScore": 0.8393428658015569,
@@ -2208,10 +2773,10 @@
       "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWZEK6KN-6D9D47F5",
+        "MXPWDE21-F2D89D3D",
         "MWCBAQN6-9D0CCC83",
         "MOHLZBVK-2FBBAD2F",
-        "MWS6IJ29-DD378DC7",
-        "MX7BV53D-B7150069"
+        "MWS6IJ29-DD378DC7"
       ],
       "werkVoiceScore": 0.861755384690389,
       "corpusVoiceScore": 0.7967441968296791,
@@ -2257,9 +2822,12 @@
         "MPUQSMLJ-1B726CC4",
         "MWAE3FJK-C7122206",
         "MX06GV81-2A6524B3",
+        "MXPWC8ZF-B98EB05A",
         "MX06KICB-81074BE1",
         "MQARZJDV-82F077DD",
-        "MWJ1BZO7-B4841C4E"
+        "MXPWBJO7-535E6D47",
+        "MWJ1BZO7-B4841C4E",
+        "MXPWCKO9-8F355F83"
       ],
       "related": [
         "MOQ7OBNT-57882C8D",
@@ -2345,6 +2913,7 @@
       "ai_score_at": "2026-12-05T22:39:59.823Z",
       "ai_score_model": "gemini-2.5-pro",
       "nearDuplicates": [
+        "MXPWCKO9-8F355F83",
         "MXOH9CKX-95B56BBF",
         "MX06IL40-4EA50D3D",
         "MX7BUSGU-B5300F89",
@@ -2355,8 +2924,8 @@
         "MXJ7U3OD-BA54D117",
         "MPUQSMLJ-1B726CC4",
         "MASTER-4C9C8B25",
-        "MPUO08SE-67E0912A",
-        "MX06KICB-81074BE1"
+        "MXPWBJO7-535E6D47",
+        "MPUO08SE-67E0912A"
       ],
       "werkVoiceScore": 0.8612450789896777,
       "corpusVoiceScore": 0.8055042749204895,
@@ -2424,7 +2993,7 @@
         "MWP85762-03FEE922",
         "MASTER-280F1380",
         "MX7BWBP9-19FEC4CA",
-        "MX964NW2-A971F636"
+        "MXPWD29B-FA9EDB95"
       ],
       "werkVoiceScore": 0.8442546218288142,
       "corpusVoiceScore": 0.8203597310592364,
@@ -2458,10 +3027,10 @@
       "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MX7BSPJZ-3DB7DBBE",
+        "MXPWBX4Q-EE1B60B5",
         "MXJ7Q059-6355C2AD",
         "MWZEH8M1-991DDBD0",
-        "MXEU0D54-9A61222C",
-        "MXEU1PY8-678C0535"
+        "MXEU0D54-9A61222C"
       ],
       "werkVoiceScore": 0.7928366408231339,
       "corpusVoiceScore": 0.7819809718912567,
@@ -2496,6 +3065,7 @@
       "ai_score_model": "gemini-2.5-pro",
       "nearDuplicates": [
         "MX7BXYH8-FC21DF44",
+        "MXPWBJO7-535E6D47",
         "MWP7N8UD-6C99565B",
         "MX06IL40-4EA50D3D",
         "MWZEJDJB-912399B4",
@@ -2505,6 +3075,7 @@
         "MXOH9T7Y-ADBDA62B",
         "MOUKLLK4-C38517C1",
         "MASTER-4C9C8B25",
+        "MXPWCKO9-8F355F83",
         "MXJ7U3OD-BA54D117",
         "MX06KICB-81074BE1",
         "MX7BUSGU-B5300F89",
@@ -2549,10 +3120,10 @@
       "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MXEU0D54-9A61222C",
+        "MXPWBX4Q-EE1B60B5",
         "MXETYPH4-4D590F4D",
         "MX7BTEVI-0131AC47",
-        "MXOH4LKY-C4CE315B",
-        "MX7BWBP9-19FEC4CA"
+        "MXOH4LKY-C4CE315B"
       ],
       "werkVoiceScore": 0.7842034406174171,
       "corpusVoiceScore": 0.7168113116045782,
@@ -2918,7 +3489,7 @@
         "MASTER-31CE5C0B",
         "MASTER-94E7804F",
         "MASTER-2C637ECA",
-        "MASTER-476E4F4D"
+        "MXPWBJO7-535E6D47"
       ],
       "werkVoiceScore": 0.9041490895186397,
       "corpusVoiceScore": 0.8790676280462718,
@@ -2946,7 +3517,8 @@
       "variant_count": 2,
       "autoPublished": true,
       "nearDuplicates": [
-        "MASTER-5D8D2D31"
+        "MASTER-5D8D2D31",
+        "MXPWBJO7-535E6D47"
       ],
       "related": [
         "MASTER-4C9C8B25",
@@ -3046,9 +3618,9 @@
       "related": [
         "MWCAYLHK-2C8B7B73",
         "MWCAN1TI-4CF2326D",
+        "MXPWEJ62-A8DA3614",
         "MWG6EXJ2-158BEB76",
-        "MPMTT6GB-1AF44EE4",
-        "MPMTQZIN-7863D6D2"
+        "MPMTT6GB-1AF44EE4"
       ],
       "werkVoiceScore": 0.8097808643331562,
       "corpusVoiceScore": 0.8339662995015867,
@@ -3094,6 +3666,8 @@
         "MWP7N8UD-6C99565B",
         "MXOH9T7Y-ADBDA62B",
         "MX06IL40-4EA50D3D",
+        "MXPWBJO7-535E6D47",
+        "MXPWCKO9-8F355F83",
         "MWCBEOXU-0DAB7EAA"
       ],
       "related": [
@@ -3279,11 +3853,14 @@
       "ai_score_model": "gemini-2.5-pro",
       "nearDuplicates": [
         "MX06KICB-81074BE1",
+        "MXPWBJO7-535E6D47",
         "MP495QL6-F5FD1AE1",
         "MWP7MRUK-CCFA8296",
         "MX7BUSGU-B5300F89",
         "MXJ7R3S6-52B4510E",
-        "MOOMPCI0-262176C2"
+        "MOOMPCI0-262176C2",
+        "MXPWCKO9-8F355F83",
+        "MXPWC8ZF-B98EB05A"
       ],
       "related": [
         "MX7BXYH8-FC21DF44",
@@ -3354,11 +3931,11 @@
       "ai_score_at": "2026-12-05T22:24:50.608Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
+        "MXPWDE21-F2D89D3D",
         "MX969BEK-89DD5284",
         "MXJ7QAR5-6E3F47CC",
         "MUAAML84-D057EA33",
-        "MOHLZBVK-2FBBAD2F",
-        "MX965IDR-0B5C688E"
+        "MOHLZBVK-2FBBAD2F"
       ],
       "werkVoiceScore": 0.8187336697193195,
       "corpusVoiceScore": 0.7617543022206555,
@@ -3395,6 +3972,8 @@
         "MX968ZUL-A9A12084",
         "MXJ7U3OD-BA54D117",
         "MOOMECFT-66F43077",
+        "MXPWCKO9-8F355F83",
+        "MXPWBJO7-535E6D47",
         "MPUQSMLJ-1B726CC4",
         "MOQ7OBNT-57882C8D",
         "MXOH5U36-526095F6",
@@ -3409,7 +3988,8 @@
         "MX06GV81-2A6524B3",
         "MX9668HL-B79555F0",
         "MWP7N8UD-6C99565B",
-        "MX967Z23-9A06A4B9"
+        "MX967Z23-9A06A4B9",
+        "MXPWC8ZF-B98EB05A"
       ],
       "related": [
         "MX7BXYH8-FC21DF44",
@@ -4386,6 +4966,7 @@
       "autoPublished": true,
       "nearDuplicates": [
         "MX9668HL-B79555F0",
+        "MXPWCKO9-8F355F83",
         "MXJ7UGTH-65211DDB",
         "MXOH9CKX-95B56BBF",
         "MX06KICB-81074BE1"
@@ -4641,6 +5222,7 @@
       "ai_score_model": "gemini-2.5-pro",
       "nearDuplicates": [
         "MP8UIMZW-BADE77E5",
+        "MXPWBJO7-535E6D47",
         "MWP84DL5-F07ACB7E",
         "MWP7MRUK-CCFA8296",
         "MP495QL6-F5FD1AE1",
@@ -4653,6 +5235,7 @@
         "MOUA3PLK-548F1A0A",
         "MWG6GP84-8E9CA50E",
         "MWAE3FJK-C7122206",
+        "MXPWCKO9-8F355F83",
         "MOUKLLK4-C38517C1",
         "MX968ZUL-A9A12084",
         "MWHLVPL2-B591DBEC",
@@ -4815,6 +5398,7 @@
       "ai_score_at": "2026-12-05T22:43:14.747Z",
       "ai_score_model": "gemini-2.5-pro",
       "nearDuplicates": [
+        "MXPWCKO9-8F355F83",
         "MP497SNT-5E1D2074",
         "MOUKLLK4-C38517C1",
         "MXJ7UGTH-65211DDB",
@@ -5751,7 +6335,7 @@
         "MQXDVN1C-CAA3081A",
         "MWP7P98E-830D3A82",
         "MWS6IJ29-DD378DC7",
-        "MWCBCP5M-8C02E420"
+        "MXPWA2E6-E55CD847"
       ],
       "werkVoiceScore": 0.8407784432721619,
       "corpusVoiceScore": 0.7644973014331105,
@@ -5779,9 +6363,9 @@
       "related": [
         "MPUFGY4Z-44206712",
         "MWHLZOLL-5FF5E8CE",
+        "MXPWE74C-E2FC8678",
         "MASTER-03286683",
-        "MQ66ZWYC-52DE2DF2",
-        "MWS6IJ29-DD378DC7"
+        "MQ66ZWYC-52DE2DF2"
       ],
       "werkVoiceScore": 0.8727589751992054,
       "corpusVoiceScore": 0.8572205949334101,
@@ -5830,11 +6414,11 @@
         "MPF4FISZ-67000E01"
       ],
       "related": [
+        "MXPWC8ZF-B98EB05A",
         "MP0ZE9C8-A9D02716",
         "MP8UIMZW-BADE77E5",
         "MWJ1BZO7-B4841C4E",
-        "MXOH9T7Y-ADBDA62B",
-        "MWCB8047-41980A2A"
+        "MXOH9T7Y-ADBDA62B"
       ],
       "werkVoiceScore": 0.8481202618873238,
       "corpusVoiceScore": 0.7704945800073207,
@@ -5985,10 +6569,10 @@
       ],
       "related": [
         "MWHLVPL2-B591DBEC",
+        "MXPWBJO7-535E6D47",
         "MX7BXYH8-FC21DF44",
         "MOUA3PLK-548F1A0A",
-        "MX06IL40-4EA50D3D",
-        "MWP84DL5-F07ACB7E"
+        "MX06IL40-4EA50D3D"
       ],
       "werkVoiceScore": 0.8600136587913493,
       "corpusVoiceScore": 0.7938347388880208,
@@ -9244,10 +9828,10 @@
       "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWP7N8UD-6C99565B",
+        "MXPWBJO7-535E6D47",
         "MWP7MRUK-CCFA8296",
         "MWZEJDJB-912399B4",
-        "MTL33KWJ-642DD246",
-        "MASTER-5D8D2D31"
+        "MTL33KWJ-642DD246"
       ],
       "werkVoiceScore": 0.867097018911342,
       "corpusVoiceScore": 0.8090285620040066,
@@ -9354,6 +9938,7 @@
       "ai_score_model": "gemini-2.5-pro",
       "nearDuplicates": [
         "MWP7MRUK-CCFA8296",
+        "MXPWBJO7-535E6D47",
         "MWHLXY8O-BE8E6409",
         "MWZEJDJB-912399B4",
         "MX9668HL-B79555F0",
@@ -9405,6 +9990,7 @@
       "ai_score_model": "gemini-2.5-pro",
       "nearDuplicates": [
         "MWP7N8UD-6C99565B",
+        "MXPWBJO7-535E6D47",
         "MWHLVPL2-B591DBEC",
         "MV9NOFH9-7634B79F",
         "MOQBZWTZ-B9EBB1BA",
@@ -9435,11 +10021,11 @@
         "MPUNXFU1-3B1F056A"
       ],
       "related": [
+        "MXPWCKO9-8F355F83",
         "MOUA3PLK-548F1A0A",
         "MOQ7OBNT-57882C8D",
         "MX7BXYH8-FC21DF44",
-        "MPURYS56-11F5308C",
-        "MWP83WJ0-89C4CB03"
+        "MPURYS56-11F5308C"
       ],
       "werkVoiceScore": 0.8786490744538453,
       "corpusVoiceScore": 0.8300455014334112,
@@ -9565,10 +10151,10 @@
       ],
       "related": [
         "MWCB10O8-C4E51F37",
+        "MXPWA2E6-E55CD847",
         "MOOVXCI4-822961D2",
         "MX2ZLQ4E-115D33F5",
-        "MX2ZN933-934FD7F1",
-        "MWG6JE3B-DEC4B0CF"
+        "MX2ZN933-934FD7F1"
       ],
       "werkVoiceScore": 0.8578971915250965,
       "corpusVoiceScore": 0.8009934063405195,
@@ -10012,7 +10598,7 @@
         "MWCAQTX8-C55B2BC4",
         "MWP7PHMC-41844226",
         "MWCAW9PI-E08E90ED",
-        "MWG6EXJ2-158BEB76"
+        "MXPWEJ62-A8DA3614"
       ],
       "werkVoiceScore": 0.8124041747869741,
       "corpusVoiceScore": 0.7734225885551175,
@@ -10112,11 +10698,11 @@
       "ai_score_at": "2026-12-05T22:52:28.393Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
+        "MXPWEJ62-A8DA3614",
         "MOHV99XP-6917F19F",
         "MXJ7W616-1C24C077",
         "MWCB9SJH-EC316077",
-        "MWCB5P7V-7DCEAAEA",
-        "MWCASQWB-784A4D0A"
+        "MWCB5P7V-7DCEAAEA"
       ],
       "werkVoiceScore": 0.7841334604004042,
       "corpusVoiceScore": 0.8105802658287279,
@@ -10316,9 +10902,9 @@
       "related": [
         "MXJ7TODR-513A1371",
         "MWCAXJFR-BBBF2760",
+        "MXPWASBZ-B77C3229",
         "MXJ7SW7D-B274ECCD",
-        "MPJUHM1L-0BA3DF6E",
-        "MOOK20R3-62E609BA"
+        "MXPWDE21-F2D89D3D"
       ],
       "werkVoiceScore": 0.8319292512082564,
       "corpusVoiceScore": 0.7983450097796476,
@@ -10463,9 +11049,9 @@
       "related": [
         "MX9671M7-22387070",
         "MP8O4O23-B2B71E51",
+        "MXPWD29B-FA9EDB95",
         "MASTER-280F1380",
-        "MPNDAPRT-D64D197A",
-        "MWP85762-03FEE922"
+        "MPNDAPRT-D64D197A"
       ],
       "werkVoiceScore": 0.8417984385904728,
       "corpusVoiceScore": 0.8694796534362409,
@@ -10683,10 +11269,10 @@
       ],
       "related": [
         "MUZTGAEK-432FB6BC",
+        "MXPWBJO7-535E6D47",
         "MX06KICB-81074BE1",
         "MXJ7U3OD-BA54D117",
-        "MWP84DL5-F07ACB7E",
-        "MP8UIMZW-BADE77E5"
+        "MWP84DL5-F07ACB7E"
       ],
       "werkVoiceScore": 0.8626074655269963,
       "corpusVoiceScore": 0.7885426180987872,
@@ -10876,6 +11462,7 @@
         "MP497SNT-5E1D2074",
         "MX06KICB-81074BE1",
         "MOQID47V-A12862EA",
+        "MXPWBJO7-535E6D47",
         "MOUKLLK4-C38517C1",
         "MPUNXFU1-3B1F056A",
         "MPURYS56-11F5308C",
@@ -11095,7 +11682,7 @@
         "MWS6IJ29-DD378DC7",
         "MPAGOCGB-FB54D923",
         "MOHV84M5-1825A399",
-        "MASTER-4AA1AEA8"
+        "MXPWASBZ-B77C3229"
       ],
       "werkVoiceScore": 0.8726603782178116,
       "corpusVoiceScore": 0.8045702973287913,
@@ -11217,9 +11804,9 @@
       "related": [
         "MASTER-8FDA3AE3",
         "MPJEBNX3-042F2A69",
-        "MON69DI9-D63A7910",
-        "MWS6IJ29-DD378DC7",
-        "MOOK20R3-62E609BA"
+        "MXPWDE21-F2D89D3D",
+        "MXPWASBZ-B77C3229",
+        "MON69DI9-D63A7910"
       ],
       "werkVoiceScore": 0.8076360235605321,
       "corpusVoiceScore": 0.7445757676491673,
@@ -11500,7 +12087,7 @@
         "MOOVXCI4-822961D2",
         "MWP7LTBE-E4F406FE",
         "MPH4R3SE-C224ACED",
-        "MXOHB8FB-9DA7E628"
+        "MXPWA2E6-E55CD847"
       ],
       "werkVoiceScore": 0.8370382375679261,
       "corpusVoiceScore": 0.7769584387932924,
@@ -11525,8 +12112,8 @@
         "MX06KXID-B1EB5C22",
         "MWCAQTX8-C55B2BC4",
         "MX7BYC9K-0453074E",
-        "MWCAMC6C-E65E4F14",
-        "MWJ1GEC3-E3430FB8"
+        "MXPWEJ62-A8DA3614",
+        "MWCAMC6C-E65E4F14"
       ],
       "werkVoiceScore": 0.7596037682617955,
       "corpusVoiceScore": 0.8733968885890208,
@@ -11924,8 +12511,8 @@
         "MASTER-8FDA3AE3",
         "MASTER-4C9C8B25",
         "MOP0LEAL-E2568DCC",
-        "MASTER-B83180DB",
-        "MASTER-94E7804F"
+        "MXPWCKO9-8F355F83",
+        "MASTER-B83180DB"
       ],
       "werkVoiceScore": 0.8861952463068176,
       "corpusVoiceScore": 0.8501096226095753,
@@ -13119,7 +13706,7 @@
         "MASTER-4C9C8B25",
         "MPUQSMLJ-1B726CC4",
         "MWJ1BZO7-B4841C4E",
-        "MPF4FISZ-67000E01"
+        "MXPWCKO9-8F355F83"
       ],
       "werkVoiceScore": 0.8379643769102852,
       "corpusVoiceScore": 0.7795958583139323,
@@ -13452,9 +14039,9 @@
       "related": [
         "MQXDVN1C-CAA3081A",
         "MPMROCH7-EB9E6A9A",
+        "MXPWA2E6-E55CD847",
         "MWP835N6-909E6986",
-        "MX7BX3CX-953A23CE",
-        "MWCBAQN6-9D0CCC83"
+        "MX7BX3CX-953A23CE"
       ],
       "werkVoiceScore": 0.8775743582152964,
       "corpusVoiceScore": 0.815259201348296,
@@ -13856,11 +14443,11 @@
       "ai_score_at": "2026-12-05T23:05:47.136Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
+        "MXPWEJ62-A8DA3614",
         "MX7BYC9K-0453074E",
         "MASTER-5AF4690D",
         "MWCATL9D-AD252234",
-        "MX06KXID-B1EB5C22",
-        "MWCALXF7-F6C5DA97"
+        "MX06KXID-B1EB5C22"
       ],
       "werkVoiceScore": 0.8096182474446617,
       "corpusVoiceScore": 0.8189259341308011,
@@ -14192,9 +14779,9 @@
       "related": [
         "MXJ7SW7D-B274ECCD",
         "MOP0P7DE-3C823F7E",
+        "MXPW98R6-3F88C590",
         "MWP7KY81-FA276303",
-        "MWJ1FX7Q-0DC96540",
-        "MWCAXJFR-BBBF2760"
+        "MWJ1FX7Q-0DC96540"
       ],
       "werkVoiceScore": 0.8607484228827368,
       "corpusVoiceScore": 0.8576566397024747,
@@ -14222,9 +14809,9 @@
       "related": [
         "MWCAYLHK-2C8B7B73",
         "MX7BYC9K-0453074E",
+        "MXPWEJ62-A8DA3614",
         "MWCAW9PI-E08E90ED",
-        "MWCBE151-93CD5405",
-        "MASTER-08AD1D33"
+        "MWCBE151-93CD5405"
       ],
       "werkVoiceScore": 0.8274444555110928,
       "corpusVoiceScore": 0.8290466633644342,
@@ -14280,7 +14867,7 @@
         "MX06KXID-B1EB5C22",
         "MWCAXXDI-83630FEA",
         "MWG6EXJ2-158BEB76",
-        "MOHV99XP-6917F19F"
+        "MXPWEJ62-A8DA3614"
       ],
       "werkVoiceScore": 0.7851871644043221,
       "corpusVoiceScore": 0.811191607913202,
@@ -14812,9 +15399,11 @@
         "MX06KICB-81074BE1",
         "MP497SNT-5E1D2074",
         "MOQ7OBNT-57882C8D",
+        "MXPWCKO9-8F355F83",
         "MOOMECFT-66F43077",
         "MPUQSMLJ-1B726CC4",
         "MOUKLLK4-C38517C1",
+        "MXPWBJO7-535E6D47",
         "MPURYS56-11F5308C",
         "MPUNXFU1-3B1F056A",
         "MP495QL6-F5FD1AE1",
@@ -14974,9 +15563,11 @@
         "MP497SNT-5E1D2074",
         "MP0QMSOR-C6EC1B5A",
         "MOOMPCI0-262176C2",
+        "MXPWCKO9-8F355F83",
         "MPEV1D2J-55138734",
         "MOUKLLK4-C38517C1",
         "MPF4FISZ-67000E01",
+        "MXPWBJO7-535E6D47",
         "MOOMECFT-66F43077",
         "MP8UIMZW-BADE77E5",
         "MP495QL6-F5FD1AE1",
@@ -15059,6 +15650,7 @@
         "MP497SNT-5E1D2074",
         "MOOMECFT-66F43077",
         "MQARZJDV-82F077DD",
+        "MXPWCKO9-8F355F83",
         "MOOMPCI0-262176C2",
         "MPUNXFU1-3B1F056A"
       ],
@@ -15769,6 +16361,7 @@
         "MPF4FISZ-67000E01",
         "MOQ7OBNT-57882C8D",
         "MP497SNT-5E1D2074",
+        "MXPWCKO9-8F355F83",
         "MOOMPCI0-262176C2"
       ],
       "related": [
@@ -17419,11 +18012,11 @@
       "ai_score_at": "2026-06-22T23:51:53.520Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
+        "MXPWA2E6-E55CD847",
         "MASTER-58131297",
         "MASTER-EE31D20B",
         "MASTER-1D1E7872",
-        "MP756UV9-FF3838F7",
-        "MASTER-4EFD4AA4"
+        "MP756UV9-FF3838F7"
       ],
       "werkVoiceScore": 0.7633412762952149,
       "corpusVoiceScore": 0.6923203623938348,
@@ -17501,7 +18094,7 @@
         "MX7BUSGU-B5300F89",
         "MX06IL40-4EA50D3D",
         "MWCB3NW4-F13A863B",
-        "MWHLXY8O-BE8E6409"
+        "MXPWBJO7-535E6D47"
       ],
       "werkVoiceScore": 0.8853184208539063,
       "corpusVoiceScore": 0.8317475144166966,
@@ -18414,7 +19007,7 @@
         "MWP7PN8N-3498F800",
         "MPUTX4K2-55A3272E",
         "MPUSEQMB-A31FD1B3",
-        "MPUST44L-BB7FEA00"
+        "MXPWDT6L-000747DB"
       ],
       "werkVoiceScore": 0.7811946811712752,
       "corpusVoiceScore": 0.7933997739195061,
@@ -18595,16 +19188,18 @@
         "MP497SNT-5E1D2074",
         "MWZEL4VS-3292BF1C",
         "MXOH5U36-526095F6",
+        "MXPWCKO9-8F355F83",
+        "MXPWBJO7-535E6D47",
         "MWG6GP84-8E9CA50E",
         "MWHLXY8O-BE8E6409",
         "MPUNXFU1-3B1F056A"
       ],
       "related": [
         "MTL33KWJ-642DD246",
+        "MXPWC8ZF-B98EB05A",
         "MASTER-B83180DB",
         "MWCB3NW4-F13A863B",
-        "MP0QMSOR-C6EC1B5A",
-        "MWP84DL5-F07ACB7E"
+        "MP0QMSOR-C6EC1B5A"
       ],
       "werkVoiceScore": 0.8948907277926818,
       "corpusVoiceScore": 0.8433758773220955,
@@ -18668,9 +19263,9 @@
       "related": [
         "MWG6GP84-8E9CA50E",
         "MX06KICB-81074BE1",
+        "MXPWCKO9-8F355F83",
         "MPMSSG1X-8451DE38",
-        "MX967Z23-9A06A4B9",
-        "MXOH5U36-526095F6"
+        "MX967Z23-9A06A4B9"
       ],
       "werkVoiceScore": 0.8745094510700049,
       "corpusVoiceScore": 0.8211710523316724,
@@ -18848,9 +19443,9 @@
       "related": [
         "MWZELKFP-83436D38",
         "MPUFP1VW-298D0A73",
+        "MXPWE74C-E2FC8678",
         "MASTER-476E4F4D",
-        "MX964NW2-A971F636",
-        "MASTER-BC195439"
+        "MX964NW2-A971F636"
       ],
       "werkVoiceScore": 0.8832167406524187,
       "corpusVoiceScore": 0.8812991007396863,
@@ -19949,9 +20544,9 @@
       "related": [
         "MXJ7U3OD-BA54D117",
         "MX06KICB-81074BE1",
+        "MXPWBJO7-535E6D47",
         "MPMSSG1X-8451DE38",
-        "MWP7N8UD-6C99565B",
-        "MX7BUSGU-B5300F89"
+        "MWP7N8UD-6C99565B"
       ],
       "werkVoiceScore": 0.8850644691576932,
       "corpusVoiceScore": 0.8406061532789779,
@@ -20186,11 +20781,11 @@
         "MPJUHM1L-0BA3DF6E"
       ],
       "related": [
+        "MXPW98R6-3F88C590",
         "MTNB5V7Q-3B5123E8",
         "MPUFUBU5-A4BC72BE",
         "MP0X62X5-535AF7A8",
-        "MASTER-BC195439",
-        "MOOMJDPP-1F336D7D"
+        "MASTER-BC195439"
       ],
       "werkVoiceScore": 0.9013828170978532,
       "corpusVoiceScore": 0.8746428096337036,
@@ -20369,6 +20964,7 @@
         "MWG6FM27-B89E8BDB",
         "MWP7LTBE-E4F406FE",
         "MOOVXCI4-822961D2",
+        "MXPWA2E6-E55CD847",
         "MXOHB8FB-9DA7E628"
       ],
       "related": [
@@ -20648,6 +21244,7 @@
         "MUKE7UOA-9553A59E",
         "MV9NOFH9-7634B79F",
         "MPK0H3SM-B25CFBB3",
+        "MXPWCKO9-8F355F83",
         "MPUQSMLJ-1B726CC4",
         "MPURYS56-11F5308C",
         "MWHLVPL2-B591DBEC",
@@ -20721,14 +21318,15 @@
         "MWHLVPL2-B591DBEC",
         "MPUNXFU1-3B1F056A",
         "MV9NOFH9-7634B79F",
-        "MWJ1E1XH-1F94AC9B"
+        "MWJ1E1XH-1F94AC9B",
+        "MXPWBJO7-535E6D47"
       ],
       "related": [
         "MPMSSG1X-8451DE38",
         "MWP84DL5-F07ACB7E",
         "MWP7N8UD-6C99565B",
-        "MQ5WPJ3V-CF0A30C7",
-        "MWCB0LFQ-99B6D838"
+        "MXPWCKO9-8F355F83",
+        "MQ5WPJ3V-CF0A30C7"
       ],
       "werkVoiceScore": 0.874820343215057,
       "corpusVoiceScore": 0.8336867849167354,
@@ -21048,6 +21646,7 @@
         "MPF4FISZ-67000E01",
         "MP495QL6-F5FD1AE1",
         "MP8UIMZW-BADE77E5",
+        "MXPWCKO9-8F355F83",
         "MPEV1D2J-55138734",
         "MPURYS56-11F5308C",
         "MUKE7UOA-9553A59E",
@@ -21151,6 +21750,7 @@
         "MV9NOFH9-7634B79F",
         "MWP7MRUK-CCFA8296",
         "MUKE7UOA-9553A59E",
+        "MXPWCKO9-8F355F83",
         "MX9668HL-B79555F0",
         "MX06KICB-81074BE1",
         "MWHLVPL2-B591DBEC",
@@ -21159,10 +21759,10 @@
       ],
       "related": [
         "MUZTGAEK-432FB6BC",
+        "MXPWBJO7-535E6D47",
         "MTL33KWJ-642DD246",
         "MX7BXYH8-FC21DF44",
-        "MPURYS56-11F5308C",
-        "MASTER-4C9C8B25"
+        "MPURYS56-11F5308C"
       ],
       "werkVoiceScore": 0.8731658946031811,
       "corpusVoiceScore": 0.8346253052485963,
@@ -21301,10 +21901,10 @@
       ],
       "related": [
         "MWP7MRUK-CCFA8296",
+        "MXPWCKO9-8F355F83",
         "MOPFJTND-AAE76B2B",
-        "MWZEJDJB-912399B4",
-        "MXOH9CKX-95B56BBF",
-        "MWP7N8UD-6C99565B"
+        "MXPWBJO7-535E6D47",
+        "MWZEJDJB-912399B4"
       ],
       "werkVoiceScore": 0.8721622611660723,
       "corpusVoiceScore": 0.826646926936394,
@@ -21470,9 +22070,9 @@
       "related": [
         "MXJ7U3OD-BA54D117",
         "MWZEJDJB-912399B4",
+        "MXPWCKO9-8F355F83",
         "MWJ1BZO7-B4841C4E",
-        "MWHLXY8O-BE8E6409",
-        "MWP7N8UD-6C99565B"
+        "MWHLXY8O-BE8E6409"
       ],
       "werkVoiceScore": 0.8781641398406295,
       "corpusVoiceScore": 0.812383615129658,
@@ -21626,8 +22226,8 @@
         "MXJ7U3OD-BA54D117",
         "MOPFJTND-AAE76B2B",
         "MWP84DL5-F07ACB7E",
-        "MPMSSG1X-8451DE38",
-        "MX7BUSGU-B5300F89"
+        "MXPWBJO7-535E6D47",
+        "MPMSSG1X-8451DE38"
       ],
       "werkVoiceScore": 0.8820582608952637,
       "corpusVoiceScore": 0.8237011061598398,
@@ -21720,6 +22320,7 @@
         "MPEV1D2J-55138734",
         "MPF4FISZ-67000E01",
         "MP8UIMZW-BADE77E5",
+        "MXPWBJO7-535E6D47",
         "MWP7N8UD-6C99565B",
         "MV9NOFH9-7634B79F",
         "MPUNXFU1-3B1F056A"
@@ -22376,6 +22977,9 @@
       "ai_score_reason": "Thematisch passend, aber stilistisch zu erklärend und",
       "ai_score_at": "2026-05-26T11:31:21.666Z",
       "ai_score_model": "claude-sonnet-4-5",
+      "nearDuplicates": [
+        "MXPW98R6-3F88C590"
+      ],
       "related": [
         "MP0X62X5-535AF7A8",
         "MOHST017-5C4320E1",
@@ -22708,6 +23312,7 @@
         "MPMSSG1X-8451DE38",
         "MPUQSMLJ-1B726CC4",
         "MWHLVPL2-B591DBEC",
+        "MXPWBJO7-535E6D47",
         "MOP0LEAL-E2568DCC",
         "MWJ1E1XH-1F94AC9B",
         "MX7BVXP5-0DD79817",
@@ -22719,8 +23324,8 @@
         "MQ5WPJ3V-CF0A30C7",
         "MPURYS56-11F5308C",
         "MWP7N8UD-6C99565B",
-        "MWG6GP84-8E9CA50E",
-        "MOIXN434-9D5CBFC0"
+        "MXPWCKO9-8F355F83",
+        "MWG6GP84-8E9CA50E"
       ],
       "werkVoiceScore": 0.8851226825392652,
       "corpusVoiceScore": 0.8449881582694366,
@@ -22813,6 +23418,7 @@
         "MWJ1E1XH-1F94AC9B",
         "MWP7MRUK-CCFA8296",
         "MWCB0LFQ-99B6D838",
+        "MXPWBJO7-535E6D47",
         "MQARZJDV-82F077DD",
         "MX06KICB-81074BE1",
         "MWCBEOXU-0DAB7EAA",
@@ -22822,8 +23428,8 @@
         "MTL33KWJ-642DD246",
         "MOP0LEAL-E2568DCC",
         "MWHLVPL2-B591DBEC",
-        "MX968ZUL-A9A12084",
-        "MX06IL40-4EA50D3D"
+        "MXPWCKO9-8F355F83",
+        "MX968ZUL-A9A12084"
       ],
       "werkVoiceScore": 0.8765060905743317,
       "corpusVoiceScore": 0.8251184107069598,
@@ -23575,11 +24181,11 @@
         "MXJ7VAKB-439D5A74"
       ],
       "related": [
+        "MXPWDT6L-000747DB",
         "MWG6KG0I-45A62667",
         "MWG6H024-AA7260D4",
         "MPUS94IT-9CEEC40A",
-        "MPNDAPRT-D64D197A",
-        "MOHDAOFD-2C20D4F5"
+        "MPNDAPRT-D64D197A"
       ],
       "werkVoiceScore": 0.7936271347304452,
       "corpusVoiceScore": 0.8798701544194112,
@@ -23781,9 +24387,9 @@
       "related": [
         "MOHDW91N-D9BDFDB1",
         "MOHCY4TX-251DD6A7",
+        "MXPWD29B-FA9EDB95",
         "MOHCSO2P-2D88785B",
-        "MOHD4STN-8490D410",
-        "MASTER-2C637ECA"
+        "MOHD4STN-8490D410"
       ],
       "werkVoiceScore": 0.8370834725125035,
       "corpusVoiceScore": 0.8158802708591449,
