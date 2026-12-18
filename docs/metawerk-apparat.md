@@ -1,7 +1,8 @@
 # Begründungsgang: der Apparat des Metawerks
 
-Stand: 18.12.2026 · M0 und M1 · Bereich: `content/metawerk/apparat/`,
-`prompts/metawerk/apparatprinzipien.md`, `scripts/metawerk/apparat/`
+Stand: 18.12.2026 · M0, M1 und M2 · Bereich: `content/metawerk/apparat/`,
+`prompts/metawerk/apparatprinzipien.md`, `prompts/metawerk/apparat/`,
+`scripts/metawerk/apparat/`
 
 Der Begründungsgang ist die Spalte neben der Metawerk-Prosa. Die Prosa
 bewegt sich in den fünf Spannungen und bleibt vorläufig. Der Apparat legt
@@ -11,7 +12,9 @@ dieser Phase nichts. Ein Befund, der besteht, ist **gültig relativ zu
 Prämissen**, nie bewiesen wahr.
 
 M0 ist diese Spezifikation. M1 ist das Datenmodell, der Validator und der
-Pilot zu Spannung 2. Beides läuft ohne Modell und ohne API.
+Pilot zu Spannung 2. Beides läuft ohne Modell und ohne API. M2 schlägt aus
+demselben Pilot Thesen, Definitionen und Ausgangssätze vor. Der Aufruf ist
+ein eigener Lauf mit Deckel. Was er schreibt, bleibt `raw`.
 
 ## Zwei Schichten
 
@@ -55,6 +58,7 @@ Der Satz, über den der Gang spricht.
 | Feld | Werte |
 |---|---|
 | `art` | `grundsatz` · `these` · `folgerung` · `abgrenzung` |
+| `vorschlag` | nur `ausgangssatz`, und nur dann: Kennzeichnung eines maschinellen Vorschlags. `art` bleibt `these`. |
 | `satz` | der Satz, im Abschnitt `## Satz` |
 | `zitat` | wörtlicher Ausschnitt, im Abschnitt `## Zitat`; bei `werk-zitat` identisch mit dem Satz |
 | `werk_anker` | `werk:<chunkId>` |
@@ -133,7 +137,7 @@ Ein Lauf einer Prüfung, nicht ein Urteil über die Sache.
 
 | Feld | Werte |
 |---|---|
-| `pruefart` | `zitat-treue` · `zirkelschluss` · `zirkeldefinition` · `schema` · `literatur-kennung` · `referenz` |
+| `pruefart` | `zitat-treue` · `zirkelschluss` · `zirkeldefinition` · `schema` · `literatur-kennung` · `referenz` · `extraktion` |
 | `ergebnis` | `gueltig-relativ` · `nicht-gueltig` · `offen` |
 | `werkzeug`, `werkzeug_version` | was gelaufen ist |
 | `eingabe_hash` | 16 Hex, der Hash der geprüften Eingabe |
@@ -199,7 +203,9 @@ läuft bei einem Pull Request beides mit `--base HEAD^1`.
 | `pfad` | Fehler | Dateiname ist die ID und, wo versioniert, `vN` |
 | `hash` | Fehler | `content_hash` passt zum Text |
 | `audit` / `status-gate` | Fehler | Trail, erlaubte Übergänge, menschlicher Actor |
-| `herkunft` | Fehler | Herkunft passt zum Typ; Grundsatz nur `human-redaktion`; Werkzitat ohne Modell |
+| `herkunft` | Fehler | Herkunft passt zum Typ; Grundsatz nur `human-redaktion`; Werkzitat ohne Modell. Ein Extraktionsprotokoll (`pruefart: extraktion`) nennt das Modell; die übrigen Befunde tragen `keines`. |
+| `grundsatz` | Fehler | `art: grundsatz` nur mit Status `raw`. Den Grundsatz setzt Markus; die Prüfung, die ihn weiterreicht, ist M4. |
+| `vorschlag` | Fehler | `vorschlag: ausgangssatz` nur bei `art: these`, `status: raw`, `herkunft: meta-rekonstruktion`. |
 | `nie-vollendet` | Fehler | `vorlaeufig: true` |
 | `zitat-treue` | Fehler | Jedes Werkzitat ist nach gefaltetem Whitespace ein Teilstring des Chunks in `werk-chunks.json`. Bei `werk-zitat` ist der Satz dieses Zitat. |
 | `anker-fingerprint` | Fehler, oder Warnung wenn die ID fehlt und der Text eindeutig woanders steht | Fingerabdruck passt zum Chunk |
@@ -272,17 +278,141 @@ pnpm metawerk apparat validate                 # nur der Apparat
 pnpm metawerk apparat validate --base origin/main
 pnpm metawerk validate                         # Prosa und Apparat
 pnpm metawerk validate --base HEAD^1           # wie CI bei einem Pull Request
+pnpm metawerk apparat thesen --dry-run         # S1, Prompt und Kontext, kein Modell
+pnpm metawerk apparat begriffe --dry-run       # S2, dasselbe
+pnpm metawerk apparat thesen                   # S1, schreibt raw (braucht einen Schlüssel)
+pnpm metawerk apparat begriffe                 # S2, schreibt raw (braucht einen Schlüssel)
 ```
 
 Fehler: Exit 1. Warnungen bleiben im Log und halten den Lauf nicht auf.
+`--dry-run` braucht keinen Schlüssel. Ein echter Lauf ohne
+`GEMINI_API_KEY` und ohne `ANTHROPIC_API_KEY` bricht ab, bevor er etwas
+schreibt.
+
+## M2: Thesen, Begriffe, Ausgangssätze
+
+S1 und S2 für den Pilot, Spannung 2, Teil V, 1.3. Der Abschnitt ist nicht
+eine eingefrorene Liste von Chunk-IDs. `chunksFuerAbschnitt` sucht den
+ersten Satz („Der Begriff der Resonanz, der das vorliegende Konzept
+trägt“) und den letzten („Rosa bleibt damit ein entscheidender
+Ausgangspunkt …“) in `part: teil5`. Die fünf handgesetzten Pilot-Chunks
+liegen dazwischen. `--chunks id,id` setzt die Liste selbst.
+`--abschnitt` kennt bisher `teil-v-1.3`. `--spannung` überschreibt die
+Spannung des Abschnitts; ohne das Flag bleibt
+`epistemologische-wendung-rosa`.
+
+### Ablauf
+
+```mermaid
+flowchart TD
+  A["Werkabschnitt + Begriffsnetz<br/>conceptGraph.ts und concept-nodes.json"] --> P["Prompt<br/>prompts/metawerk/apparat/"]
+  P --> D{"--dry-run?"}
+  D -- ja --> T["Bericht nach tmp/metawerk<br/>kein Aufruf, keine Datei"]
+  D -- nein --> B{"Deckel"}
+  B -- voll --> X["Abbruch, Protokoll, Exit 1"]
+  B -- offen --> M["Gemini 2.5 Pro<br/>Claude, wenn Gemini keinen Schlüssel hat"]
+  M --> F["JSON prüfen<br/>Zitat wörtlich? Dublette? Kreis?"]
+  F -- "ganze Antwort ungültig, ein Versuch übrig" --> M
+  F -- "Kandidat fällt" --> R["verworfen, mit Grund"]
+  F -- "Kandidat bleibt" --> S["Datei, status raw<br/>vorlaeufig true<br/>herkunft meta-rekonstruktion"]
+  R --> L["PRF-…json"]
+  S --> L
+```
+
+S1 (`apparat thesen`) liest die Chunks und schlägt Thesen vor. Jede trägt
+ein wörtliches Zitat, die Chunk-ID und den Fingerabdruck, den der
+Validator schon für Werkstellen kennt (`fingerprintFor`). Ein Zitat, das
+nach gefaltetem Whitespace kein Teilstring des genannten Chunks ist, wird
+verworfen. Dieselbe Prüfung wie `zitat-treue`, vor dem Schreiben. Ein
+Satz oder ein Zitat, das eine bestehende These schon hat, wird nicht
+noch einmal angelegt. `art: grundsatz` aus dem Modell wird verworfen.
+
+S2 (`apparat begriffe`) schlägt Definitionen vor. Die Beschreibungen
+kommen aus `conceptGraph.ts` (Knoten und Prinzip-Gruppen) und aus
+`concept-nodes.json`. `verwendete_termini` wird zu `DEF-…@v1`, aber nur
+wo die Definition in diesem Lauf bleibt oder schon im Bestand steht.
+Was einen Kreis schließen würde, fällt (`zirkeldefinition`), danach zeigt
+kein Terminus ins Leere. Dieselben Definitionen prüft
+`pnpm metawerk apparat validate`.
+
+Ausgangssätze sind der zweite Teil von S2. Sie sind Vorschläge. Die Datei
+trägt `art: these` und `vorschlag: ausgangssatz`, dazu das wörtliche
+Werkzitat. `art: grundsatz` schreibt dieser Lauf nicht. Ein Grundsatz mit
+einem anderen Status als `raw` ist ein Fehler (`grundsatz`), bis M4 die
+Prüfung dafür hat.
+
+Jede geschriebene Datei: `status: raw`, `vorlaeufig: true`,
+`herkunft: meta-rekonstruktion`, `model` ist das Modell, das geantwortet
+hat. Der Actor im Audit ist `metawerk-pipeline`. Nicht `werk-zitat`:
+das verlangt `model: keines` und einen Satz, der das Zitat selbst ist.
+Hier hat ein Modell gesprochen. Das Zitat bleibt wörtlich, der Satz darf
+es fassen.
+
+### Prompts
+
+`prompts/metawerk/apparat/thesen-extraktion.md` und
+`begriffe-extraktion.md`, je mit `version` im Frontmatter. Sie binden
+`apparatprinzipien.md` ein. Die Zahlen „höchstens N“ im Ausgabeformat
+sind `EXTRAKTION_GRENZEN` in `scripts/metawerk/apparat/extraktion.ts`:
+8 Thesen, 6 Definitionen, 4 Ausgangssätze. Was darüber liegt, fällt als
+`deckel-anzahl`.
+
+### Deckel und Protokoll
+
+Pro Lauf, nicht pro Tag. Default 2 Aufrufe und 8000 Tokens.
+`--max-calls` und `--max-tokens` setzen ihn für diesen Lauf,
+`APPARAT_MAX_CALLS` und `APPARAT_MAX_TOKENS` für die Umgebung. Die Flagge
+geht vor. `0` Aufrufe heißt: kein Modell.
+
+`server/lib/aiBudget.ts` ist das Tageskontingent der Leser-KI. Es kennt
+den Apparat nicht und ist ohne Env unbegrenzt. Der Lauf hat deshalb
+einen eigenen Deckel. Gezählt wird `estimateTokens` von dort (Länge durch
+4). Die Wrapper in `scripts/metawerk/lib/llm.ts` geben keine getrennten
+Provider-Zahlen zurück. Das Protokoll sagt `tokens_quelle: schaetzung`.
+
+Liegt schon die Eingabe über dem Deckel, gibt es keinen Aufruf, ein
+Protokoll und Exit 1. Ein ungültiges JSON darf einmal wiederholt werden,
+wenn der Deckel das noch hergibt. Danach wird die Antwort verworfen.
+
+Jeder echte Lauf schreibt `befunde/PRF-<dienst>-<zeit>-<hash>.json`,
+`pruefart: extraktion`, `ergebnis: offen`, `reproduzierbar: false`.
+Darin: Modell, Tokens Eingabe und Ausgabe, `eingabe_hash` (16 Hex über
+Dienst, Prompt-Fassung, Abschnitt, Spannung, Chunk-Texte), die
+angenommenen Referenzen und die verworfenen Kandidaten mit Grund
+(`schema`, `zitat-treue`, `dublette`, `chunk-unbekannt`,
+`grundsatz-von-maschine`, `begriff-unbekannt`, `begriff-schon-definiert`,
+`zirkeldefinition`, `deckel-anzahl`, `modell`). Der Hash des Befunds
+deckt die Prüffelder. Das Protokoll hängt daran und ist über die
+Unveränderlichkeit mit eingefroren. Ein anderes Ergebnis ist eine neue
+ID.
+
+`--dry-run` schreibt den Bericht nach `tmp/metawerk/` (git-ignoriert):
+Abschnitt, Chunks, Budget, geschätzte Eingabe, System- und User-Prompt.
+Keine Datei unter `content/metawerk/`, kein Aufruf.
+
+### Workflow
+
+`.github/workflows/metawerk.yml`, `workflow_dispatch`, Dienst
+`apparat-thesen` oder `apparat-begriffe`. Eingaben: `abschnitt`
+(Default `teil-v-1.3`), `max_calls`, `max_tokens`. Der Lauf öffnet einen
+Draft-PR mit den `raw`-Dateien und dem Protokoll, von `origin/main`
+geschnitten, nur `content/metawerk`. Er merged nicht. Ohne
+`GEMINI_API_KEY` (und ohne `GEMINI_API_KEYS`, `GEMINI_API_KEY_FALLBACK`,
+`ANTHROPIC_API_KEY`) bricht er mit `::error::` ab. Neue Secrets legt er
+nicht an. Modell ist Gemini 2.5 Pro (`METAWERK_MODEL`), Claude, wenn
+kein Gemini-Schlüssel da ist und `ANTHROPIC_API_KEY` gesetzt ist.
+
+Der erste echte Lauf: Actions → Metawerk → Run workflow → Dienst
+`apparat-thesen`, Abschnitt `teil-v-1.3`. Danach, getrennt,
+`apparat-begriffe`. Der Draft-PR ist die Prüfung. Lokal dasselbe mit
+`pnpm metawerk apparat thesen`, ohne Push.
 
 ## Spätere Phasen
 
-Nicht gebaut. Hier, damit M1 nicht stillschweigend in sie hineinwächst.
+Nicht gebaut. Hier, damit M2 nicht stillschweigend in sie hineinwächst.
 
 | Phase | Was sie tut | Was sie nicht tut |
 |---|---|---|
-| M2 | Vorschläge: aus einer Werkstelle eine These mit wörtlichem Zitat, `herkunft: werk-zitat`, `status: raw`. Die Zitattreue wird vor dem Schreiben geprüft; schlägt sie fehl, entsteht keine Datei. | Keinen Grundsatz. Keine bestätigte Lesart. |
 | M3 | Z3 für ausgewählte Kernargumente, nur wo `lesart_bestaetigt_von` gesetzt ist. Ergebnis höchstens `gueltig-relativ`. | Kein Lean. Kein Z3 für den ganzen Bestand. |
 | M4 | `pnpm metawerk apparat review`: Statuswechsel und die menschliche Bestätigung von Lesart, Stelle und Grundsatz. | Keine automatische Freigabe. |
 | M5 | Veröffentlichung. Nur `aufgenommen` verlässt das Repo. | `raw` und `geprueft` bleiben privat. |
@@ -294,3 +424,10 @@ Kein Modellaufruf, kein Embedding, kein DOI-Lookup, kein Schreibbefehl außer
 den Dateien, die der Pilot ist. Keine Änderung an `formprinzipien.md`. Kein
 Merge in `main` durch diese Phase. Der Pilot ist handgesetzt
 (`audit_trail.actor: apparat-pilot` beim Anlegen) und wartet auf Prüfung.
+
+## Was M2 nicht tut
+
+Keinen Grundsatz, keine bestätigte Lesart, kein Z3, kein Merge. Tests und
+CI rufen kein Modell. Der echte Extraktionslauf ist der Workflow, und der
+öffnet einen Entwurf. `formprinzipien.md` und der handgesetzte Pilot
+bleiben, wie sie sind.

@@ -62,6 +62,7 @@ import {
   type QuelleRecord,
   type TheseRecord,
 } from "./schema.js";
+import { ladeBegriffe } from "./begriffe.js";
 import {
   apparatVerzeichnis,
   loadApparat,
@@ -84,7 +85,7 @@ export function apparatKontextAusRepo(root = ROOT): ApparatKontext {
   const recs = loadRecords();
   return {
     werkTexte: new Map(k.werk.map(c => [c.id, c.text])),
-    begriffe: new Set(k.begriffe.map(b => b.id)),
+    begriffe: new Set(ladeBegriffe(root).map(b => b.id)),
     korpus: new Set(k.korpus.map(e => e.id)),
     erkenntnisse: new Set(k.erkenntnisse.map(e => e.id)),
     spannungen: new Set(spec.spannungen.spannungen.map(s => s.id)),
@@ -157,8 +158,19 @@ function gemeinsam(
     );
   if (r.herkunft === "modell-einwand" && r.model === "keines")
     prob(out, id, "herkunft", "modell-einwand nennt das Modell");
-  if (kind === "befund" && r.model !== "keines")
-    prob(out, id, "herkunft", "Prüfbefunde in M1 kommen ohne Modell zustande");
+  if (
+    kind === "befund" &&
+    r.kind === "befund" &&
+    r.pruefart !== "extraktion" &&
+    r.model !== "keines"
+  ) {
+    prob(
+      out,
+      id,
+      "herkunft",
+      "Prüfbefunde außer dem Extraktionsprotokoll kommen ohne Modell zustande"
+    );
+  }
   if (!r.ts || !/^\d{4}-\d{2}-\d{2}T/.test(r.ts))
     prob(out, id, "schema", "ts fehlt oder ist kein ISO-Zeitstempel");
   if (
@@ -497,6 +509,44 @@ function pruefeThese(
       "herkunft",
       "einen Grundsatz setzt ein Mensch (herkunft human-redaktion); Maschinen liefern nur Vorschläge mit Werkzitat"
     );
+  }
+  if (r.art === "grundsatz" && r.status !== "raw") {
+    prob(
+      out,
+      id,
+      "grundsatz",
+      "einen Grundsatz setzt Markus; bis zur Prüfung (M4) bleibt er raw. Die Extraktion schreibt keinen Grundsatz, sondern einen Vorschlag"
+    );
+  }
+  if ("vorschlag" in d.fm && d.fm.vorschlag != null) {
+    if (d.fm.vorschlag !== "ausgangssatz") {
+      prob(out, id, "vorschlag", `vorschlag „${String(d.fm.vorschlag)}“ ist keiner (ausgangssatz)`);
+    } else {
+      if (r.art === "grundsatz") {
+        prob(
+          out,
+          id,
+          "vorschlag",
+          "ein Ausgangssatz-Vorschlag ist kein gesetzter Grundsatz (art these)"
+        );
+      }
+      if (r.status !== "raw") {
+        prob(
+          out,
+          id,
+          "vorschlag",
+          "ein Vorschlag bleibt raw, bis ein Mensch ihn zum Grundsatz macht"
+        );
+      }
+      if (r.herkunft !== "meta-rekonstruktion") {
+        prob(
+          out,
+          id,
+          "vorschlag",
+          "ein Vorschlag der Maschine trägt herkunft meta-rekonstruktion"
+        );
+      }
+    }
   }
   if (!r.satz.trim()) prob(out, id, "schema", "Satz leer");
   const spann = stringListe(d.fm, "spannungen", id, out, true);
@@ -851,7 +901,71 @@ function pruefeBefund(
     prob(out, id, "schema", "eingabe_hash muss 16 Hex-Zeichen sein");
   if (!ZIEL_RE.test(r.ziel))
     prob(out, id, "schema", `ziel „${r.ziel}“ ist keine Apparat-Referenz`);
+  if (r.pruefart === "extraktion") pruefeExtraktionsProtokoll(out, id, d.fm, r.model);
+  else if ("protokoll" in d.fm && d.fm.protokoll != null) {
+    prob(out, id, "schema", "protokoll gilt nur für pruefart extraktion");
+  }
   hashPasst(out, id, r.content_hash, hashBefund(r));
+}
+
+function pruefeExtraktionsProtokoll(
+  out: Problem[],
+  id: string,
+  fm: Record<string, unknown>,
+  model: string
+): void {
+  const p = fm.protokoll;
+  if (p == null || typeof p !== "object" || Array.isArray(p)) {
+    prob(out, id, "schema", "eine Extraktion braucht ein protokoll");
+    return;
+  }
+  const o = p as Record<string, unknown>;
+  if (o.dienst !== "thesen" && o.dienst !== "begriffe") {
+    prob(out, id, "schema", "protokoll.dienst ist thesen oder begriffe");
+  }
+  if (o.modell !== model) {
+    prob(out, id, "schema", "protokoll.modell muss dem Feld model entsprechen");
+  }
+  if (o.tokens_quelle !== "schaetzung") {
+    prob(out, id, "schema", "protokoll.tokens_quelle ist schaetzung");
+  }
+  for (const k of [
+    "tokens_eingabe",
+    "tokens_ausgabe",
+    "aufrufe",
+    "prompt_version",
+    "budget_max_aufrufe",
+    "budget_max_tokens",
+  ]) {
+    const n = o[k];
+    if (!Number.isInteger(n) || (n as number) < 0) {
+      prob(out, id, "schema", `protokoll.${k} muss eine ganze Zahl ≥ 0 sein`);
+    }
+  }
+  if (typeof o.budget_erreicht !== "boolean") {
+    prob(out, id, "schema", "protokoll.budget_erreicht muss wahr oder falsch sein");
+  }
+  if (!Array.isArray(o.angenommen) || o.angenommen.some(x => typeof x !== "string")) {
+    prob(out, id, "schema", "protokoll.angenommen muss eine Liste von Referenzen sein");
+  } else {
+    for (const a of o.angenommen) {
+      if (!ZIEL_RE.test(a)) prob(out, id, "schema", `angenommen „${a}“ ist keine Apparat-Referenz`);
+    }
+  }
+  if (!Array.isArray(o.verworfen)) {
+    prob(out, id, "schema", "protokoll.verworfen muss eine Liste sein");
+    return;
+  }
+  for (const eintrag of o.verworfen) {
+    if (!eintrag || typeof eintrag !== "object" || Array.isArray(eintrag)) {
+      prob(out, id, "schema", "verworfener Kandidat ist kein Objekt");
+      continue;
+    }
+    const e = eintrag as Record<string, unknown>;
+    if (typeof e.grund !== "string" || !e.grund || typeof e.hinweis !== "string") {
+      prob(out, id, "schema", "verworfener Kandidat braucht grund und hinweis");
+    }
+  }
 }
 
 function pruefeOffen(
@@ -1019,6 +1133,13 @@ function referenzen(out: Problem[], dateien: ApparatDatei[]): void {
   for (const [id, r] of befunde) {
     if (ZIEL_RE.test(r.ziel) && !zielDa(r.ziel))
       prob(out, id, "referenz", `Ziel ${r.ziel} existiert nicht`);
+    if (r.pruefart === "extraktion" && r.protokoll) {
+      for (const a of r.protokoll.angenommen) {
+        if (ZIEL_RE.test(a) && !zielDa(a)) {
+          prob(out, id, "referenz", `protokoll.angenommen ${a} existiert nicht`);
+        }
+      }
+    }
   }
   for (const [id, r] of offen) {
     for (const t of r.thesen)

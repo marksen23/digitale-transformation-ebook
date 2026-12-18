@@ -14,16 +14,28 @@ export function availableBackends(): { gemini: boolean; claude: boolean } {
   return { gemini: getKeys().length > 0, claude: isClaudeAvailable() };
 }
 
-export async function callModel(system: string, user: string, backend: Backend): Promise<{ text: string; model: string } | { error: string }> {
+export interface CallModelOpts {
+  maxTokens?: number;
+  temperature?: number;
+}
+
+export async function callModel(
+  system: string,
+  user: string,
+  backend: Backend,
+  opts: CallModelOpts = {}
+): Promise<{ text: string; model: string } | { error: string }> {
   const av = availableBackends();
+  const maxTokens = opts.maxTokens ?? 3500;
+  const temperature = opts.temperature ?? 0.85;
   const useGemini = backend === "gemini" || (backend === "auto" && av.gemini);
   if (useGemini) {
-    const text = await callGemini({ system, user, maxTokens: 3500, temperature: 0.85, model: METAWERK_MODEL, thinkingBudget: 1024 });
+    const text = await callGemini({ system, user, maxTokens, temperature, model: METAWERK_MODEL, thinkingBudget: 1024 });
     if (text) return { text, model: METAWERK_MODEL };
     if (backend === "gemini" || !av.claude) return { error: `Gemini: ${getLastGeminiError() ?? "keine Antwort"}` };
   }
   if (backend === "claude" || av.claude) {
-    const text = await callClaude({ system, user, maxTokens: 3500 });
+    const text = await callClaude({ system, user, maxTokens, temperature });
     if (text) return { text, model: getClaudeModel() };
     return { error: `Claude: ${getLastClaudeError() ?? "keine Antwort"}` };
   }
