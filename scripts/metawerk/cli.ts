@@ -23,7 +23,10 @@
  *   pnpm metawerk apparat einwaende --ziel <ARG-…@vN|THS-…@vN> [--backend auto|gemini|claude] [--dry-run] [--max-calls n] [--max-tokens n]
  *   pnpm metawerk apparat graph [--aus datei]
  *   pnpm metawerk apparat pruefen [--dry-run] [--schreiben]
- *        --fix-anchors: stellt veraltete werk:-Anker per Text-Fingerabdruck um und ergänzt fehlende
+ *   pnpm metawerk apparat export [--dry-run]
+ *        schreibt client/public/metawerk-apparat.json, nur status aufgenommen.
+ *        --dry-run prüft und fasst zusammen, schreibt keine Datei.
+ *        --fix-anchors (an validate): stellt veraltete werk:-Anker per Text-Fingerabdruck um und ergänzt fehlende
  *        Fingerabdrücke (hängt je Datensatz ein korrektur-Event an; Text/Status/Hash bleiben)
  *   pnpm metawerk status
  *   pnpm metawerk kandidaten [--spannung <id>] [--limit n|0=alle] [--md <datei>]
@@ -52,6 +55,15 @@ import { fuehreEinwaende } from "./apparat/einwaende.js";
 import { fuehreExtraktion, schreibeBericht, type ExtraktionsDienst } from "./apparat/lauf.js";
 import { fuehreReview, type ReviewAktion } from "./apparat/review.js";
 import { validateApparat } from "./apparat/validate.js";
+import {
+  artefaktPfad,
+  exportJson,
+  fasseZusammen,
+  findeLeaks,
+  leseArtefakt,
+  oeffentlicherExport,
+  schreibeExport,
+} from "./apparat/export.js";
 import { apparatVerzeichnis, loadApparat, loadApparatPrinzipien, zaehle } from "./apparat/store.js";
 import { waehleKandidaten, type KandidatQuelle } from "./lib/kandidaten.js";
 import { assembleFortschreibung, assembleResonanz, assertHinweis, guardBestimmung, guardResonanz, planFortschreibung, type Assembly } from "./lib/pipeline.js";
@@ -368,7 +380,7 @@ function runValidate(base?: string): { fehler: number; warnungen: number } {
   return { fehler, warnungen };
 }
 
-const APPARAT_BEFEHLE = "validate, thesen, begriffe, argumente, review, einwaende, graph, pruefen";
+const APPARAT_BEFEHLE = "validate, thesen, begriffe, argumente, review, einwaende, graph, pruefen, export";
 
 async function cmdApparat(): Promise<void> {
   const sub = pos[0] ?? die(`Unterbefehl fehlt. Bekannt: ${APPARAT_BEFEHLE}`);
@@ -394,6 +406,10 @@ async function cmdApparat(): Promise<void> {
     await cmdApparatPruefen();
     return;
   }
+  if (sub === "export") {
+    cmdApparatExport();
+    return;
+  }
   if (sub === "review") {
     cmdApparatReview();
     return;
@@ -403,6 +419,34 @@ async function cmdApparat(): Promise<void> {
     return;
   }
   die(`apparat ${sub} unbekannt. Bekannt: ${APPARAT_BEFEHLE}`);
+}
+
+function cmdApparatExport(): void {
+  const bestand = loadApparat();
+  if (bestand.probleme.some(p => p.schwere === "fehler")) {
+    printProbleme(bestand.probleme);
+    die("Apparat-Bestand ist nicht lesbar");
+  }
+  const { dokument, bereinigt } = oeffentlicherExport(bestand.dateien);
+  const json = exportJson(dokument);
+  const leaks = findeLeaks(json, bestand.dateien);
+  for (const zeile of fasseZusammen(dokument, bereinigt.length)) console.log(zeile);
+  for (const leak of leaks) console.error(`✗ ${leak}`);
+  const ziel = artefaktPfad(ROOT);
+  if (has("dry-run")) {
+    const ist = leseArtefakt(ziel);
+    if (ist === null) console.error("✗ öffentliches Artefakt fehlt");
+    else if (ist !== json) {
+      console.error("✗ öffentliches Artefakt weicht vom Export ab");
+      for (const leak of findeLeaks(ist, bestand.dateien)) console.error(`✗ ${leak}`);
+    }
+    console.log("✓ Dry-Run, nichts geschrieben");
+    if (leaks.length || ist === null || ist !== json) process.exit(1);
+    return;
+  }
+  if (leaks.length) process.exit(1);
+  const wie = schreibeExport(ziel, json, false);
+  console.log(wie === "geschrieben" ? `✓ ${rel(ziel)} geschrieben` : `✓ ${rel(ziel)} unverändert`);
 }
 
 function cmdApparatReview(): void {

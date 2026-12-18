@@ -66,6 +66,7 @@ import {
   type TheseRecord,
 } from "./schema.js";
 import { ladeBegriffe } from "./begriffe.js";
+import { artefaktPfad, leseArtefakt, pruefeVeroeffentlichung } from "./export.js";
 import {
   apparatVerzeichnis,
   loadApparat,
@@ -1552,6 +1553,12 @@ export function validateApparatBestand(
   ketten(out, gruppen);
   referenzen(out, bestand.dateien);
   if (opts.base && opts.repo) unveraenderlichkeit(out, opts.base);
+  if (opts.repo) {
+    const datei = artefaktPfad(ROOT);
+    for (const p of pruefeVeroeffentlichung(bestand.dateien, leseArtefakt(datei))) {
+      prob(out, "client/public/metawerk-apparat.json", p.regel, p.detail);
+    }
+  }
   return out;
 }
 

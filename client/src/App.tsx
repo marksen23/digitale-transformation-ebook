@@ -33,6 +33,7 @@ const FragenPage = lazy(() => import("./pages/FragenPage"));
 const ErkenntnissePage = lazy(() => import("./pages/ErkenntnissePage"));
 const ErkenntnisCitePage = lazy(() => import("./pages/ErkenntnisCitePage"));
 const HerkunftPage = lazy(() => import("./pages/HerkunftPage"));
+const BegruendungsgangPage = lazy(() => import("./pages/BegruendungsgangPage"));
 const LivePage = lazy(() => import("./pages/LivePage"));
 const BlogPage = lazy(() => import("./pages/BlogPage"));
 const StatusPage = lazy(() => import("./pages/StatusPage"));
@@ -179,6 +180,9 @@ function Router() {
       </Route>
       <Route path={"/herkunft"}>
         <Framed><Suspense fallback={fallback}><HerkunftPage /></Suspense></Framed>
+      </Route>
+      <Route path={"/begruendungsgang"}>
+        <Framed><Suspense fallback={fallback}><BegruendungsgangPage /></Suspense></Framed>
       </Route>
       <Route path={"/erkenntnisse"}>
         <Framed><Suspense fallback={fallback}><ErkenntnissePage /></Suspense></Framed>

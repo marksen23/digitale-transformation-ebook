@@ -43,6 +43,14 @@ describe("siteNav", () => {
     expect(appFrame.filter(href => !mobile.has(href))).toEqual([]);
   });
 
+  it("lists the Begründungsgang on both surfaces", () => {
+    expect(navItemsFor("appFrame").map(i => i.href)).toContain("/begruendungsgang");
+    expect(navItemsFor("mobileIndex").map(i => i.href)).toContain("/begruendungsgang");
+    const gang = navItemsFor("mobileIndex").find(i => i.href === "/begruendungsgang");
+    expect(gang?.label).toBe("Begründungsgang");
+    expect(gang?.match.test("/begruendungsgang")).toBe(true);
+  });
+
   it("places Enkidu first in the Mitdenken cluster", () => {
     const mitdenken = SITE_NAV_CLUSTERS.find(c => c.key === "mitdenken");
     expect(mitdenken?.items[0]?.href).toBe("/enkidu");
