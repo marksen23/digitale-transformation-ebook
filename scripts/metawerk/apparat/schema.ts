@@ -64,6 +64,10 @@ export const SATZ_ART = [
 ] as const;
 export type SatzArt = (typeof SATZ_ART)[number];
 
+/** Kennzeichnung eines maschinellen Vorschlags. Ein Grundsatz ist das nicht. */
+export const VORSCHLAG = ["ausgangssatz"] as const;
+export type Vorschlag = (typeof VORSCHLAG)[number];
+
 export const SCHLUSSFORM = [
   "deduktiv",
   "abduktiv",
@@ -103,7 +107,10 @@ export const EINWAND_ROLLE = [
 ] as const;
 export type EinwandRolle = (typeof EINWAND_ROLLE)[number];
 
-/** Prüfarten, die M1 tatsächlich ausführt. `z3` ist erst M3 und hier kein gültiger Wert. */
+/**
+ * Prüfarten. `z3` ist erst M3 und hier kein gültiger Wert.
+ * `extraktion` ist das Laufprotokoll von M2, kein Urteil über eine These.
+ */
 export const PRUEFART = [
   "zitat-treue",
   "zirkelschluss",
@@ -111,6 +118,7 @@ export const PRUEFART = [
   "schema",
   "literatur-kennung",
   "referenz",
+  "extraktion",
 ] as const;
 export type Pruefart = (typeof PRUEFART)[number];
 
@@ -245,10 +253,34 @@ export interface TheseRecord extends Gemeinsam, Versionsspur {
   kind: "these";
   /** Satzart, nicht Objektart. */
   art: string;
+  /**
+   * Gesetzt, wenn die These ein Vorschlag für einen Ausgangssatz ist.
+   * `art` bleibt `these`. Den Grundsatz setzt ein Mensch.
+   */
+  vorschlag?: Vorschlag;
   spannungen: string[];
   quelle?: string;
   satz: string;
   zitat: string;
+}
+
+/** Laufprotokoll einer Extraktion. Hängt am Befund mit `pruefart: extraktion`. */
+export interface ExtraktionsProtokoll {
+  dienst: "thesen" | "begriffe";
+  prompt_version: number;
+  /** Dasselbe wie `model` am Befund. `keines`, wenn kein Modell geantwortet hat. */
+  modell: string;
+  tokens_eingabe: number;
+  tokens_ausgabe: number;
+  /** Die Wrapper liefern keine Provider-Zahlen. Länge/4, siehe budget.ts. */
+  tokens_quelle: "schaetzung";
+  aufrufe: number;
+  /** THS-…@vN oder DEF-…@vN, die dieser Lauf geschrieben hat. */
+  angenommen: string[];
+  verworfen: Array<{ grund: string; hinweis: string }>;
+  budget_max_aufrufe: number;
+  budget_max_tokens: number;
+  budget_erreicht: boolean;
 }
 
 export interface DefinitionRecord extends Gemeinsam, Versionsspur {
@@ -318,6 +350,8 @@ export interface BefundRecord {
   apparatprinzipien_version: number;
   content_hash: string;
   audit_trail: AuditEvent[] | null;
+  /** Nur bei `pruefart: extraktion`. Ein M1-Befund hat das Feld nicht. */
+  protokoll?: ExtraktionsProtokoll;
 }
 
 export interface OffenRecord extends Gemeinsam {
@@ -453,6 +487,7 @@ export function parseThese(md: string): TheseRecord {
     ...gemeinsam(fm),
     ...versionsspur(fm),
     art: str(fm.art),
+    ...(fm.vorschlag === "ausgangssatz" ? { vorschlag: "ausgangssatz" as const } : {}),
     spannungen: strList(fm.spannungen),
     ...(strOpt(fm.quelle) ? { quelle: str(fm.quelle) } : {}),
     satz: section(body, "Satz"),
@@ -551,6 +586,7 @@ export function parseBefund(json: string): {
   fm: Record<string, unknown>;
 } {
   const fm = JSON.parse(json) as Record<string, unknown>;
+  const protokoll = liesProtokoll(fm.protokoll);
   const rec: BefundRecord = {
     kind: "befund",
     id: str(fm.id),
@@ -569,8 +605,54 @@ export function parseBefund(json: string): {
     apparatprinzipien_version: num(fm.apparatprinzipien_version),
     content_hash: str(fm.content_hash),
     audit_trail: audit(fm.audit_trail),
+    ...(protokoll ? { protokoll } : {}),
   };
   return { rec, fm };
+}
+
+function liesProtokoll(v: unknown): ExtraktionsProtokoll | undefined {
+  if (!v || typeof v !== "object" || Array.isArray(v)) return undefined;
+  const o = v as Record<string, unknown>;
+  if (o.dienst !== "thesen" && o.dienst !== "begriffe") return undefined;
+  if (typeof o.modell !== "string" || !o.modell) return undefined;
+  if (o.tokens_quelle !== "schaetzung") return undefined;
+  const zahlen = [
+    "tokens_eingabe",
+    "tokens_ausgabe",
+    "aufrufe",
+    "prompt_version",
+    "budget_max_aufrufe",
+    "budget_max_tokens",
+  ] as const;
+  for (const k of zahlen) {
+    if (!Number.isInteger(o[k]) || (o[k] as number) < 0) return undefined;
+  }
+  if (typeof o.budget_erreicht !== "boolean") return undefined;
+  if (!Array.isArray(o.angenommen) || o.angenommen.some(x => typeof x !== "string")) {
+    return undefined;
+  }
+  if (!Array.isArray(o.verworfen)) return undefined;
+  const verworfen: ExtraktionsProtokoll["verworfen"] = [];
+  for (const eintrag of o.verworfen) {
+    if (!eintrag || typeof eintrag !== "object" || Array.isArray(eintrag)) return undefined;
+    const e = eintrag as Record<string, unknown>;
+    if (typeof e.grund !== "string" || !e.grund || typeof e.hinweis !== "string") return undefined;
+    verworfen.push({ grund: e.grund, hinweis: e.hinweis });
+  }
+  return {
+    dienst: o.dienst,
+    prompt_version: o.prompt_version as number,
+    modell: o.modell,
+    tokens_eingabe: o.tokens_eingabe as number,
+    tokens_ausgabe: o.tokens_ausgabe as number,
+    tokens_quelle: "schaetzung",
+    aufrufe: o.aufrufe as number,
+    angenommen: o.angenommen as string[],
+    verworfen,
+    budget_max_aufrufe: o.budget_max_aufrufe as number,
+    budget_max_tokens: o.budget_max_tokens as number,
+    budget_erreicht: o.budget_erreicht,
+  };
 }
 
 // ─── Schreiben ──────────────────────────────────────────────────────────────

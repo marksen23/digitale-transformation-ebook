@@ -13,6 +13,8 @@
  *        selbst (eine Rücknahme zeigt auf eine ältere Fassung, siehe docs/metawerk-ausgaben.md)
  *   pnpm metawerk validate [--base origin/main] [--fix-anchors]
  *   pnpm metawerk apparat validate [--base origin/main]
+ *   pnpm metawerk apparat thesen [--abschnitt teil-v-1.3] [--chunks id,id] [--spannung id] [--dry-run] [--backend auto|gemini|claude] [--max-calls n] [--max-tokens n]
+ *   pnpm metawerk apparat begriffe  (dieselben Optionen; Definitionen und Ausgangssatz-Vorschläge)
  *        --fix-anchors: stellt veraltete werk:-Anker per Text-Fingerabdruck um und ergänzt fehlende
  *        Fingerabdrücke (hängt je Datensatz ein korrektur-Event an; Text/Status/Hash bleiben)
  *   pnpm metawerk status
@@ -25,7 +27,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { loadSpec, keywordsFor, bewegungenFor, splitFrontmatter } from "./lib/spec.js";
+import { loadSpec, keywordsFor, bewegungenFor, parsePromptTemplate, splitFrontmatter } from "./lib/spec.js";
 import { checkProse, befundeAlsKorrektur, sammleBefunde, type Befund, type TextArt } from "./lib/guardrails.js";
 import { parseModelOutput } from "./lib/output.js";
 import {
@@ -34,8 +36,12 @@ import {
 } from "./lib/schema.js";
 import { DIRS, MW, ROOT, ankerKontext, ankerMappingPerFingerprint, changeStatus, corpusHumanQuestion, korrigiereAnker, loadKontext, loadRecords, writeNew } from "./lib/store.js";
 import { validateAll } from "./lib/validate.js";
+import { abschnittNachId, bekannteAbschnitte, chunksFuerAbschnitt, ladeWerkChunks, type AbschnittChunk } from "./apparat/abschnitt.js";
+import { ladeBegriffe, waehleBegriffe } from "./apparat/begriffe.js";
+import { leseBudget } from "./apparat/budget.js";
+import { fuehreExtraktion, schreibeBericht, type ExtraktionsDienst } from "./apparat/lauf.js";
 import { validateApparat } from "./apparat/validate.js";
-import { loadApparat, zaehle } from "./apparat/store.js";
+import { apparatVerzeichnis, loadApparat, loadApparatPrinzipien, zaehle } from "./apparat/store.js";
 import { waehleKandidaten, type KandidatQuelle } from "./lib/kandidaten.js";
 import { assembleFortschreibung, assembleResonanz, assertHinweis, guardBestimmung, guardResonanz, planFortschreibung, type Assembly } from "./lib/pipeline.js";
 
@@ -351,16 +357,141 @@ function runValidate(base?: string): { fehler: number; warnungen: number } {
   return { fehler, warnungen };
 }
 
-function cmdApparat(): void {
-  const sub = pos[0] ?? die("Unterbefehl fehlt. Bekannt: validate");
-  if (sub !== "validate") die(`apparat ${sub} unbekannt. Bekannt: validate`);
-  const base = flag("base");
-  const probs = validateApparat(base ? { base } : {});
-  printProbleme(probs);
-  const fehler = probs.filter(p => p.schwere === "fehler").length;
-  const warnungen = probs.length - fehler;
-  console.log(`${fehler ? "✗" : "✓"} ${apparatZeile()} · ${fehler} Fehler, ${warnungen} Warnungen${base ? ` · Basis ${base}` : ""}`);
-  if (fehler) process.exit(1);
+async function cmdApparat(): Promise<void> {
+  const sub = pos[0] ?? die("Unterbefehl fehlt. Bekannt: validate, thesen, begriffe");
+  if (sub === "validate") {
+    const base = flag("base");
+    const probs = validateApparat(base ? { base } : {});
+    printProbleme(probs);
+    const fehler = probs.filter(p => p.schwere === "fehler").length;
+    const warnungen = probs.length - fehler;
+    console.log(`${fehler ? "✗" : "✓"} ${apparatZeile()} · ${fehler} Fehler, ${warnungen} Warnungen${base ? ` · Basis ${base}` : ""}`);
+    if (fehler) process.exit(1);
+    return;
+  }
+  if (sub === "thesen" || sub === "begriffe") {
+    await cmdApparatExtraktion(sub);
+    return;
+  }
+  die(`apparat ${sub} unbekannt. Bekannt: validate, thesen, begriffe`);
+}
+
+async function cmdApparatExtraktion(dienst: ExtraktionsDienst): Promise<void> {
+  const abschnittId = flag("abschnitt") ?? "teil-v-1.3";
+  const abschnitt = abschnittNachId(abschnittId)
+    ?? die(`Abschnitt „${abschnittId}“ unbekannt. Bekannt: ${bekannteAbschnitte().join(", ")}`);
+  const spec = loadSpec(ROOT);
+  const spannungId = flag("spannung") ?? abschnitt.spannung;
+  const spannung = spec.spannungen.spannungen.find(s => s.id === spannungId)
+    ?? die(`Spannung „${spannungId}“ unbekannt. Bekannt: ${spec.spannungen.spannungen.map(s => s.id).join(", ")}`);
+  const werk = ladeWerkChunks();
+  const chunks = flag("chunks")
+    ? chunksAusListe(flag("chunks")!, werk)
+    : chunksFuerAbschnitt(werk, abschnitt);
+  if (!chunks.length) die("Keine Werk-Chunks im Abschnitt");
+  const maxCalls = flagZahl("max-calls");
+  const maxTokens = flagZahl("max-tokens");
+  const budget = leseBudget({
+    ...(maxCalls !== undefined ? { maxAufrufe: maxCalls } : {}),
+    ...(maxTokens !== undefined ? { maxTokens } : {}),
+  });
+  const bestand = loadApparat();
+  if (bestand.probleme.some(p => p.schwere === "fehler")) {
+    printProbleme(bestand.probleme);
+    die("Apparat-Bestand ist nicht lesbar");
+  }
+  const bestandThesen = bestand.dateien.flatMap(d => d.rec.kind === "these" ? [d.rec] : []);
+  const bestandDefinitionen = bestand.dateien.flatMap(d => d.rec.kind === "definition" ? [d.rec] : []);
+  const quellen = new Set(bestand.dateien.flatMap(d => d.rec.kind === "quelle" ? [d.rec.id] : []));
+  const begriffe = waehleBegriffe(
+    ladeBegriffe(),
+    spannung.begriffe,
+    chunks.map(c => c.text).join("\n")
+  );
+  const promptName = dienst === "thesen" ? "thesen-extraktion" : "begriffe-extraktion";
+  const prompt = parsePromptTemplate(fs.readFileSync(path.join(ROOT, "prompts/metawerk/apparat", `${promptName}.md`), "utf8"));
+  const prinzipien = loadApparatPrinzipien();
+  const backend = flag("backend") ?? "auto";
+  if (backend !== "auto" && backend !== "gemini" && backend !== "claude") {
+    die("--backend ist auto, gemini oder claude");
+  }
+  let rufe: LaufRuf | undefined;
+  if (!has("dry-run")) {
+    const { availableBackends, callModel } = await import("./lib/llm.js");
+    const av = availableBackends();
+    if (backend === "auto" && !av.gemini && !av.claude) {
+      die("Kein Schlüssel gesetzt (GEMINI_API_KEY oder ANTHROPIC_API_KEY). Mit --dry-run läuft die Extraktion ohne Modell.");
+    }
+    if (backend === "gemini" && !av.gemini) die("GEMINI_API_KEY fehlt (--backend gemini).");
+    if (backend === "claude" && !av.claude) die("ANTHROPIC_API_KEY fehlt (--backend claude).");
+    rufe = (system, user) => callModel(system, user, backend, { temperature: 0.2, maxTokens: 4096 });
+  }
+  const ergebnis = await fuehreExtraktion({
+    dienst,
+    abschnitt,
+    chunks,
+    spannung: spannung.id,
+    spannungTitel: spannung.titel,
+    begriffe,
+    bestandThesen,
+    bestandDefinitionen,
+    quellen,
+    prinzipienVersion: prinzipien.version,
+    prinzipienText: prinzipien.text,
+    prompt,
+    budget,
+    jetzt: now(),
+    dir: apparatVerzeichnis(),
+    dryRun: has("dry-run"),
+    ...(rufe ? { rufe } : {}),
+  });
+  if (ergebnis.dryRun) {
+    const datei = schreibeBericht(ROOT, dienst, now(), ergebnis.bericht);
+    console.log(`· Abschnitt ${abschnitt.id} · ${chunks.length} Chunks · Spannung ${spannung.id}`);
+    console.log(`· Budget: höchstens ${budget.maxAufrufe} Aufrufe, ${budget.maxTokens} Tokens · Eingabe etwa ${ergebnis.eingabeSchaetzung}`);
+    if (ergebnis.eingabeSchaetzung > budget.maxTokens) {
+      console.log(`! Geschätzte Eingabe liegt über dem Token-Deckel. Ein echter Lauf bricht vor dem Modell ab.`);
+    }
+    console.log(`✓ Dry-Run (kein Modell-Aufruf): ${rel(datei)}`);
+    if (ergebnis.fehler) die(ergebnis.fehler);
+    return;
+  }
+  for (const f of ergebnis.geschrieben) console.log(`· ${f}`);
+  const v = ergebnis.protokoll?.verworfen ?? [];
+  const nachGrund = new Map<string, number>();
+  for (const e of v) nachGrund.set(e.grund, (nachGrund.get(e.grund) ?? 0) + 1);
+  const gruende = [...nachGrund.entries()].map(([g, n]) => `${g} ${n}`).join(" · ");
+  console.log(`· angenommen ${ergebnis.protokoll?.angenommen.length ?? 0} · verworfen ${v.length}${gruende ? ` (${gruende})` : ""}`);
+  if (ergebnis.protokoll) {
+    console.log(`· Modell ${ergebnis.protokoll.modell} · Tokens ${ergebnis.protokoll.tokens_eingabe}/${ergebnis.protokoll.tokens_ausgabe} (Schätzung) · Aufrufe ${ergebnis.protokoll.aufrufe}`);
+  }
+  if (ergebnis.fehler) die(ergebnis.fehler);
+  console.log(`✓ apparat ${dienst}: ${ergebnis.geschrieben.length} Dateien, Status raw`);
+}
+
+type LaufRuf = (system: string, user: string) => Promise<{ text: string; model: string } | { error: string }>;
+
+function flagZahl(name: string): number | undefined {
+  const v = flag(name);
+  if (v === undefined) return undefined;
+  if (!/^\d+$/.test(v)) die(`--${name} muss eine ganze Zahl ≥ 0 sein`);
+  return Number(v);
+}
+
+function chunksAusListe(
+  roh: string,
+  werk: ReturnType<typeof ladeWerkChunks>
+): ReturnType<typeof ladeWerkChunks> {
+  const ids = roh.split(",").map(s => s.trim()).filter(Boolean);
+  if (!ids.length) die("--chunks ist leer");
+  const nachId = new Map(werk.map(c => [c.id, c]));
+  const out: AbschnittChunk[] = [];
+  for (const id of ids) {
+    const c = nachId.get(id);
+    if (!c) die(`Werk-Chunk ${id} steht nicht in werk-chunks.json`);
+    out.push(c);
+  }
+  return out;
 }
 
 // ─── status ─────────────────────────────────────────────────────────────────

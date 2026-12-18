@@ -1,9 +1,10 @@
-name: Metawerk (Resonanzstelle / Werkfortschreibung)
+name: Metawerk (Resonanzstelle / Werkfortschreibung / Apparat)
 
-# Manuell gestartet. Erzeugt eine Resonanz oder eine Bestimmungs-Fassung mit
-# Status `raw`, prüft sie gegen alle Schutzwälle und legt sie als Draft-PR
-# zur menschlichen Prüfung vor. Schreibt NIE direkt nach main, veröffentlicht
-# nichts, merged nichts. Siehe docs/metawerk.md.
+# Manuell gestartet. Erzeugt eine Resonanz, eine Bestimmungs-Fassung oder
+# Apparat-Vorschläge (Thesen, Definitionen, Ausgangssätze) mit Status `raw`,
+# prüft sie und legt sie als Draft-PR zur menschlichen Prüfung vor.
+# Schreibt NIE direkt nach main, veröffentlicht nichts, merged nichts.
+# Siehe docs/metawerk.md und docs/metawerk-apparat.md.
 #
 # workflow_dispatch funktioniert erst, wenn diese Datei auf main liegt.
 #
@@ -25,9 +26,9 @@ on:
   workflow_dispatch:
     inputs:
       dienst:
-        description: "resonanzstelle oder werkfortschreibung"
+        description: "resonanzstelle, werkfortschreibung, apparat-thesen oder apparat-begriffe"
         type: choice
-        options: [resonanzstelle, werkfortschreibung]
+        options: [resonanzstelle, werkfortschreibung, apparat-thesen, apparat-begriffe]
         required: true
       impuls_id:
         description: "Resonanzstelle: vorhandener Impuls (IMP-…)"
@@ -53,6 +54,16 @@ on:
         required: false
       hinweis:
         description: "Optionaler Prüfhinweis (Meta-Verarbeitung, kein Impuls). Steuert den Fokus, wird im Audit vermerkt."
+        required: false
+      abschnitt:
+        description: "Apparat-Extraktion: Werkabschnitt (Default teil-v-1.3, Pilot Teil V, 1.3)"
+        required: false
+        default: teil-v-1.3
+      max_calls:
+        description: "Apparat-Extraktion: harter Deckel Aufrufe (leer = APPARAT_MAX_CALLS oder 2)"
+        required: false
+      max_tokens:
+        description: "Apparat-Extraktion: harter Deckel Tokens, Schätzung (leer = APPARAT_MAX_TOKENS oder 8000)"
         required: false
 
 permissions:
@@ -110,11 +121,25 @@ jobs:
           IN_THEMA: ${{ inputs.thema }}
           IN_SLUG: ${{ inputs.slug }}
           IN_HINWEIS: ${{ inputs.hinweis }}
+          IN_ABSCHNITT: ${{ inputs.abschnitt }}
+          IN_MAX_CALLS: ${{ inputs.max_calls }}
+          IN_MAX_TOKENS: ${{ inputs.max_tokens }}
         run: |
           set -euo pipefail
           HINWEIS_ARGS=()
           [ -n "${IN_HINWEIS:-}" ] && HINWEIS_ARGS+=(--hinweis "$IN_HINWEIS")
-          if [ "$IN_DIENST" = "resonanzstelle" ]; then
+          if [ "$IN_DIENST" = "apparat-thesen" ] || [ "$IN_DIENST" = "apparat-begriffe" ]; then
+            if [ -z "${GEMINI_API_KEY:-}" ] && [ -z "${GEMINI_API_KEYS:-}" ] && [ -z "${GEMINI_API_KEY_FALLBACK:-}" ] && [ -z "${ANTHROPIC_API_KEY:-}" ]; then
+              echo "::error title=Kein Modell-Schlüssel::Apparat-Extraktion braucht GEMINI_API_KEY (oder ANTHROPIC_API_KEY) als GitHub-Secret. Ohne Schlüssel bricht der Lauf ab. Lokal zeigt --dry-run Prompt und Kontext ohne Schlüssel."
+              exit 1
+            fi
+            SUB=thesen
+            [ "$IN_DIENST" = "apparat-begriffe" ] && SUB=begriffe
+            ARGS=(apparat "$SUB" --abschnitt "${IN_ABSCHNITT:-teil-v-1.3}")
+            [ -n "${IN_MAX_CALLS:-}" ] && ARGS+=(--max-calls "$IN_MAX_CALLS")
+            [ -n "${IN_MAX_TOKENS:-}" ] && ARGS+=(--max-tokens "$IN_MAX_TOKENS")
+            pnpm metawerk "${ARGS[@]}"
+          elif [ "$IN_DIENST" = "resonanzstelle" ]; then
             ID="$IN_IMPULS_ID"
             if [ -n "$IN_IMPULS_TEXT" ]; then
               [ -n "$IN_IMPULS_VON" ] || { echo "::error::impuls_von fehlt"; exit 1; }
@@ -124,12 +149,15 @@ jobs:
             fi
             [ -n "$ID" ] || { echo "::error::impuls_id oder impuls_text angeben"; exit 1; }
             pnpm metawerk resonanz --impuls "$ID" --embed "${HINWEIS_ARGS[@]}"
-          else
+          elif [ "$IN_DIENST" = "werkfortschreibung" ]; then
             ARGS=()
             [ -n "$IN_SPANNUNG" ] && ARGS+=(--spannung "$IN_SPANNUNG")
             [ -n "$IN_THEMA" ] && ARGS+=(--thema "$IN_THEMA")
             [ -n "$IN_SLUG" ] && ARGS+=(--slug "$IN_SLUG")
             pnpm metawerk fortschreibung "${ARGS[@]}" "${HINWEIS_ARGS[@]}"
+          else
+            echo "::error title=Unbekannter Dienst::${IN_DIENST} ist keiner von resonanzstelle, werkfortschreibung, apparat-thesen, apparat-begriffe."
+            exit 1
           fi
 
       - name: Entwürfe sichern (bei Fehlschlag)
@@ -165,6 +193,7 @@ jobs:
           HAS_PAT: ${{ secrets.METAWERK_PAT != '' }}
           IN_HINWEIS: ${{ inputs.hinweis }}
           IN_SPANNUNG: ${{ inputs.spannung }}
+          IN_DIENST: ${{ inputs.dienst }}
         run: |
           set -euo pipefail
           if [ "${HAS_PAT:-false}" = "true" ]; then
@@ -201,21 +230,35 @@ jobs:
           git push origin "$BR"
           SUBJECT="${IN_SPANNUNG:-${{ inputs.dienst }}}"
           BODY=$(mktemp)
-          {
-            echo "Maschinell erzeugt, Status raw, nicht geprüft."
-            echo
-            echo "Erzeugt auf Ref \`${{ github.ref_name }}\` (\`${GITHUB_SHA}\`). Der Branch ist von \`origin/main\` geschnitten und enthält nur \`content/metawerk\`."
-            echo
-            echo "Lesen, dann mit \`pnpm metawerk review <ID> --status geprueft|verworfen --actor <Name>\` entscheiden. Andere Entwürfe bleiben offen."
-            echo
-            echo "Lauf: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-            if [ -n "${IN_HINWEIS:-}" ]; then
+          if [ "$IN_DIENST" = "apparat-thesen" ] || [ "$IN_DIENST" = "apparat-begriffe" ]; then
+            {
+              echo "Apparat-Extraktion, Status raw, vorläufig, Herkunft meta-rekonstruktion. Nicht geprüft. Dieser PR wird nicht gemergt."
               echo
-              echo "Prüfhinweis (Meta-Verarbeitung, im Audit vermerkt, kein humaner Impuls):"
+              echo "Erzeugt auf Ref \`${{ github.ref_name }}\` (\`${GITHUB_SHA}\`). Der Branch ist von \`origin/main\` geschnitten und enthält nur \`content/metawerk\`."
               echo
-              printf '%s\n' "$IN_HINWEIS" | sed 's/^/> /'
-            fi
-          } > "$BODY"
+              echo "Thesen und Definitionen sind Vorschläge. Ein Ausgangssatz trägt \`vorschlag: ausgangssatz\` und \`art: these\`. Einen Grundsatz setzt dieser Lauf nicht."
+              echo
+              echo "Prüfen mit \`pnpm metawerk apparat validate\`. Das Laufprotokoll \`PRF-…\` nennt Modell, geschätzte Tokens und verworfene Kandidaten. \`pnpm metawerk review\` kennt Apparat-IDs noch nicht."
+              echo
+              echo "Lauf: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            } > "$BODY"
+          else
+            {
+              echo "Maschinell erzeugt, Status raw, nicht geprüft."
+              echo
+              echo "Erzeugt auf Ref \`${{ github.ref_name }}\` (\`${GITHUB_SHA}\`). Der Branch ist von \`origin/main\` geschnitten und enthält nur \`content/metawerk\`."
+              echo
+              echo "Lesen, dann mit \`pnpm metawerk review <ID> --status geprueft|verworfen --actor <Name>\` entscheiden. Andere Entwürfe bleiben offen."
+              echo
+              echo "Lauf: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+              if [ -n "${IN_HINWEIS:-}" ]; then
+                echo
+                echo "Prüfhinweis (Meta-Verarbeitung, im Audit vermerkt, kein humaner Impuls):"
+                echo
+                printf '%s\n' "$IN_HINWEIS" | sed 's/^/> /'
+              fi
+            } > "$BODY"
+          fi
           gh pr create --draft --base main --head "$BR" \
             --title "metawerk(${{ inputs.dienst }}): ${SUBJECT} (raw, ungeprüft)" \
             --body-file "$BODY" \

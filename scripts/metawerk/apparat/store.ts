@@ -1,5 +1,5 @@
 /**
- * store.ts — Apparat-Dateien lesen. Schreibt nichts: M1 prüft, es erzeugt nicht.
+ * store.ts — Apparat-Dateien lesen. Schreiben der Extraktion liegt in lauf.ts.
  */
 import fs from "node:fs";
 import path from "node:path";
