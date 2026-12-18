@@ -248,6 +248,8 @@ test('Quelltext des Checks enthält die hanffs-Schrift nicht als Klartext', () =
   for (const relative of [
     './agent-policy.mjs',
     './agent-policy.test.mjs',
+    './event-log.mjs',
+    './event-log.test.mjs',
     '../agent-policy.json',
     '../pull_request_template.md',
     '../workflows/agent-policy.yml',
@@ -378,6 +380,12 @@ test('der Workflow setzt den Check-Namen und liest den PR-Text nicht aus der She
   assert.match(yml, /pull-requests: read/)
   assert.match(yml, / {2}agent-policy:\n {4}name: agent-policy/)
   assert.match(yml, /node --test \.github\/scripts\/agent-policy\.test\.mjs/)
+  assert.match(yml, /node --test \.github\/scripts\/agent-policy\.test\.mjs \.github\/scripts\/event-log\.test\.mjs/)
+  assert.match(yml, /fetch-depth: 0/)
+  assert.match(yml, /BASE_SHA:/)
+  assert.match(yml, /HEAD_SHA:/)
+  assert.match(source, /validateEventsJsonlChange/)
+  assert.match(source, /EVENTS_PATH/)
   assert.equal(yml.includes('pull_request.body'), false)
   assert.equal(yml.includes('pull_request.title'), false)
   assert.equal(yml.includes('pull_request.user'), false)

@@ -27,10 +27,12 @@ jobs:
           node-version: "24"
 
       - name: Tests
-        run: node --test .github/scripts/agent-policy.test.mjs
+        run: node --test .github/scripts/agent-policy.test.mjs .github/scripts/event-log.test.mjs
 
       # PR-Text und Autor liest agent-policy.mjs aus der Event-Datei
       # (GITHUB_EVENT_PATH). Beides wird nicht in die Shell eingesetzt.
+      # Dieselbe Stelle prüft ops/events.jsonl: Append-only gegen den
+      # Base-Commit, und jede Zeile gegen ops/events.schema.json.
       - name: Pull-Request-Text prüfen
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
