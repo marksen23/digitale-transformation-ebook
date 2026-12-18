@@ -378,7 +378,7 @@ describe("Lauf", () => {
   });
 });
 
-describe("Grundsatz bleibt raw", () => {
+describe("Grundsatz und Status", () => {
   function schreibe(rec: TheseRecord): string {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "apparat-m2-"));
     const rel = `thesen/${rec.id}/v${rec.version}.md`;
@@ -394,7 +394,7 @@ describe("Grundsatz bleibt raw", () => {
     begriffe: ["resonanz"],
   });
 
-  it("lässt einen rohen Grundsatz von einem Menschen zu und weist jeden anderen Status ab", () => {
+  it("lässt einen rohen Grundsatz zu und einen geprüften nur mit menschlichem Statuswechsel", () => {
     const raw = baueThese(basis(), {
       spannung: SPANNUNG,
       modell: "keines",
@@ -409,8 +409,26 @@ describe("Grundsatz bleibt raw", () => {
     raw.model = "keines";
     expect(regeln(schreibe(raw)).filter(r => r.startsWith("fehler:"))).toEqual([]);
 
-    const weiter = { ...raw, status: "geprueft" as const };
-    expect(regeln(schreibe(weiter))).toContain("fehler:grundsatz");
+    const ohneAudit = { ...raw, status: "geprueft" as const };
+    expect(regeln(schreibe(ohneAudit))).toContain("fehler:audit");
+    expect(regeln(schreibe(ohneAudit))).not.toContain("fehler:grundsatz");
+
+    const mitMensch = {
+      ...raw,
+      status: "geprueft" as const,
+      audit_trail: [
+        ...(raw.audit_trail ?? []),
+        {
+          event: "status-changed" as const,
+          ts: JETZT,
+          actor: "Markus Oehring",
+          from: "raw" as const,
+          to: "geprueft" as const,
+          notiz: "Prüfung",
+        },
+      ],
+    };
+    expect(regeln(schreibe(mitMensch)).filter(r => r.startsWith("fehler:"))).toEqual([]);
   });
 
   it("weist einen Vorschlag ab, der sich als Grundsatz ausgibt", () => {

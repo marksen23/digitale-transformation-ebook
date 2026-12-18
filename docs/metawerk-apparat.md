@@ -1,6 +1,6 @@
 # Begründungsgang: der Apparat des Metawerks
 
-Stand: 18.12.2026 · M0, M1, M2 und M3 · Bereich: `content/metawerk/apparat/`,
+Stand: 18.12.2026 · M0, M1, M2, M3 und M4 · Bereich: `content/metawerk/apparat/`,
 `prompts/metawerk/apparatprinzipien.md`, `prompts/metawerk/apparat/`,
 `scripts/metawerk/apparat/`
 
@@ -17,6 +17,8 @@ demselben Pilot Thesen, Definitionen und Ausgangssätze vor. Der Aufruf ist
 ein eigener Lauf mit Deckel. Was er schreibt, bleibt `raw`. M3 zeichnet den
 Ableitungsgraphen und prüft ausgewählte Formeln mit Z3. Ein bestandener
 Schluss heißt `gueltig-relativ-zu-praemissen`. Er heißt nie bewiesen wahr.
+M4 ist die menschliche Prüfung: Status, Lesart, Stelle, Grundsatz. Die
+Zweitstimme schreibt Einwände. Beides gibt nichts frei.
 
 ## Zwei Schichten
 
@@ -192,8 +194,10 @@ flowchart LR
 keine Löschung. Verworfene Argumente und Definitionen tragen nicht mehr im
 Graphen: sie begründen keine Prämisse und schließen keinen Kreis.
 
-Einen Review-Befehl für den Apparat gibt es in M4. Bis dahin gilt die
-Audit-Regel; `pnpm metawerk review` kennt die Apparat-IDs noch nicht.
+`pnpm metawerk apparat review` wechselt den Status und bestätigt Lesart,
+Stelle und Grundsatz. `pnpm metawerk review` kennt die Apparat-IDs nicht.
+Der Actor muss ein Mensch sein: `system`, `metawerk-pipeline` und
+`apparat-pilot` werden abgewiesen.
 
 ## Prüfregeln
 
@@ -208,7 +212,7 @@ läuft bei einem Pull Request beides mit `--base HEAD^1`.
 | `hash` | Fehler | `content_hash` passt zum Text |
 | `audit` / `status-gate` | Fehler | Trail, erlaubte Übergänge, menschlicher Actor |
 | `herkunft` | Fehler | Herkunft passt zum Typ; Grundsatz nur `human-redaktion`; Werkzitat ohne Modell. Ein Extraktionsprotokoll (`pruefart: extraktion`) nennt das Modell; die übrigen Befunde tragen `keines`. |
-| `grundsatz` | Fehler | `art: grundsatz` nur mit Status `raw`. Den Grundsatz setzt Markus; die Prüfung, die ihn weiterreicht, ist M4. |
+| `herkunft` (Grundsatz) | Fehler | `art: grundsatz` nur mit `herkunft: human-redaktion`. Den Status setzt dieselbe menschliche Prüfung wie bei jedem anderen Objekt. |
 | `vorschlag` | Fehler | `vorschlag: ausgangssatz` nur bei `art: these`, `status: raw`, `herkunft: meta-rekonstruktion`. |
 | `nie-vollendet` | Fehler | `vorlaeufig: true` |
 | `zitat-treue` | Fehler | Jedes Werkzitat ist nach gefaltetem Whitespace ein Teilstring des Chunks in `werk-chunks.json`. Bei `werk-zitat` ist der Satz dieses Zitat. |
@@ -292,6 +296,8 @@ pnpm -s metawerk apparat graph                 # JSON des Ableitungsgraphen, std
 pnpm metawerk apparat graph --aus tmp/graph.json
 pnpm metawerk apparat pruefen --dry-run        # Z3, nichts schreiben
 pnpm metawerk apparat pruefen --schreiben      # legt PRF-…json an
+pnpm metawerk apparat review <REF> --status geprueft --actor <Name> --dry-run
+pnpm metawerk apparat einwaende --ziel <ARG-…@vN> --dry-run
 ```
 
 Fehler: Exit 1. Warnungen bleiben im Log und halten den Lauf nicht auf.
@@ -347,9 +353,10 @@ kein Terminus ins Leere. Dieselben Definitionen prüft
 
 Ausgangssätze sind der zweite Teil von S2. Sie sind Vorschläge. Die Datei
 trägt `art: these` und `vorschlag: ausgangssatz`, dazu das wörtliche
-Werkzitat. `art: grundsatz` schreibt dieser Lauf nicht. Ein Grundsatz mit
-einem anderen Status als `raw` ist ein Fehler (`grundsatz`), bis M4 die
-Prüfung dafür hat.
+Werkzitat. `art: grundsatz` schreibt dieser Lauf nicht. Den Grundsatz setzt
+ein Mensch mit `pnpm metawerk apparat review <THS-…@vN> --grundsatz
+--actor <Name>`: eine neue Fassung, `herkunft: human-redaktion`, ohne
+`vorschlag`. Der Status dieser Fassung beginnt bei `raw`.
 
 Jede geschriebene Datei: `status: raw`, `vorlaeufig: true`,
 `herkunft: meta-rekonstruktion`, `model` ist das Modell, das geantwortet
@@ -613,13 +620,82 @@ beides zusammen ist ein Fehler. `--schreiben` legt die `PRF-…json` unter
 meldet das und endet mit Exit 0, nachdem der Selbsttest Z3 wirklich
 aufgerufen hat.
 
+## Phase M4
+
+Menschliche Prüfung und Zweitstimme. Kein Merge, keine automatische
+Freigabe.
+
+### Review
+
+```bash
+pnpm metawerk apparat review <REF> --status geprueft|aufgenommen|verworfen|raw --actor <Name> [--notiz "…"] [--dry-run]
+pnpm metawerk apparat review <ARG-…@vN> --lesart --actor <Name> [--dry-run]
+pnpm metawerk apparat review <THS-…@vN> --lesart --actor <Name> [--dry-run]
+pnpm metawerk apparat review <QLL-…> --stelle --actor <Name> --angabe "…" [--dry-run]
+pnpm metawerk apparat review <THS-…@vN> --grundsatz --actor <Name> [--dry-run]
+```
+
+`--actor` ist Pflicht. Leer und jede Kennung aus `MASCHINEN_ACTOR`
+(`system`, `metawerk-pipeline`, `apparat-pilot`) werden abgewiesen, auch
+im Dry-Run. Genau eine Aktion. `--dry-run` zeigt den Plan und schreibt
+keine Datei.
+
+Der Status wechselt an der bestehenden Datei. Der Validator lässt an
+einer bestehenden Fassung nur `status` und ein angehängtes `audit_trail`
+zu. `raw` geht nicht nach `aufgenommen`. `aufgenommen` setzt niemand
+außer diesem Befehl, und nur aus `geprueft`, und nur mit einem Menschen.
+
+Lesart und Grundsatz ändern Felder, die der Validator an der alten
+Fassung festhält. Deshalb entsteht `@vN+1` mit `vorgaenger`, neuem
+`created`-Event und `status: raw`. Die alte Fassung bleibt Byte für Byte.
+Bei einem Argument setzt die neue Fassung `lesart_bestaetigt_von`. Bei
+einer These mit `formel` (ein Grundsatz, sonst ist die Formel ein
+Schemafehler) setzt sie dasselbe Feld an der Formel. `--grundsatz` nimmt
+die jüngste Fassung, setzt `art: grundsatz` und `herkunft:
+human-redaktion` und streicht `vorschlag`. Eine Maschine bleibt bei
+`vorschlag: ausgangssatz`.
+
+Eine Literaturstelle unter derselben ID umzuschreiben wäre eine
+gefälschte Bestätigung. `--stelle` legt `QLL-<id>-bestaetigt` an, mit
+`stelle.bestaetigt_von`. Die alte Quelle bleibt die unbestätigte
+Startliste.
+
+Schreibt der Wechsel einen Bestand, den `apparat validate` nicht
+durchlässt, wird er zurückgenommen. Die Dateien liegen danach wieder so
+wie vorher.
+
+### Zweitstimme (S5)
+
+```bash
+pnpm metawerk apparat einwaende --ziel <ARG-…@vN|THS-…@vN> [--backend auto|claude|gemini] [--dry-run] [--max-calls n] [--max-tokens n]
+```
+
+Prompt: `prompts/metawerk/apparat/einwaende-kritik.md`. Die Rolle sucht
+das stärkste Gegenargument, versteckte Prämissen, Begriffsverschiebungen
+und Strohmänner, und formuliert den Einwand als Steelman. Der Lauf
+schreibt `einwaende/EIN-<slug>.md` mit `status: raw`, `vorlaeufig: true`,
+`herkunft: modell-einwand`. Einwände sind im Schema nicht versioniert:
+die ID ist die Fassung, keine `@vN`-Datei. Das Ziel setzt die Pipeline,
+nicht das Modell. Das Argument, auf das der Einwand zeigt, wird nicht
+umgeschrieben.
+
+Derselbe Deckel wie die Extraktion (`budget.ts`: `APPARAT_MAX_CALLS`,
+`APPARAT_MAX_TOKENS`, sonst 2 Aufrufe und 8000 Tokens). Dasselbe
+Laufprotokoll: ein Befund `PRF-…` mit `pruefart: extraktion` und
+`protokoll.dienst: einwaende`. `auto` nimmt Claude, wenn der Schlüssel
+da ist, sonst Gemini. Tests übergeben einen Mock. `--dry-run` ruft kein
+Modell und schreibt nichts in den Apparat.
+
+Der Workflow `.github/workflows/metawerk.yml` hat den Dienst
+`apparat-einwaende`. Er öffnet einen Draft-PR. Er merged nicht und setzt
+keinen Status außer `raw`.
+
 ### Spätere Phasen
 
-Nicht gebaut. Hier, damit M3 nicht stillschweigend in sie hineinwächst.
+Nicht gebaut. Hier, damit M4 nicht stillschweigend in sie hineinwächst.
 
 | Phase | Was sie tut | Was sie nicht tut |
 |---|---|---|
-| M4 | `pnpm metawerk apparat review`: Statuswechsel und die menschliche Bestätigung von Lesart, Stelle und Grundsatz. | Keine automatische Freigabe. |
 | M5 | Veröffentlichung. Nur `aufgenommen` verlässt das Repo. | `raw` und `geprueft` bleiben privat. |
 | M6 | Literaturpflege: bestätigte DOI oder ISBN und Stellen zu den keyWorks aus `philosophyMap.ts`. Die Prüfregeln dafür laufen schon. | Keine Kennung ohne Menschen, keine Stelle ohne `bestaetigt_von`. |
 
@@ -645,3 +721,13 @@ Argumente mit `aussagenlogik` oder `modallogik` und über Grundsätze mit
 `formel`. Tests und CI rufen kein Sprachmodell. `pruefen --dry-run`
 schreibt keine Datei. `formprinzipien.md` und der handgesetzte Pilot
 bleiben, wie sie sind.
+
+## Was M4 nicht tut
+
+Keine automatische Freigabe. Weder Review noch Zweitstimme noch der
+Workflow setzen `aufgenommen` von sich aus. Kein Sprachmodell in Tests
+oder in `ci.yml`. Keine Änderung an `formprinzipien.md`. Der handgesetzte
+Pilot (`ARG-vierfache-abgrenzung-rosa@v1` und seine Thesen) wird nicht
+angefasst. Die Zweitstimme bestätigt keine Lesart, keine Stelle und
+keinen Grundsatz. Z3 bleibt die Prüfung aus M3; M4 ruft es nicht auf
+und ändert seine Regeln nicht. Kein Merge.

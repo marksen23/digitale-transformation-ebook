@@ -16,6 +16,11 @@
  *   pnpm metawerk apparat thesen [--abschnitt teil-v-1.3] [--chunks id,id] [--spannung id] [--dry-run] [--backend auto|gemini|claude] [--max-calls n] [--max-tokens n]
  *   pnpm metawerk apparat begriffe  (dieselben Optionen; Definitionen und Ausgangssatz-Vorschläge)
  *   pnpm metawerk apparat argumente (dieselben Optionen; Argumentkarten, Lesart unbestätigt)
+ *   pnpm metawerk apparat review <THS-…@vN|ARG-…@vN|QLL-…|…> --status raw|geprueft|aufgenommen|verworfen --actor <Name> [--notiz "…"] [--dry-run]
+ *   pnpm metawerk apparat review <ARG-…@vN|THS-…@vN> --lesart --actor <Name> [--dry-run]
+ *   pnpm metawerk apparat review <QLL-…> --stelle --actor <Name> [--angabe "…"] [--dry-run]
+ *   pnpm metawerk apparat review <THS-…@vN> --grundsatz --actor <Name> [--dry-run]
+ *   pnpm metawerk apparat einwaende --ziel <ARG-…@vN|THS-…@vN> [--backend auto|gemini|claude] [--dry-run] [--max-calls n] [--max-tokens n]
  *   pnpm metawerk apparat graph [--aus datei]
  *   pnpm metawerk apparat pruefen [--dry-run] [--schreiben]
  *        --fix-anchors: stellt veraltete werk:-Anker per Text-Fingerabdruck um und ergänzt fehlende
@@ -43,7 +48,9 @@ import { abschnittNachId, bekannteAbschnitte, chunksFuerAbschnitt, ladeWerkChunk
 import { graphAusDateien, graphJson } from "./apparat/graph.js";
 import { ladeBegriffe, waehleBegriffe } from "./apparat/begriffe.js";
 import { leseBudget } from "./apparat/budget.js";
+import { fuehreEinwaende } from "./apparat/einwaende.js";
 import { fuehreExtraktion, schreibeBericht, type ExtraktionsDienst } from "./apparat/lauf.js";
+import { fuehreReview, type ReviewAktion } from "./apparat/review.js";
 import { validateApparat } from "./apparat/validate.js";
 import { apparatVerzeichnis, loadApparat, loadApparatPrinzipien, zaehle } from "./apparat/store.js";
 import { waehleKandidaten, type KandidatQuelle } from "./lib/kandidaten.js";
@@ -361,8 +368,10 @@ function runValidate(base?: string): { fehler: number; warnungen: number } {
   return { fehler, warnungen };
 }
 
+const APPARAT_BEFEHLE = "validate, thesen, begriffe, argumente, review, einwaende, graph, pruefen";
+
 async function cmdApparat(): Promise<void> {
-  const sub = pos[0] ?? die("Unterbefehl fehlt. Bekannt: validate, thesen, begriffe, argumente, graph, pruefen");
+  const sub = pos[0] ?? die(`Unterbefehl fehlt. Bekannt: ${APPARAT_BEFEHLE}`);
   if (sub === "validate") {
     const base = flag("base");
     const probs = validateApparat(base ? { base } : {});
@@ -385,7 +394,117 @@ async function cmdApparat(): Promise<void> {
     await cmdApparatPruefen();
     return;
   }
-  die(`apparat ${sub} unbekannt. Bekannt: validate, thesen, begriffe, argumente, graph, pruefen`);
+  if (sub === "review") {
+    cmdApparatReview();
+    return;
+  }
+  if (sub === "einwaende") {
+    await cmdApparatEinwaende();
+    return;
+  }
+  die(`apparat ${sub} unbekannt. Bekannt: ${APPARAT_BEFEHLE}`);
+}
+
+function cmdApparatReview(): void {
+  const ziel = pos[1] ?? die("Ziel fehlt (THS-…@vN, ARG-…@vN, DEF-…@vN, QLL-…, EIN-…, ERW-…, PRF-…, OPP-…)");
+  const aktionen = [
+    has("status") ? "status" : "",
+    has("lesart") ? "lesart" : "",
+    has("stelle") ? "stelle" : "",
+    has("grundsatz") ? "grundsatz" : "",
+  ].filter(Boolean);
+  if (aktionen.length !== 1) {
+    die("Genau eine Aktion: --status, --lesart, --stelle oder --grundsatz");
+  }
+  let aktion: ReviewAktion;
+  if (has("status")) {
+    const to = flag("status");
+    if (!to || !STATUS.includes(to as Status)) {
+      die(`--status ist ${STATUS.join("|")}`);
+    }
+    aktion = { typ: "status", to: to as Status, ...(flag("notiz") ? { notiz: flag("notiz") } : {}) };
+  } else if (has("lesart")) {
+    aktion = { typ: "lesart", ...(flag("notiz") ? { notiz: flag("notiz") } : {}) };
+  } else if (has("stelle")) {
+    aktion = {
+      typ: "stelle",
+      ...(flag("angabe") ? { angabe: flag("angabe") } : {}),
+      ...(flag("notiz") ? { notiz: flag("notiz") } : {}),
+    };
+  } else {
+    aktion = { typ: "grundsatz", ...(flag("notiz") ? { notiz: flag("notiz") } : {}) };
+  }
+  const dir = apparatVerzeichnis();
+  try {
+    const ergebnis = fuehreReview({
+      dir,
+      ziel,
+      aktion,
+      actor: flag("actor"),
+      ts: now(),
+      dryRun: has("dry-run"),
+      pruefen: () => validateApparat({}),
+    });
+    console.log(ergebnis.text);
+    if (ergebnis.geschrieben) console.log(`✓ geschrieben`);
+    else console.log("✓ Dry-Run, nichts geschrieben");
+  } catch (e) {
+    die(e instanceof Error ? e.message : String(e));
+  }
+}
+
+async function cmdApparatEinwaende(): Promise<void> {
+  const zielRoh = flag("ziel") ?? die("--ziel fehlt (ARG-…@vN oder THS-…@vN, mehrere durch Komma)");
+  const ziele = zielRoh.split(",").map(s => s.trim()).filter(Boolean);
+  if (!ziele.length) die("--ziel fehlt (ARG-…@vN oder THS-…@vN)");
+  const maxCalls = flagZahl("max-calls");
+  const maxTokens = flagZahl("max-tokens");
+  const budget = leseBudget({
+    ...(maxCalls !== undefined ? { maxAufrufe: maxCalls } : {}),
+    ...(maxTokens !== undefined ? { maxTokens } : {}),
+  });
+  const prompt = parsePromptTemplate(
+    fs.readFileSync(path.join(ROOT, "prompts/metawerk/apparat/einwaende-kritik.md"), "utf8")
+  );
+  const backend = flag("backend") ?? "auto";
+  if (backend !== "auto" && backend !== "gemini" && backend !== "claude") {
+    die("--backend ist auto, gemini oder claude");
+  }
+  let rufe: LaufRuf | undefined;
+  if (!has("dry-run")) {
+    const { availableBackends, callModel } = await import("./lib/llm.js");
+    const av = availableBackends();
+    const gewählt = backend === "auto" ? (av.claude ? "claude" : av.gemini ? "gemini" : "") : backend;
+    if (!gewählt) {
+      die("Kein Schlüssel gesetzt (ANTHROPIC_API_KEY oder GEMINI_API_KEY). Mit --dry-run läuft die Zweitstimme ohne Modell. auto nimmt Claude, sonst Gemini.");
+    }
+    if (gewählt === "gemini" && !av.gemini) die("GEMINI_API_KEY fehlt (--backend gemini).");
+    if (gewählt === "claude" && !av.claude) die("ANTHROPIC_API_KEY fehlt (--backend claude).");
+    rufe = (system, user) => callModel(system, user, gewählt, { temperature: 0.4, maxTokens: 2048 });
+  }
+  const ergebnis = await fuehreEinwaende({
+    ziele,
+    dir: apparatVerzeichnis(),
+    prompt,
+    budget,
+    jetzt: now(),
+    dryRun: has("dry-run"),
+    ...(rufe ? { rufe } : {}),
+  });
+  if (ergebnis.dryRun) {
+    const datei = schreibeBericht(ROOT, "einwaende", now(), ergebnis.bericht);
+    console.log(`· Ziele ${ziele.join(", ")}`);
+    console.log(`· Budget: höchstens ${budget.maxAufrufe} Aufrufe, ${budget.maxTokens} Tokens`);
+    console.log(`✓ Dry-Run (kein Modell-Aufruf): ${rel(datei)}`);
+    if (ergebnis.fehler) die(ergebnis.fehler);
+    return;
+  }
+  for (const f of ergebnis.geschrieben) console.log(`· ${f}`);
+  if (ergebnis.protokoll) {
+    console.log(`· Modell ${ergebnis.protokoll.modell} · Aufrufe ${ergebnis.protokoll.aufrufe} · angenommen ${ergebnis.protokoll.angenommen.length}`);
+  }
+  if (ergebnis.fehler) die(ergebnis.fehler);
+  console.log("✓ apparat einwaende: Status raw, vorläufig, nichts freigegeben");
 }
 
 function cmdApparatGraph(): void {
