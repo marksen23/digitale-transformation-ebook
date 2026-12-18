@@ -8,6 +8,15 @@ import path from "node:path";
 import type { PromptTemplate } from "../lib/spec.js";
 import { writeNew } from "../lib/store.js";
 import type { AbschnittChunk, AbschnittSpec } from "./abschnitt.js";
+import {
+  argumentRel,
+  baueArgument,
+  filterArgumente,
+  refDesArguments,
+  type ArgumentImGang,
+  type GeprueftesArgument,
+  type TheseImGang,
+} from "./argumente.js";
 import type { BegriffEintrag } from "./begriffe.js";
 import { darfRufen, schaetzeTokens, type BudgetGrenzen } from "./budget.js";
 import {
@@ -32,9 +41,11 @@ import {
   type VerworfenEintrag,
 } from "./extraktion.js";
 import {
+  renderArgument,
   renderBefund,
   renderDefinition,
   renderThese,
+  type ArgumentRecord,
   type DefinitionRecord,
   type ExtraktionsProtokoll,
   type TheseRecord,
@@ -45,7 +56,7 @@ export type ModellRuf = (
   user: string
 ) => Promise<{ text: string; model: string } | { error: string }>;
 
-export type ExtraktionsDienst = "thesen" | "begriffe";
+export type ExtraktionsDienst = "thesen" | "begriffe" | "argumente";
 
 export interface LaufOptionen {
   dienst: ExtraktionsDienst;
@@ -56,6 +67,8 @@ export interface LaufOptionen {
   begriffe: BegriffEintrag[];
   bestandThesen: TheseRecord[];
   bestandDefinitionen: DefinitionRecord[];
+  /** Für `argumente`. Sonst leer. */
+  bestandArgumente?: ArgumentRecord[];
   quellen: Set<string>;
   prinzipienVersion: number;
   prinzipienText: string;
@@ -80,7 +93,19 @@ export interface LaufErgebnis {
 
 const MAX_VERSUCHE = 2;
 
+function thesenFuerArgumente(opts: LaufOptionen): TheseRecord[] {
+  const chunks = new Set(opts.chunks.map(c => c.id));
+  return opts.bestandThesen.filter(t => {
+    if (t.status === "verworfen") return false;
+    if (t.spannungen.includes(opts.spannung)) return true;
+    const id = t.werk_anker?.startsWith("werk:") ? t.werk_anker.slice("werk:".length) : "";
+    return id.length > 0 && chunks.has(id);
+  });
+}
+
 export async function fuehreExtraktion(opts: LaufOptionen): Promise<LaufErgebnis> {
+  const sichtbareThesen = opts.dienst === "argumente" ? thesenFuerArgumente(opts) : opts.bestandThesen;
+  const bestandArgumente = opts.bestandArgumente ?? [];
   const montage = montierePrompt({
     abschnittId: opts.abschnitt.id,
     abschnittTitel: opts.abschnitt.titel,
@@ -88,7 +113,7 @@ export async function fuehreExtraktion(opts: LaufOptionen): Promise<LaufErgebnis
     spannungTitel: opts.spannungTitel,
     chunks: opts.chunks,
     begriffe: opts.begriffe,
-    bestandThesen: opts.bestandThesen.map(t => ({
+    bestandThesen: sichtbareThesen.map(t => ({
       id: t.id,
       version: t.version,
       satz: t.satz,
@@ -98,6 +123,13 @@ export async function fuehreExtraktion(opts: LaufOptionen): Promise<LaufErgebnis
       ref: `${d.id}@v${d.version}`,
       definiens: d.definiens,
     })),
+    bestandArgumente: bestandArgumente
+      .filter(a => a.status !== "verworfen")
+      .map(a => ({
+        ref: `${a.id}@v${a.version}`,
+        praemissen: a.praemissen,
+        folgerung: a.folgerung,
+      })),
     prinzipienVersion: opts.prinzipienVersion,
     prinzipienText: opts.prinzipienText,
     prompt: opts.prompt,
@@ -164,6 +196,7 @@ export async function fuehreExtraktion(opts: LaufOptionen): Promise<LaufErgebnis
   const schemaFehler: VerworfenEintrag[] = [];
   let thesen: GepruefteThese[] = [];
   let definitionen: GepruefteDefinition[] = [];
+  let argumente: GeprueftesArgument[] = [];
   let verworfen: VerworfenEintrag[] = [];
   let geparst = false;
 
@@ -211,6 +244,38 @@ export async function fuehreExtraktion(opts: LaufOptionen): Promise<LaufErgebnis
       geparst = true;
       break;
     }
+    if (opts.dienst === "argumente") {
+      const theseMap = new Map<string, TheseImGang>();
+      for (const t of sichtbareThesen) {
+        theseMap.set(`${t.id}@v${t.version}`, {
+          ref: `${t.id}@v${t.version}`,
+          status: t.status,
+          anker: t.anker,
+          ...(t.anker_fingerprints ? { fingerprints: t.anker_fingerprints } : {}),
+        });
+      }
+      const bestand: ArgumentImGang[] = bestandArgumente.map(a => ({
+        id: a.id,
+        ref: `${a.id}@v${a.version}`,
+        status: a.status,
+        praemissen: a.praemissen,
+        folgerung: a.folgerung,
+      }));
+      const gefiltert = filterArgumente(json.wert, {
+        thesen: theseMap,
+        bestand,
+        max: EXTRAKTION_GRENZEN.maxArgumente,
+      });
+      if (gefiltert.ganzUngueltig) {
+        schemaFehler.push({ grund: "schema", hinweis: gefiltert.ganzUngueltig });
+        user = korrektur(montage.user, gefiltert.ganzUngueltig);
+        continue;
+      }
+      argumente = gefiltert.gueltig;
+      verworfen = [...schemaFehler, ...gefiltert.verworfen];
+      geparst = true;
+      break;
+    }
     const gefiltert = filterBegriffe(json.wert, {
       chunks,
       begriffe: new Set(opts.begriffe.map(b => b.id)),
@@ -253,6 +318,19 @@ export async function fuehreExtraktion(opts: LaufOptionen): Promise<LaufErgebnis
       if (schreibe(opts.dir, rel, renderDefinition(rec), verworfen, rec.id)) {
         geschrieben.push(rel);
         angenommen.push(refDerDefinition(rec));
+      }
+    }
+    for (const k of argumente) {
+      const rec = baueArgument(k, {
+        spannung: opts.spannung,
+        modell: modellDerDateien,
+        jetzt: opts.jetzt,
+        prinzipienVersion: opts.prinzipienVersion,
+      });
+      const rel = argumentRel(rec);
+      if (schreibe(opts.dir, rel, renderArgument(rec), verworfen, rec.id)) {
+        geschrieben.push(rel);
+        angenommen.push(refDesArguments(rec));
       }
     }
     for (const k of thesen) {
@@ -357,7 +435,9 @@ function baueBericht(
     "",
     "Keine Datei wird geschrieben. Kein Modell wird aufgerufen.",
     "Ein echter Lauf schreibt nur status raw, vorlaeufig true, herkunft meta-rekonstruktion, und nennt das Modell.",
-    "Ausgangssatz-Vorschläge tragen art these und vorschlag ausgangssatz. art grundsatz entsteht nicht.",
+    opts.dienst === "argumente"
+      ? "Argumentkarten tragen notation argumentkarte und lesart_bestaetigt_von null. Eine Formel und ein Grundsatz entstehen nicht."
+      : "Ausgangssatz-Vorschläge tragen art these und vorschlag ausgangssatz. art grundsatz entsteht nicht.",
     "Das Laufprotokoll ist ein Befund PRF-… mit Modell, Tokens, Eingabe-Hash und den verworfenen Kandidaten.",
     "",
     "## SYSTEM",

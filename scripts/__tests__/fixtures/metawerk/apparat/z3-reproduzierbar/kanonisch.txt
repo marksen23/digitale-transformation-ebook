@@ -1,0 +1,8 @@
+formale-gueltigkeit
+aussagenlogik
+lesart-bestaetigt:ja
+praemissen:
+P
+P → Q
+folgerung:
+Q

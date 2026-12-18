@@ -70,6 +70,11 @@ jobs:
             pnpm metawerk validate
             pnpm metawerk apparat validate
           fi
+      # Z3 (z3-solver, WASM) prüft formalisierte Argumente und Grundsätze.
+      # Der Pilot hat keine Formeln; der Lauf initialisiert Z3 trotzdem
+      # (Selbsttest Modus Ponens) und schreibt nichts.
+      - name: Apparat Z3 (Gültigkeit und Konsistenz, dry-run)
+        run: pnpm metawerk apparat pruefen --dry-run
       - name: Playwright (Smoke, axe, offline)
         run: |
           pnpm exec playwright install --with-deps chromium

@@ -34,6 +34,7 @@ export const EXTRAKTION_GRENZEN = {
   maxThesen: 8,
   maxDefinitionen: 6,
   maxAusgangssaetze: 4,
+  maxArgumente: 4,
 } as const;
 
 /** Kürzer ist ein Wort, keine Stelle. */
@@ -482,7 +483,7 @@ export function baueDefinition(
   return rec;
 }
 
-export function befundId(dienst: "thesen" | "begriffe", ts: string, hash: string): string {
+export function befundId(dienst: "thesen" | "begriffe" | "argumente", ts: string, hash: string): string {
   const stempel = ts.replace(/\D/g, "").slice(0, 17) || "0";
   return `PRF-${dienst}-${stempel}-${hash.slice(0, 6)}`;
 }
@@ -552,6 +553,7 @@ export interface MontageEingabe {
   begriffe: BegriffEintrag[];
   bestandThesen: Array<{ id: string; version: number; satz: string; zitat: string }>;
   bestandDefinitionen: Array<{ ref: string; definiens: string }>;
+  bestandArgumente: Array<{ ref: string; praemissen: string[]; folgerung: string }>;
   prinzipienVersion: number;
   prinzipienText: string;
   prompt: PromptTemplate;
@@ -580,9 +582,11 @@ export function montierePrompt(
     BEGRIFFE: begriffBlock(eingabe.begriffe),
     BESTAND_THESEN: thesenBlock(eingabe.bestandThesen),
     BESTAND_DEFINITIONEN: definitionsBlock(eingabe.bestandDefinitionen),
+    BESTAND_ARGUMENTE: argumenteBlock(eingabe.bestandArgumente),
     MAX_THESEN: EXTRAKTION_GRENZEN.maxThesen,
     MAX_DEFINITIONEN: EXTRAKTION_GRENZEN.maxDefinitionen,
     MAX_AUSGANGSSAETZE: EXTRAKTION_GRENZEN.maxAusgangssaetze,
+    MAX_ARGUMENTE: EXTRAKTION_GRENZEN.maxArgumente,
   };
   const system = fuellePrompt(eingabe.prompt.system, vars);
   const user = fuellePrompt(eingabe.prompt.user, vars);
@@ -624,6 +628,15 @@ function thesenBlock(
 function definitionsBlock(xs: Array<{ ref: string; definiens: string }>): string {
   if (!xs.length) return "(keine)";
   return xs.map(d => `- ${d.ref}: ${eineZeile(d.definiens)}`).join("\n");
+}
+
+function argumenteBlock(
+  xs: Array<{ ref: string; praemissen: string[]; folgerung: string }>
+): string {
+  if (!xs.length) return "(keine)";
+  return xs
+    .map(a => `- ${a.ref}: ${a.praemissen.join(", ")} → ${a.folgerung}`)
+    .join("\n");
 }
 
 function eineZeile(s: string): string {
