@@ -1,16 +1,21 @@
 name: Erkenntnisse neu erzeugen
 
 # Inkrementell: neue Kernsatz-Entwürfe und Master nur für Anker mit genug
-# neuen Varianten. Wenn sich nichts geändert hat, kein Commit.
+# neuen Varianten. Wenn sich nichts geändert hat, kein Commit — es sei denn,
+# die öffentliche englische Datei deckt den deutschen Kanon nicht. Dann baut
+# build-kernsatz-en.ts sie aus content/i18n nach, der Lesertest muss grün
+# sein, und nur diese Datei wird committet. Der Erzeugungslauf selbst meldet
+# in dem Fall changed=false (Stand 14.12.2026: fünf bereits akzeptierte
+# Kernsätze ohne englische Entsprechung).
 #
 # Sonntag 05:00 UTC, eine Stunde nach dem täglichen Auto-Curate (04:00 UTC).
 # Zusätzlich einmalig, wenn .github/triggers/regenerate-erkenntnisse auf main
 # geändert wird — workflow_dispatch ist dafür nicht nötig.
 #
-# Sind Stimme, Vollständigkeit und der Validator grün, geht das Ergebnis
-# direkt nach main (wie die Log- und Snapshot-Commits), mit Retry bei
-# non-fast-forward. Ein Fehlschlag kommentiert ein offenes Issue und legt
-# nicht bei jedem Lauf ein neues an.
+# Sind Stimme, Vollständigkeit, der Validator und die Kernsatz-Übersetzung
+# grün, geht das Ergebnis direkt nach main (wie die Log- und Snapshot-Commits),
+# mit Retry bei non-fast-forward. Ein Fehlschlag kommentiert ein offenes Issue
+# und legt nicht bei jedem Lauf ein neues an.
 
 on:
   schedule:
@@ -71,6 +76,12 @@ jobs:
           fs.appendFileSync(process.env.GITHUB_OUTPUT, `index=${r.needsIndexRebuild ? "true" : "false"}\n`);
           EOF
 
+      # changed=false heißt nur: dieser Lauf hat nichts destilliert. Die
+      # englische Datei kann dem schon committeten Kanon trotzdem hinterherhinken.
+      - name: Englische Kernsätze fällig?
+        id: en
+        run: pnpm tsx scripts/build-kernsatz-en.ts --plan
+
       - name: Index aus dem lokalen Korpus bauen
         if: steps.regen.outputs.changed == 'true' && steps.regen.outputs.index == 'true'
         env:
@@ -94,6 +105,22 @@ jobs:
         if: steps.regen.outputs.changed == 'true'
         run: pnpm tsx scripts/validate-resonanzen.ts
 
+      # Strenger Bau, nach dem Validator: eine fehlende Übersetzung in
+      # content/i18n blockiert den Push, nicht die Prüfung der deutschen
+      # Texte. Das Script übersetzt nicht und liest keinen Schlüssel; die
+      # Gemini-Secrets liegen an wie bei den anderen Schritten dieses Jobs.
+      - name: Englische Kernsätze bauen
+        if: steps.en.outputs.run == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_FALLBACK: ${{ secrets.GEMINI_API_KEY_FALLBACK }}
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+        run: pnpm tsx scripts/build-kernsatz-en.ts
+
+      - name: Kernsatz-Übersetzungen gegen den Kanon prüfen
+        if: "${{ always() && !cancelled() && (steps.regen.outputs.changed == 'true' || steps.en.outputs.run == 'true') }}"
+        run: pnpm exec vitest run client/src/lib/__tests__/kernsatzI18n.test.ts
+
       - name: Bericht
         if: always()
         run: |
@@ -107,7 +134,7 @@ jobs:
           fi
 
       - name: Commit und Push auf main
-        if: steps.regen.outputs.changed == 'true'
+        if: steps.regen.outputs.changed == 'true' || steps.en.outputs.run == 'true'
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -117,6 +144,7 @@ jobs:
             client/public/resonanzen-erkenntnis-drafts.json \
             client/public/resonanzen-erkenntnis-withdrawn.json \
             client/public/resonanzen-erkenntnisse.json \
+            client/public/resonanzen-erkenntnisse-en.json \
             client/public/resonanzen-index.json \
             client/public/resonanzen-embeddings.json \
             client/public/resonanzen-erkenntnis-candidates.json \
@@ -135,13 +163,25 @@ jobs:
             echo "Keine Änderungen."
             exit 0
           fi
-          git commit -m "$(cat <<'EOF'
+          if [ "${{ steps.regen.outputs.changed }}" = "true" ]; then
+            MSG=$(cat <<'EOF'
           feat(erkenntnisse): neue Kernsatz-Entwürfe und fällige Master
 
           Nur Anker mit genug neuen Varianten und Kandidaten ohne Entwurf.
-          Unveränderte Erkenntnisse bleiben stehen.
+          Unveränderte Erkenntnisse bleiben stehen. Die englische Datei wird
+          mit committet, wenn der Bau sie geändert hat.
           EOF
-          )"
+            )
+          else
+            MSG=$(cat <<'EOF'
+          feat(i18n): englische Kernsätze an den veröffentlichten Kanon angeglichen
+
+          Der Lauf hat nichts neu erzeugt. Die öffentliche Übersetzung hinkte
+          dem schon committeten deutschen Kanon hinterher und wurde nachgezogen.
+          EOF
+            )
+          fi
+          git commit -m "$MSG"
           BRANCH="${{ github.ref_name }}"
           if [ "$BRANCH" != "main" ]; then
             git push origin "HEAD:$BRANCH"
@@ -212,6 +252,9 @@ jobs:
       - name: Issue bei Fehlschlag
         if: failure()
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3  # v9.0.0
+        env:
+          EN_RUN: ${{ steps.en.outputs.run }}
+          EN_MISSING: ${{ steps.en.outputs.missing }}
         with:
           script: |
             const fs = require('fs');
@@ -221,8 +264,12 @@ jobs:
             try {
               report = fs.readFileSync('regenerate-erkenntnisse-report.json', 'utf8').slice(0, 4000);
             } catch { report = '_kein Bericht_'; }
+            const enRun = process.env.EN_RUN || 'unbekannt';
+            const enMissing = process.env.EN_MISSING || 'unbekannt';
             const body = [
               `Lauf fehlgeschlagen bei \`${sha}\`.`,
+              ``,
+              `Englisch: Bau nötig \`${enRun}\`, fehlende Kernsätze \`${enMissing}\`.`,
               ``,
               run,
               ``,
