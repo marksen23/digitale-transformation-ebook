@@ -130,7 +130,10 @@ async function main() {
     console.log(`\n[auto-curate] FERTIG — ${ok} angewandt, ${fail} fehlgeschlagen (${data.scored} frisch bewertet${data.rescored ? `, ${data.rescored} neu bewertet [${data.judgeModel}]` : ""}).`);
     if (data.scoreOnly) console.log(`[auto-curate] score-only: NUR bewertet, KEIN Status geändert. ${data.counts.approve} würden bei echtem --apply approved. Verteilung oben prüfen, dann bewusst applyen.`);
     else if (data.skipReject) console.log(`[auto-curate] approve-only: ${data.counts.reject} Rejects NICHT angewandt — bleiben raw für manuelle Sichtung.`);
-    if (fail > 0) console.log("[auto-curate] Fehler:", (data.applied ?? []).filter(a => !a.ok).slice(0, 5));
+    if (fail > 0) {
+      console.log("[auto-curate] Fehler:", (data.applied ?? []).filter(a => !a.ok).slice(0, 5));
+      process.exit(1);
+    }
   } else {
     console.log("\n[auto-curate] PREVIEW — nichts geändert. Mit `--apply` (und ADMIN_TOKEN) ausführen.");
   }

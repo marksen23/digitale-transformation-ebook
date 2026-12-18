@@ -5,7 +5,7 @@
 import type express from "express";
 import { isAdminRequest } from "../../lib/adminToken.js";
 import { type AutoCurateThresholds } from "../../lib/adminConfig.js";
-import { removeManyFromIndex, updateInIndex } from "../../lib/indexUpdater.js";
+import { getIndexUpdaterHealth, removeManyFromIndex, updateInIndex } from "../../lib/indexUpdater.js";
 import { invalidateResonanzRetrievalCache } from "../../lib/werkRetrieval.js";
 import { OUTPUT_VOICE_RULE } from "../../lib/promptSafety.js";
 export function checkAdminToken(req: express.Request): boolean {
@@ -212,7 +212,20 @@ export async function curateEntryStatus(
   // S1: live-Index synchron — AWAIT (nicht fire-and-forget), damit der
   // Schreibvorgang abgeschlossen ist, bevor wir antworten. updateInIndex
   // hat jetzt Retry-on-conflict, verwirft also keine Updates mehr still.
-  await updateInIndex(id, { status });
+  // Ein false hier darf nicht als Erfolg nach außen gehen: das Markdown
+  // ist schon umgestellt, der Index aber nicht, und Auto-Curate läse sonst
+  // weiter den alten Status.
+  const indexOk = await updateInIndex(id, { status });
+  if (!indexOk) {
+    const reason = getIndexUpdaterHealth().lastMutateError?.reason;
+    return {
+      ok: false,
+      code: 502,
+      error: reason
+        ? `Status im Markdown gesetzt, Live-Index nicht nachgezogen: ${reason}`
+        : "Status im Markdown gesetzt, Live-Index nicht nachgezogen.",
+    };
+  }
   invalidateResonanzRetrievalCache();         // R1: Retrieval-Pool invalidieren
   return { ok: true, oldStatus, path: file.path };
 }

@@ -16,6 +16,17 @@
  * Fail-soft wie der Rest des Logging-Pipelines: jeder Fehler → console.warn,
  * keine Exception, User merkt nichts.
  */
+import {
+  INDEX_TOKEN_MISSING,
+  contentsGetFailure,
+  decodeGithubBlob,
+  httpStatusDetail,
+  interpretContentsJson,
+  isContentsTooLarge,
+  isIndexDocument,
+  largeIndexReadFailure,
+  type ContentsMeta,
+} from "./githubContents.js";
 import { redactSecrets } from "./geminiHttp.js";
 import { isNonFastForwardConflict } from "./resonanz-log-utils.js";
 
@@ -86,25 +97,173 @@ export function getIndexUpdaterHealth() {
 // Vorher: append-Logik inline. Jetzt: gemeinsame Lese/Schreib-Pfade,
 // damit remove + update dieselbe SHA-Behandlung + Retry-Semantik haben.
 
-async function fetchIndex(token: string): Promise<{ index: IndexFile; sha: string | null }> {
-  const url = `${GITHUB_API}/repos/${REPO_OWNER}/${REPO_NAME}/contents/${INDEX_PATH}?ref=${REPO_BRANCH}`;
-  const res = await fetch(url, {
-    headers: {
-      "Authorization": `Bearer ${token}`,
-      "Accept": "application/vnd.github+json",
-      "X-GitHub-Api-Version": "2022-11-28",
-      "User-Agent": "dt-index-updater",
-    },
-  });
+interface FetchedIndex {
+  index: IndexFile;
+  sha: string | null;
+  missing: boolean;
+  /** Gesetzt, wenn die Datei da ist, aber keine SHA für den bedingten PUT. */
+  shaError: string | null;
+}
+
+function githubHeaders(token: string, accept: string): Record<string, string> {
+  return {
+    Authorization: `Bearer ${token}`,
+    Accept: accept,
+    "X-GitHub-Api-Version": "2022-11-28",
+    "User-Agent": "dt-index-updater",
+  };
+}
+
+function emptyIndex(): IndexFile {
+  return { generatedAt: new Date().toISOString(), count: 0, entries: [] };
+}
+
+function contentsUrl(): string {
+  return `${GITHUB_API}/repos/${REPO_OWNER}/${REPO_NAME}/contents/${INDEX_PATH}?ref=${REPO_BRANCH}`;
+}
+
+function blobUrl(sha: string): string {
+  return `${GITHUB_API}/repos/${REPO_OWNER}/${REPO_NAME}/git/blobs/${sha}`;
+}
+
+function parseIndexDocument(text: string, via: string): IndexFile {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(text);
+  } catch (err) {
+    const detail = err instanceof Error ? err.message : String(err);
+    throw new Error(`Index nicht ladbar (${via}): JSON ungültig — ${detail}`);
+  }
+  if (!parsed || typeof parsed !== "object" || !Array.isArray((parsed as { entries?: unknown }).entries)) {
+    throw new Error(`Index nicht ladbar (${via}): JSON ohne entries[]`);
+  }
+  return parsed as IndexFile;
+}
+
+let _loggedOmittedBody = false;
+function noteOmittedBody(size: number | null): void {
+  if (_loggedOmittedBody) return;
+  _loggedOmittedBody = true;
+  const bytes = size == null ? "" : ` (${size} Bytes)`;
+  console.info(`[indexUpdater] Contents-API lässt den Index-Body weg${bytes} — lese über Roh-Media-Type oder Blob-API`);
+}
+
+/** SHA über Commit → Trees, wenn die Contents-Antwort keine mitliefert (403 too_large). */
+async function resolveBlobSha(token: string): Promise<{ sha: string | null; detail: string }> {
+  const headers = githubHeaders(token, "application/vnd.github+json");
+  const base = `${GITHUB_API}/repos/${REPO_OWNER}/${REPO_NAME}`;
+  const commitRes = await fetch(`${base}/commits/${REPO_BRANCH}`, { headers });
+  if (!commitRes.ok) {
+    return { sha: null, detail: httpStatusDetail(commitRes.status, commitRes.statusText, await commitRes.text().catch(() => "")) };
+  }
+  const commit = await commitRes.json() as { commit?: { tree?: { sha?: string } } };
+  let treeSha = commit.commit?.tree?.sha;
+  if (!treeSha) return { sha: null, detail: "Commit ohne Tree-SHA" };
+  const parts = INDEX_PATH.split("/");
+  for (let i = 0; i < parts.length; i++) {
+    const treeRes = await fetch(`${base}/git/trees/${treeSha}`, { headers });
+    if (!treeRes.ok) {
+      return { sha: null, detail: httpStatusDetail(treeRes.status, treeRes.statusText, await treeRes.text().catch(() => "")) };
+    }
+    const tree = await treeRes.json() as { tree?: Array<{ path?: string; sha?: string; type?: string }> };
+    const node = tree.tree?.find(entry => entry.path === parts[i]);
+    if (!node?.sha) return { sha: null, detail: `Pfad ${parts.slice(0, i + 1).join("/")} nicht im Tree` };
+    if (i === parts.length - 1) {
+      if (node.type && node.type !== "blob") return { sha: null, detail: `Pfad ${INDEX_PATH} ist kein Blob` };
+      return { sha: node.sha, detail: "tree" };
+    }
+    treeSha = node.sha;
+  }
+  return { sha: null, detail: "Pfad leer" };
+}
+
+/**
+ * Roh-Media-Type, sonst Blob-API. `meta.sha` bleibt leer, wenn nur der
+ * 403-too_large-Body kam — dann löst der Aufrufer die SHA über den Tree auf.
+ */
+async function readOmittedBody(token: string, url: string, meta: ContentsMeta): Promise<{ text: string; sha: string | null }> {
+  noteOmittedBody(meta.size);
+  const rawRes = await fetch(url, { headers: githubHeaders(token, "application/vnd.github.raw") });
+  let rawDetail: string;
+  if (rawRes.ok) {
+    const text = await rawRes.text();
+    if (isIndexDocument(text)) return { text, sha: meta.sha };
+    rawDetail = "HTTP 200, aber kein Index-JSON";
+  } else {
+    rawDetail = httpStatusDetail(rawRes.status, rawRes.statusText, await rawRes.text().catch(() => ""));
+  }
+
+  let sha = meta.sha;
+  let shaDetail = "keine Blob-SHA in der Contents-Antwort";
+  if (!sha) {
+    const resolved = await resolveBlobSha(token);
+    sha = resolved.sha;
+    shaDetail = resolved.detail;
+  }
+  if (!sha) throw new Error(largeIndexReadFailure(meta.size, rawDetail, shaDetail));
+
+  const blobRes = await fetch(blobUrl(sha), { headers: githubHeaders(token, "application/vnd.github+json") });
+  if (!blobRes.ok) {
+    const blobDetail = httpStatusDetail(blobRes.status, blobRes.statusText, await blobRes.text().catch(() => ""));
+    throw new Error(largeIndexReadFailure(meta.size, rawDetail, blobDetail));
+  }
+  try {
+    return { text: decodeGithubBlob(await blobRes.text()), sha };
+  } catch (err) {
+    const blobDetail = err instanceof Error ? err.message : String(err);
+    throw new Error(largeIndexReadFailure(meta.size, rawDetail, blobDetail));
+  }
+}
+
+async function attachSha(token: string, sha: string | null): Promise<{ sha: string | null; shaError: string | null }> {
+  if (sha) return { sha, shaError: null };
+  const resolved = await resolveBlobSha(token);
+  return resolved.sha
+    ? { sha: resolved.sha, shaError: null }
+    : { sha: null, shaError: resolved.detail };
+}
+
+async function fetchIndex(token: string): Promise<FetchedIndex> {
+  const url = contentsUrl();
+  const res = await fetch(url, { headers: githubHeaders(token, "application/vnd.github+json") });
   if (res.status === 404) {
-    return { index: { generatedAt: new Date().toISOString(), count: 0, entries: [] }, sha: null };
+    return { index: emptyIndex(), sha: null, missing: true, shaError: null };
   }
-  if (!res.ok) {
-    throw new Error(`GET index: ${res.status} ${res.statusText}`);
+  const bodyText = await res.text();
+  if (!res.ok && !isContentsTooLarge(res.status, bodyText)) {
+    throw new Error(contentsGetFailure(res.status, res.statusText, bodyText));
   }
-  const data = await res.json();
-  const content = Buffer.from(data.content, "base64").toString("utf-8");
-  return { index: JSON.parse(content), sha: data.sha };
+
+  if (res.ok) {
+    const decision = interpretContentsJson(bodyText);
+    if (decision.kind === "inline") {
+      const attached = await attachSha(token, decision.meta.sha);
+      return {
+        index: parseIndexDocument(decision.text, "Contents-API"),
+        sha: attached.sha,
+        missing: false,
+        shaError: attached.shaError,
+      };
+    }
+    const omitted = await readOmittedBody(token, url, decision.meta);
+    const attached = await attachSha(token, omitted.sha);
+    return {
+      index: parseIndexDocument(omitted.text, "Roh-Abruf"),
+      sha: attached.sha,
+      missing: false,
+      shaError: attached.shaError,
+    };
+  }
+
+  // 403/422 too_large: kein SHA im Fehler-Body. Roh-Abruf, SHA danach über den Tree.
+  const omitted = await readOmittedBody(token, url, { sha: null, size: null, encoding: "none" });
+  const attached = await attachSha(token, omitted.sha);
+  return {
+    index: parseIndexDocument(omitted.text, "Roh-Abruf"),
+    sha: attached.sha,
+    missing: false,
+    shaError: attached.shaError,
+  };
 }
 
 async function putIndex(token: string, index: IndexFile, sha: string | null, message: string): Promise<"ok" | "conflict" | "error"> {
@@ -128,7 +287,7 @@ async function putIndex(token: string, index: IndexFile, sha: string | null, mes
   if (putRes.ok) return "ok";
   if (putRes.status === 409) return "conflict";
   const txt = await putRes.text().catch(() => "");
-  throw new Error(`PUT index: ${putRes.status} ${putRes.statusText} — ${txt.slice(0, 150)}`);
+  throw new Error(redactSecrets(`PUT index: ${httpStatusDetail(putRes.status, putRes.statusText, txt)}`));
 }
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
@@ -154,10 +313,13 @@ async function mutateIndexWithRetry(
   maxAttempts = 10,
 ): Promise<"ok" | "noop" | "failed"> {
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
-    const { index, sha } = await fetchIndex(token);
-    const updated = apply(index);
+    const read = await fetchIndex(token);
+    const updated = apply(read.index);
     if (updated === null) return "noop";
-    const result = await putIndex(token, updated, sha, message);
+    if (!read.missing && !read.sha) {
+      throw new Error(`Index nicht schreibbar: keine Blob-SHA für den bedingten PUT.${read.shaError ? ` ${read.shaError}` : ""}`);
+    }
+    const result = await putIndex(token, updated, read.sha, message);
     if (result === "ok") return "ok";
     // conflict → frischen SHA holen + Mutation neu anwenden, nach Backoff
     await sleep(150 * (attempt + 1) + Math.floor(Math.random() * 150));
@@ -218,15 +380,38 @@ export async function removeManyFromIndex(ids: string[]): Promise<boolean> {
  * nearDuplicates, novelty, ai_score) pro Eintrag brauchen. Die Felder sind
  * im IndexEntry-Typ nicht deklariert (build-time), aber im JSON vorhanden —
  * der Aufrufer liest sie über eine eigene, reichere Sicht.
+ *
+ * Dateien über 1 MB liefert die Contents-API ohne Body (`encoding: "none"`).
+ * fetchIndex liest sie dann über den Roh-Media-Type. Schlägt das fehl, steht
+ * der konkrete Grund in lastIndexLoadError() — nicht die Vermutung, das
+ * Token fehle.
  */
+let _lastLoadError: string | null = null;
+
+/** Letzter Grund, warum loadIndex() null geliefert hat. null nach einem erfolgreichen Lesen. */
+export function lastIndexLoadError(): string | null {
+  return _lastLoadError;
+}
+
 export async function loadIndex(): Promise<IndexEntry[] | null> {
   const token = process.env.GITHUB_TOKEN;
-  if (!token) return null;
+  if (!token) {
+    _lastLoadError = INDEX_TOKEN_MISSING;
+    return null;
+  }
   try {
-    const { index } = await fetchIndex(token);
-    return index.entries;
+    const read = await fetchIndex(token);
+    if (read.missing) {
+      _lastLoadError = redactSecrets(
+        `Index nicht ladbar: ${INDEX_PATH} liegt auf Branch ${REPO_BRANCH} nicht (HTTP 404).`,
+      );
+      return null;
+    }
+    _lastLoadError = null;
+    return read.index.entries;
   } catch (err) {
-    console.error(`[indexUpdater] loadIndex FAILED: ${errorReason(err)}`);
+    _lastLoadError = errorReason(err);
+    console.error(`[indexUpdater] loadIndex FAILED: ${_lastLoadError}`);
     return null;
   }
 }
@@ -252,7 +437,11 @@ export async function updateManyInIndex(
   updates: { id: string; patch: Partial<IndexEntry> & Record<string, unknown> }[],
 ): Promise<boolean> {
   const token = process.env.GITHUB_TOKEN;
-  if (!token) return false;
+  if (!token) {
+    _mutateFailureCount++;
+    _lastMutateError = { ts: new Date().toISOString(), reason: INDEX_TOKEN_MISSING, op: "update" };
+    return false;
+  }
   if (updates.length === 0) return true;
   const patchById = new Map(updates.map(u => [u.id, u.patch]));
   try {
@@ -314,41 +503,19 @@ export async function appendToIndex(entry: IndexEntry): Promise<void> {
   try {
     for (let attempt = 0; attempt < APPEND_ATTEMPTS; attempt++) {
       if (attempt > 0) await sleep(200 * attempt);
-      const url = `${GITHUB_API}/repos/${REPO_OWNER}/${REPO_NAME}/contents/${INDEX_PATH}?ref=${REPO_BRANCH}`;
-      const getRes = await fetch(url, {
-        headers: {
-          "Authorization": `Bearer ${token}`,
-          "Accept": "application/vnd.github+json",
-          "X-GitHub-Api-Version": "2022-11-28",
-          "User-Agent": "dt-index-updater",
-        },
-      });
-
-      let currentIndex: IndexFile = { generatedAt: new Date().toISOString(), count: 0, entries: [] };
-      let sha: string | undefined;
-
-      if (getRes.ok) {
-        const data = await getRes.json();
-        sha = data.sha;
-        const content = Buffer.from(data.content, "base64").toString("utf-8");
-        try {
-          currentIndex = JSON.parse(content);
-        } catch {
-          // Korrupter Index — Bail out, statt zu überschreiben.
-          console.warn("[indexUpdater] current index corrupt, skipping append");
-          _appendFailureCount++;
-          _lastAppendError = { ts: new Date().toISOString(), reason: "current index corrupt" };
-          return;
-        }
-      } else if (getRes.status === 404) {
+      const read = await fetchIndex(token);
+      if (read.missing) {
         // Keinen 1-Eintrag-Index anlegen — CI baut den vollen Index.
         console.warn("[indexUpdater] no index on GitHub yet — skipping append (waiting for CI to seed)");
         _appendFailureCount++;
         _lastAppendError = { ts: new Date().toISOString(), reason: "no index on GitHub yet (gitignore fix pending?)" };
         return;
-      } else {
-        throw new Error(`GET index: ${getRes.status} ${getRes.statusText}`);
       }
+      if (!read.sha) {
+        throw new Error(`Index nicht schreibbar: keine Blob-SHA für den bedingten PUT.${read.shaError ? ` ${read.shaError}` : ""}`);
+      }
+      const currentIndex = read.index;
+      const sha: string | undefined = read.sha;
 
       // Dedup: wenn der Eintrag schon im Index ist (etwa weil der CI-Workflow
       // gleichzeitig läuft), skip — kein Duplikat erzeugen.
@@ -398,7 +565,7 @@ export async function appendToIndex(entry: IndexEntry): Promise<void> {
         console.info(`[indexUpdater] non-fast-forward for ${entry.id} — retry ${attempt + 1}/${APPEND_ATTEMPTS}`);
         continue;
       }
-      throw new Error(`PUT index: ${putRes.status} ${putRes.statusText} — ${txt.slice(0, 150)}`);
+      throw new Error(redactSecrets(`PUT index: ${httpStatusDetail(putRes.status, putRes.statusText, txt)}`));
     }
   } catch (err) {
     _appendFailureCount++;

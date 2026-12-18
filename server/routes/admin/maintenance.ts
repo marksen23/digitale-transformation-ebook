@@ -10,7 +10,7 @@ import {
 import { buildConfigFields, setConfigValues } from "../../lib/adminConfig.js";
 import { getCitationStats } from "../../lib/citationTracker.js";
 import { findExactDuplicates } from "../../lib/dedupCorpus.js";
-import { loadIndex, removeFromIndex } from "../../lib/indexUpdater.js";
+import { lastIndexLoadError, loadIndex, removeFromIndex } from "../../lib/indexUpdater.js";
 import { invalidateResonanzRetrievalCache } from "../../lib/werkRetrieval.js";
 import {
   checkAdminToken,
@@ -114,7 +114,7 @@ router.post("/api/admin/dedup-corpus", async (req, res) => {
     return res.status(400).json({ error: 'mode muss "preview" oder "apply" sein' });
   }
   const entries = await loadIndex();
-  if (!entries) return res.status(503).json({ error: "Index nicht ladbar (GITHUB_TOKEN fehlt?)" });
+  if (!entries) return res.status(503).json({ error: lastIndexLoadError() ?? "Index nicht ladbar" });
 
   const preview = findExactDuplicates(entries, { rawOnly: rawOnly === true });
   if (mode === "preview") return res.json({ ok: true, mode, ...preview });

@@ -4,7 +4,7 @@
 import { type Router } from "express";
 import { recordAdminAction } from "../../lib/adminActionLog.js";
 import { resolveAutoCurateConfig, resolvePrescoreConfig } from "../../lib/adminConfig.js";
-import { loadIndex, updateInIndex } from "../../lib/indexUpdater.js";
+import { lastIndexLoadError, loadIndex, updateInIndex } from "../../lib/indexUpdater.js";
 import { rateLimiter } from "../../middleware/rateLimit.js";
 import {
   checkAdminToken,
@@ -160,7 +160,7 @@ router.post("/api/admin/auto-curate", rateLimiter('admin-auto-curate', 60, 60 * 
   const off = Math.max(0, Number(offset) || 0);
 
   const entries = await loadIndex();
-  if (!entries) return res.status(503).json({ error: "Index nicht ladbar (GITHUB_TOKEN fehlt?)" });
+  if (!entries) return res.status(503).json({ error: lastIndexLoadError() ?? "Index nicht ladbar" });
 
   // offset/limit fenstern den (ts-absteigend sortierten) raw/pending-Pool —
   // damit lange Pools in mehreren kürzeren Requests durchgearbeitet werden

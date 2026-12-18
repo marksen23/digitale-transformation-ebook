@@ -70,14 +70,24 @@ jobs:
       # bereits bewertete Einträge nicht an) und kein --no-reject (die
       # Reject-Schwelle ist im Klassifikator selbst schon konservativ auf
       # "eindeutig schlecht" gesetzt, siehe classifyForAutoCurate).
+      # bash -e (Actions-Default) bewertet eine Pipe nach dem letzten Befehl.
+      # tee lieferte 0 und hat den Exit 1 von auto-curate.ts verschluckt —
+      # die Läufe vom 17. und 18.12.2026 waren grün, obwohl der Server 503
+      # antwortete. pipefail macht den Step rot; die Zusammenfassung wird
+      # trotzdem geschrieben.
       - name: Run auto-curate --apply
         env:
           ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
         run: |
+          set +e
+          set -o pipefail
           pnpm tsx scripts/auto-curate.ts --apply --limit 200 | tee auto-curate-output.txt
+          code=$?
+          set -e
           {
             echo "### Auto-Curate — $(date -u +%Y-%m-%d)"
             echo '```'
             cat auto-curate-output.txt
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"
