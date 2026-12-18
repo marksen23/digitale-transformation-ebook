@@ -258,7 +258,10 @@ test('Quelltext des Checks enthält die hanffs-Schrift nicht als Klartext', () =
 })
 
 test('github-actions[bot] besteht ohne Vorlage, andere Autoren nicht', () => {
-  assert.deepEqual(TEMPLATE_EXEMPT_LOGINS, ['github-actions[bot]'])
+  assert.deepEqual(TEMPLATE_EXEMPT_LOGINS, [
+    'github-actions[bot]',
+    'dependabot[bot]',
+  ])
   const bot = collectErrors({
     body: METAWERK_BODY,
     template,
@@ -277,10 +280,56 @@ test('github-actions[bot] besteht ohne Vorlage, andere Autoren nicht', () => {
   assert.equal(human.templateExempt, false)
   assert.ok(human.errors.some((error) => error.includes('Intent')))
 
-  assert.equal(isTemplateExemptLogin('dependabot[bot]'), false)
   assert.equal(isTemplateExemptLogin('github-actions[bot] '), false)
   assert.equal(isTemplateExemptLogin('GitHub-Actions[bot]'), false)
   assert.equal(isTemplateExemptLogin('corpus-guardian-bot'), false)
+})
+
+const DEPENDABOT_BODY =
+  'Bumps [nanoid](https://github.com/ai/nanoid) from 5.1.7 to 6.0.2.'
+
+test('dependabot[bot] besteht ohne Vorlage, Pfad- und Zeichenkettenregeln bleiben', () => {
+  assert.equal(isTemplateExemptLogin('dependabot[bot]'), true)
+  assert.equal(isTemplateExemptLogin('Dependabot[bot]'), false)
+  assert.equal(isTemplateExemptLogin('dependabot[bot] '), false)
+  assert.equal(isTemplateExemptLogin('dependabot'), false)
+
+  const bot = collectErrors({
+    body: DEPENDABOT_BODY,
+    template,
+    login: 'dependabot[bot]',
+  })
+  assert.equal(bot.ok, true)
+  assert.equal(bot.templateExempt, true)
+  assert.deepEqual(bot.errors, [])
+
+  const human = collectErrors({
+    body: DEPENDABOT_BODY,
+    template,
+    login: 'marksen23',
+  })
+  assert.equal(human.ok, false)
+  assert.equal(human.templateExempt, false)
+  assert.ok(human.errors.some((error) => error.includes('Intent')))
+
+  const added = new Map([['render.yaml', ['autoDeploy: no']]])
+  const guarded = collectErrors({
+    body: DEPENDABOT_BODY,
+    template,
+    login: 'dependabot[bot]',
+    changedPaths: ['render.yaml'],
+    addedByPath: added,
+    policy: {
+      forbiddenPaths: ['render.yaml'],
+      forbiddenStrings: ['autoDeploy: no'],
+    },
+  })
+  assert.equal(guarded.templateExempt, true)
+  assert.equal(guarded.ok, false)
+  assert.deepEqual(guarded.errors, [
+    'Verbotener Pfad wurde geändert: render.yaml',
+    'Verbotene Zeichenkette in hinzugefügter Zeile (render.yaml): autoDeploy: no',
+  ])
 })
 
 test('die Vorlage-Ausnahme hebt Pfad- und Zeichenkettenregeln nicht auf', () => {
