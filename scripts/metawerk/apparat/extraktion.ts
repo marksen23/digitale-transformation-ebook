@@ -483,7 +483,11 @@ export function baueDefinition(
   return rec;
 }
 
-export function befundId(dienst: "thesen" | "begriffe" | "argumente", ts: string, hash: string): string {
+export function befundId(
+  dienst: "thesen" | "begriffe" | "argumente" | "einwaende",
+  ts: string,
+  hash: string
+): string {
   const stempel = ts.replace(/\D/g, "").slice(0, 17) || "0";
   return `PRF-${dienst}-${stempel}-${hash.slice(0, 6)}`;
 }
@@ -497,6 +501,7 @@ export function baueBefund(opts: {
   werkzeug: string;
   werkzeugVersion: string;
   protokoll: ExtraktionsProtokoll;
+  notiz?: string;
 }): BefundRecord {
   const kern = {
     pruefart: "extraktion",
@@ -524,7 +529,7 @@ export function baueBefund(opts: {
       ts: opts.jetzt,
       actor: EXTRAKTION_ACTOR,
       content_hash,
-      notiz: EXTRAKTION_NOTIZ,
+      notiz: opts.notiz ?? EXTRAKTION_NOTIZ,
     }],
     protokoll: opts.protokoll,
   };

@@ -26,9 +26,9 @@ on:
   workflow_dispatch:
     inputs:
       dienst:
-        description: "resonanzstelle, werkfortschreibung, apparat-thesen, apparat-begriffe oder apparat-argumente"
+        description: "resonanzstelle, werkfortschreibung, apparat-thesen, apparat-begriffe, apparat-argumente oder apparat-einwaende"
         type: choice
-        options: [resonanzstelle, werkfortschreibung, apparat-thesen, apparat-begriffe, apparat-argumente]
+        options: [resonanzstelle, werkfortschreibung, apparat-thesen, apparat-begriffe, apparat-argumente, apparat-einwaende]
         required: true
       impuls_id:
         description: "Resonanzstelle: vorhandener Impuls (IMP-…)"
@@ -65,6 +65,13 @@ on:
       max_tokens:
         description: "Apparat-Extraktion: harter Deckel Tokens, Schätzung (leer = APPARAT_MAX_TOKENS oder 8000)"
         required: false
+      ziel:
+        description: "Einwände (Zweitstimme): Ziel ARG-…@vN oder THS-…@vN"
+        required: false
+      backend:
+        description: "Einwände: auto (Claude, sonst Gemini) | claude | gemini"
+        required: false
+        default: auto
 
 permissions:
   contents: write
@@ -73,7 +80,7 @@ permissions:
 concurrency:
   # Pro Impuls/Spannung eigene Gruppe, damit mehrere Läufe nicht die
   # wartenden der jeweils anderen abbrechen.
-  group: metawerk-${{ inputs.dienst }}-${{ inputs.impuls_id || inputs.spannung || inputs.slug || github.run_id }}
+  group: metawerk-${{ inputs.dienst }}-${{ inputs.impuls_id || inputs.spannung || inputs.slug || inputs.ziel || github.run_id }}
   cancel-in-progress: false
 
 jobs:
@@ -124,11 +131,24 @@ jobs:
           IN_ABSCHNITT: ${{ inputs.abschnitt }}
           IN_MAX_CALLS: ${{ inputs.max_calls }}
           IN_MAX_TOKENS: ${{ inputs.max_tokens }}
+          IN_ZIEL: ${{ inputs.ziel }}
+          IN_BACKEND: ${{ inputs.backend }}
         run: |
           set -euo pipefail
           HINWEIS_ARGS=()
           [ -n "${IN_HINWEIS:-}" ] && HINWEIS_ARGS+=(--hinweis "$IN_HINWEIS")
-          if [ "$IN_DIENST" = "apparat-thesen" ] || [ "$IN_DIENST" = "apparat-begriffe" ] || [ "$IN_DIENST" = "apparat-argumente" ]; then
+          if [ "$IN_DIENST" = "apparat-einwaende" ]; then
+            if [ -z "${GEMINI_API_KEY:-}" ] && [ -z "${GEMINI_API_KEYS:-}" ] && [ -z "${GEMINI_API_KEY_FALLBACK:-}" ] && [ -z "${ANTHROPIC_API_KEY:-}" ]; then
+              echo "::error title=Kein Modell-Schlüssel::Die Zweitstimme braucht ANTHROPIC_API_KEY oder GEMINI_API_KEY als GitHub-Secret. auto nimmt Claude, sonst Gemini. Ohne Schlüssel bricht der Lauf ab."
+              exit 1
+            fi
+            [ -n "${IN_ZIEL:-}" ] || { echo "::error::ziel fehlt (ARG-…@vN oder THS-…@vN)"; exit 1; }
+            ARGS=(apparat einwaende --ziel "$IN_ZIEL")
+            [ -n "${IN_BACKEND:-}" ] && ARGS+=(--backend "$IN_BACKEND")
+            [ -n "${IN_MAX_CALLS:-}" ] && ARGS+=(--max-calls "$IN_MAX_CALLS")
+            [ -n "${IN_MAX_TOKENS:-}" ] && ARGS+=(--max-tokens "$IN_MAX_TOKENS")
+            pnpm metawerk "${ARGS[@]}"
+          elif [ "$IN_DIENST" = "apparat-thesen" ] || [ "$IN_DIENST" = "apparat-begriffe" ] || [ "$IN_DIENST" = "apparat-argumente" ]; then
             if [ -z "${GEMINI_API_KEY:-}" ] && [ -z "${GEMINI_API_KEYS:-}" ] && [ -z "${GEMINI_API_KEY_FALLBACK:-}" ] && [ -z "${ANTHROPIC_API_KEY:-}" ]; then
               echo "::error title=Kein Modell-Schlüssel::Apparat-Extraktion braucht GEMINI_API_KEY (oder ANTHROPIC_API_KEY) als GitHub-Secret. Ohne Schlüssel bricht der Lauf ab. Lokal zeigt --dry-run Prompt und Kontext ohne Schlüssel."
               exit 1
@@ -157,7 +177,7 @@ jobs:
             [ -n "$IN_SLUG" ] && ARGS+=(--slug "$IN_SLUG")
             pnpm metawerk fortschreibung "${ARGS[@]}" "${HINWEIS_ARGS[@]}"
           else
-            echo "::error title=Unbekannter Dienst::${IN_DIENST} ist keiner von resonanzstelle, werkfortschreibung, apparat-thesen, apparat-begriffe, apparat-argumente."
+            echo "::error title=Unbekannter Dienst::${IN_DIENST} ist keiner von resonanzstelle, werkfortschreibung, apparat-thesen, apparat-begriffe, apparat-argumente, apparat-einwaende."
             exit 1
           fi
 
@@ -231,7 +251,19 @@ jobs:
           git push origin "$BR"
           SUBJECT="${IN_SPANNUNG:-${{ inputs.dienst }}}"
           BODY=$(mktemp)
-          if [ "$IN_DIENST" = "apparat-thesen" ] || [ "$IN_DIENST" = "apparat-begriffe" ] || [ "$IN_DIENST" = "apparat-argumente" ]; then
+          if [ "$IN_DIENST" = "apparat-einwaende" ]; then
+            {
+              echo "Zweitstimme, Status raw, vorläufig, Herkunft modell-einwand. Nicht geprüft, nicht freigegeben. Dieser PR wird nicht gemergt."
+              echo
+              echo "Erzeugt auf Ref \`${{ github.ref_name }}\` (\`${GITHUB_SHA}\`). Der Branch ist von \`origin/main\` geschnitten und enthält nur \`content/metawerk\`."
+              echo
+              echo "Der Lauf sucht Einwände. Er bestätigt keine Lesart, keine Stelle und keinen Grundsatz. Er setzt keinen Status außer raw."
+              echo
+              echo "Lesen, dann mit \`pnpm metawerk apparat review <EIN-…> --status geprueft|verworfen --actor <Name>\` entscheiden."
+              echo
+              echo "Lauf: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            } > "$BODY"
+          elif [ "$IN_DIENST" = "apparat-thesen" ] || [ "$IN_DIENST" = "apparat-begriffe" ] || [ "$IN_DIENST" = "apparat-argumente" ]; then
             {
               echo "Apparat-Extraktion, Status raw, vorläufig, Herkunft meta-rekonstruktion. Nicht geprüft. Dieser PR wird nicht gemergt."
               echo
@@ -239,7 +271,7 @@ jobs:
               echo
               echo "Thesen, Definitionen und Argumentkarten sind Vorschläge. Ein Ausgangssatz trägt \`vorschlag: ausgangssatz\` und \`art: these\`. Eine Argumentkarte trägt \`notation: argumentkarte\` und \`lesart_bestaetigt_von: null\`. Einen Grundsatz und eine bestätigte Lesart setzt dieser Lauf nicht. Eine Formel schreibt er nicht."
               echo
-              echo "Prüfen mit \`pnpm metawerk apparat validate\`. Das Laufprotokoll \`PRF-…\` nennt Modell, geschätzte Tokens und verworfene Kandidaten. \`pnpm metawerk review\` kennt Apparat-IDs noch nicht."
+              echo "Prüfen mit \`pnpm metawerk apparat validate\`. Freigeben mit \`pnpm metawerk apparat review <ID> --status geprueft|verworfen --actor <Name>\`. Das Laufprotokoll \`PRF-…\` nennt Modell, geschätzte Tokens und verworfene Kandidaten."
               echo
               echo "Lauf: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
             } > "$BODY"

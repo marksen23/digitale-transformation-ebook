@@ -162,12 +162,34 @@ export const THESE_REF_RE = new RegExp(`^(THS-${SLUG})@v([1-9]\\d*)$`);
 export const DEF_REF_RE = new RegExp(`^(DEF-${SLUG})@v([1-9]\\d*)$`);
 export const ARG_REF_RE = new RegExp(`^(ARG-${SLUG})@v([1-9]\\d*)$`);
 
-/** Actor, die einen Status nicht wechseln dürfen (kein Mensch). */
+/** Actor, die einen Status nicht wechseln und nichts bestätigen dürfen. */
 export const MASCHINEN_ACTOR = new Set([
   "system",
   "metawerk-pipeline",
   "apparat-pilot",
 ]);
+
+/** Ein Name, der weder leer ist noch zu den Maschinen-Kennungen gehört. */
+export function istMenschlicherActor(actor: string | null | undefined): boolean {
+  const name = actor?.trim() ?? "";
+  return name.length > 0 && !MASCHINEN_ACTOR.has(name);
+}
+
+/**
+ * Wirft, wenn der Actor fehlt oder eine Maschinen-Kennung ist.
+ * Review und Bestätigung rufen das auf, bevor irgendetwas geschrieben wird.
+ */
+export function verlangeMenschlichenActor(actor: string | undefined): string {
+  const name = actor?.trim() ?? "";
+  if (!istMenschlicherActor(name)) {
+    throw new Error(
+      name
+        ? `„${name}" darf keinen Apparat prüfen oder bestätigen (${[...MASCHINEN_ACTOR].join(", ")})`
+        : "--actor fehlt: eine Prüfung oder Bestätigung braucht den Namen eines Menschen"
+    );
+  }
+  return name;
+}
 
 const VERBOTENE_STATUS =
   /^(final|fertig|abgeschlossen|vollendet|kanonisch|endgueltig|endgültig|bewiesen)$/i;
@@ -338,7 +360,7 @@ export interface TheseRecord extends Gemeinsam, Versionsspur {
 
 /** Laufprotokoll einer Extraktion. Hängt am Befund mit `pruefart: extraktion`. */
 export interface ExtraktionsProtokoll {
-  dienst: "thesen" | "begriffe" | "argumente";
+  dienst: "thesen" | "begriffe" | "argumente" | "einwaende";
   prompt_version: number;
   /** Dasselbe wie `model` am Befund. `keines`, wenn kein Modell geantwortet hat. */
   modell: string;
@@ -781,7 +803,12 @@ function liesGegenmodell(v: unknown): Gegenmodell | undefined {
 function liesProtokoll(v: unknown): ExtraktionsProtokoll | undefined {
   if (!v || typeof v !== "object" || Array.isArray(v)) return undefined;
   const o = v as Record<string, unknown>;
-  if (o.dienst !== "thesen" && o.dienst !== "begriffe" && o.dienst !== "argumente") {
+  if (
+    o.dienst !== "thesen" &&
+    o.dienst !== "begriffe" &&
+    o.dienst !== "argumente" &&
+    o.dienst !== "einwaende"
+  ) {
     return undefined;
   }
   if (typeof o.modell !== "string" || !o.modell) return undefined;

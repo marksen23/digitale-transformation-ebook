@@ -40,6 +40,7 @@ import {
   HERKUNFT_FUER,
   ID_RE,
   PRUEFART,
+  istMenschlicherActor,
   QUELLEN_TYP,
   SATZ_ART,
   SCHLUSSFORM,
@@ -469,10 +470,9 @@ function formelAufThesePruefen(
   }
   if (!("lesart_bestaetigt_von" in o)) {
     prob(out, id, "schema", "formel.lesart_bestaetigt_von fehlt (null, solange niemand die Lesart bestätigt hat)");
-  } else if (
-    o.lesart_bestaetigt_von !== null &&
-    (typeof o.lesart_bestaetigt_von !== "string" || !o.lesart_bestaetigt_von.trim())
-  ) {
+  } else if (o.lesart_bestaetigt_von !== null && !istMenschlicherActor(
+    typeof o.lesart_bestaetigt_von === "string" ? o.lesart_bestaetigt_von : ""
+  )) {
     prob(out, id, "schema", "formel.lesart_bestaetigt_von ist entweder null oder der Name eines Menschen");
   }
   if (typeof o.ausdruck !== "string" || !o.ausdruck.trim()) {
@@ -531,8 +531,7 @@ function formalisierungPruefen(
     );
   else if (
     o.lesart_bestaetigt_von !== null &&
-    (typeof o.lesart_bestaetigt_von !== "string" ||
-      !o.lesart_bestaetigt_von.trim())
+    !istMenschlicherActor(typeof o.lesart_bestaetigt_von === "string" ? o.lesart_bestaetigt_von : "")
   ) {
     prob(
       out,
@@ -608,14 +607,6 @@ function pruefeThese(
   }
   if ("formel" in d.fm && d.fm.formel != null) {
     formelAufThesePruefen(out, id, r.art, d.fm.formel);
-  }
-  if (r.art === "grundsatz" && r.status !== "raw") {
-    prob(
-      out,
-      id,
-      "grundsatz",
-      "einen Grundsatz setzt Markus; bis zur Prüfung (M4) bleibt er raw. Die Extraktion schreibt keinen Grundsatz, sondern einen Vorschlag"
-    );
   }
   if ("vorschlag" in d.fm && d.fm.vorschlag != null) {
     if (d.fm.vorschlag !== "ausgangssatz") {
@@ -833,6 +824,16 @@ function pruefeQuelle(
         ? checkIsbn(d.fm.isbn)
         : "isbn muss eine Zeichenkette sein";
     if (e) prob(out, id, "isbn", e);
+  }
+
+  const stelleBestaetigt = stelleShape(d.fm.stelle).bestaetigt_von;
+  if (stelleBestaetigt && !istMenschlicherActor(stelleBestaetigt)) {
+    prob(
+      out,
+      id,
+      "literatur-stelle",
+      `bestaetigt_von „${stelleBestaetigt}" ist kein Mensch`
+    );
   }
 
   if (r.typ === "werk") {
@@ -1095,8 +1096,13 @@ function pruefeExtraktionsProtokoll(
     return;
   }
   const o = p as Record<string, unknown>;
-  if (o.dienst !== "thesen" && o.dienst !== "begriffe" && o.dienst !== "argumente") {
-    prob(out, id, "schema", "protokoll.dienst ist thesen, begriffe oder argumente");
+  if (
+    o.dienst !== "thesen" &&
+    o.dienst !== "begriffe" &&
+    o.dienst !== "argumente" &&
+    o.dienst !== "einwaende"
+  ) {
+    prob(out, id, "schema", "protokoll.dienst ist thesen, begriffe, argumente oder einwaende");
   }
   if (o.modell !== model) {
     prob(out, id, "schema", "protokoll.modell muss dem Feld model entsprechen");
