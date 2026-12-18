@@ -1,6 +1,6 @@
 # Begründungsgang: der Apparat des Metawerks
 
-Stand: 18.12.2026 · M0, M1 und M2 · Bereich: `content/metawerk/apparat/`,
+Stand: 18.12.2026 · M0, M1, M2 und M3 · Bereich: `content/metawerk/apparat/`,
 `prompts/metawerk/apparatprinzipien.md`, `prompts/metawerk/apparat/`,
 `scripts/metawerk/apparat/`
 
@@ -14,7 +14,9 @@ Prämissen**, nie bewiesen wahr.
 M0 ist diese Spezifikation. M1 ist das Datenmodell, der Validator und der
 Pilot zu Spannung 2. Beides läuft ohne Modell und ohne API. M2 schlägt aus
 demselben Pilot Thesen, Definitionen und Ausgangssätze vor. Der Aufruf ist
-ein eigener Lauf mit Deckel. Was er schreibt, bleibt `raw`.
+ein eigener Lauf mit Deckel. Was er schreibt, bleibt `raw`. M3 zeichnet den
+Ableitungsgraphen und prüft ausgewählte Formeln mit Z3. Ein bestandener
+Schluss heißt `gueltig-relativ-zu-praemissen`. Er heißt nie bewiesen wahr.
 
 ## Zwei Schichten
 
@@ -36,8 +38,8 @@ Festgehalten, weil der Validator sie erzwingt und nicht nur erwähnt.
 | | Entscheidung | Folge im Bestand |
 |---|---|---|
 | E1 | Zwei Schichten. Prosa und Formprinzipien bleiben, wie sie sind. | Eigene Prinzipiendatei, eigener Ordner, eigene Prüfungen. |
-| E2 | Die Spalte heißt Begründungsgang. „Beweis“ nur für formal geprüfte Teile. Befunde heißen nie „bewiesen wahr“. | Ergebnis `gueltig-relativ` / `nicht-gueltig` / `offen`. Status `bewiesen` ist keiner. |
-| E3 | Argumentkarte für jedes Argument. Z3 erst in M3, für ausgewählte Kernargumente. Kein Lean. | `notation: argumentkarte`. `lesart_bestaetigt_von: null`, bis Markus die Lesart bestätigt. `z3` und `lean` sind Schemafehler. |
+| E2 | Die Spalte heißt Begründungsgang. „Beweis“ nur für formal geprüfte Teile. Befunde heißen nie „bewiesen wahr“. | Ergebnis `gueltig-relativ` (M1), `gueltig-relativ-zu-praemissen` (bestätigte Z3-Prüfung), `nicht-gueltig`, `offen`. Status `bewiesen` ist keiner. |
+| E3 | Argumentkarte für jedes Argument. Z3 nur für ausgewählte Kernargumente, und nur wo die Lesart bestätigt ist. Kein Lean. | `notation` ist `argumentkarte`, `aussagenlogik` oder `modallogik`. `z3` und `lean` sind keine Notation und keine Prüfart. `lesart_bestaetigt_von: null`, bis Markus die Lesart bestätigt. Ohne diesen Namen bleibt das Z3-Ergebnis `offen`. |
 | E4 | Pilot ist Spannung 2, die vierfache Abgrenzung gegenüber Rosa in Teil V, 1.3. | Handgesetzte Thesen, ein Argument, Werkquellen. Zitate aus `werk-chunks.json`. |
 | E5 | Grundsätze setzt Markus. Maschinen liefern nur Vorschläge mit wörtlichem Werkzitat. | `art: grundsatz` nur mit `herkunft: human-redaktion`. Ein Werkzitat als Prämisse warnt (`unbegruendete-praemisse`), bis es Grundsatz oder Folgerung ist. |
 | E6 | M0–M1 ohne Modell und ohne API. | `model: keines`, wo nichts generiert wurde. DOI und ISBN werden lokal geprüft, nicht aufgelöst. |
@@ -92,13 +94,14 @@ Die Argumentkarte.
 | `praemissen` | `THS-…@vN`, mindestens eine |
 | `folgerung` | `THS-…@vN` |
 | `schlussform` | `deduktiv` · `abduktiv` · `transzendental` · `analogisch` |
-| `formalisierung` | optional. `notation: argumentkarte`, `lesart`, `lesart_bestaetigt_von` |
+| `formalisierung` | optional. `notation: argumentkarte` ohne Formeln, oder `aussagenlogik` / `modallogik` mit `formeln`. `lesart`, `lesart_bestaetigt_von` |
 | `befunde` | `PRF-…`, darf leer sein |
 | `einwaende` | `EIN-…`, darf leer sein |
 | Karte | Abschnitt `## Karte`, die lesbare Fassung der Struktur |
 
 Die Schlussform **nennt das Muster** der Karte. Sie stellt nicht fest, dass
-der Schluss gilt. Das täte erst ein Befund, und den gibt es in M1 nicht.
+der Schluss gilt. Das tut erst ein Z3-Befund, und auch der nur relativ zu
+den Prämissen und nur bei bestätigter Lesart.
 `lesart_bestaetigt_von: null` heißt: niemand hat diese Lesart bestätigt.
 
 ### Quelle `quellen/QLL-<id>.md`
@@ -137,15 +140,16 @@ Ein Lauf einer Prüfung, nicht ein Urteil über die Sache.
 
 | Feld | Werte |
 |---|---|
-| `pruefart` | `zitat-treue` · `zirkelschluss` · `zirkeldefinition` · `schema` · `literatur-kennung` · `referenz` · `extraktion` |
-| `ergebnis` | `gueltig-relativ` · `nicht-gueltig` · `offen` |
-| `werkzeug`, `werkzeug_version` | was gelaufen ist |
-| `eingabe_hash` | 16 Hex, der Hash der geprüften Eingabe |
-| `reproduzierbar` | nur `true` darf `gueltig-relativ` tragen oder `geprueft` / `aufgenommen` werden |
+| `pruefart` | `zitat-treue` · `zirkelschluss` · `zirkeldefinition` · `schema` · `literatur-kennung` · `referenz` · `extraktion` · `formale-gueltigkeit` · `grundsatz-konsistenz` |
+| `ergebnis` | `gueltig-relativ` · `gueltig-relativ-zu-praemissen` · `nicht-gueltig` · `offen` |
+| `werkzeug`, `werkzeug_version` | was gelaufen ist. Bei Z3: `werkzeug: z3` und die genaue Build-Zeichenkette |
+| `eingabe_hash` | 16 Hex, die ersten Zeichen von SHA-256 über die normalisierte Eingabe |
+| `reproduzierbar` | nur `true` darf `gueltig-relativ` oder `gueltig-relativ-zu-praemissen` tragen oder `geprueft` / `aufgenommen` werden |
 | `ziel` | eine Apparat-Referenz |
+| `z3` | nur bei den beiden Z3-Prüfarten. Lesart, Rechnung, Hinweis, Formeln, bei einem ungültigen Schluss das Gegenmodell |
 
-`z3` ist hier kein Wert. Ein Befund wird nicht korrigiert: ein anderes
-Ergebnis ist eine neue ID.
+`z3` und `lean` sind keine Prüfart. Ein Befund wird nicht korrigiert: ein
+anderes Ergebnis ist eine neue ID.
 
 ### Offener Punkt `offen/OPP-<id>.md`
 
@@ -280,8 +284,14 @@ pnpm metawerk validate                         # Prosa und Apparat
 pnpm metawerk validate --base HEAD^1           # wie CI bei einem Pull Request
 pnpm metawerk apparat thesen --dry-run         # S1, Prompt und Kontext, kein Modell
 pnpm metawerk apparat begriffe --dry-run       # S2, dasselbe
+pnpm metawerk apparat argumente --dry-run      # S3, Argumentkarten, kein Modell
 pnpm metawerk apparat thesen                   # S1, schreibt raw (braucht einen Schlüssel)
 pnpm metawerk apparat begriffe                 # S2, schreibt raw (braucht einen Schlüssel)
+pnpm metawerk apparat argumente                # S3, schreibt raw (braucht einen Schlüssel)
+pnpm -s metawerk apparat graph                 # JSON des Ableitungsgraphen, stdout
+pnpm metawerk apparat graph --aus tmp/graph.json
+pnpm metawerk apparat pruefen --dry-run        # Z3, nichts schreiben
+pnpm metawerk apparat pruefen --schreiben      # legt PRF-…json an
 ```
 
 Fehler: Exit 1. Warnungen bleiben im Log und halten den Lauf nicht auf.
@@ -407,13 +417,208 @@ Der erste echte Lauf: Actions → Metawerk → Run workflow → Dienst
 `apparat-begriffe`. Der Draft-PR ist die Prüfung. Lokal dasselbe mit
 `pnpm metawerk apparat thesen`, ohne Push.
 
-## Spätere Phasen
+## M3: Ableitungsgraph und Z3
 
-Nicht gebaut. Hier, damit M2 nicht stillschweigend in sie hineinwächst.
+S3 zeichnet den Gang. S4 prüft Formeln, die schon dastehen. Beides schreibt
+keine These um und bestätigt keine Lesart. `prompts/metawerk/formprinzipien.md`
+und der handgesetzte Pilot bleiben, wie sie sind.
+
+### S3 — Graph
+
+`pnpm -s metawerk apparat graph` schreibt ein JSON-Objekt nach stdout. Die
+Kurzzeile (Knoten, Kanten, Kreise, unbegründete Prämissen) geht nach stderr,
+damit eine Pipe das JSON behält. `pnpm` ohne `-s` setzt seine eigene Zeile
+davor. `--aus <datei>` schreibt dieselbe Datei noch einmal. Der Pfad darf
+nicht unter `content/metawerk/apparat/` liegen: der Graph ist eine Sicht,
+keine neue Quelle. Die Leseseite (M5) liest dasselbe Objekt.
+
+| | |
+|---|---|
+| `art` | `ableitungsgraph` |
+| `fassung` | `1` |
+| Knoten | Thesen, Definitionen, Argumente, Quellen, Einwände, offene Punkte. Erwiderungen nicht. `id` ist `THS-…@vN` bzw. die blanke ID. `traegt` ist falsch, wenn der Status `verworfen` ist. |
+| Kanten | `praemisse` (These → Argument), `folgerung` (Argument → These), `definitionsabhaengigkeit` (Definition → verwendeter Terminus), dazu `quelle`, `einwand`, `offen` |
+| `zyklen` | dieselbe Rechnung wie der Validator: Prämisse → Folgerung, und Definition → Terminus. Verworfene Kanten fehlen. Bei einer Ableitung stehen die tragenden Argumente daneben. |
+| `unbegruendetePraemissen` | E5, wie die Warnung `unbegruendete-praemisse` |
+| `tiefen` | längster Weg von einer Wurzel. `0`, wenn nichts vorausgesetzt wird. `null`, wenn der Knoten in einem Kreis liegt oder von einem abhängt. `reichweite` zählt die verschiedenen Voraussetzungen, ohne den Knoten selbst. |
+
+Die Reihenfolge der Dateien ändert das JSON nicht. Knoten stehen nach Art
+in der festen Folge These, Definition, Argument, Quelle, Einwand, offener
+Punkt, innerhalb der Art nach der ID. Kanten nach Art, Von, Nach.
+
+### S3 — Argumentkarten
+
+`pnpm metawerk apparat argumente` ist derselbe Lauf wie `thesen` und
+`begriffe`: `--dry-run`, `--abschnitt`, `--chunks`, `--spannung`,
+`--max-calls`, `--max-tokens`, `--backend`. Prompt
+`prompts/metawerk/apparat/argumente-rekonstruktion.md`, `version` im
+Frontmatter. Grenze `EXTRAKTION_GRENZEN.maxArgumente` = 4, im Prompt als
+`{{MAX_ARGUMENTE}}`.
+
+Das Modell nennt Slug, Prämissen, Folgerung, Schlussform und die lesbare
+Karte. Die Pipeline setzt `status: raw`, `vorlaeufig: true`,
+`herkunft: meta-rekonstruktion`, das Modell, die Anker der genannten Thesen
+und
+
+```yaml
+formalisierung:
+  notation: argumentkarte
+  lesart: …
+  lesart_bestaetigt_von: null
+```
+
+Eine Formel schreibt dieser Lauf nicht. Einen Grundsatz auch nicht. Eine
+Prämisse muss eine These dieses Abschnitts sein (dieselbe Spannung oder
+ein Chunk des Abschnitts). Was einen Kreis mit dem Bestand oder mit einem
+früheren Kandidaten desselben Laufs schließt, fällt (`zirkelschluss`).
+Dieselbe Prämissenmenge und dieselbe Folgerung fallen als `dublette`.
+„Bewiesen“ und das Wort „wahr“ in Karte oder Lesart fallen
+(`beweis-wort`). Das Protokoll ist ein Befund `pruefart: extraktion`,
+`dienst: argumente`, dieselben Token-Felder wie in M2
+(`tokens_quelle: schaetzung`).
+
+`.github/workflows/metawerk.yml` kennt den Dienst `apparat-argumente`. Er
+öffnet einen Draft-PR, merged nicht, und bricht ohne Modell-Schlüssel ab.
+Neue Secrets legt er nicht an.
+
+### S4 — Z3
+
+Abhängigkeit: `z3-solver@5.5.0` (devDependency, exakt gepinnt). Das Paket
+liefert Z3 5.5.0 als WebAssembly. Es gibt kein Systempaket `z3`, keinen
+`apt`-Schritt und keinen Netzabruf zur Laufzeit. Dieselbe Fassung läuft in
+`pnpm test` und in `.github/workflows/ci.yml` (Node 24, `pnpm install
+--frozen-lockfile`). Der Server auf Render importiert das Paket nicht.
+
+`werkzeug` ist `z3`. `werkzeug_version` ist `getFullVersion()` dieser
+Fassung, heute `5.5.0.0 a73b5d76aeb833b3e5a7cc4be0d5d4a300994b6c z3-5.5.0`.
+Sie ändert sich nur mit dem Paket.
+
+Jeder Aufruf von `pruefen` prüft zuerst Modus Ponens (`P`, `P → Q` ⊢ `Q`).
+Ist das nicht unerfüllbar, bricht der Lauf ab: der Solver ist nicht der
+erwartete. Danach die Akten.
+
+#### Formelsyntax
+
+Kanonische Operatoren: `¬ ∧ ∨ → ↔ □ ◇`. Eingabe auch als ASCII: `!` `~`,
+`&` `/\` `&&`, `|` `\/` `||`, `->` `=>`, `<->` `<=>`, `[]`, `<>`. Atome
+sind `[A-Za-z][A-Za-z0-9]*`. `¬`, `□` und `◇` binden am stärksten, dann
+`∧`, dann `∨`, dann `→` (rechtsassoziativ), dann `↔`. Klammern nur, wo die
+Bindung sie braucht: `P → Q → R` ist `P → (Q → R)`, `(P → Q) → R` bleibt
+geklammert, `(P → Q) ∧ Q` bleibt geklammert, `P ∧ Q ∨ R` nicht.
+
+`aussagenlogik` weist `□` und `◇` ab. `modallogik` lässt sie zu.
+
+#### Was Z3 rechnet
+
+Gültigkeit eines Arguments mit `formeln`: die Behauptung
+`Prämissen ∧ ¬Folgerung`. Unerfüllbar heißt `gueltig-relativ-zu-praemissen`.
+Erfüllbar heißt `nicht-gueltig`, und der Befund trägt das Gegenmodell.
+`unknown` oder die Zeitgrenze (5 Sekunden) heißt `offen`. Es gibt keinen
+Wert „bewiesen“ und keinen Wert „wahr“.
+
+Aussagenlogik ist eine Belegung der Atome. Das Gegenmodell ist
+`{ "art": "aussagenlogik", "belegung": { "P": false, "Q": true } }`,
+Schlüssel alphabetisch. Die Bejahung des Nachsatzes `(P → Q) ∧ Q ⊢ P`
+liefert `P` falsch und `Q` wahr.
+
+Modallogik ist System **K**, als Kripke-Modell kodiert. Eine Sorte `World`,
+eine Zugänglichkeit `R`, je Atom ein Prädikat `Atom(welt)`, eine freie
+Auswertungswelt `w0`.
+
+| Formel an `w` | Z3 |
+|---|---|
+| Atom `P` | `P(w)` |
+| `¬ φ`, `∧`, `∨`, `→`, `↔` | die aussagenlogischen Verknüpfungen |
+| `□ φ` | `∀u. R(w, u) → φ(u)` |
+| `◇ φ` | `∃u. R(w, u) ∧ φ(u)` |
+
+K setzt weder Reflexivität noch Symmetrie. `□P ⊢ P` ist deshalb nicht
+gültig: eine Welt, an der `P` falsch ist und von der kein Zugang ausgeht,
+erfüllt `□P` und nicht `P`. Das Gegenmodell heißt
+
+```json
+{
+  "art": "modallogik",
+  "welten": ["w0"],
+  "auswertungswelt": "w0",
+  "zugang": [],
+  "belegung": { "P": { "w0": false } }
+}
+```
+
+`w0` ist die Auswertungswelt. Weitere Welten heißen `w1`, `w2`, … in der
+Reihenfolge, in der Z3 den Rest des Universums nennt. Der Zugang ist
+lexikographisch sortiert. Bevor ein `nicht-gueltig` steht, wertet der Lauf
+das Modell noch einmal in TypeScript aus: die Prämissen müssen gelten, die
+Folgerung nicht. Sonst bleibt das Ergebnis `offen`.
+
+#### Lesart (E3)
+
+`z3.lesart` ist `bestaetigt` nur, wenn `lesart_bestaetigt_von` ein nicht
+leerer Name ist. Dann ist `ergebnis` die Rechnung. Ist das Feld `null`,
+bleibt `ergebnis: offen`. `z3.rechnung` trägt trotzdem, was Z3 gerechnet
+hat, und `z3.hinweis` sagt, dass die Lesart unbestätigt ist und der Befund
+nicht zählt. Eine bestätigte Ungültigkeit und ein bestätigter Widerspruch
+beenden `pruefen` mit Exit 1. Eine unbestätigte Rechnung nicht.
+
+#### Grundsatzmenge
+
+Z3 prüft die Grundsätze mit gesetztem `formel`-Objekt
+(`notation`, `ausdruck`, `lesart`, `lesart_bestaetigt_von`). Andere Thesen
+zählen nicht. Eine leere Menge ist nichts zu prüfen, kein Befund. Die
+Menge ist erfüllbar oder nicht. Unerfüllbar und bestätigt: `pruefart:
+grundsatz-konsistenz`, `ergebnis: nicht-gueltig`, kein Gegenmodell — der
+Widerspruch ist der Befund, nicht eine Belegung. Erfüllbar und bestätigt:
+`gueltig-relativ-zu-praemissen`, der Hinweis sagt, dass die Menge
+gemeinsam erfüllbar ist und damit nicht festgestellt ist. Steht bei einem
+beteiligten Grundsatz `lesart_bestaetigt_von: null`, gilt dieselbe
+Lesart-Regel: `ergebnis` bleibt `offen`. Enthält die Menge eine
+modallogische Formel, laufen alle Formeln über das Kripke-Modell;
+aussagenlogische Atome werden an `w0` gelesen.
+
+`formel` an einer These, die kein Grundsatz ist, ist ein Schemafehler.
+
+#### Hash und Befund
+
+`eingabe_hash` sind die ersten 16 Hexzeichen von SHA-256 (UTF-8) über den
+kanonischen Text. Dieselbe Breite wie die übrigen Apparat-Hashes, damit der
+Validator eine Regel behält. Für einen Schluss:
+
+```text
+formale-gueltigkeit
+aussagenlogik
+lesart-bestaetigt:ja
+praemissen:
+P
+P → Q
+folgerung:
+Q
+```
+
+Die Lesart-Zeile gehört dazu: dieselbe Formel mit und ohne Bestätigung ist
+ein anderer Befund. Für die Grundsatzmenge stehen die Zeilen sortiert nach
+der Referenz: `THS-…@vN aussagenlogik bestaetigt P`. Dieselbe Eingabe, zweimal
+gerechnet, ergibt denselben Hash und, beim selben Zeitstempel, dieselbe ID
+`PRF-gueltigkeit-…` bzw. `PRF-konsistenz-…`.
+
+`reproduzierbar` ist wahr, wenn Z3 `sat` oder `unsat` gesagt hat. Bei
+`unknown` ist es falsch, und `gueltig-relativ-zu-praemissen` darf dann
+nicht stehen. `content_hash` deckt die Prüffelder, nicht den Anhang `z3` —
+wie das Extraktionsprotokoll. Der Anhang ist über die Unveränderlichkeit
+trotzdem eingefroren.
+
+`pnpm metawerk apparat pruefen` schreibt nichts. `--dry-run` auch nicht;
+beides zusammen ist ein Fehler. `--schreiben` legt die `PRF-…json` unter
+`befunde/` an. CI ruft `--dry-run`. Der Pilot hat keine Formel, der Lauf
+meldet das und endet mit Exit 0, nachdem der Selbsttest Z3 wirklich
+aufgerufen hat.
+
+### Spätere Phasen
+
+Nicht gebaut. Hier, damit M3 nicht stillschweigend in sie hineinwächst.
 
 | Phase | Was sie tut | Was sie nicht tut |
 |---|---|---|
-| M3 | Z3 für ausgewählte Kernargumente, nur wo `lesart_bestaetigt_von` gesetzt ist. Ergebnis höchstens `gueltig-relativ`. | Kein Lean. Kein Z3 für den ganzen Bestand. |
 | M4 | `pnpm metawerk apparat review`: Statuswechsel und die menschliche Bestätigung von Lesart, Stelle und Grundsatz. | Keine automatische Freigabe. |
 | M5 | Veröffentlichung. Nur `aufgenommen` verlässt das Repo. | `raw` und `geprueft` bleiben privat. |
 | M6 | Literaturpflege: bestätigte DOI oder ISBN und Stellen zu den keyWorks aus `philosophyMap.ts`. Die Prüfregeln dafür laufen schon. | Keine Kennung ohne Menschen, keine Stelle ohne `bestaetigt_von`. |
@@ -430,4 +635,13 @@ Merge in `main` durch diese Phase. Der Pilot ist handgesetzt
 Keinen Grundsatz, keine bestätigte Lesart, kein Z3, kein Merge. Tests und
 CI rufen kein Modell. Der echte Extraktionslauf ist der Workflow, und der
 öffnet einen Entwurf. `formprinzipien.md` und der handgesetzte Pilot
+bleiben, wie sie sind.
+
+## Was M3 nicht tut
+
+Kein Lean. Keine Formel aus dem Modell. Keine bestätigte Lesart, kein
+Grundsatz, kein Merge. Z3 läuft nicht über den ganzen Bestand, nur über
+Argumente mit `aussagenlogik` oder `modallogik` und über Grundsätze mit
+`formel`. Tests und CI rufen kein Sprachmodell. `pruefen --dry-run`
+schreibt keine Datei. `formprinzipien.md` und der handgesetzte Pilot
 bleiben, wie sie sind.

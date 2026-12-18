@@ -108,8 +108,9 @@ export const EINWAND_ROLLE = [
 export type EinwandRolle = (typeof EINWAND_ROLLE)[number];
 
 /**
- * Prüfarten. `z3` ist erst M3 und hier kein gültiger Wert.
- * `extraktion` ist das Laufprotokoll von M2, kein Urteil über eine These.
+ * Prüfarten. `z3` und `lean` sind keine Prüfart: das Werkzeug heißt im
+ * Befund `werkzeug: z3`, die Frage heißt `formale-gueltigkeit` oder
+ * `grundsatz-konsistenz`. `extraktion` ist das Laufprotokoll, kein Urteil.
  */
 export const PRUEFART = [
   "zitat-treue",
@@ -119,15 +120,31 @@ export const PRUEFART = [
   "literatur-kennung",
   "referenz",
   "extraktion",
+  "formale-gueltigkeit",
+  "grundsatz-konsistenz",
 ] as const;
 export type Pruefart = (typeof PRUEFART)[number];
 
-/** Nie „bewiesen“ oder „wahr“. Ein bestandener Gang ist gültig relativ zu seinen Prämissen. */
+/**
+ * Nie „bewiesen“ oder „wahr“. Ein bestandener Gang ist gültig relativ zu
+ * seinen Prämissen. `gueltig-relativ` ist der M1-Wert.
+ * `gueltig-relativ-zu-praemissen` ist das Ergebnis einer bestätigten
+ * Z3-Prüfung (M3): unerfüllbar ist Prämissen ∧ ¬Folgerung, nichts weiter.
+ */
 export const BEFUND_ERGEBNIS = [
   "gueltig-relativ",
+  "gueltig-relativ-zu-praemissen",
   "nicht-gueltig",
   "offen",
 ] as const;
+
+/** Notation einer Formalisierung. `z3` und `lean` sind keine Notation. */
+export const FORMALISIERUNG_NOTATION = [
+  "argumentkarte",
+  "aussagenlogik",
+  "modallogik",
+] as const;
+export type FormalisierungNotation = (typeof FORMALISIERUNG_NOTATION)[number];
 export type BefundErgebnis = (typeof BEFUND_ERGEBNIS)[number];
 
 export const ID_RE: Record<ApparatKind, RegExp> = {
@@ -219,12 +236,65 @@ export interface StelleAngabe {
   bestaetigt_von: string | null;
 }
 
+export interface FormelBlock {
+  /** Dieselbe Reihenfolge wie `praemissen` des Arguments. */
+  praemissen: string[];
+  folgerung: string;
+}
+
 export interface Formalisierung {
-  /** In M1 nur `argumentkarte`. `z3` und `lean` weist der Validator ab. */
+  /**
+   * `argumentkarte` ohne Formeln, oder `aussagenlogik` / `modallogik` mit
+   * `formeln`. `z3` und `lean` weist der Validator ab: Z3 ist das Werkzeug,
+   * nicht die Notation.
+   */
   notation: string;
   lesart: string;
   /** Bleibt null, bis ein Mensch die Lesart bestätigt. Eine Bestätigung ist kein Beweis. */
   lesart_bestaetigt_von: string | null;
+  /** Nur bei `aussagenlogik` und `modallogik`. */
+  formeln?: FormelBlock;
+}
+
+/** Formalisierter Grundsatz. Nur bei `art: grundsatz`, und nur als Angabe, nicht als Beweis. */
+export interface FormelAngabe {
+  notation: string;
+  ausdruck: string;
+  lesart: string;
+  lesart_bestaetigt_von: string | null;
+}
+
+export type AussagenGegenmodell = {
+  art: "aussagenlogik";
+  /** Atom → Wahrheitswert. Schlüssel alphabetisch. */
+  belegung: Record<string, boolean>;
+};
+
+export type ModalGegenmodell = {
+  art: "modallogik";
+  welten: string[];
+  auswertungswelt: string;
+  zugang: Array<[string, string]>;
+  /** Atom → Welt → Wahrheitswert. */
+  belegung: Record<string, Record<string, boolean>>;
+};
+
+export type Gegenmodell = AussagenGegenmodell | ModalGegenmodell;
+
+/**
+ * Was Z3 gerechnet hat. Liegt am Befund, nicht im `content_hash` — wie das
+ * Extraktionsprotokoll. `lesart: unbestaetigt` heißt: die Rechnung zählt
+ * nicht als bestätigter formaler Befund, `ergebnis` bleibt `offen`.
+ */
+export interface Z3Anhang {
+  lesart: "bestaetigt" | "unbestaetigt" | string;
+  rechnung: "gueltig-relativ-zu-praemissen" | "nicht-gueltig" | "offen" | string;
+  hinweis: string;
+  notation: string;
+  formeln: FormelBlock;
+  /** Bei der Grundsatz-Konsistenz die beteiligten THS-…@vN, sortiert. */
+  beteiligte?: string[];
+  gegenmodell?: Gegenmodell;
 }
 
 interface Gemeinsam {
@@ -260,13 +330,15 @@ export interface TheseRecord extends Gemeinsam, Versionsspur {
   vorschlag?: Vorschlag;
   spannungen: string[];
   quelle?: string;
+  /** Gesetzt nur bei `art: grundsatz`, wenn der Satz formalisiert ist. */
+  formel?: FormelAngabe;
   satz: string;
   zitat: string;
 }
 
 /** Laufprotokoll einer Extraktion. Hängt am Befund mit `pruefart: extraktion`. */
 export interface ExtraktionsProtokoll {
-  dienst: "thesen" | "begriffe";
+  dienst: "thesen" | "begriffe" | "argumente";
   prompt_version: number;
   /** Dasselbe wie `model` am Befund. `keines`, wenn kein Modell geantwortet hat. */
   modell: string;
@@ -352,6 +424,8 @@ export interface BefundRecord {
   audit_trail: AuditEvent[] | null;
   /** Nur bei `pruefart: extraktion`. Ein M1-Befund hat das Feld nicht. */
   protokoll?: ExtraktionsProtokoll;
+  /** Nur bei `formale-gueltigkeit` und `grundsatz-konsistenz`. */
+  z3?: Z3Anhang;
 }
 
 export interface OffenRecord extends Gemeinsam {
@@ -434,18 +508,46 @@ function stelle(v: unknown): StelleAngabe | null {
   };
 }
 
-function formalisierung(v: unknown): Formalisierung | null {
-  if (v == null || typeof v !== "object" || Array.isArray(v)) return null;
+function lesartVon(v: unknown): string | null {
+  if (v === null || v === undefined) return null;
+  return typeof v === "string" ? v : null;
+}
+
+function formelBlock(v: unknown): FormelBlock | undefined {
+  if (v == null || typeof v !== "object" || Array.isArray(v)) return undefined;
+  const o = v as Record<string, unknown>;
+  const praemissen = Array.isArray(o.praemissen)
+    ? o.praemissen.map(x => (typeof x === "string" ? x : ""))
+    : [];
+  return {
+    praemissen,
+    folgerung: typeof o.folgerung === "string" ? o.folgerung : "",
+  };
+}
+
+function formelAngabe(v: unknown): FormelAngabe | undefined {
+  if (v == null) return undefined;
+  if (typeof v !== "object" || Array.isArray(v)) {
+    return { notation: "", ausdruck: "", lesart: "", lesart_bestaetigt_von: null };
+  }
   const o = v as Record<string, unknown>;
   return {
     notation: str(o.notation),
+    ausdruck: str(o.ausdruck),
     lesart: str(o.lesart),
-    lesart_bestaetigt_von:
-      o.lesart_bestaetigt_von === null
-        ? null
-        : typeof o.lesart_bestaetigt_von === "string"
-          ? o.lesart_bestaetigt_von
-          : null,
+    lesart_bestaetigt_von: lesartVon(o.lesart_bestaetigt_von),
+  };
+}
+
+function formalisierung(v: unknown): Formalisierung | null {
+  if (v == null || typeof v !== "object" || Array.isArray(v)) return null;
+  const o = v as Record<string, unknown>;
+  const formeln = "formeln" in o ? formelBlock(o.formeln) : undefined;
+  return {
+    notation: str(o.notation),
+    lesart: str(o.lesart),
+    lesart_bestaetigt_von: lesartVon(o.lesart_bestaetigt_von),
+    ...(formeln ? { formeln } : {}),
   };
 }
 
@@ -488,6 +590,7 @@ export function parseThese(md: string): TheseRecord {
     ...versionsspur(fm),
     art: str(fm.art),
     ...(fm.vorschlag === "ausgangssatz" ? { vorschlag: "ausgangssatz" as const } : {}),
+    ...(fm.formel != null ? { formel: formelAngabe(fm.formel) } : {}),
     spannungen: strList(fm.spannungen),
     ...(strOpt(fm.quelle) ? { quelle: str(fm.quelle) } : {}),
     satz: section(body, "Satz"),
@@ -587,6 +690,7 @@ export function parseBefund(json: string): {
 } {
   const fm = JSON.parse(json) as Record<string, unknown>;
   const protokoll = liesProtokoll(fm.protokoll);
+  const z3 = liesZ3(fm.z3);
   const rec: BefundRecord = {
     kind: "befund",
     id: str(fm.id),
@@ -606,14 +710,80 @@ export function parseBefund(json: string): {
     content_hash: str(fm.content_hash),
     audit_trail: audit(fm.audit_trail),
     ...(protokoll ? { protokoll } : {}),
+    ...(z3 ? { z3 } : {}),
   };
   return { rec, fm };
+}
+
+function liesZ3(v: unknown): Z3Anhang | undefined {
+  if (!v || typeof v !== "object" || Array.isArray(v)) return undefined;
+  const o = v as Record<string, unknown>;
+  const formeln = formelBlock(o.formeln) ?? { praemissen: [], folgerung: "" };
+  const gegen = liesGegenmodell(o.gegenmodell);
+  const beteiligte = Array.isArray(o.beteiligte)
+    ? o.beteiligte.filter((x): x is string => typeof x === "string")
+    : undefined;
+  return {
+    lesart: typeof o.lesart === "string" ? o.lesart : "",
+    rechnung: typeof o.rechnung === "string" ? o.rechnung : "",
+    hinweis: typeof o.hinweis === "string" ? o.hinweis : "",
+    notation: typeof o.notation === "string" ? o.notation : "",
+    formeln,
+    ...(beteiligte ? { beteiligte } : {}),
+    ...(gegen ? { gegenmodell: gegen } : {}),
+  };
+}
+
+function boolMap(v: unknown): Record<string, boolean> | null {
+  if (!v || typeof v !== "object" || Array.isArray(v)) return null;
+  const out: Record<string, boolean> = {};
+  for (const [k, wert] of Object.entries(v as Record<string, unknown>)) {
+    if (typeof wert !== "boolean") return null;
+    out[k] = wert;
+  }
+  return out;
+}
+
+function liesGegenmodell(v: unknown): Gegenmodell | undefined {
+  if (!v || typeof v !== "object" || Array.isArray(v)) return undefined;
+  const o = v as Record<string, unknown>;
+  if (o.art === "aussagenlogik") {
+    const belegung = boolMap(o.belegung);
+    if (!belegung) return undefined;
+    return { art: "aussagenlogik", belegung };
+  }
+  if (o.art !== "modallogik") return undefined;
+  if (!Array.isArray(o.welten) || o.welten.some(x => typeof x !== "string")) return undefined;
+  if (typeof o.auswertungswelt !== "string") return undefined;
+  if (!Array.isArray(o.zugang)) return undefined;
+  const zugang: Array<[string, string]> = [];
+  for (const paar of o.zugang) {
+    if (!Array.isArray(paar) || paar.length !== 2) return undefined;
+    if (typeof paar[0] !== "string" || typeof paar[1] !== "string") return undefined;
+    zugang.push([paar[0], paar[1]]);
+  }
+  if (!o.belegung || typeof o.belegung !== "object" || Array.isArray(o.belegung)) return undefined;
+  const belegung: Record<string, Record<string, boolean>> = {};
+  for (const [atom, welten] of Object.entries(o.belegung as Record<string, unknown>)) {
+    const map = boolMap(welten);
+    if (!map) return undefined;
+    belegung[atom] = map;
+  }
+  return {
+    art: "modallogik",
+    welten: o.welten as string[],
+    auswertungswelt: o.auswertungswelt,
+    zugang,
+    belegung,
+  };
 }
 
 function liesProtokoll(v: unknown): ExtraktionsProtokoll | undefined {
   if (!v || typeof v !== "object" || Array.isArray(v)) return undefined;
   const o = v as Record<string, unknown>;
-  if (o.dienst !== "thesen" && o.dienst !== "begriffe") return undefined;
+  if (o.dienst !== "thesen" && o.dienst !== "begriffe" && o.dienst !== "argumente") {
+    return undefined;
+  }
   if (typeof o.modell !== "string" || !o.modell) return undefined;
   if (o.tokens_quelle !== "schaetzung") return undefined;
   const zahlen = [

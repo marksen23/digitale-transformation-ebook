@@ -27,10 +27,12 @@ import {
   findCycle,
   unbegruendetePraemissen,
 } from "./graph.js";
+import { parseFormel, type LogikNotation } from "./logik.js";
 import { normZitat, zitatInChunk } from "./zitat.js";
 import {
   ARG_REF_RE,
   BEFUND_ERGEBNIS,
+  FORMALISIERUNG_NOTATION,
   DEF_REF_RE,
   DEFINITIONSART,
   EINWAND_ART,
@@ -401,6 +403,88 @@ function ankerAufloesen(
   }
 }
 
+function praemissenAnzahl(fm: Record<string, unknown>): number {
+  return Array.isArray(fm.praemissen) ? fm.praemissen.length : 0;
+}
+
+function formelnPruefen(
+  out: Problem[],
+  id: string,
+  v: unknown,
+  notation: LogikNotation,
+  erwartet: number
+): void {
+  if (v == null || typeof v !== "object" || Array.isArray(v)) {
+    prob(out, id, "schema", `${notation} braucht formeln mit praemissen und folgerung`);
+    return;
+  }
+  const o = v as Record<string, unknown>;
+  const liste = Array.isArray(o.praemissen) ? o.praemissen : null;
+  if (!liste || liste.some(x => typeof x !== "string")) {
+    prob(out, id, "schema", "formeln.praemissen muss eine Liste von Formeln sein");
+    return;
+  }
+  if (liste.length !== erwartet) {
+    prob(
+      out,
+      id,
+      "schema",
+      `formeln.praemissen hat ${liste.length} Formeln, das Argument ${erwartet} Prämissen`
+    );
+  }
+  liste.forEach((formel, i) => {
+    if (typeof formel !== "string") return;
+    const geparst = parseFormel(formel, notation);
+    if (!geparst.ok) prob(out, id, "schema", `Prämissen-Formel ${i + 1}: ${geparst.fehler}`);
+  });
+  if (typeof o.folgerung !== "string" || !o.folgerung.trim()) {
+    prob(out, id, "schema", "formeln.folgerung fehlt");
+    return;
+  }
+  const folgerung = parseFormel(o.folgerung, notation);
+  if (!folgerung.ok) prob(out, id, "schema", `Folgerungs-Formel: ${folgerung.fehler}`);
+}
+
+function formelAufThesePruefen(
+  out: Problem[],
+  id: string,
+  art: string,
+  v: unknown
+): void {
+  if (art !== "grundsatz") {
+    prob(out, id, "schema", "eine Formel trägt nur ein Grundsatz");
+    return;
+  }
+  if (v == null || typeof v !== "object" || Array.isArray(v)) {
+    prob(out, id, "schema", "formel muss ein Objekt sein");
+    return;
+  }
+  const o = v as Record<string, unknown>;
+  const notation = typeof o.notation === "string" ? o.notation : "";
+  if (notation !== "aussagenlogik" && notation !== "modallogik") {
+    prob(out, id, "schema", "formel.notation ist aussagenlogik oder modallogik");
+  }
+  if (typeof o.lesart !== "string" || !o.lesart.trim()) {
+    prob(out, id, "schema", "formel.lesart fehlt");
+  }
+  if (!("lesart_bestaetigt_von" in o)) {
+    prob(out, id, "schema", "formel.lesart_bestaetigt_von fehlt (null, solange niemand die Lesart bestätigt hat)");
+  } else if (
+    o.lesart_bestaetigt_von !== null &&
+    (typeof o.lesart_bestaetigt_von !== "string" || !o.lesart_bestaetigt_von.trim())
+  ) {
+    prob(out, id, "schema", "formel.lesart_bestaetigt_von ist entweder null oder der Name eines Menschen");
+  }
+  if (typeof o.ausdruck !== "string" || !o.ausdruck.trim()) {
+    prob(out, id, "schema", "formel.ausdruck fehlt");
+    return;
+  }
+  if (notation === "aussagenlogik" || notation === "modallogik") {
+    const geparst = parseFormel(o.ausdruck, notation);
+    if (!geparst.ok) prob(out, id, "schema", `formel.ausdruck: ${geparst.fehler}`);
+  }
+}
+
 function formalisierungPruefen(
   out: Problem[],
   id: string,
@@ -419,13 +503,25 @@ function formalisierungPruefen(
       out,
       id,
       "schema",
-      "Z3 folgt erst in M3 für ausgewählte Kernargumente; Lean ist ausgeschlossen. notation ist argumentkarte"
+      "z3 und lean sind keine Notation. Die Notation ist argumentkarte, aussagenlogik oder modallogik; Z3 ist das Werkzeug der Prüfung"
     );
-  } else if (notation !== "argumentkarte") {
-    prob(out, id, "schema", `notation „${notation}“ ist nicht argumentkarte`);
+  } else if (!FORMALISIERUNG_NOTATION.includes(notation as never)) {
+    prob(
+      out,
+      id,
+      "schema",
+      `notation „${notation}“ (${FORMALISIERUNG_NOTATION.join("|")})`
+    );
   }
   if (typeof o.lesart !== "string" || !o.lesart.trim())
     prob(out, id, "schema", "formalisierung.lesart fehlt");
+  const formelnDa = "formeln" in o && o.formeln != null;
+  if (notation === "argumentkarte" && formelnDa) {
+    prob(out, id, "schema", "eine Argumentkarte trägt keine Formeln");
+  }
+  if (notation === "aussagenlogik" || notation === "modallogik") {
+    formelnPruefen(out, id, o.formeln, notation, praemissenAnzahl(fm));
+  }
   if (!("lesart_bestaetigt_von" in o))
     prob(
       out,
@@ -509,6 +605,9 @@ function pruefeThese(
       "herkunft",
       "einen Grundsatz setzt ein Mensch (herkunft human-redaktion); Maschinen liefern nur Vorschläge mit Werkzitat"
     );
+  }
+  if ("formel" in d.fm && d.fm.formel != null) {
+    formelAufThesePruefen(out, id, r.art, d.fm.formel);
   }
   if (r.art === "grundsatz" && r.status !== "raw") {
     prob(
@@ -861,7 +960,12 @@ function pruefeBefund(
   gemeinsam(out, r, "befund", version);
   if (ID_RE.befund.test(r.id)) pfad(out, d.rel, `befunde/${r.id}.json`, id);
   if (r.pruefart === "z3" || r.pruefart === "lean") {
-    prob(out, id, "schema", "Z3 folgt erst in M3; Lean ist ausgeschlossen");
+    prob(
+      out,
+      id,
+      "schema",
+      "z3 und lean sind keine Prüfart. Z3 schreibt formale-gueltigkeit oder grundsatz-konsistenz; Lean ist ausgeschlossen"
+    );
   } else if (!PRUEFART.includes(r.pruefart as never)) {
     prob(out, id, "schema", `pruefart „${r.pruefart}“ (${PRUEFART.join("|")})`);
   }
@@ -884,6 +988,7 @@ function pruefeBefund(
     prob(out, id, "schema", "reproduzierbar muss wahr oder falsch sein");
   if (
     (r.ergebnis === "gueltig-relativ" ||
+      r.ergebnis === "gueltig-relativ-zu-praemissen" ||
       r.status === "geprueft" ||
       r.status === "aufgenommen") &&
     d.fm.reproduzierbar !== true
@@ -905,7 +1010,77 @@ function pruefeBefund(
   else if ("protokoll" in d.fm && d.fm.protokoll != null) {
     prob(out, id, "schema", "protokoll gilt nur für pruefart extraktion");
   }
+  if (r.pruefart === "formale-gueltigkeit" || r.pruefart === "grundsatz-konsistenz") {
+    pruefeZ3Anhang(out, id, r);
+  } else if ("z3" in d.fm && d.fm.z3 != null) {
+    prob(out, id, "schema", "z3 gilt nur für formale-gueltigkeit und grundsatz-konsistenz");
+  }
   hashPasst(out, id, r.content_hash, hashBefund(r));
+}
+
+function pruefeZ3Anhang(out: Problem[], id: string, r: BefundRecord): void {
+  const z = r.z3;
+  if (!z) {
+    prob(out, id, "schema", "eine Z3-Prüfung braucht den Anhang z3");
+    return;
+  }
+  if (z.lesart !== "bestaetigt" && z.lesart !== "unbestaetigt") {
+    prob(out, id, "schema", "z3.lesart ist bestaetigt oder unbestaetigt");
+  }
+  if (
+    z.rechnung !== "gueltig-relativ-zu-praemissen" &&
+    z.rechnung !== "nicht-gueltig" &&
+    z.rechnung !== "offen"
+  ) {
+    prob(
+      out,
+      id,
+      "schema",
+      "z3.rechnung ist gueltig-relativ-zu-praemissen, nicht-gueltig oder offen"
+    );
+  }
+  if (!z.hinweis.trim()) prob(out, id, "schema", "z3.hinweis fehlt");
+  if (z.notation !== "aussagenlogik" && z.notation !== "modallogik") {
+    prob(out, id, "schema", "z3.notation ist aussagenlogik oder modallogik");
+  }
+  if (z.lesart === "unbestaetigt" && r.ergebnis !== "offen") {
+    prob(
+      out,
+      id,
+      "schema",
+      "eine unbestätigte Lesart ist kein bestätigter formaler Befund (ergebnis bleibt offen)"
+    );
+  }
+  if (z.lesart === "bestaetigt" && z.rechnung === "gueltig-relativ-zu-praemissen" && r.ergebnis !== z.rechnung) {
+    prob(out, id, "schema", "bei bestätigter Lesart trägt ergebnis die Z3-Rechnung");
+  }
+  if (z.lesart === "bestaetigt" && z.rechnung === "nicht-gueltig" && r.ergebnis !== "nicht-gueltig") {
+    prob(out, id, "schema", "bei bestätigter Lesart trägt ergebnis die Z3-Rechnung");
+  }
+  if (r.pruefart === "formale-gueltigkeit" && z.rechnung === "nicht-gueltig" && !z.gegenmodell) {
+    prob(out, id, "schema", "ein ungültiger Schluss braucht ein Gegenmodell");
+  }
+  if (r.pruefart === "grundsatz-konsistenz" && z.gegenmodell) {
+    prob(out, id, "schema", "eine Grundsatzmenge hat kein Gegenmodell; unerfüllbar ist der Widerspruch selbst");
+  }
+  if (z.rechnung !== "nicht-gueltig" && z.gegenmodell) {
+    prob(out, id, "schema", "ein Gegenmodell gehört nur zu einem ungültigen Schluss");
+  }
+  if (r.pruefart === "grundsatz-konsistenz") {
+    if (!z.beteiligte?.length) {
+      prob(out, id, "schema", "eine Konsistenzprüfung nennt die beteiligten Grundsätze");
+    } else {
+      for (const b of z.beteiligte) {
+        if (!THESE_REF_RE.test(b)) prob(out, id, "schema", `beteiligte „${b}“ ist kein THS-…@vN`);
+      }
+    }
+  }
+  if (r.pruefart === "formale-gueltigkeit" && z.beteiligte) {
+    prob(out, id, "schema", "beteiligte gilt für die Grundsatz-Konsistenz");
+  }
+  if (z.notation === "aussagenlogik" || z.notation === "modallogik") {
+    formelnPruefen(out, id, z.formeln, z.notation, z.formeln.praemissen.length);
+  }
 }
 
 function pruefeExtraktionsProtokoll(
@@ -920,8 +1095,8 @@ function pruefeExtraktionsProtokoll(
     return;
   }
   const o = p as Record<string, unknown>;
-  if (o.dienst !== "thesen" && o.dienst !== "begriffe") {
-    prob(out, id, "schema", "protokoll.dienst ist thesen oder begriffe");
+  if (o.dienst !== "thesen" && o.dienst !== "begriffe" && o.dienst !== "argumente") {
+    prob(out, id, "schema", "protokoll.dienst ist thesen, begriffe oder argumente");
   }
   if (o.modell !== model) {
     prob(out, id, "schema", "protokoll.modell muss dem Feld model entsprechen");
@@ -1133,6 +1308,25 @@ function referenzen(out: Problem[], dateien: ApparatDatei[]): void {
   for (const [id, r] of befunde) {
     if (ZIEL_RE.test(r.ziel) && !zielDa(r.ziel))
       prob(out, id, "referenz", `Ziel ${r.ziel} existiert nicht`);
+    if (r.pruefart === "formale-gueltigkeit" && r.z3 && args.has(r.ziel)) {
+      const arg = args.get(r.ziel);
+      const bestaetigt = Boolean(arg?.formalisierung?.lesart_bestaetigt_von?.trim());
+      if (bestaetigt && r.z3.lesart !== "bestaetigt") {
+        prob(out, id, "schema", "die Lesart des Arguments ist bestätigt, der Befund sagt unbestaetigt");
+      }
+      if (!bestaetigt && r.z3.lesart !== "unbestaetigt") {
+        prob(out, id, "schema", "die Lesart des Arguments ist nicht bestätigt, der Befund zählt sie als bestätigt");
+      }
+    }
+    if (r.pruefart === "grundsatz-konsistenz" && r.z3?.beteiligte) {
+      const unbestaetigt = r.z3.beteiligte.some(ref => {
+        const t = these.get(ref);
+        return t?.formel != null && !t.formel.lesart_bestaetigt_von?.trim();
+      });
+      if (unbestaetigt && r.z3.lesart !== "unbestaetigt") {
+        prob(out, id, "schema", "ein beteiligter Grundsatz hat keine bestätigte Lesart");
+      }
+    }
     if (r.pruefart === "extraktion" && r.protokoll) {
       for (const a of r.protokoll.angenommen) {
         if (ZIEL_RE.test(a) && !zielDa(a)) {

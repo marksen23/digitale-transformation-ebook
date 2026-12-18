@@ -15,6 +15,9 @@
  *   pnpm metawerk apparat validate [--base origin/main]
  *   pnpm metawerk apparat thesen [--abschnitt teil-v-1.3] [--chunks id,id] [--spannung id] [--dry-run] [--backend auto|gemini|claude] [--max-calls n] [--max-tokens n]
  *   pnpm metawerk apparat begriffe  (dieselben Optionen; Definitionen und Ausgangssatz-Vorschläge)
+ *   pnpm metawerk apparat argumente (dieselben Optionen; Argumentkarten, Lesart unbestätigt)
+ *   pnpm metawerk apparat graph [--aus datei]
+ *   pnpm metawerk apparat pruefen [--dry-run] [--schreiben]
  *        --fix-anchors: stellt veraltete werk:-Anker per Text-Fingerabdruck um und ergänzt fehlende
  *        Fingerabdrücke (hängt je Datensatz ein korrektur-Event an; Text/Status/Hash bleiben)
  *   pnpm metawerk status
@@ -37,6 +40,7 @@ import {
 import { DIRS, MW, ROOT, ankerKontext, ankerMappingPerFingerprint, changeStatus, corpusHumanQuestion, korrigiereAnker, loadKontext, loadRecords, writeNew } from "./lib/store.js";
 import { validateAll } from "./lib/validate.js";
 import { abschnittNachId, bekannteAbschnitte, chunksFuerAbschnitt, ladeWerkChunks, type AbschnittChunk } from "./apparat/abschnitt.js";
+import { graphAusDateien, graphJson } from "./apparat/graph.js";
 import { ladeBegriffe, waehleBegriffe } from "./apparat/begriffe.js";
 import { leseBudget } from "./apparat/budget.js";
 import { fuehreExtraktion, schreibeBericht, type ExtraktionsDienst } from "./apparat/lauf.js";
@@ -358,7 +362,7 @@ function runValidate(base?: string): { fehler: number; warnungen: number } {
 }
 
 async function cmdApparat(): Promise<void> {
-  const sub = pos[0] ?? die("Unterbefehl fehlt. Bekannt: validate, thesen, begriffe");
+  const sub = pos[0] ?? die("Unterbefehl fehlt. Bekannt: validate, thesen, begriffe, argumente, graph, pruefen");
   if (sub === "validate") {
     const base = flag("base");
     const probs = validateApparat(base ? { base } : {});
@@ -369,11 +373,84 @@ async function cmdApparat(): Promise<void> {
     if (fehler) process.exit(1);
     return;
   }
-  if (sub === "thesen" || sub === "begriffe") {
+  if (sub === "thesen" || sub === "begriffe" || sub === "argumente") {
     await cmdApparatExtraktion(sub);
     return;
   }
-  die(`apparat ${sub} unbekannt. Bekannt: validate, thesen, begriffe`);
+  if (sub === "graph") {
+    cmdApparatGraph();
+    return;
+  }
+  if (sub === "pruefen") {
+    await cmdApparatPruefen();
+    return;
+  }
+  die(`apparat ${sub} unbekannt. Bekannt: validate, thesen, begriffe, argumente, graph, pruefen`);
+}
+
+function cmdApparatGraph(): void {
+  const bestand = loadApparat();
+  if (bestand.probleme.some(p => p.schwere === "fehler")) {
+    printProbleme(bestand.probleme);
+    die("Apparat-Bestand ist nicht lesbar");
+  }
+  const graph = graphAusDateien(bestand.dateien);
+  const json = graphJson(graph);
+  const ziel = flag("aus");
+  if (ziel) {
+    const abs = path.resolve(ziel);
+    const apparat = path.resolve(apparatVerzeichnis());
+    if (abs === apparat || abs.startsWith(`${apparat}${path.sep}`)) {
+      die("--aus schreibt nicht nach content/metawerk/apparat");
+    }
+    fs.mkdirSync(path.dirname(abs), { recursive: true });
+    fs.writeFileSync(abs, json, "utf8");
+    console.error(`· Graph nach ${rel(abs)}`);
+  }
+  process.stdout.write(json);
+  console.error(
+    `· ${graph.knoten.length} Knoten, ${graph.kanten.length} Kanten, ${graph.zyklen.length} Kreise, ${graph.unbegruendetePraemissen.length} unbegründete Prämissen`
+  );
+}
+
+async function cmdApparatPruefen(): Promise<void> {
+  if (has("dry-run") && has("schreiben")) die("--dry-run und --schreiben schließen einander aus");
+  const bestand = loadApparat();
+  if (bestand.probleme.some(p => p.schwere === "fehler")) {
+    printProbleme(bestand.probleme);
+    die("Apparat-Bestand ist nicht lesbar");
+  }
+  const { pruefeAuftrag, z3Beenden } = await import("./apparat/z3pruefung.js");
+  const { renderBefund } = await import("./apparat/schema.js");
+  const { writeNew } = await import("./lib/store.js");
+  try {
+    const prinzipien = loadApparatPrinzipien();
+    const ergebnis = await pruefeAuftrag({
+      argumente: bestand.dateien.flatMap(d => (d.rec.kind === "argument" ? [d.rec] : [])),
+      thesen: bestand.dateien.flatMap(d => (d.rec.kind === "these" ? [d.rec] : [])),
+      jetzt: now(),
+      prinzipienVersion: prinzipien.version,
+    });
+    console.log(`· Z3 ${ergebnis.werkzeugVersion}`);
+    if (!ergebnis.befunde.length && !ergebnis.fehler.length) {
+      console.log("· keine formalisierte Gültigkeitsprüfung, keine formalisierten Grundsätze");
+    }
+    for (const zeile of ergebnis.hinweise) console.log(`· ${zeile}`);
+    for (const zeile of ergebnis.fehler) console.log(`✗ ${zeile}`);
+    if (has("schreiben") && !has("dry-run")) {
+      const dir = apparatVerzeichnis();
+      for (const befund of ergebnis.befunde) {
+        const datei = path.join(dir, "befunde", `${befund.id}.json`);
+        writeNew(datei, renderBefund(befund));
+        console.log(`· ${rel(datei)}`);
+      }
+    } else if (ergebnis.befunde.length) {
+      console.log(`· ${ergebnis.befunde.length} Befunde nicht geschrieben${has("dry-run") ? " (--dry-run)" : ""}. --schreiben legt die PRF-Dateien an.`);
+    }
+    if (ergebnis.fehler.length) process.exitCode = 1;
+  } finally {
+    await z3Beenden();
+  }
 }
 
 async function cmdApparatExtraktion(dienst: ExtraktionsDienst): Promise<void> {
@@ -402,13 +479,15 @@ async function cmdApparatExtraktion(dienst: ExtraktionsDienst): Promise<void> {
   }
   const bestandThesen = bestand.dateien.flatMap(d => d.rec.kind === "these" ? [d.rec] : []);
   const bestandDefinitionen = bestand.dateien.flatMap(d => d.rec.kind === "definition" ? [d.rec] : []);
+  const bestandArgumente = bestand.dateien.flatMap(d => d.rec.kind === "argument" ? [d.rec] : []);
   const quellen = new Set(bestand.dateien.flatMap(d => d.rec.kind === "quelle" ? [d.rec.id] : []));
   const begriffe = waehleBegriffe(
     ladeBegriffe(),
     spannung.begriffe,
     chunks.map(c => c.text).join("\n")
   );
-  const promptName = dienst === "thesen" ? "thesen-extraktion" : "begriffe-extraktion";
+  const promptName =
+    dienst === "thesen" ? "thesen-extraktion" : dienst === "begriffe" ? "begriffe-extraktion" : "argumente-rekonstruktion";
   const prompt = parsePromptTemplate(fs.readFileSync(path.join(ROOT, "prompts/metawerk/apparat", `${promptName}.md`), "utf8"));
   const prinzipien = loadApparatPrinzipien();
   const backend = flag("backend") ?? "auto";
@@ -435,6 +514,7 @@ async function cmdApparatExtraktion(dienst: ExtraktionsDienst): Promise<void> {
     begriffe,
     bestandThesen,
     bestandDefinitionen,
+    bestandArgumente,
     quellen,
     prinzipienVersion: prinzipien.version,
     prinzipienText: prinzipien.text,
