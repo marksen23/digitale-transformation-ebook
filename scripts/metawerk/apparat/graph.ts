@@ -6,10 +6,11 @@
  * ein Definiens mit den Termini, die es verwendet. Die Richtung ändert den
  * Zyklus nicht: A, das B voraussetzt, und B, das A voraussetzt, ist ein Kreis.
  *
- * `baueAbleitungsgraph` ist die Fassung für die Leseseite (M5): Knoten und
- * Kanten in fester Ordnung, Kreise, unbegründete Prämissen, Tiefe. Dieselbe
- * Kantenrichtung wie die Prüfung. Verworfene Argumente und Definitionen
- * tragen keine Kante.
+ * `baueAbleitungsgraph` ist die interne Sicht: Knoten und Kanten in fester
+ * Ordnung, Kreise, unbegründete Prämissen, Tiefe. Dieselbe Kantenrichtung
+ * wie die Prüfung. Verworfene Argumente und Definitionen tragen keine Kante.
+ * Die öffentliche Seite liest das nicht. Der Graph enthält auch `raw`.
+ * M5 schreibt nur `aufgenommen` nach `client/public/metawerk-apparat.json`.
  */
 import type {
   ApparatDatei,

@@ -1,6 +1,6 @@
 # Begründungsgang: der Apparat des Metawerks
 
-Stand: 18.12.2026 · M0, M1, M2 und M3 · Bereich: `content/metawerk/apparat/`,
+Stand: 18.12.2026 · M0, M1, M2, M3 und M5 · Bereich: `content/metawerk/apparat/`,
 `prompts/metawerk/apparatprinzipien.md`, `prompts/metawerk/apparat/`,
 `scripts/metawerk/apparat/`
 
@@ -43,7 +43,7 @@ Festgehalten, weil der Validator sie erzwingt und nicht nur erwähnt.
 | E4 | Pilot ist Spannung 2, die vierfache Abgrenzung gegenüber Rosa in Teil V, 1.3. | Handgesetzte Thesen, ein Argument, Werkquellen. Zitate aus `werk-chunks.json`. |
 | E5 | Grundsätze setzt Markus. Maschinen liefern nur Vorschläge mit wörtlichem Werkzitat. | `art: grundsatz` nur mit `herkunft: human-redaktion`. Ein Werkzitat als Prämisse warnt (`unbegruendete-praemisse`), bis es Grundsatz oder Folgerung ist. |
 | E6 | M0–M1 ohne Modell und ohne API. | `model: keines`, wo nichts generiert wurde. DOI und ISBN werden lokal geprüft, nicht aufgelöst. |
-| E7 | Zuerst nur das Repo. Start ist `raw` und `vorlaeufig: true`. Öffentlich wird in M5 nur `aufgenommen`. | `vorlaeufig` muss wahr bleiben. Kein Export, keine Seite. |
+| E7 | Zuerst nur das Repo. Start ist `raw` und `vorlaeufig: true`. Öffentlich wird in M5 nur `aufgenommen`. | `vorlaeufig` muss wahr bleiben. Der Export und die Seite zeigen nur `aufgenommen`. `raw` und `geprueft` bleiben im Repo. |
 | E8 | Literatur nur mit DOI oder ISBN und von einem Menschen bestätigter Stelle. Startliste ist `philosophyMap.ts`. | Format und Prüfziffer immer, wenn eine Kennung dasteht. Pflicht werden sie erst bei `geprueft` / `aufgenommen`. Titel, die nicht in der Karte stehen, sind keine Quelle. |
 
 ## Objekttypen
@@ -292,6 +292,8 @@ pnpm -s metawerk apparat graph                 # JSON des Ableitungsgraphen, std
 pnpm metawerk apparat graph --aus tmp/graph.json
 pnpm metawerk apparat pruefen --dry-run        # Z3, nichts schreiben
 pnpm metawerk apparat pruefen --schreiben      # legt PRF-…json an
+pnpm metawerk apparat export --dry-run         # M5, prüft, schreibt nicht
+pnpm metawerk apparat export                   # nur aufgenommen, nach client/public
 ```
 
 Fehler: Exit 1. Warnungen bleiben im Log und halten den Lauf nicht auf.
@@ -430,7 +432,8 @@ Kurzzeile (Knoten, Kanten, Kreise, unbegründete Prämissen) geht nach stderr,
 damit eine Pipe das JSON behält. `pnpm` ohne `-s` setzt seine eigene Zeile
 davor. `--aus <datei>` schreibt dieselbe Datei noch einmal. Der Pfad darf
 nicht unter `content/metawerk/apparat/` liegen: der Graph ist eine Sicht,
-keine neue Quelle. Die Leseseite (M5) liest dasselbe Objekt.
+keine neue Quelle. Er enthält auch `raw`. Die öffentliche Seite liest ihn
+nicht. Sie liest den Export aus M5.
 
 | | |
 |---|---|
@@ -615,13 +618,72 @@ aufgerufen hat.
 
 ### Spätere Phasen
 
-Nicht gebaut. Hier, damit M3 nicht stillschweigend in sie hineinwächst.
+M5 ist gebaut, der Abschnitt steht darunter. M4 und M6 nicht. Hier, damit
+der Export nicht stillschweigend in sie hineinwächst.
 
 | Phase | Was sie tut | Was sie nicht tut |
 |---|---|---|
 | M4 | `pnpm metawerk apparat review`: Statuswechsel und die menschliche Bestätigung von Lesart, Stelle und Grundsatz. | Keine automatische Freigabe. |
-| M5 | Veröffentlichung. Nur `aufgenommen` verlässt das Repo. | `raw` und `geprueft` bleiben privat. |
 | M6 | Literaturpflege: bestätigte DOI oder ISBN und Stellen zu den keyWorks aus `philosophyMap.ts`. Die Prüfregeln dafür laufen schon. | Keine Kennung ohne Menschen, keine Stelle ohne `bestaetigt_von`. |
+
+## M5: Veröffentlichung
+
+E1, E2 und E7. Die Prosa bleibt, wo sie ist. Öffentlich wird nur, was ein
+Mensch auf `aufgenommen` gesetzt hat. Der handgesetzte Pilot bleibt `raw`.
+Kein Skript und kein Workflow setzt diesen Status.
+
+`pnpm metawerk apparat export` schreibt
+`client/public/metawerk-apparat.json`. Dieselbe Datei, zweimal gerechnet,
+ist dasselbe JSON: feste Schlüsselfolge, Listen nach der ID, kein
+Zeitstempel. `--dry-run` prüft den Bestand und die schon geschriebene Datei,
+gibt die Zusammenfassung aus und schreibt nicht. Weicht die Datei ab, fehlt
+sie, oder enthält der Export etwas, das nicht aufgenommen ist, endet der
+Lauf mit Exit 1.
+
+Gegen den heutigen Bestand ist das Artefakt gültig und leer: 0 Einträge,
+Exit 0. Kein Satz des Piloten, keine ID, kein `apparat-pilot`.
+
+### Was hindurch darf
+
+| | |
+|---|---|
+| Status | nur `aufgenommen`. `raw`, `geprueft` und `verworfen` fehlen. |
+| Vorschlag | `vorschlag: ausgangssatz` fehlt, auch bei `aufgenommen`. Ein Grundsatz ist das nicht. |
+| Quelle (E8) | nur mit bestätigter Stelle (`stelle.bestaetigt_von`). Literatur zusätzlich mit DOI oder ISBN und `geprueft_von`. Eine Startliste ohne Stelle bleibt draußen, auch wenn jemand den Status schon gesetzt hat. |
+| Befund | kein `pruefart: extraktion`, kein Protokoll, kein `audit_trail`. Z3 (`formale-gueltigkeit`, `grundsatz-konsistenz`) nur bei `z3.lesart: bestaetigt` und `reproduzierbar: true`. |
+| Rahmen | jede formale Prüfung trägt `rahmen: gültig relativ zu Prämissen`. Trägt die Rechnung, steht dasselbe in `kennzeichnung`. Sonst `nicht gültig`. Nie „bewiesen“, nie „wahr“. |
+
+Eine Referenz, deren Ziel nicht in dieser Menge liegt, wird gestrichen.
+Das Argument bleibt, wenn es selbst aufgenommen ist. Seine Prämissen,
+seine Folgerung, seine Einwände und seine Befunde nennen dann nur noch,
+was ebenfalls aufgenommen ist. Dasselbe gilt für Definitions-Termini,
+Thesen-Quellen, Ziele von Einwänden und Erwiderungen, offene Punkte.
+Die gestrichene ID steht in der Zusammenfassung als Zahl, nicht im JSON.
+
+`pnpm metawerk apparat validate` liest die committete Datei und vergleicht
+sie mit dieser Rechnung. Dasselbe tut `pnpm metawerk validate`, weil der
+Apparat dort mitläuft. CI ruft zusätzlich `export --dry-run`. Ein
+nachträglich hineingeschriebenes `raw` oder ein Extraktionsprotokoll ist
+ein Fehler (`leak` oder `veroeffentlichung`), kein Warnhinweis.
+
+### Seite
+
+`/begruendungsgang` lädt nur diese Datei. Solange nichts aufgenommen ist,
+steht dort ein Leerzustand: keine Fehlermeldung, kein Satz aus dem
+privaten Bestand. Sind Einträge da, zeigt die Seite die Argumentkarte
+(Prämissen, Schlussform, Folgerung, Grundsätze), das Badge „gültig relativ
+zu Prämissen“, die Einwände, die bestätigten Stellen und die offenen
+Punkte. Die Metawerk-Prosa zitiert die Seite nicht, und die Seite schreibt
+die Prosa nicht fort.
+
+## Was M5 nicht tut
+
+Keine Freigabe. `aufgenommen` setzt kein Skript und kein Workflow. Kein
+Review-Befehl: das bleibt M4. Keine Lesart, die der Export bestätigt,
+keine Stelle, die er erfindet, kein Grundsatz, den er setzt. Der Pilot
+bleibt `raw`. Tests und CI rufen kein Sprachmodell. `export --dry-run`
+schreibt keine Datei. `formprinzipien.md` bleibt unberührt. Die Prosa
+unter `impulse/`, `resonanzen/`, `bestimmungen/` und `ausgaben/` auch.
 
 ## Was M0–M1 nicht tut
 

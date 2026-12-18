@@ -32,6 +32,7 @@ Sprache: Deutsch. Autor: Markus Oehring. Lizenz: siehe /lizenz.
 - [Offene Fragen](https://digitale-transformation-ebook.de/resonanzen-questions.json): Fragen-Ketten und ob sie im Korpus beantwortet sind.
 - [Erkenntnisse](https://digitale-transformation-ebook.de/resonanzen-erkenntnisse.json): bestätigte destillierte Erkenntnisse.
 - [Begriffsnetz-Knoten](https://digitale-transformation-ebook.de/concept-nodes.json) und [-Kanten](https://digitale-transformation-ebook.de/concept-edges.json): die wachsende Begriffsstruktur.
+- [Begründungsgang](https://digitale-transformation-ebook.de/metawerk-apparat.json): nur aufgenommene Argumente, Thesen, Quellen und Befunde. Formale Prüfungen gelten relativ zu Prämissen.
 
 ## Permalinks
 - Jede Resonanz ist einzeln zitierfähig unter `https://digitale-transformation-ebook.de/resonanz/{id}` (mit BibTeX + JSON-LD).
