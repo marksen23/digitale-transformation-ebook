@@ -17,6 +17,11 @@ Nichts davon ist an die öffentliche Seite angeschlossen. Alles Erzeugte
 beginnt als `raw` und wird erst durch einen Menschen `geprueft` und
 `aufgenommen`.
 
+Der Begründungsgang ist eine zweite Schicht neben dieser Prosa. Er hat
+eigene Regeln (`prompts/metawerk/apparatprinzipien.md`) und lässt
+`formprinzipien.md` unberührt. Spezifikation:
+[`docs/metawerk-apparat.md`](metawerk-apparat.md).
+
 ## Ablauf
 
 ```mermaid

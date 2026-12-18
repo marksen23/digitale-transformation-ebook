@@ -11,6 +11,7 @@ import {
   validateResonanz, validateVersionChain, type Art, type Problem,
 } from "./schema.js";
 import { ROOT, ankerKontext, loadKontext, loadRecords } from "./store.js";
+import { validateApparatInMetawerk, type ApparatKontext } from "../apparat/validate.js";
 
 const rel = (p: string) => path.relative(ROOT, p);
 
@@ -73,6 +74,17 @@ export function validateAll(base?: string): Problem[] {
     const offen = [...cov.entries()].filter(([, n]) => n === 0).map(([id]) => id);
     if (offen.length) probs.push({ id: "metawerk", schwere: "warnung", regel: "abdeckung", detail: `noch keine Bestimmung bewegt sich in: ${offen.join(", ")}` });
   }
+  // Begründungsgang (Apparat): eigene Regeln, gleiche Unveränderlichkeit.
+  // Der Kontext ist schon geladen — werk-chunks.json wird nicht ein zweites Mal gelesen.
+  const apparatCtx: ApparatKontext = {
+    werkTexte: ctx.werkTexte ?? new Map<string, string>(),
+    begriffe: ctx.begriffe,
+    korpus: new Set(ctx.korpus.keys()),
+    erkenntnisse: ctx.erkenntnisse,
+    spannungen: new Set(spec.spannungen.spannungen.map(s => s.id)),
+    metawerkResonanzen: new Set(ctx.metawerkResonanzen.keys()),
+  };
+  probs.push(...validateApparatInMetawerk(base, apparatCtx));
   // Unveränderlichkeit gegenüber der Basis
   if (base) {
     const out = execFileSync("git", ["diff", "--name-status", "--no-renames", base, "--", "content/metawerk"], { cwd: ROOT, encoding: "utf8" });
