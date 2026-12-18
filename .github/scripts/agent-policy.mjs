@@ -2,6 +2,11 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import {
+  EVENTS_PATH,
+  loadEventSchema,
+  validateEventsJsonlChange,
+} from './event-log.mjs'
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url))
 const TEMPLATE_PATH = join(SCRIPT_DIR, '..', 'pull_request_template.md')
@@ -341,6 +346,74 @@ function readDiffText() {
   )
 }
 
+function git(args) {
+  return execFileSync('git', args, {
+    encoding: 'utf8',
+    maxBuffer: 10 * 1024 * 1024,
+    stdio: ['ignore', 'pipe', 'pipe'],
+    env: { ...process.env, LC_ALL: 'C' },
+  })
+}
+
+function readGitFile(sha, filePath) {
+  try {
+    git(['cat-file', '-e', `${sha}^{commit}`])
+  } catch {
+    throw new Error(
+      `Commit ${sha} ist nicht vorhanden. Der Append-only-Vergleich braucht die Historie (fetch-depth: 0).`,
+    )
+  }
+  try {
+    return git(['show', `${sha}:${filePath}`])
+  } catch (error) {
+    const stderr = String(error.stderr ?? '')
+    if (
+      stderr.includes('does not exist in') ||
+      stderr.includes('exists on disk, but not in')
+    ) {
+      return ''
+    }
+    const detail = stderr.trim()
+    throw new Error(
+      detail === ''
+        ? `Die Datei ${filePath} ist an ${sha} nicht lesbar.`
+        : `Die Datei ${filePath} ist an ${sha} nicht lesbar: ${detail}`,
+    )
+  }
+}
+
+function listChangedPaths(base, head) {
+  return git(['diff', '--name-only', '--no-renames', `${base}...${head}`])
+    .split('\n')
+    .filter(Boolean)
+}
+
+/**
+ * Jeder Pull Request gegen main: jede Zeile von ops/events.jsonl gegen das
+ * Schema. Append-only gegen den Base-Commit nur, wenn die Datei im Diff liegt.
+ * Ohne BASE_SHA/HEAD_SHA bleibt lokal die Vorlagenprüfung lauffähig.
+ * In Actions fehlt dann die Grundlage und der Lauf bricht ab.
+ */
+function eventLogErrors() {
+  const base = process.env.BASE_SHA ?? ''
+  const head = process.env.HEAD_SHA ?? ''
+  if (!SHA.test(base) || !SHA.test(head)) {
+    if (process.env.GITHUB_ACTIONS === 'true') {
+      throw new Error(
+        'BASE_SHA und HEAD_SHA (40 Hex-Zeichen) werden für das Event-Log gebraucht.',
+      )
+    }
+    return []
+  }
+  const changed = listChangedPaths(base, head).includes(EVENTS_PATH)
+  return validateEventsJsonlChange({
+    changed,
+    baseText: changed ? readGitFile(base, EVENTS_PATH) : '',
+    headText: readGitFile(head, EVENTS_PATH),
+    schema: loadEventSchema(),
+  }).errors
+}
+
 function main() {
   const template = readFileSync(TEMPLATE_PATH, 'utf8')
   const pullRequest = readPullRequest()
@@ -364,14 +437,15 @@ function main() {
     addedByPath,
     policy,
   })
+  const errors = [...result.errors, ...eventLogErrors()]
   if (result.templateExempt) {
     console.log(
       `agent-policy: Vorlage ausgesetzt für ${pullRequest.login} (Metawerk-Entwürfe).`,
     )
   }
-  if (!result.ok) {
+  if (errors.length > 0) {
     console.error('agent-policy: die Repo-Konvention ist nicht erfüllt.')
-    for (const error of result.errors) console.error(`- ${error}`)
+    for (const error of errors) console.error(`- ${error}`)
     process.exit(1)
   }
   console.log('agent-policy: die Repo-Konvention ist erfüllt.')
