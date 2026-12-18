@@ -22,6 +22,58 @@ export interface MatchResult {
   missing: MissingEntry[];
 }
 
+/** Eintrag der öffentlichen englischen Datei, soweit der Plan ihn braucht. */
+export interface EnglishCoverageItem {
+  id: string;
+  text?: string;
+  translated?: boolean;
+}
+
+export interface KernsatzEnPlan {
+  /** Bau starten: die deutsche Datei hat sich geändert oder die englische
+   *  deckt veröffentlichte Kernsätze nicht. */
+  needed: boolean;
+  /** Veröffentlichte IDs ohne Übersetzung, die der Lesertest akzeptieren würde. */
+  missingIds: string[];
+}
+
+/**
+ * Dieselbe Deckung, die `kernsatzI18n.test.ts` für jeden veröffentlichten
+ * Kernsatz verlangt: als Übersetzung markiert und länger als 20 Zeichen.
+ * Kürzer oder unmarkiert zählt als fehlend — sonst überspringt der Plan einen
+ * Bau, den der Test danach rot färbt.
+ */
+export function englishItemCovers(item: EnglishCoverageItem | undefined): boolean {
+  return !!item
+    && item.translated === true
+    && typeof item.text === "string"
+    && item.text.length > 20;
+}
+
+/**
+ * Ob `build-kernsatz-en.ts` laufen muss.
+ *
+ * `germanFileChanged` allein reicht als Auslöser: ein Lauf kann den deutschen
+ * Kanon fortschreiben, ohne dass die englische Datei schon eine ID vermisst
+ * (Text geändert, ID geblieben). Umgekehrt meldet der Erzeugungslauf
+ * `changed: false`, während die englische Datei dem schon committeten Kanon
+ * hinterherhinkt — dann sind es die `missingIds`, die den Bau auslösen.
+ */
+export function needsKernsatzEnBuild(input: {
+  germanIds: readonly string[];
+  englishItems: readonly EnglishCoverageItem[];
+  germanFileChanged: boolean;
+}): KernsatzEnPlan {
+  const covered = new Set(
+    input.englishItems.filter(englishItemCovers).map(item => item.id),
+  );
+  const missingIds = input.germanIds.filter(id => !covered.has(id));
+  return {
+    needed: input.germanFileChanged || missingIds.length > 0,
+    missingIds,
+  };
+}
+
 /**
  * Ordnet jedem veröffentlichten Kernsatz seine Übersetzung zu. Was keine hat,
  * landet in `missing` — mitsamt deutschem Text, damit die Übersetzung ohne

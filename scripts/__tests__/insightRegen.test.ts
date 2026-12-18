@@ -1,7 +1,9 @@
+import { spawnSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import YAML from "yaml";
 import { extractFrageAntwort, parseFrontmatter } from "../lib/frontmatter.js";
 import {
   autoKernsaetzeToPublish,
@@ -250,16 +252,59 @@ describe("neuer Master", () => {
 });
 
 describe("Workflow Erkenntnisse neu erzeugen", () => {
+  const yml = () => fs.readFileSync(".github/workflows/regenerate-erkenntnisse.yml", "utf8");
+
   it("läuft sonntags, über die Trigger-Datei, und pusht direkt nach main", () => {
-    const yml = fs.readFileSync(".github/workflows/regenerate-erkenntnisse.yml", "utf8");
-    expect(yml).toMatch(/cron:\s*'0 5 \* \* 0'/);
-    expect(yml).toContain(".github/triggers/regenerate-erkenntnisse");
-    expect(yml).toContain("git push origin HEAD:main");
-    expect(yml).toContain("scripts/validate-resonanzen.ts");
-    expect(yml).toContain("insightVoice.test.ts");
-    expect(yml).toContain("insightEval.test.ts");
-    expect(yml).not.toContain("gh pr create");
+    const text = yml();
+    expect(text).toMatch(/cron:\s*'0 5 \* \* 0'/);
+    expect(text).toContain(".github/triggers/regenerate-erkenntnisse");
+    expect(text).toContain("git push origin HEAD:main");
+    expect(text).toContain("scripts/validate-resonanzen.ts");
+    expect(text).toContain("insightVoice.test.ts");
+    expect(text).toContain("insightEval.test.ts");
+    expect(text).not.toContain("gh pr create");
     expect(fs.existsSync(".github/triggers/regenerate-erkenntnisse")).toBe(true);
+  });
+
+  it("zieht die englischen Kernsätze mit, auch wenn der Lauf selbst nichts geändert hat", () => {
+    const text = yml();
+    const planAt = text.indexOf("scripts/build-kernsatz-en.ts --plan");
+    const validatorAt = text.indexOf("scripts/validate-resonanzen.ts");
+    const buildAt = text.indexOf("- name: Englische Kernsätze bauen");
+    const testAt = text.indexOf("client/src/lib/__tests__/kernsatzI18n.test.ts");
+    const commitAt = text.indexOf("- name: Commit und Push auf main");
+    expect(planAt).toBeGreaterThan(text.indexOf("scripts/regenerate-erkenntnisse.ts"));
+    expect(buildAt).toBeGreaterThan(validatorAt);
+    expect(testAt).toBeGreaterThan(buildAt);
+    expect(commitAt).toBeGreaterThan(testAt);
+
+    const build = text.slice(buildAt, testAt);
+    expect(build).toContain("steps.en.outputs.run == 'true'");
+    expect(build).toContain("GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}");
+    expect(build).toContain("GEMINI_API_KEY_FALLBACK: ${{ secrets.GEMINI_API_KEY_FALLBACK }}");
+    expect(build).toContain("GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}");
+    expect(build).toMatch(/pnpm tsx scripts\/build-kernsatz-en\.ts\n/);
+
+    const testStep = text.slice(text.lastIndexOf("- name:", testAt), commitAt);
+    expect(testStep).toContain("always()");
+    expect(testStep).toContain("steps.regen.outputs.changed == 'true' || steps.en.outputs.run == 'true'");
+
+    const commit = text.slice(commitAt, text.indexOf("- name: Issue bei Fehlschlag", commitAt));
+    expect(commit).toContain("steps.regen.outputs.changed == 'true' || steps.en.outputs.run == 'true'");
+    expect(commit).toContain("client/public/resonanzen-erkenntnisse-en.json");
+    expect(commit).toContain('if [ "${{ steps.regen.outputs.changed }}" = "true" ]; then');
+    expect(commit).toContain("feat(i18n): englische Kernsätze an den veröffentlichten Kanon angeglichen");
+  });
+
+  it("der Commit-Schritt bleibt gültiges Bash", () => {
+    const doc = YAML.parse(yml()) as {
+      jobs: { regenerate: { steps: Array<{ name?: string; run?: string }> } };
+    };
+    const commit = doc.jobs.regenerate.steps.find(step => step.name === "Commit und Push auf main");
+    expect(commit?.run).toContain("git commit -m \"$MSG\"");
+    const script = String(commit?.run).replace(/\$\{\{[^}]+?\}\}/g, "placeholder");
+    const result = spawnSync("bash", ["-n"], { input: script, encoding: "utf8" });
+    expect(result.status, result.stderr).toBe(0);
   });
 });
 

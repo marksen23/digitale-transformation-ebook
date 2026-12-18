@@ -1,9 +1,10 @@
 /**
  * Baut die englischen Kernsatz-Übersetzungen aus content/i18n/kernsaetze.en.json.
  * Kein Laufzeit-Aufruf von /api/translate. Die Datei ist eine Übersetzung,
- * nicht die Stimme des Werks.
+ * nicht die Stimme des Werks. Ein Modellschlüssel ändert an diesem Script
+ * nichts: fehlende Sätze werden in der Quelldatei ergänzt, nicht generiert.
  *
- * Zwei Modi:
+ * Drei Modi:
  *   (Default)       streng — fehlt eine Übersetzung, Exit 1 und NICHTS wird
  *                   geschrieben. Für lokale Läufe und harte Gates.
  *   --report-only   meldend — schreibt, was vorhanden ist, listet die fehlenden
@@ -14,12 +15,21 @@
  *                   muss er trotzdem, und genau das war bis 2026-12-02 nicht
  *                   der Fall: das Script lief nirgends, der Rückstand wuchs
  *                   unbemerkt auf 15 Kernsätze.
+ *   --plan          entscheidet nur, ob der strenge Lauf nötig ist, und
+ *                   schreibt nichts. Exit 0. Für regenerate-erkenntnisse.yml:
+ *                   der Erzeugungslauf meldet changed=false, sobald er selbst
+ *                   nichts destilliert hat — auch dann, wenn die öffentliche
+ *                   englische Datei dem schon committeten deutschen Kanon
+ *                   hinterherhinkt. Genau dieser Rückstand hat am 14.12.2026
+ *                   fünf Kernsätze ohne Übersetzung auf main gelassen.
  */
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
-import { matchTranslations, sameExceptTimestamp } from "./lib/kernsatz-en-utils.js";
+import { matchTranslations, needsKernsatzEnBuild, sameExceptTimestamp, type EnglishCoverageItem } from "./lib/kernsatz-en-utils.js";
 
 const REPORT_ONLY = process.argv.includes("--report-only");
+const PLAN = process.argv.includes("--plan");
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const sourcePath = path.join(root, "content/i18n/kernsaetze.en.json");
@@ -28,6 +38,53 @@ const outPath = path.join(root, "client/public/resonanzen-erkenntnisse-en.json")
 
 interface GermanFile { erkenntnisse?: Array<{ id: string; kernsatz: string }> }
 interface SourceFile { items?: Array<{ id: string; text: string }> }
+interface EnglishFile { items?: EnglishCoverageItem[] }
+
+function germanErkenntnisseChanged(): boolean {
+  try {
+    const out = execFileSync(
+      "git",
+      ["diff", "HEAD", "--name-only", "--", "client/public/resonanzen-erkenntnisse.json"],
+      { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
+    );
+    return out.trim().length > 0;
+  } catch {
+    return false;
+  }
+}
+
+function writeOutput(key: string, value: string): void {
+  const file = process.env.GITHUB_OUTPUT;
+  if (!file) return;
+  fs.appendFileSync(file, `${key}=${value}\n`);
+}
+
+if (PLAN) {
+  const german = JSON.parse(fs.readFileSync(germanPath, "utf8")) as GermanFile;
+  const english: EnglishFile = fs.existsSync(outPath)
+    ? JSON.parse(fs.readFileSync(outPath, "utf8")) as EnglishFile
+    : { items: [] };
+  const germanChanged = germanErkenntnisseChanged();
+  const plan = needsKernsatzEnBuild({
+    germanIds: (german.erkenntnisse ?? []).map(entry => entry.id),
+    englishItems: english.items ?? [],
+    germanFileChanged: germanChanged,
+  });
+  writeOutput("run", plan.needed ? "true" : "false");
+  writeOutput("missing", String(plan.missingIds.length));
+  console.log(`[kernsatz-en] plan run=${plan.needed} missing=${plan.missingIds.length} germanChanged=${germanChanged}`);
+  for (const id of plan.missingIds) console.log(`  ${id}`);
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    const lines = plan.missingIds.length
+      ? `\n\n${plan.missingIds.map(id => `- \`${id}\``).join("\n")}`
+      : "";
+    fs.appendFileSync(
+      process.env.GITHUB_STEP_SUMMARY,
+      `### Englische Kernsätze\n\nBau nötig: ${plan.needed ? "ja" : "nein"}, fehlend: ${plan.missingIds.length}${lines}\n`,
+    );
+  }
+  process.exit(0);
+}
 
 const german = JSON.parse(fs.readFileSync(germanPath, "utf8")) as GermanFile;
 const source = JSON.parse(fs.readFileSync(sourcePath, "utf8")) as SourceFile;
