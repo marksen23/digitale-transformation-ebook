@@ -19,14 +19,24 @@ export const REQUIRED_SECTIONS = [
 // kein Vorkommen im Seiteninhalt. Sonst könnte der Check sich nicht selbst anlegen.
 export const STRING_SCAN_EXEMPT_PATHS = ['.github/agent-policy.json']
 
+// Von der Vorlage ausgenommen sind zwei Maschinen-Autoren. Die Ausnahme gilt
+// nur für die Vorlage. Verbotene Pfade und Zeichenketten bleiben in Kraft,
+// sobald agent-policy.json welche nennt. Der Steckbrief nennt keine.
+//
 // github-actions[bot] öffnet die Metawerk-Entwürfe (gh pr create in
 // .github/workflows/metawerk.yml, Token der Actions). Stand 11.12.2026:
 // 11 solche PRs, Text immer „Maschinell erzeugt, Status raw, …“, ohne diese
 // Vorlage. Offen ist #160. corpus-guardian-bot und history-snapshot-bot
-// pushen direkt auf main und legen keine PRs an. Die Ausnahme gilt nur für
-// die Vorlage. Verbotene Pfade und Zeichenketten bleiben in Kraft, sobald
-// agent-policy.json welche nennt. Der Steckbrief nennt keine.
-export const TEMPLATE_EXEMPT_LOGINS = ['github-actions[bot]']
+// pushen direkt auf main und legen keine PRs an.
+//
+// dependabot[bot] öffnet die Abhängigkeits-PRs. Stand 18.12.2026: 21 solche
+// PRs, Text immer „Bumps …“, ohne diese Vorlage. Markus hat die Ausnahme am
+// 18.12.2026 entschieden. In #170 war dependabot[bot] ausdrücklich noch
+// draußen, „bis Markus anders entscheidet“.
+export const TEMPLATE_EXEMPT_LOGINS = [
+  'github-actions[bot]',
+  'dependabot[bot]',
+]
 
 const SHA = /^[0-9a-f]{40}$/i
 
@@ -366,7 +376,7 @@ function main() {
   })
   if (result.templateExempt) {
     console.log(
-      `agent-policy: Vorlage ausgesetzt für ${pullRequest.login} (Metawerk-Entwürfe).`,
+      `agent-policy: Vorlage ausgesetzt für ${pullRequest.login}.`,
     )
   }
   if (!result.ok) {
