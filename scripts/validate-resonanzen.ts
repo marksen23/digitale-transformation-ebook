@@ -21,11 +21,18 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { parseFrontmatter, extractFrageAntwort } from "./lib/frontmatter.js";
 import { EDITORIAL_ORIGIN, KNOWN_CONTEXT_ORIGINS } from "./lib/questionAnswers.js";
 import { hasEnkiduClosing } from "./lib/enkiduClosing.js";
+import { contentHashFor } from "./lib/resonanzen-utils.js";
+import {
+  chapterIdsFromEbook,
+  duplicateGroupKey,
+  hashesMatchContent,
+  nodeIdIsKnown,
+  pathMatchesEndpoint,
+} from "./lib/validate-resonanzen-utils.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -80,12 +87,14 @@ interface ParsedFile {
 // parseFrontmatter/stripQuotes/extractFrageAntwort kommen jetzt aus
 // ./lib/frontmatter.ts (geteilt mit build-resonanzen-index.ts, CRLF-robust).
 
-function contentHashFor(prompt: string, response: string): string {
-  const h = crypto.createHash("sha256");
-  h.update(prompt);
-  h.update("\n---\n");
-  h.update(response);
-  return h.digest("hex").slice(0, 16);
+function loadChapterIds(): Set<string> {
+  try {
+    const ebookPath = path.join(ROOT, "client/public/ebook_structured.json");
+    if (!fs.existsSync(ebookPath)) return new Set();
+    return chapterIdsFromEbook(JSON.parse(fs.readFileSync(ebookPath, "utf-8")));
+  } catch {
+    return new Set();
+  }
 }
 
 // ─── Lade Konzept-IDs aus dem Begriffsnetz ──────────────────────────────────
@@ -199,7 +208,8 @@ function checkAnchorFormat(endpoint: string, anchor: string): string | null {
 async function main() {
   console.log("[validate-resonanzen] starting");
   const validNodeIds = await loadValidNodeIds();
-  console.log(`[validate-resonanzen] loaded ${validNodeIds.size} valid node-ids`);
+  const chapterIds = loadChapterIds();
+  console.log(`[validate-resonanzen] loaded ${validNodeIds.size} valid node-ids, ${chapterIds.size} chapter-ids`);
   const files = await discoverFiles();
 
   const issues: ValidationIssue[] = [];
@@ -246,26 +256,26 @@ async function main() {
     // 5. nodeIds-Validität
     const nodeIds = Array.isArray(fm.nodeIds) ? fm.nodeIds.map(String) : [];
     for (const nid of nodeIds) {
-      if (validNodeIds.size > 0 && !validNodeIds.has(nid)) {
+      if (validNodeIds.size > 0 && !nodeIdIsKnown(file.path, nid, validNodeIds, chapterIds)) {
         orphanNodeIds.add(nid);
         issues.push({ level: "warning", file: file.path, rule: "orphan-nodeid",
           detail: `nodeId '${nid}' not found in conceptGraph NODES` });
       }
     }
 
-    // 6. Hash-Integrität
+    // 6. Hash-Integrität. model: editorial darf zusätzlich den Hash mit
+    //    einem abschließenden Zeilenumbruch der Antwort tragen.
     const expectedHash = String(fm.content_hash ?? "");
     if (prompt && response && expectedHash) {
-      const computed = contentHashFor(prompt, response);
-      if (computed !== expectedHash) {
+      if (!hashesMatchContent(expectedHash, prompt, response, String(fm.model ?? ""))) {
+        const computed = contentHashFor(prompt, response);
         issues.push({ level: "warning", file: file.path, rule: "content-hash-mismatch",
           detail: `expected ${expectedHash}, computed ${computed} — Tampering oder nachträgliche Edit?` });
       }
     }
 
-    // 7. Pfad-Konsistenz: Datei sollte unter content/resonanzen/raw/<endpoint>/...
-    if (ep && !file.path.startsWith(`content/resonanzen/raw/${ep}/`)
-            && !file.path.startsWith(`content/resonanzen/published/${ep}/`)) {
+    // 7. Pfad-Konsistenz: raw/<endpoint>/, published/<endpoint>/ oder master/<endpoint>/
+    if (ep && !pathMatchesEndpoint(file.path, ep)) {
       issues.push({ level: "warning", file: file.path, rule: "path-mismatch",
         detail: `file path doesn't match endpoint ${ep}` });
     }
@@ -311,25 +321,25 @@ async function main() {
     if (fs.existsSync(indexPath)) {
       const idx = JSON.parse(fs.readFileSync(indexPath, "utf-8")) as {
         entries?: Array<{ id: string; status?: string; related?: string[]; nearDuplicates?: string[];
-          endpoint?: string; anchor?: string; prompt?: string }>;
+          endpoint?: string; anchor?: string; prompt?: string; response?: string; content_hash?: string }>;
       };
       const idxEntries = idx.entries ?? [];
       const statusById = new Map(idxEntries.map(e => [e.id, e.status ?? "raw"]));
 
       // 8b. Dubletten-Wächter: exakte Wiederholungen (gleicher endpoint+anchor+
-      //     normalisierte Frage) sollten dank Ingest-Dedup (resonanzLog.ts) nicht
-      //     mehr anwachsen. Dieser Check macht eine Regression sofort sichtbar.
-      const norm = (s: string) => (s ?? "").trim().replace(/\s+/g, " ").toLowerCase();
+      //     normalisierte Frage UND dieselbe Antwort) sollten dank Ingest-Dedup
+      //     (resonanzLog.ts) nicht mehr anwachsen. Unterschiedliche Antworten
+      //     auf dieselbe Frage sind keine Dubletten.
       const dupGroups = new Map<string, string[]>();
       for (const e of idxEntries) {
-        const k = `${e.endpoint ?? ""}|${e.anchor ?? ""}|${norm(e.prompt ?? "")}`;
+        const k = duplicateGroupKey(e);
         (dupGroups.get(k) ?? dupGroups.set(k, []).get(k)!).push(e.id);
       }
       for (const [, idsInGroup] of dupGroups) {
         if (idsInGroup.length > 1) {
           redundantDuplicates += idsInGroup.length - 1;
           issues.push({ level: "warning", file: `index:${idsInGroup[0]}`, rule: "duplicate-entries",
-            detail: `${idsInGroup.length}× identische Begegnung (endpoint+anchor+Frage) — Bereinigung via dedup-corpus.ts` });
+            detail: `${idsInGroup.length}× identische Begegnung (endpoint+anchor+Frage+Antwort) — Bereinigung via dedup-corpus.ts` });
         }
       }
 

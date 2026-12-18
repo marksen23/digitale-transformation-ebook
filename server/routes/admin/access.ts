@@ -60,7 +60,11 @@ router.post("/api/admin/trigger-rebuild", async (req, res) => {
   }
   const owner = process.env.GITHUB_REPO_OWNER ?? "marksen23";
   const repo  = process.env.GITHUB_REPO_NAME ?? "digitale-transformation-ebook";
-  const branch = process.env.GITHUB_REPO_BRANCH ?? "main";
+  // Immer die Workflow-Datei von main. GITHUB_REPO_BRANCH ist der
+  // Daten-Branch (korpus-live): dort läge eine Kopie der Definition,
+  // die hinter main zurückbleibt. Der Lauf checkt intern korpus-live
+  // aus und pusht dorthin — der Dispatch-Ref ist nicht der Ziel-Branch.
+  const workflowRef = "main";
   try {
     const dispatchRes = await fetch(
       `https://api.github.com/repos/${owner}/${repo}/actions/workflows/validate-corpus.yml/dispatches`,
@@ -73,7 +77,7 @@ router.post("/api/admin/trigger-rebuild", async (req, res) => {
           "User-Agent": "dt-admin-rebuild",
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ ref: branch }),
+        body: JSON.stringify({ ref: workflowRef }),
       }
     );
     if (dispatchRes.status === 204) {

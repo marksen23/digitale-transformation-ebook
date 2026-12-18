@@ -5,6 +5,9 @@ name: Fix Orphan Leitmotiv-IDs
 # ("lm-begegnung") nutzen. Mappt automatisch alle 5 Leitmotiv-Knoten.
 #
 # Nutzt GITHUB_TOKEN der Action (contents:write), kein eigener PAT nötig.
+# Checkout und Schreibziel sind korpus-live: die Resonanz-Files leben
+# dort. Der Branch wird hier nicht angelegt. Dispatch von main nutzt
+# diese Workflow-Datei und arbeitet auf dem Daten-Branch.
 
 on:
   workflow_dispatch:
@@ -25,6 +28,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v5
+        with:
+          ref: korpus-live
 
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115  # v6.1.1
         # Version aus package.json packageManager-Feld
@@ -39,6 +44,7 @@ jobs:
       - name: Fix orphans
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPO_BRANCH: korpus-live
         run: |
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             pnpm tsx scripts/fix-orphan-leitmotive.ts --dry-run

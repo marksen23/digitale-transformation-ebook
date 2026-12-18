@@ -87,7 +87,11 @@ export function extractFrageAntwort(bodyRaw: string): { prompt: string; response
   // das sind Unterabschnitte, keine zweite Sektion. Ein Schnitt an jedem
   // "##" würde die Antwort leeren (und der content_hash, der über den
   // gesamten Antwort-Body geht, würde nicht mehr passen).
-  const frageMatch = body.match(/^##\s+Frage[ \t]*\n+([\s\S]*?)(?=\n##\s+Antwort[ \t]*\n|$)/m);
+  //
+  // Die Frage läuft bis `## Antwort`, sonst bis zum echten Textende.
+  // Kein `/m`: `$` würde sonst schon das Ende der ersten Zeile treffen und
+  // mehrzeilige Fragen abschneiden, auch den Block `[Leser-Antwort]`.
+  const frageMatch = body.match(/(?:^|\n)##\s+Frage[ \t]*\n+([\s\S]*?)(?=\n##\s+Antwort[ \t]*\n|$)/);
   const antwortMatch = body.match(/^##\s+Antwort[ \t]*\n+([\s\S]*)$/m);
   return {
     prompt: (frageMatch?.[1] ?? "").trim(),
