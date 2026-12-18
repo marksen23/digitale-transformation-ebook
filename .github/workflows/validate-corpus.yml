@@ -1,6 +1,6 @@
 name: Validate Resonanz-Korpus
 
-# Triggert bei jedem Commit auf main, der content/resonanzen/** ändert.
+# Daten leben auf korpus-live, die Workflow-Definition auf main.
 # Läuft den Konsistenz-Wächter (scripts/validate-resonanzen.ts) und öffnet
 # bei Schema-Verletzungen automatisch ein GitHub-Issue.
 #
@@ -9,18 +9,43 @@ name: Validate Resonanz-Korpus
 #     content_hash, ein illegaler endpoint-Wert → sofort sichtbar
 #   - Keine stille Korruption: das System verlässt nicht unbemerkt den Pfad
 #   - Manuelle Intervention statt heimlicher Fortschritt
+#
+# Push-Trigger (GitHub erlaubt nur EINEN push-Filter, die Aufteilung
+# erzwingt der Job `gate`):
+#   - korpus-live: Datenpfade. Ein Sync-Merge derselben Pfade nach main
+#     startet den Lauf nicht — sonst baute main gegen sich selbst und
+#     puschte zurück.
+#   - main: Code-, Skript- und Quellpfade. Prompt-Dateien, die der Rebuild
+#     ausführt, gehören in diese Gruppe; heute liest keines der
+#     Build-Skripte `prompts/`, deshalb steht dort kein Prompt-Glob.
+#
+# Ziel jedes Laufs, auch workflow_dispatch von main: Checkout, Reset,
+# Recovery, Pull/Rebase und Push auf DATA_BRANCH. Die Workflow-Datei
+# kommt vom auslösenden Ref (bei Dispatch von main die aktuelle
+# Definition), der Baum ist der Daten-Branch. Ein Code-Push auf main
+# startet also diese Datei und arbeitet auf korpus-live; die neuen
+# Skripte wirken, sobald sie auf korpus-live liegen. Der Lauf pusht
+# nur Daten zurück, nie den Code-Commit.
+#
+# korpus-live wird hier nicht angelegt. Fehlt der Branch, schlägt der
+# Checkout fehl — das ist das Signal, ihn von main zu schneiden, nicht
+# ein stiller Rückfall auf main.
 
 on:
   push:
-    branches: [main]
+    branches: [korpus-live, main]
     paths:
+      # Datenpfade — der Job gate lässt sie nur auf korpus-live durch.
       - "content/resonanzen/**"
-      # Kernsatz-Übersetzungen: die deutsche Quelle wird von der Admin-API
-      # direkt nach client/public/ geschrieben, die englische von Hand in
-      # content/i18n/. Ohne diese beiden Pfade lief bei einem neu
-      # veröffentlichten Kernsatz GAR KEIN Workflow — der Übersetzungs-
-      # rückstand wuchs so unbemerkt auf 15 (Stand 2026-12-02).
+      # Kernsatz-Übersetzungen: die deutsche Quelle schreibt die Admin-API
+      # nach client/public/ (das ist der Daten-Branch), die englische steht
+      # von Hand in content/i18n/ und wird auf main gepflegt. Ohne diese
+      # beiden Pfade lief bei einem neu veröffentlichten Kernsatz GAR KEIN
+      # Workflow — der Übersetzungsrückstand wuchs so unbemerkt auf 15
+      # (Stand 2026-12-02). Die Aufteilung auf die beiden Branches macht
+      # der gate, nicht diese Liste.
       - "client/public/resonanzen-erkenntnisse.json"
+      # Code-, Skript- und Quellpfade — der Job gate lässt sie nur auf main durch.
       - "content/i18n/**"
       # Der Werktext als Struktur: Eingabe von build-werk-chunks (RAG-Chunks
       # + Embeddings), vom Rebuild gelesen und nie geschrieben — kein
@@ -57,21 +82,152 @@ on:
       - "client/src/data/philosophyMap.ts"
   workflow_dispatch:  # manuell triggerbar zum Auf-Verlangen-Check
 
+# Daten-Branch für Checkout, Reset/Recovery, Pull/Rebase und Push.
+# GITHUB_REPO_BRANCH zieht der Index-Build mit: er liest den Korpus über
+# die GitHub-API, nicht aus dem Working Tree.
+env:
+  DATA_BRANCH: korpus-live
+  GITHUB_REPO_BRANCH: korpus-live
+
 # Serialisierung: nur EIN Korpus-Rebuild gleichzeitig.
 # Parallel-Guard-Läufe (zwei content/-Pushes kurz hintereinander) würden sonst
-# beim Commit-Back um main rennen und in generierten Artefakten kollidieren.
+# beim Commit-Back um korpus-live rennen und in generierten Artefakten kollidieren.
 # cancel-in-progress: false = der zweite Lauf wird NICHT abgebrochen, sondern
-# reiht sich ein. Dass er gegen das bereits aktualisierte main baut, sorgt
-# erst der Step "Build-Basis auf aktuellen main-Tip setzen" (checkout allein
-# holt den auslösenden SHA, nicht den Tip) — kein Datenverlust. Live-Append vom Render-Server (indexUpdater) ist KEIN Guard-
+# reiht sich ein. Dass er gegen den bereits aktualisierten Daten-Tip baut, sorgt
+# erst der Step "Build-Basis auf aktuellen korpus-live-Tip setzen" (checkout allein
+# holt den Branch-Tip zum Checkout-Zeitpunkt) — kein Datenverlust. Live-Append vom Render-Server (indexUpdater) ist KEIN Guard-
 # Lauf und wird hier nicht serialisiert; dagegen greift die Konflikt-Recovery
 # im Commit-Step (reset → rebuild → push), siehe unten.
 concurrency:
-  group: corpus-rebuild-main
+  group: corpus-rebuild-korpus-live
   cancel-in-progress: false
 
 jobs:
+  # Datenpfade nur auf korpus-live, Code-/Skript-/Quellpfade nur auf main.
+  # workflow_dispatch läuft immer und arbeitet danach auf DATA_BRANCH.
+  # Die Glob-Listen sind die einzige Zuordnung; der Test liest sie und
+  # hält sie gegen push.paths.
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      run: ${{ steps.decide.outputs.run }}
+    steps:
+      - name: Checkout für den Vergleich
+        if: github.event_name == 'push'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v5
+        with:
+          # Voller Tip, kein Sparse-Checkout: `git diff --name-only` braucht
+          # die Trees der beiden SHAs. Ein Partial-Clone lässt sie weg.
+          fetch-depth: 1
+
+      - name: Daten- oder Code-Trigger
+        id: decide
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" != "push" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "[gate] ${{ github.event_name }} — Rebuild auf $DATA_BRANCH"
+            exit 0
+          fi
+          BEFORE="${{ github.event.before }}"
+          AFTER="${{ github.sha }}"
+          if ! [[ "$BEFORE" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::Push ohne Before-SHA."
+            exit 1
+          fi
+          if [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            echo "::error::Neuer Branch ohne Vor-Commit — kein Pfadvergleich."
+            exit 1
+          fi
+          git fetch --no-tags origin "$BEFORE" "$AFTER"
+          mapfile -t FILES < <(git diff --name-only "$BEFORE" "$AFTER")
+
+          # Datenpfade — Push nur auf korpus-live.
+          DATA_GLOBS=$(cat <<'EOF'
+          content/resonanzen/**
+          client/public/resonanzen-erkenntnisse.json
+          EOF
+          )
+          # Code-, Skript- und Quellpfade — Push nur auf main.
+          # Prompt-Globs kämen hierher, sobald ein Build-Skript prompts/ liest.
+          CODE_GLOBS=$(cat <<'EOF'
+          content/i18n/**
+          client/public/ebook_structured.json
+          scripts/build-*.ts
+          scripts/check-*.ts
+          scripts/validate-resonanzen.ts
+          scripts/verify-*
+          scripts/lib/**
+          shared/**
+          client/src/data/conceptGraph.ts
+          client/src/data/philosophyMap.ts
+          EOF
+          )
+
+          glob_match() {
+            local file="$1" glob="$2" re="" i=0 c two
+            while [ "$i" -lt "${#glob}" ]; do
+              two="${glob:$i:2}"
+              c="${glob:$i:1}"
+              if [ "$two" = "**" ]; then
+                re="${re}.*"
+                i=$((i + 2))
+              elif [ "$c" = "*" ]; then
+                re="${re}[^/]*"
+                i=$((i + 1))
+              else
+                case "$c" in
+                  '.'|'+'|'^'|'$'|'{'|'}'|'('|')'|'|'|'['|']'|'\\') re="${re}\\${c}" ;;
+                  *) re="${re}${c}" ;;
+                esac
+                i=$((i + 1))
+              fi
+            done
+            [[ "$file" =~ ^${re}$ ]]
+          }
+
+          matches_list() {
+            local file="$1" list="$2" g
+            while IFS= read -r g; do
+              g="${g#"${g%%[![:space:]]*}"}"
+              g="${g%"${g##*[![:space:]]}"}"
+              [ -z "$g" ] && continue
+              if glob_match "$file" "$g"; then
+                return 0
+              fi
+            done <<< "$list"
+            return 1
+          }
+
+          data=false
+          code=false
+          for f in "${FILES[@]}"; do
+            [ -z "$f" ] && continue
+            if matches_list "$f" "$DATA_GLOBS"; then
+              data=true
+              echo "[gate] Datenpfad: $f"
+            fi
+            if matches_list "$f" "$CODE_GLOBS"; then
+              code=true
+              echo "[gate] Code-/Quellpfad: $f"
+            fi
+          done
+
+          run=false
+          if [ "${{ github.ref }}" = "refs/heads/$DATA_BRANCH" ] && [ "$data" = true ]; then
+            run=true
+          elif [ "${{ github.ref }}" = "refs/heads/main" ] && [ "$code" = true ]; then
+            run=true
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          echo "[gate] ref=${{ github.ref }} data=$data code=$code run=$run"
+
   validate:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write  # für Snapshot-Commit + Tag-Push
@@ -82,44 +238,49 @@ jobs:
       # Kommentare nennen die ursprüngliche Tag-Version für Lesbarkeit.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v5
         with:
-          # Volle History: pull --rebase / Recovery gegen origin/main brauchen
-          # mehr als den shallow Default (fetch-depth: 1), sonst bricht Rebase
-          # auf fehlende Ancestors.
+          # Immer der Daten-Branch, auch wenn der Lauf von main kam
+          # (Code-Push oder workflow_dispatch). Die Workflow-Datei ist
+          # dann die von main; der Baum, den der Rebuild liest und auf
+          # den er pusht, ist korpus-live.
+          ref: ${{ env.DATA_BRANCH }}
+          # Volle History: pull --rebase / Recovery gegen origin/$DATA_BRANCH
+          # brauchen mehr als den shallow Default (fetch-depth: 1), sonst
+          # bricht Rebase auf fehlende Ancestors.
           fetch-depth: 0
 
-      # ─── Build-Basis = aktueller main-Tip, nicht der auslösende Commit ───
-      # actions/checkout holt bei push-Events github.sha. Wartet ein Lauf in
-      # der concurrency-Gruppe, hat der vorherige Lauf main inzwischen mit
-      # seinem Guardian-Commit weitergeschoben. Baut der wartende Lauf dann
-      # auf dem alten SHA, kollidiert sein Commit beim Rebase in rein
-      # CI-geschriebenen Artefakten (PDF, Embeddings, anchor-clusters) →
-      # CONFLICT-RECOVERY (20.11.2026: 6× in ~20 min, z. B. Run 44776899760).
-      # Darum vor dem Build auf origin/main zurücksetzen. Der auslösende
-      # Commit ist darin enthalten (Push auf main); ist er es nicht (Force-
-      # Push auf main), wird gewarnt und trotzdem der Tip gebaut — der ist
-      # die Wahrheit. Läufe auf anderen Refs (workflow_dispatch auf einem
-      # Branch) bleiben auf ihrem Ref und sind reine Prüf-Läufe (der
-      # Commit-Step läuft nur auf main). Die Konflikt-Recovery im Commit-
-      # Step bleibt als Netz für Live-Append-Commits während des Builds.
-      - name: Build-Basis auf aktuellen main-Tip setzen
+      # ─── Build-Basis = aktueller korpus-live-Tip, nicht der auslösende Commit ───
+      # actions/checkout holt den Branch-Tip zum Checkout-Zeitpunkt. Wartet
+      # ein Lauf in der concurrency-Gruppe, hat der vorherige Lauf korpus-live
+      # inzwischen mit seinem Guardian-Commit weitergeschoben. Baut der
+      # wartende Lauf dann auf dem alten SHA, kollidiert sein Commit beim
+      # Rebase in rein CI-geschriebenen Artefakten (PDF, Embeddings,
+      # anchor-clusters) → CONFLICT-RECOVERY (20.11.2026: 6× in ~20 min,
+      # z. B. Run 44776899760, damals auf main). Darum vor dem Build auf
+      # origin/$DATA_BRANCH zurücksetzen. Kam der Lauf selbst von diesem
+      # Branch, muss der auslösende Commit im Tip stecken; fehlt er
+      # (Force-Push), wird gewarnt und trotzdem der Tip gebaut. Ein Lauf
+      # von main (Code oder Dispatch) baut absichtlich den Daten-Tip —
+      # der Trigger-SHA liegt dort nicht. Die Konflikt-Recovery im
+      # Commit-Step bleibt als Netz für Live-Append-Commits während des Builds.
+      - name: Build-Basis auf aktuellen korpus-live-Tip setzen
         id: base
         run: |
           set -euo pipefail
           TRIGGERED="${{ github.sha }}"
-          if [ "${{ github.ref }}" = "refs/heads/main" ]; then
-            git fetch --no-tags origin main
-            TIP=$(git rev-parse origin/main)
-            if [ "$TIP" != "$(git rev-parse HEAD)" ]; then
+          git fetch --no-tags origin "$DATA_BRANCH"
+          TIP=$(git rev-parse "origin/$DATA_BRANCH")
+          if [ "$TIP" != "$(git rev-parse HEAD)" ]; then
+            if [ "${{ github.ref }}" = "refs/heads/$DATA_BRANCH" ]; then
               if ! git merge-base --is-ancestor "$TRIGGERED" "$TIP"; then
-                echo "::warning::Auslösender Commit $TRIGGERED ist nicht in origin/main enthalten (Force-Push?) — baue trotzdem auf dem Tip."
+                echo "::warning::Auslösender Commit $TRIGGERED ist nicht in origin/$DATA_BRANCH enthalten (Force-Push?) — baue trotzdem auf dem Tip."
               fi
-              git reset --hard "$TIP"
+            else
+              echo "[base] Lauf von ${{ github.ref }} (${{ github.event_name }}) — Baum ist $DATA_BRANCH, nicht der auslösende Commit."
             fi
-          else
-            echo "[base] ref=${{ github.ref }} ist nicht main — kein Reset, Prüf-Lauf ohne Push"
+            git reset --hard "$TIP"
           fi
           BUILT_ON=$(git rev-parse HEAD)
-          echo "[base] triggered=$TRIGGERED built-on=$BUILT_ON ref=${{ github.ref }} event=${{ github.event_name }}"
+          echo "[base] triggered=$TRIGGERED built-on=$BUILT_ON ref=${{ github.ref }} data=$DATA_BRANCH event=${{ github.event_name }}"
           echo "built_on=$BUILT_ON" >> "$GITHUB_OUTPUT"
           echo "BUILT_ON_SHA=$BUILT_ON" >> "$GITHUB_ENV"
 
@@ -317,7 +478,7 @@ jobs:
         env:
           GITHUB_REPO_OWNER: ${{ github.repository_owner }}
           GITHUB_REPO_NAME:  ${{ github.event.repository.name }}
-          GITHUB_REPO_BRANCH: ${{ github.ref_name }}
+          GITHUB_REPO_BRANCH: ${{ env.DATA_BRANCH }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_FALLBACK: ${{ secrets.GEMINI_API_KEY_FALLBACK }}
@@ -408,13 +569,13 @@ jobs:
           exit 0  # niemals fail — Drift ist Warning, kein Action-Fail
 
       - name: Commit snapshot + index + tag last-stable
-        # Nur auf main: ein workflow_dispatch auf einem anderen Ref würde
-        # sonst per pull --rebase + push origin main Branch-Commits nach
-        # main schieben.
-        if: success() && github.ref == 'refs/heads/main'
+        # Immer auf DATA_BRANCH. Checkout und Reset haben den Baum schon
+        # dorthin gesetzt — auch ein workflow_dispatch von main pusht
+        # hierhin und schiebt keine Branch-Commits nach main.
+        if: success()
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # Für Konflikt-Recovery (Rebuild nach reset auf origin/main):
+          # Für Konflikt-Recovery (Rebuild nach reset auf origin/$DATA_BRANCH):
           # Embeddings werden inkrementell wiederverwendet — nur wirklich
           # neue Einträge kosten Gemini-Calls.
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -423,7 +584,7 @@ jobs:
           EMBEDDINGS_REQUIRED: "1"
           GITHUB_REPO_OWNER: ${{ github.repository_owner }}
           GITHUB_REPO_NAME: ${{ github.event.repository.name }}
-          GITHUB_REPO_BRANCH: ${{ github.ref_name }}
+          GITHUB_REPO_BRANCH: ${{ env.DATA_BRANCH }}
         run: |
           set -euo pipefail
           DATE=$(date -u +%Y-%m-%d)
@@ -512,7 +673,7 @@ jobs:
               return 1
             fi
             mkdir -p versions
-            # Nach Recovery-Reset ist HEAD = origin/main, nicht der Trigger-SHA.
+            # Nach Recovery-Reset ist HEAD = origin/$DATA_BRANCH, nicht der Trigger-SHA.
             local snap_commit
             snap_commit=$(git rev-parse HEAD)
             node -e "
@@ -535,10 +696,10 @@ jobs:
           }
 
           # Nach reset --hard: frisch validieren, dann erst Rebuild/Snapshot.
-          # So spiegelt der Snapshot den tatsächlichen Stand von origin/main
+          # So spiegelt der Snapshot den tatsächlichen Stand von origin/$DATA_BRANCH
           # (inkl. Live-Append-Markdown), nicht einen veralteten Report.
           rebuild_corpus_after_reset() {
-            echo "[push] CONFLICT-RECOVERY: validate + rebuild on fresh origin/main …"
+            echo "[push] CONFLICT-RECOVERY: validate + rebuild on fresh origin/$DATA_BRANCH …"
             set +e
             pnpm tsx scripts/validate-resonanzen.ts > validation-output.txt 2>&1
             VAL_RC=$?
@@ -572,14 +733,14 @@ jobs:
               return 1
             fi
             RECOVERY_USED=$((RECOVERY_USED + 1))
-            git fetch origin main
-            git reset --hard origin/main
+            git fetch origin "$DATA_BRANCH"
+            git reset --hard "origin/$DATA_BRANCH"
             if ! rebuild_corpus_after_reset; then
               return 1
             fi
             stage_corpus_artifacts
             if git diff --cached --quiet; then
-              echo "[push] CONFLICT-RECOVERY: nichts zu committen nach Rebuild — main ist aktuell"
+              echo "[push] CONFLICT-RECOVERY: nichts zu committen nach Rebuild — $DATA_BRANCH ist aktuell"
               PUSH_OK=true
               return 2
             fi
@@ -608,8 +769,11 @@ jobs:
             PUSH_OK=true
           else
             # WICHTIG: kein [skip ci] mehr!
-            # Der Commit ändert nur versions/ + client/public/* — keine dieser
-            # Pfade matcht das paths:-Filter (content/resonanzen/**) → kein Loop.
+            # Der Commit ändert generierte Artefakte unter versions/ und
+            # client/public/ und geht nach $DATA_BRANCH. Die Daten-Trigger
+            # dort sind content/resonanzen/** und die nur gelesene Datei
+            # resonanzen-erkenntnisse.json — ein unverändertes File staged
+            # nichts, der Push startet den Lauf nicht noch einmal.
             git commit -m "snapshot: corpus state + index $DATE"
             DID_COMMIT=true
 
@@ -636,7 +800,7 @@ jobs:
               fi
 
               set +e
-              PULL_OUT=$(git pull --rebase --autostash origin main 2>&1)
+              PULL_OUT=$(git pull --rebase --autostash origin "$DATA_BRANCH" 2>&1)
               PULL_RC=$?
               echo "$PULL_OUT"
               set -e
@@ -667,7 +831,7 @@ jobs:
               fi
 
               set +e
-              PUSH_OUT=$(git push origin main 2>&1)
+              PUSH_OUT=$(git push origin "HEAD:$DATA_BRANCH" 2>&1)
               PUSH_RC=$?
               echo "$PUSH_OUT"
               set -e
@@ -690,7 +854,7 @@ jobs:
 
             if [ "$PUSH_OK" != "true" ]; then
               echo "[push] path=EXHAUSTED"
-              echo "::error::Snapshot+Index konnte nicht nach main gepusht werden (Versuche erschöpft, recovery_used=$RECOVERY_USED)."
+              echo "::error::Snapshot+Index konnte nicht nach $DATA_BRANCH gepusht werden (Versuche erschöpft, recovery_used=$RECOVERY_USED)."
               echo "Mögliche Ursachen: Branch-Protection, fehlende contents:write-Permission,"
               echo "oder anhaltende Race mit nebenläufigem Bot-Push trotz Recovery."
               exit 1

@@ -3,6 +3,10 @@ name: Daily History Snapshot
 # Generiert täglich um 03:00 UTC einen aggregierten Snapshot des
 # Resonanz-Korpus, baut Tages-Manifests und appended ans Quartals-Ledger.
 # Manuell triggerbar via "Run workflow"-Button in GitHub Actions.
+#
+# Schedule und Dispatch laufen mit der Workflow-Datei von main (Default-
+# Branch). Checkout und Push gehen nach korpus-live, dort liegt der
+# Korpus. Der Branch wird hier nicht angelegt.
 
 on:
   schedule:
@@ -24,9 +28,9 @@ jobs:
           # Volle History, damit `git pull --rebase` vor dem Push nicht an
           # fehlenden Ancestors scheitert.
           fetch-depth: 0
-          # Branch-Ref statt Trigger-SHA: checkout holt so den aktuellen Tip.
-          # Auf demselben Branch committen, von dem der Workflow lief
-          ref: ${{ github.ref }}
+          # Daten-Branch, nicht der Trigger-Ref. Ein Schedule hat
+          # github.ref = main, der Korpus liegt auf korpus-live.
+          ref: korpus-live
 
       # pnpm MUSS vor setup-node@v5 stehen — v5 liest packageManager aus
       # package.json und erwartet pnpm-Binär bereits im PATH.
@@ -58,11 +62,12 @@ jobs:
           fi
           DATE=$(date -u +%Y-%m-%d)
           git commit -m "history: daily snapshot $DATE [bot]"
-          # Live-Append committet jederzeit auf main. Ein nackter `git push`
-          # scheitert dann non-fast-forward. Darum vor jedem Versuch auf den
-          # aktuellen Branch-Tip rebasen (content/history/ schreibt nur dieser
-          # Workflow → keine inhaltlichen Konflikte zu erwarten).
-          BRANCH="${{ github.ref_name }}"
+          # Live-Append committet jederzeit auf korpus-live. Ein nackter
+          # `git push` scheitert dann non-fast-forward. Darum vor jedem
+          # Versuch auf den aktuellen Branch-Tip rebasen (content/history/
+          # schreibt nur dieser Workflow → keine inhaltlichen Konflikte
+          # zu erwarten).
+          BRANCH="korpus-live"
           for i in 1 2 3 4 5; do
             git pull --rebase origin "$BRANCH"
             echo "[base] triggered=${{ github.sha }} built-on=$(git rev-parse HEAD~1) attempt=$i"

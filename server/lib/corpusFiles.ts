@@ -31,7 +31,11 @@ export function resolveDataPath(rel: string): string {
 
 const REPO_OWNER = process.env.CORPUS_REPO_OWNER || "marksen23";
 const REPO_NAME = process.env.CORPUS_REPO_NAME || "digitale-transformation-ebook";
-const REPO_BRANCH = process.env.CORPUS_REPO_BRANCH || "main";
+// CORPUS_REPO_BRANCH bleibt der explizite Override. Sonst zieht der
+// RAG- und Korpus-Abruf mit GITHUB_REPO_BRANCH mit — dasselbe, was
+// Live-Append und Index schreiben. Ein gesetztes `korpus-live` dort
+// gilt damit auch hier, ohne zweite Variable.
+const REPO_BRANCH = process.env.CORPUS_REPO_BRANCH || process.env.GITHUB_REPO_BRANCH || "main";
 export const CORPUS_RAW_BASE = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${REPO_BRANCH}/client/public`;
 
 export const CHUNKS_URL = `${CORPUS_RAW_BASE}/werk-chunks.json`;
