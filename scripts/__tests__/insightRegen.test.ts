@@ -254,11 +254,15 @@ describe("neuer Master", () => {
 describe("Workflow Erkenntnisse neu erzeugen", () => {
   const yml = () => fs.readFileSync(".github/workflows/regenerate-erkenntnisse.yml", "utf8");
 
-  it("läuft sonntags, über die Trigger-Datei, und pusht direkt nach main", () => {
+  it("läuft sonntags, über die Trigger-Datei auf korpus-live, und pusht dorthin", () => {
     const text = yml();
     expect(text).toMatch(/cron:\s*'0 5 \* \* 0'/);
     expect(text).toContain(".github/triggers/regenerate-erkenntnisse");
-    expect(text).toContain("git push origin HEAD:main");
+    expect(text).toContain("branches: [korpus-live]");
+    expect(text).toContain("ref: korpus-live");
+    expect(text).toContain('git push origin "HEAD:$DATA_BRANCH"');
+    expect(text).toContain('DATA_BRANCH="korpus-live"');
+    expect(text).not.toContain("git push origin HEAD:main");
     expect(text).toContain("scripts/validate-resonanzen.ts");
     expect(text).toContain("insightVoice.test.ts");
     expect(text).toContain("insightEval.test.ts");
@@ -272,7 +276,7 @@ describe("Workflow Erkenntnisse neu erzeugen", () => {
     const validatorAt = text.indexOf("scripts/validate-resonanzen.ts");
     const buildAt = text.indexOf("- name: Englische Kernsätze bauen");
     const testAt = text.indexOf("client/src/lib/__tests__/kernsatzI18n.test.ts");
-    const commitAt = text.indexOf("- name: Commit und Push auf main");
+    const commitAt = text.indexOf("- name: Commit und Push auf korpus-live");
     expect(planAt).toBeGreaterThan(text.indexOf("scripts/regenerate-erkenntnisse.ts"));
     expect(buildAt).toBeGreaterThan(validatorAt);
     expect(testAt).toBeGreaterThan(buildAt);
@@ -300,7 +304,7 @@ describe("Workflow Erkenntnisse neu erzeugen", () => {
     const doc = YAML.parse(yml()) as {
       jobs: { regenerate: { steps: Array<{ name?: string; run?: string }> } };
     };
-    const commit = doc.jobs.regenerate.steps.find(step => step.name === "Commit und Push auf main");
+    const commit = doc.jobs.regenerate.steps.find(step => step.name === "Commit und Push auf korpus-live");
     expect(commit?.run).toContain("git commit -m \"$MSG\"");
     const script = String(commit?.run).replace(/\$\{\{[^}]+?\}\}/g, "placeholder");
     const result = spawnSync("bash", ["-n"], { input: script, encoding: "utf8" });
