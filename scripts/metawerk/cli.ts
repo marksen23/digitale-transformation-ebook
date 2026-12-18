@@ -12,6 +12,7 @@
  *        erklärt den Werkstand als Ausgabe A(N). --bestimmungen setzt die Liste
  *        selbst (eine Rücknahme zeigt auf eine ältere Fassung, siehe docs/metawerk-ausgaben.md)
  *   pnpm metawerk validate [--base origin/main] [--fix-anchors]
+ *   pnpm metawerk apparat validate [--base origin/main]
  *        --fix-anchors: stellt veraltete werk:-Anker per Text-Fingerabdruck um und ergänzt fehlende
  *        Fingerabdrücke (hängt je Datensatz ein korrektur-Event an; Text/Status/Hash bleiben)
  *   pnpm metawerk status
@@ -33,6 +34,8 @@ import {
 } from "./lib/schema.js";
 import { DIRS, MW, ROOT, ankerKontext, ankerMappingPerFingerprint, changeStatus, corpusHumanQuestion, korrigiereAnker, loadKontext, loadRecords, writeNew } from "./lib/store.js";
 import { validateAll } from "./lib/validate.js";
+import { validateApparat } from "./apparat/validate.js";
+import { loadApparat, zaehle } from "./apparat/store.js";
 import { waehleKandidaten, type KandidatQuelle } from "./lib/kandidaten.js";
 import { assembleFortschreibung, assembleResonanz, assertHinweis, guardBestimmung, guardResonanz, planFortschreibung, type Assembly } from "./lib/pipeline.js";
 
@@ -333,14 +336,31 @@ function fixAnchors(): number {
   return n;
 }
 
+function apparatZeile(): string {
+  const z = zaehle(loadApparat().dateien);
+  return `Apparat: ${z.these} Thesen, ${z.definition} Definitionen, ${z.argument} Argumente, ${z.quelle} Quellen, ${z.einwand} Einwände, ${z.erwiderung} Erwiderungen, ${z.befund} Befunde, ${z.offen} offene Punkte`;
+}
+
 function runValidate(base?: string): { fehler: number; warnungen: number } {
   const recs = loadRecords();
   const probs = validateAll(base);
   printProbleme(probs);
   const fehler = probs.filter(p => p.schwere === "fehler").length;
   const warnungen = probs.length - fehler;
-  console.log(`${fehler ? "✗" : "✓"} Metawerk: ${recs.impulse.length} Impulse, ${recs.resonanzen.length} Resonanzen, ${recs.bestimmungen.length} Bestimmungs-Fassungen, ${recs.ausgaben.length} Ausgaben · ${fehler} Fehler, ${warnungen} Warnungen${base ? ` · Basis ${base}` : ""}`);
+  console.log(`${fehler ? "✗" : "✓"} Metawerk: ${recs.impulse.length} Impulse, ${recs.resonanzen.length} Resonanzen, ${recs.bestimmungen.length} Bestimmungs-Fassungen, ${recs.ausgaben.length} Ausgaben · ${apparatZeile()} · ${fehler} Fehler, ${warnungen} Warnungen${base ? ` · Basis ${base}` : ""}`);
   return { fehler, warnungen };
+}
+
+function cmdApparat(): void {
+  const sub = pos[0] ?? die("Unterbefehl fehlt. Bekannt: validate");
+  if (sub !== "validate") die(`apparat ${sub} unbekannt. Bekannt: validate`);
+  const base = flag("base");
+  const probs = validateApparat(base ? { base } : {});
+  printProbleme(probs);
+  const fehler = probs.filter(p => p.schwere === "fehler").length;
+  const warnungen = probs.length - fehler;
+  console.log(`${fehler ? "✗" : "✓"} ${apparatZeile()} · ${fehler} Fehler, ${warnungen} Warnungen${base ? ` · Basis ${base}` : ""}`);
+  if (fehler) process.exit(1);
 }
 
 // ─── status ─────────────────────────────────────────────────────────────────
@@ -481,6 +501,7 @@ async function main(): Promise<void> {
     case "review": return cmdReview();
     case "ausgabe": return cmdAusgabe();
     case "validate": { if (has("fix-anchors")) fixAnchors(); const r = runValidate(flag("base")); if (r.fehler) process.exit(1); return; }
+    case "apparat": return cmdApparat();
     case "status": return cmdStatus();
     case "kandidaten": return cmdKandidaten();
     case "pruefe-text": return cmdPruefeText();

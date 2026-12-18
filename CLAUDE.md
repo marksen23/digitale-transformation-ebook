@@ -424,6 +424,12 @@ nie, bei Resonanzen und Bestimmungen dürfen sich nach der Erzeugung nur
 neue Datei `bestimmungen/<slug>/v(N+1).md`. `ci.yml` prüft das bei jedem PR
 mit `pnpm metawerk validate --base HEAD^1`.
 
+Der **Begründungsgang** (`content/metawerk/apparat/`, `docs/metawerk-apparat.md`,
+`prompts/metawerk/apparatprinzipien.md`) ist eine zweite Schicht und ändert
+`formprinzipien.md` nicht. Dieselben Unveränderlichkeitsregeln gelten dort
+für alle acht Objekttypen. `pnpm metawerk validate` prüft ihn mit; allein
+steht er unter `pnpm metawerk apparat validate`.
+
 **Ausgaben** (`ausgaben/A<N>.md`, seit 12.12.2026) sind der erklärte Werkstand:
 ein Manifest auf geprüfte Fassungen (`BST-<slug>@v<N>`) plus menschliches
 Vorwort, erzeugt mit `pnpm metawerk ausgabe --anlass … --vorwort … --actor …`.
