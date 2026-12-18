@@ -1,0 +1,26 @@
+{
+  "id": "PRF-bewiesen",
+  "pruefart": "schema",
+  "ergebnis": "bewiesen-wahr",
+  "werkzeug": "metawerk-apparat",
+  "werkzeug_version": "1",
+  "eingabe_hash": "0123456789abcdef",
+  "reproduzierbar": true,
+  "ziel": "ARG-locht@v1",
+  "vorlaeufig": true,
+  "ts": "2026-12-18T12:00:00.000Z",
+  "herkunft": "meta-rekonstruktion",
+  "model": "keines",
+  "status": "raw",
+  "apparatprinzipien_version": 1,
+  "content_hash": "e7f937d5a1ffdba0",
+  "audit_trail": [
+    {
+      "event": "created",
+      "ts": "2026-12-18T12:00:00.000Z",
+      "actor": "apparat-pilot",
+      "content_hash": "e7f937d5a1ffdba0",
+      "notiz": "Fixture"
+    }
+  ]
+}

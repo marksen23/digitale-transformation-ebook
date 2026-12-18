@@ -1,0 +1,811 @@
+/**
+ * schema.ts — Datensätze des Begründungsgangs (Apparat).
+ *
+ * Acht Objekttypen unter content/metawerk/apparat/. Die Prosa des Metawerks
+ * (Impulse, Resonanzen, Bestimmungen, Formprinzipien) bleibt unberührt.
+ * Gemeinsame Metadaten folgen dem Metawerk: status, vorlaeufig, herkunft,
+ * model, content_hash, audit_trail, anker_fingerprints.
+ *
+ * `art` auf einer These ist die Satzart (grundsatz | these | folgerung |
+ * abgrenzung), nicht die Objektart. Die Objektart steht im Ordner und im
+ * Feld `kind`, das nicht ins Frontmatter geschrieben wird.
+ */
+import { stringify as stringifyYaml } from "yaml";
+import {
+  HINWEIS_ACTOR,
+  HINWEIS_NOTIZ_PREFIX,
+  STATUS,
+  canTransition,
+  contentHashFor,
+  type AnkerFingerprints,
+  type AuditEvent,
+  type Status,
+} from "../lib/schema.js";
+import { section, splitFrontmatter } from "../lib/spec.js";
+
+// ─── Vokabular ──────────────────────────────────────────────────────────────
+
+const SLUG = "[a-z0-9]+(?:-[a-z0-9]+)*";
+
+export type ApparatKind =
+  | "these"
+  | "definition"
+  | "argument"
+  | "quelle"
+  | "einwand"
+  | "erwiderung"
+  | "befund"
+  | "offen";
+
+export const APPARAT_HERKUNFT = [
+  "werk-zitat",
+  "human-redaktion",
+  "meta-rekonstruktion",
+  "modell-einwand",
+] as const;
+export type ApparatHerkunft = (typeof APPARAT_HERKUNFT)[number];
+
+export const HERKUNFT_FUER: Record<ApparatKind, readonly ApparatHerkunft[]> = {
+  these: ["werk-zitat", "human-redaktion", "meta-rekonstruktion"],
+  definition: ["werk-zitat", "human-redaktion", "meta-rekonstruktion"],
+  argument: ["human-redaktion", "meta-rekonstruktion"],
+  quelle: ["werk-zitat", "human-redaktion", "meta-rekonstruktion"],
+  einwand: ["modell-einwand", "human-redaktion"],
+  erwiderung: ["human-redaktion", "meta-rekonstruktion"],
+  befund: ["meta-rekonstruktion"],
+  offen: ["human-redaktion", "meta-rekonstruktion"],
+};
+
+export const SATZ_ART = [
+  "grundsatz",
+  "these",
+  "folgerung",
+  "abgrenzung",
+] as const;
+export type SatzArt = (typeof SATZ_ART)[number];
+
+export const SCHLUSSFORM = [
+  "deduktiv",
+  "abduktiv",
+  "transzendental",
+  "analogisch",
+] as const;
+export type Schlussform = (typeof SCHLUSSFORM)[number];
+
+export const DEFINITIONSART = [
+  "nominal",
+  "real",
+  "abgrenzend",
+  "gebrauch",
+] as const;
+export type Definitionsart = (typeof DEFINITIONSART)[number];
+
+export const QUELLEN_TYP = [
+  "werk",
+  "korpus",
+  "erkenntnis",
+  "literatur",
+] as const;
+export type QuellenTyp = (typeof QUELLEN_TYP)[number];
+
+export const EINWAND_ART = [
+  "gegen-praemisse",
+  "gegen-schluss",
+  "gegen-deutung",
+  "gegen-zitat",
+] as const;
+export type EinwandArt = (typeof EINWAND_ART)[number];
+
+export const EINWAND_ROLLE = [
+  "gegenposition",
+  "grenzfall",
+  "selbstkritik",
+] as const;
+export type EinwandRolle = (typeof EINWAND_ROLLE)[number];
+
+/** Prüfarten, die M1 tatsächlich ausführt. `z3` ist erst M3 und hier kein gültiger Wert. */
+export const PRUEFART = [
+  "zitat-treue",
+  "zirkelschluss",
+  "zirkeldefinition",
+  "schema",
+  "literatur-kennung",
+  "referenz",
+] as const;
+export type Pruefart = (typeof PRUEFART)[number];
+
+/** Nie „bewiesen“ oder „wahr“. Ein bestandener Gang ist gültig relativ zu seinen Prämissen. */
+export const BEFUND_ERGEBNIS = [
+  "gueltig-relativ",
+  "nicht-gueltig",
+  "offen",
+] as const;
+export type BefundErgebnis = (typeof BEFUND_ERGEBNIS)[number];
+
+export const ID_RE: Record<ApparatKind, RegExp> = {
+  these: new RegExp(`^THS-${SLUG}$`),
+  definition: new RegExp(`^DEF-${SLUG}$`),
+  argument: new RegExp(`^ARG-${SLUG}$`),
+  quelle: new RegExp(`^QLL-${SLUG}$`),
+  einwand: new RegExp(`^EIN-${SLUG}$`),
+  erwiderung: new RegExp(`^ERW-${SLUG}$`),
+  befund: new RegExp(`^PRF-${SLUG}$`),
+  offen: new RegExp(`^OPP-${SLUG}$`),
+};
+
+export const THESE_REF_RE = new RegExp(`^(THS-${SLUG})@v([1-9]\\d*)$`);
+export const DEF_REF_RE = new RegExp(`^(DEF-${SLUG})@v([1-9]\\d*)$`);
+export const ARG_REF_RE = new RegExp(`^(ARG-${SLUG})@v([1-9]\\d*)$`);
+
+/** Actor, die einen Status nicht wechseln dürfen (kein Mensch). */
+export const MASCHINEN_ACTOR = new Set([
+  "system",
+  "metawerk-pipeline",
+  "apparat-pilot",
+]);
+
+const VERBOTENE_STATUS =
+  /^(final|fertig|abgeschlossen|vollendet|kanonisch|endgueltig|endgültig|bewiesen)$/i;
+
+export function versionsRef(id: string, version: number): string {
+  return `${id}@v${version}`;
+}
+
+/** Pfad relativ zum Ordner `apparat/`, Schrägstriche. README und Fremdes: null. */
+export function apparatKindForRel(rel: string): ApparatKind | null {
+  const rest = rel.replace(/\\/g, "/").replace(/^\.\//, "");
+  if (/^thesen\/THS-[a-z0-9-]+\/v[1-9]\d*\.md$/.test(rest)) return "these";
+  if (/^definitionen\/DEF-[a-z0-9-]+\/v[1-9]\d*\.md$/.test(rest))
+    return "definition";
+  if (/^argumente\/ARG-[a-z0-9-]+\/v[1-9]\d*\.md$/.test(rest))
+    return "argument";
+  if (/^quellen\/QLL-[a-z0-9-]+\.md$/.test(rest)) return "quelle";
+  if (/^einwaende\/EIN-[a-z0-9-]+\.md$/.test(rest)) return "einwand";
+  if (/^erwiderungen\/ERW-[a-z0-9-]+\.md$/.test(rest)) return "erwiderung";
+  if (/^befunde\/PRF-[a-z0-9-]+\.json$/.test(rest)) return "befund";
+  if (/^offen\/OPP-[a-z0-9-]+\.md$/.test(rest)) return "offen";
+  return null;
+}
+
+export function apparatArtForFile(f: string): ApparatKind | null {
+  const n = f.replace(/\\/g, "/");
+  const prefix = "content/metawerk/apparat/";
+  if (!n.startsWith(prefix)) return null;
+  return apparatKindForRel(n.slice(prefix.length));
+}
+
+// ─── Hash (gleiche Konvention wie der Resonanz-Korpus und das Metawerk) ────
+
+export function hashThese(satz: string, zitat: string): string {
+  return contentHashFor(zitat.trim(), satz.trim());
+}
+export function hashText(text: string): string {
+  return contentHashFor("", text.trim());
+}
+export function hashBefund(
+  b: Pick<
+    BefundRecord,
+    | "pruefart"
+    | "ergebnis"
+    | "werkzeug"
+    | "werkzeug_version"
+    | "eingabe_hash"
+    | "ziel"
+  >
+): string {
+  const payload = [
+    b.pruefart,
+    b.ergebnis,
+    b.werkzeug,
+    b.werkzeug_version,
+    b.eingabe_hash,
+    b.ziel,
+  ].join("\n");
+  return contentHashFor("befund", payload);
+}
+
+// ─── Datensätze ─────────────────────────────────────────────────────────────
+
+export interface StelleAngabe {
+  angabe: string;
+  bestaetigt_von: string | null;
+}
+
+export interface Formalisierung {
+  /** In M1 nur `argumentkarte`. `z3` und `lean` weist der Validator ab. */
+  notation: string;
+  lesart: string;
+  /** Bleibt null, bis ein Mensch die Lesart bestätigt. Eine Bestätigung ist kein Beweis. */
+  lesart_bestaetigt_von: string | null;
+}
+
+interface Gemeinsam {
+  id: string;
+  vorlaeufig: boolean;
+  ts: string;
+  herkunft: string;
+  model: string;
+  status: string;
+  apparatprinzipien_version: number;
+  content_hash: string;
+  audit_trail: AuditEvent[] | null;
+  anker: string[];
+  anker_fingerprints?: AnkerFingerprints;
+  werk_anker?: string;
+  zitat?: string;
+}
+
+interface Versionsspur {
+  slug: string;
+  version: number;
+  vorgaenger: string | null;
+}
+
+export interface TheseRecord extends Gemeinsam, Versionsspur {
+  kind: "these";
+  /** Satzart, nicht Objektart. */
+  art: string;
+  spannungen: string[];
+  quelle?: string;
+  satz: string;
+  zitat: string;
+}
+
+export interface DefinitionRecord extends Gemeinsam, Versionsspur {
+  kind: "definition";
+  begriff: string;
+  definitionsart: string;
+  verwendete_termini: string[];
+  definiens: string;
+}
+
+export interface ArgumentRecord extends Gemeinsam, Versionsspur {
+  kind: "argument";
+  schlussform: string;
+  praemissen: string[];
+  folgerung: string;
+  formalisierung: Formalisierung | null;
+  befunde: string[];
+  einwaende: string[];
+  spannungen: string[];
+  karte: string;
+}
+
+export interface QuelleRecord extends Gemeinsam {
+  kind: "quelle";
+  typ: string;
+  korpus_id?: string;
+  erkenntnis_id?: string;
+  philosoph?: string;
+  titel?: string;
+  jahr?: number;
+  doi?: string;
+  isbn?: string;
+  stelle: StelleAngabe | null;
+  geprueft_von: string | null;
+  nachweis: string;
+}
+
+export interface EinwandRecord extends Gemeinsam {
+  kind: "einwand";
+  ziel: string;
+  art: string;
+  rolle: string;
+  steelman: string;
+}
+
+export interface ErwiderungRecord extends Gemeinsam {
+  kind: "erwiderung";
+  einwand: string;
+  text: string;
+}
+
+export interface BefundRecord {
+  kind: "befund";
+  id: string;
+  pruefart: string;
+  ergebnis: string;
+  werkzeug: string;
+  werkzeug_version: string;
+  eingabe_hash: string;
+  reproduzierbar: boolean;
+  ziel: string;
+  vorlaeufig: boolean;
+  ts: string;
+  herkunft: string;
+  model: string;
+  status: string;
+  apparatprinzipien_version: number;
+  content_hash: string;
+  audit_trail: AuditEvent[] | null;
+}
+
+export interface OffenRecord extends Gemeinsam {
+  kind: "offen";
+  thesen: string[];
+  spannungen: string[];
+  frage: string;
+}
+
+export type ApparatRecord =
+  | TheseRecord
+  | DefinitionRecord
+  | ArgumentRecord
+  | QuelleRecord
+  | EinwandRecord
+  | ErwiderungRecord
+  | BefundRecord
+  | OffenRecord;
+
+export interface ApparatDatei<T extends ApparatRecord = ApparatRecord> {
+  file: string;
+  /** Pfad relativ zum Apparat-Wurzelordner, mit `/`. */
+  rel: string;
+  text: string;
+  /** Frontmatter, bei Befunden das JSON-Objekt. Der Validator prüft Typen daran, nicht an der bereits umgegossenen Sicht. */
+  fm: Record<string, unknown>;
+  rec: T;
+}
+
+// ─── Lesen ──────────────────────────────────────────────────────────────────
+
+function str(v: unknown): string {
+  return typeof v === "string" ? v : "";
+}
+function strOpt(v: unknown): string | undefined {
+  return typeof v === "string" && v.length > 0 ? v : undefined;
+}
+function num(v: unknown): number {
+  return typeof v === "number" && Number.isFinite(v) ? v : Number.NaN;
+}
+function bool(v: unknown): boolean {
+  return v === true;
+}
+function strList(v: unknown): string[] {
+  return Array.isArray(v) && v.every(x => typeof x === "string")
+    ? (v as string[])
+    : [];
+}
+function strOrNull(v: unknown): string | null {
+  if (v === null || v === undefined) return null;
+  return typeof v === "string" ? v : null;
+}
+
+function fingerprints(v: unknown): AnkerFingerprints | undefined {
+  if (v == null || typeof v !== "object" || Array.isArray(v)) return undefined;
+  const out: AnkerFingerprints = {};
+  for (const [k, raw] of Object.entries(v as Record<string, unknown>)) {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) continue;
+    const fp = (raw as Record<string, unknown>).fp;
+    const anfang = (raw as Record<string, unknown>).anfang;
+    if (typeof fp === "string" && typeof anfang === "string")
+      out[k] = { fp, anfang };
+  }
+  return Object.keys(out).length ? out : undefined;
+}
+
+function audit(v: unknown): AuditEvent[] | null {
+  if (!Array.isArray(v)) return null;
+  return v as AuditEvent[];
+}
+
+function stelle(v: unknown): StelleAngabe | null {
+  if (v == null) return null;
+  if (typeof v !== "object" || Array.isArray(v)) return null;
+  const o = v as Record<string, unknown>;
+  return {
+    angabe: typeof o.angabe === "string" ? o.angabe : "",
+    bestaetigt_von:
+      typeof o.bestaetigt_von === "string" ? o.bestaetigt_von : null,
+  };
+}
+
+function formalisierung(v: unknown): Formalisierung | null {
+  if (v == null || typeof v !== "object" || Array.isArray(v)) return null;
+  const o = v as Record<string, unknown>;
+  return {
+    notation: str(o.notation),
+    lesart: str(o.lesart),
+    lesart_bestaetigt_von:
+      o.lesart_bestaetigt_von === null
+        ? null
+        : typeof o.lesart_bestaetigt_von === "string"
+          ? o.lesart_bestaetigt_von
+          : null,
+  };
+}
+
+function gemeinsam(fm: Record<string, unknown>): Gemeinsam {
+  const fp = fingerprints(fm.anker_fingerprints);
+  return {
+    id: str(fm.id),
+    vorlaeufig: bool(fm.vorlaeufig),
+    ts: str(fm.ts),
+    herkunft: str(fm.herkunft),
+    model: str(fm.model),
+    status: str(fm.status),
+    apparatprinzipien_version: num(fm.apparatprinzipien_version),
+    content_hash: str(fm.content_hash),
+    audit_trail: audit(fm.audit_trail),
+    anker: strList(fm.anker),
+    ...(fp ? { anker_fingerprints: fp } : {}),
+    ...(strOpt(fm.werk_anker) ? { werk_anker: str(fm.werk_anker) } : {}),
+    ...(typeof fm.zitat === "string" ? { zitat: fm.zitat } : {}),
+  };
+}
+
+function versionsspur(fm: Record<string, unknown>): Versionsspur {
+  return {
+    slug: str(fm.slug),
+    version: num(fm.version),
+    vorgaenger:
+      fm.vorgaenger === null
+        ? null
+        : (strOpt(fm.vorgaenger) ??
+          (typeof fm.vorgaenger === "string" ? fm.vorgaenger : null)),
+  };
+}
+
+export function parseThese(md: string): TheseRecord {
+  const { fm, body } = splitFrontmatter(md);
+  return {
+    kind: "these",
+    ...gemeinsam(fm),
+    ...versionsspur(fm),
+    art: str(fm.art),
+    spannungen: strList(fm.spannungen),
+    ...(strOpt(fm.quelle) ? { quelle: str(fm.quelle) } : {}),
+    satz: section(body, "Satz"),
+    zitat: section(body, "Zitat"),
+  };
+}
+
+export function parseDefinition(md: string): DefinitionRecord {
+  const { fm, body } = splitFrontmatter(md);
+  return {
+    kind: "definition",
+    ...gemeinsam(fm),
+    ...versionsspur(fm),
+    begriff: str(fm.begriff),
+    definitionsart: str(fm.definitionsart),
+    verwendete_termini: strList(fm.verwendete_termini),
+    definiens: section(body, "Definiens"),
+    ...(section(body, "Zitat") ? { zitat: section(body, "Zitat") } : {}),
+  };
+}
+
+export function parseArgument(md: string): ArgumentRecord {
+  const { fm, body } = splitFrontmatter(md);
+  return {
+    kind: "argument",
+    ...gemeinsam(fm),
+    ...versionsspur(fm),
+    schlussform: str(fm.schlussform),
+    praemissen: strList(fm.praemissen),
+    folgerung: str(fm.folgerung),
+    formalisierung:
+      fm.formalisierung == null ? null : formalisierung(fm.formalisierung),
+    befunde: strList(fm.befunde),
+    einwaende: strList(fm.einwaende),
+    spannungen: strList(fm.spannungen),
+    karte: section(body, "Karte"),
+  };
+}
+
+export function parseQuelle(md: string): QuelleRecord {
+  const { fm, body } = splitFrontmatter(md);
+  return {
+    kind: "quelle",
+    ...gemeinsam(fm),
+    typ: str(fm.typ),
+    ...(strOpt(fm.korpus_id) ? { korpus_id: str(fm.korpus_id) } : {}),
+    ...(strOpt(fm.erkenntnis_id)
+      ? { erkenntnis_id: str(fm.erkenntnis_id) }
+      : {}),
+    ...(strOpt(fm.philosoph) ? { philosoph: str(fm.philosoph) } : {}),
+    ...(strOpt(fm.titel) ? { titel: str(fm.titel) } : {}),
+    ...(typeof fm.jahr === "number" ? { jahr: fm.jahr } : {}),
+    ...(typeof fm.doi === "string" ? { doi: fm.doi } : {}),
+    ...(typeof fm.isbn === "string" ? { isbn: fm.isbn } : {}),
+    stelle: stelle(fm.stelle),
+    geprueft_von: strOrNull(fm.geprueft_von),
+    nachweis: section(body, "Nachweis"),
+  };
+}
+
+export function parseEinwand(md: string): EinwandRecord {
+  const { fm, body } = splitFrontmatter(md);
+  return {
+    kind: "einwand",
+    ...gemeinsam(fm),
+    ziel: str(fm.ziel),
+    art: str(fm.art),
+    rolle: str(fm.rolle),
+    steelman: section(body, "Steelman"),
+  };
+}
+
+export function parseErwiderung(md: string): ErwiderungRecord {
+  const { fm, body } = splitFrontmatter(md);
+  return {
+    kind: "erwiderung",
+    ...gemeinsam(fm),
+    einwand: str(fm.einwand),
+    text: section(body, "Erwiderung"),
+  };
+}
+
+export function parseOffen(md: string): OffenRecord {
+  const { fm, body } = splitFrontmatter(md);
+  return {
+    kind: "offen",
+    ...gemeinsam(fm),
+    thesen: strList(fm.thesen),
+    spannungen: strList(fm.spannungen),
+    frage: section(body, "Frage"),
+  };
+}
+
+export function parseBefund(json: string): {
+  rec: BefundRecord;
+  fm: Record<string, unknown>;
+} {
+  const fm = JSON.parse(json) as Record<string, unknown>;
+  const rec: BefundRecord = {
+    kind: "befund",
+    id: str(fm.id),
+    pruefart: str(fm.pruefart),
+    ergebnis: str(fm.ergebnis),
+    werkzeug: str(fm.werkzeug),
+    werkzeug_version: str(fm.werkzeug_version),
+    eingabe_hash: str(fm.eingabe_hash),
+    reproduzierbar: fm.reproduzierbar === true,
+    ziel: str(fm.ziel),
+    vorlaeufig: bool(fm.vorlaeufig),
+    ts: str(fm.ts),
+    herkunft: str(fm.herkunft),
+    model: str(fm.model),
+    status: str(fm.status),
+    apparatprinzipien_version: num(fm.apparatprinzipien_version),
+    content_hash: str(fm.content_hash),
+    audit_trail: audit(fm.audit_trail),
+  };
+  return { rec, fm };
+}
+
+// ─── Schreiben ──────────────────────────────────────────────────────────────
+
+function fmBlock(obj: object): string {
+  const defined: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(obj)) if (v !== undefined) defined[k] = v;
+  return `---\n${stringifyYaml(defined, { lineWidth: 0 }).trimEnd()}\n---\n`;
+}
+
+export function renderThese(r: TheseRecord): string {
+  const { satz, zitat, kind: _k, ...fm } = r;
+  return `${fmBlock(fm)}\n## Satz\n\n${satz.trim()}\n\n## Zitat\n\n${zitat.trim()}\n`;
+}
+
+export function renderDefinition(r: DefinitionRecord): string {
+  const { definiens, zitat, kind: _k, ...fm } = r;
+  const quote = zitat?.trim() ? `\n\n## Zitat\n\n${zitat.trim()}\n` : "\n";
+  return `${fmBlock(fm)}\n## Definiens\n\n${definiens.trim()}${quote}`;
+}
+
+export function renderArgument(r: ArgumentRecord): string {
+  const { karte, kind: _k, ...fm } = r;
+  return `${fmBlock(fm)}\n## Karte\n\n${karte.trim()}\n`;
+}
+
+export function renderQuelle(r: QuelleRecord): string {
+  const { nachweis, kind: _k, ...fm } = r;
+  return `${fmBlock(fm)}\n## Nachweis\n\n${nachweis.trim()}\n`;
+}
+
+export function renderEinwand(r: EinwandRecord): string {
+  const { steelman, kind: _k, ...fm } = r;
+  return `${fmBlock(fm)}\n## Steelman\n\n${steelman.trim()}\n`;
+}
+
+export function renderErwiderung(r: ErwiderungRecord): string {
+  const { text, kind: _k, ...fm } = r;
+  return `${fmBlock(fm)}\n## Erwiderung\n\n${text.trim()}\n`;
+}
+
+export function renderOffen(r: OffenRecord): string {
+  const { frage, kind: _k, ...fm } = r;
+  return `${fmBlock(fm)}\n## Frage\n\n${frage.trim()}\n`;
+}
+
+export function renderBefund(r: BefundRecord): string {
+  const { kind: _k, ...fm } = r;
+  return `${JSON.stringify(fm, null, 2)}\n`;
+}
+
+// ─── Audit ──────────────────────────────────────────────────────────────────
+
+export interface AuditProblem {
+  regel: string;
+  detail: string;
+}
+
+/**
+ * Dieselbe Kette wie im Metawerk: created, dann nur erlaubte Übergänge,
+ * Hash wandert ausschließlich über korrektur-Events mit. Ein Statuswechsel
+ * braucht einen Menschen — die Pipeline und der Pilot-Actor zählen nicht.
+ */
+export function auditProbleme(
+  id: string,
+  status: string,
+  hash: string,
+  trail: AuditEvent[] | null
+): AuditProblem[] {
+  const out: AuditProblem[] = [];
+  const add = (regel: string, detail: string) => out.push({ regel, detail });
+  if (!trail || trail.length === 0) {
+    add("audit", `${id}: audit_trail fehlt`);
+    return out;
+  }
+  const first = trail[0];
+  if (!first || first.event !== "created")
+    add("audit", `${id}: erstes Audit-Event ist nicht „created“`);
+  let cur = "raw";
+  let curHash = first?.content_hash;
+  for (const ev of trail.slice(1)) {
+    if (!ev || typeof ev !== "object") {
+      add("audit", `${id}: Audit-Event ist kein Objekt`);
+      continue;
+    }
+    if (ev.event === "korrektur") {
+      if (!ev.actor) add("audit", `${id}: korrektur braucht einen actor`);
+      if (!ev.content_hash)
+        add("audit", `${id}: korrektur braucht den neuen content_hash`);
+      if (!ev.notiz) add("audit", `${id}: korrektur braucht eine notiz`);
+      curHash = ev.content_hash;
+      continue;
+    }
+    if (ev.event === "hinweis") {
+      if (ev.actor !== HINWEIS_ACTOR)
+        add("audit", `${id}: Prüfhinweis trägt den actor ${HINWEIS_ACTOR}`);
+      if (!ev.notiz?.startsWith(HINWEIS_NOTIZ_PREFIX))
+        add("audit", `${id}: Prüfhinweis braucht die Meta-Verarbeitungs-Notiz`);
+      continue;
+    }
+    if (ev.event !== "status-changed") {
+      add("audit", `${id}: unbekanntes Audit-Event ${String(ev.event)}`);
+      continue;
+    }
+    if (ev.from !== cur)
+      add(
+        "audit",
+        `${id}: status-changed.from ${ev.from} ≠ vorheriger Status ${cur}`
+      );
+    const to = ev.to ?? "";
+    if (
+      !STATUS.includes(to as Status) ||
+      !canTransition(cur as Status, to as Status)
+    ) {
+      add("status-gate", `${id}: Übergang ${cur} → ${to} ist nicht erlaubt`);
+    }
+    if (!ev.actor || MASCHINEN_ACTOR.has(ev.actor))
+      add(
+        "status-gate",
+        `${id}: Statuswechsel braucht einen menschlichen actor`
+      );
+    cur = to || cur;
+  }
+  if (STATUS.includes(status as Status) && cur !== status)
+    add("audit", `${id}: status ${status} ≠ letzter Audit-Status ${cur}`);
+  if (curHash !== hash)
+    add(
+      "audit",
+      `${id}: content_hash ${hash} ≠ letzter Audit-Hash ${curHash ?? "—"}`
+    );
+  return out;
+}
+
+export function statusErlaubt(status: string): boolean {
+  return STATUS.includes(status as Status) && !VERBOTENE_STATUS.test(status);
+}
+
+// ─── Unveränderlichkeit ─────────────────────────────────────────────────────
+
+/** Nach dem Anlegen dürfen sich nur Status und Audit ändern. */
+const MUTABLE = new Set(["status", "audit_trail"]);
+/**
+ * Verweise auf Werkstellen dürfen nachgezogen werden, wenn ein neues
+ * korrektur-Event das begründet. Der Text (und damit der Hash) bleibt.
+ */
+const KORREKTUR = new Set(["anker", "anker_fingerprints", "werk_anker"]);
+
+function stable(v: unknown): string {
+  const sort = (x: unknown): unknown => {
+    if (Array.isArray(x)) return x.map(sort);
+    if (x && typeof x === "object") {
+      const o: Record<string, unknown> = {};
+      for (const k of Object.keys(x as object).sort())
+        o[k] = sort((x as Record<string, unknown>)[k]);
+      return o;
+    }
+    return x;
+  };
+  return JSON.stringify(sort(v));
+}
+
+/**
+ * Vergleicht eine Apparat-Datei mit ihrem Stand auf der Basis.
+ * Gilt für alle acht Typen, nicht nur für die versionierten: eine Quelle,
+ * deren Stelle unter derselben ID stillschweigend umgeschrieben wird, wäre
+ * eine gefälschte Bestätigung. Eine neue Fassung ist eine neue Version
+ * (These, Definition, Argument) oder eine neue ID (die übrigen Typen).
+ * Befunde geben auch per korrektur-Event keinen Feldinhalt frei — ein
+ * anderes Ergebnis ist ein anderer Befund.
+ */
+export function compareApparatRevision(
+  kind: ApparatKind,
+  oldText: string,
+  newText: string
+): string[] {
+  if (kind === "befund") return compareBefund(oldText, newText);
+  const errs: string[] = [];
+  const oldBody = splitFrontmatter(oldText).body.trim();
+  const newBody = splitFrontmatter(newText).body.trim();
+  if (oldBody !== newBody)
+    errs.push(
+      "Text einer bestehenden Fassung wurde überschrieben (neue Fassung als neue Version oder neue ID anlegen)"
+    );
+  const a = splitFrontmatter(oldText).fm;
+  const b = splitFrontmatter(newText).fm;
+  const ta = (a.audit_trail as unknown[]) ?? [];
+  const tb = (b.audit_trail as unknown[]) ?? [];
+  const neueKorrektur = tb
+    .slice(ta.length)
+    .some(e => (e as AuditEvent)?.event === "korrektur");
+  for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
+    if (MUTABLE.has(k)) continue;
+    if (KORREKTUR.has(k) && neueKorrektur) continue;
+    if (JSON.stringify(a[k]) !== JSON.stringify(b[k])) {
+      errs.push(
+        KORREKTUR.has(k)
+          ? `Feld „${k}“ einer bestehenden Fassung geändert, ohne dass ein korrektur-Event im audit_trail es begründet`
+          : `Feld „${k}“ einer bestehenden Fassung geändert`
+      );
+    }
+  }
+  if (
+    tb.length < ta.length ||
+    ta.some((e, i) => JSON.stringify(e) !== JSON.stringify(tb[i]))
+  ) {
+    errs.push("audit_trail wurde umgeschrieben statt ergänzt");
+  }
+  return errs;
+}
+
+function compareBefund(oldText: string, newText: string): string[] {
+  let a: Record<string, unknown>;
+  let b: Record<string, unknown>;
+  try {
+    a = JSON.parse(oldText) as Record<string, unknown>;
+    b = JSON.parse(newText) as Record<string, unknown>;
+  } catch {
+    return ["Befund-JSON nicht lesbar"];
+  }
+  const errs: string[] = [];
+  const strip = (o: Record<string, unknown>) => {
+    const { status: _s, audit_trail: _t, ...rest } = o;
+    return rest;
+  };
+  if (stable(strip(a)) !== stable(strip(b))) {
+    errs.push(
+      "Befund wurde verändert (ein anderes Ergebnis ist ein neuer Befund, eine neue ID)"
+    );
+  }
+  const ta = (a.audit_trail as unknown[]) ?? [];
+  const tb = (b.audit_trail as unknown[]) ?? [];
+  if (tb.length < ta.length || ta.some((e, i) => stable(e) !== stable(tb[i]))) {
+    errs.push("audit_trail wurde umgeschrieben statt ergänzt");
+  }
+  return errs;
+}
+
+export { STATUS };
