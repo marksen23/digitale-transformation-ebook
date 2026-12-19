@@ -56,6 +56,7 @@ describe("renderMasterMarkdown", () => {
       "variant_count: 2",
       "nodeIds: [erkenntnis, werden]",
       "status: published",
+      "auto_published: true",
       "content_hash: 0000000000000000",
       "llm: gemini-2.5-pro",
       "audit_trail:",
@@ -73,6 +74,7 @@ describe("renderMasterMarkdown", () => {
       model: "gemini-2.5-pro",
     });
     expect(md).toContain("id: MASTER-ABCDEF01");
+    expect(md).toContain("auto_published: true");
     expect(md).toContain("event: re-synthesized");
     expect(md).toContain("actor: regenerate-erkenntnisse");
     const { fm: parsed, body } = parseFrontmatter(md);
