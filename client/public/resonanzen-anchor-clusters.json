@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T15:09:11.983Z",
+  "generatedAt": "2026-12-19T21:44:41.267Z",
   "clusters": [
     {
       "anchor": "chapter:band2-kap3",
@@ -13,6 +13,19 @@
       "lastVariantTs": "2026-12-16T08:57:53.661Z",
       "masterId": "MASTER-5476DCEA",
       "masterTs": "2026-11-16T12:23:24.560Z",
+      "masterStale": true
+    },
+    {
+      "anchor": "dialog:raumfaltung+weltfaltung",
+      "endpoint": "dialog",
+      "variantIds": [
+        "MXUXBCW5-9399E8A2",
+        "MWP81YZO-24DCE87C",
+        "MWP7O1LR-9E27750E"
+      ],
+      "lastVariantTs": "2026-12-19T21:22:49.734Z",
+      "masterId": "MASTER-70E7430C",
+      "masterTs": "2026-11-20T17:09:17.199Z",
       "masterStale": true
     },
     {
@@ -387,6 +400,18 @@
       "masterStale": false
     },
     {
+      "anchor": "chapter:band1-kap4",
+      "endpoint": "chapter",
+      "variantIds": [
+        "MXUXE4QN-AC701753",
+        "MWCAN1TI-4CF2326D"
+      ],
+      "lastVariantTs": "2026-12-19T21:24:59.135Z",
+      "masterId": null,
+      "masterTs": null,
+      "masterStale": false
+    },
+    {
       "anchor": "chapter:band1-kap3",
       "endpoint": "chapter",
       "variantIds": [
@@ -663,18 +688,6 @@
       "masterStale": false
     },
     {
-      "anchor": "dialog:raumfaltung+weltfaltung",
-      "endpoint": "dialog",
-      "variantIds": [
-        "MWP81YZO-24DCE87C",
-        "MWP7O1LR-9E27750E"
-      ],
-      "lastVariantTs": "2026-11-20T16:57:08.196Z",
-      "masterId": "MASTER-70E7430C",
-      "masterTs": "2026-11-20T17:09:17.199Z",
-      "masterStale": false
-    },
-    {
       "anchor": "dialog:transformatives-drittes",
       "endpoint": "dialog",
       "variantIds": [
@@ -784,9 +797,9 @@
     }
   ],
   "stats": {
-    "totalAnchors": 345,
-    "withMultipleVariants": 57,
+    "totalAnchors": 355,
+    "withMultipleVariants": 58,
     "withMaster": 49,
-    "staleMasters": 2
+    "staleMasters": 3
   }
 }

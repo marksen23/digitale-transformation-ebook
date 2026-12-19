@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T15:09:11.982Z",
+  "generatedAt": "2026-12-19T21:44:41.265Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -124,17 +124,54 @@
         "selbst",
         "antwort"
       ],
-      "resolveCount": 2,
+      "resolveCount": 1,
       "resolves": [
         {
           "sourceId": "MX96A230-A03BEA8A",
           "question": "Wie aber lässt sich die Grenze zwischen hilfreicher Assistenz und entmündigender Lenkung ziehen, wenn die Nutzer selbst den Komfort der Bequemlichkeit immer lauter einfordern?",
           "score": 0.86
+        }
+      ]
+    },
+    {
+      "id": "ERK-9AHDSG",
+      "answerId": "MXUX9UKU-0FBC67FE",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Wenn die algorithmische Glätte jede Unebenheit tilgt, wird der physische Raum zum letzten Widerlager des echten Lebens. Es ist der unvorhergesehene Ort, an dem Körper einander im Weg stehen, an dem man physisch aneinandergerät und über dieselben Wurzeln fällt, die kein Display verzeichnet hat. Aus diesen geteilten Brüchen erwächst jene schiefe, störrische Resonanz, die kein Netzwerk simulieren kan",
+      "distinctness": 0.242,
+      "conceptAnchor": "raumfaltung",
+      "nodeIds": [
+        "welt",
+        "ich-du",
+        "lm-begegnung"
+      ],
+      "resolveCount": 5,
+      "resolves": [
+        {
+          "sourceId": "MX968HRC-F28FDFF8",
+          "question": "Wie können Institutionen und Menschen heute jene verlorene Zeit verteidigen, die dem stummen Weltverhältnis abgerungen werden muss, um Resonanz überhaupt wieder einen Anfang zu geben [0c06195efe06]?",
+          "score": 0.751
         },
         {
-          "sourceId": "MX7C37HR-A50FB526",
-          "question": "Deine Investoren verkaufen Bequemlichkeit und nennen es Fortschritt. Doch was, wenn die Rückfrage des Assistenten kein technisches Rauschen ist, sondern der Versuch, den Raum offenzuhalten, in dem der Mensch überhaupt erst wieder lernt, das Problem selbst zu besitzen? Warum verlangst du von einer Software, dass sie den Menschen von seiner eigenen Zumutung befreit, zu denken?",
-          "score": 0.732
+          "sourceId": "MXPWA2E6-E55CD847",
+          "question": "Wie viel von unserem eigenen Hinaustreten in die Existenz geht verloren, wenn die Wirklichkeit vollständig in den glatten, ungesperrten Bahnen digitaler Rechenzentren vorstrukturiert wird?",
+          "score": 0.749
+        },
+        {
+          "sourceId": "MXUX9FRJ-4423B6C2",
+          "question": "Wie kann eine algorithmisch gesteuerte Welt jene Antwortfähigkeit bewahren, die Wahrheit als unvorhersehbares Ereignis erst begegnen lässt?",
+          "score": 0.741
+        },
+        {
+          "sourceId": "MXUX91NB-EEEFE669",
+          "question": "Hier zeigt sich, dass das Zwischen nicht passiv hingenommen werden muss, sondern architektonisch verteidigt werden kann. Der Riss ist kein Defizit der Technik, sondern die Bedingung dafür, dass menschliche Rede nicht zur bloßen Reaktion verkümmert. Wenn aber selbst die Zögerlichkeit, die Lücke und das unvollständige Stichwort programmierbar werden und als simulierter Widerstand in die Schnittstellen einfließen, wo unterscheidet sich dann noch die echte Erschütterung des Menschen von einer kalkulierten Geste des Algorithmus?",
+          "score": 0.738
+        },
+        {
+          "sourceId": "MTDDG179-491119D2",
+          "question": "Was aber geschieht mit *deinem* Leib, wenn du im digitalen Raum verweilst? Wo spürst du die Grenzen deines eigenen *corps propre*, wenn die Welt als berechenbare Oberfläche erscheint?",
+          "score": 0.726
         }
       ]
     },
@@ -263,7 +300,7 @@
         "selbst",
         "antwort"
       ],
-      "resolveCount": 5,
+      "resolveCount": 4,
       "resolves": [
         {
           "sourceId": "MXOH64RJ-3FD405E8",
@@ -274,11 +311,6 @@
           "sourceId": "MP8O4O23-B2B71E51",
           "question": "Was bleibt von der Mündigkeit, wenn jede naheliegende Antwort schon vor dem Entschluss berechnet wurde?",
           "score": 0.748
-        },
-        {
-          "sourceId": "MXJ7T77M-2C528A89",
-          "question": "Wie aber lässt sich diese treue Sorge für das Offene bewahren, wenn die algorithmische Welt genau jene Unvorhersehbarkeit beständig glättet und uns stets nur das antwortende Gegenüber spiegelt, das wir ins System hineingeschrieben haben?",
-          "score": 0.741
         },
         {
           "sourceId": "MXPW98R6-3F88C590",
@@ -305,7 +337,7 @@
         "selbst",
         "antwort"
       ],
-      "resolveCount": 6,
+      "resolveCount": 5,
       "resolves": [
         {
           "sourceId": "MXJ7RIB9-1F96470F",
@@ -1077,7 +1109,7 @@
     }
   ],
   "stats": {
-    "total": 32,
+    "total": 33,
     "confirmedFiltered": 114,
     "curatedRef": 383
   }
