@@ -169,7 +169,9 @@ HTML. Ihr Canonical liegt deshalb nicht hier. Steht die Brücke an, nennt
 Ein Push auf `main`, der `content/metawerk/**`, `prompts/metawerk/spannungen.json`
 oder `client/src/data/conceptGraph.ts` trifft, ruft den Deploy-Hook der
 anderen Seite. Secret `RENDER_DEPLOY_HOOK_RESONANZVERNUNFT` (GitHub Actions).
-Fehlt es, passiert nichts.
+Fehlt es, überspringt der Push den Aufruf und vermerkt das in der Step-Summary.
+Ein manueller Start ohne Secret schlägt fehl; `dry_run` prüft nur, ob das
+Secret gesetzt ist. Die Hook-URL erscheint in keinem Log.
 
 ## Lizenz
 

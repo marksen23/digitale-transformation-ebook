@@ -10,8 +10,10 @@ name: Resonanzvernunft neu ausliefern
 # oder Begriffsnetz-Push nach.
 #
 # Der Hook ist das Actions-Secret RENDER_DEPLOY_HOOK_RESONANZVERNUNFT
-# (Render → Static Site → Deploy Hook). Fehlt es, endet der Schritt mit
-# Exit 0 und ohne Meldung — die Domain ist noch nicht live.
+# (Render → Static Site → Deploy Hook). Die URL wird nie geloggt.
+# Fehlt das Secret: ein Push überspringt weich, ein manueller Start
+# schlägt fehl. workflow_dispatch mit dry_run prüft nur, ob das Secret
+# gesetzt ist, ohne den Hook auszulösen.
 
 on:
   push:
@@ -20,6 +22,16 @@ on:
       - "content/metawerk/**"
       - "prompts/metawerk/spannungen.json"
       - "client/src/data/conceptGraph.ts"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Nur prüfen, ob das Secret gesetzt ist, ohne den Render-Deploy-Hook auszulösen"
+        type: boolean
+        default: false
+
+concurrency:
+  group: resonanzvernunft-deploy
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -32,10 +44,74 @@ jobs:
       - name: Deploy-Hook
         env:
           RENDER_DEPLOY_HOOK_RESONANZVERNUNFT: ${{ secrets.RENDER_DEPLOY_HOOK_RESONANZVERNUNFT }}
+          EVENT_NAME: ${{ github.event_name }}
+          DRY_RUN: ${{ inputs.dry_run }}
         run: |
           set -euo pipefail
+
+          summary() {
+            if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+              printf '%s\n' "$1" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          }
+
           if [ -z "${RENDER_DEPLOY_HOOK_RESONANZVERNUNFT}" ]; then
+            if [ "${EVENT_NAME}" = "workflow_dispatch" ]; then
+              echo "Repository-Secret RENDER_DEPLOY_HOOK_RESONANZVERNUNFT fehlt. Unter Settings → Secrets and variables → Actions setzen."
+              summary "### Resonanzvernunft-Deploy"
+              summary ""
+              summary "Fehlgeschlagen: das Repository-Secret \`RENDER_DEPLOY_HOOK_RESONANZVERNUNFT\` fehlt."
+              exit 1
+            fi
+            echo "Deploy-Hook übersprungen: Secret RENDER_DEPLOY_HOOK_RESONANZVERNUNFT ist nicht gesetzt."
+            summary "### Resonanzvernunft-Deploy"
+            summary ""
+            summary "Übersprungen: das Repository-Secret \`RENDER_DEPLOY_HOOK_RESONANZVERNUNFT\` ist nicht gesetzt."
             exit 0
           fi
-          curl -fsS --max-time 30 -X POST -o /dev/null --retry 2 --retry-delay 3 \
-            "${RENDER_DEPLOY_HOOK_RESONANZVERNUNFT}"
+
+          if [ "${EVENT_NAME}" = "workflow_dispatch" ] && [ "${DRY_RUN}" = "true" ]; then
+            echo "Dry-Run: Secret RENDER_DEPLOY_HOOK_RESONANZVERNUNFT ist gesetzt. Deploy-Hook wurde nicht aufgerufen."
+            summary "### Resonanzvernunft-Deploy"
+            summary ""
+            summary "Dry-Run: das Secret ist gesetzt. Der Render-Deploy-Hook wurde nicht ausgelöst."
+            exit 0
+          fi
+
+          err_file="$(mktemp)"
+          trap 'rm -f "$err_file"' EXIT
+          set +e
+          http_code="$(
+            curl --silent --show-error --max-time 30 --retry 2 --retry-delay 3 -X POST \
+              -o /dev/null -w "%{http_code}" \
+              "${RENDER_DEPLOY_HOOK_RESONANZVERNUNFT}" 2>"${err_file}"
+          )"
+          curl_status=$?
+          set -e
+
+          timestamp="$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
+
+          if [ "${curl_status}" -ne 0 ]; then
+            echo "Deploy-Hook-Aufruf fehlgeschlagen (curl-Exit ${curl_status})."
+            summary "### Resonanzvernunft-Deploy"
+            summary ""
+            summary "Fehlgeschlagen: curl-Exit ${curl_status} um ${timestamp}."
+            exit 1
+          fi
+
+          summary "### Resonanzvernunft-Deploy"
+          summary ""
+          summary "HTTP-Status: ${http_code}"
+          summary "Zeitstempel: ${timestamp}"
+
+          case "${http_code}" in
+            2??)
+              echo "Deploy-Hook angenommen (HTTP ${http_code})."
+              exit 0
+              ;;
+            *)
+              echo "Deploy-Hook abgelehnt (HTTP ${http_code})."
+              summary "Fehlgeschlagen: HTTP ${http_code} ist keine 2xx-Antwort."
+              exit 1
+              ;;
+          esac
