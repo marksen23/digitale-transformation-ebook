@@ -26,6 +26,12 @@
  *   pnpm metawerk apparat export [--dry-run]
  *        schreibt client/public/metawerk-apparat.json, nur status aufgenommen.
  *        --dry-run prüft und fasst zusammen, schreibt keine Datei.
+ *   pnpm metawerk apparat abdeckung [--spannung id] [--json]
+ *   pnpm metawerk apparat kohaerenz [--dry-run] [--schreiben] [--spannung id] [--json]
+ *        Widerspruchskandidaten gegen Werk und kuratierten Korpus. Ohne Schlüssel: Heuristik.
+ *        --schreiben legt raw-Befunde an, ergebnis bleibt offen.
+ *   pnpm metawerk apparat literatur-startliste [--json]
+ *   pnpm metawerk apparat literatur-check [--json]   (dasselbe)
  *        --fix-anchors (an validate): stellt veraltete werk:-Anker per Text-Fingerabdruck um und ergänzt fehlende
  *        Fingerabdrücke (hängt je Datensatz ein korrektur-Event an; Text/Status/Hash bleiben)
  *   pnpm metawerk status
@@ -47,7 +53,7 @@ import {
 } from "./lib/schema.js";
 import { DIRS, MW, ROOT, ankerKontext, ankerMappingPerFingerprint, changeStatus, corpusHumanQuestion, korrigiereAnker, loadKontext, loadRecords, writeNew } from "./lib/store.js";
 import { validateAll } from "./lib/validate.js";
-import { abschnittNachId, bekannteAbschnitte, chunksFuerAbschnitt, ladeWerkChunks, type AbschnittChunk } from "./apparat/abschnitt.js";
+import { abschnittFuerSpannung, abschnittNachId, bekannteAbschnitte, chunksFuerAbschnitt, ladeWerkChunks, type AbschnittChunk } from "./apparat/abschnitt.js";
 import { graphAusDateien, graphJson } from "./apparat/graph.js";
 import { ladeBegriffe, waehleBegriffe } from "./apparat/begriffe.js";
 import { leseBudget } from "./apparat/budget.js";
@@ -65,6 +71,14 @@ import {
   schreibeExport,
 } from "./apparat/export.js";
 import { apparatVerzeichnis, loadApparat, loadApparatPrinzipien, zaehle } from "./apparat/store.js";
+import { abdeckungJson, abdeckungText, abdeckungsBericht } from "./apparat/abdeckung.js";
+import {
+  kohaerenzJson,
+  kohaerenzText,
+  pruefeKohaerenz,
+  werkFuerKohaerenz,
+} from "./apparat/kohaerenz.js";
+import { literaturBerichtJson, literaturBerichtText, literaturStartliste } from "./apparat/literatur.js";
 import { waehleKandidaten, type KandidatQuelle } from "./lib/kandidaten.js";
 import { assembleFortschreibung, assembleResonanz, assertHinweis, guardBestimmung, guardResonanz, planFortschreibung, type Assembly } from "./lib/pipeline.js";
 
@@ -380,7 +394,7 @@ function runValidate(base?: string): { fehler: number; warnungen: number } {
   return { fehler, warnungen };
 }
 
-const APPARAT_BEFEHLE = "validate, thesen, begriffe, argumente, review, einwaende, graph, pruefen, export";
+const APPARAT_BEFEHLE = "validate, thesen, begriffe, argumente, review, einwaende, graph, pruefen, export, abdeckung, kohaerenz, literatur-startliste, literatur-check";
 
 async function cmdApparat(): Promise<void> {
   const sub = pos[0] ?? die(`Unterbefehl fehlt. Bekannt: ${APPARAT_BEFEHLE}`);
@@ -418,7 +432,125 @@ async function cmdApparat(): Promise<void> {
     await cmdApparatEinwaende();
     return;
   }
+  if (sub === "abdeckung") {
+    cmdApparatAbdeckung();
+    return;
+  }
+  if (sub === "kohaerenz") {
+    await cmdApparatKohaerenz();
+    return;
+  }
+  if (sub === "literatur-startliste" || sub === "literatur-check") {
+    cmdApparatLiteratur();
+    return;
+  }
   die(`apparat ${sub} unbekannt. Bekannt: ${APPARAT_BEFEHLE}`);
+}
+
+function cmdApparatAbdeckung(): void {
+  const spec = loadSpec(ROOT);
+  const nur = flag("spannung");
+  if (nur && !spec.spannungen.spannungen.some(s => s.id === nur)) {
+    die(`Spannung „${nur}“ unbekannt. Bekannt: ${spec.spannungen.spannungen.map(s => s.id).join(", ")}`);
+  }
+  const bestand = loadApparat();
+  if (bestand.probleme.some(p => p.schwere === "fehler")) {
+    printProbleme(bestand.probleme);
+    die("Apparat-Bestand ist nicht lesbar");
+  }
+  const bericht = abdeckungsBericht({
+    spannungen: spec.spannungen,
+    bestimmungen: loadRecords().bestimmungen.map(b => b.rec),
+    dateien: bestand.dateien,
+  });
+  if (nur) bericht.spannungen = bericht.spannungen.filter(s => s.id === nur);
+  if (bericht.spannungen.length !== (nur ? 1 : spec.spannungen.spannungen.length)) {
+    die("Abdeckungsbericht deckt nicht alle angefragten Spannungen");
+  }
+  process.stdout.write(has("json") ? abdeckungJson(bericht) : abdeckungText(bericht));
+}
+
+async function cmdApparatKohaerenz(): Promise<void> {
+  if (has("dry-run") && has("schreiben")) die("--dry-run und --schreiben schließen einander aus");
+  const spec = loadSpec(ROOT);
+  const nur = flag("spannung");
+  if (nur && !spec.spannungen.spannungen.some(s => s.id === nur)) {
+    die(`Spannung „${nur}“ unbekannt. Bekannt: ${spec.spannungen.spannungen.map(s => s.id).join(", ")}`);
+  }
+  const bestand = loadApparat();
+  if (bestand.probleme.some(p => p.schwere === "fehler")) {
+    printProbleme(bestand.probleme);
+    die("Apparat-Bestand ist nicht lesbar");
+  }
+  const k = loadKontext();
+  const thesen = bestand.dateien.flatMap(d => (d.rec.kind === "these" ? [d.rec] : []));
+  const werkAlle = ladeWerkChunks().map(c => ({ id: c.id, text: c.text }));
+  const werk = werkFuerKohaerenz(werkAlle, thesen, spec.spannungen, nur);
+  const korpus = k.korpus.map(e => ({
+    id: e.id,
+    status: e.status,
+    prompt: e.prompt,
+    response: e.response,
+    endpoint: e.endpoint,
+  }));
+  const prinzipien = loadApparatPrinzipien();
+  const dry = has("dry-run");
+  const { availableBackends, callModel } = await import("./lib/llm.js");
+  const av = availableBackends();
+  const live = !dry && (av.gemini || av.claude);
+  let prompt;
+  if (live) {
+    prompt = parsePromptTemplate(
+      fs.readFileSync(path.join(ROOT, "prompts/metawerk/apparat/kohaerenz-richter.md"), "utf8")
+    );
+  }
+  const ergebnis = await pruefeKohaerenz({
+    thesen,
+    werk,
+    korpus,
+    ...(nur ? { nurSpannung: nur } : {}),
+    jetzt: now(),
+    prinzipienVersion: prinzipien.version,
+    live,
+    prinzipienText: prinzipien.text,
+    ...(prompt ? { prompt } : {}),
+    ...(live && av.gemini
+      ? { rufeGemini: (system: string, user: string) => callModel(system, user, "gemini", { temperature: 0.2, maxTokens: 2048 }) }
+      : {}),
+    ...(live && av.claude
+      ? { rufeClaude: (system: string, systemUser: string) => callModel(system, systemUser, "claude", { temperature: 0.2, maxTokens: 2048 }) }
+      : {}),
+  });
+  process.stdout.write(has("json") ? kohaerenzJson(ergebnis) : `${kohaerenzText(ergebnis)}\n`);
+  if (dry || !has("schreiben")) {
+    console.error(
+      `· ${ergebnis.befunde.length} Befunde nicht geschrieben${dry ? " (--dry-run)" : ""}. --schreiben legt die PRF-Dateien an.`
+    );
+    return;
+  }
+  const { renderBefund } = await import("./apparat/schema.js");
+  const { writeNew } = await import("./lib/store.js");
+  const dir = apparatVerzeichnis();
+  for (const befund of ergebnis.befunde) {
+    if (befund.ergebnis !== "offen" || befund.status !== "raw" || befund.vorlaeufig !== true) {
+      die("Kohärenz schreibt nur raw, vorläufig, ergebnis offen");
+    }
+    const datei = path.join(dir, "befunde", `${befund.id}.json`);
+    writeNew(datei, renderBefund(befund));
+    console.error(`· ${rel(datei)}`);
+  }
+  console.error("✓ apparat kohaerenz: Status raw, vorläufig, nichts entschieden");
+}
+
+function cmdApparatLiteratur(): void {
+  const bestand = loadApparat();
+  if (bestand.probleme.some(p => p.schwere === "fehler")) {
+    printProbleme(bestand.probleme);
+    die("Apparat-Bestand ist nicht lesbar");
+  }
+  const quellen = bestand.dateien.flatMap(d => (d.rec.kind === "quelle" ? [d.rec] : []));
+  const bericht = literaturStartliste(quellen);
+  process.stdout.write(has("json") ? literaturBerichtJson(bericht) : literaturBerichtText(bericht));
 }
 
 function cmdApparatExport(): void {
@@ -617,11 +749,15 @@ async function cmdApparatPruefen(): Promise<void> {
 }
 
 async function cmdApparatExtraktion(dienst: ExtraktionsDienst): Promise<void> {
-  const abschnittId = flag("abschnitt") ?? "teil-v-1.3";
+  const spec = loadSpec(ROOT);
+  const spannungFlag = flag("spannung");
+  const abschnittId =
+    flag("abschnitt") ??
+    (spannungFlag ? abschnittFuerSpannung(spannungFlag)?.id : undefined) ??
+    "teil-v-1.3";
   const abschnitt = abschnittNachId(abschnittId)
     ?? die(`Abschnitt „${abschnittId}“ unbekannt. Bekannt: ${bekannteAbschnitte().join(", ")}`);
-  const spec = loadSpec(ROOT);
-  const spannungId = flag("spannung") ?? abschnitt.spannung;
+  const spannungId = spannungFlag ?? abschnitt.spannung;
   const spannung = spec.spannungen.spannungen.find(s => s.id === spannungId)
     ?? die(`Spannung „${spannungId}“ unbekannt. Bekannt: ${spec.spannungen.spannungen.map(s => s.id).join(", ")}`);
   const werk = ladeWerkChunks();
