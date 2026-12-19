@@ -9,19 +9,21 @@ name: Erkenntnisse neu erzeugen
 # Kernsätze ohne englische Entsprechung).
 #
 # Sonntag 05:00 UTC, eine Stunde nach dem täglichen Auto-Curate (04:00 UTC).
-# Zusätzlich einmalig, wenn .github/triggers/regenerate-erkenntnisse auf main
-# geändert wird — workflow_dispatch ist dafür nicht nötig.
+# Zusätzlich einmalig, wenn .github/triggers/regenerate-erkenntnisse auf
+# korpus-live geändert wird — workflow_dispatch ist dafür nicht nötig.
 #
 # Sind Stimme, Vollständigkeit, der Validator und die Kernsatz-Übersetzung
-# grün, geht das Ergebnis direkt nach main (wie die Log- und Snapshot-Commits),
-# mit Retry bei non-fast-forward. Ein Fehlschlag kommentiert ein offenes Issue
-# und legt nicht bei jedem Lauf ein neues an.
+# grün, geht das Ergebnis direkt nach korpus-live (wie die Log- und
+# Snapshot-Commits), mit Retry bei non-fast-forward. Schedule und Dispatch
+# nutzen die Workflow-Datei von main und checken korpus-live aus. Ein
+# Fehlschlag kommentiert ein offenes Issue und legt nicht bei jedem Lauf
+# ein neues an. Der Branch wird hier nicht angelegt.
 
 on:
   schedule:
     - cron: '0 5 * * 0'
   push:
-    branches: [main]
+    branches: [korpus-live]
     paths:
       - '.github/triggers/regenerate-erkenntnisse'
   workflow_dispatch:
@@ -42,7 +44,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v5
         with:
           fetch-depth: 0
-          ref: ${{ github.ref_name }}
+          # Daten-Branch. Ein Schedule hat github.ref = main; der Korpus
+          # und der Push liegen auf korpus-live.
+          ref: korpus-live
 
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115  # v6.1.1
 
@@ -51,8 +55,8 @@ jobs:
           node-version: "24"
           cache: pnpm
 
-      # `ref: github.ref_name` holt bereits den aktuellen Branch-Tip, nicht
-      # den auslösenden SHA. Hier nur protokollieren, worauf gebaut wird.
+      # `ref: korpus-live` holt den aktuellen Daten-Tip, nicht den
+      # auslösenden SHA von main. Hier nur protokollieren, worauf gebaut wird.
       - name: Build-Basis protokollieren
         run: echo "[base] triggered=${{ github.sha }} built-on=$(git rev-parse HEAD) ref=${{ github.ref }} event=${{ github.event_name }}"
 
@@ -133,7 +137,7 @@ jobs:
             } >> "$GITHUB_STEP_SUMMARY"
           fi
 
-      - name: Commit und Push auf main
+      - name: Commit und Push auf korpus-live
         if: steps.regen.outputs.changed == 'true' || steps.en.outputs.run == 'true'
         run: |
           set -euo pipefail
@@ -182,11 +186,9 @@ jobs:
             )
           fi
           git commit -m "$MSG"
-          BRANCH="${{ github.ref_name }}"
-          if [ "$BRANCH" != "main" ]; then
-            git push origin "HEAD:$BRANCH"
-            exit 0
-          fi
+          # Immer korpus-live, auch wenn Schedule oder Dispatch auf main
+          # liefen. Dort liegt nur die Workflow-Datei.
+          DATA_BRANCH="korpus-live"
 
           keep_replayed() {
             local files f
@@ -212,9 +214,9 @@ jobs:
           }
 
           for i in 1 2 3 4 5; do
-            echo "--- Push auf main, Versuch $i ---"
+            echo "--- Push auf $DATA_BRANCH, Versuch $i ---"
             set +e
-            PULL_OUT=$(git pull --rebase --autostash origin main 2>&1)
+            PULL_OUT=$(git pull --rebase --autostash origin "$DATA_BRANCH" 2>&1)
             PULL_RC=$?
             echo "$PULL_OUT"
             set -e
@@ -231,22 +233,22 @@ jobs:
               fi
             fi
             set +e
-            PUSH_OUT=$(git push origin HEAD:main 2>&1)
+            PUSH_OUT=$(git push origin "HEAD:$DATA_BRANCH" 2>&1)
             PUSH_RC=$?
             echo "$PUSH_OUT"
             set -e
             if [ "$PUSH_RC" -eq 0 ]; then
-              echo "Push auf main gelungen"
+              echo "Push auf $DATA_BRANCH gelungen"
               exit 0
             fi
             if echo "$PUSH_OUT" | grep -qiE 'GH006|protected branch|permission denied|403 Forbidden|denied to'; then
-              echo "::error::Push auf main abgelehnt (Permissions oder Branch-Protection)."
+              echo "::error::Push auf $DATA_BRANCH abgelehnt (Permissions oder Branch-Protection)."
               exit 1
             fi
             echo "non-fast-forward — erneut in $((2 * i))s"
             sleep $((2 * i))
           done
-          echo "::error::Commit konnte nicht nach main gepusht werden."
+          echo "::error::Commit konnte nicht nach $DATA_BRANCH gepusht werden."
           exit 1
 
       - name: Issue bei Fehlschlag
