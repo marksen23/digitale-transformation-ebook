@@ -1,20 +1,6 @@
 {
-  "generatedAt": "2026-12-19T21:44:41.267Z",
+  "generatedAt": "2026-12-19T21:49:08.899Z",
   "clusters": [
-    {
-      "anchor": "chapter:band2-kap3",
-      "endpoint": "chapter",
-      "variantIds": [
-        "MXPWDT6L-000747DB",
-        "MXJ7VAKB-439D5A74",
-        "MWG6KG0I-45A62667",
-        "MOHV6VKT-356C0CD7"
-      ],
-      "lastVariantTs": "2026-12-16T08:57:53.661Z",
-      "masterId": "MASTER-5476DCEA",
-      "masterTs": "2026-11-16T12:23:24.560Z",
-      "masterStale": true
-    },
     {
       "anchor": "dialog:raumfaltung+weltfaltung",
       "endpoint": "dialog",
@@ -242,6 +228,20 @@
       "masterStale": false
     },
     {
+      "anchor": "chapter:band2-kap3",
+      "endpoint": "chapter",
+      "variantIds": [
+        "MXPWDT6L-000747DB",
+        "MXJ7VAKB-439D5A74",
+        "MWG6KG0I-45A62667",
+        "MOHV6VKT-356C0CD7"
+      ],
+      "lastVariantTs": "2026-12-16T08:57:53.661Z",
+      "masterId": "MASTER-5476DCEA",
+      "masterTs": "2026-12-19T21:48:53.904Z",
+      "masterStale": false
+    },
+    {
       "anchor": "dialog:licht+schatten",
       "endpoint": "dialog",
       "variantIds": [
@@ -278,8 +278,8 @@
         "MXJ7T77M-2C528A89"
       ],
       "lastVariantTs": "2026-12-16T08:56:25.466Z",
-      "masterId": null,
-      "masterTs": null,
+      "masterId": "MASTER-7D916C57",
+      "masterTs": "2026-12-19T21:48:53.904Z",
       "masterStale": false
     },
     {
@@ -291,8 +291,8 @@
         "MXJ7SHNN-B950B27D"
       ],
       "lastVariantTs": "2026-12-16T08:55:47.845Z",
-      "masterId": null,
-      "masterTs": null,
+      "masterId": "MASTER-9C3730F0",
+      "masterTs": "2026-12-19T21:48:53.904Z",
       "masterStale": false
     },
     {
@@ -304,8 +304,8 @@
         "MXJ7QLOB-3A2EA672"
       ],
       "lastVariantTs": "2026-12-16T08:55:13.902Z",
-      "masterId": null,
-      "masterTs": null,
+      "masterId": "MASTER-905CC3C0",
+      "masterTs": "2026-12-19T21:48:53.904Z",
       "masterStale": false
     },
     {
@@ -330,8 +330,8 @@
         "MXJ7Q059-6355C2AD"
       ],
       "lastVariantTs": "2026-12-16T08:54:01.543Z",
-      "masterId": null,
-      "masterTs": null,
+      "masterId": "MASTER-5CBAAC08",
+      "masterTs": "2026-12-19T21:48:53.904Z",
       "masterStale": false
     },
     {
@@ -407,8 +407,8 @@
         "MWCAN1TI-4CF2326D"
       ],
       "lastVariantTs": "2026-12-19T21:24:59.135Z",
-      "masterId": null,
-      "masterTs": null,
+      "masterId": "MASTER-925C22FE",
+      "masterTs": "2026-12-19T21:48:53.904Z",
       "masterStale": false
     },
     {
@@ -419,8 +419,8 @@
         "MWG6EXJ2-158BEB76"
       ],
       "lastVariantTs": "2026-12-16T08:58:27.338Z",
-      "masterId": null,
-      "masterTs": null,
+      "masterId": "MASTER-56D4E795",
+      "masterTs": "2026-12-19T21:48:53.904Z",
       "masterStale": false
     },
     {
@@ -431,8 +431,8 @@
         "MUZTN3NV-0C28E8DB"
       ],
       "lastVariantTs": "2026-12-16T08:56:55.977Z",
-      "masterId": null,
-      "masterTs": null,
+      "masterId": "MASTER-630FABB5",
+      "masterTs": "2026-12-19T21:48:53.904Z",
       "masterStale": false
     },
     {
@@ -443,8 +443,8 @@
         "MWHLW24R-959992F9"
       ],
       "lastVariantTs": "2026-12-15T09:08:48.417Z",
-      "masterId": null,
-      "masterTs": null,
+      "masterId": "MASTER-BFB87823",
+      "masterTs": "2026-12-19T21:48:53.904Z",
       "masterStale": false
     },
     {
@@ -799,7 +799,7 @@
   "stats": {
     "totalAnchors": 355,
     "withMultipleVariants": 58,
-    "withMaster": 49,
-    "staleMasters": 3
+    "withMaster": 57,
+    "staleMasters": 2
   }
 }

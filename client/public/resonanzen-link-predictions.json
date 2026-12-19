@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T21:44:34.628Z",
+  "generatedAt": "2026-12-19T21:49:04.102Z",
   "minCooccurrence": 2,
   "candidates": [
     {
@@ -220,18 +220,49 @@
     {
       "source": "andere",
       "target": "lm-spiegel",
-      "cooccurrence": 5,
+      "cooccurrence": 6,
       "endpoints": {
+        "dialog": 4,
         "path-analyse": 1,
-        "dialog": 3,
         "analyse": 1
       },
       "sampleEntryIds": [
+        "MASTER-9C3730F0",
         "MXUXCH3F-B7C4E60F",
         "MXPWB43P-F9B05CBD",
         "MXOH8J4Q-AF00207D",
-        "MXJ7SHNN-B950B27D",
-        "MW566TO0-ABBD4330"
+        "MXJ7SHNN-B950B27D"
+      ]
+    },
+    {
+      "source": "gelassenheit",
+      "target": "schweigen",
+      "cooccurrence": 6,
+      "endpoints": {
+        "dialog": 5,
+        "analyse": 1
+      },
+      "sampleEntryIds": [
+        "MASTER-5CBAAC08",
+        "MXPW8U2U-45E2124A",
+        "MXOH4LKY-C4CE315B",
+        "MXJ7Q059-6355C2AD",
+        "MX966KKB-340AFE7D"
+      ]
+    },
+    {
+      "source": "schweigen",
+      "target": "zeit",
+      "cooccurrence": 5,
+      "endpoints": {
+        "dialog": 5
+      },
+      "sampleEntryIds": [
+        "MASTER-905CC3C0",
+        "MXPWADWU-D9C5134A",
+        "MXOH5HK5-6CA950FC",
+        "MXJ7QLOB-3A2EA672",
+        "MX966KKB-340AFE7D"
       ]
     },
     {
@@ -264,22 +295,6 @@
         "MXJ7RIB9-1F96470F",
         "MX06IZYZ-0DB7387B",
         "MWPA16NM-2C6538A1"
-      ]
-    },
-    {
-      "source": "gelassenheit",
-      "target": "schweigen",
-      "cooccurrence": 5,
-      "endpoints": {
-        "dialog": 4,
-        "analyse": 1
-      },
-      "sampleEntryIds": [
-        "MXPW8U2U-45E2124A",
-        "MXOH4LKY-C4CE315B",
-        "MXJ7Q059-6355C2AD",
-        "MX966KKB-340AFE7D",
-        "MX964NW2-A971F636"
       ]
     },
     {
@@ -377,6 +392,20 @@
       ]
     },
     {
+      "source": "antwort",
+      "target": "wesen",
+      "cooccurrence": 4,
+      "endpoints": {
+        "dialog": 4
+      },
+      "sampleEntryIds": [
+        "MASTER-7D916C57",
+        "MXPWBX4Q-EE1B60B5",
+        "MXOH7PHP-C12971BB",
+        "MXJ7T77M-2C528A89"
+      ]
+    },
+    {
       "source": "andere",
       "target": "erkenntnis",
       "cooccurrence": 4,
@@ -404,20 +433,6 @@
         "MX7BXYH8-FC21DF44",
         "MPF4FISZ-67000E01",
         "MP2LIW43-E8ADC59E"
-      ]
-    },
-    {
-      "source": "schweigen",
-      "target": "zeit",
-      "cooccurrence": 4,
-      "endpoints": {
-        "dialog": 4
-      },
-      "sampleEntryIds": [
-        "MXPWADWU-D9C5134A",
-        "MXOH5HK5-6CA950FC",
-        "MXJ7QLOB-3A2EA672",
-        "MX966KKB-340AFE7D"
       ]
     },
     {
@@ -652,19 +667,6 @@
     },
     {
       "source": "andere",
-      "target": "wesen",
-      "cooccurrence": 3,
-      "endpoints": {
-        "dialog": 3
-      },
-      "sampleEntryIds": [
-        "MXPWBX4Q-EE1B60B5",
-        "MXOH7PHP-C12971BB",
-        "MXJ7T77M-2C528A89"
-      ]
-    },
-    {
-      "source": "antwort",
       "target": "wesen",
       "cooccurrence": 3,
       "endpoints": {
@@ -2008,7 +2010,7 @@
     }
   ],
   "stats": {
-    "totalPairs": 537,
+    "totalPairs": 538,
     "candidatesCount": 148,
     "existingEdges": 134,
     "maxCooccurrence": 33

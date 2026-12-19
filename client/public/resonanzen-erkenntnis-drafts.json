@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T09:04:22.170Z",
+  "generatedAt": "2026-12-19T21:48:53.904Z",
   "drafts": [
     {
       "id": "ERK-103D7AF",
@@ -187,6 +187,17 @@
       "distilledAt": "2026-12-13T19:38:14.026Z",
       "distilledModel": "gemini-2.5-pro",
       "sourceHash": "d9e2267d0e3ec414"
+    },
+    {
+      "id": "ERK-16VT5R3",
+      "answerId": "MXI1OIXE-01C7E1E0",
+      "questionSourceId": "MXI1MVEC-BFA39671",
+      "kernsatz": "Jenseits des funktionellen Maschinentakts eröffnet erst das ungesicherte Intervall der Stille jene unberechenbare Eigenmelodie, in der das Subjekt resonierend wieder mit dem Weltgeschehen zusammenklingt.",
+      "conceptAnchor": "klang",
+      "distinctness": 0.201,
+      "distilledAt": "2026-12-19T21:47:54.981Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "c66e5dc766cb886e"
     },
     {
       "id": "ERK-16ZTXXQ",
@@ -750,6 +761,17 @@
       "sourceHash": "62b14e2c270076a0"
     },
     {
+      "id": "ERK-9AHDSG",
+      "answerId": "MXUX9UKU-0FBC67FE",
+      "questionSourceId": "MX968HRC-F28FDFF8",
+      "kernsatz": "Echte Resonanz entspringt erst der unberechenbaren physischen Reibung, an der Körper einander im Weg stehen und die unberechenbare Unverfügbarkeit des Anderen gegen jede algorithmische Glättung behaupten.",
+      "conceptAnchor": "raumfaltung",
+      "distinctness": 0.242,
+      "distilledAt": "2026-12-19T21:47:52.471Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "5a30dabe01fde98f"
+    },
+    {
       "id": "ERK-A4KLVB",
       "answerId": "MWP86WNM-ADEDD949",
       "questionSourceId": "MWP80FKW-BE8B476E",
@@ -1012,6 +1034,17 @@
       "distilledAt": "2026-12-11T16:49:38.059Z",
       "distilledModel": "gemini-2.5-pro",
       "sourceHash": "cd0dcedf9532a2a8"
+    },
+    {
+      "id": "ERK-RYNE4D",
+      "answerId": "MXPWB43P-F9B05CBD",
+      "questionSourceId": "MXOH8J4Q-AF00207D",
+      "kernsatz": "Gerade das abweisende Grau des maschinellen Spiegels bündelt das Scheitern an der Resonanzlosigkeit zu jener unhintergehbaren Klarheit, die das Verlangen nach der verletzlichen Zumutung eines echten Gegenübers erst weckt.",
+      "conceptAnchor": "echo",
+      "distinctness": 0.2,
+      "distilledAt": "2026-12-19T21:47:57.280Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "b430492963d0b0ed"
     },
     {
       "id": "ERK-S38FB",

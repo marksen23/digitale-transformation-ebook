@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-19T21:44:34.604Z",
+  "generatedAt": "2026-12-19T21:49:04.083Z",
   "checked": 83,
-  "stable": 23,
-  "shifted": 34,
-  "drifted": 26,
+  "stable": 19,
+  "shifted": 36,
+  "drifted": 28,
   "details": [
     {
       "id": "MXUXC5D8-056F0F69",
@@ -13,11 +13,11 @@
         "MUY7RXCI-E899056E"
       ],
       "current": [
-        "MX7BSPJZ-3DB7DBBE",
-        "MASTER-3FFBA6E3",
-        "MUY7RXCI-E899056E"
+        "MASTER-5CBAAC08",
+        "MASTER-905CC3C0",
+        "MX7BSPJZ-3DB7DBBE"
       ],
-      "overlap": 3
+      "overlap": 1
     },
     {
       "id": "MXPWDT6L-000747DB",
@@ -41,11 +41,11 @@
         "MXOH8J4Q-AF00207D"
       ],
       "current": [
+        "MASTER-9C3730F0",
         "MXUXER1J-C55F0BA4",
-        "MWG6HW56-B5802350",
-        "MWS6IJ29-DD378DC7"
+        "MWG6HW56-B5802350"
       ],
-      "overlap": 2
+      "overlap": 1
     },
     {
       "id": "MXOH6MY4-956ED17C",
@@ -196,8 +196,8 @@
       ],
       "current": [
         "MWCAYLHK-2C8B7B73",
-        "MWCAN1TI-4CF2326D",
-        "MXPWEJ62-A8DA3614"
+        "MASTER-56D4E795",
+        "MWCAN1TI-4CF2326D"
       ],
       "overlap": 2
     },
@@ -279,11 +279,11 @@
         "MASTER-63686170"
       ],
       "current": [
+        "MASTER-5CBAAC08",
         "MWZEH8M1-991DDBD0",
-        "MASTER-3FFBA6E3",
-        "MASTER-63686170"
+        "MASTER-3FFBA6E3"
       ],
-      "overlap": 3
+      "overlap": 2
     },
     {
       "id": "MASTER-3FFBA6E3",
@@ -293,11 +293,11 @@
         "MASTER-83EFBD4F"
       ],
       "current": [
+        "MASTER-905CC3C0",
         "MWZEHNJM-EDB65CFA",
-        "MASTER-63686170",
-        "MASTER-83EFBD4F"
+        "MASTER-63686170"
       ],
-      "overlap": 3
+      "overlap": 2
     },
     {
       "id": "MASTER-EE31D20B",
@@ -420,10 +420,10 @@
       ],
       "current": [
         "MWHLW24R-959992F9",
-        "MW566TNX-A16A2897",
-        "MWP942PY-5EF7032A"
+        "MASTER-BFB87823",
+        "MW566TNX-A16A2897"
       ],
-      "overlap": 3
+      "overlap": 2
     },
     {
       "id": "MWP942QG-F15146A5",

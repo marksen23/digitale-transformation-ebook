@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T21:44:34.625Z",
+  "generatedAt": "2026-12-19T21:49:04.100Z",
   "perNode": {
     "resonanzvernunft": {
       "count": 43,
@@ -58,9 +58,9 @@
       }
     },
     "schweigen": {
-      "count": 31,
+      "count": 33,
       "endpoints": {
-        "dialog": 13,
+        "dialog": 15,
         "path-analyse": 1,
         "analyse": 17
       }
@@ -82,9 +82,9 @@
       }
     },
     "erkenntnis": {
-      "count": 54,
+      "count": 55,
       "endpoints": {
-        "path-analyse": 13,
+        "path-analyse": 14,
         "dialog": 31,
         "analyse": 10
       }
@@ -122,9 +122,9 @@
       }
     },
     "zeit": {
-      "count": 47,
+      "count": 48,
       "endpoints": {
-        "dialog": 35,
+        "dialog": 36,
         "analyse": 8,
         "path-analyse": 4
       }
@@ -162,9 +162,9 @@
       }
     },
     "antwort": {
-      "count": 30,
+      "count": 31,
       "endpoints": {
-        "dialog": 15,
+        "dialog": 16,
         "analyse": 8,
         "path-analyse": 7
       }
@@ -194,9 +194,9 @@
       }
     },
     "wesen": {
-      "count": 18,
+      "count": 19,
       "endpoints": {
-        "dialog": 5,
+        "dialog": 6,
         "analyse": 5,
         "path-analyse": 8
       }
@@ -210,10 +210,10 @@
       }
     },
     "andere": {
-      "count": 21,
+      "count": 22,
       "endpoints": {
+        "dialog": 8,
         "path-analyse": 5,
-        "dialog": 7,
         "analyse": 9
       }
     },
@@ -250,10 +250,10 @@
       }
     },
     "lm-spiegel": {
-      "count": 52,
+      "count": 53,
       "endpoints": {
+        "dialog": 36,
         "path-analyse": 9,
-        "dialog": 35,
         "analyse": 8
       }
     },
@@ -289,11 +289,11 @@
       }
     },
     "dazwischenintelligenz": {
-      "count": 18,
+      "count": 19,
       "endpoints": {
+        "path-analyse": 5,
         "analyse": 11,
-        "dialog": 3,
-        "path-analyse": 4
+        "dialog": 3
       }
     },
     "transformatives-drittes": {
@@ -321,9 +321,9 @@
       }
     },
     "gelassenheit": {
-      "count": 18,
+      "count": 19,
       "endpoints": {
-        "dialog": 10,
+        "dialog": 11,
         "analyse": 5,
         "path-analyse": 3
       }
@@ -420,7 +420,7 @@
   },
   "stats": {
     "minCount": 15,
-    "maxCount": 54,
+    "maxCount": 55,
     "median": 19,
     "totalNodes": 50,
     "zeroResonanceNodes": []
