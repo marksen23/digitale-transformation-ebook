@@ -1,6 +1,6 @@
 # Begründungsgang: der Apparat des Metawerks
 
-Stand: 18.12.2026 · M0, M1, M2, M3, M4 und M5 · Bereich: `content/metawerk/apparat/`,
+Stand: 19.12.2026 · M0, M1, M2, M3, M4, M5 und M6 · Bereich: `content/metawerk/apparat/`,
 `prompts/metawerk/apparatprinzipien.md`, `prompts/metawerk/apparat/`,
 `scripts/metawerk/apparat/`
 
@@ -18,7 +18,10 @@ ein eigener Lauf mit Deckel. Was er schreibt, bleibt `raw`. M3 zeichnet den
 Ableitungsgraphen und prüft ausgewählte Formeln mit Z3. Ein bestandener
 Schluss heißt `gueltig-relativ-zu-praemissen`. Er heißt nie bewiesen wahr.
 M4 ist die menschliche Prüfung: Status, Lesart, Stelle, Grundsatz. Die
-Zweitstimme schreibt Einwände. Beides gibt nichts frei.
+Zweitstimme schreibt Einwände. Beides gibt nichts frei. M5 veröffentlicht
+nur `aufgenommen`. M6 misst die Abdeckung aller fünf Spannungen, legt
+Widerspruchskandidaten als unentschiedene Prüfbefunde vor und gleicht die
+Literatur-Startliste aus `philosophyMap.ts` ab.
 
 ## Zwei Schichten
 
@@ -142,13 +145,14 @@ Ein Lauf einer Prüfung, nicht ein Urteil über die Sache.
 
 | Feld | Werte |
 |---|---|
-| `pruefart` | `zitat-treue` · `zirkelschluss` · `zirkeldefinition` · `schema` · `literatur-kennung` · `referenz` · `extraktion` · `formale-gueltigkeit` · `grundsatz-konsistenz` |
+| `pruefart` | `zitat-treue` · `zirkelschluss` · `zirkeldefinition` · `schema` · `literatur-kennung` · `referenz` · `extraktion` · `formale-gueltigkeit` · `grundsatz-konsistenz` · `kohaerenz` |
 | `ergebnis` | `gueltig-relativ` · `gueltig-relativ-zu-praemissen` · `nicht-gueltig` · `offen` |
 | `werkzeug`, `werkzeug_version` | was gelaufen ist. Bei Z3: `werkzeug: z3` und die genaue Build-Zeichenkette |
 | `eingabe_hash` | 16 Hex, die ersten Zeichen von SHA-256 über die normalisierte Eingabe |
 | `reproduzierbar` | nur `true` darf `gueltig-relativ` oder `gueltig-relativ-zu-praemissen` tragen oder `geprueft` / `aufgenommen` werden |
 | `ziel` | eine Apparat-Referenz |
 | `z3` | nur bei den beiden Z3-Prüfarten. Lesart, Rechnung, Hinweis, Formeln, bei einem ungültigen Schluss das Gegenmodell |
+| `kohaerenz` | nur bei `pruefart: kohaerenz`. Art, Gegenstelle, die beiden Sätze, Hinweis, Übereinstimmung. `ergebnis` bleibt `offen`. |
 
 `z3` und `lean` sind keine Prüfart. Ein Befund wird nicht korrigiert: ein
 anderes Ergebnis ist eine neue ID.
@@ -300,6 +304,11 @@ pnpm metawerk apparat review <REF> --status geprueft --actor <Name> --dry-run
 pnpm metawerk apparat einwaende --ziel <ARG-…@vN> --dry-run
 pnpm metawerk apparat export --dry-run         # M5, prüft, schreibt nicht
 pnpm metawerk apparat export                   # nur aufgenommen, nach client/public
+pnpm metawerk apparat abdeckung                # M6, alle fünf Spannungen, nur lesen
+pnpm metawerk apparat kohaerenz --dry-run      # M6, Heuristik, nichts schreiben
+pnpm metawerk apparat kohaerenz --schreiben    # raw-Befunde, ergebnis offen
+pnpm metawerk apparat literatur-startliste     # M6, keyWorks gegen den Apparat
+pnpm metawerk apparat literatur-check          # dasselbe
 ```
 
 Fehler: Exit 1. Warnungen bleiben im Log und halten den Lauf nicht auf.
@@ -315,9 +324,13 @@ ersten Satz („Der Begriff der Resonanz, der das vorliegende Konzept
 trägt“) und den letzten („Rosa bleibt damit ein entscheidender
 Ausgangspunkt …“) in `part: teil5`. Die fünf handgesetzten Pilot-Chunks
 liegen dazwischen. `--chunks id,id` setzt die Liste selbst.
-`--abschnitt` kennt bisher `teil-v-1.3`. `--spannung` überschreibt die
-Spannung des Abschnitts; ohne das Flag bleibt
-`epistemologische-wendung-rosa`.
+`--abschnitt` kennt seit M6 je Spannung einen Default: `teil-v-1.3`
+(Pilot), `teil-vii-antwortfaehigkeit`, `teil-v-schattenlicht`,
+`teil-vi-resonanzimperativ`, `teil-vii-relationale-ontologie`.
+`--spannung` ohne `--abschnitt` wählt den Default dieser Spannung.
+Ohne beide Flags bleibt `teil-v-1.3`. `--spannung` überschreibt die
+Spannung des Abschnitts; ohne das Flag bleibt die Spannung des
+Abschnitts.
 
 ### Ablauf
 
@@ -693,15 +706,6 @@ Der Workflow `.github/workflows/metawerk.yml` hat den Dienst
 `apparat-einwaende`. Er öffnet einen Draft-PR. Er merged nicht und setzt
 keinen Status außer `raw`.
 
-### Spätere Phasen
-
-M4 und M5 sind gebaut. Offen bleibt M6. Hier, damit der Gang nicht
-stillschweigend in sie hineinwächst.
-
-| Phase | Was sie tut | Was sie nicht tut |
-|---|---|---|
-| M6 | Literaturpflege: bestätigte DOI oder ISBN und Stellen zu den keyWorks aus `philosophyMap.ts`. Die Prüfregeln dafür laufen schon. | Keine Kennung ohne Menschen, keine Stelle ohne `bestaetigt_von`. |
-
 ## M5: Veröffentlichung
 
 E1, E2 und E7. Die Prosa bleibt, wo sie ist. Öffentlich wird nur, was ein
@@ -793,3 +797,66 @@ Pilot (`ARG-vierfache-abgrenzung-rosa@v1` und seine Thesen) wird nicht
 angefasst. Die Zweitstimme bestätigt keine Lesart, keine Stelle und
 keinen Grundsatz. Z3 bleibt die Prüfung aus M3; M4 ruft es nicht auf
 und ändert seine Regeln nicht. Kein Merge.
+
+## Phase M6
+
+Kohärenz, Abdeckung aller fünf Spannungen, Literaturpflege-Startliste.
+Kein Auto-Publish. Der Pilot bleibt `raw`.
+
+### S6 — Abdeckung
+
+```bash
+pnpm metawerk apparat abdeckung [--spannung id] [--json]
+```
+
+Deterministisch, ohne Modell. Je Spannung aus `spannungen.json`: vorhandene
+Bestimmungen (jüngste Fassung, ohne verworfene), Thesen, Definitionen
+(über die Begriffe der Spannung), Argumente, Einwände, offene Punkte,
+Literaturverweise und die Lücken. Spannung 2 trägt den Pilot. Die anderen
+vier dürfen Lücken zeigen: das ist der Bericht, kein Fehler.
+
+Graph, Review, Export und Validierung lesen den ganzen Apparat, nicht nur
+Spannung 2. Die Extraktion nimmt `--spannung` und den zugehörigen
+Abschnitt.
+
+### S6 — Kohärenz
+
+```bash
+pnpm metawerk apparat kohaerenz [--dry-run] [--schreiben] [--spannung id] [--json]
+```
+
+Prüft Thesen gegen `werk-chunks.json` und den kuratierten Korpus
+(`approved` / `published`). `raw` ist keine Rückkopplung.
+
+Ohne Schlüssel und mit `--dry-run`: eine reproduzierbare Heuristik
+(eine Seite verneint ein Inhaltswort, das die andere bejaht). Mit Schlüsseln und
+ohne `--dry-run`: zwei Anbieter in der Richter-Rolle, Gemini und Claude,
+soweit vorhanden. Die Übereinstimmung steht im Protokoll. Ein Kandidat
+wird dadurch nicht entschieden.
+
+`--schreiben` legt `PRF-kohaerenz-…json` an: `status: raw`,
+`vorlaeufig: true`, `pruefart: kohaerenz`, `ergebnis: offen`,
+`model: keines`. Der Validator weist ein anderes Ergebnis zurück.
+`--dry-run` schreibt nichts. CI ruft `--dry-run`.
+
+### Literatur-Startliste (E8)
+
+```bash
+pnpm metawerk apparat literatur-startliste [--json]
+pnpm metawerk apparat literatur-check [--json]
+```
+
+Gleicht jedes keyWork aus `client/src/data/philosophyMap.ts` gegen
+`content/metawerk/apparat/quellen/` ab: fehlend, ungeprüft, geprüft.
+`QLL-rosa-resonanz-2016` bleibt ungeprüft: keine DOI, keine ISBN, keine
+Stelle. Der Lauf erfindet keine Kennung und keine Stelle. `geprueft_von`
+und `stelle.bestaetigt_von` setzt nur ein Mensch. Ungeprüfte Literatur
+besteht `validate` nicht, sobald jemand `geprueft` setzt.
+
+## Was M6 nicht tut
+
+Keine Freigabe. Kein DOI-Lookup, keine erfundene ISBN, keine erfundene
+Stelle. Kein Widerspruch, den die Maschine entscheidet. `raw` fließt
+nicht zurück. Keine Änderung an `formprinzipien.md`. Der Pilot
+(`ARG-vierfache-abgrenzung-rosa@v1` und seine Thesen) bleibt unberührt.
+Tests und CI rufen kein Sprachmodell. Kein Merge.

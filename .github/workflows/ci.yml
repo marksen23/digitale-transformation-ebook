@@ -81,6 +81,13 @@ jobs:
       # `apparat validate` prüft dasselbe am committeten Artefakt.
       - name: Apparat Veröffentlichung (Leak-Prüfung, dry-run)
         run: pnpm metawerk apparat export --dry-run
+      # M6: Abdeckung aller fünf Spannungen, Kohärenz-Heuristik und
+      # Literatur-Startliste. Ohne Schlüssel, ohne Schreiben, ohne Modell.
+      - name: Apparat Kohärenz und Abdeckung (M6, dry-run)
+        run: |
+          pnpm metawerk apparat abdeckung
+          pnpm metawerk apparat kohaerenz --dry-run
+          pnpm metawerk apparat literatur-startliste
       - name: Playwright (Smoke, axe, offline)
         run: |
           pnpm exec playwright install --with-deps chromium
