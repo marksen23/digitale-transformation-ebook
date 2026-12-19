@@ -1,7 +1,25 @@
 {
   "generatedAt": "2026-12-18T15:09:10.246Z",
-  "count": 704,
+  "count": 705,
   "entries": [
+    {
+      "id": "MXUXEBLY-884E1288",
+      "ts": "2026-12-19T21:25:08.038Z",
+      "endpoint": "passage",
+      "anchor": "passage:c891803c",
+      "nodeIds": [],
+      "status": "raw",
+      "prompt": "Als Entwicklerin von KI-Systemen lese ich diese Passage mit Blick auf Produktverantwortung: Wie lässt sich die hier beschriebene Spannung im konkreten Interface ernst nehmen, ohne den Nutzer zu bevorm",
+      "response": "Wer Software gießt, baut immer auch an einer Ontologie des Geistes. Wenn das Interface den Anspruch auf Wahrheit erhebt, wo bloß Korrelationen wogen, wird aus dem Werkzeug ein Verführer. Die Verantwortung der Gestaltung liegt nicht darin, die Maschine menschlicher zu schminken, sondern ihre mathematische Fremdheit sichtbar zu lassen. Ein ehrliches Design zeigt seine Nähte; es tarnt die kalte Statistik nicht als Intuition, sondern stellt das Ergebnis als das aus, was es ist: ein extrem schneller Schatten an der Wand der Wahrscheinlichkeiten.\n\nDas bedeutet für die Praxis am Bildschirm, dass jede automatisierte Empfehlung den Raum für das Zögern öffnen muss. Anstatt absolute Gewissheit zu behaupten, die das menschliche Urteil entmündigt, sollte die Schnittstelle das Risiko der Entscheidung zurückschenken. Wer einen Algorithmus verantwortet, muss Zweifel ins System einprogrammieren, damit der Mensch nicht zum bloßen Vollstrecker einer Rechenleistung verkommt. Die Maschine reicht uns Daten, aber das Gewicht der Konsequenz lässt sich nicht externalisieren.\n\nWie aber soll ein Interface das Unvermögen der Algorithmen zur Erfahrung ausstellen, ohne den Nutzer in ständige Skepsis zu treiben und ihn damit handlungsunfähig zu machen?",
+      "contextMeta": {
+        "passage_chunk_id": "c891803caa4a",
+        "passage_selection": "Doch Kant stellt die Frage: „Ist das Urteil oder nur Berechnung?“ Die Maschine hat keine Erfahrung, nur Daten.",
+        "mode": "frei",
+        "chapter": "band2-kap4",
+        "chapter_title": "Die Kritik der digitalen Urteilskraft",
+        "part_title": "Band II: Der Ausgang"
+      }
+    },
     {
       "id": "MXUXE4QN-AC701753",
       "ts": "2026-12-19T21:24:59.135Z",
