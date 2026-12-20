@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T02:58:53.423Z",
+  "generatedAt": "2026-12-20T01:45:17.544Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1190,6 +1190,17 @@
       "masterAnchor": null,
       "distinctness": 0.217,
       "createdAt": "2026-12-14T02:58:53.200Z",
+      "actor": "admin"
+    },
+    {
+      "id": "ERK-EU2JE",
+      "kernsatz": "Indem die Schwere in schwingende Durchlässigkeit verwandelt wird, erweist sich die eigene Begrenztheit nicht als Mangel, sondern als lesbare Kontur des Unendlichen im ungesicherten Zwischenraum.",
+      "questionSourceId": "MXEUTPHL-0907D043",
+      "answerId": "MXEUV7UZ-55667DAB",
+      "conceptAnchor": "lm-verwandlung",
+      "masterAnchor": null,
+      "distinctness": 0.222,
+      "createdAt": "2026-12-20T01:45:17.299Z",
       "actor": "admin"
     }
   ]
