@@ -587,7 +587,11 @@
       "werkVoiceScore": 0.8845054723664287,
       "corpusVoiceScore": 0.8078968018359778,
       "conceptVoiceScore": 0.7655678920500123,
-      "conceptAnchor": "gegenwart"
+      "conceptAnchor": "gegenwart",
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort paraphrasiert das Begriffsnetz des Werks routiniert und sprachlich passend, verharrt jedoch im rein referierenden KI-Duktus ohne eigene gedankliche Tragweite.",
+      "ai_score_at": "2026-12-20T01:47:32.525Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MXUXBCW5-9399E8A2",
