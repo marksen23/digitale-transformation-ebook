@@ -829,7 +829,11 @@
       "werkVoiceScore": 0.8087566475844715,
       "corpusVoiceScore": 0.7583857744168115,
       "conceptVoiceScore": 0.7005175902494295,
-      "conceptAnchor": "sprache"
+      "conceptAnchor": "sprache",
+      "ai_score": 3,
+      "ai_score_reason": "Trotz eines starken Schlussgedankens bleibt der Mittelteil eine bloß lyrisierende Behauptung des Bekannten, was den Text an den Standard-KI-Duktus fesselt.",
+      "ai_score_at": "2026-12-20T01:47:59.434Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MASTER-B0197B46",
