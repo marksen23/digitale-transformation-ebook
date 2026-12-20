@@ -1,12 +1,13 @@
 /**
  * Admin-Teil „synthesis". Dieselben Routen, nur aus der einen Datei gelöst.
  */
-import { createHash } from "crypto";
 import { type Router } from "express";
 import { recordAdminAction } from "../../lib/adminActionLog.js";
 import { resolveSynthesisConfig } from "../../lib/adminConfig.js";
+import { loadWithdrawnMasterIds } from "../../lib/erkenntnisse.js";
 import { MASTER_SYNTHESIS_SYSTEM, buildSynthesisUserPrompt } from "../../lib/insightPrompts.js";
 import { rateLimiter } from "../../middleware/rateLimit.js";
+import { buildAdminMasterMarkdown, parsePreviousMaster } from "../../../scripts/lib/masterRemaster.js";
 import {
   checkAdminToken,
   writeOrDeleteFile,
@@ -56,43 +57,29 @@ router.post("/api/admin/synthesize-master", rateLimiter('admin-synthesize-master
   // hext nur die ersten 4 BYTES der ROH-Zeichenkette, nicht einen Hash — bei jedem
   // Anchor mit demselben 4-Zeichen-Präfix (z.B. alle "dialog:…") entstand exakt
   // dieselbe ID, egal was `now` war. sha256 verteilt über die volle Eingabe.
-  const masterId = `MASTER-${createHash("sha256").update(anchor + now).digest("hex").slice(0, 8).toUpperCase()}`;
+  // Re-Master behält die bestehende ID (Permalinks, Withdrawn-Liste) und
+  // übernimmt auto_published nur, wenn der Vorgänger es trug und nicht
+  // zurückgezogen ist. Schema: nur auto_published → Index autoPublished.
   const variantIds = variants.map(v => v.id);
-  const auditEvent = `  - event: ${existingMaster ? "re-synthesized" : "synthesized"}\n    ts: ${now}\n    actor: admin\n    source_ids: [${variantIds.join(", ")}]`;
-  // content_hash — Pflichtfeld des Konsistenz-Wächters (validate-resonanzen):
-  // sha256(prompt + "\n---\n" + response), 16 hex. prompt/response = genau die
-  // "## Frage"/"## Antwort"-Abschnitte unten. Fehlte bis 2026-07-03 → CI rot.
-  const masterPrompt = `Synthese von ${variants.length} Varianten zu: ${anchor}`;
-  const masterHash = createHash("sha256")
-    .update(masterPrompt).update("\n---\n").update(synthesisText)
-    .digest("hex").slice(0, 16);
-  const masterMd = [
-    `---`,
-    `id: ${masterId}`,
-    `ts: ${now}`,
-    `created_at: ${now}`,
-    `endpoint: ${endpoint}`,
-    `anchor: ${anchor}`,
-    `is_master: true`,
-    `master_of: [${variantIds.join(", ")}]`,
-    `variant_count: ${variants.length}`,
-    `nodeIds: [${(anchor.split(":")[1] ?? "").split("+").join(", ")}]`,
-    `status: published`,
-    `content_hash: ${masterHash}`,
-    `llm: ${synthModel}`,
-    `audit_trail:`,
-    auditEvent,
-    `---`,
-    ``,
-    `## Frage`,
-    ``,
-    `Synthese von ${variants.length} Varianten zu: ${anchor}`,
-    ``,
-    `## Antwort`,
-    ``,
+  const previous = existingMaster ? parsePreviousMaster(existingMaster.content) : null;
+  if (existingMaster && !previous) {
+    return res.status(500).json({ error: "Bestehender Master ohne lesbare ID — Re-Master abgebrochen" });
+  }
+  const withdrawn = existingMaster
+    ? await loadWithdrawnMasterIds()
+    : { known: true, masterIds: [] as string[] };
+  const built = buildAdminMasterMarkdown({
+    endpoint,
+    anchor,
+    now,
+    variantIds,
     synthesisText,
-    ``,
-  ].join("\n");
+    model: synthModel,
+    previous,
+    withdrawn,
+  });
+  const masterId = built.masterId;
+  const masterMd = built.markdown;
 
   // 5. Schreiben (create wenn neu, update wenn existing)
   const masterPath = `content/resonanzen/master/${endpoint}/${slugifyAnchor(anchor)}.md`;
