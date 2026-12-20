@@ -623,7 +623,11 @@
       "werkVoiceScore": 0.7888169679713308,
       "corpusVoiceScore": 0.7312003005802611,
       "conceptVoiceScore": 0.70055684503303,
-      "conceptAnchor": "raumfaltung"
+      "conceptAnchor": "raumfaltung",
+      "ai_score": 3,
+      "ai_score_reason": "Sprachlich treffsicher formuliert, verbleibt die Passage jedoch im bloßen Nachvollzug des Leserbeitrags und verfehlt einen echten philosophischen Fortgang.",
+      "ai_score_at": "2026-12-20T01:47:36.738Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MXUXAX8E-A9BBA41B",
