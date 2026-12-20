@@ -550,7 +550,11 @@
       "werkVoiceScore": 0.7765883290027819,
       "corpusVoiceScore": 0.7691027621719416,
       "conceptVoiceScore": 0.7237716183797678,
-      "conceptAnchor": "schweigen"
+      "conceptAnchor": "schweigen",
+      "ai_score": 3,
+      "ai_score_reason": "Sprachlich zwar nah am Tonfall des Werks, verharrt die Antwort im Paraphrasieren bekannter Topoi ohne einen eigenständig entwickelten neuen Denkschritt.",
+      "ai_score_at": "2026-12-20T01:47:28.275Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MXUXBPMU-D21138D4",
