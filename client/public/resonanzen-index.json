@@ -5950,7 +5950,7 @@
         "schatten",
         "licht"
       ],
-      "status": "raw",
+      "status": "rejected",
       "prompt": "Woran wird eine Gestalt erkennbar?",
       "response": "Für Schatten: An dem Schatten welcher der Gestalt vorraus geht.",
       "contextMeta": {
