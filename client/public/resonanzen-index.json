@@ -514,7 +514,11 @@
       "werkVoiceScore": 0.8695011342483667,
       "corpusVoiceScore": 0.8233205897854742,
       "conceptVoiceScore": 0.7458517577541587,
-      "conceptAnchor": "andere"
+      "conceptAnchor": "andere",
+      "ai_score": 3,
+      "ai_score_reason": "Trotz gelungener Tonalität paraphrasiert der Text lediglich die vorgegebene Begriffsabfolge und scheitert durch typische KI-Metareflexionen am Kriterium einer eigenständigen denkerischen Fortführung.",
+      "ai_score_at": "2026-12-20T01:47:23.979Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MXUXC5D8-056F0F69",
