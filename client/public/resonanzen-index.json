@@ -793,7 +793,11 @@
       "werkVoiceScore": 0.8737527533333785,
       "corpusVoiceScore": 0.8456635729644508,
       "conceptVoiceScore": 0.7725393059007489,
-      "conceptAnchor": "transaufklaerung"
+      "conceptAnchor": "transaufklaerung",
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort paraphrasiert brav bekannte Motive des Werks, bleibt aber in der bloßen Behauptung gefangen, ohne einen neuen Gedanken zu entfalten.",
+      "ai_score_at": "2026-12-20T01:47:55.520Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MXUX91NB-EEEFE669",
