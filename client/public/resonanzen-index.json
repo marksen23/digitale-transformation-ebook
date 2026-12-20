@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T02:06:16.346Z",
+  "generatedAt": "2026-12-20T09:51:52.444Z",
   "count": 714,
   "entries": [
     {
@@ -395,10 +395,10 @@
       "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MXJ7W616-1C24C077",
-        "MX06NBGO-2CCB3021",
         "MX96AFVV-2EC176FB",
         "MWCB5P7V-7DCEAAEA",
-        "MOHV99XP-6917F19F"
+        "MOHV99XP-6917F19F",
+        "MWJ1F278-2DA1CA58"
       ],
       "werkVoiceScore": 0.8208428924663461,
       "corpusVoiceScore": 0.7934995892204427,
@@ -416,12 +416,16 @@
       "response": "Wer Software gießt, baut immer auch an einer Ontologie des Geistes. Wenn das Interface den Anspruch auf Wahrheit erhebt, wo bloß Korrelationen wogen, wird aus dem Werkzeug ein Verführer. Die Verantwortung der Gestaltung liegt nicht darin, die Maschine menschlicher zu schminken, sondern ihre mathematische Fremdheit sichtbar zu lassen. Ein ehrliches Design zeigt seine Nähte; es tarnt die kalte Statistik nicht als Intuition, sondern stellt das Ergebnis als das aus, was es ist: ein extrem schneller Schatten an der Wand der Wahrscheinlichkeiten.\n\nDas bedeutet für die Praxis am Bildschirm, dass jede automatisierte Empfehlung den Raum für das Zögern öffnen muss. Anstatt absolute Gewissheit zu behaupten, die das menschliche Urteil entmündigt, sollte die Schnittstelle das Risiko der Entscheidung zurückschenken. Wer einen Algorithmus verantwortet, muss Zweifel ins System einprogrammieren, damit der Mensch nicht zum bloßen Vollstrecker einer Rechenleistung verkommt. Die Maschine reicht uns Daten, aber das Gewicht der Konsequenz lässt sich nicht externalisieren.\n\nWie aber soll ein Interface das Unvermögen der Algorithmen zur Erfahrung ausstellen, ohne den Nutzer in ständige Skepsis zu treiben und ihn damit handlungsunfähig zu machen?",
       "contextMeta": {
         "passage_chunk_id": "c891803caa4a",
-        "passage_selection": "Doch Kant stellt die Frage: „Ist das Urteil oder nur Berechnung?“ Die Maschine hat keine Erfahrung, nur Daten.",
+        "passage_selection": "\"Doch Kant stellt die Frage: „Ist das Urteil oder nur",
         "mode": "frei",
         "chapter": "band2-kap4",
         "chapter_title": "Die Kritik der digitalen Urteilskraft",
         "part_title": "Band II: Der Ausgang"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort klingt stilistisch gefällig, reproduziert jedoch nur bekannte",
+      "ai_score_at": "2026-12-20T09:48:20.691Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MX96A230-A03BEA8A",
         "MXUX91NB-EEEFE669",
@@ -432,11 +436,7 @@
       "werkVoiceScore": 0.8079693347128188,
       "corpusVoiceScore": 0.761079015853835,
       "conceptVoiceScore": 0.6501593629388881,
-      "conceptAnchor": "dazwischenintelligenz",
-      "ai_score": 3,
-      "ai_score_reason": "Die Antwort klingt stilistisch gefällig, reproduziert jedoch nur bekannte Motive der Technikethik ohne einen eigenständig hergeleiteten, neuen philosophischen Denkschritt.",
-      "ai_score_at": "2026-12-20T09:48:20.691Z",
-      "ai_score_model": "gemini-2.5-pro"
+      "conceptAnchor": "dazwischenintelligenz"
     },
     {
       "id": "MXUXE4QN-AC701753",
@@ -480,8 +480,13 @@
       "contextMeta": {
         "historyLength": "0",
         "streamed": "true",
-        "werk_passages": "[{\"id\":\"3ecd5bb1799d\",\"chapter\":\"teil7\",\"score\":0.815},{\"id\":\"MPJEBNX3-042F2A69\",\"score\":0.815},{\"id\":\"MSWULSTQ-38C6FFF3\",\"score\":0.772},{\"id\":\"MOHLZBVK-2FBBAD2F\",\"score\":0.766}]"
+        "werk_passages": "",
+        "{ \"id\"": "\"MOHLZBVK-2FBBAD2F\", \"score\": 0.766 }"
       },
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort paraphrasiert das Begriffsnetz stilsicher und thematisch passend,",
+      "ai_score_at": "2026-12-20T09:48:24.984Z",
+      "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MXPWDE21-F2D89D3D",
         "MX969BEK-89DD5284",
@@ -492,11 +497,7 @@
       "werkVoiceScore": 0.8515817456256184,
       "corpusVoiceScore": 0.8004423179692194,
       "conceptVoiceScore": 0.7329402839256017,
-      "conceptAnchor": "resonanzvernunft",
-      "ai_score": 3,
-      "ai_score_reason": "Die Antwort paraphrasiert das Begriffsnetz stilsicher und thematisch passend, bleibt jedoch im bloßen Behauptungsmodus ohne eigenständigen, hergeleiteten Erkenntnisschritt.",
-      "ai_score_at": "2026-12-20T09:48:24.984Z",
-      "ai_score_model": "gemini-2.5-pro"
+      "conceptAnchor": "resonanzvernunft"
     },
     {
       "id": "MXUXDCKR-4132BAE9",
@@ -519,10 +520,10 @@
       "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MASTER-5C6E90AE",
-        "MX06HO3S-DBB6931B",
         "MTDD82FW-BAE0F4B4",
         "MQASO35V-115DA081",
-        "MOQ5A1GS-413BDE6F"
+        "MOQ5A1GS-413BDE6F",
+        "MX06FL0A-7ED152CF"
       ],
       "werkVoiceScore": 0.871266996391589,
       "corpusVoiceScore": 0.8154969544995991,
@@ -1271,7 +1272,7 @@
         "MWZEL4VS-3292BF1C",
         "MX06KICB-81074BE1",
         "MXJ7U3OD-BA54D117",
-        "MWP84DL5-F07ACB7E"
+        "MWHLXY8O-BE8E6409"
       ],
       "werkVoiceScore": 0.8322170651904757,
       "corpusVoiceScore": 0.7674365743706486,
@@ -1630,7 +1631,7 @@
         "MXEU0D54-9A61222C",
         "MXEU3EHI-4CB3D378",
         "MXPWBX4Q-EE1B60B5",
-        "MWP942PY-5EF7032A"
+        "MX965WD4-9EE33DB6"
       ],
       "werkVoiceScore": 0.7556441888782517,
       "corpusVoiceScore": 0.7042175788469786,
@@ -1655,10 +1656,10 @@
       "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MXUXER1J-C55F0BA4",
-        "MWZEMKVK-BC44C005",
         "MWCB9C3X-1CC3BC23",
         "MWCB5P7V-7DCEAAEA",
-        "MOOUGMII-D6D90141"
+        "MOOUGMII-D6D90141",
+        "MWCASQWB-784A4D0A"
       ],
       "werkVoiceScore": 0.7903294451278967,
       "corpusVoiceScore": 0.7475481378225455,
@@ -1689,9 +1690,9 @@
       "related": [
         "MWJ1FKY5-9E97D903",
         "MWZEI2GM-59D470EB",
-        "MWZHKZ9X-CB2DBFCD",
         "MX06I5D0-9E6FDB2F",
-        "MASTER-63686170"
+        "MASTER-63686170",
+        "MX7BSPJZ-3DB7DBBE"
       ],
       "werkVoiceScore": 0.7943448324978745,
       "corpusVoiceScore": 0.7766362775043479,
@@ -2120,7 +2121,7 @@
         "MXJ7RIB9-1F96470F",
         "MX96A230-A03BEA8A",
         "MXUX91NB-EEEFE669",
-        "MWP89KE3-1A78C2BB"
+        "MWCASDSY-E712A809"
       ],
       "werkVoiceScore": 0.7957362161593196,
       "corpusVoiceScore": 0.7550239610096596,
@@ -2367,7 +2368,7 @@
         "MXUXER1J-C55F0BA4",
         "MWCB5P7V-7DCEAAEA",
         "MWJ1F278-2DA1CA58",
-        "MX06NBGO-2CCB3021"
+        "MOHV99XP-6917F19F"
       ],
       "werkVoiceScore": 0.783735606736982,
       "corpusVoiceScore": 0.7929173052219811,
@@ -2400,7 +2401,7 @@
         "MXUXEBLY-884E1288",
         "MX7BU2GD-6F44F153",
         "MX96A230-A03BEA8A",
-        "MWP7PN8N-3498F800"
+        "MASTER-BFB87823"
       ],
       "werkVoiceScore": 0.7933746330145075,
       "corpusVoiceScore": 0.7699178607849425,
@@ -3958,9 +3959,9 @@
       "related": [
         "MXUXER1J-C55F0BA4",
         "MWCB9C3X-1CC3BC23",
-        "MX06NBGO-2CCB3021",
         "MOHV99XP-6917F19F",
-        "MWCASQWB-784A4D0A"
+        "MWCASQWB-784A4D0A",
+        "MXJ7W616-1C24C077"
       ],
       "werkVoiceScore": 0.8096821303533818,
       "corpusVoiceScore": 0.7646071803567387,
@@ -4839,10 +4840,10 @@
       ],
       "related": [
         "MX96AFVV-2EC176FB",
-        "MWP7PN8N-3498F800",
         "MXUXER1J-C55F0BA4",
         "MPUTVW03-F8D17C8E",
-        "MTDCKR2Q-05DCEB69"
+        "MTDCKR2Q-05DCEB69",
+        "MWCBE151-93CD5405"
       ],
       "werkVoiceScore": 0.7977596079039467,
       "corpusVoiceScore": 0.7716563517112628,
@@ -4869,11 +4870,11 @@
         "MX7C37HR-A50FB526"
       ],
       "related": [
-        "MWZEMKVK-BC44C005",
-        "MX06NBGO-2CCB3021",
-        "MWP7PN8N-3498F800",
         "MX96AFVV-2EC176FB",
-        "MXUXER1J-C55F0BA4"
+        "MXUXER1J-C55F0BA4",
+        "MOOUGMII-D6D90141",
+        "MOHV99XP-6917F19F",
+        "MPUTVW03-F8D17C8E"
       ],
       "werkVoiceScore": 0.7933258668914006,
       "corpusVoiceScore": 0.7547479252476327,
@@ -5358,8 +5359,8 @@
         "MX9653FQ-19DDB788",
         "MX06O7JR-1A03485A",
         "MWHLYYWS-7B7C3E63",
-        "MWPA16NV-4FFCF6BE",
-        "MASTER-53BE22D7"
+        "MASTER-53BE22D7",
+        "MXUXEBLY-884E1288"
       ],
       "werkVoiceScore": 0.8117055582264283,
       "corpusVoiceScore": 0.7718432241529359,
@@ -5625,11 +5626,11 @@
       "ai_score_at": "2026-12-05T22:41:58.591Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
-        "MWP89KEF-808B79A0",
         "MWCBBQKL-81492C6E",
         "MWCB7L4B-A3A5FE6F",
         "MPUFM0YN-83C71BAB",
-        "MWCB03XA-1A38BACE"
+        "MWCB03XA-1A38BACE",
+        "MASTER-83EFBD4F"
       ],
       "werkVoiceScore": 0.7215834778754876,
       "corpusVoiceScore": 0.6790866082337419,
@@ -5702,7 +5703,6 @@
       "ai_score_model": "gemini-2.5-pro",
       "nearDuplicates": [
         "MWG6FM27-B89E8BDB",
-        "MX2ZLQ4E-115D33F5",
         "MWCB10O8-C4E51F37"
       ],
       "related": [
@@ -5961,7 +5961,7 @@
         "createdAt": "2026-11-29T23:32:16.870Z"
       },
       "ai_score": 2,
-      "ai_score_reason": "Ein bloßes Fragment ohne philosophische Tragkraft oder Werkbezug, das die",
+      "ai_score_reason": "Ein bloßes Fragment ohne philosophische Tragkraft oder",
       "ai_score_at": "2026-12-05T22:42:32.881Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
@@ -6404,11 +6404,11 @@
       "ai_score_at": "2026-12-05T22:42:45.648Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
-        "MWZEMKVK-BC44C005",
         "MWCASQWB-784A4D0A",
         "MXUXER1J-C55F0BA4",
         "MX96AFVV-2EC176FB",
-        "MWCB9C3X-1CC3BC23"
+        "MWCB9C3X-1CC3BC23",
+        "MWCB5P7V-7DCEAAEA"
       ],
       "werkVoiceScore": 0.8420663808280183,
       "corpusVoiceScore": 0.7940856850277788,
@@ -6512,7 +6512,6 @@
       "nearDuplicates": [
         "MP8UIMZW-BADE77E5",
         "MXPWBJO7-535E6D47",
-        "MWP84DL5-F07ACB7E",
         "MWP7MRUK-CCFA8296",
         "MP495QL6-F5FD1AE1",
         "MOOMPCI0-262176C2",
@@ -7052,15 +7051,15 @@
         "nodeB_label": "Zeitlichkeit"
       },
       "ai_score": 1,
-      "ai_score_reason": "Trotz eines tragfähigen Beginns disqualifizieren die schematischen",
+      "ai_score_reason": "Trotz eines tragfähigen Beginns disqualifizieren die",
       "ai_score_at": "2026-12-05T22:27:23.489Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWPA16NY-3D5DD901",
         "MASTER-6469616C",
-        "MWZHKZA6-A56A24E4",
         "MASTER-BC195439",
-        "MASTER-762676D0"
+        "MASTER-762676D0",
+        "MASTER-0ACC14CB"
       ],
       "werkVoiceScore": 0.8114640713517081,
       "corpusVoiceScore": 0.7689423587792207,
@@ -7085,15 +7084,15 @@
         "nodeB_label": "Möglichkeit"
       },
       "ai_score": 2,
-      "ai_score_reason": "Die scharfsinnige Unterscheidung des Prosa-Teils wird durch das anschließende",
+      "ai_score_reason": "Die scharfsinnige Unterscheidung des Prosa-Teils wird durch das",
       "ai_score_at": "2026-12-05T22:27:26.848Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
-        "MWP942QA-90A0C107",
-        "MWPA16O7-287F34C5",
         "MWP7PHM9-EC2123C1",
-        "MWP942PY-5EF7032A",
-        "MWP7PHM0-4AECED9E"
+        "MWP7PHM0-4AECED9E",
+        "MASTER-649038AE",
+        "MWP82NI3-4EAF5580",
+        "MWP942Q4-D22CF61C"
       ],
       "werkVoiceScore": 0.7669831411510248,
       "corpusVoiceScore": 0.7133076510720476,
@@ -7118,15 +7117,15 @@
         "nodeB_label": "Unverfügbarkeit"
       },
       "ai_score": 1,
-      "ai_score_reason": "Die Einbettung von Bulletpoints, durchnummerierten Kriterienkatalogen und",
+      "ai_score_reason": "Die Einbettung von Bulletpoints, durchnummerierten",
       "ai_score_at": "2026-12-05T22:27:30.695Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWP7PHM6-789F4B23",
-        "MWZHKZA3-841FB5DE",
-        "MWZHKZA0-612499CC",
-        "MWP942QD-1A3FDA7E",
-        "MW566TOA-BC003CB2"
+        "MW566TOA-BC003CB2",
+        "MWPA16NY-3D5DD901",
+        "MASTER-0A1659B7",
+        "MASTER-7D916C57"
       ],
       "werkVoiceScore": 0.7744696376806757,
       "corpusVoiceScore": 0.7087386031364572,
@@ -7151,7 +7150,7 @@
         "nodeB_label": "Schweigen"
       },
       "ai_score": 1,
-      "ai_score_reason": "Wegen massiver Listenstrukturen, taxonomischer Gliederungen und technischer",
+      "ai_score_reason": "Wegen massiver Listenstrukturen, taxonomischer Gliederungen und",
       "ai_score_at": "2026-12-05T22:27:34.187Z",
       "ai_score_model": "gemini-2.5-pro",
       "nearDuplicates": [
@@ -7159,10 +7158,10 @@
       ],
       "related": [
         "MW566TNX-A16A2897",
-        "MWZHKZA6-A56A24E4",
         "MW566TO3-969C6466",
-        "MWZHKZ9X-CB2DBFCD",
-        "MWP7PHMF-9C500DEA"
+        "MWP7PHMF-9C500DEA",
+        "MUY7RXCI-E899056E",
+        "MWCBAA3Y-37D6F0FA"
       ],
       "werkVoiceScore": 0.7819929130970461,
       "corpusVoiceScore": 0.7249256567038462,
@@ -7187,15 +7186,15 @@
         "nodeB_label": "Stimme"
       },
       "ai_score": 1,
-      "ai_score_reason": "Durch Aufzählungslisten, vorläufige Folgerungen und Querverweis-Blöcke",
+      "ai_score_reason": "Durch Aufzählungslisten, vorläufige Folgerungen und",
       "ai_score_at": "2026-12-05T22:27:37.268Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MW566TO3-969C6466",
         "MUY7RXCI-D36BB4D6",
-        "MWZHKZA9-580AD874",
-        "MWP942QG-F15146A5",
-        "MWP7PHMC-41844226"
+        "MWP7PHMC-41844226",
+        "MASTER-6469616C",
+        "MWP7PHLX-B52303F9"
       ],
       "werkVoiceScore": 0.8017706153460713,
       "corpusVoiceScore": 0.7600387452739671,
@@ -7220,7 +7219,7 @@
         "nodeB_label": "Transformatives Drittes"
       },
       "ai_score": 1,
-      "ai_score_reason": "Trotz gelungener erster Absätze zerstört der massive Ausbruch in Bullets,",
+      "ai_score_reason": "Trotz gelungener erster Absätze zerstört der massive Ausbruch",
       "ai_score_at": "2026-12-05T22:27:40.304Z",
       "ai_score_model": "gemini-2.5-pro",
       "nearDuplicates": [
@@ -7256,15 +7255,15 @@
         "nodeB_label": "Schweigen"
       },
       "ai_score": 1,
-      "ai_score_reason": "Durch Aufzählungszeichen, nummerierte Proben und Kriterienraster verlässt der",
+      "ai_score_reason": "Durch Aufzählungszeichen, nummerierte Proben und",
       "ai_score_at": "2026-12-05T22:27:43.820Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MW566TOD-84C09B94",
         "MASTER-6469616C",
-        "MWZHKZ9X-CB2DBFCD",
-        "MWP89KE3-1A78C2BB",
-        "MASTER-99747E65"
+        "MASTER-99747E65",
+        "MASTER-7D916C57",
+        "MXOH81PV-D9BBD73D"
       ],
       "werkVoiceScore": 0.8053043252073896,
       "corpusVoiceScore": 0.7530533635733759,
@@ -7289,7 +7288,7 @@
         "nodeB_label": "Unverfügbarkeit"
       },
       "ai_score": 1,
-      "ai_score_reason": "Durch Aufzählungszeichen, nummerierte Ratgeber-Übungen und formale",
+      "ai_score_reason": "Durch Aufzählungszeichen, nummerierte Ratgeber-Übungen und",
       "ai_score_at": "2026-12-05T22:27:47.378Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
@@ -7297,7 +7296,7 @@
         "MUY7RXCI-E899056E",
         "MASTER-3FFBA6E3",
         "MWZEI2GM-59D470EB",
-        "MWP942QG-F15146A5"
+        "MW566TNX-A16A2897"
       ],
       "werkVoiceScore": 0.8233425073060251,
       "corpusVoiceScore": 0.7916762393236896,
@@ -7383,10 +7382,10 @@
       ],
       "related": [
         "MASTER-2ED05C0A",
-        "MWZHKZ9X-CB2DBFCD",
         "MOOK20R3-62E609BA",
         "MASTER-63686170",
-        "MASTER-905CC3C0"
+        "MASTER-905CC3C0",
+        "MASTER-BC195439"
       ],
       "werkVoiceScore": 0.8872138219023982,
       "corpusVoiceScore": 0.8281855632925972,
@@ -7493,9 +7492,9 @@
       "related": [
         "MASTER-5CBAAC08",
         "MASTER-83EFBD4F",
-        "MWZHKZ9X-CB2DBFCD",
         "MASTER-BFB87823",
-        "MASTER-7D916C57"
+        "MASTER-7D916C57",
+        "MASTER-99747E65"
       ],
       "werkVoiceScore": 0.8583200895998854,
       "corpusVoiceScore": 0.826939277169833,
@@ -7550,15 +7549,15 @@
         "turnCount": "1"
       },
       "ai_score": 1,
-      "ai_score_reason": "Statt dichter, ungeteilter Werkprosa liefert die Antwort ein technisches",
+      "ai_score_reason": "Statt dichter, ungeteilter Werkprosa liefert die Antwort ein",
       "ai_score_at": "2026-12-05T22:27:51.508Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
-        "MX06NBGO-2CCB3021",
         "MWCASQWB-784A4D0A",
         "MXUXER1J-C55F0BA4",
         "MWCB9SJH-EC316077",
-        "MOHV99XP-6917F19F"
+        "MOHV99XP-6917F19F",
+        "MWCB9C3X-1CC3BC23"
       ],
       "werkVoiceScore": 0.8403051301309793,
       "corpusVoiceScore": 0.7919711849319307,
@@ -7949,8 +7948,8 @@
         "MWXURIG0-8075679A",
         "MXJ7QLOB-3A2EA672",
         "MWJ1DBD5-7CEE18D5",
-        "MWZHKZ9X-CB2DBFCD",
-        "MQ66ZWYC-52DE2DF2"
+        "MQ66ZWYC-52DE2DF2",
+        "MX06I5D0-9E6FDB2F"
       ],
       "werkVoiceScore": 0.820872896000005,
       "corpusVoiceScore": 0.8020803006509876,
@@ -8681,9 +8680,9 @@
       "related": [
         "MWS6OW2K-1F6927AD",
         "MWS6LXHZ-C8ACC98A",
-        "MX06HO3S-DBB6931B",
         "MWS6KAHY-AFBBE834",
-        "MWG6HW56-B5802350"
+        "MWG6HW56-B5802350",
+        "MWS6Q97I-46A6ABEA"
       ],
       "werkVoiceScore": 0.8162647119655035,
       "corpusVoiceScore": 0.7484917168302699,
@@ -8945,15 +8944,15 @@
         "nodeB_label": "Scheitern"
       },
       "ai_score": 1,
-      "ai_score_reason": "Durch Listen, Gliederungspunkte und technokratische Schrittfolgen verfehlt der",
+      "ai_score_reason": "Durch Listen, Gliederungspunkte und technokratische",
       "ai_score_at": "2026-12-05T22:48:21.208Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWP7PHMC-41844226",
-        "MWZHKZAF-021072A1",
-        "MWP942QA-90A0C107",
         "MWP7PHM0-4AECED9E",
-        "MASTER-DDFB4EC7"
+        "MASTER-DDFB4EC7",
+        "MW566TO7-1538114F",
+        "MASTER-1299A89D"
       ],
       "werkVoiceScore": 0.7506230153623007,
       "corpusVoiceScore": 0.6981499082433583,
@@ -8978,15 +8977,15 @@
         "nodeB_label": "Freiheit"
       },
       "ai_score": 1,
-      "ai_score_reason": "Durch die strukturelle Zersplitterung in Listen und Schemata verfehlt der Text",
+      "ai_score_reason": "Durch die strukturelle Zersplitterung in Listen und Schemata",
       "ai_score_at": "2026-12-05T22:48:25.348Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWP89KE9-5CA26BFA",
         "MWP942Q1-AC6D25E4",
-        "MWP942PY-5EF7032A",
-        "MWP89KE3-1A78C2BB",
-        "MWP7PHMC-41844226"
+        "MWP7PHMC-41844226",
+        "MWP7PHM9-EC2123C1",
+        "MWCB6LYL-2D0E2114"
       ],
       "werkVoiceScore": 0.755126074289648,
       "corpusVoiceScore": 0.7430064245277601,
@@ -9011,15 +9010,15 @@
         "nodeB_label": "Raumfaltung"
       },
       "ai_score": 1,
-      "ai_score_reason": "Durch die ausgedehnten Gliederungspunkte, Listen und Metadaten-Blöcke verfehlt",
+      "ai_score_reason": "Durch die ausgedehnten Gliederungspunkte, Listen und",
       "ai_score_at": "2026-12-05T22:30:02.842Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MOOVXCI4-822961D2",
-        "MWP89KE3-1A78C2BB",
         "MWP7LTBE-E4F406FE",
         "MASTER-2FB49AE9",
-        "MWG6I8ZX-F0E5CD18"
+        "MWG6I8ZX-F0E5CD18",
+        "MWG6JE3B-DEC4B0CF"
       ],
       "werkVoiceScore": 0.813751221773621,
       "corpusVoiceScore": 0.7957990860548109,
@@ -9048,11 +9047,11 @@
       "ai_score_at": "2026-12-05T22:48:30.052Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
-        "MWZHKZAI-3B30A91E",
         "MWCATL9D-AD252234",
         "MWCAMN88-ECA991A6",
         "MASTER-BC195439",
-        "MOHVDNEU-D3F7EEB5"
+        "MOHVDNEU-D3F7EEB5",
+        "MWHLYF7H-9E1F67B3"
       ],
       "werkVoiceScore": 0.8231563550872362,
       "corpusVoiceScore": 0.8118376340539116,
@@ -9077,7 +9076,7 @@
         "nodeB_label": "Spannung"
       },
       "ai_score": 1,
-      "ai_score_reason": "Durch Listen, Bulletpoints und ein pragmatisches Produktdesign-Vokabular",
+      "ai_score_reason": "Durch Listen, Bulletpoints und ein pragmatisches",
       "ai_score_at": "2026-12-05T22:48:34.125Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
@@ -9085,7 +9084,7 @@
         "MASTER-66481FCB",
         "MX7BU2GD-6F44F153",
         "MW566TO0-ABBD4330",
-        "MWP89KEL-24505B6D"
+        "MWP7PHM9-EC2123C1"
       ],
       "werkVoiceScore": 0.7940133054170272,
       "corpusVoiceScore": 0.7606494051701342,
@@ -9110,15 +9109,15 @@
         "nodeB_label": "Welt"
       },
       "ai_score": 1,
-      "ai_score_reason": "Durch Aufzählungen, Schulbuch-Typologien und Listenformate verfehlt der Text",
+      "ai_score_reason": "Durch Aufzählungen, Schulbuch-Typologien und Listenformate",
       "ai_score_at": "2026-12-05T22:30:06.979Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWHLW24R-959992F9",
         "MASTER-BFB87823",
         "MW566TNX-A16A2897",
-        "MWP942PY-5EF7032A",
-        "MWZHKZ9X-CB2DBFCD"
+        "MASTER-63686170",
+        "MUY7RXCI-E899056E"
       ],
       "werkVoiceScore": 0.798956193785887,
       "corpusVoiceScore": 0.7955891532393549,
@@ -9143,7 +9142,7 @@
         "nodeB_label": "Ich–Du-Beziehung"
       },
       "ai_score": 1,
-      "ai_score_reason": "Wegen des Bruchs in Listen und strukturierende Bulletpoints verfehlt der Text",
+      "ai_score_reason": "Wegen des Bruchs in Listen und strukturierende Bulletpoints",
       "ai_score_at": "2026-12-05T22:30:10.584Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
@@ -9176,15 +9175,15 @@
         "nodeB_label": "Freiheit"
       },
       "ai_score": 1,
-      "ai_score_reason": "Die formale Verfehlung durch Listen und schematische Aufzählungen widerspricht",
+      "ai_score_reason": "Die formale Verfehlung durch Listen und schematische",
       "ai_score_at": "2026-12-05T22:30:14.161Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MASTER-03059588",
         "MWP7PHMF-9C500DEA",
         "MASTER-6469616C",
-        "MWP942QG-F15146A5",
-        "MW566TNX-A16A2897"
+        "MW566TNX-A16A2897",
+        "MX96A230-A03BEA8A"
       ],
       "werkVoiceScore": 0.7926333046611882,
       "corpusVoiceScore": 0.7775477915881756,
@@ -9209,15 +9208,15 @@
         "nodeB_label": "Schweigen"
       },
       "ai_score": 1,
-      "ai_score_reason": "Wegen des massiven Ausbruchs in Listen, Kriterienkataloge und Querverweise",
+      "ai_score_reason": "Wegen des massiven Ausbruchs in Listen, Kriterienkataloge und",
       "ai_score_at": "2026-12-05T22:48:38.003Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MASTER-456B1D6E",
-        "MWZHKZ9X-CB2DBFCD",
         "MWP7PHMF-9C500DEA",
         "MUY7RXCI-E899056E",
-        "MWJ1DBD5-7CEE18D5"
+        "MWJ1DBD5-7CEE18D5",
+        "MWJ1BIHJ-2DFCE3F3"
       ],
       "werkVoiceScore": 0.8353471320285744,
       "corpusVoiceScore": 0.77589321765548,
@@ -9242,7 +9241,7 @@
         "nodeB_label": "Transformatives Drittes"
       },
       "ai_score": 1,
-      "ai_score_reason": "Trotz gelungener Einsichten im ersten Teil zerstört das Ausbrechen in",
+      "ai_score_reason": "Trotz gelungener Einsichten im ersten Teil zerstört das",
       "ai_score_at": "2026-12-05T22:30:17.689Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
@@ -9275,15 +9274,15 @@
         "nodeB_label": "Möglichkeit"
       },
       "ai_score": 2,
-      "ai_score_reason": "Die schablonenhafte Strukturierung mit Listen und Aufzählungszeichen",
+      "ai_score_reason": "Die schablonenhafte Strukturierung mit Listen und",
       "ai_score_at": "2026-12-05T22:48:41.214Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
-        "MWZHKZAF-021072A1",
         "MWP7PHM0-4AECED9E",
         "MWP82NI3-4EAF5580",
-        "MWPA16O7-287F34C5",
-        "MWP942PY-5EF7032A"
+        "MASTER-649038AE",
+        "MWP7PHM9-EC2123C1",
+        "MWP7PHMC-41844226"
       ],
       "werkVoiceScore": 0.7777191682441019,
       "corpusVoiceScore": 0.7255161023760253,
@@ -9407,7 +9406,7 @@
         "nodeB_label": "Unverfügbarkeit"
       },
       "ai_score": 2,
-      "ai_score_reason": "Die Einteilung in Bullet-Points und nummerierte Praxistipps verlässt den",
+      "ai_score_reason": "Die Einteilung in Bullet-Points und nummerierte Praxistipps",
       "ai_score_at": "2026-12-05T22:48:47.994Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
@@ -9415,7 +9414,7 @@
         "MASTER-5CBAAC08",
         "MUY7RXCI-E899056E",
         "MASTER-7D916C57",
-        "MWZHKZ9X-CB2DBFCD"
+        "MASTER-99747E65"
       ],
       "werkVoiceScore": 0.8255146953871423,
       "corpusVoiceScore": 0.7893973665104878,
@@ -9440,15 +9439,15 @@
         "nodeB_label": "Transformatives Drittes"
       },
       "ai_score": 1,
-      "ai_score_reason": "Die formale Zersplitterung in Aufzählungen und Meta-Apparate widerspricht der",
+      "ai_score_reason": "Die formale Zersplitterung in Aufzählungen und Meta-Apparate",
       "ai_score_at": "2026-12-05T22:48:52.633Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MASTER-0ACC14CB",
-        "MWP942PY-5EF7032A",
         "MASTER-7F7160A0",
         "MASTER-7D916C57",
-        "MWP81IWI-5311D00B"
+        "MWP81IWI-5311D00B",
+        "MWJEY6W3-C4E77F94"
       ],
       "werkVoiceScore": 0.7780675834011912,
       "corpusVoiceScore": 0.7681280333894365,
@@ -9647,7 +9646,7 @@
         "nodeB_label": "Werden"
       },
       "ai_score": 1,
-      "ai_score_reason": "Wegen des massiven Einsatzes von Bulletpoints und nummerierten Handreichungen",
+      "ai_score_reason": "Wegen des massiven Einsatzes von Bulletpoints und nummerierten",
       "ai_score_at": "2026-12-05T22:48:56.224Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
@@ -9680,7 +9679,7 @@
         "nodeB_label": "Resonanz"
       },
       "ai_score": 2,
-      "ai_score_reason": "Trotz starker Eröffnung zerstört der schulbuchartige Wechsel in Listen und",
+      "ai_score_reason": "Trotz starker Eröffnung zerstört der schulbuchartige Wechsel in",
       "ai_score_at": "2026-12-05T22:30:29.577Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
@@ -9713,7 +9712,7 @@
         "nodeB_label": "Logos"
       },
       "ai_score": 1,
-      "ai_score_reason": "Durch den massiven Ausbruch in Bulletpoints, nummerierte Prüfwege und",
+      "ai_score_reason": "Durch den massiven Ausbruch in Bulletpoints, nummerierte",
       "ai_score_at": "2026-12-05T22:49:00.320Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
@@ -9746,7 +9745,7 @@
         "nodeB_label": "Unverfügbarkeit"
       },
       "ai_score": 1,
-      "ai_score_reason": "Durch die Verwendung von Listen, Gliederungspunkten und Registern wird das",
+      "ai_score_reason": "Durch die Verwendung von Listen, Gliederungspunkten und",
       "ai_score_at": "2026-12-05T22:30:33.451Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
@@ -9779,15 +9778,15 @@
         "nodeB_label": "Moment"
       },
       "ai_score": 2,
-      "ai_score_reason": "Statt philosophischer Wesensbestimmung liefert der Entwurf pragmatische",
+      "ai_score_reason": "Statt philosophischer Wesensbestimmung liefert der Entwurf",
       "ai_score_at": "2026-12-05T22:30:37.324Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MW566TO7-1538114F",
-        "MWP942Q7-3E1CE3F8",
-        "MWZHKZA9-580AD874",
         "MWP7PHM9-EC2123C1",
-        "MWP7PHM0-4AECED9E"
+        "MWP7PHM0-4AECED9E",
+        "MASTER-7D916C57",
+        "MUY7RXCI-012FC8A7"
       ],
       "werkVoiceScore": 0.7630586338266815,
       "corpusVoiceScore": 0.7139598963142632,
@@ -9817,10 +9816,10 @@
       "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWCBB8F1-DC8DD694",
-        "MWPA16O4-913B0D8F",
         "MWJEXKQQ-CD62AAC3",
         "MASTER-BC195439",
-        "MWHM0548-749A11E0"
+        "MWHM0548-749A11E0",
+        "MWCB6LYL-2D0E2114"
       ],
       "werkVoiceScore": 0.8177673470891554,
       "corpusVoiceScore": 0.8135022650861483,
@@ -9845,15 +9844,15 @@
         "nodeB_label": "Wirklichkeit"
       },
       "ai_score": 1,
-      "ai_score_reason": "Durch den Rückfall in Bulletpoints und nummerierte Fragen verfehlt der Text",
+      "ai_score_reason": "Durch den Rückfall in Bulletpoints und nummerierte Fragen",
       "ai_score_at": "2026-12-05T22:49:03.416Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWHLWXJ6-FBB227D8",
-        "MWPA16NP-F307CE71",
         "MWPA16NY-3D5DD901",
-        "MWZHKZA0-612499CC",
-        "MWPA16NV-4FFCF6BE"
+        "MX7BWMYZ-E0819B9E",
+        "MASTER-C2AEB5BF",
+        "MWP89KE9-5CA26BFA"
       ],
       "werkVoiceScore": 0.766149346834533,
       "corpusVoiceScore": 0.7129705966842831,
@@ -9878,15 +9877,15 @@
         "nodeB_label": "Weltfaltung"
       },
       "ai_score": 2,
-      "ai_score_reason": "Die treffenden Beobachtungen des Beginns werden durch schematische",
+      "ai_score_reason": "Die treffenden Beobachtungen des Beginns werden durch",
       "ai_score_at": "2026-12-05T22:30:43.726Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
-        "MWPA16O1-CC6EA6AD",
         "MASTER-6469616C",
         "MASTER-2FB49AE9",
         "MWP7PHM9-EC2123C1",
-        "MTDCKR2Q-05DCEB69"
+        "MTDCKR2Q-05DCEB69",
+        "MXOH64RJ-3FD405E8"
       ],
       "werkVoiceScore": 0.8252486572338825,
       "corpusVoiceScore": 0.7759713641218193,
@@ -9918,11 +9917,11 @@
       "ai_score_at": "2026-12-05T22:30:47.789Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
-        "MWP942PY-5EF7032A",
         "MWP82NI3-4EAF5580",
         "MWXUDT4W-39FD2D83",
         "MWXU5CEB-AC672D3F",
-        "MASTER-99747E65"
+        "MASTER-99747E65",
+        "MWZEI2GM-59D470EB"
       ],
       "werkVoiceScore": 0.8245111128134867,
       "corpusVoiceScore": 0.77908458120426,
@@ -9986,7 +9985,7 @@
         "{ \"id\"": "\"731009c0dbac\", \"score\": 0.796 }"
       },
       "ai_score": 2,
-      "ai_score_reason": "Statt die Schuldfrage originär weiterzudenken, referiert der Text das Werk wie",
+      "ai_score_reason": "Statt die Schuldfrage originär weiterzudenken, referiert der",
       "ai_score_at": "2026-12-05T22:49:11.902Z",
       "ai_score_model": "gemini-2.5-pro",
       "nearDuplicates": [
@@ -10068,8 +10067,8 @@
         "MWP814CF-E3AF9641",
         "MWP7ZZFB-4CCC5381",
         "MWP87W94-699C7D13",
-        "MWP942Q7-3E1CE3F8",
-        "MWP7KY81-FA276303"
+        "MWP7KY81-FA276303",
+        "MWG6FYD2-E6D90142"
       ],
       "werkVoiceScore": 0.7693645454391529,
       "corpusVoiceScore": 0.7131092771545718,
@@ -10179,7 +10178,7 @@
         "{ \"id\"": "\"MP8OB1IU-F6C31DC7\", \"score\": 0.834 }"
       },
       "ai_score": 2,
-      "ai_score_reason": "Die mechanische Zählung, der doppelnde Schulbuchton und das bloße Referieren",
+      "ai_score_reason": "Die mechanische Zählung, der doppelnde Schulbuchton und das",
       "ai_score_at": "2026-12-05T22:49:26.976Z",
       "ai_score_model": "gemini-2.5-pro",
       "nearDuplicates": [
@@ -10361,8 +10360,8 @@
         "MWP888HX-9EF62C70",
         "MOHAREIB-E15E7BF8",
         "MQ5X3C75-D543C13F",
-        "MWP942PY-5EF7032A",
-        "MXETYPH4-4D590F4D"
+        "MXETYPH4-4D590F4D",
+        "MPMU7YZH-2C9CBFE8"
       ],
       "werkVoiceScore": 0.8269721064370366,
       "corpusVoiceScore": 0.7506277553593744,
@@ -10429,15 +10428,12 @@
       "ai_score_reason": "Sprachlich nah am Werk, bleibt die Antwort jedoch im bloßen Behaupten und",
       "ai_score_at": "2026-12-05T22:49:50.225Z",
       "ai_score_model": "gemini-2.5-pro",
-      "nearDuplicates": [
-        "MWP87AIE-1CE096EA"
-      ],
       "related": [
-        "MWP942PY-5EF7032A",
         "MX968HRC-F28FDFF8",
         "MWP80SJC-31660D4D",
         "MWP888HX-9EF62C70",
-        "MX06IZYZ-0DB7387B"
+        "MX06IZYZ-0DB7387B",
+        "MWJEYZU2-D00A3283"
       ],
       "werkVoiceScore": 0.822982023902735,
       "corpusVoiceScore": 0.7746319661388756,
@@ -10543,10 +10539,10 @@
       "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWJEY6W3-C4E77F94",
-        "MWP87AIE-1CE096EA",
         "MASTER-0ACC14CB",
         "MWP81YZO-24DCE87C",
-        "MWJEYZU2-D00A3283"
+        "MWJEYZU2-D00A3283",
+        "MQ5X56G4-537343C8"
       ],
       "werkVoiceScore": 0.7965934174281646,
       "corpusVoiceScore": 0.7406417571452834,
@@ -10642,7 +10638,7 @@
         "{ \"id\"": "\"MP8OB1IU-F6C31DC7\", \"score\": 0.765 }"
       },
       "ai_score": 2,
-      "ai_score_reason": "Wegen des Schulbuch-Duktus, der Zitat-Kollagen und fehlender denkerischer",
+      "ai_score_reason": "Wegen des Schulbuch-Duktus, der Zitat-Kollagen und fehlender",
       "ai_score_at": "2026-12-05T22:50:16.289Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
@@ -10709,7 +10705,7 @@
         "turnCount": "1"
       },
       "ai_score": 2,
-      "ai_score_reason": "Statt einer genuinen philosophischen Bewegung bietet die Antwort bloße",
+      "ai_score_reason": "Statt einer genuinen philosophischen Bewegung bietet die",
       "ai_score_at": "2026-12-05T22:50:24.337Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
@@ -10751,9 +10747,9 @@
       "related": [
         "MUY7RXCI-E899056E",
         "MASTER-5CBAAC08",
-        "MWP942QG-F15146A5",
-        "MWP942PY-5EF7032A",
-        "MWZHKZ9X-CB2DBFCD"
+        "MASTER-63686170",
+        "MASTER-905CC3C0",
+        "MWJ1DBD5-7CEE18D5"
       ],
       "werkVoiceScore": 0.7949369084395899,
       "corpusVoiceScore": 0.80813836209474,
@@ -10782,11 +10778,11 @@
       "ai_score_at": "2026-12-05T22:50:33.587Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
-        "MWPA16O7-287F34C5",
         "MASTER-1299A89D",
         "MW566TO3-969C6466",
-        "MWP942PY-5EF7032A",
-        "MWJ1GEC3-E3430FB8"
+        "MWJ1GEC3-E3430FB8",
+        "MASTER-762676D0",
+        "MWP7PHMF-9C500DEA"
       ],
       "werkVoiceScore": 0.807001792646663,
       "corpusVoiceScore": 0.7686780385804346,
@@ -10818,8 +10814,8 @@
         "MWJ1CFX6-DB36677A",
         "MWP942Q1-AC6D25E4",
         "MASTER-0DDDD54A",
-        "MWP89KE3-1A78C2BB",
-        "MWP942Q4-D22CF61C"
+        "MWP942Q4-D22CF61C",
+        "MWP7OV7G-727AB5E9"
       ],
       "werkVoiceScore": 0.8047055641144965,
       "corpusVoiceScore": 0.8052362842930016,
@@ -10849,10 +10845,10 @@
       "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MWDSDR89-C66887AA",
-        "MWZHKZAC-93FEB903",
-        "MWP89KEL-24505B6D",
-        "MWP89KEF-808B79A0",
-        "MOHCIS4R-69B0D47B"
+        "MOHCIS4R-69B0D47B",
+        "MASTER-456B1D6E",
+        "MASTER-476E4F4D",
+        "MASTER-BC195439"
       ],
       "werkVoiceScore": 0.8268959334526735,
       "corpusVoiceScore": 0.7992111451987884,
@@ -10916,9 +10912,9 @@
       "related": [
         "MASTER-7F7160A0",
         "MWJF8ASK-16B3DB91",
-        "MWP942QA-90A0C107",
-        "MWP942QG-F15146A5",
-        "MASTER-08AD1D33"
+        "MASTER-08AD1D33",
+        "MASTER-12D94089",
+        "MASTER-BC195439"
       ],
       "werkVoiceScore": 0.8309508078849965,
       "corpusVoiceScore": 0.8080072417905784,
@@ -10946,15 +10942,12 @@
       "ai_score_reason": "Trotz starker einleitender Gedanken verfällt der Text durch Bulletpoints,",
       "ai_score_at": "2026-12-05T22:50:58.576Z",
       "ai_score_model": "gemini-2.5-pro",
-      "nearDuplicates": [
-        "MWZHKZA9-580AD874"
-      ],
       "related": [
         "MASTER-53BE22D7",
         "MV9NMWL2-5669B857",
         "MW566TNX-A16A2897",
-        "MWZHKZ9X-CB2DBFCD",
-        "MUY7RXCI-E899056E"
+        "MUY7RXCI-E899056E",
+        "MASTER-2ED05C0A"
       ],
       "werkVoiceScore": 0.8386196860521669,
       "corpusVoiceScore": 0.7960984942994452,
@@ -10989,7 +10982,7 @@
         "MX96A230-A03BEA8A",
         "MWCAQ2PV-D44A69BD",
         "MASTER-0ACC14CB",
-        "MWP7PN8N-3498F800"
+        "MWJ1EIER-0DB4F1CF"
       ],
       "werkVoiceScore": 0.7904143538798819,
       "corpusVoiceScore": 0.7797294202092758,
@@ -11379,8 +11372,8 @@
         "MWCB10O8-C4E51F37",
         "MXPWA2E6-E55CD847",
         "MOOVXCI4-822961D2",
-        "MX2ZLQ4E-115D33F5",
-        "MX2ZN933-934FD7F1"
+        "MX2ZN933-934FD7F1",
+        "MWG6JE3B-DEC4B0CF"
       ],
       "werkVoiceScore": 0.857450080027752,
       "corpusVoiceScore": 0.8009934063405195,
@@ -11536,10 +11529,10 @@
       ],
       "related": [
         "MWJEXKQQ-CD62AAC3",
-        "MWP87AIE-1CE096EA",
         "MWJEZNVB-D1367E36",
         "MASTER-0ACC14CB",
-        "MQ5X56G4-537343C8"
+        "MQ5X56G4-537343C8",
+        "MX06IZYZ-0DB7387B"
       ],
       "werkVoiceScore": 0.8341811173421186,
       "corpusVoiceScore": 0.7962790049229596,
@@ -11577,11 +11570,11 @@
         "MWJEYZU2-D00A3283"
       ],
       "related": [
-        "MWP87AIE-1CE096EA",
         "MWP80SJC-31660D4D",
         "MASTER-0ACC14CB",
         "MX06IZYZ-0DB7387B",
-        "MQ5X6P2M-52F9B16D"
+        "MQ5X6P2M-52F9B16D",
+        "MWJEWOY7-62FCEE55"
       ],
       "werkVoiceScore": 0.8383729291570461,
       "corpusVoiceScore": 0.7950228845920719,
@@ -11904,7 +11897,7 @@
         "MX967I71-57685838",
         "MWJEYZU2-D00A3283",
         "MQ5X56G4-537343C8",
-        "MWP87AIE-1CE096EA"
+        "MASTER-2FB49AE9"
       ],
       "werkVoiceScore": 0.8084934686235329,
       "corpusVoiceScore": 0.8301754286884423,
@@ -12346,8 +12339,8 @@
         "MWHLXGMK-4832FECC",
         "MX7BU2GD-6F44F153",
         "MASTER-66481FCB",
-        "MWPA16NV-4FFCF6BE",
-        "MWP82B5U-9D2E9F77"
+        "MWP82B5U-9D2E9F77",
+        "MX7BXJ2R-DBDB4226"
       ],
       "werkVoiceScore": 0.8383347168153221,
       "corpusVoiceScore": 0.797030601434839,
@@ -12564,11 +12557,11 @@
       "ai_score_at": "2026-12-05T22:53:36.660Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
-        "MWPA16NS-54BBB39F",
         "MXJ7VROT-82C2D1E5",
         "MX7BXJ2R-DBDB4226",
         "MWCASDSY-E712A809",
-        "MOHC8GKH-8E301C89"
+        "MOHC8GKH-8E301C89",
+        "MWCAN1TI-4CF2326D"
       ],
       "werkVoiceScore": 0.8145135269155079,
       "corpusVoiceScore": 0.8296235568253528,
@@ -12612,7 +12605,6 @@
         "MWHLXY8O-BE8E6409",
         "MWG6GP84-8E9CA50E",
         "MWP7MRUK-CCFA8296",
-        "MWP84DL5-F07ACB7E",
         "MV9NOFH9-7634B79F",
         "MP8UIMZW-BADE77E5",
         "MOOMPCI0-262176C2",
@@ -12886,9 +12878,9 @@
       "related": [
         "MWG6I8ZX-F0E5CD18",
         "MX2ZN933-934FD7F1",
-        "MX2ZLQ4E-115D33F5",
         "MOOVXCI4-822961D2",
-        "MP0X62X5-535AF7A8"
+        "MP0X62X5-535AF7A8",
+        "MWP7LELE-4DE91303"
       ],
       "werkVoiceScore": 0.8310782401793622,
       "corpusVoiceScore": 0.7791440152092493,
@@ -13039,10 +13031,10 @@
       "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MASTER-9C3730F0",
-        "MX06HO3S-DBB6931B",
         "MWP7PHM3-67AB165C",
         "MXOHAX6J-390D6212",
-        "MASTER-456B1D6E"
+        "MASTER-456B1D6E",
+        "MXOH8J4Q-AF00207D"
       ],
       "werkVoiceScore": 0.8312871778504961,
       "corpusVoiceScore": 0.75911474839715,
@@ -13151,7 +13143,6 @@
       "ai_score_model": "gemini-2.5-pro",
       "nearDuplicates": [
         "MWHLVPL2-B591DBEC",
-        "MWP84DL5-F07ACB7E",
         "MV9NOFH9-7634B79F",
         "MWHLXY8O-BE8E6409",
         "MWP7MRUK-CCFA8296",
@@ -13241,7 +13232,6 @@
       "ai_score_model": "gemini-2.5-pro",
       "nearDuplicates": [
         "MWP7LELE-4DE91303",
-        "MX2ZLQ4E-115D33F5",
         "MWCB10O8-C4E51F37",
         "MX2ZN933-934FD7F1",
         "MP8OB1IU-F6C31DC7",
@@ -13753,11 +13743,11 @@
       "ai_score_at": "2026-12-05T22:54:56.461Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
-        "MWP7PN8N-3498F800",
         "MWCAN1TI-4CF2326D",
         "MOHV99XP-6917F19F",
         "MWCAW9PI-E08E90ED",
-        "MWZEMKVK-BC44C005"
+        "MWCAYLHK-2C8B7B73",
+        "MWCASQWB-784A4D0A"
       ],
       "werkVoiceScore": 0.7967651313069092,
       "corpusVoiceScore": 0.7820881461265913,
@@ -13777,11 +13767,11 @@
         "turnCount": "1"
       },
       "related": [
-        "MX06NBGO-2CCB3021",
-        "MWZEMKVK-BC44C005",
         "MWCB29W6-AB848990",
         "MWCAQ2PV-D44A69BD",
-        "MPUTYL5L-4C0B344F"
+        "MPUTYL5L-4C0B344F",
+        "MWCAYLHK-2C8B7B73",
+        "MXUXER1J-C55F0BA4"
       ],
       "werkVoiceScore": 0.7918163924440862,
       "corpusVoiceScore": 0.7355307321189986,
@@ -13878,11 +13868,11 @@
       "ai_score_at": "2026-12-05T22:55:08.304Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
-        "MWP87AIE-1CE096EA",
         "MWP81YZO-24DCE87C",
         "MWP7OI4B-71BADB55",
         "MASTER-7F7160A0",
-        "MWG6K2GK-71CA57FA"
+        "MWG6K2GK-71CA57FA",
+        "MASTER-0ACC14CB"
       ],
       "werkVoiceScore": 0.8269394686736797,
       "corpusVoiceScore": 0.778251510918415,
@@ -13917,11 +13907,11 @@
         "MWCB7L4B-A3A5FE6F"
       ],
       "related": [
-        "MWP89KEF-808B79A0",
         "MWG6HHL5-79535386",
         "MOQIAGXM-397A1F22",
         "MQXDVN1C-CAA3081A",
-        "MWP835N6-909E6986"
+        "MWP835N6-909E6986",
+        "MWP83JAQ-7B75BF9B"
       ],
       "werkVoiceScore": 0.8246857709263905,
       "corpusVoiceScore": 0.7550856385221645,
@@ -14033,8 +14023,8 @@
         "MWCB8XBW-6F4E41AC",
         "MASTER-0ACC14CB",
         "MXUXAX8E-A9BBA41B",
-        "MWZHKZA9-580AD874",
-        "MX96A230-A03BEA8A"
+        "MX96A230-A03BEA8A",
+        "MASTER-DB098542"
       ],
       "werkVoiceScore": 0.8100952032877762,
       "corpusVoiceScore": 0.7559043942647086,
@@ -14059,10 +14049,10 @@
       "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MOHV99XP-6917F19F",
-        "MWZEMKVK-BC44C005",
         "MWCASQWB-784A4D0A",
         "MX06KXID-B1EB5C22",
-        "MXUXER1J-C55F0BA4"
+        "MXUXER1J-C55F0BA4",
+        "MWCB9C3X-1CC3BC23"
       ],
       "werkVoiceScore": 0.788912571550117,
       "corpusVoiceScore": 0.7982844775747716,
@@ -14089,8 +14079,8 @@
         "MWCASQWB-784A4D0A",
         "MOOU6X9D-4A49EE98",
         "MX96AFVV-2EC176FB",
-        "MX06NBGO-2CCB3021",
-        "MWCB29W6-AB848990"
+        "MWCB29W6-AB848990",
+        "MWCB9SJH-EC316077"
       ],
       "werkVoiceScore": 0.8253235909434873,
       "corpusVoiceScore": 0.755627014154013,
@@ -14230,11 +14220,11 @@
         "MWG6HHL5-79535386"
       ],
       "related": [
-        "MWP89KEF-808B79A0",
         "MOQIAGXM-397A1F22",
         "MWP83JAQ-7B75BF9B",
         "MWCB03XA-1A38BACE",
-        "MX964NW2-A971F636"
+        "MX964NW2-A971F636",
+        "MASTER-63686170"
       ],
       "werkVoiceScore": 0.8293473320520092,
       "corpusVoiceScore": 0.7818873753642531,
@@ -14373,7 +14363,7 @@
         "MXUXER1J-C55F0BA4",
         "MXJ7W616-1C24C077",
         "MWCASQWB-784A4D0A",
-        "MX06NBGO-2CCB3021"
+        "MOOU6X9D-4A49EE98"
       ],
       "werkVoiceScore": 0.806397928261706,
       "corpusVoiceScore": 0.7611632371570894,
@@ -14631,11 +14621,11 @@
       "ai_score_at": "2026-12-05T23:04:45.905Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
-        "MWP89KEO-68E6B82A",
         "MASTER-BC195439",
         "MWCB03XA-1A38BACE",
         "MWS6IJ29-DD378DC7",
-        "MOQIAGXM-397A1F22"
+        "MOQIAGXM-397A1F22",
+        "MASTER-2C637ECA"
       ],
       "werkVoiceScore": 0.8473955163046142,
       "corpusVoiceScore": 0.8054005790478739,
@@ -14663,7 +14653,7 @@
         "MWCASQWB-784A4D0A",
         "MWCB5P7V-7DCEAAEA",
         "MXUXER1J-C55F0BA4",
-        "MX06NBGO-2CCB3021"
+        "MOOUF9G2-17673BD9"
       ],
       "werkVoiceScore": 0.8100584284478973,
       "corpusVoiceScore": 0.7457249945083212,
@@ -14774,11 +14764,11 @@
         "MX2ZN933-934FD7F1"
       ],
       "related": [
-        "MX2ZLQ4E-115D33F5",
         "MWP7LELE-4DE91303",
         "MXJ7S081-986D356E",
         "MPH4R3SE-C224ACED",
-        "MPMSRF6V-7FEB2991"
+        "MPMSRF6V-7FEB2991",
+        "MP8OB1IU-F6C31DC7"
       ],
       "werkVoiceScore": 0.8603572087564868,
       "corpusVoiceScore": 0.80954989989321,
@@ -15058,7 +15048,7 @@
         "MWCAMC6C-E65E4F14",
         "MWJ1GEC3-E3430FB8",
         "MWCASQWB-784A4D0A",
-        "MX06NBGO-2CCB3021"
+        "MOHV99XP-6917F19F"
       ],
       "werkVoiceScore": 0.8061556403051777,
       "corpusVoiceScore": 0.8010326320888235,
@@ -15508,11 +15498,11 @@
       "ai_score_at": "2026-12-05T23:05:39.639Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
-        "MWP89KEL-24505B6D",
         "MOHV99XP-6917F19F",
-        "MX06NBGO-2CCB3021",
         "MWCB9C3X-1CC3BC23",
-        "MWZEMKVK-BC44C005"
+        "MWCB9SJH-EC316077",
+        "MXUXER1J-C55F0BA4",
+        "MWCB5P7V-7DCEAAEA"
       ],
       "werkVoiceScore": 0.8463051040148573,
       "corpusVoiceScore": 0.7899012946035548,
@@ -15696,9 +15686,9 @@
       "related": [
         "MOP0S479-373A2268",
         "MOP0UF96-1A0ACB35",
-        "MX06NBGO-2CCB3021",
         "MX06O7JR-1A03485A",
-        "MX06FL0A-7ED152CF"
+        "MX06FL0A-7ED152CF",
+        "MASTER-5C6E90AE"
       ],
       "werkVoiceScore": 0.8554722402041087,
       "corpusVoiceScore": 0.8116341098068274,
@@ -15729,7 +15719,7 @@
         "MWCB3438-AD4663CF",
         "MXUXDCKR-4132BAE9",
         "MWHLYYWS-7B7C3E63",
-        "MWP89KEL-24505B6D"
+        "MASTER-476E4F4D"
       ],
       "werkVoiceScore": 0.8429397168486457,
       "corpusVoiceScore": 0.8065197721637644,
@@ -16083,8 +16073,8 @@
         "MX96A230-A03BEA8A",
         "MOHB6DLO-355115A6",
         "MASTER-2FB49AE9",
-        "MWP87AIE-1CE096EA",
-        "MWP81YZO-24DCE87C"
+        "MWP81YZO-24DCE87C",
+        "MASTER-5476DCEA"
       ],
       "werkVoiceScore": 0.7797356337831405,
       "corpusVoiceScore": 0.8501686633627358,
@@ -16129,7 +16119,6 @@
         "MX06GV81-2A6524B3",
         "MX7BUSGU-B5300F89",
         "MX968ZUL-A9A12084",
-        "MWP84DL5-F07ACB7E",
         "MX06KICB-81074BE1",
         "MWG6GP84-8E9CA50E",
         "MXOH5U36-526095F6",
@@ -16235,9 +16224,9 @@
       "related": [
         "MASTER-476E4F4D",
         "MASTER-7F7160A0",
-        "MWP942QD-1A3FDA7E",
         "MASTER-0ACC14CB",
-        "MASTER-2C637ECA"
+        "MASTER-2C637ECA",
+        "MASTER-BC195439"
       ],
       "werkVoiceScore": 0.8560392453895045,
       "corpusVoiceScore": 0.8568311033640725,
@@ -16333,10 +16322,10 @@
       "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MPF4WM18-FF4843F1",
-        "MWZHKZA0-612499CC",
         "MASTER-905CC3C0",
         "MASTER-B0197B46",
-        "MWZHKZ9X-CB2DBFCD"
+        "MUY7RXCI-E899056E",
+        "MASTER-99747E65"
       ],
       "werkVoiceScore": 0.8374101478417308,
       "corpusVoiceScore": 0.7837901489959984,
@@ -16364,9 +16353,6 @@
       "ai_score_reason": "Die Antwort scheitert formal am Profil des Werks, da sie nach",
       "ai_score_at": "2026-12-05T23:06:33.237Z",
       "ai_score_model": "gemini-2.5-pro",
-      "nearDuplicates": [
-        "MWZHKZA3-841FB5DE"
-      ],
       "related": [
         "MTNBAIUZ-299AC7D8",
         "MWXTZZPC-5F6A5744",
@@ -16402,10 +16388,10 @@
       "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MUY7RXCI-012FC8A7",
-        "MWP89KEC-7F9911C4",
-        "MWP942Q7-3E1CE3F8",
         "MWP7PHM0-4AECED9E",
-        "MPUSJLQF-F4BBBDD9"
+        "MPUSJLQF-F4BBBDD9",
+        "MWP7PHM9-EC2123C1",
+        "MW566TO3-969C6466"
       ],
       "werkVoiceScore": 0.7798889363870075,
       "corpusVoiceScore": 0.7522593012912769,
@@ -16438,11 +16424,11 @@
         "MWP7PHMF-9C500DEA"
       ],
       "related": [
-        "MWZHKZ9X-CB2DBFCD",
         "MASTER-5CBAAC08",
         "MWP7PHLX-B52303F9",
         "MASTER-3FFBA6E3",
-        "MWP942PY-5EF7032A"
+        "MWJ1DBD5-7CEE18D5",
+        "MASTER-DB098542"
       ],
       "werkVoiceScore": 0.8230187178596272,
       "corpusVoiceScore": 0.8076014050417311,
@@ -16472,10 +16458,10 @@
       "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MUY7RXCI-D36BB4D6",
-        "MWZHKZA6-A56A24E4",
         "MASTER-03286683",
         "MWP7PHMC-41844226",
-        "MWP942PY-5EF7032A"
+        "MUY7RXCI-E899056E",
+        "MW566TNX-A16A2897"
       ],
       "werkVoiceScore": 0.8177387247983827,
       "corpusVoiceScore": 0.7649192535506807,
@@ -16723,8 +16709,8 @@
         "MASTER-4AA1AEA8",
         "MX7BVXP5-0DD79817",
         "MWP83WJ0-89C4CB03",
-        "MWP84DL5-F07ACB7E",
-        "MWCBEOXU-0DAB7EAA"
+        "MWCBEOXU-0DAB7EAA",
+        "MWAE3FJK-C7122206"
       ],
       "werkVoiceScore": 0.868502550769494,
       "corpusVoiceScore": 0.8360828416828199,
@@ -16822,8 +16808,8 @@
         "MX06F24A-8E9E95EB",
         "MQ66ZWYC-52DE2DF2",
         "MWP7PHMF-9C500DEA",
-        "MWZHKZ9X-CB2DBFCD",
-        "MASTER-905CC3C0"
+        "MASTER-905CC3C0",
+        "MX06I5D0-9E6FDB2F"
       ],
       "werkVoiceScore": 0.8415840081607844,
       "corpusVoiceScore": 0.8265615674473769,
@@ -16881,7 +16867,7 @@
         "MOHVDNEU-D3F7EEB5",
         "MASTER-762676D0",
         "MWZELKFP-83436D38",
-        "MWZHKZA6-A56A24E4"
+        "MUY7RXCI-E899056E"
       ],
       "werkVoiceScore": 0.8464477675487352,
       "corpusVoiceScore": 0.7823239051480969,
@@ -19222,11 +19208,11 @@
         "MXOH5U36-526095F6"
       ],
       "related": [
-        "MWP84DL5-F07ACB7E",
         "MX7BUSGU-B5300F89",
         "MX06IL40-4EA50D3D",
         "MWCB3NW4-F13A863B",
-        "MXPWBJO7-535E6D47"
+        "MXPWBJO7-535E6D47",
+        "MWHLXY8O-BE8E6409"
       ],
       "werkVoiceScore": 0.8852510071840881,
       "corpusVoiceScore": 0.8317475144166966,
@@ -19860,7 +19846,7 @@
         "MTDCKR2Q-05DCEB69",
         "MPUU1101-EDF34032",
         "MOQ531J2-4FC329D4",
-        "MWP7PN8N-3498F800"
+        "MOPHZPQ7-B63879B5"
       ],
       "werkVoiceScore": 0.82866371261304,
       "corpusVoiceScore": 0.774270713919278,
@@ -19886,8 +19872,8 @@
         "MOHAN4AO-7A201C56",
         "MOHAREIB-E15E7BF8",
         "MTDD82FW-BAE0F4B4",
-        "MWP7PN8N-3498F800",
-        "MPJEBNX3-042F2A69"
+        "MPJEBNX3-042F2A69",
+        "MOHV84M5-1825A399"
       ],
       "werkVoiceScore": 0.8623525918181068,
       "corpusVoiceScore": 0.8154500327244191,
@@ -20083,7 +20069,7 @@
         "MPUS5KL9-1BDB98F8",
         "MPUS94IT-9CEEC40A",
         "MPUU3ASH-7093F1A3",
-        "MWP7PN8N-3498F800"
+        "MPUST44L-BB7FEA00"
       ],
       "werkVoiceScore": 0.7774612175427652,
       "corpusVoiceScore": 0.7174787628006153,
@@ -20110,8 +20096,8 @@
         "MPMM90CV-98ADD627",
         "MPUSXGC6-CD078CEA",
         "MOOU6X9D-4A49EE98",
-        "MWP7PN8N-3498F800",
-        "MTDDMUMA-CCA9033A"
+        "MTDDMUMA-CCA9033A",
+        "MPMLW8I0-8852B480"
       ],
       "werkVoiceScore": 0.8054752081932431,
       "corpusVoiceScore": 0.7466062708374447,
@@ -20136,10 +20122,10 @@
       "ai_score_model": "gemini-2.5-pro",
       "related": [
         "MPUS5KL9-1BDB98F8",
-        "MWP7PN8N-3498F800",
         "MPUTX4K2-55A3272E",
         "MPUSEQMB-A31FD1B3",
-        "MXPWDT6L-000747DB"
+        "MXPWDT6L-000747DB",
+        "MPUST44L-BB7FEA00"
       ],
       "werkVoiceScore": 0.7808780569533008,
       "corpusVoiceScore": 0.7933997739195061,
@@ -20165,9 +20151,9 @@
       "related": [
         "MPUS94IT-9CEEC40A",
         "MPUSEQMB-A31FD1B3",
-        "MWP7PN8N-3498F800",
         "MPUU1101-EDF34032",
-        "MPUTX4K2-55A3272E"
+        "MPUTX4K2-55A3272E",
+        "MPMTT6GB-1AF44EE4"
       ],
       "werkVoiceScore": 0.7975174968050026,
       "corpusVoiceScore": 0.7611839831079736,
@@ -21059,9 +21045,9 @@
       "related": [
         "MPMLW8I0-8852B480",
         "MPUTC3HP-C68436E5",
-        "MWP7PN8N-3498F800",
         "MPMM5NAF-D744437C",
-        "MPMM90CV-98ADD627"
+        "MPMM90CV-98ADD627",
+        "MX7C37HR-A50FB526"
       ],
       "werkVoiceScore": 0.7838554189732191,
       "corpusVoiceScore": 0.7915632565760279,
@@ -22100,10 +22086,10 @@
       ],
       "related": [
         "MPH4R3SE-C224ACED",
-        "MX2ZLQ4E-115D33F5",
         "MWCB10O8-C4E51F37",
         "MOHM21Y5-A3B5F539",
-        "MXOH81PV-D9BBD73D"
+        "MXOH81PV-D9BBD73D",
+        "MOUBETTU-F31C5206"
       ],
       "werkVoiceScore": 0.861971859218446,
       "corpusVoiceScore": 0.8021527160822816,
@@ -22187,10 +22173,10 @@
       "ai_score_model": "claude-sonnet-4-5",
       "related": [
         "MP8O4O23-B2B71E51",
-        "MWP942QD-1A3FDA7E",
         "MWCAO97O-12EF85DE",
         "MASTER-44EE5BE7",
-        "MTKI1YQW-CD0EEDF3"
+        "MTKI1YQW-CD0EEDF3",
+        "MQ683DMX-13D6C54F"
       ],
       "werkVoiceScore": 0.7641347798743894,
       "corpusVoiceScore": 0.7642065161396383,
@@ -22454,10 +22440,10 @@
       ],
       "related": [
         "MPMSSG1X-8451DE38",
-        "MWP84DL5-F07ACB7E",
         "MWP7N8UD-6C99565B",
         "MXPWCKO9-8F355F83",
-        "MQ5WPJ3V-CF0A30C7"
+        "MQ5WPJ3V-CF0A30C7",
+        "MWCB0LFQ-99B6D838"
       ],
       "werkVoiceScore": 0.874173086772708,
       "corpusVoiceScore": 0.8336867849167354,
@@ -23357,9 +23343,9 @@
       "related": [
         "MXJ7U3OD-BA54D117",
         "MOPFJTND-AAE76B2B",
-        "MWP84DL5-F07ACB7E",
         "MXPWBJO7-535E6D47",
-        "MPMSSG1X-8451DE38"
+        "MPMSSG1X-8451DE38",
+        "MXPWCKO9-8F355F83"
       ],
       "werkVoiceScore": 0.881696970743566,
       "corpusVoiceScore": 0.8237011061598398,
@@ -23561,11 +23547,11 @@
       "ai_score_at": "2026-05-26T11:25:48.166Z",
       "ai_score_model": "claude-sonnet-4-5",
       "related": [
-        "MX2ZLQ4E-115D33F5",
         "MOJ7Q5HM-89F62E3F",
         "MPH4R3SE-C224ACED",
         "MOOKFUNF-7647B056",
-        "MP2LIW43-E8ADC59E"
+        "MP2LIW43-E8ADC59E",
+        "MOIXN434-9D5CBFC0"
       ],
       "werkVoiceScore": 0.8728950231813196,
       "corpusVoiceScore": 0.8204533383053157,
@@ -24271,11 +24257,11 @@
       "ai_score_at": "2026-05-26T11:31:51.957Z",
       "ai_score_model": "claude-sonnet-4-5",
       "related": [
-        "MWP7PN8N-3498F800",
         "MOOUF9G2-17673BD9",
         "MWCASQWB-784A4D0A",
-        "MX06NBGO-2CCB3021",
-        "MWZEMKVK-BC44C005"
+        "MWCB9C3X-1CC3BC23",
+        "MWCB29W6-AB848990",
+        "MWCB5P7V-7DCEAAEA"
       ],
       "werkVoiceScore": 0.8055113736805027,
       "corpusVoiceScore": 0.744018968437346,
@@ -24358,8 +24344,8 @@
         "MWCB9C3X-1CC3BC23",
         "MWCB5P7V-7DCEAAEA",
         "MOHCN98S-2540F4DF",
-        "MX06NBGO-2CCB3021",
-        "MWCASQWB-784A4D0A"
+        "MWCASQWB-784A4D0A",
+        "MXUXDCKR-4132BAE9"
       ],
       "werkVoiceScore": 0.8308176570422107,
       "corpusVoiceScore": 0.7583108202561639,
@@ -24724,9 +24710,9 @@
       "related": [
         "MOOJX57H-967D3B48",
         "MWP7PHM3-67AB165C",
-        "MX06NBGO-2CCB3021",
         "MASTER-5C6E90AE",
-        "MXUXER1J-C55F0BA4"
+        "MXUXER1J-C55F0BA4",
+        "MOOU3TYC-FE290C2B"
       ],
       "werkVoiceScore": 0.7461458775995805,
       "corpusVoiceScore": 0.6970662570585626,
@@ -24808,9 +24794,9 @@
       "related": [
         "MOOU3TYC-FE290C2B",
         "MASTER-DB098542",
-        "MWZHKZA3-841FB5DE",
         "MASTER-58131297",
-        "MOOJTBA1-24F2F762"
+        "MOOJTBA1-24F2F762",
+        "MOHV84M5-1825A399"
       ],
       "werkVoiceScore": 0.7678091550274513,
       "corpusVoiceScore": 0.7374271251784098,
@@ -25245,7 +25231,7 @@
         "MWCB9SJH-EC316077",
         "MX06KXID-B1EB5C22",
         "MXUXER1J-C55F0BA4",
-        "MWZEMKVK-BC44C005"
+        "MWJ1F278-2DA1CA58"
       ],
       "werkVoiceScore": 0.8600655812818758,
       "corpusVoiceScore": 0.8058051428488113,
@@ -26014,8 +26000,8 @@
         "MWCB5P7V-7DCEAAEA",
         "MXUXER1J-C55F0BA4",
         "MOHV99XP-6917F19F",
-        "MWZEMKVK-BC44C005",
-        "MWCB9C3X-1CC3BC23"
+        "MWCB9C3X-1CC3BC23",
+        "MWJ1F278-2DA1CA58"
       ],
       "werkVoiceScore": 0.8033344103603767,
       "corpusVoiceScore": 0.7564549504617105,
@@ -26097,9 +26083,9 @@
       "related": [
         "MOHB4ILW-65B37C41",
         "MOHB6DLO-355115A6",
-        "MWP7PN8N-3498F800",
         "MOOU6X9D-4A49EE98",
-        "MX7BYC9K-0453074E"
+        "MX7BYC9K-0453074E",
+        "MWCAR5T7-C5CA1D16"
       ],
       "werkVoiceScore": 0.7796568886655802,
       "corpusVoiceScore": 0.7454446856503567,
@@ -26124,10 +26110,10 @@
       "ai_score_model": "claude-sonnet-4-5",
       "related": [
         "MWCAL7ON-CA4F38AF",
-        "MWP7PN8N-3498F800",
         "MPUTX4K2-55A3272E",
         "MOHB8QCN-0E2E8408",
-        "MX96A230-A03BEA8A"
+        "MX96A230-A03BEA8A",
+        "MOHB4ILW-65B37C41"
       ],
       "werkVoiceScore": 0.778470947327579,
       "corpusVoiceScore": 0.805864901191786,

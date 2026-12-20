@@ -1,8 +1,8 @@
 {
   "date": "2026-12-20",
-  "generatedAt": "2026-12-20T02:06:23.944Z",
-  "commit": "962c19b3dad9d5fb30b5bbea3feac6d0644aa93c",
-  "triggeredBy": "b4f68ee35563818aa5762e02f5944b31eab8f34a",
+  "generatedAt": "2026-12-20T09:52:02.380Z",
+  "commit": "722844bf266c5afa8ec2772d544d664d09b487f5",
+  "triggeredBy": "328e57650552c83f870b93361e6fd0f1a6494886",
   "filesChecked": 723,
   "aggregates": {
     "byEndpoint": {
@@ -17,8 +17,8 @@
     },
     "byStatus": {
       "published": 355,
-      "raw": 290,
-      "rejected": 28,
+      "raw": 257,
+      "rejected": 61,
       "approved": 50
     },
     "orphanNodeIds": [
@@ -41,10 +41,10 @@
       "vorwort",
       "weiterdenken"
     ],
-    "danglingLinks": 0,
+    "danglingLinks": 114,
     "redundantDuplicates": 4
   },
   "errors": 0,
-  "warnings": 157,
+  "warnings": 271,
   "recovery": false
 }

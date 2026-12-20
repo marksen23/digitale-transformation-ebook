@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T02:06:17.630Z",
+  "generatedAt": "2026-12-20T09:51:53.978Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -127,7 +127,7 @@
         "selbst",
         "antwort"
       ],
-      "resolveCount": 3,
+      "resolveCount": 4,
       "resolves": [
         {
           "sourceId": "MXOH64RJ-3FD405E8",
@@ -138,6 +138,11 @@
           "sourceId": "MP8O4O23-B2B71E51",
           "question": "Was bleibt von der Mündigkeit, wenn jede naheliegende Antwort schon vor dem Entschluss berechnet wurde?",
           "score": 0.748
+        },
+        {
+          "sourceId": "MPUTC3HP-C68436E5",
+          "question": "Du stellst eine existenzielle Frage nach der Vorherbestimmung und der Freiheit. Wenn dein Körper, deine unterbewussten Reaktionen, bereits \"wissen\", wie sie sich verhalten werden, scheint dies die Illusion der freien Entscheidung zu untergraben. Es ist die Angst vor dem \"von Algorithmen gekannt zu werden\" (Vorwort), die sich bis in die Tiefen deiner physischen und emotionalen Existenz erstreckt. Wenn das Innere so transparent wird wie das Äußere, wo bleibt dann die Mündigkeit (Band II, Kernfrage)?",
+          "score": 0.731
         },
         {
           "sourceId": "MX96A230-A03BEA8A",
@@ -609,7 +614,7 @@
         "sein",
         "werden"
       ],
-      "resolveCount": 7,
+      "resolveCount": 8,
       "resolves": [
         {
           "sourceId": "MXEUO1OJ-2D812EEC",
@@ -694,7 +699,7 @@
         "gelassenheit",
         "resonanz"
       ],
-      "resolveCount": 5,
+      "resolveCount": 4,
       "resolves": [
         {
           "sourceId": "MXJ7Q059-6355C2AD",
@@ -715,11 +720,6 @@
           "sourceId": "MX9653FQ-19DDB788",
           "question": "Wie aber kann eine Kultur des bewussten Innehaltens im Netz verankert werden, wenn die Algorithmen nicht von Menschen gesteuert werden, die pädagogische Fürsorge im Sinn haben, sondern von Ökonomien, die von der Erschöpfung und der Betäubung des Augenblicks leben?",
           "score": 0.763
-        },
-        {
-          "sourceId": "MWP942PY-5EF7032A",
-          "question": "Wenn gemeinsame Schonzeiten das Unverfügbare schützen, weil sie den Einzelnen vom Wettbewerb entlasten, wie verhindert eine Gemeinschaft, dass ihre Schonzeit zu einer Leistung wird, die man vorzeigt?",
-          "score": 0.731
         }
       ]
     },
