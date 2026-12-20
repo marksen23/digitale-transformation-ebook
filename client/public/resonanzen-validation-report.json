@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-20T09:51:33.556Z",
+  "generatedAt": "2026-12-20T09:55:51.210Z",
   "filesChecked": 723,
   "errors": 0,
-  "warnings": 271,
+  "warnings": 213,
   "issues": [
     {
       "level": "warning",
@@ -948,687 +948,339 @@
     },
     {
       "level": "warning",
-      "file": "index:MXUXER1J-C55F0BA4",
+      "file": "index:MXPWA2E6-E55CD847",
       "rule": "rejected-link",
-      "detail": "related → 'MX06NBGO-2CCB3021' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7LELE-4DE91303' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
-      "file": "index:MXUXDCKR-4132BAE9",
+      "file": "index:MXOHB8FB-9DA7E628",
       "rule": "rejected-link",
-      "detail": "related → 'MX06HO3S-DBB6931B' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7LTBE-E4F406FE' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
-      "file": "index:MXPW8U2U-45E2124A",
+      "file": "index:MXOHB8FB-9DA7E628",
       "rule": "rejected-link",
-      "detail": "related → 'MWP942PY-5EF7032A' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MXOHCGUY-6E8C4404",
-      "rule": "rejected-link",
-      "detail": "related → 'MWZEMKVK-BC44C005' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MXOHBZQ9-7DCA3D3A",
-      "rule": "rejected-link",
-      "detail": "related → 'MWZHKZ9X-CB2DBFCD' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MXJ7W616-1C24C077",
-      "rule": "rejected-link",
-      "detail": "related → 'MX06NBGO-2CCB3021' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MX96AFVV-2EC176FB",
-      "rule": "rejected-link",
-      "detail": "related → 'MX06NBGO-2CCB3021' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MX7BYMTD-190C1DCE",
-      "rule": "rejected-link",
-      "detail": "related → 'MWZEMKVK-BC44C005' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MX7BYMTD-190C1DCE",
-      "rule": "rejected-link",
-      "detail": "related → 'MX06NBGO-2CCB3021' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MX7BU2GD-6F44F153",
-      "rule": "rejected-link",
-      "detail": "related → 'MWPA16NV-4FFCF6BE' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MX2ZVNQG-179E1E62",
-      "rule": "rejected-link",
-      "detail": "related → 'MWP89KEF-808B79A0' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7LELE-4DE91303' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
       "file": "index:MX2ZN933-934FD7F1",
       "rule": "rejected-link",
-      "detail": "nearDuplicates → 'MX2ZLQ4E-115D33F5' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7LELE-4DE91303' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
-      "file": "index:MX06NBGO-2CCB3021",
+      "file": "index:MX2ZLQ4E-115D33F5",
       "rule": "rejected-link",
-      "detail": "related → 'MWZEMKVK-BC44C005' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7LELE-4DE91303' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
-      "file": "index:MWZHKZAI-3B30A91E",
+      "file": "index:MASTER-DDFB4EC7",
       "rule": "rejected-link",
-      "detail": "related → 'MWZHKZA6-A56A24E4' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWZHKZAF-021072A1",
-      "rule": "rejected-link",
-      "detail": "related → 'MWP942QA-90A0C107' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7PHM9-EC2123C1' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
       "file": "index:MWZHKZAF-021072A1",
       "rule": "rejected-link",
-      "detail": "related → 'MWPA16O7-287F34C5' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWZHKZAF-021072A1",
-      "rule": "rejected-link",
-      "detail": "related → 'MWP942PY-5EF7032A' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7PHM9-EC2123C1' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
       "file": "index:MWZHKZAC-93FEB903",
       "rule": "rejected-link",
-      "detail": "related → 'MWZHKZA3-841FB5DE' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWZHKZAC-93FEB903",
-      "rule": "rejected-link",
-      "detail": "related → 'MWZHKZA0-612499CC' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWZHKZAC-93FEB903",
-      "rule": "rejected-link",
-      "detail": "related → 'MWP942QD-1A3FDA7E' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7PHM6-789F4B23' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
       "file": "index:MWZHKZA9-580AD874",
       "rule": "rejected-link",
-      "detail": "related → 'MWZHKZA6-A56A24E4' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWZHKZA9-580AD874",
-      "rule": "rejected-link",
-      "detail": "related → 'MWZHKZ9X-CB2DBFCD' zeigt auf rejected Eintrag"
+      "detail": "nearDuplicates → 'MWP7PHLX-B52303F9' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
       "file": "index:MWZHKZA6-A56A24E4",
       "rule": "rejected-link",
-      "detail": "related → 'MWZHKZA9-580AD874' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7PHMC-41844226' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
       "file": "index:MWZHKZA6-A56A24E4",
       "rule": "rejected-link",
-      "detail": "related → 'MWP942QG-F15146A5' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7PHLX-B52303F9' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
-      "file": "index:MWZHKZA0-612499CC",
+      "file": "index:MWZEM0CC-9D8E4D64",
       "rule": "rejected-link",
-      "detail": "related → 'MWZHKZ9X-CB2DBFCD' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWZHKZ9X-CB2DBFCD",
-      "rule": "rejected-link",
-      "detail": "related → 'MWP942QG-F15146A5' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MASTER-99747E65",
-      "rule": "rejected-link",
-      "detail": "related → 'MWZHKZ9X-CB2DBFCD' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MASTER-3FFBA6E3",
-      "rule": "rejected-link",
-      "detail": "related → 'MWZHKZ9X-CB2DBFCD' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWZEMKVK-BC44C005",
-      "rule": "rejected-link",
-      "detail": "related → 'MX06NBGO-2CCB3021' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWZEI2GM-59D470EB",
-      "rule": "rejected-link",
-      "detail": "related → 'MWZHKZ9X-CB2DBFCD' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWS6NSQA-93808042",
-      "rule": "rejected-link",
-      "detail": "related → 'MX06HO3S-DBB6931B' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7P98E-830D3A82' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
       "file": "index:MWPA16O7-287F34C5",
       "rule": "rejected-link",
-      "detail": "related → 'MWZHKZAF-021072A1' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWPA16O7-287F34C5",
-      "rule": "rejected-link",
-      "detail": "related → 'MWP942QA-90A0C107' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7PHMC-41844226' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
       "file": "index:MWPA16O4-913B0D8F",
       "rule": "rejected-link",
-      "detail": "related → 'MWP942PY-5EF7032A' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7PHMC-41844226' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
-      "file": "index:MWPA16NY-3D5DD901",
+      "file": "index:MWPA16O4-913B0D8F",
       "rule": "rejected-link",
-      "detail": "related → 'MWZHKZAI-3B30A91E' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7PHM9-EC2123C1' zeigt auf rejected Eintrag"
+    },
+    {
+      "level": "warning",
+      "file": "index:MWPA16O1-CC6EA6AD",
+      "rule": "rejected-link",
+      "detail": "related → 'MWP7LTBE-E4F406FE' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
       "file": "index:MWPA16NV-4FFCF6BE",
       "rule": "rejected-link",
-      "detail": "related → 'MWP89KEL-24505B6D' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7PHM9-EC2123C1' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
-      "file": "index:MWPA16NS-54BBB39F",
+      "file": "index:MWP942QD-1A3FDA7E",
       "rule": "rejected-link",
-      "detail": "related → 'MWP942PY-5EF7032A' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWPA16NS-54BBB39F",
-      "rule": "rejected-link",
-      "detail": "related → 'MWZHKZ9X-CB2DBFCD' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWPA16NM-2C6538A1",
-      "rule": "rejected-link",
-      "detail": "related → 'MWP942QG-F15146A5' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWP942QG-F15146A5",
-      "rule": "rejected-link",
-      "detail": "related → 'MWZHKZ9X-CB2DBFCD' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7PHM6-789F4B23' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
       "file": "index:MWP942QA-90A0C107",
       "rule": "rejected-link",
-      "detail": "related → 'MWZHKZAF-021072A1' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7PHM9-EC2123C1' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
       "file": "index:MWP942QA-90A0C107",
       "rule": "rejected-link",
-      "detail": "related → 'MWPA16O7-287F34C5' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7PHMC-41844226' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
-      "file": "index:MWP942QA-90A0C107",
+      "file": "index:MWP942Q7-3E1CE3F8",
       "rule": "rejected-link",
-      "detail": "related → 'MWP942PY-5EF7032A' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7PHMC-41844226' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
-      "file": "index:MWP942PY-5EF7032A",
+      "file": "index:MWP942Q4-D22CF61C",
       "rule": "rejected-link",
-      "detail": "related → 'MWZHKZ9X-CB2DBFCD' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7PHM9-EC2123C1' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
-      "file": "index:MWP942PV-96D0E9F1",
+      "file": "index:MWP942Q1-AC6D25E4",
       "rule": "rejected-link",
-      "detail": "related → 'MWP942PY-5EF7032A' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7PHM9-EC2123C1' zeigt auf rejected Eintrag"
+    },
+    {
+      "level": "warning",
+      "file": "index:MWP89KEO-68E6B82A",
+      "rule": "rejected-link",
+      "detail": "related → 'MWP7PHMC-41844226' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
       "file": "index:MWP89KEC-7F9911C4",
       "rule": "rejected-link",
-      "detail": "related → 'MWP942Q7-3E1CE3F8' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWP89KEC-7F9911C4",
-      "rule": "rejected-link",
-      "detail": "related → 'MWZHKZA9-580AD874' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWP89KE9-5CA26BFA",
-      "rule": "rejected-link",
-      "detail": "related → 'MWPA16O4-913B0D8F' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWP89KE6-947D0134",
-      "rule": "rejected-link",
-      "detail": "related → 'MWPA16NP-F307CE71' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWP89KE6-947D0134",
-      "rule": "rejected-link",
-      "detail": "related → 'MWZHKZA0-612499CC' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWP89KE6-947D0134",
-      "rule": "rejected-link",
-      "detail": "related → 'MWPA16NV-4FFCF6BE' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7PHM9-EC2123C1' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
       "file": "index:MWP89KE3-1A78C2BB",
       "rule": "rejected-link",
-      "detail": "related → 'MWPA16O1-CC6EA6AD' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7PHM9-EC2123C1' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
-      "file": "index:MWP888HX-9EF62C70",
+      "file": "index:MWP80FKW-BE8B476E",
       "rule": "rejected-link",
-      "detail": "related → 'MWP942PY-5EF7032A' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7LTBE-E4F406FE' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
-      "file": "index:MWP86K27-E36FC029",
+      "file": "index:MWP7QJEL-0AF70B09",
       "rule": "rejected-link",
-      "detail": "related → 'MWP942Q7-3E1CE3F8' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7LTBE-E4F406FE' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
-      "file": "index:MWP82NI3-4EAF5580",
+      "file": "index:MWP7LTBE-E4F406FE",
       "rule": "rejected-link",
-      "detail": "related → 'MWP942PY-5EF7032A' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWP81YZO-24DCE87C",
-      "rule": "rejected-link",
-      "detail": "related → 'MWP942PY-5EF7032A' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWP7PHMF-9C500DEA",
-      "rule": "rejected-link",
-      "detail": "related → 'MWP942QG-F15146A5' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWP7PHMF-9C500DEA",
-      "rule": "rejected-link",
-      "detail": "related → 'MWP942PY-5EF7032A' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWP7PHMF-9C500DEA",
-      "rule": "rejected-link",
-      "detail": "related → 'MWZHKZ9X-CB2DBFCD' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWP7PHMC-41844226",
-      "rule": "rejected-link",
-      "detail": "related → 'MWPA16O7-287F34C5' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWP7PHMC-41844226",
-      "rule": "rejected-link",
-      "detail": "related → 'MWP942PY-5EF7032A' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWP7PHM6-789F4B23",
-      "rule": "rejected-link",
-      "detail": "related → 'MWZHKZAC-93FEB903' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWP7PHM6-789F4B23",
-      "rule": "rejected-link",
-      "detail": "related → 'MWP89KEL-24505B6D' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWP7PHM6-789F4B23",
-      "rule": "rejected-link",
-      "detail": "related → 'MWP89KEF-808B79A0' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWP7PHM0-4AECED9E",
-      "rule": "rejected-link",
-      "detail": "related → 'MWP942QA-90A0C107' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWP7PHM0-4AECED9E",
-      "rule": "rejected-link",
-      "detail": "related → 'MWP942QG-F15146A5' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWP7PHLX-B52303F9",
-      "rule": "rejected-link",
-      "detail": "related → 'MWZHKZ9X-CB2DBFCD' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWP7PHLX-B52303F9",
-      "rule": "rejected-link",
-      "detail": "nearDuplicates → 'MWZHKZA9-580AD874' zeigt auf rejected Eintrag"
+      "detail": "nearDuplicates → 'MWP7LELE-4DE91303' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
       "file": "index:MWP7LELE-4DE91303",
       "rule": "rejected-link",
-      "detail": "related → 'MX2ZLQ4E-115D33F5' zeigt auf rejected Eintrag"
+      "detail": "nearDuplicates → 'MWP7LTBE-E4F406FE' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
-      "file": "index:MWHLYYWS-7B7C3E63",
+      "file": "index:MWJ1GEC3-E3430FB8",
       "rule": "rejected-link",
-      "detail": "related → 'MWPA16NV-4FFCF6BE' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7PHMC-41844226' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
-      "file": "index:MWHLW24R-959992F9",
+      "file": "index:MWJ1CFX6-DB36677A",
       "rule": "rejected-link",
-      "detail": "related → 'MWPA16NS-54BBB39F' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7PHM9-EC2123C1' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
       "file": "index:MWG6JE3B-DEC4B0CF",
       "rule": "rejected-link",
-      "detail": "related → 'MX2ZLQ4E-115D33F5' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7LELE-4DE91303' zeigt auf rejected Eintrag"
+    },
+    {
+      "level": "warning",
+      "file": "index:MWG6JE3B-DEC4B0CF",
+      "rule": "rejected-link",
+      "detail": "nearDuplicates → 'MWP7LTBE-E4F406FE' zeigt auf rejected Eintrag"
+    },
+    {
+      "level": "warning",
+      "file": "index:MWG6I8ZX-F0E5CD18",
+      "rule": "rejected-link",
+      "detail": "nearDuplicates → 'MWP7LTBE-E4F406FE' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
       "file": "index:MWG6HW56-B5802350",
       "rule": "rejected-link",
-      "detail": "related → 'MX06HO3S-DBB6931B' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7PHM3-67AB165C' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
       "file": "index:MWG6FM27-B89E8BDB",
       "rule": "rejected-link",
-      "detail": "nearDuplicates → 'MX2ZLQ4E-115D33F5' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7LTBE-E4F406FE' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
-      "file": "index:MWCBE151-93CD5405",
+      "file": "index:MWG6FM27-B89E8BDB",
       "rule": "rejected-link",
-      "detail": "related → 'MWZEMKVK-BC44C005' zeigt auf rejected Eintrag"
+      "detail": "nearDuplicates → 'MWP7LELE-4DE91303' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
-      "file": "index:MWCBDLHP-AB013ACE",
+      "file": "index:MWDSDR89-C66887AA",
       "rule": "rejected-link",
-      "detail": "related → 'MX06NBGO-2CCB3021' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWCBDLHP-AB013ACE",
-      "rule": "rejected-link",
-      "detail": "related → 'MWZEMKVK-BC44C005' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWCBBQKL-81492C6E",
-      "rule": "rejected-link",
-      "detail": "related → 'MWP89KEF-808B79A0' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWCBAA3Y-37D6F0FA",
-      "rule": "rejected-link",
-      "detail": "related → 'MWZHKZA9-580AD874' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWCB9SJH-EC316077",
-      "rule": "rejected-link",
-      "detail": "related → 'MWZEMKVK-BC44C005' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWCB9C3X-1CC3BC23",
-      "rule": "rejected-link",
-      "detail": "related → 'MX06NBGO-2CCB3021' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWCB7L4B-A3A5FE6F",
-      "rule": "rejected-link",
-      "detail": "related → 'MWP89KEF-808B79A0' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWCB5P7V-7DCEAAEA",
-      "rule": "rejected-link",
-      "detail": "related → 'MX06NBGO-2CCB3021' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWCB2NN3-B5D0CDE0",
-      "rule": "rejected-link",
-      "detail": "related → 'MWP89KEO-68E6B82A' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWCB29W6-AB848990",
-      "rule": "rejected-link",
-      "detail": "related → 'MX06NBGO-2CCB3021' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7PHM6-789F4B23' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
       "file": "index:MWCB10O8-C4E51F37",
       "rule": "rejected-link",
-      "detail": "related → 'MX2ZLQ4E-115D33F5' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7LELE-4DE91303' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
-      "file": "index:MWCAXXDI-83630FEA",
+      "file": "index:MW566TO0-ABBD4330",
       "rule": "rejected-link",
-      "detail": "related → 'MX06NBGO-2CCB3021' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWCASQWB-784A4D0A",
-      "rule": "rejected-link",
-      "detail": "related → 'MWP89KEL-24505B6D' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWCASQWB-784A4D0A",
-      "rule": "rejected-link",
-      "detail": "related → 'MX06NBGO-2CCB3021' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWCASQWB-784A4D0A",
-      "rule": "rejected-link",
-      "detail": "related → 'MWZEMKVK-BC44C005' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWCAPP8K-8C6D82CA",
-      "rule": "rejected-link",
-      "detail": "related → 'MX06NBGO-2CCB3021' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWCAPD18-26E5EAC3",
-      "rule": "rejected-link",
-      "detail": "related → 'MWP89KEL-24505B6D' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MASTER-03059588",
-      "rule": "rejected-link",
-      "detail": "related → 'MWP942QD-1A3FDA7E' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MW566TOD-84C09B94",
-      "rule": "rejected-link",
-      "detail": "related → 'MWZHKZA0-612499CC' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MW566TOD-84C09B94",
-      "rule": "rejected-link",
-      "detail": "related → 'MWZHKZ9X-CB2DBFCD' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MW566TOA-BC003CB2",
-      "rule": "rejected-link",
-      "detail": "nearDuplicates → 'MWZHKZA3-841FB5DE' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7PHM3-67AB165C' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
       "file": "index:MW566TO7-1538114F",
       "rule": "rejected-link",
-      "detail": "related → 'MWP89KEC-7F9911C4' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MW566TO7-1538114F",
-      "rule": "rejected-link",
-      "detail": "related → 'MWP942Q7-3E1CE3F8' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7PHM9-EC2123C1' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
       "file": "index:MW566TNX-A16A2897",
       "rule": "rejected-link",
-      "detail": "related → 'MWZHKZ9X-CB2DBFCD' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MW566TNX-A16A2897",
-      "rule": "rejected-link",
-      "detail": "related → 'MWP942PY-5EF7032A' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7PHLX-B52303F9' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
       "file": "index:MW566TO3-969C6466",
       "rule": "rejected-link",
-      "detail": "related → 'MWZHKZA6-A56A24E4' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7PHMC-41844226' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
-      "file": "index:MW566TO3-969C6466",
+      "file": "index:MV9NMWL2-5669B857",
       "rule": "rejected-link",
-      "detail": "related → 'MWP942PY-5EF7032A' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7PHLX-B52303F9' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
-      "file": "index:MUY7RXCI-E899056E",
+      "file": "index:MUY7RXCI-C4CF7B92",
       "rule": "rejected-link",
-      "detail": "related → 'MWZHKZ9X-CB2DBFCD' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7PHM3-67AB165C' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
-      "file": "index:MUY7RXCI-D36BB4D6",
+      "file": "index:MUY7RXCI-012FC8A7",
       "rule": "rejected-link",
-      "detail": "related → 'MWZHKZA6-A56A24E4' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7PHM9-EC2123C1' zeigt auf rejected Eintrag"
+    },
+    {
+      "level": "warning",
+      "file": "index:MQ5C1KZ4-D6D52E94",
+      "rule": "rejected-link",
+      "detail": "related → 'MWP7PHM3-67AB165C' zeigt auf rejected Eintrag"
+    },
+    {
+      "level": "warning",
+      "file": "index:MPMSRF6V-7FEB2991",
+      "rule": "rejected-link",
+      "detail": "related → 'MWP7LTBE-E4F406FE' zeigt auf rejected Eintrag"
+    },
+    {
+      "level": "warning",
+      "file": "index:MPMSRF6V-7FEB2991",
+      "rule": "rejected-link",
+      "detail": "nearDuplicates → 'MWP7LELE-4DE91303' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
       "file": "index:MP8OB1IU-F6C31DC7",
       "rule": "rejected-link",
-      "detail": "related → 'MX2ZLQ4E-115D33F5' zeigt auf rejected Eintrag"
+      "detail": "nearDuplicates → 'MWP7LELE-4DE91303' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
-      "file": "index:MP8O3GQD-92E9E9C7",
+      "file": "index:MP8OB1IU-F6C31DC7",
       "rule": "rejected-link",
-      "detail": "related → 'MWP942QD-1A3FDA7E' zeigt auf rejected Eintrag"
+      "detail": "nearDuplicates → 'MWP7LTBE-E4F406FE' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
-      "file": "index:MOQ7HGW3-608EA4FA",
+      "file": "index:MOOVXCI4-822961D2",
       "rule": "rejected-link",
-      "detail": "related → 'MX2ZLQ4E-115D33F5' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7LTBE-E4F406FE' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
-      "file": "index:MOOUGMII-D6D90141",
+      "file": "index:MOOVXCI4-822961D2",
       "rule": "rejected-link",
-      "detail": "related → 'MX06NBGO-2CCB3021' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7LELE-4DE91303' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
-      "file": "index:MOOUGMII-D6D90141",
+      "file": "index:MOOUBJCR-6BA260F8",
       "rule": "rejected-link",
-      "detail": "related → 'MWZEMKVK-BC44C005' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MOOU6X9D-4A49EE98",
-      "rule": "rejected-link",
-      "detail": "related → 'MX06NBGO-2CCB3021' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7PHM6-789F4B23' zeigt auf rejected Eintrag"
     },
     {
       "level": "warning",
       "file": "index:MOOJYUM5-27711091",
       "rule": "rejected-link",
-      "detail": "related → 'MX06NBGO-2CCB3021' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MOOJTTVY-E78AA6E5",
-      "rule": "rejected-link",
-      "detail": "related → 'MWZHKZA3-841FB5DE' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MOHV99XP-6917F19F",
-      "rule": "rejected-link",
-      "detail": "related → 'MWZEMKVK-BC44C005' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MOHBQH8Z-BE771676",
-      "rule": "rejected-link",
-      "detail": "related → 'MWZEMKVK-BC44C005' zeigt auf rejected Eintrag"
+      "detail": "related → 'MWP7PHM3-67AB165C' zeigt auf rejected Eintrag"
     }
   ],
   "aggregates": {
@@ -1644,8 +1296,8 @@
     },
     "byStatus": {
       "published": 355,
-      "raw": 257,
-      "rejected": 61,
+      "raw": 243,
+      "rejected": 75,
       "approved": 50
     },
     "orphanNodeIds": [
@@ -1668,7 +1320,7 @@
       "vorwort",
       "weiterdenken"
     ],
-    "danglingLinks": 114,
+    "danglingLinks": 56,
     "redundantDuplicates": 4
   }
 }
