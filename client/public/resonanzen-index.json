@@ -339,7 +339,11 @@
       "werkVoiceScore": 0.8209032722757698,
       "corpusVoiceScore": 0.7934995892204427,
       "conceptVoiceScore": 0.7318959157339853,
-      "conceptAnchor": "echo"
+      "conceptAnchor": "echo",
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort verharrt trotz poetischer Dichte in anthropologisierenden Behauptungen und erreicht nicht die kühle Strenge des Werks, sondern simuliert philosophische Tiefe.",
+      "ai_score_at": "2026-12-20T01:47:05.483Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MXUXEBLY-884E1288",
