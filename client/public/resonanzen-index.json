@@ -759,7 +759,11 @@
       "werkVoiceScore": 0.7883463237865578,
       "corpusVoiceScore": 0.736925528526471,
       "conceptVoiceScore": 0.6735881587644568,
-      "conceptAnchor": "raumfaltung"
+      "conceptAnchor": "raumfaltung",
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort verharrt in der Paraphrase der Leser-Vorlage, nutzt Werkbegriffe rein additiv und leistet keinen eigenständigen, über den Impuls hinausweisenden Erkenntnisschritt.",
+      "ai_score_at": "2026-12-20T01:47:51.829Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MXUX9FRJ-4423B6C2",
