@@ -454,7 +454,11 @@
       "werkVoiceScore": 0.8708582840161566,
       "corpusVoiceScore": 0.8154969544995991,
       "conceptVoiceScore": 0.7526911680434853,
-      "conceptAnchor": "echo-kammer"
+      "conceptAnchor": "echo-kammer",
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort verharrt trotz eleganter Diktion in einer Paraphrase des Bekannten und wagt keinen eigenen, hergeleiteten Denkschritt über das Vorfindliche hinaus.",
+      "ai_score_at": "2026-12-20T01:47:20.006Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MXUXCH3F-B7C4E60F",
