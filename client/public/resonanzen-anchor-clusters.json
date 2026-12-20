@@ -1,32 +1,6 @@
 {
-  "generatedAt": "2026-12-19T21:49:08.899Z",
+  "generatedAt": "2026-12-20T01:47:54.898Z",
   "clusters": [
-    {
-      "anchor": "dialog:raumfaltung+weltfaltung",
-      "endpoint": "dialog",
-      "variantIds": [
-        "MXUXBCW5-9399E8A2",
-        "MWP81YZO-24DCE87C",
-        "MWP7O1LR-9E27750E"
-      ],
-      "lastVariantTs": "2026-12-19T21:22:49.734Z",
-      "masterId": "MASTER-70E7430C",
-      "masterTs": "2026-11-20T17:09:17.199Z",
-      "masterStale": true
-    },
-    {
-      "anchor": "chapter:band1-kap5",
-      "endpoint": "chapter",
-      "variantIds": [
-        "MXOHBNAN-3525928A",
-        "MWJ1GEC3-E3430FB8",
-        "MWCAW9PI-E08E90ED"
-      ],
-      "lastVariantTs": "2026-12-15T09:08:32.303Z",
-      "masterId": "MASTER-5AF4690D",
-      "masterTs": "2026-11-16T12:23:24.560Z",
-      "masterStale": true
-    },
     {
       "anchor": "dialog:lm-spiegel+zeit+sein+werden",
       "endpoint": "dialog",
@@ -270,6 +244,19 @@
       "masterStale": false
     },
     {
+      "anchor": "dialog:raumfaltung+weltfaltung",
+      "endpoint": "dialog",
+      "variantIds": [
+        "MXUXBCW5-9399E8A2",
+        "MWP81YZO-24DCE87C",
+        "MWP7O1LR-9E27750E"
+      ],
+      "lastVariantTs": "2026-12-19T21:22:49.734Z",
+      "masterId": "MASTER-2FB49AE9",
+      "masterTs": "2026-12-20T01:46:44.728Z",
+      "masterStale": false
+    },
+    {
       "anchor": "dialog:wesen+antwort",
       "endpoint": "dialog",
       "variantIds": [
@@ -332,6 +319,19 @@
       "lastVariantTs": "2026-12-16T08:54:01.543Z",
       "masterId": "MASTER-5CBAAC08",
       "masterTs": "2026-12-19T21:48:53.904Z",
+      "masterStale": false
+    },
+    {
+      "anchor": "chapter:band1-kap5",
+      "endpoint": "chapter",
+      "variantIds": [
+        "MXOHBNAN-3525928A",
+        "MWJ1GEC3-E3430FB8",
+        "MWCAW9PI-E08E90ED"
+      ],
+      "lastVariantTs": "2026-12-15T09:08:32.303Z",
+      "masterId": "MASTER-1299A89D",
+      "masterTs": "2026-12-20T01:46:48.404Z",
       "masterStale": false
     },
     {
@@ -800,6 +800,6 @@
     "totalAnchors": 355,
     "withMultipleVariants": 58,
     "withMaster": 57,
-    "staleMasters": 2
+    "staleMasters": 0
   }
 }

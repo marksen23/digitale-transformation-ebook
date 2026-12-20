@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-19T21:49:04.100Z",
+  "generatedAt": "2026-12-20T01:47:52.461Z",
   "perNode": {
     "resonanzvernunft": {
-      "count": 43,
+      "count": 42,
       "endpoints": {
-        "path-analyse": 28,
+        "path-analyse": 27,
         "dialog": 8,
         "analyse": 7
       }
@@ -82,9 +82,9 @@
       }
     },
     "erkenntnis": {
-      "count": 55,
+      "count": 54,
       "endpoints": {
-        "path-analyse": 14,
+        "path-analyse": 13,
         "dialog": 31,
         "analyse": 10
       }
@@ -202,19 +202,19 @@
       }
     },
     "selbst": {
-      "count": 26,
+      "count": 25,
       "endpoints": {
-        "path-analyse": 15,
         "dialog": 3,
+        "path-analyse": 14,
         "analyse": 8
       }
     },
     "andere": {
-      "count": 22,
+      "count": 21,
       "endpoints": {
         "dialog": 8,
-        "path-analyse": 5,
-        "analyse": 9
+        "analyse": 9,
+        "path-analyse": 4
       }
     },
     "welt": {
@@ -250,10 +250,10 @@
       }
     },
     "lm-spiegel": {
-      "count": 53,
+      "count": 52,
       "endpoints": {
         "dialog": 36,
-        "path-analyse": 9,
+        "path-analyse": 8,
         "analyse": 8
       }
     },
@@ -297,11 +297,11 @@
       }
     },
     "transformatives-drittes": {
-      "count": 17,
+      "count": 16,
       "endpoints": {
-        "path-analyse": 2,
         "analyse": 10,
-        "dialog": 5
+        "dialog": 5,
+        "path-analyse": 1
       }
     },
     "entfremdung": {
@@ -420,7 +420,7 @@
   },
   "stats": {
     "minCount": 15,
-    "maxCount": 55,
+    "maxCount": 54,
     "median": 19,
     "totalNodes": 50,
     "zeroResonanceNodes": []

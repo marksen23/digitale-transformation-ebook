@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-19T21:44:10.324Z",
-  "filesChecked": 715,
+  "generatedAt": "2026-12-20T01:47:36.102Z",
+  "filesChecked": 723,
   "errors": 0,
-  "warnings": 146,
+  "warnings": 157,
   "issues": [
     {
       "level": "warning",
@@ -81,6 +81,30 @@
       "file": "content/resonanzen/master/analyse/analyse_werden-zeit.md",
       "rule": "path-mismatch",
       "detail": "file path doesn't match endpoint analyse"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/master/chapter/chapter_band1-kap3.md",
+      "rule": "orphan-nodeid",
+      "detail": "nodeId 'band1-kap3' not found in conceptGraph NODES"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/master/chapter/chapter_band1-kap3.md",
+      "rule": "path-mismatch",
+      "detail": "file path doesn't match endpoint chapter"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/master/chapter/chapter_band1-kap4.md",
+      "rule": "orphan-nodeid",
+      "detail": "nodeId 'band1-kap4' not found in conceptGraph NODES"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/master/chapter/chapter_band1-kap4.md",
+      "rule": "path-mismatch",
+      "detail": "file path doesn't match endpoint chapter"
     },
     {
       "level": "warning",
@@ -294,6 +318,12 @@
     },
     {
       "level": "warning",
+      "file": "content/resonanzen/master/dialog/dialog_lm-spiegel-andere.md",
+      "rule": "path-mismatch",
+      "detail": "file path doesn't match endpoint dialog"
+    },
+    {
+      "level": "warning",
       "file": "content/resonanzen/master/dialog/dialog_lm-spiegel-zeit-sein-werden.md",
       "rule": "path-mismatch",
       "detail": "file path doesn't match endpoint dialog"
@@ -319,6 +349,18 @@
     {
       "level": "warning",
       "file": "content/resonanzen/master/dialog/dialog_schatten-licht.md",
+      "rule": "path-mismatch",
+      "detail": "file path doesn't match endpoint dialog"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/master/dialog/dialog_schweigen-gelassenheit.md",
+      "rule": "path-mismatch",
+      "detail": "file path doesn't match endpoint dialog"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/master/dialog/dialog_schweigen-zeit.md",
       "rule": "path-mismatch",
       "detail": "file path doesn't match endpoint dialog"
     },
@@ -354,7 +396,31 @@
     },
     {
       "level": "warning",
+      "file": "content/resonanzen/master/dialog/dialog_wesen-antwort.md",
+      "rule": "path-mismatch",
+      "detail": "file path doesn't match endpoint dialog"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/master/passage/passage_809b3f92.md",
+      "rule": "orphan-nodeid",
+      "detail": "nodeId '809b3f92' not found in conceptGraph NODES"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/master/passage/passage_809b3f92.md",
+      "rule": "path-mismatch",
+      "detail": "file path doesn't match endpoint passage"
+    },
+    {
+      "level": "warning",
       "file": "content/resonanzen/master/path-analyse/path-analyse_antwort-zwischen.md",
+      "rule": "path-mismatch",
+      "detail": "file path doesn't match endpoint path-analyse"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/master/path-analyse/path-analyse_dazwischenintelligenz-erkenntnis.md",
       "rule": "path-mismatch",
       "detail": "file path doesn't match endpoint path-analyse"
     },
@@ -884,21 +950,24 @@
   "aggregates": {
     "byEndpoint": {
       "analyse": 181,
-      "chapter": 75,
-      "dialog": 184,
-      "path-analyse": 94,
+      "chapter": 77,
+      "dialog": 188,
+      "passage": 27,
+      "path-analyse": 95,
       "enkidu": 77,
       "graph-chat": 69,
-      "passage": 26,
       "translate": 9
     },
     "byStatus": {
-      "published": 337,
+      "published": 345,
       "raw": 300,
       "rejected": 28,
       "approved": 50
     },
     "orphanNodeIds": [
+      "809b3f92",
+      "band1-kap3",
+      "band1-kap4",
       "band1-kap5",
       "band2-kap2",
       "band2-kap3",

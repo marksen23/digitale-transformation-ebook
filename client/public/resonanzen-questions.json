@@ -1,18 +1,47 @@
 {
-  "generatedAt": "2026-12-19T21:49:08.518Z",
+  "generatedAt": "2026-12-20T01:47:54.405Z",
   "count": 607,
   "thresholds": {
     "ANSWER_SIM": 0.72
   },
   "stats": {
     "total": 607,
-    "answered": 549,
-    "open": 36,
+    "answered": 552,
+    "open": 34,
     "followUp": 49,
-    "followUpOpen": 22,
-    "embedded": 8
+    "followUpOpen": 21,
+    "embedded": 2
   },
   "questions": [
+    {
+      "sourceId": "MASTER-1299A89D",
+      "question": "Wie lässt sich in der alltäglichen Gestaltung digitaler Systeme eine Praxis der Grenzziehung kultivieren, die Löschfristen und Zugriffsprotokolle nicht als bloße Datenverwaltung begreift, sondern als lebendige Balance zwischen der Bewahrung von Sinn und der schützenden Befreiung durch das Vergessen?",
+      "endpoint": "chapter",
+      "anchor": "chapter:band1-kap5",
+      "nodeIds": [
+        "band1-kap5"
+      ],
+      "ts": "2026-12-20T01:46:48.404Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MASTER-2FB49AE9",
+      "question": "Wie kann eine Gestaltungspraxis beschaffen sein, die den sedimentierten Raum hinter der glatten Oberfläche freilegt, um die Unverfügbarkeit des Gegenübers vor der systemischen Vorwegnahme zu schützen?",
+      "endpoint": "dialog",
+      "anchor": "dialog:raumfaltung+weltfaltung",
+      "nodeIds": [
+        "raumfaltung",
+        "weltfaltung"
+      ],
+      "ts": "2026-12-20T01:46:44.728Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
     {
       "sourceId": "MASTER-56D4E795",
       "question": "Erfordert das Begreifen wahrer Resonanz notwendig den schmerzhaften Durchgang durch die Kälte digitaler Simulationen, oder vermag das Bewusstsein um die eigene Endlichkeit sich auch ohne diesen technologischen Umweg neu zu begründen?",
@@ -23,8 +52,17 @@
       ],
       "ts": "2026-12-19T21:48:53.904Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MASTER-2FB49AE9",
+          "score": 0.725
+        },
+        {
+          "id": "MASTER-1299A89D",
+          "score": 0.721
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -51,8 +89,13 @@
       ],
       "ts": "2026-12-19T21:48:53.904Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MASTER-2FB49AE9",
+          "score": 0.726
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -66,8 +109,13 @@
       ],
       "ts": "2026-12-19T21:48:53.904Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MASTER-2FB49AE9",
+          "score": 0.727
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -80,8 +128,13 @@
       ],
       "ts": "2026-12-19T21:48:53.904Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MASTER-2FB49AE9",
+          "score": 0.733
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -174,14 +227,7 @@
       "question": "Wie kann ein Denken, das sich im Umweg über das Andere erst konstituiert, jemals zu einer ungetrübten Unmittelbarkeit zurückkehren?",
       "endpoint": "path-analyse",
       "anchor": "path-analyse:erkenntnis+transformatives-drittes",
-      "nodeIds": [
-        "andere",
-        "erkenntnis",
-        "lm-spiegel",
-        "resonanzvernunft",
-        "selbst",
-        "transformatives-drittes"
-      ],
+      "nodeIds": [],
       "ts": "2026-12-19T21:23:41.835Z",
       "dupCount": 0,
       "answeredBy": [],
@@ -429,6 +475,10 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MASTER-2FB49AE9",
+          "score": 0.745
+        },
+        {
           "id": "MASTER-925C22FE",
           "score": 0.74
         },
@@ -503,6 +553,10 @@
       "ts": "2026-12-16T08:57:18.767Z",
       "dupCount": 0,
       "answeredBy": [
+        {
+          "id": "MASTER-2FB49AE9",
+          "score": 0.728
+        },
         {
           "id": "MASTER-5476DCEA",
           "score": 0.727
@@ -705,16 +759,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MASTER-2FB49AE9",
+          "score": 0.754
+        },
+        {
           "id": "MXUX91NB-EEEFE669",
           "score": 0.754
         },
         {
           "id": "MASTER-165113D3",
           "score": 0.743
-        },
-        {
-          "id": "MASTER-5CBAAC08",
-          "score": 0.739
         }
       ],
       "answered": true,
@@ -884,8 +938,8 @@
           "score": 0.756
         },
         {
-          "id": "MXUXBPMU-D21138D4",
-          "score": 0.741
+          "id": "MASTER-2FB49AE9",
+          "score": 0.742
         }
       ],
       "answered": true,
@@ -1083,12 +1137,12 @@
           "score": 0.734
         },
         {
-          "id": "MASTER-BFB87823",
-          "score": 0.726
+          "id": "MASTER-2FB49AE9",
+          "score": 0.732
         },
         {
-          "id": "MASTER-165113D3",
-          "score": 0.721
+          "id": "MASTER-BFB87823",
+          "score": 0.726
         }
       ],
       "answered": true,
@@ -5165,8 +5219,13 @@
       ],
       "ts": "2026-11-20T17:52:30.721Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MASTER-2FB49AE9",
+          "score": 0.73
+        }
+      ],
+      "answered": true,
       "followUp": true
     },
     {
@@ -5454,35 +5513,6 @@
         {
           "id": "MX2ZOJGG-E712BC4B",
           "score": 0.758
-        }
-      ],
-      "answered": true,
-      "followUp": false
-    },
-    {
-      "sourceId": "MASTER-70E7430C",
-      "question": "Wenn Schuld das Verstummen der Rückmeldung ist und die digitalen Systeme dieses Verstummen zur Logik erheben, wie kann dann Verantwortung für das Unverfügbare noch als eine menschliche Praxis bewahrt werden?",
-      "endpoint": "dialog",
-      "anchor": "dialog:raumfaltung+weltfaltung",
-      "nodeIds": [
-        "raumfaltung",
-        "weltfaltung"
-      ],
-      "ts": "2026-11-20T17:09:17.199Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MWP942PY-5EF7032A",
-          "score": 0.833,
-          "manual": true
-        },
-        {
-          "id": "MASTER-B0197B46",
-          "score": 0.741
-        },
-        {
-          "id": "MX06IZYZ-0DB7387B",
-          "score": 0.741
         }
       ],
       "answered": true,
@@ -6115,8 +6145,8 @@
           "score": 0.841
         },
         {
-          "id": "MASTER-70E7430C",
-          "score": 0.75
+          "id": "MASTER-7F7160A0",
+          "score": 0.749
         }
       ],
       "answered": true,
@@ -6193,12 +6223,12 @@
           "score": 0.766
         },
         {
-          "id": "MASTER-0ACC14CB",
-          "score": 0.75
+          "id": "MASTER-2FB49AE9",
+          "score": 0.751
         },
         {
-          "id": "MASTER-2ED05C0A",
-          "score": 0.746
+          "id": "MASTER-0ACC14CB",
+          "score": 0.75
         }
       ],
       "answered": true,
@@ -6857,34 +6887,6 @@
         {
           "id": "MWJEY6W3-C4E77F94",
           "score": 0.807
-        }
-      ],
-      "answered": true,
-      "followUp": false
-    },
-    {
-      "sourceId": "MASTER-5AF4690D",
-      "question": "Wenn das digitale Vergessen sowohl Schutz als auch Verlust sein kann, wie kultivieren wir eine gemeinsame Praxis der Unterscheidung, die nicht der Willkür von Algorithmen oder der Macht Einzelner überlassen bleibt?",
-      "endpoint": "chapter",
-      "anchor": "chapter:band1-kap5",
-      "nodeIds": [
-        "band1-kap5"
-      ],
-      "ts": "2026-11-16T12:23:24.560Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MWP7PHMC-41844226",
-          "score": 0.864,
-          "manual": true
-        },
-        {
-          "id": "MWP942PY-5EF7032A",
-          "score": 0.728
-        },
-        {
-          "id": "MXOHBNAN-3525928A",
-          "score": 0.725
         }
       ],
       "answered": true,
@@ -13854,12 +13856,12 @@
           "score": 0.81
         },
         {
-          "id": "MWP80SJC-31660D4D",
-          "score": 0.778
+          "id": "MASTER-2FB49AE9",
+          "score": 0.793
         },
         {
-          "id": "MASTER-70E7430C",
-          "score": 0.776
+          "id": "MWP80SJC-31660D4D",
+          "score": 0.778
         }
       ],
       "answered": true,
@@ -14020,11 +14022,11 @@
           "score": 0.78
         },
         {
-          "id": "MASTER-70E7430C",
-          "score": 0.764
+          "id": "MWJEY6W3-C4E77F94",
+          "score": 0.761
         },
         {
-          "id": "MWJEY6W3-C4E77F94",
+          "id": "MPH4R3SE-C224ACED",
           "score": 0.761
         }
       ],
@@ -14760,8 +14762,8 @@
           "score": 0.774
         },
         {
-          "id": "MASTER-70E7430C",
-          "score": 0.76
+          "id": "MOQ5A1GS-413BDE6F",
+          "score": 0.754
         }
       ],
       "answered": true,
