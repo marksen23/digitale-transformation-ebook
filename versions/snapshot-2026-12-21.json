@@ -1,8 +1,8 @@
 {
   "date": "2026-12-21",
-  "generatedAt": "2026-12-21T11:21:02.230Z",
-  "commit": "1271c678c121e03a850c05a17a962e85f8a7976e",
-  "triggeredBy": "1bc50cc2ad5938fe4f2dc8707fcff06ce8a9dd63",
+  "generatedAt": "2026-12-21T11:24:17.093Z",
+  "commit": "7555a3c0fed50783ac9409d69b85c17958e9bf4a",
+  "triggeredBy": "0d65bb3fe2ccb06b52c9033933e35c50abd27b0e",
   "filesChecked": 723,
   "aggregates": {
     "byEndpoint": {
@@ -41,10 +41,10 @@
       "vorwort",
       "weiterdenken"
     ],
-    "danglingLinks": 76,
+    "danglingLinks": 0,
     "redundantDuplicates": 4
   },
   "errors": 0,
-  "warnings": 233,
+  "warnings": 157,
   "recovery": false
 }
