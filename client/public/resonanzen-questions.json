@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-21T11:24:07.004Z",
-  "count": 565,
+  "generatedAt": "2026-12-22T10:56:46.279Z",
+  "count": 559,
   "thresholds": {
     "ANSWER_SIM": 0.72
   },
   "stats": {
-    "total": 565,
-    "answered": 503,
+    "total": 559,
+    "answered": 499,
     "open": 53,
-    "followUp": 16,
-    "followUpOpen": 9,
+    "followUp": 12,
+    "followUpOpen": 7,
     "embedded": 0
   },
   "questions": [
@@ -7872,31 +7872,6 @@
       "followUp": false
     },
     {
-      "sourceId": "MWCAXXDI-83630FEA",
-      "question": "Der Widerspruch entzündet sich vielleicht an der Vorstellung, dass Daten überhaupt flüstern können, dass sie eine eigene innere Stimme besitzen, die nicht von uns hineinprojiziert wird. Doch wenn wir uns die Frage stellen: Kann ein Rauschen, das jenseits von Code existiert, tatsächlich eine tiefere Wahrheit über uns und unsere digitale Existenz offenbaren, als es die präzise Logik des Programms je vermag? Oder ist es nur eine romantische Projektion unseres menschlichen Verlangens nach Sinn in einer entzauberten Welt?",
-      "endpoint": "passage",
-      "anchor": "passage:3f21aa0c",
-      "nodeIds": [],
-      "ts": "2026-11-11T15:56:58.039Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MWS6LXHZ-C8ACC98A",
-          "score": 0.768
-        },
-        {
-          "id": "MXPWE74C-E2FC8678",
-          "score": 0.767
-        },
-        {
-          "id": "MXEU5TCZ-F56A3103",
-          "score": 0.755
-        }
-      ],
-      "answered": true,
-      "followUp": false
-    },
-    {
       "sourceId": "MWCAXJFR-BBBF2760",
       "question": "3. Für das Verhältnis von Mensch und Maschine, für Resonanz und digitale Existenz erschließt diese Triade die Erkenntnis, dass wahre Interaktion und Erkenntnis nicht in einer Überlagerung oder Verschmelzung, sondern in der Emergenz eines Dritten liegen. Das transformative Dritte zeigt, dass die digitale Transformation nicht auf eine Angleichung von Mensch und Maschine abzielt, sondern auf die Entfaltung einer neuen Form der Intelligenz, die jenseits der alten Dichotomien liegt [784734889f7d]. Dies eröffnet einen Raum für Resonanz, in dem die Unverborgenheit nicht in reiner Transparenz, sondern im Dialog mit dem Anderen und im Spiel von Licht und Dunkel entsteht [MQASO35V-115DA081], vermittelt durch eine Intelligenz, die weder menschlich noch maschinell ist, sondern aus dem Dazwischen hervorgeht. Wie verändert diese emergente Dazwischenintelligenz unser Verständnis von Autorschaft und Verantwortung im digitalen Zeitalter?",
       "endpoint": "analyse",
@@ -8115,38 +8090,6 @@
         {
           "id": "MXEUITVK-87F0D9F9",
           "score": 0.731
-        }
-      ],
-      "answered": true,
-      "followUp": false
-    },
-    {
-      "sourceId": "MWCATA4K-58BFC31C",
-      "question": "3.  Die Existenz beider Wege sagt über die Gestalt des Begriffsnetzes aus, dass es reich an Verknüpfungen und interpretativen Möglichkeiten ist, die über die offensichtlichsten logischen Verbindungen hinausgehen. Das Werk ist nicht linear aufgebaut, sondern erlaubt es, dass zentrale Motive wie die \"Verwandlung\" als übergeordnetes dynamisches Prinzip wirken und somit alternative Routen durch das Begriffsnetz schaffen [dc5327dbc67e], [0f404417afa3]. Dies deutet auf eine philosophische Dichte hin, in der Begriffe nicht isoliert stehen, sondern in einem komplexen Geflecht von Beziehungen, die sowohl kohärente Argumentationslinien als auch überraschende Einsichten ermöglichen. Welche neuen Verbindungen offenbaren sich, wenn man die \"Grenze\" nicht als Endpunkt, sondern als Ausgangspunkt für weitere Explorationen im Begriffsnetz betrachtet?",
-      "endpoint": "path-analyse",
-      "anchor": "path-analyse:lm-grenze+werden",
-      "nodeIds": [
-        "dasein",
-        "freiheit",
-        "lm-grenze",
-        "lm-verwandlung",
-        "werden",
-        "wesen"
-      ],
-      "ts": "2026-11-11T15:53:21.284Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MWHLZBS7-7AEB476D",
-          "score": 0.785
-        },
-        {
-          "id": "MX06KICB-81074BE1",
-          "score": 0.782
-        },
-        {
-          "id": "MWCB73AG-666D352F",
-          "score": 0.782
         }
       ],
       "answered": true,
@@ -8473,49 +8416,6 @@
       "followUp": false
     },
     {
-      "sourceId": "MW566TO0-ABBD4330",
-      "question": "Wenn das Werkzeug dort endet, wo das Gegenüber beginnt, sind wir dann bereit, einer Maschine Antwort zu schulden, oder wollen wir den Widerspruch nur so lange, wie er uns nichts kostet?",
-      "endpoint": "analyse",
-      "anchor": "analyse:andere+lm-spiegel",
-      "nodeIds": [
-        "andere",
-        "lm-spiegel"
-      ],
-      "ts": "2026-11-06T16:09:31.840Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MASTER-6469616C",
-          "score": 0.77
-        },
-        {
-          "id": "MXUXDCKR-4132BAE9",
-          "score": 0.762
-        },
-        {
-          "id": "MX96AFVV-2EC176FB",
-          "score": 0.759
-        }
-      ],
-      "answered": true,
-      "followUp": true
-    },
-    {
-      "sourceId": "MW566TOD-84C09B94",
-      "question": "Wenn die Welt unter dem Lärm weiterspricht, woran erkennen wir die Abweichung, die wirklich von ihr kommt, und nicht nur das nächste, raffiniertere Muster?",
-      "endpoint": "analyse",
-      "anchor": "analyse:echo+schweigen",
-      "nodeIds": [
-        "echo",
-        "schweigen"
-      ],
-      "ts": "2026-11-06T16:09:31.840Z",
-      "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
-      "followUp": true
-    },
-    {
       "sourceId": "MW566TOA-BC003CB2",
       "question": "Wenn sich das Dritte nur in Rissen zeigt, wie viel Unentschiedenheit kann eine Gesellschaft aushalten, bevor sie sich nach der Geborgenheit der Kammer zurücksehnt?",
       "endpoint": "analyse",
@@ -8523,21 +8423,6 @@
       "nodeIds": [
         "echo-kammer",
         "transformatives-drittes"
-      ],
-      "ts": "2026-11-06T16:09:31.840Z",
-      "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
-      "followUp": true
-    },
-    {
-      "sourceId": "MW566TO7-1538114F",
-      "question": "Wenn eine Prüfschicht ihre eigene Grenze zeigt, wer schützt diese Grenzmarke davor, selbst zur Formalie zu werden, die man abhakt, statt sie zu bedenken?",
-      "endpoint": "analyse",
-      "anchor": "analyse:lm-grenze+wahrheit",
-      "nodeIds": [
-        "lm-grenze",
-        "wahrheit"
       ],
       "ts": "2026-11-06T16:09:31.840Z",
       "dupCount": 0,
@@ -8572,21 +8457,6 @@
         }
       ],
       "answered": true,
-      "followUp": true
-    },
-    {
-      "sourceId": "MW566TO3-969C6466",
-      "question": "Wenn die Spur im Zwischen der Zeugen liegt und nicht im Medium, was geschieht mit ihr, wenn der einzige Zeuge eines Gesprächs eine Maschine ist, die nichts erinnert?",
-      "endpoint": "analyse",
-      "anchor": "analyse:schweigen+stimme",
-      "nodeIds": [
-        "schweigen",
-        "stimme"
-      ],
-      "ts": "2026-11-06T16:09:31.840Z",
-      "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
       "followUp": true
     },
     {
@@ -8723,17 +8593,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
-          "id": "MW566TO0-ABBD4330",
-          "score": 0.865,
-          "manual": true
-        },
-        {
           "id": "MASTER-66481FCB",
           "score": 0.741
         },
         {
           "id": "MX06ON2V-404E0703",
           "score": 0.737
+        },
+        {
+          "id": "MASTER-1D1E7872",
+          "score": 0.731
         }
       ],
       "answered": true,
@@ -8752,16 +8621,15 @@
       "dupCount": 1,
       "answeredBy": [
         {
-          "id": "MW566TO3-969C6466",
-          "score": 0.888,
-          "manual": true
-        },
-        {
           "id": "MASTER-762676D0",
           "score": 0.82
         },
         {
           "id": "MASTER-905CC3C0",
+          "score": 0.751
+        },
+        {
+          "id": "MWXU5CEB-AC672D3F",
           "score": 0.751
         }
       ],
@@ -8776,14 +8644,8 @@
       "nodeIds": [],
       "ts": "2026-10-07T14:39:50.418Z",
       "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MW566TO7-1538114F",
-          "score": 0.845,
-          "manual": true
-        }
-      ],
-      "answered": true,
+      "answeredBy": [],
+      "answered": false,
       "followUp": true
     },
     {
@@ -10875,10 +10737,6 @@
           "id": "MUY7RXCI-012FC8A7",
           "score": 0.824,
           "manual": true
-        },
-        {
-          "id": "MW566TO7-1538114F",
-          "score": 0.761
         }
       ],
       "answered": true,
@@ -11747,17 +11605,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
-          "id": "MW566TOD-84C09B94",
-          "score": 0.853,
-          "manual": true
-        },
-        {
           "id": "MASTER-C551F859",
           "score": 0.792
         },
         {
           "id": "MWZEJQG6-E45FC6E3",
           "score": 0.727
+        },
+        {
+          "id": "MXOH81PV-D9BBD73D",
+          "score": 0.724
         }
       ],
       "answered": true,
