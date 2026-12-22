@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-22T10:56:25.058Z",
+  "generatedAt": "2026-12-22T11:00:08.283Z",
   "filesChecked": 723,
   "errors": 0,
-  "warnings": 184,
+  "warnings": 157,
   "issues": [
     {
       "level": "warning",
@@ -945,168 +945,6 @@
       "file": "index:MTDDG179-491119D2",
       "rule": "duplicate-entries",
       "detail": "2× identische Begegnung (endpoint+anchor+Frage) — Bereinigung via dedup-corpus.ts"
-    },
-    {
-      "level": "warning",
-      "file": "index:MXOHBNAN-3525928A",
-      "rule": "rejected-link",
-      "detail": "related → 'MWCAW9PI-E08E90ED' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWZHKZA9-580AD874",
-      "rule": "rejected-link",
-      "detail": "related → 'MW566TO3-969C6466' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWZHKZA6-A56A24E4",
-      "rule": "rejected-link",
-      "detail": "related → 'MW566TO3-969C6466' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWZHKZA0-612499CC",
-      "rule": "rejected-link",
-      "detail": "related → 'MW566TOD-84C09B94' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWZEIUJC-1ED7D79A",
-      "rule": "rejected-link",
-      "detail": "related → 'MWCATA4K-58BFC31C' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWPA16O7-287F34C5",
-      "rule": "rejected-link",
-      "detail": "related → 'MW566TO7-1538114F' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWPA16NV-4FFCF6BE",
-      "rule": "rejected-link",
-      "detail": "related → 'MW566TO0-ABBD4330' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWP942QA-90A0C107",
-      "rule": "rejected-link",
-      "detail": "related → 'MW566TO7-1538114F' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWP942Q7-3E1CE3F8",
-      "rule": "rejected-link",
-      "detail": "related → 'MW566TO7-1538114F' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWP89KEC-7F9911C4",
-      "rule": "rejected-link",
-      "detail": "related → 'MW566TO7-1538114F' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWP7PHMC-41844226",
-      "rule": "rejected-link",
-      "detail": "related → 'MW566TO3-969C6466' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWJ1GEC3-E3430FB8",
-      "rule": "rejected-link",
-      "detail": "related → 'MWCAW9PI-E08E90ED' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWJ1BZO7-B4841C4E",
-      "rule": "rejected-link",
-      "detail": "related → 'MWCATA4K-58BFC31C' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWG6IZQ5-889B7147",
-      "rule": "rejected-link",
-      "detail": "related → 'MWCATA4K-58BFC31C' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWCBE151-93CD5405",
-      "rule": "rejected-link",
-      "detail": "related → 'MWCAW9PI-E08E90ED' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWCAYLHK-2C8B7B73",
-      "rule": "rejected-link",
-      "detail": "related → 'MWCAW9PI-E08E90ED' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWCAUU1H-558EDB1E",
-      "rule": "rejected-link",
-      "detail": "nearDuplicates → 'MWCATA4K-58BFC31C' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWCAQTX8-C55B2BC4",
-      "rule": "rejected-link",
-      "detail": "related → 'MWCAXXDI-83630FEA' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWCAN1TI-4CF2326D",
-      "rule": "rejected-link",
-      "detail": "related → 'MWCAW9PI-E08E90ED' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWCAMC6C-E65E4F14",
-      "rule": "rejected-link",
-      "detail": "related → 'MWCAXXDI-83630FEA' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MW566TO7-1538114F",
-      "rule": "rejected-link",
-      "detail": "related → 'MW566TO3-969C6466' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MUY7RXCI-C4CF7B92",
-      "rule": "rejected-link",
-      "detail": "related → 'MW566TO0-ABBD4330' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MUY7RXCI-D36BB4D6",
-      "rule": "rejected-link",
-      "detail": "related → 'MW566TO3-969C6466' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MUY7RXCI-012FC8A7",
-      "rule": "rejected-link",
-      "detail": "related → 'MW566TO7-1538114F' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MQ5B3FJP-CD835FC2",
-      "rule": "rejected-link",
-      "detail": "nearDuplicates → 'MWCATA4K-58BFC31C' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MPUSJLQF-F4BBBDD9",
-      "rule": "rejected-link",
-      "detail": "related → 'MW566TO7-1538114F' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MPUNXFU1-3B1F056A",
-      "rule": "rejected-link",
-      "detail": "related → 'MWCATA4K-58BFC31C' zeigt auf rejected Eintrag"
     }
   ],
   "aggregates": {
@@ -1146,7 +984,7 @@
       "vorwort",
       "weiterdenken"
     ],
-    "danglingLinks": 27,
+    "danglingLinks": 0,
     "redundantDuplicates": 4
   }
 }
