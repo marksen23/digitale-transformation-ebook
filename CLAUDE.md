@@ -19,6 +19,8 @@ neue Claude-Sessions — egal ob Desktop, Web (claude.ai/code) oder Mobile.
     Embeddings, concept-edges/nodes, werk-chunks) liefert `server/lib/rawAssets.ts`
     aus GitHub-Raw (TTL-Cache) — frisch ohne Redeploy (Render ignoriert
     `client/public/**` in den buildFilters). Eingebackene Kopie = Fallback.
+    **Gelesen wird der Branch aus `GITHUB_REPO_BRANCH` — auf Render
+    `korpus-live`, nicht `main`.** Siehe Fallstrick #21.
   - **Netlify**: abgelöst. `netlify.toml`/`scripts/netlify-ignore.sh` bleiben als
     deprecated-Historie. Grund: Netlify rechnete Build-Minuten ab + jeder Daten-
     Commit triggerte einen Rebuild (Deploy-Churn); Render ist flat-cost.
@@ -353,6 +355,11 @@ Vorläufers landete danach. Live-Append war daran **nicht** beteiligt.
   geschoben).
 - Der Snapshot (`versions/snapshot-*.json`) speichert in `commit` die
   Build-Basis, in `triggeredBy` den Trigger.
+- **Seit #195 (18.12.2026) ist der Daten-Branch `korpus-live`.** Der Vorgang
+  oben blieb derselbe, die Namen wanderten mit: concurrency-Gruppe
+  `corpus-rebuild-korpus-live`, Step „Build-Basis auf aktuellen
+  korpus-live-Tip setzen", Commit-Step nur bei
+  `github.ref == refs/heads/korpus-live`. Siehe Fallstrick #21.
 - Die Konflikt-Recovery bleibt als Netz für Live-Append-Commits, die
   **während** des Builds landen. Treten trotz dieses Fixes noch Serien auf,
   ist das das Signal für Stufe 2 der Entkopplung
@@ -654,6 +661,48 @@ daneben, der beides zusammenhält.
 
 ---
 
+### 21. „Der Gravitations-Verlauf steht still" / „Die Korpus-Artefakte sind Tage alt"
+
+Seit #195 (18.12.2026) leben die **Daten** auf dem Branch `korpus-live`, die
+**Workflow-Definitionen** weiter auf `main`. `validate-corpus`, der
+Tages-Snapshot, die Erkenntnis-Erzeugung und die Leitmotiv-Reparatur checken
+`korpus-live` aus und pushen dorthin (`DATA_BRANCH`), der Live-Append schreibt
+über `GITHUB_REPO_BRANCH` ebenfalls dahin. `sync-korpus-live.yml` öffnet
+täglich einen PR `korpus-live → main` und **mergt ihn nicht**. Der Grund ist
+derselbe wie bei Netlify (Fallstrick #6): jeder Daten-Commit auf `main` zog
+CI- und Deploy-Last nach sich.
+
+**Die Falle ist das Lesen.** Wer `client/public/*.json` im Checkout oder auf
+`main` ansieht, sieht den Stand des zuletzt gemergten Sync-PRs — nicht den
+Korpus. Gemessen am 23.12.2026, als genau das passierte (PR #198 stand offen):
+
+| | `main` | `korpus-live` | live ausgeliefert |
+|---|---|---|---|
+| `resonanzen-index.json` | 18.12. · 383 kuratiert / 691 | 23.12. · **401 / 714** | 23.12. · 401 / 714 |
+| `concept-gravitation.json` | 6 Punkte (12.–18.12.) | **11 Punkte** (12.–23.12.) | — |
+
+Aus der `main`-Kopie allein hätte man geschlossen, der Verlauf sei seit fünf
+Tagen stehengeblieben und Phase A tot. Er lief die ganze Zeit. Die Leser-Fläche
+hing nie an `main`: der Server liest denselben Branch
+(`CORPUS_REPO_BRANCH` → `GITHUB_REPO_BRANCH`, Default `main`, auf Render auf
+`korpus-live` gesetzt — er steht **nicht** in `render.yaml`).
+
+**Also: Korpus-Fragen gegen `korpus-live` prüfen, nicht gegen den Checkout.**
+
+```bash
+gh api "repos/<owner>/<repo>/contents/client/public/<datei>.json?ref=korpus-live" \
+  -H "Accept: application/vnd.github.raw" | jq .
+```
+
+Achtes Vorkommen des Musters aus #14/#16/#18/#19/#20, mit einer eigenen
+Wendung: der Mechanismus ist hier nicht unerreichbar, sondern **umgezogen** —
+und die Stelle, die ihn beschreibt (dieses Dokument), erfuhr es nicht. Ein
+lokaler Checkout ist seitdem keine Auskunft mehr über den Korpus. Wächter:
+`scripts/__tests__/korpusLiveBranch.test.ts` hält CLAUDE.md an den
+`DATA_BRANCH`, den der Workflow wirklich benutzt.
+
+---
+
 ## Korpus-Datenfluss
 
 ```
@@ -663,7 +712,8 @@ KI-Endpoint (POST /api/analyse)
      (content/resonanzen/raw/{endpoint}/{anchor}/{date}-{id}.md)
   → server/lib/indexUpdater.ts hängt minimalen Eintrag an
      client/public/resonanzen-index.json an (ohne Embeddings)
-  → Push auf main triggert .github/workflows/validate-corpus.yml
+  → Push auf korpus-live triggert .github/workflows/validate-corpus.yml
+     (Daten auf `korpus-live`, Workflow-Definition auf `main` — Fallstrick #21)
      → scripts/build-werk-chunks.ts (RAG-Chunks + Embeddings)
      → scripts/build-search-index.ts (concepts + philosophers Embeddings
         → client/public/{concepts,philosophers}-embeddings.json)
@@ -672,8 +722,10 @@ KI-Endpoint (POST /api/analyse)
         - Berechnet Embeddings via Gemini (gemini-embedding-001, 3072-dim)
         - computeCrossLinks(): related[], nearDuplicates[], werkVoiceScore, corpusVoiceScore
         - Hold-out-Check (Anti-Drift-Mechanismus)
-     → Commit von corpus-guardian-bot zurück auf main
+     → Commit von corpus-guardian-bot zurück auf korpus-live
         (braucht direkten Push-Zugriff — siehe Fallstrick #7)
+  → sync-korpus-live.yml öffnet täglich PR korpus-live → main und mergt ihn
+     NICHT: der Stand auf `main` ist nur so frisch wie der letzte Sync-Merge
   → Netlify rebuildet NUR das Frontend (vite, kein Korpus-Rebuild — siehe
      Fallstrick #6) und serviert die committeten JSONs → Live
   → Render redeployt NICHT (render.yaml buildFilters ignorieren client/**,
