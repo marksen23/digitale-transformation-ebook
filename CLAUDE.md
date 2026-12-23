@@ -423,6 +423,13 @@ bzw. `scoreFailed[]`), `server/middleware/apiErrors.ts` macht aus jedem
 geworfenen `/api`-Fehler JSON plus Logzeile `[api] …` (Fehlertext nur mit
 Admin-Token), und der Lauf wird auch bei fehlgeschlagenen Pre-Scores rot.
 
+**Auto-Curate entscheidet nicht über redaktionelle und Leser-Texte.** Redaktionelle Antworten
+(`context_meta.origin: editorial`) und Leser-Beiträge aus Duellen landen immer
+in `review` und bekommen keine KI-Note (`needsHumanDecision`). Anlass: vom 20. bis
+22.12.2026 wurden 37 redaktionelle Antworten abgelehnt, weil das Rubric Listen
+verbietet, die ihr Format vorsieht; 12 beantwortete Fragen standen danach
+wieder offen.
+
 ### 15. „Metawerk-CI rot: Text einer bestehenden Fassung überschrieben“
 
 `content/metawerk/` (Resonanzstelle + Werkfortschreibung, siehe

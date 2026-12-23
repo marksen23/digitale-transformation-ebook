@@ -341,11 +341,24 @@ export interface ScoredEntry {
   corpusVoiceScore?: number; werkVoiceScore?: number;
   conceptVoiceScore?: number;
   novelty?: boolean; nearDuplicates?: string[];
+  contextMeta?: Record<string, unknown> | null;
+}
+
+/**
+ * Kein KI-Dialog: redaktionelle Antworten und Leser-Beiträge aus den
+ * Duellen. Das Rubric misst KI-Prosa („KI-Marker", keine Listen) und trifft
+ * hier das Falsche: vom 20. bis 22.12.2026 hat Auto-Curate 37 redaktionelle
+ * Antworten wegen ihres vorgesehenen Listen-Teils abgelehnt und damit
+ * beantwortete Fragen wieder geöffnet. Über diese Einträge entscheidet Markus.
+ */
+export function needsHumanDecision(e: Pick<ScoredEntry, "contextMeta">): boolean {
+  return e.contextMeta?.origin === "editorial" || e.contextMeta?.kind === "duell";
 }
 
 export function classifyForAutoCurate(e: ScoredEntry, AUTO_CURATE: AutoCurateThresholds): { decision: "approve" | "reject" | "review"; reason: string } {
   const ai = e.ai_score, cv = e.corpusVoiceScore, wv = e.werkVoiceScore, cn = e.conceptVoiceScore;
   const echoCount = e.nearDuplicates?.length ?? 0;
+  if (needsHumanDecision(e)) return { decision: "review", reason: "redaktionell oder Leser-Beitrag — Mensch entscheidet" };
   // Harte Ablehnung zuerst (Sicherheit: nichts klar Schlechtes durchlassen)
   if (ai !== undefined && ai <= AUTO_CURATE.aiReject) return { decision: "reject", reason: `ai_score ${ai} ≤ ${AUTO_CURATE.aiReject}` };
   if (cv !== undefined && cv < AUTO_CURATE.corpusReject) return { decision: "reject", reason: `corpusVoice ${cv.toFixed(2)} < ${AUTO_CURATE.corpusReject} (buch-fern)` };

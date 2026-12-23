@@ -18,6 +18,7 @@ import {
   callTextLLM,
   ScoredEntry,
   classifyForAutoCurate,
+  needsHumanDecision,
 } from "./helpers.js";
 /**
  * Ein Netzwerkfehler bei EINEM Eintrag darf den Lauf nicht abbrechen: sonst
@@ -202,6 +203,7 @@ router.post("/api/admin/auto-curate", rateLimiter('admin-auto-curate', 60, 60 * 
   const scoreFailed: Array<{ id: string; error: string }> = [];
   if (mode === "apply") {
     for (const e of candidates) {
+      if (needsHumanDecision(e)) continue; // keine KI-Note, siehe classifyForAutoCurate
       const isStale = rescore === true && e.ai_score !== undefined;
       if (e.ai_score === undefined || isStale) {
         const r = await perEntry(e.id, "Pre-Score", () => preScoreSingle(e.id));

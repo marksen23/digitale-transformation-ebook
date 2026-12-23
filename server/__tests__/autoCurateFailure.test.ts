@@ -12,6 +12,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest
 import { createApp } from "../app.js";
 import { describeError } from "../lib/describeError.js";
 import { apiErrorHandler } from "../middleware/apiErrors.js";
+import { classifyForAutoCurate } from "../routes/admin/helpers.js";
 
 const ADMIN = "test-admin-token";
 const GH = "test-github-token-secret";
@@ -116,6 +117,22 @@ describe("auto-curate bei Netzwerkfehlern", () => {
     const hit = await post(port, "/api/admin/auto-curate", "{kaputt");
     expect(hit.status).toBe(400);
     expect(JSON.parse(hit.body)).toEqual({ error: "Ungültige Anfrage" });
+  });
+});
+
+describe("classifyForAutoCurate", () => {
+  const limits = { aiMin: 4, corpusMin: 0.55, aiReject: 2, corpusReject: 0.3, werkMin: 0.55, conceptMin: 0.65, conceptReject: 0.62 };
+  const bad = { id: "X", status: "raw", prompt: "Frage", ai_score: 1, corpusVoiceScore: 0.8 };
+
+  it("lehnt redaktionelle und Leser-Texte nie ab, KI-Texte weiterhin", () => {
+    expect(classifyForAutoCurate({ ...bad, contextMeta: { origin: "editorial" } }, limits).decision).toBe("review");
+    expect(classifyForAutoCurate({ ...bad, contextMeta: { kind: "duell" } }, limits).decision).toBe("review");
+    expect(classifyForAutoCurate(bad, limits).decision).toBe("reject");
+  });
+
+  it("gibt redaktionelle und Leser-Texte auch nicht automatisch frei", () => {
+    const good = { ...bad, ai_score: 5, contextMeta: { origin: "editorial" } };
+    expect(classifyForAutoCurate(good, limits).decision).toBe("review");
   });
 });
 
