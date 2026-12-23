@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-18T14:08:58.429Z",
-  "filesChecked": 700,
+  "generatedAt": "2026-12-22T11:00:08.283Z",
+  "filesChecked": 723,
   "errors": 0,
-  "warnings": 141,
+  "warnings": 157,
   "issues": [
     {
       "level": "warning",
@@ -81,6 +81,30 @@
       "file": "content/resonanzen/master/analyse/analyse_werden-zeit.md",
       "rule": "path-mismatch",
       "detail": "file path doesn't match endpoint analyse"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/master/chapter/chapter_band1-kap3.md",
+      "rule": "orphan-nodeid",
+      "detail": "nodeId 'band1-kap3' not found in conceptGraph NODES"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/master/chapter/chapter_band1-kap3.md",
+      "rule": "path-mismatch",
+      "detail": "file path doesn't match endpoint chapter"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/master/chapter/chapter_band1-kap4.md",
+      "rule": "orphan-nodeid",
+      "detail": "nodeId 'band1-kap4' not found in conceptGraph NODES"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/master/chapter/chapter_band1-kap4.md",
+      "rule": "path-mismatch",
+      "detail": "file path doesn't match endpoint chapter"
     },
     {
       "level": "warning",
@@ -294,6 +318,12 @@
     },
     {
       "level": "warning",
+      "file": "content/resonanzen/master/dialog/dialog_lm-spiegel-andere.md",
+      "rule": "path-mismatch",
+      "detail": "file path doesn't match endpoint dialog"
+    },
+    {
+      "level": "warning",
       "file": "content/resonanzen/master/dialog/dialog_lm-spiegel-zeit-sein-werden.md",
       "rule": "path-mismatch",
       "detail": "file path doesn't match endpoint dialog"
@@ -319,6 +349,18 @@
     {
       "level": "warning",
       "file": "content/resonanzen/master/dialog/dialog_schatten-licht.md",
+      "rule": "path-mismatch",
+      "detail": "file path doesn't match endpoint dialog"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/master/dialog/dialog_schweigen-gelassenheit.md",
+      "rule": "path-mismatch",
+      "detail": "file path doesn't match endpoint dialog"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/master/dialog/dialog_schweigen-zeit.md",
       "rule": "path-mismatch",
       "detail": "file path doesn't match endpoint dialog"
     },
@@ -354,7 +396,31 @@
     },
     {
       "level": "warning",
+      "file": "content/resonanzen/master/dialog/dialog_wesen-antwort.md",
+      "rule": "path-mismatch",
+      "detail": "file path doesn't match endpoint dialog"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/master/passage/passage_809b3f92.md",
+      "rule": "orphan-nodeid",
+      "detail": "nodeId '809b3f92' not found in conceptGraph NODES"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/master/passage/passage_809b3f92.md",
+      "rule": "path-mismatch",
+      "detail": "file path doesn't match endpoint passage"
+    },
+    {
+      "level": "warning",
       "file": "content/resonanzen/master/path-analyse/path-analyse_antwort-zwischen.md",
+      "rule": "path-mismatch",
+      "detail": "file path doesn't match endpoint path-analyse"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/master/path-analyse/path-analyse_dazwischenintelligenz-erkenntnis.md",
       "rule": "path-mismatch",
       "detail": "file path doesn't match endpoint path-analyse"
     },
@@ -522,6 +588,12 @@
     },
     {
       "level": "warning",
+      "file": "content/resonanzen/raw/dialog/gegenwart+_ffnung/2026-12-19-MXUXC5D8-056F0F69.md",
+      "rule": "content-hash-mismatch",
+      "detail": "expected d8b7cbe25ea403cf, computed b636447863b837eb — Tampering oder nachträgliche Edit?"
+    },
+    {
+      "level": "warning",
       "file": "content/resonanzen/raw/dialog/gelassenheit/2026-11-20-MWP86WNM-ADEDD949.md",
       "rule": "content-hash-mismatch",
       "detail": "expected a55b006fdaef5d3e, computed d12babe0cd22b651 — Tampering oder nachträgliche Edit?"
@@ -573,6 +645,12 @@
       "file": "content/resonanzen/raw/dialog/licht+schatten/2026-11-20-MWP87W94-699C7D13.md",
       "rule": "content-hash-mismatch",
       "detail": "expected 01658098ee34b9c6, computed a0b0316c94b284f4 — Tampering oder nachträgliche Edit?"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/raw/dialog/lm-begegnung+bewusstsein/2026-12-19-MXUXAN4H-CBB04E91.md",
+      "rule": "content-hash-mismatch",
+      "detail": "expected 6cd6a06971c15e17, computed 4e207fc3785acd65 — Tampering oder nachträgliche Edit?"
     },
     {
       "level": "warning",
@@ -633,6 +711,12 @@
       "file": "content/resonanzen/raw/dialog/raumfaltung+weltfaltung/2026-11-20-MWP81YZO-24DCE87C.md",
       "rule": "content-hash-mismatch",
       "detail": "expected a86de18b9a741228, computed f04f4fb33f92bea7 — Tampering oder nachträgliche Edit?"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/raw/dialog/raumfaltung+weltfaltung/2026-12-19-MXUXBCW5-9399E8A2.md",
+      "rule": "content-hash-mismatch",
+      "detail": "expected 01f2c96198cb7ff4, computed 295c84b51914d66c — Tampering oder nachträgliche Edit?"
     },
     {
       "level": "warning",
@@ -702,6 +786,12 @@
     },
     {
       "level": "warning",
+      "file": "content/resonanzen/raw/dialog/sprache+transformatives-drittes/2026-12-19-MXUX91NB-EEEFE669.md",
+      "rule": "content-hash-mismatch",
+      "detail": "expected e9c63027f39e6290, computed 4d66a98c7b61a15c — Tampering oder nachträgliche Edit?"
+    },
+    {
+      "level": "warning",
       "file": "content/resonanzen/raw/dialog/sprache+unverfuegbarkeit/2026-12-04-MX96458Q-65EDEDF4.md",
       "rule": "content-hash-mismatch",
       "detail": "expected 02d9330211008597, computed c488f48fd3951894 — Tampering oder nachträgliche Edit?"
@@ -747,6 +837,12 @@
       "file": "content/resonanzen/raw/dialog/unverfuegbarkeit/2026-11-20-MWP888HX-9EF62C70.md",
       "rule": "content-hash-mismatch",
       "detail": "expected dbfe05e797c10955, computed 0260f2a9671bae5d — Tampering oder nachträgliche Edit?"
+    },
+    {
+      "level": "warning",
+      "file": "content/resonanzen/raw/dialog/welt+ich-du/2026-12-19-MXUX9UKU-0FBC67FE.md",
+      "rule": "content-hash-mismatch",
+      "detail": "expected a57cc9ca53a4023d, computed 5a30dabe01fde98f — Tampering oder nachträgliche Edit?"
     },
     {
       "level": "warning",
@@ -853,22 +949,25 @@
   ],
   "aggregates": {
     "byEndpoint": {
-      "analyse": 177,
-      "chapter": 74,
-      "dialog": 179,
-      "path-analyse": 93,
-      "enkidu": 76,
-      "graph-chat": 67,
-      "passage": 25,
+      "analyse": 181,
+      "chapter": 77,
+      "dialog": 188,
+      "passage": 27,
+      "path-analyse": 95,
+      "enkidu": 77,
+      "graph-chat": 69,
       "translate": 9
     },
     "byStatus": {
-      "published": 337,
-      "raw": 285,
-      "rejected": 28,
+      "published": 355,
+      "raw": 230,
+      "rejected": 88,
       "approved": 50
     },
     "orphanNodeIds": [
+      "809b3f92",
+      "band1-kap3",
+      "band1-kap4",
       "band1-kap5",
       "band2-kap2",
       "band2-kap3",

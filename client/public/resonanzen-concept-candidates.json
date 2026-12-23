@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T14:09:33.430Z",
+  "generatedAt": "2026-12-22T11:00:33.964Z",
   "thresholds": {
     "distinctQ": 0.25,
     "distinctMin": null,
@@ -15,75 +15,31 @@
     "clusterSim": 0.78,
     "maxFraction": 0.2,
     "nounShareMin": 0.4,
-    "distinctMinApplied": 0.21,
+    "distinctMinApplied": 0.211,
     "distinctFromQuantile": true
   },
   "candidates": [
     {
-      "suggestedLabel": "fähigkeit",
+      "suggestedLabel": "gilgamesch",
       "belongsTo": null,
       "labelReason": null,
-      "docFrequency": 0.154,
-      "nounShare": 0.987,
+      "docFrequency": 0.035,
+      "nounShare": 0.732,
       "keywords": [
-        {
-          "word": "fähigkeit",
-          "count": 2
-        },
-        {
-          "word": "maschinelle",
-          "count": 2
-        },
-        {
-          "word": "urteil",
-          "count": 2
-        },
-        {
-          "word": "urteilskraft",
-          "count": 2
-        },
-        {
-          "word": "weder",
-          "count": 2
-        },
-        {
-          "word": "ausleuchtung",
-          "count": 1
-        }
-      ],
-      "evidence": 4,
-      "distinctness": 0.287,
-      "nearestConcept": "vernunft",
-      "nearestSim": 0.713,
-      "sampleEntryIds": [
-        "MWP942Q4-D22CF61C",
-        "MWP942Q1-AC6D25E4",
-        "MWCB1COA-DE68B5C9",
-        "MWCAYXUQ-F0F3D68C"
-      ],
-      "siblingClusters": 0
-    },
-    {
-      "suggestedLabel": "enkidu",
-      "belongsTo": null,
-      "labelReason": null,
-      "docFrequency": 0.031,
-      "nounShare": 0.743,
-      "keywords": [
-        {
-          "word": "enkidu",
-          "count": 5
-        },
         {
           "word": "gilgamesch",
-          "count": 5
+          "count": 6
         },
         {
-          "word": "beiden",
+          "word": "enkidu",
+          "count": 4
+        },
+        {
+          "word": "chatbots",
           "count": 2
         },
         {
-          "word": "eines",
+          "word": "digitalen",
           "count": 2
         },
         {
@@ -91,19 +47,19 @@
           "count": 2
         },
         {
-          "word": "klasse",
+          "word": "kapitel",
           "count": 2
         }
       ],
       "evidence": 8,
-      "distinctness": 0.283,
-      "nearestConcept": "lm-begegnung",
-      "nearestSim": 0.717,
+      "distinctness": 0.287,
+      "nearestConcept": "dazwischenintelligenz",
+      "nearestSim": 0.713,
       "sampleEntryIds": [
-        "MX06KXID-B1EB5C22",
+        "MXPWEJ62-A8DA3614",
+        "MX7BYC9K-0453074E",
         "MWJ1F278-2DA1CA58",
         "MWG6EXJ2-158BEB76",
-        "MWCAVIKZ-02025CD4",
         "MWCAR5T7-C5CA1D16"
       ],
       "siblingClusters": 0
@@ -112,7 +68,7 @@
       "suggestedLabel": "sache",
       "belongsTo": null,
       "labelReason": null,
-      "docFrequency": 0.012,
+      "docFrequency": 0.011,
       "nounShare": 0.778,
       "keywords": [
         {
@@ -156,8 +112,8 @@
       "suggestedLabel": "frage",
       "belongsTo": null,
       "labelReason": null,
-      "docFrequency": 0.21,
-      "nounShare": 0.831,
+      "docFrequency": 0.211,
+      "nounShare": 0.837,
       "keywords": [
         {
           "word": "frage",
@@ -196,105 +152,26 @@
       "siblingClusters": 1
     },
     {
-      "suggestedLabel": "rückbindung",
-      "belongsTo": null,
-      "labelReason": null,
-      "docFrequency": 0.03,
-      "nounShare": 0.791,
-      "keywords": [
-        {
-          "word": "analyse",
-          "count": 2
-        },
-        {
-          "word": "religio",
-          "count": 2
-        },
-        {
-          "word": "rückbindung",
-          "count": 2
-        },
-        {
-          "word": "bindung",
-          "count": 1
-        },
-        {
-          "word": "distanzgewinnung",
-          "count": 1
-        },
-        {
-          "word": "eher",
-          "count": 1
-        }
-      ],
-      "evidence": 3,
-      "distinctness": 0.244,
-      "nearestConcept": "resonanzvernunft",
-      "nearestSim": 0.756,
-      "sampleEntryIds": [
-        "MWHLYF7H-9E1F67B3",
-        "MWCAUEVG-C83B6B45",
-        "MWCAMN88-ECA991A6"
-      ],
-      "siblingClusters": 0
-    },
-    {
-      "suggestedLabel": "maschine",
-      "belongsTo": null,
-      "labelReason": null,
-      "docFrequency": 0.345,
-      "nounShare": 0.878,
-      "keywords": [
-        {
-          "word": "maschine",
-          "count": 2
-        },
-        {
-          "word": "abzugleiten",
-          "count": 1
-        },
-        {
-          "word": "achtung",
-          "count": 1
-        },
-        {
-          "word": "begreift",
-          "count": 1
-        },
-        {
-          "word": "beherrschung",
-          "count": 1
-        },
-        {
-          "word": "bezeichnen",
-          "count": 1
-        }
-      ],
-      "evidence": 4,
-      "distinctness": 0.236,
-      "nearestConcept": "antwort",
-      "nearestSim": 0.764,
-      "sampleEntryIds": [
-        "MQ5X6P2M-52F9B16D",
-        "MQ5X56G4-537343C8",
-        "MON646UY-E4326634",
-        "MON602G2-9C9A59E5"
-      ],
-      "siblingClusters": 1
-    },
-    {
       "suggestedLabel": "pause",
       "belongsTo": null,
       "labelReason": null,
       "docFrequency": 0.017,
-      "nounShare": 0.946,
+      "nounShare": 0.947,
       "keywords": [
         {
           "word": "digitale",
           "count": 2
         },
         {
+          "word": "lässt",
+          "count": 2
+        },
+        {
           "word": "pause",
+          "count": 2
+        },
+        {
+          "word": "stille",
           "count": 2
         },
         {
@@ -304,35 +181,206 @@
         {
           "word": "architekturen",
           "count": 1
+        }
+      ],
+      "evidence": 4,
+      "distinctness": 0.239,
+      "nearestConcept": "schweigen",
+      "nearestSim": 0.761,
+      "sampleEntryIds": [
+        "MXJ7QLOB-3A2EA672",
+        "MXJ7Q059-6355C2AD",
+        "MW566TNX-A16A2897",
+        "MUY7RXCI-E899056E"
+      ],
+      "siblingClusters": 0
+    },
+    {
+      "suggestedLabel": "kants",
+      "belongsTo": null,
+      "labelReason": null,
+      "docFrequency": 0.025,
+      "nounShare": 0.76,
+      "keywords": [
+        {
+          "word": "kants",
+          "count": 5
         },
         {
-          "word": "bewusste",
+          "word": "kapitel",
+          "count": 3
+        },
+        {
+          "word": "maschine",
+          "count": 2
+        },
+        {
+          "word": "menschen",
+          "count": 2
+        },
+        {
+          "word": "urteilskraft",
+          "count": 2
+        },
+        {
+          "word": "algorithmischen",
+          "count": 1
+        }
+      ],
+      "evidence": 7,
+      "distinctness": 0.234,
+      "nearestConcept": "resonanzimperativ",
+      "nearestSim": 0.766,
+      "sampleEntryIds": [
+        "MXJ7VAKB-439D5A74",
+        "MWHM0548-749A11E0",
+        "MWG6KG0I-45A62667",
+        "MWG6H024-AA7260D4",
+        "MWCAYXUQ-F0F3D68C"
+      ],
+      "siblingClusters": 0
+    },
+    {
+      "suggestedLabel": "prinzip",
+      "belongsTo": null,
+      "labelReason": null,
+      "docFrequency": 0.064,
+      "nounShare": 0.472,
+      "keywords": [
+        {
+          "word": "digitale",
+          "count": 6
+        },
+        {
+          "word": "prinzip",
+          "count": 6
+        },
+        {
+          "word": "resonanzvernunft",
+          "count": 5
+        },
+        {
+          "word": "schatten",
+          "count": 5
+        },
+        {
+          "word": "bloßen",
+          "count": 3
+        },
+        {
+          "word": "digitalen",
+          "count": 3
+        }
+      ],
+      "evidence": 13,
+      "distinctness": 0.225,
+      "nearestConcept": "resonanzvernunft",
+      "nearestSim": 0.775,
+      "sampleEntryIds": [
+        "MX303EE4-62020582",
+        "MX2ZOJGG-E712BC4B",
+        "MX2HY7YU-1FCDA804",
+        "MX2HULQ4-35E39694",
+        "MX06O7JR-1A03485A"
+      ],
+      "siblingClusters": 0
+    },
+    {
+      "suggestedLabel": "algorithmus",
+      "belongsTo": null,
+      "labelReason": null,
+      "docFrequency": 0.066,
+      "nounShare": 0.971,
+      "keywords": [
+        {
+          "word": "perfekten",
+          "count": 2
+        },
+        {
+          "word": "vorwerfen",
+          "count": 2
+        },
+        {
+          "word": "aggressiven",
           "count": 1
         },
         {
-          "word": "einbauen",
+          "word": "algorithmus",
+          "count": 1
+        },
+        {
+          "word": "aliens",
+          "count": 1
+        },
+        {
+          "word": "alptraum",
           "count": 1
         }
       ],
       "evidence": 3,
-      "distinctness": 0.232,
-      "nearestConcept": "schweigen",
-      "nearestSim": 0.768,
+      "distinctness": 0.212,
+      "nearestConcept": "resonanzvernunft",
+      "nearestSim": 0.788,
       "sampleEntryIds": [
-        "MXJ7QLOB-3A2EA672",
-        "MW566TNX-A16A2897",
-        "MUY7RXCI-E899056E"
+        "MOQIQ8WD-D41AC1B6",
+        "MOHDAOFD-2C20D4F5",
+        "MOHCSO2P-2D88785B"
       ],
       "siblingClusters": 0
     }
   ],
   "gravitation": [
     {
+      "suggestedLabel": "verwandlung",
+      "belongsTo": "lm-verwandlung",
+      "labelReason": null,
+      "docFrequency": 0.138,
+      "nounShare": 0.739,
+      "keywords": [
+        {
+          "word": "spannungsfeld",
+          "count": 2
+        },
+        {
+          "word": "verwandlung",
+          "count": 2
+        },
+        {
+          "word": "analyse",
+          "count": 1
+        },
+        {
+          "word": "artikuliert",
+          "count": 1
+        },
+        {
+          "word": "begründen",
+          "count": 1
+        },
+        {
+          "word": "bewusstsein",
+          "count": 1
+        }
+      ],
+      "evidence": 6,
+      "distinctness": 0.213,
+      "nearestConcept": "resonanzvernunft",
+      "nearestSim": 0.787,
+      "sampleEntryIds": [
+        "MWCB8047-41980A2A",
+        "MUAD2ZEF-BF1C7E18",
+        "MQ5XK9H2-8A6837CC",
+        "MPVCLR8S-F523777E",
+        "MOIXN7OL-B18642AC"
+      ],
+      "siblingClusters": 0
+    },
+    {
       "suggestedLabel": "andere",
       "belongsTo": "andere",
       "labelReason": null,
-      "docFrequency": 0.12,
-      "nounShare": 0.547,
+      "docFrequency": 0.122,
+      "nounShare": 0.559,
       "keywords": [
         {
           "word": "andere",
@@ -372,56 +420,20 @@
       "siblingClusters": 0
     },
     {
-      "suggestedLabel": "logos",
-      "belongsTo": "sprache",
+      "suggestedLabel": "resonanz",
+      "belongsTo": "resonanzvernunft",
       "labelReason": null,
-      "docFrequency": 0.057,
-      "nounShare": 0.736,
+      "docFrequency": 0.413,
+      "nounShare": 0.785,
       "keywords": [
         {
-          "word": "können",
+          "word": "resonanz",
           "count": 3
         },
         {
-          "word": "bloßen",
+          "word": "bewusste",
           "count": 2
         },
-        {
-          "word": "digitalen",
-          "count": 2
-        },
-        {
-          "word": "logos",
-          "count": 2
-        },
-        {
-          "word": "resonanz",
-          "count": 2
-        },
-        {
-          "word": "architekten",
-          "count": 1
-        }
-      ],
-      "evidence": 4,
-      "distinctness": 0.242,
-      "nearestConcept": "resonanzimperativ",
-      "nearestSim": 0.758,
-      "sampleEntryIds": [
-        "MV9NMWL2-5669B857",
-        "MTNB85LB-7C1F15DE",
-        "MTNB77VP-6A85F255",
-        "MTNB6SUG-2922AE66"
-      ],
-      "siblingClusters": 0
-    },
-    {
-      "suggestedLabel": "entfremdung",
-      "belongsTo": "entfremdung",
-      "labelReason": null,
-      "docFrequency": 0.077,
-      "nounShare": 0.779,
-      "keywords": [
         {
           "word": "digitale",
           "count": 2
@@ -435,89 +447,82 @@
           "count": 2
         },
         {
-          "word": "maschine",
-          "count": 2
-        },
-        {
           "word": "produkt",
-          "count": 2
-        },
-        {
-          "word": "resonanz",
           "count": 2
         }
       ],
-      "evidence": 3,
-      "distinctness": 0.269,
-      "nearestConcept": "gelassenheit",
-      "nearestSim": 0.731,
+      "evidence": 4,
+      "distinctness": 0.232,
+      "nearestConcept": "antwort",
+      "nearestSim": 0.768,
       "sampleEntryIds": [
+        "MX7BXJ2R-DBDB4226",
         "MWHLW24R-959992F9",
         "MWCASDSY-E712A809",
-        "MWCAN1TI-4CF2326D"
+        "MPUFP1VW-298D0A73"
       ],
       "siblingClusters": 0
     },
     {
-      "suggestedLabel": "anderen",
-      "belongsTo": "andere",
+      "suggestedLabel": "freiheit",
+      "belongsTo": "freiheit",
       "labelReason": null,
-      "docFrequency": 0.202,
-      "nounShare": 0.828,
+      "docFrequency": 0.062,
+      "nounShare": 0.776,
       "keywords": [
         {
-          "word": "anderen",
-          "count": 2
+          "word": "freiheit",
+          "count": 3
         },
         {
-          "word": "levinas",
-          "count": 2
-        },
-        {
-          "word": "assistenten",
+          "word": "akzeptanz",
           "count": 1
         },
         {
-          "word": "bedeuten",
+          "word": "begreift",
           "count": 1
         },
         {
-          "word": "begegnung",
+          "word": "entsteht",
           "count": 1
         },
         {
-          "word": "digitalen",
+          "word": "entwicklung",
+          "count": 1
+        },
+        {
+          "word": "erwachsen",
           "count": 1
         }
       ],
       "evidence": 3,
-      "distinctness": 0.213,
-      "nearestConcept": "andere",
-      "nearestSim": 0.787,
+      "distinctness": 0.263,
+      "nearestConcept": "freiheit",
+      "nearestSim": 0.737,
       "sampleEntryIds": [
-        "MWCBED1H-9EB3396F",
-        "MWCAQ2PV-D44A69BD",
-        "MON69DI9-D63A7910"
+        "MQ5X56G4-537343C8",
+        "MQ5X3C75-D543C13F",
+        "MQ5X1ZYV-9D7A29CC"
       ],
       "siblingClusters": 0
     }
   ],
   "stats": {
-    "curated": 383,
-    "uncovered": 287,
-    "clusters": 13,
+    "curated": 401,
+    "uncovered": 302,
+    "clusters": 12,
     "candidatesCount": 7,
     "gravitationCount": 4,
     "ohneLabel": 0,
     "keinNomen": 0,
     "keineKeywords": 0,
     "concepts": 50,
-    "maxEvidence": 8,
+    "maxEvidence": 13,
     "distinctness": {
       "min": 0.119,
-      "p25": 0.21,
+      "p25": 0.211,
       "median": 0.246,
-      "p75": 0.276,
+      "p75": 0.275,
       "p95": 0.333,
       "max": 0.386
     }

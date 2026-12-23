@@ -1,10 +1,24 @@
 {
-  "generatedAt": "2026-12-18T14:09:33.250Z",
-  "checked": 82,
-  "stable": 24,
-  "shifted": 33,
-  "drifted": 25,
+  "generatedAt": "2026-12-22T11:00:33.752Z",
+  "checked": 83,
+  "stable": 19,
+  "shifted": 35,
+  "drifted": 29,
   "details": [
+    {
+      "id": "MXUXC5D8-056F0F69",
+      "baseline": [
+        "MX7BSPJZ-3DB7DBBE",
+        "MASTER-3FFBA6E3",
+        "MUY7RXCI-E899056E"
+      ],
+      "current": [
+        "MASTER-5CBAAC08",
+        "MASTER-905CC3C0",
+        "MX7BSPJZ-3DB7DBBE"
+      ],
+      "overlap": 1
+    },
     {
       "id": "MXPWDT6L-000747DB",
       "baseline": [
@@ -27,11 +41,11 @@
         "MXOH8J4Q-AF00207D"
       ],
       "current": [
-        "MWG6HW56-B5802350",
-        "MWS6IJ29-DD378DC7",
-        "MXOH8J4Q-AF00207D"
+        "MASTER-9C3730F0",
+        "MXUXER1J-C55F0BA4",
+        "MWG6HW56-B5802350"
       ],
-      "overlap": 3
+      "overlap": 1
     },
     {
       "id": "MXOH6MY4-956ED17C",
@@ -182,8 +196,8 @@
       ],
       "current": [
         "MWCAYLHK-2C8B7B73",
-        "MWCAN1TI-4CF2326D",
-        "MXPWEJ62-A8DA3614"
+        "MASTER-56D4E795",
+        "MWCAN1TI-4CF2326D"
       ],
       "overlap": 2
     },
@@ -265,11 +279,11 @@
         "MASTER-63686170"
       ],
       "current": [
+        "MASTER-5CBAAC08",
         "MWZEH8M1-991DDBD0",
-        "MASTER-3FFBA6E3",
-        "MASTER-63686170"
+        "MASTER-3FFBA6E3"
       ],
-      "overlap": 3
+      "overlap": 2
     },
     {
       "id": "MASTER-3FFBA6E3",
@@ -279,11 +293,11 @@
         "MASTER-83EFBD4F"
       ],
       "current": [
+        "MASTER-905CC3C0",
         "MWZEHNJM-EDB65CFA",
-        "MASTER-63686170",
-        "MASTER-83EFBD4F"
+        "MASTER-63686170"
       ],
-      "overlap": 3
+      "overlap": 2
     },
     {
       "id": "MASTER-EE31D20B",
@@ -309,9 +323,9 @@
       "current": [
         "MPURLTCS-5FDDD890",
         "MQXDVN1C-CAA3081A",
-        "MWP7P98E-830D3A82"
+        "MXUXBPMU-D21138D4"
       ],
-      "overlap": 3
+      "overlap": 2
     },
     {
       "id": "MWZEIECW-C3021790",
@@ -406,10 +420,10 @@
       ],
       "current": [
         "MWHLW24R-959992F9",
-        "MW566TNX-A16A2897",
-        "MWP942PY-5EF7032A"
+        "MASTER-BFB87823",
+        "MW566TNX-A16A2897"
       ],
-      "overlap": 3
+      "overlap": 2
     },
     {
       "id": "MWP942QG-F15146A5",
@@ -463,9 +477,9 @@
       "current": [
         "MWPA16O1-CC6EA6AD",
         "MASTER-6469616C",
-        "MWP7PHM9-EC2123C1"
+        "MASTER-2FB49AE9"
       ],
-      "overlap": 2
+      "overlap": 1
     },
     {
       "id": "MWP888HX-9EF62C70",
@@ -658,10 +672,10 @@
       ],
       "current": [
         "MWCB8047-41980A2A",
-        "MASTER-2C637ECA",
-        "MASTER-BC195439"
+        "MXUXBPMU-D21138D4",
+        "MASTER-2C637ECA"
       ],
-      "overlap": 2
+      "overlap": 1
     },
     {
       "id": "MWCBB8F1-DC8DD694",

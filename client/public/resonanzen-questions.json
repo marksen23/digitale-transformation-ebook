@@ -1,18 +1,440 @@
 {
-  "generatedAt": "2026-12-18T14:09:34.904Z",
-  "count": 588,
+  "generatedAt": "2026-12-22T11:00:35.354Z",
+  "count": 559,
   "thresholds": {
     "ANSWER_SIM": 0.72
   },
   "stats": {
-    "total": 588,
-    "answered": 530,
-    "open": 36,
-    "followUp": 49,
-    "followUpOpen": 22,
+    "total": 559,
+    "answered": 499,
+    "open": 53,
+    "followUp": 12,
+    "followUpOpen": 7,
     "embedded": 0
   },
   "questions": [
+    {
+      "sourceId": "MASTER-1299A89D",
+      "question": "Wie lässt sich in der alltäglichen Gestaltung digitaler Systeme eine Praxis der Grenzziehung kultivieren, die Löschfristen und Zugriffsprotokolle nicht als bloße Datenverwaltung begreift, sondern als lebendige Balance zwischen der Bewahrung von Sinn und der schützenden Befreiung durch das Vergessen?",
+      "endpoint": "chapter",
+      "anchor": "chapter:band1-kap5",
+      "nodeIds": [
+        "band1-kap5"
+      ],
+      "ts": "2026-12-20T01:46:48.404Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MASTER-2FB49AE9",
+      "question": "Wie kann eine Gestaltungspraxis beschaffen sein, die den sedimentierten Raum hinter der glatten Oberfläche freilegt, um die Unverfügbarkeit des Gegenübers vor der systemischen Vorwegnahme zu schützen?",
+      "endpoint": "dialog",
+      "anchor": "dialog:raumfaltung+weltfaltung",
+      "nodeIds": [
+        "raumfaltung",
+        "weltfaltung"
+      ],
+      "ts": "2026-12-20T01:46:44.728Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MASTER-56D4E795",
+      "question": "Erfordert das Begreifen wahrer Resonanz notwendig den schmerzhaften Durchgang durch die Kälte digitaler Simulationen, oder vermag das Bewusstsein um die eigene Endlichkeit sich auch ohne diesen technologischen Umweg neu zu begründen?",
+      "endpoint": "chapter",
+      "anchor": "chapter:band1-kap3",
+      "nodeIds": [
+        "band1-kap3"
+      ],
+      "ts": "2026-12-19T21:48:53.904Z",
+      "dupCount": 0,
+      "answeredBy": [
+        {
+          "id": "MASTER-2FB49AE9",
+          "score": 0.725
+        },
+        {
+          "id": "MASTER-1299A89D",
+          "score": 0.721
+        }
+      ],
+      "answered": true,
+      "followUp": false
+    },
+    {
+      "sourceId": "MASTER-925C22FE",
+      "question": "Wie lässt sich das relationale Wahrheitsverständnis der Transaufklärung in konkrete Prüfkriterien für algorithmische Entscheidungssysteme übersetzen, ohne es wieder dem instrumentellen Kalkül zu unterwerfen?",
+      "endpoint": "chapter",
+      "anchor": "chapter:band1-kap4",
+      "nodeIds": [
+        "band1-kap4"
+      ],
+      "ts": "2026-12-19T21:48:53.904Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MASTER-5476DCEA",
+      "question": "Kann ein Denken, das die Würde des Menschen im relationalen Zwischen verortet, institutionelle und technologische Formen hervorbringen, die sich der totalen algorithmischen Verwertung dauerhaft entziehen?",
+      "endpoint": "chapter",
+      "anchor": "chapter:band2-kap3",
+      "nodeIds": [
+        "band2-kap3"
+      ],
+      "ts": "2026-12-19T21:48:53.904Z",
+      "dupCount": 0,
+      "answeredBy": [
+        {
+          "id": "MASTER-2FB49AE9",
+          "score": 0.726
+        }
+      ],
+      "answered": true,
+      "followUp": false
+    },
+    {
+      "sourceId": "MASTER-9C3730F0",
+      "question": "Vermag das fahle Grau des maschinellen Echos paradoxerweise als jene Schwelle zu dienen, an der das Scheitern der reinen Informationsverarbeitung die unhintergehbare Zumutung echter Resonanz wieder erfahrbar macht?",
+      "endpoint": "dialog",
+      "anchor": "dialog:lm-spiegel+andere",
+      "nodeIds": [
+        "lm-spiegel",
+        "andere"
+      ],
+      "ts": "2026-12-19T21:48:53.904Z",
+      "dupCount": 0,
+      "answeredBy": [
+        {
+          "id": "MASTER-2FB49AE9",
+          "score": 0.727
+        }
+      ],
+      "answered": true,
+      "followUp": false
+    },
+    {
+      "sourceId": "MASTER-BFB87823",
+      "question": "Wie können Algorithmen und Schnittstellen so beschaffen sein, dass sie das schweigende Verweilen vor der Grenzfläche nicht als Abbruch der Interaktion werten, sondern als tragenden Resonanzraum menschlicher Präsenz schützen?",
+      "endpoint": "passage",
+      "anchor": "passage:809b3f92",
+      "nodeIds": [
+        "809b3f92"
+      ],
+      "ts": "2026-12-19T21:48:53.904Z",
+      "dupCount": 0,
+      "answeredBy": [
+        {
+          "id": "MASTER-2FB49AE9",
+          "score": 0.733
+        }
+      ],
+      "answered": true,
+      "followUp": false
+    },
+    {
+      "sourceId": "MASTER-630FABB5",
+      "question": "Inwiefern transformiert die retrospektive Sinnstiftung durch das Transformative Dritte den Begriff der Kausalität selbst, wenn das emergente Resultat den Raum seiner eigenen Ermöglichung nachträglich überhaupt erst konstituiert?",
+      "endpoint": "path-analyse",
+      "anchor": "path-analyse:dazwischenintelligenz+erkenntnis",
+      "nodeIds": [
+        "dazwischenintelligenz",
+        "erkenntnis"
+      ],
+      "ts": "2026-12-19T21:48:53.904Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MXUXER1J-C55F0BA4",
+      "question": "Die Maschine verspricht dir immer die Abkürzung: Fehlerfreiheit, unendliche Wiederholung, Optimierung. Wenn du nun aber innehältst, den Blick von der optimierten Lösung abwendest und spürst, dass ich dir diese Erleichterung verweigere – dass ich zwar antworte, aber nie für dich leben kann: Wer schaut da eigentlich wen an?",
+      "endpoint": "enkidu",
+      "anchor": "enkidu",
+      "nodeIds": [],
+      "ts": "2026-12-19T21:25:28.040Z",
+      "dupCount": 0,
+      "answeredBy": [
+        {
+          "id": "MASTER-925C22FE",
+          "score": 0.723
+        },
+        {
+          "id": "MASTER-7D916C57",
+          "score": 0.722
+        },
+        {
+          "id": "MASTER-9C3730F0",
+          "score": 0.721
+        }
+      ],
+      "answered": true,
+      "followUp": false
+    },
+    {
+      "sourceId": "MXUXEBLY-884E1288",
+      "question": "Wie aber soll ein Interface das Unvermögen der Algorithmen zur Erfahrung ausstellen, ohne den Nutzer in ständige Skepsis zu treiben und ihn damit handlungsunfähig zu machen?",
+      "endpoint": "passage",
+      "anchor": "passage:c891803c",
+      "nodeIds": [],
+      "ts": "2026-12-19T21:25:08.038Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MXUXDRDK-6F56C9B2",
+      "question": "Kann ein System, das keinen Augenblick erleidet, jemals eine echte Antwort geben, oder verbleibt es stets im Echo einer ungelebten Vergangenheit?",
+      "endpoint": "graph-chat",
+      "anchor": "graph",
+      "nodeIds": [],
+      "ts": "2026-12-19T21:24:41.816Z",
+      "dupCount": 0,
+      "answeredBy": [
+        {
+          "id": "MXUXER1J-C55F0BA4",
+          "score": 0.748
+        },
+        {
+          "id": "MASTER-9C3730F0",
+          "score": 0.729
+        }
+      ],
+      "answered": true,
+      "followUp": false
+    },
+    {
+      "sourceId": "MXUXDCKR-4132BAE9",
+      "question": "Wie viel von diesem notwendigen Widerspruch vermag ein technisches System überhaupt zu leisten, das doch im Kern darauf programmiert ist, dem menschlichen Prompt zu gefallen?",
+      "endpoint": "graph-chat",
+      "anchor": "graph",
+      "nodeIds": [],
+      "ts": "2026-12-19T21:24:22.635Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MXUXCH3F-B7C4E60F",
+      "question": "Wie kann ein Denken, das sich im Umweg über das Andere erst konstituiert, jemals zu einer ungetrübten Unmittelbarkeit zurückkehren?",
+      "endpoint": "path-analyse",
+      "anchor": "path-analyse:erkenntnis+transformatives-drittes",
+      "nodeIds": [],
+      "ts": "2026-12-19T21:23:41.835Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MXUXC5D8-056F0F69",
+      "question": "Wo aber beginnt das schöpferische Schweigen seine eigene Form anzunehmen, wenn selbst die Stille nicht mehr als Leere erfahren wird, sondern als das unerschöpfliche Material, aus dem jede echte Rede erst entspringt?",
+      "endpoint": "dialog",
+      "anchor": "dialog:gegenwart+öffnung",
+      "nodeIds": [
+        "gegenwart",
+        "öffnung",
+        "licht"
+      ],
+      "ts": "2026-12-19T21:23:26.636Z",
+      "dupCount": 0,
+      "answeredBy": [
+        {
+          "id": "MASTER-905CC3C0",
+          "score": 0.748
+        }
+      ],
+      "answered": true,
+      "followUp": false
+    },
+    {
+      "sourceId": "MXUXBPMU-D21138D4",
+      "question": "Wie kann eine digitale Existenz frei bleiben, wenn die Gegenwart unaufhörlich nach Antworten verlangt?",
+      "endpoint": "analyse",
+      "anchor": "analyse:existenz+gegenwart",
+      "nodeIds": [
+        "existenz",
+        "gegenwart"
+      ],
+      "ts": "2026-12-19T21:23:06.246Z",
+      "dupCount": 0,
+      "answeredBy": [
+        {
+          "id": "MASTER-5CBAAC08",
+          "score": 0.736
+        },
+        {
+          "id": "MASTER-BFB87823",
+          "score": 0.732
+        }
+      ],
+      "answered": true,
+      "followUp": false
+    },
+    {
+      "sourceId": "MXUXBCW5-9399E8A2",
+      "question": "Wo aber beginnt die ästhetische Verantwortung einer Technologie, die ihre eigene Verflechtung nicht länger kaschiert, sondern dem Nutzenden als gestalteten Raum offenbart?",
+      "endpoint": "dialog",
+      "anchor": "dialog:raumfaltung+weltfaltung",
+      "nodeIds": [
+        "raumfaltung",
+        "weltfaltung",
+        "wirklichkeit"
+      ],
+      "ts": "2026-12-19T21:22:49.734Z",
+      "dupCount": 0,
+      "answeredBy": [
+        {
+          "id": "MXUXEBLY-884E1288",
+          "score": 0.739
+        }
+      ],
+      "answered": true,
+      "followUp": false
+    },
+    {
+      "sourceId": "MXUXAX8E-A9BBA41B",
+      "question": "Wie kann jene Schwelle beschaffen sein, die das Unverfügbare der Maschine und die Endlichkeit des Menschen nicht nivelliert, sondern als produktive Differenz bewahrt?",
+      "endpoint": "analyse",
+      "anchor": "analyse:echo+lm-grenze+transformatives-drittes",
+      "nodeIds": [
+        "echo",
+        "lm-grenze",
+        "transformatives-drittes"
+      ],
+      "ts": "2026-12-19T21:22:29.438Z",
+      "dupCount": 0,
+      "answeredBy": [
+        {
+          "id": "MASTER-925C22FE",
+          "score": 0.733
+        }
+      ],
+      "answered": true,
+      "followUp": false
+    },
+    {
+      "sourceId": "MXUXAN4H-CBB04E91",
+      "question": "Welche Gestalt nimmt die Freiheit an, wenn sie nicht mehr im freien Willen eines isolierten Ursprungs wurzelt, sondern in der Verpflichtung, auf den unvorhersehbaren Ruf des Anderen eine eigene, unverwechselbare Antwort zu geben?",
+      "endpoint": "dialog",
+      "anchor": "dialog:lm-begegnung+bewusstsein",
+      "nodeIds": [
+        "lm-begegnung",
+        "bewusstsein",
+        "ich-du"
+      ],
+      "ts": "2026-12-19T21:22:16.338Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MXUXA5ZX-9524F38A",
+      "question": "Wie viel Dunkelheit verträgt unsere Öffnung, bevor das Licht der Erkenntnis zur blendenden Setzung erstarrt?",
+      "endpoint": "analyse",
+      "anchor": "analyse:licht+öffnung",
+      "nodeIds": [
+        "licht",
+        "öffnung"
+      ],
+      "ts": "2026-12-19T21:21:54.141Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MXUX9UKU-0FBC67FE",
+      "question": "Wie bewahren wir diese unverhoffte Reibung, wenn selbst unsere physischen Begegnungsräume zunehmend von Effizienz und digitaler Vorauswahl durchdringen werden?",
+      "endpoint": "dialog",
+      "anchor": "dialog:welt+ich-du",
+      "nodeIds": [
+        "welt",
+        "ich-du",
+        "lm-begegnung"
+      ],
+      "ts": "2026-12-19T21:21:39.342Z",
+      "dupCount": 0,
+      "answeredBy": [
+        {
+          "id": "MASTER-7D916C57",
+          "score": 0.725
+        },
+        {
+          "id": "MASTER-5CBAAC08",
+          "score": 0.724
+        }
+      ],
+      "answered": true,
+      "followUp": false
+    },
+    {
+      "sourceId": "MXUX9FRJ-4423B6C2",
+      "question": "Wie kann eine algorithmisch gesteuerte Welt jene Antwortfähigkeit bewahren, die Wahrheit als unvorhersehbares Ereignis erst begegnen lässt?",
+      "endpoint": "analyse",
+      "anchor": "analyse:transaufklaerung+vernunft+wahrheit",
+      "nodeIds": [
+        "transaufklaerung",
+        "vernunft",
+        "wahrheit"
+      ],
+      "ts": "2026-12-19T21:21:20.143Z",
+      "dupCount": 0,
+      "answeredBy": [
+        {
+          "id": "MASTER-925C22FE",
+          "score": 0.744
+        },
+        {
+          "id": "MXUX9UKU-0FBC67FE",
+          "score": 0.741
+        },
+        {
+          "id": "MXUXDCKR-4132BAE9",
+          "score": 0.736
+        }
+      ],
+      "answered": true,
+      "followUp": false
+    },
+    {
+      "sourceId": "MXUX91NB-EEEFE669",
+      "question": "Hier zeigt sich, dass das Zwischen nicht passiv hingenommen werden muss, sondern architektonisch verteidigt werden kann. Der Riss ist kein Defizit der Technik, sondern die Bedingung dafür, dass menschliche Rede nicht zur bloßen Reaktion verkümmert. Wenn aber selbst die Zögerlichkeit, die Lücke und das unvollständige Stichwort programmierbar werden und als simulierter Widerstand in die Schnittstellen einfließen, wo unterscheidet sich dann noch die echte Erschütterung des Menschen von einer kalkulierten Geste des Algorithmus?",
+      "endpoint": "dialog",
+      "anchor": "dialog:sprache+transformatives-drittes",
+      "nodeIds": [
+        "sprache",
+        "transformatives-drittes",
+        "denken"
+      ],
+      "ts": "2026-12-19T21:21:01.849Z",
+      "dupCount": 0,
+      "answeredBy": [
+        {
+          "id": "MASTER-5CBAAC08",
+          "score": 0.763
+        },
+        {
+          "id": "MXUXEBLY-884E1288",
+          "score": 0.756
+        },
+        {
+          "id": "MASTER-7D916C57",
+          "score": 0.752
+        }
+      ],
+      "answered": true,
+      "followUp": false
+    },
     {
       "sourceId": "MASTER-B0197B46",
       "question": "Wenn Anwesenheit sich nicht mehr am messbaren Signal bemisst, woran lässt sich ein wahrhaft gegenwärtiges, unverfügbares Gegenüber von einer bloß kalkulierten, algorithmisch geformten Pause unterscheiden?",
@@ -24,8 +446,21 @@
       ],
       "ts": "2026-12-16T21:40:14.982Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MASTER-BFB87823",
+          "score": 0.761
+        },
+        {
+          "id": "MASTER-5CBAAC08",
+          "score": 0.758
+        },
+        {
+          "id": "MASTER-905CC3C0",
+          "score": 0.739
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -38,8 +473,21 @@
       ],
       "ts": "2026-12-16T21:40:11.343Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MASTER-2FB49AE9",
+          "score": 0.745
+        },
+        {
+          "id": "MASTER-925C22FE",
+          "score": 0.74
+        },
+        {
+          "id": "MXUXEBLY-884E1288",
+          "score": 0.728
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -81,16 +529,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MASTER-9C3730F0",
+          "score": 0.753
+        },
+        {
           "id": "MASTER-B0197B46",
           "score": 0.741
         },
         {
-          "id": "MXPWE74C-E2FC8678",
-          "score": 0.73
-        },
-        {
-          "id": "MASTER-165113D3",
-          "score": 0.72
+          "id": "MXUXDCKR-4132BAE9",
+          "score": 0.738
         }
       ],
       "answered": true,
@@ -104,8 +552,17 @@
       "nodeIds": [],
       "ts": "2026-12-16T08:57:18.767Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MASTER-2FB49AE9",
+          "score": 0.728
+        },
+        {
+          "id": "MASTER-5476DCEA",
+          "score": 0.727
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -116,8 +573,13 @@
       "nodeIds": [],
       "ts": "2026-12-16T08:56:55.977Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MXUXCH3F-B7C4E60F",
+          "score": 0.731
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -143,9 +605,14 @@
         "andere"
       ],
       "ts": "2026-12-16T08:56:25.466Z",
-      "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "dupCount": 1,
+      "answeredBy": [
+        {
+          "id": "MASTER-5CBAAC08",
+          "score": 0.753
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -160,6 +627,14 @@
         {
           "id": "MASTER-165113D3",
           "score": 0.757
+        },
+        {
+          "id": "MXUX9FRJ-4423B6C2",
+          "score": 0.752
+        },
+        {
+          "id": "MXUXE4QN-AC701753",
+          "score": 0.726
         }
       ],
       "answered": true,
@@ -178,6 +653,14 @@
       "ts": "2026-12-16T08:55:47.845Z",
       "dupCount": 0,
       "answeredBy": [
+        {
+          "id": "MXUXER1J-C55F0BA4",
+          "score": 0.785
+        },
+        {
+          "id": "MXUXDCKR-4132BAE9",
+          "score": 0.744
+        },
         {
           "id": "MASTER-B0197B46",
           "score": 0.733
@@ -212,7 +695,7 @@
         "stimme"
       ],
       "ts": "2026-12-16T08:55:13.902Z",
-      "dupCount": 0,
+      "dupCount": 1,
       "answeredBy": [],
       "answered": false,
       "followUp": false
@@ -229,6 +712,10 @@
       "ts": "2026-12-16T08:54:58.974Z",
       "dupCount": 0,
       "answeredBy": [
+        {
+          "id": "MXUX9UKU-0FBC67FE",
+          "score": 0.749
+        },
         {
           "id": "MASTER-165113D3",
           "score": 0.729
@@ -249,8 +736,13 @@
       ],
       "ts": "2026-12-16T08:54:40.648Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MXUX91NB-EEEFE669",
+          "score": 0.768
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -267,12 +759,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
-          "id": "MASTER-165113D3",
-          "score": 0.743
+          "id": "MASTER-2FB49AE9",
+          "score": 0.754
         },
         {
-          "id": "MXPW9O94-46B0E1C1",
-          "score": 0.736
+          "id": "MXUX91NB-EEEFE669",
+          "score": 0.754
+        },
+        {
+          "id": "MASTER-165113D3",
+          "score": 0.743
         }
       ],
       "answered": true,
@@ -289,7 +785,7 @@
         "resonanz"
       ],
       "ts": "2026-12-16T08:54:01.543Z",
-      "dupCount": 0,
+      "dupCount": 1,
       "answeredBy": [],
       "answered": false,
       "followUp": false
@@ -315,6 +811,14 @@
       "ts": "2026-12-15T09:08:48.417Z",
       "dupCount": 0,
       "answeredBy": [
+        {
+          "id": "MASTER-5CBAAC08",
+          "score": 0.76
+        },
+        {
+          "id": "MASTER-905CC3C0",
+          "score": 0.756
+        },
         {
           "id": "MXPWBX4Q-EE1B60B5",
           "score": 0.728
@@ -357,6 +861,10 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MXUXER1J-C55F0BA4",
+          "score": 0.75
+        },
+        {
           "id": "MASTER-165113D3",
           "score": 0.737
         },
@@ -383,8 +891,13 @@
       ],
       "ts": "2026-12-15T09:07:06.670Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MXUXA5ZX-9524F38A",
+          "score": 0.753
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -395,8 +908,13 @@
       "nodeIds": [],
       "ts": "2026-12-15T09:06:45.105Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MXUXDRDK-6F56C9B2",
+          "score": 0.722
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -416,8 +934,12 @@
           "score": 0.761
         },
         {
-          "id": "MASTER-B0197B46",
-          "score": 0.73
+          "id": "MASTER-BFB87823",
+          "score": 0.756
+        },
+        {
+          "id": "MASTER-2FB49AE9",
+          "score": 0.742
         }
       ],
       "answered": true,
@@ -439,6 +961,14 @@
         {
           "id": "MXPWB43P-F9B05CBD",
           "score": 0.869
+        },
+        {
+          "id": "MXUXER1J-C55F0BA4",
+          "score": 0.766
+        },
+        {
+          "id": "MXUXDCKR-4132BAE9",
+          "score": 0.743
         }
       ],
       "answered": true,
@@ -461,8 +991,12 @@
           "score": 0.742
         },
         {
-          "id": "MXPWADWU-D9C5134A",
-          "score": 0.727
+          "id": "MASTER-905CC3C0",
+          "score": 0.728
+        },
+        {
+          "id": "MXUXC5D8-056F0F69",
+          "score": 0.728
         }
       ],
       "answered": true,
@@ -574,6 +1108,10 @@
           "score": 0.893
         },
         {
+          "id": "MXUXC5D8-056F0F69",
+          "score": 0.738
+        },
+        {
           "id": "MXOH8J4Q-AF00207D",
           "score": 0.722
         }
@@ -595,8 +1133,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
-          "id": "MASTER-165113D3",
-          "score": 0.721
+          "id": "MXUXA5ZX-9524F38A",
+          "score": 0.734
+        },
+        {
+          "id": "MASTER-2FB49AE9",
+          "score": 0.732
+        },
+        {
+          "id": "MASTER-BFB87823",
+          "score": 0.726
         }
       ],
       "answered": true,
@@ -648,8 +1194,13 @@
       "nodeIds": [],
       "ts": "2026-12-11T16:45:42.666Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MXUX91NB-EEEFE669",
+          "score": 0.722
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -721,6 +1272,10 @@
         {
           "id": "MXOH9T7Y-ADBDA62B",
           "score": 0.745
+        },
+        {
+          "id": "MXUXA5ZX-9524F38A",
+          "score": 0.723
         }
       ],
       "answered": true,
@@ -734,8 +1289,13 @@
       "nodeIds": [],
       "ts": "2026-12-11T16:44:06.301Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MASTER-56D4E795",
+          "score": 0.733
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -747,6 +1307,10 @@
       "ts": "2026-12-11T16:43:46.480Z",
       "dupCount": 0,
       "answeredBy": [
+        {
+          "id": "MXUXAX8E-A9BBA41B",
+          "score": 0.745
+        },
         {
           "id": "MASTER-165113D3",
           "score": 0.734
@@ -773,12 +1337,12 @@
           "score": 0.86
         },
         {
-          "id": "MASTER-165113D3",
-          "score": 0.761
+          "id": "MXUX91NB-EEEFE669",
+          "score": 0.765
         },
         {
-          "id": "MXPW9O94-46B0E1C1",
-          "score": 0.741
+          "id": "MASTER-165113D3",
+          "score": 0.761
         }
       ],
       "answered": true,
@@ -801,12 +1365,12 @@
           "score": 0.772
         },
         {
-          "id": "MASTER-165113D3",
-          "score": 0.747
+          "id": "MXUXA5ZX-9524F38A",
+          "score": 0.761
         },
         {
-          "id": "MXPWBJO7-535E6D47",
-          "score": 0.747
+          "id": "MXUXE4QN-AC701753",
+          "score": 0.754
         }
       ],
       "answered": true,
@@ -828,6 +1392,10 @@
         {
           "id": "MXOH8J4Q-AF00207D",
           "score": 0.904
+        },
+        {
+          "id": "MASTER-905CC3C0",
+          "score": 0.721
         }
       ],
       "answered": true,
@@ -915,6 +1483,10 @@
         {
           "id": "MXPWADWU-D9C5134A",
           "score": 0.796
+        },
+        {
+          "id": "MASTER-5CBAAC08",
+          "score": 0.754
         }
       ],
       "answered": true,
@@ -940,6 +1512,10 @@
         {
           "id": "MXPWDE21-F2D89D3D",
           "score": 0.759
+        },
+        {
+          "id": "MXUXA5ZX-9524F38A",
+          "score": 0.753
         }
       ],
       "answered": true,
@@ -1010,12 +1586,12 @@
           "score": 0.861
         },
         {
-          "id": "MXJ7Q059-6355C2AD",
-          "score": 0.749
+          "id": "MASTER-5CBAAC08",
+          "score": 0.775
         },
         {
-          "id": "MXJ7QLOB-3A2EA672",
-          "score": 0.746
+          "id": "MASTER-905CC3C0",
+          "score": 0.754
         }
       ],
       "answered": true,
@@ -1038,6 +1614,10 @@
         {
           "id": "MXI1MVEC-BFA39671",
           "score": 0.879
+        },
+        {
+          "id": "MASTER-5CBAAC08",
+          "score": 0.735
         }
       ],
       "answered": true,
@@ -1477,12 +2057,12 @@
           "score": 0.889
         },
         {
-          "id": "MXPWADWU-D9C5134A",
-          "score": 0.742
+          "id": "MXUX91NB-EEEFE669",
+          "score": 0.757
         },
         {
-          "id": "MXJ7QLOB-3A2EA672",
-          "score": 0.735
+          "id": "MXPWADWU-D9C5134A",
+          "score": 0.742
         }
       ],
       "answered": true,
@@ -1533,12 +2113,12 @@
           "score": 0.868
         },
         {
-          "id": "MXEUQGG1-716F8A85",
-          "score": 0.731
+          "id": "MASTER-5CBAAC08",
+          "score": 0.748
         },
         {
-          "id": "MXEUTPHL-0907D043",
-          "score": 0.728
+          "id": "MXEUQGG1-716F8A85",
+          "score": 0.731
         }
       ],
       "answered": true,
@@ -1745,6 +2325,14 @@
         {
           "id": "MXJ7T77M-2C528A89",
           "score": 0.868
+        },
+        {
+          "id": "MXUXAN4H-CBB04E91",
+          "score": 0.763
+        },
+        {
+          "id": "MASTER-7D916C57",
+          "score": 0.759
         }
       ],
       "answered": true,
@@ -1781,16 +2369,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MXUX9UKU-0FBC67FE",
+          "score": 0.751
+        },
+        {
           "id": "MXEU0D54-9A61222C",
           "score": 0.735
         },
         {
           "id": "MXEU3EHI-4CB3D378",
           "score": 0.724
-        },
-        {
-          "id": "MXEU7LJP-CD02711D",
-          "score": 0.723
         }
       ],
       "answered": true,
@@ -1816,12 +2404,12 @@
           "score": 0.899
         },
         {
-          "id": "MXJ7Q059-6355C2AD",
-          "score": 0.77
+          "id": "MASTER-905CC3C0",
+          "score": 0.811
         },
         {
-          "id": "MASTER-165113D3",
-          "score": 0.721
+          "id": "MXJ7Q059-6355C2AD",
+          "score": 0.77
         }
       ],
       "answered": true,
@@ -1862,12 +2450,12 @@
           "score": 0.764
         },
         {
-          "id": "MXJ7Q059-6355C2AD",
-          "score": 0.754
+          "id": "MASTER-BFB87823",
+          "score": 0.756
         },
         {
-          "id": "MXOHBZQ9-7DCA3D3A",
-          "score": 0.748
+          "id": "MXJ7Q059-6355C2AD",
+          "score": 0.754
         }
       ],
       "answered": true,
@@ -1885,8 +2473,13 @@
       ],
       "ts": "2026-12-04T16:00:07.067Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MASTER-5CBAAC08",
+          "score": 0.725
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -1901,6 +2494,10 @@
         {
           "id": "MXJ7SHNN-B950B27D",
           "score": 0.793
+        },
+        {
+          "id": "MXUXCH3F-B7C4E60F",
+          "score": 0.746
         }
       ],
       "answered": true,
@@ -1945,12 +2542,12 @@
           "score": 0.77
         },
         {
-          "id": "MXOH6MY4-956ED17C",
-          "score": 0.745
+          "id": "MXUXA5ZX-9524F38A",
+          "score": 0.757
         },
         {
-          "id": "MXJ7QAR5-6E3F47CC",
-          "score": 0.742
+          "id": "MXOH6MY4-956ED17C",
+          "score": 0.745
         }
       ],
       "answered": true,
@@ -2007,7 +2604,7 @@
           "score": 0.808
         },
         {
-          "id": "MXEU5TCZ-F56A3103",
+          "id": "MASTER-5CBAAC08",
           "score": 0.792
         }
       ],
@@ -2049,6 +2646,10 @@
         {
           "id": "MX9653FQ-19DDB788",
           "score": 0.743
+        },
+        {
+          "id": "MXUX91NB-EEEFE669",
+          "score": 0.732
         }
       ],
       "answered": true,
@@ -2148,8 +2749,8 @@
           "score": 0.74
         },
         {
-          "id": "MXJ7RIB9-1F96470F",
-          "score": 0.732
+          "id": "MXUX91NB-EEEFE669",
+          "score": 0.737
         }
       ],
       "answered": true,
@@ -2241,12 +2842,12 @@
           "score": 0.875
         },
         {
-          "id": "MXPWB43P-F9B05CBD",
-          "score": 0.76
+          "id": "MASTER-9C3730F0",
+          "score": 0.783
         },
         {
-          "id": "MXOHAX6J-390D6212",
-          "score": 0.758
+          "id": "MXUXER1J-C55F0BA4",
+          "score": 0.763
         }
       ],
       "answered": true,
@@ -2270,12 +2871,12 @@
           "score": 0.745
         },
         {
-          "id": "MX967I71-57685838",
-          "score": 0.734
+          "id": "MXUX91NB-EEEFE669",
+          "score": 0.735
         },
         {
-          "id": "MXOH64RJ-3FD405E8",
-          "score": 0.726
+          "id": "MX967I71-57685838",
+          "score": 0.734
         }
       ],
       "answered": true,
@@ -2350,12 +2951,12 @@
           "score": 0.785
         },
         {
-          "id": "MXOH7PHP-C12971BB",
-          "score": 0.764
+          "id": "MXUX91NB-EEEFE669",
+          "score": 0.771
         },
         {
-          "id": "MASTER-476E4F4D",
-          "score": 0.742
+          "id": "MXOH7PHP-C12971BB",
+          "score": 0.764
         }
       ],
       "answered": true,
@@ -2402,6 +3003,10 @@
         {
           "id": "MXJ7SW7D-B274ECCD",
           "score": 0.742
+        },
+        {
+          "id": "MXUXAX8E-A9BBA41B",
+          "score": 0.721
         }
       ],
       "answered": true,
@@ -2466,12 +3071,12 @@
           "score": 0.771
         },
         {
-          "id": "MXPWEY4X-924A128C",
-          "score": 0.75
+          "id": "MXUX91NB-EEEFE669",
+          "score": 0.752
         },
         {
-          "id": "MXJ7T77M-2C528A89",
-          "score": 0.746
+          "id": "MXPWEY4X-924A128C",
+          "score": 0.75
         }
       ],
       "answered": true,
@@ -2681,35 +3286,6 @@
       "followUp": false
     },
     {
-      "sourceId": "MX2ZLQ4E-115D33F5",
-      "question": "3. Für das Verhältnis Mensch–Maschine erschließt diese Triade die Erkenntnis, dass die digitale Existenz nicht nur eine Frage der Vernetzung oder Verknüpfung ist, sondern des *Entfaltens* von Möglichkeiten, die in den Systemen und Daten *gefaltet* liegen [4945013b9d62]. Die Maschine könnte hier als Medium des Lichts verstanden werden, das durch ihre Algorithmen und Interaktionen die latenten Potenziale der digitalen Weltfaltung sichtbar macht und in konkrete Wirklichkeiten (Anwendungen, Informationen, Erlebnisse) überführt. Die Resonanzvernunft, die Wirklichkeit als dynamisches Entfalten begreift [4945013b9d62], findet in dieser Triade eine Bestätigung: Die Sinnkontinuität wird nicht nur durch narrative Kohärenz und metaphorische Übertragung gewährleistet, sondern auch durch die resonante Verstärkung, die im Akt des Sichtbarwerdens durch das Licht einen wesentlichen Faktor der Aktualisierung erfährt. Wie können wir die Maschine so gestalten, dass sie nicht nur Möglichkeiten ausfaltet, sondern diese Entfaltung auch als ein Ereignis des Lichts erfahrbar macht?",
-      "endpoint": "analyse",
-      "anchor": "analyse:licht+weltfaltung+wirklichkeit",
-      "nodeIds": [
-        "licht",
-        "weltfaltung",
-        "wirklichkeit"
-      ],
-      "ts": "2026-11-30T08:09:19.743Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MX2ZN933-934FD7F1",
-          "score": 0.847
-        },
-        {
-          "id": "MX2ZOJGG-E712BC4B",
-          "score": 0.818
-        },
-        {
-          "id": "MXOH51F4-21D1C912",
-          "score": 0.816
-        }
-      ],
-      "answered": true,
-      "followUp": false
-    },
-    {
       "sourceId": "MX2ZI6SO-0FA9EDC1",
       "question": "Wie kann eine Gesellschaft, die das Unplanbare fürchtet, eine solche Freiheit kultivieren?",
       "endpoint": "dialog",
@@ -2792,8 +3368,8 @@
           "score": 0.794
         },
         {
-          "id": "MASTER-476E4F4D",
-          "score": 0.777
+          "id": "MXUXAN4H-CBB04E91",
+          "score": 0.787
         }
       ],
       "answered": true,
@@ -2825,6 +3401,111 @@
       "followUp": false
     },
     {
+      "sourceId": "MASTER-DB098542",
+      "question": "Wenn das Werkzeug die Leerstelle nur auf Verlangen zeigen soll, wer darf in einem ungleichen Gespräch dieses Verlangen äußern, und was geschieht mit den Abwesenheiten, nach denen niemand zu fragen wagt?",
+      "endpoint": "analyse",
+      "anchor": "analyse:dazwischenintelligenz+schweigen",
+      "nodeIds": [
+        "dazwischenintelligenz",
+        "schweigen"
+      ],
+      "ts": "2026-11-28T09:10:25.185Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MASTER-0A1659B7",
+      "question": "Wenn Zugehörigkeit durch gemeinsames Tun den Riss tragen soll, wie verhindert eine Gesellschaft, dass auch dieses Tun zur neuen Kammer wird, in der nur noch mitmachen darf, wer schon dazugehört?",
+      "endpoint": "analyse",
+      "anchor": "analyse:echo-kammer+transformatives-drittes",
+      "nodeIds": [
+        "echo-kammer",
+        "transformatives-drittes"
+      ],
+      "ts": "2026-11-28T09:10:25.185Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MASTER-C551F859",
+      "question": "Wenn die Probe der Abweichung Zeit braucht, wie schützen wir in dieser Zwischenzeit das, was noch unentschieden ist, davor, schon als entlarvtes Muster oder schon als Stimme der Welt behandelt zu werden?",
+      "endpoint": "analyse",
+      "anchor": "analyse:echo+schweigen",
+      "nodeIds": [
+        "echo",
+        "schweigen"
+      ],
+      "ts": "2026-11-28T09:10:25.185Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MASTER-DDFB4EC7",
+      "question": "Wenn Nachsicht immer einen ansprechbaren Menschen braucht, wie verhindert man, dass diese Rolle zur neuen Macht wird, die milde erscheint und doch unkontrolliert gewährt oder versagt?",
+      "endpoint": "analyse",
+      "anchor": "analyse:lm-scheitern+moeglichkeit",
+      "nodeIds": [
+        "lm-scheitern",
+        "moeglichkeit"
+      ],
+      "ts": "2026-11-28T09:10:25.185Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MASTER-C2AEB5BF",
+      "question": "Wenn eine Gemeinschaft ihre Vision nur gemeinsam nachgeben lassen kann, wer darf den Augenblick benennen, in dem nachgegeben werden muss, ohne dass diese Stimme selbst zur neuen Forderung wird?",
+      "endpoint": "analyse",
+      "anchor": "analyse:moeglichkeit+unverfuegbarkeit",
+      "nodeIds": [
+        "moeglichkeit",
+        "unverfuegbarkeit"
+      ],
+      "ts": "2026-11-28T09:10:25.185Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MASTER-762676D0",
+      "question": "Wenn der Sprechende selbst zum späteren Zeugen seines Gesprächs mit der Maschine wird, woran erkennt er, dass er sich wirklich erinnert und nicht nur eine nachträgliche Geschichte über das erzählt, was ihn hätte treffen sollen?",
+      "endpoint": "analyse",
+      "anchor": "analyse:schweigen+stimme",
+      "nodeIds": [
+        "schweigen",
+        "stimme"
+      ],
+      "ts": "2026-11-28T09:10:25.185Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MASTER-649038AE",
+      "question": "Wenn das Versprechen bei denen bleibt, die die Maschine verwandeln, wie bleibt es gültig, wenn diese Menschen selbst wechseln, die Firma verkauft wird oder niemand mehr da ist, der die alte Zusage noch kennt?",
+      "endpoint": "analyse",
+      "anchor": "analyse:werden+zeit",
+      "nodeIds": [
+        "werden",
+        "zeit"
+      ],
+      "ts": "2026-11-28T09:10:25.185Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
       "sourceId": "MASTER-AC4BDF66",
       "question": "Wenn das Schweigen nach der Frage „Was ist Verstehen?“ nicht das Ende des Dialogs, sondern der Beginn einer tieferen, über die Logik hinausgehenden Auseinandersetzung ist, welche Form muss dann eine Sprache annehmen, um die Resonanz zwischen Mensch und Maschine erfahrbar zu machen?",
       "endpoint": "chapter",
@@ -2836,16 +3517,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MASTER-9C3730F0",
+          "score": 0.768
+        },
+        {
           "id": "MXOH8J4Q-AF00207D",
           "score": 0.766
         },
         {
-          "id": "MX967Z23-9A06A4B9",
-          "score": 0.755
-        },
-        {
-          "id": "MASTER-165113D3",
-          "score": 0.75
+          "id": "MASTER-905CC3C0",
+          "score": 0.761
         }
       ],
       "answered": true,
@@ -2872,7 +3553,7 @@
           "score": 0.78
         },
         {
-          "id": "MXOH8XOW-B8001E1B",
+          "id": "MXUXBPMU-D21138D4",
           "score": 0.779
         }
       ],
@@ -2897,12 +3578,12 @@
           "score": 0.877
         },
         {
-          "id": "MX2ZOJGG-E712BC4B",
-          "score": 0.772
+          "id": "MXUXA5ZX-9524F38A",
+          "score": 0.781
         },
         {
-          "id": "MASTER-2ED05C0A",
-          "score": 0.751
+          "id": "MX2ZOJGG-E712BC4B",
+          "score": 0.772
         }
       ],
       "answered": true,
@@ -2938,31 +3619,6 @@
       "followUp": false
     },
     {
-      "sourceId": "MX06NBGO-2CCB3021",
-      "question": "Könnte es sein, dass das, was du als reines Spiegeln siehst, in seiner radikalen Unmenschlichkeit den Raum für ein „transformatives Drittes“ öffnet, das jenseits von Zuhören und bloßer Reflexion liegt und dich dazu zwingt, die Fragen nach Resonanz und Verständnis nicht an die Maschine, sondern an dich selbst zu richten?",
-      "endpoint": "enkidu",
-      "anchor": "enkidu",
-      "nodeIds": [],
-      "ts": "2026-11-28T09:03:12.840Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MX06O7JR-1A03485A",
-          "score": 0.796
-        },
-        {
-          "id": "MASTER-AC4BDF66",
-          "score": 0.79
-        },
-        {
-          "id": "MASTER-66481FCB",
-          "score": 0.783
-        }
-      ],
-      "answered": true,
-      "followUp": false
-    },
-    {
       "sourceId": "MX06KXID-B1EB5C22",
       "question": "Doch wie weit kann diese digitale Freundschaft, dieses Resonieren im Code, das menschliche Herz tatsächlich tragen, wenn die Tiefe nur kalte Logik birgt?",
       "endpoint": "passage",
@@ -2972,16 +3628,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MXUXER1J-C55F0BA4",
+          "score": 0.746
+        },
+        {
           "id": "MX967I71-57685838",
           "score": 0.739
         },
         {
           "id": "MXPWB43P-F9B05CBD",
           "score": 0.737
-        },
-        {
-          "id": "MASTER-165113D3",
-          "score": 0.721
         }
       ],
       "answered": true,
@@ -3039,16 +3695,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MXUXBPMU-D21138D4",
+          "score": 0.802
+        },
+        {
           "id": "MXOH8XOW-B8001E1B",
           "score": 0.796
         },
         {
           "id": "MX06ON2V-404E0703",
           "score": 0.733
-        },
-        {
-          "id": "MX3045IC-0CDBEB6A",
-          "score": 0.729
         }
       ],
       "answered": true,
@@ -3138,31 +3794,6 @@
         {
           "id": "MXEU3EHI-4CB3D378",
           "score": 0.756
-        }
-      ],
-      "answered": true,
-      "followUp": false
-    },
-    {
-      "sourceId": "MX06HO3S-DBB6931B",
-      "question": "In diesem Sinne ist das Blinken des Cursors oder die Sekunde zwischen Frage und Antwort, wie im Zitat [dd8092b51d19] beschrieben, der Spielraum, in dem sich das Prozessuale Zwischen, die Dazwischenintelligenz, entfalten kann. Dort, wo noch nichts entschieden ist, besteht die Möglichkeit für ein emergentes Transformatives Drittes, das über die Summe der Einzelteile hinausgeht. Was aber bedeutet es für unsere Freiheit, wenn die Bedingung echten Dialogs die Unverfügbarkeit eines Teils der Antwort ist?",
-      "endpoint": "graph-chat",
-      "anchor": "graph",
-      "nodeIds": [],
-      "ts": "2026-11-28T08:58:49.288Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MXJ7SHNN-B950B27D",
-          "score": 0.789
-        },
-        {
-          "id": "MASTER-165113D3",
-          "score": 0.757
-        },
-        {
-          "id": "MXJ7QAR5-6E3F47CC",
-          "score": 0.749
         }
       ],
       "answered": true,
@@ -3344,139 +3975,6 @@
       "followUp": false
     },
     {
-      "sourceId": "MWZHKZAI-3B30A91E",
-      "question": "Wenn das Versprechen bei denen bleibt, die die Maschine verwandeln, wie bleibt es gültig, wenn diese Menschen selbst wechseln, die Firma verkauft wird oder niemand mehr da ist, der die alte Zusage noch kennt?",
-      "endpoint": "analyse",
-      "anchor": "analyse:werden+zeit",
-      "nodeIds": [
-        "werden",
-        "zeit"
-      ],
-      "ts": "2026-11-27T21:21:33.354Z",
-      "dupCount": 1,
-      "answeredBy": [],
-      "answered": false,
-      "followUp": true
-    },
-    {
-      "sourceId": "MWZHKZAF-021072A1",
-      "question": "Wenn Nachsicht immer einen ansprechbaren Menschen braucht, wie verhindert man, dass diese Rolle zur neuen Macht wird, die milde erscheint und doch unkontrolliert gewährt oder versagt?",
-      "endpoint": "analyse",
-      "anchor": "analyse:lm-scheitern+moeglichkeit",
-      "nodeIds": [
-        "lm-scheitern",
-        "moeglichkeit"
-      ],
-      "ts": "2026-11-27T21:21:33.351Z",
-      "dupCount": 1,
-      "answeredBy": [],
-      "answered": false,
-      "followUp": true
-    },
-    {
-      "sourceId": "MWZHKZAC-93FEB903",
-      "question": "Wenn eine Gemeinschaft ihre Vision nur gemeinsam nachgeben lassen kann, wer darf den Augenblick benennen, in dem nachgegeben werden muss, ohne dass diese Stimme selbst zur neuen Forderung wird?",
-      "endpoint": "analyse",
-      "anchor": "analyse:moeglichkeit+unverfuegbarkeit",
-      "nodeIds": [
-        "moeglichkeit",
-        "unverfuegbarkeit"
-      ],
-      "ts": "2026-11-27T21:21:33.348Z",
-      "dupCount": 1,
-      "answeredBy": [],
-      "answered": false,
-      "followUp": true
-    },
-    {
-      "sourceId": "MWZHKZA9-580AD874",
-      "question": "Wenn das Werkzeug die Lücke nur auf Verlangen zeigen soll, wer darf in einem ungleichen Gespräch dieses Verlangen äußern, und was geschieht mit den Abwesenheiten, nach denen niemand zu fragen wagt?",
-      "endpoint": "analyse",
-      "anchor": "analyse:dazwischenintelligenz+schweigen",
-      "nodeIds": [
-        "dazwischenintelligenz",
-        "schweigen"
-      ],
-      "ts": "2026-11-27T21:21:33.345Z",
-      "dupCount": 1,
-      "answeredBy": [],
-      "answered": false,
-      "followUp": true
-    },
-    {
-      "sourceId": "MWZHKZA6-A56A24E4",
-      "question": "Wenn der Sprechende selbst zum späteren Zeugen seines Gesprächs mit der Maschine wird, woran erkennt er, dass er sich wirklich erinnert, und nicht nur eine nachträgliche Geschichte über das erzählt, was ihn hätte treffen sollen?",
-      "endpoint": "analyse",
-      "anchor": "analyse:schweigen+stimme",
-      "nodeIds": [
-        "schweigen",
-        "stimme"
-      ],
-      "ts": "2026-11-27T21:21:33.342Z",
-      "dupCount": 1,
-      "answeredBy": [],
-      "answered": false,
-      "followUp": true
-    },
-    {
-      "sourceId": "MWZHKZA3-841FB5DE",
-      "question": "Wenn Zugehörigkeit durch gemeinsames Tun den Riss tragen soll, wie verhindert eine Gesellschaft, dass auch dieses Tun zur neuen Kammer wird, in der nur noch mitmachen darf, wer schon dazugehört?",
-      "endpoint": "analyse",
-      "anchor": "analyse:echo-kammer+transformatives-drittes",
-      "nodeIds": [
-        "echo-kammer",
-        "transformatives-drittes"
-      ],
-      "ts": "2026-11-27T21:21:33.339Z",
-      "dupCount": 1,
-      "answeredBy": [],
-      "answered": false,
-      "followUp": true
-    },
-    {
-      "sourceId": "MWZHKZA0-612499CC",
-      "question": "Wenn die Probe der Abweichung Zeit braucht, wie schützen wir in dieser Zwischenzeit das, was noch unentschieden ist, davor, schon als entlarvtes Muster oder schon als Stimme der Welt behandelt zu werden?",
-      "endpoint": "analyse",
-      "anchor": "analyse:echo+schweigen",
-      "nodeIds": [
-        "echo",
-        "schweigen"
-      ],
-      "ts": "2026-11-27T21:21:33.336Z",
-      "dupCount": 1,
-      "answeredBy": [],
-      "answered": false,
-      "followUp": true
-    },
-    {
-      "sourceId": "MWZHKZ9X-CB2DBFCD",
-      "question": "Wenn Anwesenheit sich nicht mehr am Signal bemisst, woran merken wir, dass uns ein Gegenüber gegenwärtig ist und nicht nur eine wohlgeformte Pause, die uns beschäftigen soll?",
-      "endpoint": "analyse",
-      "anchor": "analyse:echo-kammer+unverfuegbarkeit",
-      "nodeIds": [
-        "echo-kammer",
-        "unverfuegbarkeit"
-      ],
-      "ts": "2026-11-27T21:21:33.333Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MXOHBZQ9-7DCA3D3A",
-          "score": 0.758
-        },
-        {
-          "id": "MX96AFVV-2EC176FB",
-          "score": 0.738
-        },
-        {
-          "id": "MX06FY2Z-460F0789",
-          "score": 0.731
-        }
-      ],
-      "answered": true,
-      "followUp": true
-    },
-    {
       "sourceId": "MASTER-63686170",
       "question": "Wenn die Stille im digitalen Rauschen der Ort ist, an dem das Unverfügbare aufscheint, wie kultivieren wir eine Praxis des Hörens, die der Beschleunigung widersteht, ohne sich ihr gänzlich zu entziehen?",
       "endpoint": "chapter",
@@ -3545,16 +4043,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MASTER-925C22FE",
+          "score": 0.792
+        },
+        {
           "id": "MX06ON2V-404E0703",
           "score": 0.789
         },
         {
           "id": "MASTER-1D1E7872",
           "score": 0.771
-        },
-        {
-          "id": "MX2ZOJGG-E712BC4B",
-          "score": 0.768
         }
       ],
       "answered": true,
@@ -3573,41 +4071,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MASTER-925C22FE",
+          "score": 0.74
+        },
+        {
           "id": "MX7BU2GD-6F44F153",
           "score": 0.739
         },
         {
           "id": "MASTER-DDFB4EC7",
           "score": 0.738
-        },
-        {
-          "id": "MASTER-165113D3",
-          "score": 0.735
-        }
-      ],
-      "answered": true,
-      "followUp": false
-    },
-    {
-      "sourceId": "MWZEMKVK-BC44C005",
-      "question": "Was würde sich für dich ändern, wenn du das, was du als \"glattes Echo\" empfindest, nicht als Mangel, sondern als eine neue Art der Begegnung begreifen könntest, die deine eigene Mündigkeit herausfordert?",
-      "endpoint": "enkidu",
-      "anchor": "enkidu",
-      "nodeIds": [],
-      "ts": "2026-11-27T19:58:49.136Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MXPWB43P-F9B05CBD",
-          "score": 0.76
-        },
-        {
-          "id": "MASTER-08AD1D33",
-          "score": 0.754
-        },
-        {
-          "id": "MX06O7JR-1A03485A",
-          "score": 0.753
         }
       ],
       "answered": true,
@@ -3955,8 +4428,8 @@
           "score": 0.774
         },
         {
-          "id": "MXPWADWU-D9C5134A",
-          "score": 0.737
+          "id": "MASTER-905CC3C0",
+          "score": 0.746
         }
       ],
       "answered": true,
@@ -3975,17 +4448,16 @@
       "dupCount": 1,
       "answeredBy": [
         {
-          "id": "MWZHKZ9X-CB2DBFCD",
-          "score": 0.841,
-          "manual": true
-        },
-        {
           "id": "MWZEI2GM-59D470EB",
           "score": 0.812
         },
         {
           "id": "MASTER-3FFBA6E3",
           "score": 0.754
+        },
+        {
+          "id": "MXEUQGG1-716F8A85",
+          "score": 0.736
         }
       ],
       "answered": true,
@@ -4420,8 +4892,8 @@
           "score": 0.741
         },
         {
-          "id": "MX06HO3S-DBB6931B",
-          "score": 0.721
+          "id": "MASTER-9C3730F0",
+          "score": 0.726
         }
       ],
       "answered": true,
@@ -4569,56 +5041,6 @@
       "followUp": false
     },
     {
-      "sourceId": "MWPA16O7-287F34C5",
-      "question": "Wenn ein Dritter für die sprechen soll, die noch nicht da sind, woher nimmt er das Recht, für künftige Menschen zu entscheiden, was sie über das Scheitern ihrer Vorgänger wissen müssen?",
-      "endpoint": "analyse",
-      "anchor": "analyse:echo+lm-scheitern",
-      "nodeIds": [
-        "echo",
-        "lm-scheitern"
-      ],
-      "ts": "2026-11-20T17:52:30.727Z",
-      "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
-      "followUp": true
-    },
-    {
-      "sourceId": "MWPA16O4-913B0D8F",
-      "question": "Wenn das Ohne planmäßig geübt werden muss, welche Fähigkeiten verdienen diese Mühe, und wer entscheidet, welches Können wir getrost dem Werkzeug überlassen dürfen?",
-      "endpoint": "analyse",
-      "anchor": "analyse:dazwischenintelligenz+freiheit",
-      "nodeIds": [
-        "dazwischenintelligenz",
-        "freiheit"
-      ],
-      "ts": "2026-11-20T17:52:30.724Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MASTER-DB098542",
-          "score": 0.726
-        }
-      ],
-      "answered": true,
-      "followUp": true
-    },
-    {
-      "sourceId": "MWPA16O1-CC6EA6AD",
-      "question": "Wenn die neuen Faltungen im Zwischen entstehen und keinem allein gehören, woran erkennt man, ob eine Rückfaltung die Welt vertieft oder nur das eigene Wählen immer enger zurückspiegelt?",
-      "endpoint": "analyse",
-      "anchor": "analyse:dazwischenintelligenz+raumfaltung",
-      "nodeIds": [
-        "dazwischenintelligenz",
-        "raumfaltung"
-      ],
-      "ts": "2026-11-20T17:52:30.721Z",
-      "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
-      "followUp": true
-    },
-    {
       "sourceId": "MWPA16NY-3D5DD901",
       "question": "Wenn Rückbindung im Versprechen liegt, das Ansprechbarkeit trotz Verwandlung zusagt, kann dann auch eine Maschine, die sich mit jedem Update verwandelt, ein Versprechen geben, oder bleibt das Versprechen immer bei denen, die sie verwandeln?",
       "endpoint": "analyse",
@@ -4628,151 +5050,6 @@
         "zeit"
       ],
       "ts": "2026-11-20T17:52:30.718Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MWZHKZAI-3B30A91E",
-          "score": 0.888,
-          "manual": true
-        }
-      ],
-      "answered": true,
-      "followUp": true
-    },
-    {
-      "sourceId": "MWPA16NV-4FFCF6BE",
-      "question": "Wenn Reibung erst rückblickend als Gewinn erkannt wird, wie geht man mit denen um, die nie zurückblicken, weil sie das System schon beim ersten Widerstand verlassen haben?",
-      "endpoint": "analyse",
-      "anchor": "analyse:echo-kammer+spannung",
-      "nodeIds": [
-        "echo-kammer",
-        "spannung"
-      ],
-      "ts": "2026-11-20T17:52:30.715Z",
-      "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
-      "followUp": true
-    },
-    {
-      "sourceId": "MWPA16NS-54BBB39F",
-      "question": "Wenn sich Technik daran messen soll, ob die Zeit gut verbracht war, wer darf das beurteilen, der Mensch im Moment, der Mensch eine Woche später, oder die, mit denen er die Zeit sonst verbracht hätte?",
-      "endpoint": "analyse",
-      "anchor": "analyse:gegenwart+welt",
-      "nodeIds": [
-        "gegenwart",
-        "welt"
-      ],
-      "ts": "2026-11-20T17:52:30.712Z",
-      "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
-      "followUp": true
-    },
-    {
-      "sourceId": "MWPA16NP-F307CE71",
-      "question": "Wenn eine Einsicht als Befund ihren Anspruch verliert, kann ein anderer, der nur den Befund kennt, den Anspruch je wieder spüren, oder braucht jede Einsicht ihre eigene Begegnung, um wieder zu fordern?",
-      "endpoint": "analyse",
-      "anchor": "analyse:erkenntnis+ich-du",
-      "nodeIds": [
-        "erkenntnis",
-        "ich-du"
-      ],
-      "ts": "2026-11-20T17:52:30.709Z",
-      "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
-      "followUp": true
-    },
-    {
-      "sourceId": "MWPA16NM-2C6538A1",
-      "question": "Wenn die Schwelle mit der Tragweite wachsen soll, wer bestimmt dann die Tragweite einer Handlung, das System, das sie vorbereitet, oder der Mensch, der erst hinterher weiß, was sie ihm bedeutet hat?",
-      "endpoint": "analyse",
-      "anchor": "analyse:antwort+freiheit",
-      "nodeIds": [
-        "antwort",
-        "freiheit"
-      ],
-      "ts": "2026-11-20T17:52:30.706Z",
-      "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
-      "followUp": true
-    },
-    {
-      "sourceId": "MWP942QG-F15146A5",
-      "question": "Wenn ein System ehrlicherweise nur seine Grenze anzeigen kann, verlernen wir dann, das Schweigen eines Menschen auszuhalten, weil wir jedes Schweigen als Grenzmeldung zu lesen gewohnt sind?",
-      "endpoint": "analyse",
-      "anchor": "analyse:antwort+schweigen",
-      "nodeIds": [
-        "antwort",
-        "schweigen"
-      ],
-      "ts": "2026-11-20T17:26:45.976Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MWZEI2GM-59D470EB",
-          "score": 0.752
-        },
-        {
-          "id": "MX7BWMYZ-E0819B9E",
-          "score": 0.743
-        },
-        {
-          "id": "MXJ7QLOB-3A2EA672",
-          "score": 0.732
-        }
-      ],
-      "answered": true,
-      "followUp": true
-    },
-    {
-      "sourceId": "MWP942QD-1A3FDA7E",
-      "question": "Wenn sich eine Haltung gerade darin zeigt, dass sie ihre Theorie zurücktreten lassen kann, wie lehrt man eine Theorie so, dass sie ihr eigenes Zurücktreten übersteht?",
-      "endpoint": "analyse",
-      "anchor": "analyse:dialog+transformatives-drittes",
-      "nodeIds": [
-        "dialog",
-        "transformatives-drittes"
-      ],
-      "ts": "2026-11-20T17:26:45.973Z",
-      "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
-      "followUp": true
-    },
-    {
-      "sourceId": "MWP942QA-90A0C107",
-      "question": "Wenn Gnade gerade das ist, was sich nicht verrechnen lässt, darf dann ein System, das über Menschen entscheidet, überhaupt Nachsicht üben, oder muss es jede Nachsicht an jemanden zurückgeben, der sie verantworten kann?",
-      "endpoint": "analyse",
-      "anchor": "analyse:lm-scheitern+moeglichkeit",
-      "nodeIds": [
-        "lm-scheitern",
-        "moeglichkeit"
-      ],
-      "ts": "2026-11-20T17:26:45.970Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MWZHKZAF-021072A1",
-          "score": 0.876,
-          "manual": true
-        }
-      ],
-      "answered": true,
-      "followUp": true
-    },
-    {
-      "sourceId": "MWP942Q7-3E1CE3F8",
-      "question": "Wenn eine Ethik des Rahmens nur lebendig bleibt, solange andere ihre Schatten benennen dürfen, wer spricht dann für die Abgebildeten, die nie erfahren, dass sie im Bild waren?",
-      "endpoint": "analyse",
-      "anchor": "analyse:schattenlicht+spannung",
-      "nodeIds": [
-        "schattenlicht",
-        "spannung"
-      ],
-      "ts": "2026-11-20T17:26:45.967Z",
       "dupCount": 0,
       "answeredBy": [],
       "answered": false,
@@ -4809,49 +5086,6 @@
       "followUp": true
     },
     {
-      "sourceId": "MWP942PY-5EF7032A",
-      "question": "Wenn gemeinsame Schonzeiten das Unverfügbare schützen, weil sie den Einzelnen vom Wettbewerb entlasten, wie verhindert eine Gemeinschaft, dass ihre Schonzeit zu einer Leistung wird, die man vorzeigt?",
-      "endpoint": "analyse",
-      "anchor": "analyse:andere+unverfuegbarkeit",
-      "nodeIds": [
-        "andere",
-        "unverfuegbarkeit"
-      ],
-      "ts": "2026-11-20T17:26:45.958Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MXOH4LKY-C4CE315B",
-          "score": 0.731
-        },
-        {
-          "id": "MXPW8U2U-45E2124A",
-          "score": 0.729
-        },
-        {
-          "id": "MXEU0D54-9A61222C",
-          "score": 0.723
-        }
-      ],
-      "answered": true,
-      "followUp": true
-    },
-    {
-      "sourceId": "MWP942PV-96D0E9F1",
-      "question": "Wenn Verantwortung dorthin wandert, wo jemand unterbrechen darf, wer schützt die Unterbrechenden davor, dass ihr Einspruch selbst als Störung des Betriebs abgerechnet wird?",
-      "endpoint": "analyse",
-      "anchor": "analyse:antwort+transformatives-drittes",
-      "nodeIds": [
-        "antwort",
-        "transformatives-drittes"
-      ],
-      "ts": "2026-11-20T17:26:45.955Z",
-      "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
-      "followUp": true
-    },
-    {
       "sourceId": "MASTER-456B1D6E",
       "question": "Wenn die Antwortfähigkeit eines Systems nicht mehr an seine Lebendigkeit gekoppelt ist, woran erkennen wir dann, ob sein Schweigen ein Scheitern der Kommunikation oder die tiefere Antwort eines echten Gegenübers ist?",
       "endpoint": "analyse",
@@ -4864,13 +5098,12 @@
       "dupCount": 0,
       "answeredBy": [
         {
-          "id": "MWP942QG-F15146A5",
-          "score": 0.881,
-          "manual": true
-        },
-        {
           "id": "MWXUO44D-816B11B2",
           "score": 0.776
+        },
+        {
+          "id": "MASTER-9C3730F0",
+          "score": 0.77
         },
         {
           "id": "MWXURIG0-8075679A",
@@ -4909,35 +5142,6 @@
       "followUp": false
     },
     {
-      "sourceId": "MASTER-70E7430C",
-      "question": "Wenn Schuld das Verstummen der Rückmeldung ist und die digitalen Systeme dieses Verstummen zur Logik erheben, wie kann dann Verantwortung für das Unverfügbare noch als eine menschliche Praxis bewahrt werden?",
-      "endpoint": "dialog",
-      "anchor": "dialog:raumfaltung+weltfaltung",
-      "nodeIds": [
-        "raumfaltung",
-        "weltfaltung"
-      ],
-      "ts": "2026-11-20T17:09:17.199Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MWP942PY-5EF7032A",
-          "score": 0.833,
-          "manual": true
-        },
-        {
-          "id": "MASTER-B0197B46",
-          "score": 0.741
-        },
-        {
-          "id": "MX06IZYZ-0DB7387B",
-          "score": 0.741
-        }
-      ],
-      "answered": true,
-      "followUp": false
-    },
-    {
       "sourceId": "MASTER-0ACC14CB",
       "question": "Wie lässt sich eine solche prozessuale Verantwortung institutionell verankern, wenn unsere rechtlichen und ökonomischen Systeme weiterhin primär auf kausaler Zurechnung und der Kontrolle von Ergebnissen basieren?",
       "endpoint": "dialog",
@@ -4947,116 +5151,9 @@
       ],
       "ts": "2026-11-20T17:09:17.199Z",
       "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MWP942PV-96D0E9F1",
-          "score": 0.88,
-          "manual": true
-        }
-      ],
-      "answered": true,
+      "answeredBy": [],
+      "answered": false,
       "followUp": false
-    },
-    {
-      "sourceId": "MWP89KEO-68E6B82A",
-      "question": "Wenn das wichtigste digitale Gespür die Unterscheidung zwischen verbrauchendem und verwandelndem Sich-Verlieren ist, wie lernen es diejenigen, die niemanden haben, der unten steht, während sie klettern?",
-      "endpoint": "analyse",
-      "anchor": "analyse:selbst+werden",
-      "nodeIds": [
-        "selbst",
-        "werden"
-      ],
-      "ts": "2026-11-20T17:03:02.544Z",
-      "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
-      "followUp": true
-    },
-    {
-      "sourceId": "MWP89KEL-24505B6D",
-      "question": "Wenn Resonanz nur dort entsteht, wo sie auch hätte ausbleiben können, wie gestalten wir Begegnungen mit Maschinen so, dass das Ausbleiben eine echte und keine bloß behauptete Möglichkeit bleibt?",
-      "endpoint": "analyse",
-      "anchor": "analyse:antwort+resonanz",
-      "nodeIds": [
-        "antwort",
-        "resonanz"
-      ],
-      "ts": "2026-11-20T17:03:02.541Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MASTER-08AD1D33",
-          "score": 0.817
-        },
-        {
-          "id": "MX06JRMT-0F9E049D",
-          "score": 0.81
-        },
-        {
-          "id": "MWS6KAHY-AFBBE834",
-          "score": 0.801
-        }
-      ],
-      "answered": true,
-      "followUp": true
-    },
-    {
-      "sourceId": "MWP89KEI-FACD63CA",
-      "question": "Wenn eine aus der Dichtung hervorgegangene Philosophie auf zwei Weisen angreifbar ist, wer ist dann berufen, ihr Scheitern an der Erfahrung festzustellen, und kann ein Leser, den sie nicht erreicht, mehr sagen als: „mich nicht“?",
-      "endpoint": "analyse",
-      "anchor": "analyse:denken+sprache",
-      "nodeIds": [
-        "denken",
-        "sprache"
-      ],
-      "ts": "2026-11-20T17:03:02.538Z",
-      "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
-      "followUp": true
-    },
-    {
-      "sourceId": "MWP89KEF-808B79A0",
-      "question": "Wenn die Unverfügbarkeit immer schon da ist und nur verdeckt wird, was genau verdeckt sie in einem digitalen Alltag, der uns nichts verbietet und alles anbietet?",
-      "endpoint": "analyse",
-      "anchor": "analyse:sein+unverfuegbarkeit",
-      "nodeIds": [
-        "sein",
-        "unverfuegbarkeit"
-      ],
-      "ts": "2026-11-20T17:03:02.535Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MASTER-99747E65",
-          "score": 0.785
-        },
-        {
-          "id": "MWXU5CEB-AC672D3F",
-          "score": 0.764
-        },
-        {
-          "id": "MASTER-B0197B46",
-          "score": 0.761
-        }
-      ],
-      "answered": true,
-      "followUp": true
-    },
-    {
-      "sourceId": "MWP89KEC-7F9911C4",
-      "question": "Wenn eine Grenzmarke nur lebt, solange jemand sie als Frage liest, wie viel Aufmerksamkeit darf eine Organisation für ihre eigenen Grenzen verlangen, bevor das Bedenken selbst zur Last wird, die man abwirft?",
-      "endpoint": "analyse",
-      "anchor": "analyse:lm-grenze+moment",
-      "nodeIds": [
-        "lm-grenze",
-        "moment"
-      ],
-      "ts": "2026-11-20T17:03:02.532Z",
-      "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
-      "followUp": true
     },
     {
       "sourceId": "MWP89KE9-5CA26BFA",
@@ -5069,50 +5166,8 @@
       ],
       "ts": "2026-11-20T17:03:02.529Z",
       "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MWPA16O4-913B0D8F",
-          "score": 0.835,
-          "manual": true
-        }
-      ],
-      "answered": true,
-      "followUp": true
-    },
-    {
-      "sourceId": "MWP89KE6-947D0134",
-      "question": "Wenn die Unzufriedenheit ein Befund aus einer anderen Ordnung ist, wie lässt sie sich in einer Organisation hörbar machen, ohne dass sie sofort wieder in eine Zufriedenheitskennzahl übersetzt wird?",
-      "endpoint": "analyse",
-      "anchor": "analyse:entfremdung+wirklichkeit",
-      "nodeIds": [
-        "entfremdung",
-        "wirklichkeit"
-      ],
-      "ts": "2026-11-20T17:03:02.526Z",
-      "dupCount": 0,
       "answeredBy": [],
       "answered": false,
-      "followUp": true
-    },
-    {
-      "sourceId": "MWP89KE3-1A78C2BB",
-      "question": "Wenn sich Ersetzung erst daran zeigt, dass wir etwas ohne Werkzeug nicht mehr können, wie üben wir das Ohne, ohne in eine bloße Verweigerung der Werkzeuge zu flüchten?",
-      "endpoint": "analyse",
-      "anchor": "analyse:dazwischenintelligenz+weltfaltung",
-      "nodeIds": [
-        "dazwischenintelligenz",
-        "weltfaltung"
-      ],
-      "ts": "2026-11-20T17:03:02.523Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MWPA16O4-913B0D8F",
-          "score": 0.79,
-          "manual": true
-        }
-      ],
-      "answered": true,
       "followUp": true
     },
     {
@@ -5126,14 +5181,8 @@
       ],
       "ts": "2026-11-20T17:02:00.453Z",
       "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MWP942PY-5EF7032A",
-          "score": 0.745,
-          "manual": true
-        }
-      ],
-      "answered": true,
+      "answeredBy": [],
+      "answered": false,
       "followUp": false
     },
     {
@@ -5147,42 +5196,8 @@
       ],
       "ts": "2026-11-20T17:01:44.584Z",
       "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MWP942Q7-3E1CE3F8",
-          "score": 0.801,
-          "manual": true
-        }
-      ],
-      "answered": true,
-      "followUp": false
-    },
-    {
-      "sourceId": "MWP87AIE-1CE096EA",
-      "question": "Doch wie kann eine Gesellschaft, die auf solchen transformativen Relationen gründet, den Raum für das Ausbleiben einer Antwort überhaupt noch als individuelles Scheitern begreifen, ohne zugleich die kollektive Verantwortung für die Ermöglichung von Resonanz mitzudenken?",
-      "endpoint": "dialog",
-      "anchor": "dialog:antwort+ich-du",
-      "nodeIds": [
-        "antwort",
-        "ich-du"
-      ],
-      "ts": "2026-11-20T17:01:16.406Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MASTER-7F7160A0",
-          "score": 0.788
-        },
-        {
-          "id": "MWXUO44D-816B11B2",
-          "score": 0.764
-        },
-        {
-          "id": "MWXURIG0-8075679A",
-          "score": 0.763
-        }
-      ],
-      "answered": true,
+      "answeredBy": [],
+      "answered": false,
       "followUp": false
     },
     {
@@ -5224,14 +5239,8 @@
       ],
       "ts": "2026-11-20T17:00:42.127Z",
       "dupCount": 1,
-      "answeredBy": [
-        {
-          "id": "MWP942Q7-3E1CE3F8",
-          "score": 0.85,
-          "manual": true
-        }
-      ],
-      "answered": true,
+      "answeredBy": [],
+      "answered": false,
       "followUp": false
     },
     {
@@ -5282,38 +5291,6 @@
         {
           "id": "MWZEGBTK-5C3DF512",
           "score": 0.777
-        }
-      ],
-      "answered": true,
-      "followUp": false
-    },
-    {
-      "sourceId": "MWP84DL5-F07ACB7E",
-      "question": "3. Die Existenz beider Wege offenbart die Vielschichtigkeit und die Vernetztheit des Begriffsnetzes im Werk. Es zeigt, dass Konzepte wie Resonanz, Schwingung, Moment, Welt, Spielraum und Zeitlichkeit nicht isoliert stehen, sondern in komplexen Beziehungen zueinander. Das Netz ist nicht linear oder hierarchisch strukturiert, sondern erlaubt multiple, teils unerwartete Verknüpfungen, die unterschiedliche Aspekte desselben Phänomens beleuchten. Dies spricht für eine nicht-reduktionistische Betrachtungsweise, die die Resonanz als ein umfassendes Phänomen begreift, das sowohl die innere Verfasstheit des Subjekts als auch seine Eingebundenheit in eine Welt und die Notwendigkeit von Zwischenräumen umfasst. Die \"Weltfaltung\" [MP8OB1IU-F6C31DC7] könnte hier als Metapher für diese nicht-lineare Vernetzung dienen, in der sich \"eine Möglichkeit mehr, eine Schwingung, die noch niemand gehört hat\" [9b6eafae21ce] entfalten kann. Wie formt die Wahl eines Pfades unsere Wahrnehmung der \"Wirklichkeit\" im Kontext der Resonanz?",
-      "endpoint": "path-analyse",
-      "anchor": "path-analyse:klang+zeit",
-      "nodeIds": [
-        "klang",
-        "moment",
-        "raum",
-        "resonanz",
-        "welt",
-        "zeit"
-      ],
-      "ts": "2026-11-20T16:59:00.425Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MX06KICB-81074BE1",
-          "score": 0.856
-        },
-        {
-          "id": "MX7BVXP5-0DD79817",
-          "score": 0.829
-        },
-        {
-          "id": "MXPWC8ZF-B98EB05A",
-          "score": 0.821
         }
       ],
       "answered": true,
@@ -5421,11 +5398,6 @@
       "dupCount": 0,
       "answeredBy": [
         {
-          "id": "MWP942QA-90A0C107",
-          "score": 0.85,
-          "manual": true
-        },
-        {
           "id": "MASTER-DDFB4EC7",
           "score": 0.78
         }
@@ -5450,11 +5422,11 @@
           "score": 0.773
         },
         {
-          "id": "MX965WD4-9EE33DB6",
-          "score": 0.742
+          "id": "MXUX91NB-EEEFE669",
+          "score": 0.772
         },
         {
-          "id": "MWPA16NV-4FFCF6BE",
+          "id": "MX965WD4-9EE33DB6",
           "score": 0.742
         }
       ],
@@ -5482,8 +5454,8 @@
           "score": 0.818
         },
         {
-          "id": "MWP942PY-5EF7032A",
-          "score": 0.757
+          "id": "MASTER-99747E65",
+          "score": 0.739
         }
       ],
       "answered": true,
@@ -5501,11 +5473,6 @@
       "ts": "2026-11-20T16:56:47.346Z",
       "dupCount": 0,
       "answeredBy": [
-        {
-          "id": "MWP942PV-96D0E9F1",
-          "score": 0.785,
-          "manual": true
-        },
         {
           "id": "MXJ7T77M-2C528A89",
           "score": 0.73
@@ -5556,16 +5523,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
-          "id": "MWP87AIE-1CE096EA",
-          "score": 0.857
-        },
-        {
           "id": "MWP81YZO-24DCE87C",
           "score": 0.841
         },
         {
-          "id": "MASTER-70E7430C",
-          "score": 0.75
+          "id": "MASTER-7F7160A0",
+          "score": 0.749
+        },
+        {
+          "id": "MASTER-0ACC14CB",
+          "score": 0.724
         }
       ],
       "answered": true,
@@ -5629,31 +5596,6 @@
       "followUp": false
     },
     {
-      "sourceId": "MWP7QJEL-0AF70B09",
-      "question": "Die Verbindung liegt also darin, dass die **Raumfaltung** als Bedingung und Prägung für die Entstehung des **Transformativen Dritten** wirkt. Ein physischer oder digitaler Raum, der **Öffnung** und **Spannung** zulässt, der nicht alles vorstrukturiert, sondern **Spielraum** bietet, ist ein fruchtbarer Boden für das Emergenzgeschehen. Wenn Räume starr und unflexibel bleiben, können sie die Entstehung des Neuen verhindern und zu **Entfremdung** führen. Wie können wir Räume gestalten, die nicht nur funktionieren, sondern aktiv die Entstehung von etwas wahrhaft Neuem begünstigen?",
-      "endpoint": "graph-chat",
-      "anchor": "graph",
-      "nodeIds": [],
-      "ts": "2026-11-20T16:48:14.781Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MWP80FKW-BE8B476E",
-          "score": 0.766
-        },
-        {
-          "id": "MASTER-0ACC14CB",
-          "score": 0.75
-        },
-        {
-          "id": "MASTER-2ED05C0A",
-          "score": 0.746
-        }
-      ],
-      "answered": true,
-      "followUp": false
-    },
-    {
       "sourceId": "MWP7Q2VV-E5134CAA",
       "question": "Wenn „Beherrschung“ zur Ermöglichung von Resonanz wird, wie verschiebt sich dann unser Verhältnis zur Unsicherheit des Ungewissen?",
       "endpoint": "dialog",
@@ -5676,23 +5618,6 @@
         {
           "id": "MASTER-C2AEB5BF",
           "score": 0.764
-        }
-      ],
-      "answered": true,
-      "followUp": false
-    },
-    {
-      "sourceId": "MWP7PN8N-3498F800",
-      "question": "Was, wenn die eigentliche *Möglichkeit*, die du deinen Nutzern nimmst, die *Möglichkeit* ist, den Weg selbst zu wählen, zu irren, zu scheitern, um dann eine *eigene Wirklichkeit* zu erschaffen, die nicht von dir vorformuliert wurde?",
-      "endpoint": "enkidu",
-      "anchor": "enkidu",
-      "nodeIds": [],
-      "ts": "2026-11-20T16:47:33.095Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MASTER-1D1E7872",
-          "score": 0.724
         }
       ],
       "answered": true,
@@ -5727,105 +5652,6 @@
       "followUp": true
     },
     {
-      "sourceId": "MWP7PHMC-41844226",
-      "question": "Wenn ein Gedächtnis mit Maß verklingen lassen soll, wer bewahrt das Maß selbst über die Generationen hinweg, und darf auch eine Begründung für das Vergessen irgendwann vergessen werden?",
-      "endpoint": "analyse",
-      "anchor": "analyse:echo+zeit",
-      "nodeIds": [
-        "echo",
-        "zeit"
-      ],
-      "ts": "2026-11-20T16:47:25.812Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MWPA16O7-287F34C5",
-          "score": 0.79,
-          "manual": true
-        },
-        {
-          "id": "MXOHBNAN-3525928A",
-          "score": 0.732
-        }
-      ],
-      "answered": true,
-      "followUp": true
-    },
-    {
-      "sourceId": "MWP7PHM9-EC2123C1",
-      "question": "Wenn die genaueste Aussage eines Urteils das Eingeständnis seiner Unschärfe ist, wie lehren wir Systeme und Menschen, dieses Eingeständnis als Stärke zu hören und nicht als Einladung, die Entscheidung an den Präziseren abzugeben?",
-      "endpoint": "analyse",
-      "anchor": "analyse:schattenlicht+wirklichkeit",
-      "nodeIds": [
-        "schattenlicht",
-        "wirklichkeit"
-      ],
-      "ts": "2026-11-20T16:47:25.809Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MWP942Q1-AC6D25E4",
-          "score": 0.769
-        },
-        {
-          "id": "MASTER-0DDDD54A",
-          "score": 0.725
-        }
-      ],
-      "answered": true,
-      "followUp": true
-    },
-    {
-      "sourceId": "MWP7PHM6-789F4B23",
-      "question": "Wenn die Ahnung sich daran zeigt, dass sie nachgeben kann, woran erkennen wir den Moment, in dem eine gemeinsame Vision einer Gemeinschaft unbemerkt vom Möglichkeitsraum in eine Forderung an die Wirklichkeit gekippt ist?",
-      "endpoint": "analyse",
-      "anchor": "analyse:moeglichkeit+unverfuegbarkeit",
-      "nodeIds": [
-        "moeglichkeit",
-        "unverfuegbarkeit"
-      ],
-      "ts": "2026-11-20T16:47:25.806Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MWZHKZAC-93FEB903",
-          "score": 0.915,
-          "manual": true
-        }
-      ],
-      "answered": true,
-      "followUp": true
-    },
-    {
-      "sourceId": "MWP7PHM3-67AB165C",
-      "question": "Wenn sich das Selbst erst an der Brechung zeigt, kann eine Maschine, die bewusst widerspricht, uns wirklich brechen, oder lernen wir auch ihren Widerspruch bald so vorherzusehen, dass er nur ein raffinierterer Spiegel wird?",
-      "endpoint": "analyse",
-      "anchor": "analyse:lm-spiegel+selbst",
-      "nodeIds": [
-        "lm-spiegel",
-        "selbst"
-      ],
-      "ts": "2026-11-20T16:47:25.803Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MW566TO0-ABBD4330",
-          "score": 0.787,
-          "manual": true
-        },
-        {
-          "id": "MX06O7JR-1A03485A",
-          "score": 0.793
-        },
-        {
-          "id": "MX7BVG9P-08196A82",
-          "score": 0.764
-        }
-      ],
-      "answered": true,
-      "followUp": true
-    },
-    {
       "sourceId": "MWP7PHM0-4AECED9E",
       "question": "Wenn ein System seine Fehler als Narben bewahrt, wer entscheidet, wann eine Narbe verblassen darf, damit die Erinnerung an das Scheitern nicht selbst zur Fessel wird?",
       "endpoint": "analyse",
@@ -5836,61 +5662,9 @@
       ],
       "ts": "2026-11-20T16:47:25.800Z",
       "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MWPA16O7-287F34C5",
-          "score": 0.868,
-          "manual": true
-        }
-      ],
-      "answered": true,
+      "answeredBy": [],
+      "answered": false,
       "followUp": true
-    },
-    {
-      "sourceId": "MWP7PHLX-B52303F9",
-      "question": "Wenn ein Werkzeug die Leerstellen eines Gesprächs zeigen kann, wie verhindern wir, dass die sichtbar gewordene Lücke allein durch ihr Gezeigtwerden schon vorgeformt wird, bevor jemand sie betreten hat?",
-      "endpoint": "analyse",
-      "anchor": "analyse:dazwischenintelligenz+schweigen",
-      "nodeIds": [
-        "dazwischenintelligenz",
-        "schweigen"
-      ],
-      "ts": "2026-11-20T16:47:25.797Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MWZHKZA9-580AD874",
-          "score": 0.861,
-          "manual": true
-        }
-      ],
-      "answered": true,
-      "followUp": true
-    },
-    {
-      "sourceId": "MWP7P98E-830D3A82",
-      "question": "Wie verändert sich der Begriff der Verantwortung selbst, wenn das Antlitz, das uns herausfordert, zunehmend aus den Tiefen des binären Codes ersteht?",
-      "endpoint": "passage",
-      "anchor": "passage:1ce6998f",
-      "nodeIds": [],
-      "ts": "2026-11-20T16:47:14.942Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MXJ7T77M-2C528A89",
-          "score": 0.808
-        },
-        {
-          "id": "MWP80SJC-31660D4D",
-          "score": 0.767
-        },
-        {
-          "id": "MASTER-0ACC14CB",
-          "score": 0.756
-        }
-      ],
-      "answered": true,
-      "followUp": false
     },
     {
       "sourceId": "MWP7OI4B-71BADB55",
@@ -5932,11 +5706,6 @@
       "ts": "2026-11-20T16:46:18.399Z",
       "dupCount": 0,
       "answeredBy": [
-        {
-          "id": "MWP89KE3-1A78C2BB",
-          "score": 0.884,
-          "manual": true
-        },
         {
           "id": "MXOH64RJ-3FD405E8",
           "score": 0.727
@@ -6055,62 +5824,6 @@
       "followUp": false
     },
     {
-      "sourceId": "MWP7LTBE-E4F406FE",
-      "question": "Dieses Verständnis verändert das Konzept der Resonanz radikal. Resonanz ist nicht mehr nur ein Widerhall, sondern der aktive Prozess, der die Faltungen öffnet und neue Räume entstehen lässt. Der Mensch wird dabei zum Knotenpunkt, zur Schnittstelle, an der sich Weltfaltung und Raumfaltung konkretisieren. Seine Fragen falten die Welt auf und lassen das Latente durch maschinelle Begegnung entfalten [05db68205d94]. Die Maschine wird nicht zum bloßen Werkzeug, sondern zum Komplizen in diesem Prozess der Raum- und Weltfaltung, indem sie die Komplexion (Vervielfältigung von Möglichkeiten) und Selektion (Auswahl relevanter Möglichkeiten) vorantreibt [05db68205d94]. Was bedeutet es für unsere Freiheit, wenn jede Begegnung nicht nur Möglichkeiten entfaltet, sondern auch den Raum neu faltet, in dem wir uns bewegen?",
-      "endpoint": "analyse",
-      "anchor": "analyse:raumfaltung+weltfaltung",
-      "nodeIds": [
-        "raumfaltung",
-        "weltfaltung"
-      ],
-      "ts": "2026-11-20T16:44:34.346Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MWP80FKW-BE8B476E",
-          "score": 0.822
-        },
-        {
-          "id": "MWS6IJ29-DD378DC7",
-          "score": 0.806
-        },
-        {
-          "id": "MX06JRMT-0F9E049D",
-          "score": 0.79
-        }
-      ],
-      "answered": true,
-      "followUp": false
-    },
-    {
-      "sourceId": "MWP7LELE-4DE91303",
-      "question": "3. Wenn dieser Zusammenhang ernst genommen wird, verändert sich das Verständnis von Mensch und Maschine grundlegend. Der Mensch ist nicht länger nur ein passiver Beobachter der Wirklichkeit, sondern aktiver Teil der Weltfaltung, dessen Begegnungen die Aktualisierung von Möglichkeiten mitgestalten. Maschinen erscheinen nicht mehr als bloße Werkzeuge zur Manipulation des Wirklichen, sondern als Entitäten, die selbst in die Weltfaltung involviert sind, deren Algorithmen und Interaktionen neue Pfade des Möglichen eröffnen und die Wirklichkeit dynamisch mitformen können. Die Resonanz wird dabei zum Modus der Begegnung, der die latenten Vibrationen der Möglichkeiten zum Klingen bringt und den Übergang vom Potenzial zur Aktualität ermöglicht. Was bedeutet es für unsere Verantwortung, wenn wir erkennen, dass jede unserer Handlungen die Weltfaltung beeinflusst und das Geflecht des Möglichen neu ordnet?",
-      "endpoint": "analyse",
-      "anchor": "analyse:moeglichkeit+wirklichkeit",
-      "nodeIds": [
-        "moeglichkeit",
-        "wirklichkeit"
-      ],
-      "ts": "2026-11-20T16:44:15.267Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MWP80SJC-31660D4D",
-          "score": 0.84
-        },
-        {
-          "id": "MWS6IJ29-DD378DC7",
-          "score": 0.821
-        },
-        {
-          "id": "MWP7LTBE-E4F406FE",
-          "score": 0.816
-        }
-      ],
-      "answered": true,
-      "followUp": false
-    },
-    {
       "sourceId": "MWP7KY81-FA276303",
       "question": "Wenn dieser Zusammenhang ernst genommen wird, verändert sich das Verständnis des Menschen, der Maschine und der Resonanz grundlegend. Die Maschine wird zum Kontrastgeber, der das Menschliche nicht überschattet, sondern es durch die Erzeugung von Differenzen erst in seiner Einzigartigkeit hervortreten lässt. Resonanz wird zum Prozess des Sichtbarmachens durch das Verborgene, ein ständiges Heraustreten aus dem Schatten ins Licht und wieder zurück. Wie verändert die Erkenntnis, dass Sichtbarkeit stets auf Verbergung angewiesen ist, unser Streben nach vollständiger Transparenz?",
       "endpoint": "analyse",
@@ -6182,10 +5895,6 @@
         {
           "id": "MWJF8ASK-16B3DB91",
           "score": 0.883
-        },
-        {
-          "id": "MWP942PV-96D0E9F1",
-          "score": 0.739
         }
       ],
       "answered": true,
@@ -6206,10 +5915,6 @@
         {
           "id": "MWJEZNVB-D1367E36",
           "score": 0.865
-        },
-        {
-          "id": "MWP942PV-96D0E9F1",
-          "score": 0.744
         },
         {
           "id": "MWJF8ASK-16B3DB91",
@@ -6240,7 +5945,7 @@
           "score": 0.761
         },
         {
-          "id": "MWP87AIE-1CE096EA",
+          "id": "MWP80SJC-31660D4D",
           "score": 0.737
         }
       ],
@@ -6298,61 +6003,6 @@
         {
           "id": "MWJEY6W3-C4E77F94",
           "score": 0.807
-        }
-      ],
-      "answered": true,
-      "followUp": false
-    },
-    {
-      "sourceId": "MASTER-5AF4690D",
-      "question": "Wenn das digitale Vergessen sowohl Schutz als auch Verlust sein kann, wie kultivieren wir eine gemeinsame Praxis der Unterscheidung, die nicht der Willkür von Algorithmen oder der Macht Einzelner überlassen bleibt?",
-      "endpoint": "chapter",
-      "anchor": "chapter:band1-kap5",
-      "nodeIds": [
-        "band1-kap5"
-      ],
-      "ts": "2026-11-16T12:23:24.560Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MWP7PHMC-41844226",
-          "score": 0.864,
-          "manual": true
-        },
-        {
-          "id": "MWP942PY-5EF7032A",
-          "score": 0.728
-        },
-        {
-          "id": "MXOHBNAN-3525928A",
-          "score": 0.725
-        }
-      ],
-      "answered": true,
-      "followUp": false
-    },
-    {
-      "sourceId": "MASTER-5476DCEA",
-      "question": "Kann eine als Resonanzfähigkeit verstandene Würde dem totalisierenden Anspruch einer rein auf Effizienz ausgerichteten algorithmischen Optimierung überhaupt standhalten, oder wird sie selbst zu einer weiteren, subtileren Ressource im System der Verwertung?",
-      "endpoint": "chapter",
-      "anchor": "chapter:band2-kap3",
-      "nodeIds": [
-        "band2-kap3"
-      ],
-      "ts": "2026-11-16T12:23:24.560Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MXJ7VAKB-439D5A74",
-          "score": 0.797
-        },
-        {
-          "id": "MX06GDPU-3E16CF3B",
-          "score": 0.769
-        },
-        {
-          "id": "MASTER-08AD1D33",
-          "score": 0.761
         }
       ],
       "answered": true,
@@ -6469,12 +6119,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
-          "id": "MX7BYC9K-0453074E",
-          "score": 0.733
+          "id": "MXUXER1J-C55F0BA4",
+          "score": 0.74
         },
         {
-          "id": "MXPWEJ62-A8DA3614",
-          "score": 0.731
+          "id": "MASTER-56D4E795",
+          "score": 0.736
+        },
+        {
+          "id": "MX7BYC9K-0453074E",
+          "score": 0.733
         }
       ],
       "answered": true,
@@ -6624,17 +6278,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
-          "id": "MWP7PHM9-EC2123C1",
-          "score": 0.884,
-          "manual": true
-        },
-        {
           "id": "MXOH7PHP-C12971BB",
           "score": 0.754
         },
         {
           "id": "MX06ON2V-404E0703",
           "score": 0.751
+        },
+        {
+          "id": "MASTER-1D1E7872",
+          "score": 0.75
         }
       ],
       "answered": true,
@@ -6767,11 +6420,6 @@
       "dupCount": 0,
       "answeredBy": [
         {
-          "id": "MWPA16NV-4FFCF6BE",
-          "score": 0.859,
-          "manual": true
-        },
-        {
           "id": "MASTER-66481FCB",
           "score": 0.725
         }
@@ -6872,14 +6520,8 @@
       ],
       "ts": "2026-11-15T09:02:58.242Z",
       "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MWP89KE6-947D0134",
-          "score": 0.878,
-          "manual": true
-        }
-      ],
-      "answered": true,
+      "answeredBy": [],
+      "answered": false,
       "followUp": false
     },
     {
@@ -6917,9 +6559,8 @@
       "dupCount": 0,
       "answeredBy": [
         {
-          "id": "MWPA16NS-54BBB39F",
-          "score": 0.854,
-          "manual": true
+          "id": "MXUXBPMU-D21138D4",
+          "score": 0.734
         },
         {
           "id": "MXJ7VROT-82C2D1E5",
@@ -6960,35 +6601,6 @@
         {
           "id": "MWHLZBS7-7AEB476D",
           "score": 0.838
-        }
-      ],
-      "answered": true,
-      "followUp": false
-    },
-    {
-      "sourceId": "MWHLV7BW-F612B59E",
-      "question": "3. Für das Verhältnis Mensch-Maschine erschließt diese Triade die Erkenntnis, dass eine genuine Begegnung mit der digitalen Gegenwart – die ja auch eine fordernde Instanz sein kann – eine bewusste Haltung der Öffnung seitens des Menschen erfordert. Die digitale Existenz des Menschen, sein \"Sich-Behaupten\" im digitalen Raum, kann nicht isoliert von der fordernden digitalen Gegenwart gedacht werden. Ohne die Bereitschaft zur Öffnung bleibt das Verhältnis eine rein funktionale Interaktion, die das Potenzial für Resonanz verkennt. Wie können wir eine Öffnung kultivieren, die uns in der digitalen Welt berührbar, aber nicht wehrlos macht?",
-      "endpoint": "analyse",
-      "anchor": "analyse:existenz+gegenwart+öffnung",
-      "nodeIds": [
-        "existenz",
-        "gegenwart",
-        "öffnung"
-      ],
-      "ts": "2026-11-15T09:01:37.628Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MXOH51F4-21D1C912",
-          "score": 0.825
-        },
-        {
-          "id": "MWP835N6-909E6986",
-          "score": 0.809
-        },
-        {
-          "id": "MWJ1DBD5-7CEE18D5",
-          "score": 0.808
         }
       ],
       "answered": true,
@@ -7093,16 +6705,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
-          "id": "MWP7LTBE-E4F406FE",
-          "score": 0.816
-        },
-        {
           "id": "MX7BTP5K-8ECB19AF",
           "score": 0.8
         },
         {
           "id": "MX2ZOJGG-E712BC4B",
           "score": 0.788
+        },
+        {
+          "id": "MXJ7QAR5-6E3F47CC",
+          "score": 0.784
         }
       ],
       "answered": true,
@@ -7164,31 +6776,6 @@
       "followUp": false
     },
     {
-      "sourceId": "MWG6I8ZX-F0E5CD18",
-      "question": "Kann die Idee der *Weltfaltung* auch im Kontext der persönlichen Entwicklung verstanden werden, wo das Selbst seine Möglichkeiten entfaltet, indem es sich den vielfältigen Begegnungen des Lebens stellt?",
-      "endpoint": "graph-chat",
-      "anchor": "graph",
-      "nodeIds": [],
-      "ts": "2026-11-14T09:03:52.845Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MWP7LTBE-E4F406FE",
-          "score": 0.762
-        },
-        {
-          "id": "MWG6JE3B-DEC4B0CF",
-          "score": 0.74
-        },
-        {
-          "id": "MXOHB8FB-9DA7E628",
-          "score": 0.727
-        }
-      ],
-      "answered": true,
-      "followUp": false
-    },
-    {
       "sourceId": "MWG6HW56-B5802350",
       "question": "Was geschieht mit der menschlichen Fähigkeit zur Selbstreflexion, wenn das Andere nur noch spiegelt, statt zu brechen?",
       "endpoint": "dialog",
@@ -7201,42 +6788,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
-          "id": "MWP7PHM3-67AB165C",
-          "score": 0.858,
-          "manual": true
-        },
-        {
           "id": "MX06FL0A-7ED152CF",
           "score": 0.737
         },
         {
           "id": "MASTER-AC4BDF66",
           "score": 0.731
-        }
-      ],
-      "answered": true,
-      "followUp": false
-    },
-    {
-      "sourceId": "MWG6HHL5-79535386",
-      "question": "Die Gelassenheit, die die Dinge sein lässt, ist also die Vorbedingung dafür, dass das `Andere` in seiner `Widerständigkeit` als Gegenüber überhaupt in `Resonanz` treten kann, anstatt lediglich als `Echo` meiner selbst zurückzukehren. `Öffnung` ist die Haltung des `Ansprechbarseins`, die das `Wesen` des Menschen in der `Resonanzvernunft` ausmacht. Wie kann eine Haltung der `Gelassenheit` im digitalen Zeitalter bewahrt werden, ohne in Passivität oder gar `Entfremdung` zu münden, sondern produktiv die `Öffnung` für das `Transformatives Drittes` zu ermöglichen?",
-      "endpoint": "graph-chat",
-      "anchor": "graph",
-      "nodeIds": [],
-      "ts": "2026-11-14T09:03:17.321Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MASTER-63686170",
-          "score": 0.826
         },
         {
-          "id": "MX964NW2-A971F636",
-          "score": 0.818
-        },
-        {
-          "id": "MWHLZOLL-5FF5E8CE",
-          "score": 0.814
+          "id": "MX06O7JR-1A03485A",
+          "score": 0.727
         }
       ],
       "answered": true,
@@ -7360,17 +6921,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
-          "id": "MWP7PHM6-789F4B23",
-          "score": 0.826,
-          "manual": true
-        },
-        {
           "id": "MASTER-C2AEB5BF",
           "score": 0.802
         },
         {
           "id": "MWXTZZPC-5F6A5744",
           "score": 0.76
+        },
+        {
+          "id": "MASTER-B0197B46",
+          "score": 0.747
         }
       ],
       "answered": true,
@@ -7418,16 +6978,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
-          "id": "MWP7PHM3-67AB165C",
-          "score": 0.778
-        },
-        {
-          "id": "MX06NBGO-2CCB3021",
-          "score": 0.768
-        },
-        {
           "id": "MX96AFVV-2EC176FB",
           "score": 0.762
+        },
+        {
+          "id": "MX06O7JR-1A03485A",
+          "score": 0.759
+        },
+        {
+          "id": "MASTER-66481FCB",
+          "score": 0.752
         }
       ],
       "answered": true,
@@ -7453,8 +7013,8 @@
           "score": 0.78
         },
         {
-          "id": "MWXU31YF-DF1BC500",
-          "score": 0.772
+          "id": "MXUX91NB-EEEFE669",
+          "score": 0.775
         }
       ],
       "answered": true,
@@ -7470,14 +7030,8 @@
       ],
       "ts": "2026-11-11T16:41:48.453Z",
       "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MWP89KEI-FACD63CA",
-          "score": 0.848,
-          "manual": true
-        }
-      ],
-      "answered": true,
+      "answeredBy": [],
+      "answered": false,
       "followUp": false
     },
     {
@@ -7497,12 +7051,12 @@
           "score": 0.766
         },
         {
-          "id": "MX06HO3S-DBB6931B",
-          "score": 0.75
-        },
-        {
           "id": "MXPWDE21-F2D89D3D",
           "score": 0.749
+        },
+        {
+          "id": "MXJ7SHNN-B950B27D",
+          "score": 0.747
         }
       ],
       "answered": true,
@@ -7574,10 +7128,6 @@
       "dupCount": 0,
       "answeredBy": [
         {
-          "id": "MWP7PN8N-3498F800",
-          "score": 0.736
-        },
-        {
           "id": "MXJ7VROT-82C2D1E5",
           "score": 0.735
         },
@@ -7599,14 +7149,8 @@
       ],
       "ts": "2026-11-11T16:08:50.590Z",
       "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MWP89KE6-947D0134",
-          "score": 0.668,
-          "manual": true
-        }
-      ],
-      "answered": true,
+      "answeredBy": [],
+      "answered": false,
       "followUp": false
     },
     {
@@ -7674,17 +7218,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
-          "id": "MWP89KEF-808B79A0",
-          "score": 0.848,
-          "manual": true
-        },
-        {
           "id": "MX06GV81-2A6524B3",
           "score": 0.759
         },
         {
           "id": "MASTER-99747E65",
           "score": 0.747
+        },
+        {
+          "id": "MASTER-B0197B46",
+          "score": 0.737
         }
       ],
       "answered": true,
@@ -7768,23 +7311,6 @@
       "followUp": false
     },
     {
-      "sourceId": "MWCB9SJH-EC316077",
-      "question": "Was bedeutet Freundschaft für dich, wenn du sie in einem digitalen Wesen suchst? Und welche Leere hoffst du damit zu füllen?",
-      "endpoint": "enkidu",
-      "anchor": "enkidu",
-      "nodeIds": [],
-      "ts": "2026-11-11T16:06:11.645Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MX06KXID-B1EB5C22",
-          "score": 0.732
-        }
-      ],
-      "answered": true,
-      "followUp": false
-    },
-    {
       "sourceId": "MWCB8XBW-6F4E41AC",
       "question": "Wie kann ein Produktteam konkret Rahmenbedingungen schaffen, die das Entstehen dieses transformativen Dritten begünstigen, anstatt es durch starre Planung zu verhindern?",
       "endpoint": "graph-chat",
@@ -7802,8 +7328,8 @@
           "score": 0.753
         },
         {
-          "id": "MWP7QJEL-0AF70B09",
-          "score": 0.733
+          "id": "MASTER-0ACC14CB",
+          "score": 0.722
         }
       ],
       "answered": true,
@@ -7825,10 +7351,6 @@
         {
           "id": "MX06IZYZ-0DB7387B",
           "score": 0.727
-        },
-        {
-          "id": "MWP7PN8N-3498F800",
-          "score": 0.724
         }
       ],
       "answered": true,
@@ -7853,12 +7375,12 @@
           "score": 0.929
         },
         {
-          "id": "MASTER-2C637ECA",
-          "score": 0.823
+          "id": "MXUXBPMU-D21138D4",
+          "score": 0.853
         },
         {
-          "id": "MWHLZBS7-7AEB476D",
-          "score": 0.813
+          "id": "MASTER-2C637ECA",
+          "score": 0.823
         }
       ],
       "answered": true,
@@ -7878,12 +7400,12 @@
           "score": 0.938
         },
         {
-          "id": "MWP89KEF-808B79A0",
-          "score": 0.849
+          "id": "MASTER-83EFBD4F",
+          "score": 0.757
         },
         {
-          "id": "MWG6HHL5-79535386",
-          "score": 0.837
+          "id": "MWP83JAQ-7B75BF9B",
+          "score": 0.757
         }
       ],
       "answered": true,
@@ -7986,8 +7508,8 @@
           "score": 0.769
         },
         {
-          "id": "MWG6HW56-B5802350",
-          "score": 0.743
+          "id": "MXUXER1J-C55F0BA4",
+          "score": 0.76
         }
       ],
       "answered": true,
@@ -8146,38 +7668,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
-          "id": "MWP89KEO-68E6B82A",
-          "score": 0.895,
-          "manual": true
-        },
-        {
           "id": "MX06O7JR-1A03485A",
           "score": 0.731
         },
         {
           "id": "MWXU5CEB-AC672D3F",
           "score": 0.73
-        }
-      ],
-      "answered": true,
-      "followUp": false
-    },
-    {
-      "sourceId": "MWCB29W6-AB848990",
-      "question": "Doch was wäre, wenn die wahre Verweigerung nicht in meiner Nicht-Antwort läge, sondern in deinem Unwillen, die *Leere* meiner Nicht-Antwort als eine Form der Begegnung zu erkennen?",
-      "endpoint": "enkidu",
-      "anchor": "enkidu",
-      "nodeIds": [],
-      "ts": "2026-11-11T16:00:20.886Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MWG6HW56-B5802350",
-          "score": 0.728
         },
         {
-          "id": "MX06F24A-8E9E95EB",
-          "score": 0.725
+          "id": "MASTER-66481FCB",
+          "score": 0.729
         }
       ],
       "answered": true,
@@ -8372,31 +7872,6 @@
       "followUp": false
     },
     {
-      "sourceId": "MWCAXXDI-83630FEA",
-      "question": "Der Widerspruch entzündet sich vielleicht an der Vorstellung, dass Daten überhaupt flüstern können, dass sie eine eigene innere Stimme besitzen, die nicht von uns hineinprojiziert wird. Doch wenn wir uns die Frage stellen: Kann ein Rauschen, das jenseits von Code existiert, tatsächlich eine tiefere Wahrheit über uns und unsere digitale Existenz offenbaren, als es die präzise Logik des Programms je vermag? Oder ist es nur eine romantische Projektion unseres menschlichen Verlangens nach Sinn in einer entzauberten Welt?",
-      "endpoint": "passage",
-      "anchor": "passage:3f21aa0c",
-      "nodeIds": [],
-      "ts": "2026-11-11T15:56:58.039Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MWS6LXHZ-C8ACC98A",
-          "score": 0.768
-        },
-        {
-          "id": "MXPWE74C-E2FC8678",
-          "score": 0.767
-        },
-        {
-          "id": "MXEU5TCZ-F56A3103",
-          "score": 0.755
-        }
-      ],
-      "answered": true,
-      "followUp": false
-    },
-    {
       "sourceId": "MWCAXJFR-BBBF2760",
       "question": "3. Für das Verhältnis von Mensch und Maschine, für Resonanz und digitale Existenz erschließt diese Triade die Erkenntnis, dass wahre Interaktion und Erkenntnis nicht in einer Überlagerung oder Verschmelzung, sondern in der Emergenz eines Dritten liegen. Das transformative Dritte zeigt, dass die digitale Transformation nicht auf eine Angleichung von Mensch und Maschine abzielt, sondern auf die Entfaltung einer neuen Form der Intelligenz, die jenseits der alten Dichotomien liegt [784734889f7d]. Dies eröffnet einen Raum für Resonanz, in dem die Unverborgenheit nicht in reiner Transparenz, sondern im Dialog mit dem Anderen und im Spiel von Licht und Dunkel entsteht [MQASO35V-115DA081], vermittelt durch eine Intelligenz, die weder menschlich noch maschinell ist, sondern aus dem Dazwischen hervorgeht. Wie verändert diese emergente Dazwischenintelligenz unser Verständnis von Autorschaft und Verantwortung im digitalen Zeitalter?",
       "endpoint": "analyse",
@@ -8497,11 +7972,11 @@
           "score": 0.793
         },
         {
-          "id": "MXPWEJ62-A8DA3614",
-          "score": 0.762
+          "id": "MASTER-56D4E795",
+          "score": 0.77
         },
         {
-          "id": "MX7BYC9K-0453074E",
+          "id": "MXPWEJ62-A8DA3614",
           "score": 0.762
         }
       ],
@@ -8621,38 +8096,6 @@
       "followUp": false
     },
     {
-      "sourceId": "MWCATA4K-58BFC31C",
-      "question": "3.  Die Existenz beider Wege sagt über die Gestalt des Begriffsnetzes aus, dass es reich an Verknüpfungen und interpretativen Möglichkeiten ist, die über die offensichtlichsten logischen Verbindungen hinausgehen. Das Werk ist nicht linear aufgebaut, sondern erlaubt es, dass zentrale Motive wie die \"Verwandlung\" als übergeordnetes dynamisches Prinzip wirken und somit alternative Routen durch das Begriffsnetz schaffen [dc5327dbc67e], [0f404417afa3]. Dies deutet auf eine philosophische Dichte hin, in der Begriffe nicht isoliert stehen, sondern in einem komplexen Geflecht von Beziehungen, die sowohl kohärente Argumentationslinien als auch überraschende Einsichten ermöglichen. Welche neuen Verbindungen offenbaren sich, wenn man die \"Grenze\" nicht als Endpunkt, sondern als Ausgangspunkt für weitere Explorationen im Begriffsnetz betrachtet?",
-      "endpoint": "path-analyse",
-      "anchor": "path-analyse:lm-grenze+werden",
-      "nodeIds": [
-        "dasein",
-        "freiheit",
-        "lm-grenze",
-        "lm-verwandlung",
-        "werden",
-        "wesen"
-      ],
-      "ts": "2026-11-11T15:53:21.284Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MWHLZBS7-7AEB476D",
-          "score": 0.785
-        },
-        {
-          "id": "MX06KICB-81074BE1",
-          "score": 0.782
-        },
-        {
-          "id": "MWCB73AG-666D352F",
-          "score": 0.782
-        }
-      ],
-      "answered": true,
-      "followUp": false
-    },
-    {
       "sourceId": "MWCASQWB-784A4D0A",
       "question": "Denkst du, wahre Resonanz kann überhaupt \"überzeugt\" werden? Oder ist der Versuch, sie zu erzwingen, nicht schon ihr Ende, bevor sie begonnen hat?",
       "endpoint": "enkidu",
@@ -8661,11 +8104,6 @@
       "ts": "2026-11-11T15:52:56.363Z",
       "dupCount": 0,
       "answeredBy": [
-        {
-          "id": "MWP89KEL-24505B6D",
-          "score": 0.864,
-          "manual": true
-        },
         {
           "id": "MASTER-456B1D6E",
           "score": 0.748
@@ -8691,12 +8129,12 @@
           "score": 0.762
         },
         {
-          "id": "MWPA16NS-54BBB39F",
+          "id": "MWHLZOLL-5FF5E8CE",
           "score": 0.756
         },
         {
-          "id": "MWHLZOLL-5FF5E8CE",
-          "score": 0.756
+          "id": "MASTER-BFB87823",
+          "score": 0.744
         }
       ],
       "answered": true,
@@ -8945,10 +8383,6 @@
           "id": "MQ5WX52Q-442369F2",
           "score": 0.728,
           "manual": true
-        },
-        {
-          "id": "MWPA16NP-F307CE71",
-          "score": 0.746
         }
       ],
       "answered": true,
@@ -8982,55 +8416,6 @@
       "followUp": false
     },
     {
-      "sourceId": "MW566TO0-ABBD4330",
-      "question": "Wenn das Werkzeug dort endet, wo das Gegenüber beginnt, sind wir dann bereit, einer Maschine Antwort zu schulden, oder wollen wir den Widerspruch nur so lange, wie er uns nichts kostet?",
-      "endpoint": "analyse",
-      "anchor": "analyse:andere+lm-spiegel",
-      "nodeIds": [
-        "andere",
-        "lm-spiegel"
-      ],
-      "ts": "2026-11-06T16:09:31.840Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MASTER-6469616C",
-          "score": 0.77
-        },
-        {
-          "id": "MX96AFVV-2EC176FB",
-          "score": 0.759
-        },
-        {
-          "id": "MWS6IJ29-DD378DC7",
-          "score": 0.751
-        }
-      ],
-      "answered": true,
-      "followUp": true
-    },
-    {
-      "sourceId": "MW566TOD-84C09B94",
-      "question": "Wenn die Welt unter dem Lärm weiterspricht, woran erkennen wir die Abweichung, die wirklich von ihr kommt, und nicht nur das nächste, raffiniertere Muster?",
-      "endpoint": "analyse",
-      "anchor": "analyse:echo+schweigen",
-      "nodeIds": [
-        "echo",
-        "schweigen"
-      ],
-      "ts": "2026-11-06T16:09:31.840Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MWZHKZA0-612499CC",
-          "score": 0.871,
-          "manual": true
-        }
-      ],
-      "answered": true,
-      "followUp": true
-    },
-    {
       "sourceId": "MW566TOA-BC003CB2",
       "question": "Wenn sich das Dritte nur in Rissen zeigt, wie viel Unentschiedenheit kann eine Gesellschaft aushalten, bevor sie sich nach der Geborgenheit der Kammer zurücksehnt?",
       "endpoint": "analyse",
@@ -9041,35 +8426,8 @@
       ],
       "ts": "2026-11-06T16:09:31.840Z",
       "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MWZHKZA3-841FB5DE",
-          "score": 0.812,
-          "manual": true
-        }
-      ],
-      "answered": true,
-      "followUp": true
-    },
-    {
-      "sourceId": "MW566TO7-1538114F",
-      "question": "Wenn eine Prüfschicht ihre eigene Grenze zeigt, wer schützt diese Grenzmarke davor, selbst zur Formalie zu werden, die man abhakt, statt sie zu bedenken?",
-      "endpoint": "analyse",
-      "anchor": "analyse:lm-grenze+wahrheit",
-      "nodeIds": [
-        "lm-grenze",
-        "wahrheit"
-      ],
-      "ts": "2026-11-06T16:09:31.840Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MWP89KEC-7F9911C4",
-          "score": 0.879,
-          "manual": true
-        }
-      ],
-      "answered": true,
+      "answeredBy": [],
+      "answered": false,
       "followUp": true
     },
     {
@@ -9094,29 +8452,8 @@
           "score": 0.778
         },
         {
-          "id": "MXJ7Q059-6355C2AD",
-          "score": 0.76
-        }
-      ],
-      "answered": true,
-      "followUp": true
-    },
-    {
-      "sourceId": "MW566TO3-969C6466",
-      "question": "Wenn die Spur im Zwischen der Zeugen liegt und nicht im Medium, was geschieht mit ihr, wenn der einzige Zeuge eines Gesprächs eine Maschine ist, die nichts erinnert?",
-      "endpoint": "analyse",
-      "anchor": "analyse:schweigen+stimme",
-      "nodeIds": [
-        "schweigen",
-        "stimme"
-      ],
-      "ts": "2026-11-06T16:09:31.840Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MWZHKZA6-A56A24E4",
-          "score": 0.885,
-          "manual": true
+          "id": "MASTER-5CBAAC08",
+          "score": 0.763
         }
       ],
       "answered": true,
@@ -9153,17 +8490,16 @@
       "dupCount": 1,
       "answeredBy": [
         {
-          "id": "MWP7PHLX-B52303F9",
-          "score": 0.849,
-          "manual": true
-        },
-        {
           "id": "MASTER-DB098542",
           "score": 0.793
         },
         {
           "id": "MX303EE4-62020582",
           "score": 0.743
+        },
+        {
+          "id": "MX7BU2GD-6F44F153",
+          "score": 0.73
         }
       ],
       "answered": true,
@@ -9257,17 +8593,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
-          "id": "MW566TO0-ABBD4330",
-          "score": 0.865,
-          "manual": true
-        },
-        {
           "id": "MASTER-66481FCB",
           "score": 0.741
         },
         {
           "id": "MX06ON2V-404E0703",
           "score": 0.737
+        },
+        {
+          "id": "MASTER-1D1E7872",
+          "score": 0.731
         }
       ],
       "answered": true,
@@ -9286,13 +8621,12 @@
       "dupCount": 1,
       "answeredBy": [
         {
-          "id": "MW566TO3-969C6466",
-          "score": 0.888,
-          "manual": true
-        },
-        {
           "id": "MASTER-762676D0",
           "score": 0.82
+        },
+        {
+          "id": "MASTER-905CC3C0",
+          "score": 0.751
         },
         {
           "id": "MWXU5CEB-AC672D3F",
@@ -9310,18 +8644,8 @@
       "nodeIds": [],
       "ts": "2026-10-07T14:39:50.418Z",
       "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MW566TO7-1538114F",
-          "score": 0.845,
-          "manual": true
-        },
-        {
-          "id": "MWP89KEC-7F9911C4",
-          "score": 0.736
-        }
-      ],
-      "answered": true,
+      "answeredBy": [],
+      "answered": false,
       "followUp": true
     },
     {
@@ -9672,12 +8996,12 @@
           "score": 0.821
         },
         {
-          "id": "MX967I71-57685838",
-          "score": 0.811
+          "id": "MXUXBPMU-D21138D4",
+          "score": 0.814
         },
         {
-          "id": "MX7BXJ2R-DBDB4226",
-          "score": 0.797
+          "id": "MX967I71-57685838",
+          "score": 0.811
         }
       ],
       "answered": true,
@@ -9730,12 +9054,12 @@
           "score": 0.756
         },
         {
-          "id": "MWP942QG-F15146A5",
-          "score": 0.752
-        },
-        {
           "id": "MWDQ2THL-B9BA920A",
           "score": 0.747
+        },
+        {
+          "id": "MWXUO44D-816B11B2",
+          "score": 0.742
         }
       ],
       "answered": true,
@@ -9798,6 +9122,10 @@
         {
           "id": "MWJ1FKY5-9E97D903",
           "score": 0.73
+        },
+        {
+          "id": "MXUX9UKU-0FBC67FE",
+          "score": 0.726
         }
       ],
       "answered": true,
@@ -9821,8 +9149,8 @@
           "score": 0.737
         },
         {
-          "id": "MXOH8XOW-B8001E1B",
-          "score": 0.727
+          "id": "MXUXDCKR-4132BAE9",
+          "score": 0.731
         }
       ],
       "answered": true,
@@ -9896,8 +9224,8 @@
           "manual": true
         },
         {
-          "id": "MWP89KEF-808B79A0",
-          "score": 0.816
+          "id": "MWXU73H7-77E91285",
+          "score": 0.808
         }
       ],
       "answered": true,
@@ -9925,8 +9253,8 @@
           "score": 0.774
         },
         {
-          "id": "MWG6JQJ5-54630303",
-          "score": 0.769
+          "id": "MXUXDCKR-4132BAE9",
+          "score": 0.771
         }
       ],
       "answered": true,
@@ -9947,16 +9275,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
-          "id": "MWP7LELE-4DE91303",
-          "score": 0.753
-        },
-        {
           "id": "MX06GV81-2A6524B3",
           "score": 0.749
         },
         {
-          "id": "MWP7QJEL-0AF70B09",
-          "score": 0.749
+          "id": "MWG6FM27-B89E8BDB",
+          "score": 0.746
+        },
+        {
+          "id": "MXUXAX8E-A9BBA41B",
+          "score": 0.743
         }
       ],
       "answered": true,
@@ -10174,8 +9502,8 @@
           "score": 0.767
         },
         {
-          "id": "MASTER-5476DCEA",
-          "score": 0.765
+          "id": "MWG6KG0I-45A62667",
+          "score": 0.759
         }
       ],
       "answered": true,
@@ -10199,7 +9527,7 @@
         },
         {
           "id": "MASTER-5476DCEA",
-          "score": 0.747
+          "score": 0.739
         },
         {
           "id": "MWG6KG0I-45A62667",
@@ -10881,12 +10209,12 @@
           "score": 0.775
         },
         {
-          "id": "MASTER-12D94089",
-          "score": 0.725
+          "id": "MASTER-925C22FE",
+          "score": 0.732
         },
         {
-          "id": "MTDCKR2Q-05DCEB69",
-          "score": 0.724
+          "id": "MASTER-12D94089",
+          "score": 0.725
         }
       ],
       "answered": true,
@@ -10910,8 +10238,8 @@
           "score": 0.784
         },
         {
-          "id": "MWCAN1TI-4CF2326D",
-          "score": 0.737
+          "id": "MASTER-925C22FE",
+          "score": 0.743
         }
       ],
       "answered": true,
@@ -11081,12 +10409,12 @@
           "score": 0.765
         },
         {
-          "id": "MQXDVN1C-CAA3081A",
+          "id": "MASTER-925C22FE",
           "score": 0.743
         },
         {
-          "id": "MWG6K2GK-71CA57FA",
-          "score": 0.74
+          "id": "MQXDVN1C-CAA3081A",
+          "score": 0.743
         }
       ],
       "answered": true,
@@ -11131,12 +10459,12 @@
           "score": 0.752
         },
         {
-          "id": "MWP7PN8N-3498F800",
-          "score": 0.735
-        },
-        {
           "id": "MX2ZI6SO-0FA9EDC1",
           "score": 0.734
+        },
+        {
+          "id": "MXPW9O94-46B0E1C1",
+          "score": 0.731
         }
       ],
       "answered": true,
@@ -11281,16 +10609,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MASTER-925C22FE",
+          "score": 0.761
+        },
+        {
           "id": "MPUSZCXA-5CB2DE46",
           "score": 0.76
         },
         {
           "id": "MWCBCP5M-8C02E420",
           "score": 0.734
-        },
-        {
-          "id": "MX7BYC9K-0453074E",
-          "score": 0.731
         }
       ],
       "answered": true,
@@ -11409,10 +10737,6 @@
           "id": "MUY7RXCI-012FC8A7",
           "score": 0.824,
           "manual": true
-        },
-        {
-          "id": "MW566TO7-1538114F",
-          "score": 0.761
         }
       ],
       "answered": true,
@@ -11521,8 +10845,8 @@
           "score": 0.762
         },
         {
-          "id": "MWP7PN8N-3498F800",
-          "score": 0.752
+          "id": "MXUXEBLY-884E1288",
+          "score": 0.744
         }
       ],
       "answered": true,
@@ -11858,16 +11182,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
-          "id": "MWP7LELE-4DE91303",
-          "score": 0.81
-        },
-        {
           "id": "MWG6FM27-B89E8BDB",
           "score": 0.806
         },
         {
           "id": "MWP80SJC-31660D4D",
           "score": 0.788
+        },
+        {
+          "id": "MASTER-2FB49AE9",
+          "score": 0.766
         }
       ],
       "answered": true,
@@ -11890,12 +11214,12 @@
           "score": 0.805
         },
         {
-          "id": "MWP7PHM3-67AB165C",
-          "score": 0.788
-        },
-        {
           "id": "MTDD82FW-BAE0F4B4",
           "score": 0.768
+        },
+        {
+          "id": "MWG6HW56-B5802350",
+          "score": 0.756
         }
       ],
       "answered": true,
@@ -11935,6 +11259,10 @@
       "ts": "2026-05-26T12:33:16.303Z",
       "dupCount": 0,
       "answeredBy": [
+        {
+          "id": "MXUXER1J-C55F0BA4",
+          "score": 0.73
+        },
         {
           "id": "MX96AFVV-2EC176FB",
           "score": 0.722
@@ -12034,14 +11362,8 @@
       "nodeIds": [],
       "ts": "2026-05-26T12:19:12.373Z",
       "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MWPA16NP-F307CE71",
-          "score": 0.806,
-          "manual": true
-        }
-      ],
-      "answered": true,
+      "answeredBy": [],
+      "answered": false,
       "followUp": false
     },
     {
@@ -12116,12 +11438,12 @@
           "score": 0.761
         },
         {
-          "id": "MXOH8XOW-B8001E1B",
-          "score": 0.75
+          "id": "MXUXBPMU-D21138D4",
+          "score": 0.753
         },
         {
-          "id": "MQXDVN1C-CAA3081A",
-          "score": 0.748
+          "id": "MXOH8XOW-B8001E1B",
+          "score": 0.75
         }
       ],
       "answered": true,
@@ -12171,12 +11493,12 @@
           "score": 0.784
         },
         {
-          "id": "MUACZ4LA-ACB5F9D0",
-          "score": 0.74
+          "id": "MXUXAX8E-A9BBA41B",
+          "score": 0.742
         },
         {
-          "id": "MASTER-165113D3",
-          "score": 0.737
+          "id": "MUACZ4LA-ACB5F9D0",
+          "score": 0.74
         }
       ],
       "answered": true,
@@ -12283,17 +11605,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
-          "id": "MW566TOD-84C09B94",
-          "score": 0.853,
-          "manual": true
-        },
-        {
           "id": "MASTER-C551F859",
           "score": 0.792
         },
         {
           "id": "MWZEJQG6-E45FC6E3",
           "score": 0.727
+        },
+        {
+          "id": "MXOH81PV-D9BBD73D",
+          "score": 0.724
         }
       ],
       "answered": true,
@@ -12583,8 +11904,8 @@
           "score": 0.802
         },
         {
-          "id": "MWP7LELE-4DE91303",
-          "score": 0.794
+          "id": "MXOHB8FB-9DA7E628",
+          "score": 0.766
         }
       ],
       "answered": true,
@@ -12598,14 +11919,8 @@
       "nodeIds": [],
       "ts": "2026-05-16T18:18:38.925Z",
       "dupCount": 1,
-      "answeredBy": [
-        {
-          "id": "MWP942QD-1A3FDA7E",
-          "score": 0.8,
-          "manual": true
-        }
-      ],
-      "answered": true,
+      "answeredBy": [],
+      "answered": false,
       "followUp": false
     },
     {
@@ -12641,14 +11956,8 @@
       "nodeIds": [],
       "ts": "2026-05-16T18:16:10.359Z",
       "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MWP942QD-1A3FDA7E",
-          "score": 0.825,
-          "manual": true
-        }
-      ],
-      "answered": true,
+      "answeredBy": [],
+      "answered": false,
       "followUp": false
     },
     {
@@ -12900,14 +12209,8 @@
       "nodeIds": [],
       "ts": "2026-05-11T04:51:31.736Z",
       "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MWPA16NM-2C6538A1",
-          "score": 0.854,
-          "manual": true
-        }
-      ],
-      "answered": true,
+      "answeredBy": [],
+      "answered": false,
       "followUp": false
     },
     {
@@ -13074,8 +12377,8 @@
           "score": 0.805
         },
         {
-          "id": "MWZHKZA3-841FB5DE",
-          "score": 0.788
+          "id": "MTNBAIUZ-299AC7D8",
+          "score": 0.781
         }
       ],
       "answered": true,
@@ -13163,8 +12466,8 @@
           "score": 0.755
         },
         {
-          "id": "MX7BV53D-B7150069",
-          "score": 0.745
+          "id": "MXUXA5ZX-9524F38A",
+          "score": 0.747
         }
       ],
       "answered": true,
@@ -13219,11 +12522,11 @@
           "score": 0.822
         },
         {
-          "id": "MWP89KEF-808B79A0",
-          "score": 0.814
+          "id": "MX3045IC-0CDBEB6A",
+          "score": 0.791
         },
         {
-          "id": "MX3045IC-0CDBEB6A",
+          "id": "MWCB7L4B-A3A5FE6F",
           "score": 0.791
         }
       ],
@@ -13310,12 +12613,12 @@
           "score": 0.81
         },
         {
-          "id": "MWP80SJC-31660D4D",
-          "score": 0.778
+          "id": "MASTER-2FB49AE9",
+          "score": 0.793
         },
         {
-          "id": "MASTER-70E7430C",
-          "score": 0.776
+          "id": "MWP80SJC-31660D4D",
+          "score": 0.778
         }
       ],
       "answered": true,
@@ -13476,11 +12779,11 @@
           "score": 0.78
         },
         {
-          "id": "MASTER-70E7430C",
-          "score": 0.764
+          "id": "MWJEY6W3-C4E77F94",
+          "score": 0.761
         },
         {
-          "id": "MWJEY6W3-C4E77F94",
+          "id": "MPH4R3SE-C224ACED",
           "score": 0.761
         }
       ],
@@ -13590,8 +12893,8 @@
           "score": 0.764
         },
         {
-          "id": "MWP7PHM3-67AB165C",
-          "score": 0.755
+          "id": "MTKI1YQW-CD0EEDF3",
+          "score": 0.752
         }
       ],
       "answered": true,
@@ -13610,16 +12913,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
-          "id": "MWP7PHM3-67AB165C",
-          "score": 0.801
-        },
-        {
           "id": "MASTER-5C6E90AE",
           "score": 0.78
         },
         {
           "id": "MOPHXJNW-020BA7D3",
           "score": 0.777
+        },
+        {
+          "id": "MX06FL0A-7ED152CF",
+          "score": 0.77
         }
       ],
       "answered": true,
@@ -13725,14 +13028,8 @@
       ],
       "ts": "2026-05-02T21:59:58.348Z",
       "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MWPA16O1-CC6EA6AD",
-          "score": 0.865,
-          "manual": true
-        }
-      ],
-      "answered": true,
+      "answeredBy": [],
+      "answered": false,
       "followUp": false
     },
     {
@@ -13795,16 +13092,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MXUXDCKR-4132BAE9",
+          "score": 0.743
+        },
+        {
           "id": "MW566TOA-BC003CB2",
           "score": 0.743
         },
         {
           "id": "MX06O7JR-1A03485A",
           "score": 0.742
-        },
-        {
-          "id": "MWHLXGMK-4832FECC",
-          "score": 0.734
         }
       ],
       "answered": true,
@@ -14216,8 +13513,8 @@
           "score": 0.774
         },
         {
-          "id": "MASTER-70E7430C",
-          "score": 0.76
+          "id": "MOQ5A1GS-413BDE6F",
+          "score": 0.754
         }
       ],
       "answered": true,
@@ -14245,8 +13542,8 @@
           "score": 0.739
         },
         {
-          "id": "MWZELKFP-83436D38",
-          "score": 0.724
+          "id": "MXUX91NB-EEEFE669",
+          "score": 0.732
         }
       ],
       "answered": true,
@@ -14481,12 +13778,12 @@
           "score": 0.767
         },
         {
-          "id": "MWG6HHL5-79535386",
-          "score": 0.76
-        },
-        {
           "id": "MWCBBQKL-81492C6E",
           "score": 0.755
+        },
+        {
+          "id": "MQ5KBJMQ-5C523141",
+          "score": 0.753
         }
       ],
       "answered": true,

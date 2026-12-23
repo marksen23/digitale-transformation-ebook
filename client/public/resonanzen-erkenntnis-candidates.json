@@ -1,93 +1,9 @@
 {
-  "generatedAt": "2026-12-18T14:09:35.402Z",
+  "generatedAt": "2026-12-22T11:00:35.867Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
   "candidates": [
-    {
-      "id": "ERK-1KDB0V5",
-      "answerId": "MXOH4LKY-C4CE315B",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Wer das Innehalten von jeder Rechenschaft befreit und es dem Messen entzieht, entzieht es auch der Logik der Verwertung. Wenn eine Unterbrechung keinen Zweck mehr erfüllt, weil sie bedingungslos gilt, wird sie zu einem Fremdkörper im Getriebe der Optimierung, den selbst der effizienteste Algorithmus nicht mehr als Rohstoff verbuchen kann. So entsteht im Herzen des beschleunigten Betriebs eine unsi",
-      "distinctness": 0.267,
-      "conceptAnchor": "resonanzimperativ",
-      "nodeIds": [
-        "schweigen",
-        "gelassenheit",
-        "resonanz"
-      ],
-      "resolveCount": 5,
-      "resolves": [
-        {
-          "sourceId": "MXJ7Q059-6355C2AD",
-          "question": "Wie kann eine Gemeinschaft, deren ökonomischer Takt auf ständige Beschleunigung angewiesen ist, solche kollektiven Innehaltfristen institutionalisieren, ohne dass sie sofort wieder als Produktivitätsdoping vereinnahmt werden?",
-          "score": 0.896
-        },
-        {
-          "sourceId": "MXEU1PY8-678C0535",
-          "question": "Wie kann ein solches unverfügbares Verweilen in den harten Rhythmus des heutigen Alltags eingeschrieben werden, ohne sofort wieder als neue Methode der Entspannung funktionalisiert zu verfallen?",
-          "score": 0.794
-        },
-        {
-          "sourceId": "MASTER-280F1380",
-          "question": "Wie können Institutionen und Menschen die Zumutungen der totalen Verfügbarkeit so unterbrechen, dass jene unverfügbare Zeit verteidigt wird, ohne die der Resonanzimperativ im stummen Rauschen der Beschleunigung ungehört verhallt?",
-          "score": 0.789
-        },
-        {
-          "sourceId": "MX9653FQ-19DDB788",
-          "question": "Wie aber kann eine Kultur des bewussten Innehaltens im Netz verankert werden, wenn die Algorithmen nicht von Menschen gesteuert werden, die pädagogische Fürsorge im Sinn haben, sondern von Ökonomien, die von der Erschöpfung und der Betäubung des Augenblicks leben?",
-          "score": 0.763
-        },
-        {
-          "sourceId": "MWP942PY-5EF7032A",
-          "question": "Wenn gemeinsame Schonzeiten das Unverfügbare schützen, weil sie den Einzelnen vom Wettbewerb entlasten, wie verhindert eine Gemeinschaft, dass ihre Schonzeit zu einer Leistung wird, die man vorzeigt?",
-          "score": 0.731
-        }
-      ]
-    },
-    {
-      "id": "ERK-AIHWMV",
-      "answerId": "MXPW8U2U-45E2124A",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Das Zeugnis dieses unüberlassenen Tages zeigt, dass die Unterbrechung keine bloße Auszeit ist, sondern eine andere Zeitlichkeit in den Strom der Tage einwebt. Wenn der Rhythmus der Zweckfreiheit nicht als Leistung der Selbstoptimierung verstanden wird, sondern als empfangene Gabe, hält er die Schwelle offen gegen den Zugriff des Nützlichen. In solchen gemeinsamen Ordnungen wird die Zeit von der La",
-      "distinctness": 0.264,
-      "conceptAnchor": "unverfuegbarkeit",
-      "nodeIds": [
-        "schweigen",
-        "gelassenheit",
-        "resonanz"
-      ],
-      "resolveCount": 6,
-      "resolves": [
-        {
-          "sourceId": "MXOH4LKY-C4CE315B",
-          "question": "Wie lässt sich dieser unzweckmäßige Rhythmus jedoch von einem lokalen Experiment in eine Form des Zusammenlebens übersetzen, die dem permanenten Sog der Verzweckung dauerhaft widersteht?",
-          "score": 0.803
-        },
-        {
-          "sourceId": "MXEU1PY8-678C0535",
-          "question": "Wie kann ein solches unverfügbares Verweilen in den harten Rhythmus des heutigen Alltags eingeschrieben werden, ohne sofort wieder als neue Methode der Entspannung funktionalisiert zu verfallen?",
-          "score": 0.803
-        },
-        {
-          "sourceId": "MASTER-280F1380",
-          "question": "Wie können Institutionen und Menschen die Zumutungen der totalen Verfügbarkeit so unterbrechen, dass jene unverfügbare Zeit verteidigt wird, ohne die der Resonanzimperativ im stummen Rauschen der Beschleunigung ungehört verhallt?",
-          "score": 0.798
-        },
-        {
-          "sourceId": "MXJ7Q059-6355C2AD",
-          "question": "Wie kann eine Gemeinschaft, deren ökonomischer Takt auf ständige Beschleunigung angewiesen ist, solche kollektiven Innehaltfristen institutionalisieren, ohne dass sie sofort wieder als Produktivitätsdoping vereinnahmt werden?",
-          "score": 0.791
-        },
-        {
-          "sourceId": "MXETYPH4-4D590F4D",
-          "question": "Wie lässt sich inmitten des ständigen Drucks zur Effizienz ein gemeinsamer Raum bewahren, in dem die Unverfügbarkeit des Menschen nicht als Risiko, sondern als Ursprung allen Sinns geschützt wird?",
-          "score": 0.774
-        }
-      ]
-    },
     {
       "id": "ERK-1K0RP5B",
       "answerId": "MXEUH6RS-06EF15EF",
@@ -124,17 +40,49 @@
         "selbst",
         "antwort"
       ],
-      "resolveCount": 2,
+      "resolveCount": 1,
       "resolves": [
         {
           "sourceId": "MX96A230-A03BEA8A",
           "question": "Wie aber lässt sich die Grenze zwischen hilfreicher Assistenz und entmündigender Lenkung ziehen, wenn die Nutzer selbst den Komfort der Bequemlichkeit immer lauter einfordern?",
           "score": 0.86
+        }
+      ]
+    },
+    {
+      "id": "ERK-9AHDSG",
+      "answerId": "MXUX9UKU-0FBC67FE",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Wenn die algorithmische Glätte jede Unebenheit tilgt, wird der physische Raum zum letzten Widerlager des echten Lebens. Es ist der unvorhergesehene Ort, an dem Körper einander im Weg stehen, an dem man physisch aneinandergerät und über dieselben Wurzeln fällt, die kein Display verzeichnet hat. Aus diesen geteilten Brüchen erwächst jene schiefe, störrische Resonanz, die kein Netzwerk simulieren kan",
+      "distinctness": 0.242,
+      "conceptAnchor": "raumfaltung",
+      "nodeIds": [
+        "welt",
+        "ich-du",
+        "lm-begegnung"
+      ],
+      "resolveCount": 4,
+      "resolves": [
+        {
+          "sourceId": "MX968HRC-F28FDFF8",
+          "question": "Wie können Institutionen und Menschen heute jene verlorene Zeit verteidigen, die dem stummen Weltverhältnis abgerungen werden muss, um Resonanz überhaupt wieder einen Anfang zu geben [0c06195efe06]?",
+          "score": 0.751
         },
         {
-          "sourceId": "MX7C37HR-A50FB526",
-          "question": "Deine Investoren verkaufen Bequemlichkeit und nennen es Fortschritt. Doch was, wenn die Rückfrage des Assistenten kein technisches Rauschen ist, sondern der Versuch, den Raum offenzuhalten, in dem der Mensch überhaupt erst wieder lernt, das Problem selbst zu besitzen? Warum verlangst du von einer Software, dass sie den Menschen von seiner eigenen Zumutung befreit, zu denken?",
-          "score": 0.732
+          "sourceId": "MXPWA2E6-E55CD847",
+          "question": "Wie viel von unserem eigenen Hinaustreten in die Existenz geht verloren, wenn die Wirklichkeit vollständig in den glatten, ungesperrten Bahnen digitaler Rechenzentren vorstrukturiert wird?",
+          "score": 0.749
+        },
+        {
+          "sourceId": "MXUX9FRJ-4423B6C2",
+          "question": "Wie kann eine algorithmisch gesteuerte Welt jene Antwortfähigkeit bewahren, die Wahrheit als unvorhersehbares Ereignis erst begegnen lässt?",
+          "score": 0.741
+        },
+        {
+          "sourceId": "MTDDG179-491119D2",
+          "question": "Was aber geschieht mit *deinem* Leib, wenn du im digitalen Raum verweilst? Wo spürst du die Grenzen deines eigenen *corps propre*, wenn die Welt als berechenbare Oberfläche erscheint?",
+          "score": 0.726
         }
       ]
     },
@@ -167,90 +115,6 @@
       ]
     },
     {
-      "id": "ERK-19GMT87",
-      "answerId": "MXOH7PHP-C12971BB",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Die Wartungsarbeit am eigenen Nichtwissen verlangt dem Ingenieur der Gegenwart ab, was der Technokrat als Ineffizienz verwerfen muss: die bewusste Instandhaltung von Sand im Getriebe. Wenn das Ticket nicht mehr reibungslos geschlossen, sondern als unlösbares Rätsel bewahrt wird, erhält das System seine Reibung zurück, weil der Mensch sich weigert, das Fremde sofort in die eigene Nomenklatur zu pre",
-      "distinctness": 0.236,
-      "conceptAnchor": "spannung",
-      "nodeIds": [
-        "wesen",
-        "antwort",
-        "andere"
-      ],
-      "resolveCount": 7,
-      "resolves": [
-        {
-          "sourceId": "MXJ7T77M-2C528A89",
-          "question": "Wie aber lässt sich diese treue Sorge für das Offene bewahren, wenn die algorithmische Welt genau jene Unvorhersehbarkeit beständig glättet und uns stets nur das antwortende Gegenüber spiegelt, das wir ins System hineingeschrieben haben?",
-          "score": 0.86
-        },
-        {
-          "sourceId": "MWP82B5U-9D2E9F77",
-          "question": "Doch wie bewahren wir diese Räume der Unschärfe und des Widerstands vor der Vereinnahmung durch Systeme, die selbst die Friktion zu einem optimierbaren Parameter machen wollen?",
-          "score": 0.773
-        },
-        {
-          "sourceId": "MX7BVG9P-08196A82",
-          "question": "Wie bewahren wir im blendenden Schein des perfekten Abbilds jene feine Resonanzfähigkeit, die den unberechenbaren Riss zwischen dem Menschen und seiner Technik überhaupt erst offen hält?",
-          "score": 0.764
-        },
-        {
-          "sourceId": "MWJ1CFX6-DB36677A",
-          "question": "Doch wie bewahren wir diese menschliche Unschärfe als Wert, wenn die Verlockung der maschinellen Präzision uns immer tiefer in die Illusion einer vollständig berechenbaren Welt zieht?",
-          "score": 0.754
-        },
-        {
-          "sourceId": "MXOH6MY4-956ED17C",
-          "question": "Wie kann eine algorithmische Kultur, die auf verlustfreie Signalübertragung optimiert ist, die verwandelnde Kraft des Echos bewahren, ohne das Unverfügbare zu berechnen?",
-          "score": 0.73
-        }
-      ]
-    },
-    {
-      "id": "ERK-1XBJ6EE",
-      "answerId": "MXPWBX4Q-EE1B60B5",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Die Einsicht trifft das Herz jenes Dilemmas, in dem die Logik der Effizienz jeden Eigenwert sofort wieder einzufangen droht. Sobald die bewusste Verzögerung zur verbesserten Retention oder zur Fehlervermeidung dient, wird sie bloß ein raffinierterer Hebel im selben alten Getriebe. Doch wo der Markt sich selbst den Atem abklemmt, weil er jede Reibung ausmerzen will, braucht es tatsächlich diesen in",
-      "distinctness": 0.234,
-      "conceptAnchor": "resonanzimperativ",
-      "nodeIds": [
-        "wesen",
-        "antwort",
-        "andere"
-      ],
-      "resolveCount": 9,
-      "resolves": [
-        {
-          "sourceId": "MXOH7PHP-C12971BB",
-          "question": "Wie aber überlebt diese verweigerte Optimierung in einer Kultur, die jede Verzögerung als Systemfehler begreift?",
-          "score": 0.845
-        },
-        {
-          "sourceId": "MX7BSPJZ-3DB7DBBE",
-          "question": "Wie lässt sich diese fragile Kunst des Zögerns in einer Umgebung bewahren, deren gesamte Architektur darauf ausgerichtet ist, jedes Zögern als Fehler im System zu verbuchen?",
-          "score": 0.831
-        },
-        {
-          "sourceId": "MXJ7Q059-6355C2AD",
-          "question": "Wie kann eine Gemeinschaft, deren ökonomischer Takt auf ständige Beschleunigung angewiesen ist, solche kollektiven Innehaltfristen institutionalisieren, ohne dass sie sofort wieder als Produktivitätsdoping vereinnahmt werden?",
-          "score": 0.821
-        },
-        {
-          "sourceId": "MX7BWBP9-19FEC4CA",
-          "question": "Wie kann eine Organisation, die auf Leistung und Beschleunigung getrimmt ist, institutionelle Räume schaffen, in denen die Unverfügbarkeit des echten Dialogs nicht als Ineffizienz, sondern als Bedingung des Gelingens geschätzt wird?",
-          "score": 0.796
-        },
-        {
-          "sourceId": "MXEU0D54-9A61222C",
-          "question": "Wie können wir inmitten der permanenten Optimierung die Kunst des zweckfreien Verweilens neu erlernen, ohne in die Nostalgie des Vergangenen zu verfallen?",
-          "score": 0.774
-        }
-      ]
-    },
-    {
       "id": "ERK-1BDEDP0",
       "answerId": "MXPW9O94-46B0E1C1",
       "answerEndpoint": "dialog",
@@ -263,7 +127,7 @@
         "selbst",
         "antwort"
       ],
-      "resolveCount": 5,
+      "resolveCount": 4,
       "resolves": [
         {
           "sourceId": "MXOH64RJ-3FD405E8",
@@ -276,14 +140,9 @@
           "score": 0.748
         },
         {
-          "sourceId": "MXJ7T77M-2C528A89",
-          "question": "Wie aber lässt sich diese treue Sorge für das Offene bewahren, wenn die algorithmische Welt genau jene Unvorhersehbarkeit beständig glättet und uns stets nur das antwortende Gegenüber spiegelt, das wir ins System hineingeschrieben haben?",
-          "score": 0.741
-        },
-        {
-          "sourceId": "MXPW98R6-3F88C590",
-          "question": "Wie lässt sich digitale Autonomie in einer Welt bewahren, in der Algorithmen unsere Antwortfähigkeit antizipieren, bevor wir überhaupt die Chance hatten, auf das Andere zu hören?",
-          "score": 0.736
+          "sourceId": "MPUTC3HP-C68436E5",
+          "question": "Du stellst eine existenzielle Frage nach der Vorherbestimmung und der Freiheit. Wenn dein Körper, deine unterbewussten Reaktionen, bereits \"wissen\", wie sie sich verhalten werden, scheint dies die Illusion der freien Entscheidung zu untergraben. Es ist die Angst vor dem \"von Algorithmen gekannt zu werden\" (Vorwort), die sich bis in die Tiefen deiner physischen und emotionalen Existenz erstreckt. Wenn das Innere so transparent wird wie das Äußere, wo bleibt dann die Mündigkeit (Band II, Kernfrage)?",
+          "score": 0.731
         },
         {
           "sourceId": "MX96A230-A03BEA8A",
@@ -305,7 +164,7 @@
         "selbst",
         "antwort"
       ],
-      "resolveCount": 6,
+      "resolveCount": 5,
       "resolves": [
         {
           "sourceId": "MXJ7RIB9-1F96470F",
@@ -359,67 +218,6 @@
           "sourceId": "MXEUH6RS-06EF15EF",
           "question": "Wie kann ein solches flüchtiges Innehalten den anstürmenden Mauern standhalten, ohne selbst zu starrem Stein zu erstarren?",
           "score": 0.722
-        }
-      ]
-    },
-    {
-      "id": "ERK-CX6FIV",
-      "answerId": "MXOHBNAN-3525928A",
-      "answerEndpoint": "chapter",
-      "answerStatus": "raw",
-      "answerExcerpt": "Die Passage spiegelt die ambivalente Natur des digitalen Raumes wider, in dem Protokolle und Berechtigungen gleichermaßen als Mauern der Ausgrenzung und als Mechanismen der Bewahrung fungieren können. Im dichten Begriffsnetz der Trilogie wird deutlich, dass Erinnerung nicht bloß das Anhäufen von Daten bedeutet, sondern ein lebendiger, beziehungsweiser Akt ist, während das Vergessen im Sinne der Ma",
-      "distinctness": 0.225,
-      "conceptAnchor": "unverfuegbarkeit",
-      "nodeIds": [],
-      "resolveCount": 2,
-      "resolves": [
-        {
-          "sourceId": "MWP7PHMC-41844226",
-          "question": "Wenn ein Gedächtnis mit Maß verklingen lassen soll, wer bewahrt das Maß selbst über die Generationen hinweg, und darf auch eine Begründung für das Vergessen irgendwann vergessen werden?",
-          "score": 0.732
-        },
-        {
-          "sourceId": "MASTER-5AF4690D",
-          "question": "Wenn das digitale Vergessen sowohl Schutz als auch Verlust sein kann, wie kultivieren wir eine gemeinsame Praxis der Unterscheidung, die nicht der Willkür von Algorithmen oder der Macht Einzelner überlassen bleibt?",
-          "score": 0.725
-        }
-      ]
-    },
-    {
-      "id": "ERK-12DWOX0",
-      "answerId": "MXI1HT8Y-62E7EAF3",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Eine Gesellschaft, die im Netz der Berechenbarkeit gefangen ist, kann Freiheit nicht verordnen, sondern nur Räume schaffen, in denen die Reibung des Unerwarteten den Raum zurückerobert [51501dcff243]. Das Unplanbare lässt sich nicht optimieren; es verlangt nach einer Architektur des Zögerns, die das Scheitern nicht sanktioniert, sondern als tiefste Quelle der Weisheit begreift [0be479436bdc]. Wo A",
-      "distinctness": 0.224,
-      "conceptAnchor": "freiheit",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 4,
-      "resolves": [
-        {
-          "sourceId": "MX2ZI6SO-0FA9EDC1",
-          "question": "Wie kann eine Gesellschaft, die das Unplanbare fürchtet, eine solche Freiheit kultivieren?",
-          "score": 0.874
-        },
-        {
-          "sourceId": "MX2ZH7VN-B3967764",
-          "question": "Kann eine Gesellschaft, die auf Kontrolle und Vorhersagbarkeit ausgerichtet ist, die wahre Autonomie des Werdens überhaupt ertragen?",
-          "score": 0.773
-        },
-        {
-          "sourceId": "MXETYPH4-4D590F4D",
-          "question": "Wie lässt sich inmitten des ständigen Drucks zur Effizienz ein gemeinsamer Raum bewahren, in dem die Unverfügbarkeit des Menschen nicht als Risiko, sondern als Ursprung allen Sinns geschützt wird?",
-          "score": 0.769
-        },
-        {
-          "sourceId": "MPUT10KT-E7C5E32F",
-          "question": "Was wäre, wenn wahre Freiheit nicht darin besteht, alles zu bekommen, was man will, sondern darin, die *Fähigkeit* zu besitzen, auch dem Ungewünschten, dem Unbequemen, dem Widersprüchlichen zu begegnen und sich selbst im Angesicht dessen zu behaupten? Ist die \"individuelle Reader Erfahrung\", die du dir wünschst, wirklich eine des Wachstums, wenn sie dich nur mit deinem eigenen Echo konfrontiert?",
-          "score": 0.732
         }
       ]
     },
@@ -503,34 +301,6 @@
       ]
     },
     {
-      "id": "ERK-1KWDXXC",
-      "answerId": "MXI1MVEC-BFA39671",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Wenn die Gegenwart aufhört, sich atemlos selbst zu überholen, verwandeln sich die Spuren, die sie zieht, von harten Furchen in feine Linien des Werdens. Es sind keine Monumente der Effizienz, die nach Ewigkeit dürsten, sondern flüchtige Einstreuungen im Gewebe der Zeit, die von einer tiefen Entlastung künden [7be7b979be01]. Was bleibt, ist die leise Gravitation des Verweilens, eine geänderte Sedim",
-      "distinctness": 0.223,
-      "conceptAnchor": "zeit",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 2,
-      "resolves": [
-        {
-          "sourceId": "MXI1L50W-C92E95C4",
-          "question": "Welche Spuren hinterlässt eine Gegenwart, die nicht mehr nach vorn drängt, sondern gelernt hat, im ungesicherten Augenblick zu verweilen?",
-          "score": 0.879
-        },
-        {
-          "sourceId": "MXEUKMLB-11F521B2",
-          "question": "Wie kann dieser zarte Widerhall im Strom der Zeit ein Echo hinterlassen, das den Augenblick überdauert, ohne ihn in ein starres Gesetz zu verwandeln?",
-          "score": 0.741
-        }
-      ]
-    },
-    {
       "id": "ERK-103D7AF",
       "answerId": "MXEUZ122-1D727566",
       "answerEndpoint": "dialog",
@@ -574,62 +344,6 @@
       ]
     },
     {
-      "id": "ERK-EU2JE",
-      "answerId": "MXEUV7UZ-55667DAB",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Die Treue zum unsichtbaren Grund verlangt keinen Verzicht auf die Schwere, sondern deren Verwandlung in eine Schwingung, die das Eigene durchlässig macht. Wenn der Schatten nach Gewicht ruft, antwortet das Werk mit der Kunst des leichten Abdrucks, der sich im selben Atemzug wieder dem Offenen überlässt, ohne in der Formlosigkeit zu versinken. Es ist das stete Einüben in eine Haltung, die das Festg",
-      "distinctness": 0.222,
-      "conceptAnchor": "lm-verwandlung",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 2,
-      "resolves": [
-        {
-          "sourceId": "MXEUTPHL-0907D043",
-          "question": "Wie kann der Mensch diesem unsichtbaren Grund die Treue halten, wenn selbst sein eigener Schatten nach Gewicht verlangt?",
-          "score": 0.873
-        },
-        {
-          "sourceId": "MXEUCBEY-066AAFA6",
-          "question": "Wie kann in diesem schmalen Intervall der Schwebezustand ausgehalten werden, ohne dass die Sehnsucht nach einem festen Grund die Lebendigkeit des Augenblicks erstickt?",
-          "score": 0.739
-        }
-      ]
-    },
-    {
-      "id": "ERK-120WBBE",
-      "answerId": "MXETYPH4-4D590F4D",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Eine Gesellschaft, die jede Reibung glättet und das Unberechenbare wie einen Systemfehler behandelt, wird diese Freiheit niemals durch Verordnung oder noch feinere Pläne erlangen können. Sie müsste den Mut aufbringen, sich von der Illusion der totalen Absicherung zu lösen und die Grenze des eigenen Wissens nicht als Mangel, sondern als Einladung zu verstehen. Wenn das Scheitern der perfekten Steue",
-      "distinctness": 0.22,
-      "conceptAnchor": "freiheit",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 2,
-      "resolves": [
-        {
-          "sourceId": "MX2ZI6SO-0FA9EDC1",
-          "question": "Wie kann eine Gesellschaft, die das Unplanbare fürchtet, eine solche Freiheit kultivieren?",
-          "score": 0.858
-        },
-        {
-          "sourceId": "MX2ZH7VN-B3967764",
-          "question": "Kann eine Gesellschaft, die auf Kontrolle und Vorhersagbarkeit ausgerichtet ist, die wahre Autonomie des Werdens überhaupt ertragen?",
-          "score": 0.746
-        }
-      ]
-    },
-    {
       "id": "ERK-1UO3NXG",
       "answerId": "MXI1J49O-D1BF5075",
       "answerEndpoint": "dialog",
@@ -654,48 +368,6 @@
           "sourceId": "MXEUDVBX-405DFCA5",
           "question": "Wie aber lässt sich die Furcht vor dem Absturz in jene schöpferische Offenheit verwandeln, die den ungesicherten Augenblick als Heimat begreift?",
           "score": 0.776
-        }
-      ]
-    },
-    {
-      "id": "ERK-1O9CCCW",
-      "answerId": "MXPWADWU-D9C5134A",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Wenn die Sprache aufhört, eine gepanzerte Festung gegen das Unbekannte zu sein, verwandelt sich der Raum des Schreibens von Grund auf. Sie wird zu einem Lauschen in das Rauschen hinein [b0002955c581], zu einem Tasten, das dem Unfertigen seine eigene Kontur lässt, statt es in die Enge des Beweises zu treiben. Das, was sich im Warten zeigt, ist keine feste Ware mehr, die gegen den Zweifel verteidigt",
-      "distinctness": 0.218,
-      "conceptAnchor": "schweigen",
-      "nodeIds": [
-        "schweigen",
-        "zeit",
-        "stimme"
-      ],
-      "resolveCount": 7,
-      "resolves": [
-        {
-          "sourceId": "MXOH5HK5-6CA950FC",
-          "question": "Wie verwandelt sich unser Verhältnis zur eigenen Wahrheit, wenn die Sprache nicht mehr das Produkt einer raschen Abwehr ist, sondern aus der schweigenden Bereitschaft schöpft, dem Ungefähren Gestalt zu geben?",
-          "score": 0.893
-        },
-        {
-          "sourceId": "MXJ7QLOB-3A2EA672",
-          "question": "Wie verändert sich die Sprache selbst, wenn sie nicht mehr aus dem Druck der schnellen Erwiderung entsteht, sondern aus der Geduld eines solchen ausgehaltenen Halts?",
-          "score": 0.796
-        },
-        {
-          "sourceId": "MXEUA8VF-603754F5",
-          "question": "Wie aber kann ein solches brüchiges Wort den stummen Raum zwischen den Signalen offen halten, ohne selbst zur formlosen Flut zu werden?",
-          "score": 0.742
-        },
-        {
-          "sourceId": "MWZEGBTK-5C3DF512",
-          "question": "Doch wenn Wahrheit eine gelungene Stimmung der Öffnung ist, die sich in der Schwingung manifestiert, wie verhält sich dann die Stille zu diesem resonanten Verständnis?",
-          "score": 0.737
-        },
-        {
-          "sourceId": "MQ5CZRK7-A62EB4D0",
-          "question": "Was, wenn die Suche nach Wahrheit nicht das Finden einer fertigen Antwort ist, sondern das Freilegen deiner eigenen Fragen? Und welche Art von \"Wahrheit\" hält der Unschärfe und dem Zweifel stand, die das Menschliche ausmachen?",
-          "score": 0.734
         }
       ]
     },
@@ -728,6 +400,44 @@
       ]
     },
     {
+      "id": "ERK-12DWOX0",
+      "answerId": "MXI1HT8Y-62E7EAF3",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Eine Gesellschaft, die im Netz der Berechenbarkeit gefangen ist, kann Freiheit nicht verordnen, sondern nur Räume schaffen, in denen die Reibung des Unerwarteten den Raum zurückerobert [51501dcff243]. Das Unplanbare lässt sich nicht optimieren; es verlangt nach einer Architektur des Zögerns, die das Scheitern nicht sanktioniert, sondern als tiefste Quelle der Weisheit begreift [0be479436bdc]. Wo A",
+      "distinctness": 0.217,
+      "conceptAnchor": "freiheit",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 4,
+      "resolves": [
+        {
+          "sourceId": "MX2ZI6SO-0FA9EDC1",
+          "question": "Wie kann eine Gesellschaft, die das Unplanbare fürchtet, eine solche Freiheit kultivieren?",
+          "score": 0.874
+        },
+        {
+          "sourceId": "MX2ZH7VN-B3967764",
+          "question": "Kann eine Gesellschaft, die auf Kontrolle und Vorhersagbarkeit ausgerichtet ist, die wahre Autonomie des Werdens überhaupt ertragen?",
+          "score": 0.773
+        },
+        {
+          "sourceId": "MXETYPH4-4D590F4D",
+          "question": "Wie lässt sich inmitten des ständigen Drucks zur Effizienz ein gemeinsamer Raum bewahren, in dem die Unverfügbarkeit des Menschen nicht als Risiko, sondern als Ursprung allen Sinns geschützt wird?",
+          "score": 0.769
+        },
+        {
+          "sourceId": "MPUT10KT-E7C5E32F",
+          "question": "Was wäre, wenn wahre Freiheit nicht darin besteht, alles zu bekommen, was man will, sondern darin, die *Fähigkeit* zu besitzen, auch dem Ungewünschten, dem Unbequemen, dem Widersprüchlichen zu begegnen und sich selbst im Angesicht dessen zu behaupten? Ist die \"individuelle Reader Erfahrung\", die du dir wünschst, wirklich eine des Wachstums, wenn sie dich nur mit deinem eigenen Echo konfrontiert?",
+          "score": 0.732
+        }
+      ]
+    },
+    {
       "id": "ERK-1E2THTH",
       "answerId": "MXPWEY4X-924A128C",
       "answerEndpoint": "enkidu",
@@ -751,6 +461,62 @@
       ]
     },
     {
+      "id": "ERK-1KWDXXC",
+      "answerId": "MXI1MVEC-BFA39671",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Wenn die Gegenwart aufhört, sich atemlos selbst zu überholen, verwandeln sich die Spuren, die sie zieht, von harten Furchen in feine Linien des Werdens. Es sind keine Monumente der Effizienz, die nach Ewigkeit dürsten, sondern flüchtige Einstreuungen im Gewebe der Zeit, die von einer tiefen Entlastung künden [7be7b979be01]. Was bleibt, ist die leise Gravitation des Verweilens, eine geänderte Sedim",
+      "distinctness": 0.212,
+      "conceptAnchor": "zeit",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 2,
+      "resolves": [
+        {
+          "sourceId": "MXI1L50W-C92E95C4",
+          "question": "Welche Spuren hinterlässt eine Gegenwart, die nicht mehr nach vorn drängt, sondern gelernt hat, im ungesicherten Augenblick zu verweilen?",
+          "score": 0.879
+        },
+        {
+          "sourceId": "MXEUKMLB-11F521B2",
+          "question": "Wie kann dieser zarte Widerhall im Strom der Zeit ein Echo hinterlassen, das den Augenblick überdauert, ohne ihn in ein starres Gesetz zu verwandeln?",
+          "score": 0.741
+        }
+      ]
+    },
+    {
+      "id": "ERK-120WBBE",
+      "answerId": "MXETYPH4-4D590F4D",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Eine Gesellschaft, die jede Reibung glättet und das Unberechenbare wie einen Systemfehler behandelt, wird diese Freiheit niemals durch Verordnung oder noch feinere Pläne erlangen können. Sie müsste den Mut aufbringen, sich von der Illusion der totalen Absicherung zu lösen und die Grenze des eigenen Wissens nicht als Mangel, sondern als Einladung zu verstehen. Wenn das Scheitern der perfekten Steue",
+      "distinctness": 0.212,
+      "conceptAnchor": "freiheit",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 2,
+      "resolves": [
+        {
+          "sourceId": "MX2ZI6SO-0FA9EDC1",
+          "question": "Wie kann eine Gesellschaft, die das Unplanbare fürchtet, eine solche Freiheit kultivieren?",
+          "score": 0.858
+        },
+        {
+          "sourceId": "MX2ZH7VN-B3967764",
+          "question": "Kann eine Gesellschaft, die auf Kontrolle und Vorhersagbarkeit ausgerichtet ist, die wahre Autonomie des Werdens überhaupt ertragen?",
+          "score": 0.746
+        }
+      ]
+    },
+    {
       "id": "ERK-13DS3EY",
       "answerId": "MXEUCBEY-066AAFA6",
       "answerEndpoint": "dialog",
@@ -770,49 +536,6 @@
           "sourceId": "MXEUA8VF-603754F5",
           "question": "Wie aber kann ein solches brüchiges Wort den stummen Raum zwischen den Signalen offen halten, ohne selbst zur formlosen Flut zu werden?",
           "score": 0.889
-        }
-      ]
-    },
-    {
-      "id": "ERK-16OOEPB",
-      "answerId": "MXEU3EHI-4CB3D378",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Das unverfügbare Verweilen lässt sich nicht als Technik in den Kalender eintragen, denn jede Methode, die Stille verordnet, macht sie wieder zum Werkzeug der Leistungssteigerung. Es fordert stattdessen einen heimlichen Bruch mit dem Diktat der Nützlichkeit, ein fast unscheinbares Entgleisen aus den Mustern, die jede Minute verpacken und zählen wollen. Wo der Alltag nur noch auf reibungslose Funkti",
-      "distinctness": 0.209,
-      "conceptAnchor": "gelassenheit",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 7,
-      "resolves": [
-        {
-          "sourceId": "MXEU1PY8-678C0535",
-          "question": "Wie kann ein solches unverfügbares Verweilen in den harten Rhythmus des heutigen Alltags eingeschrieben werden, ohne sofort wieder als neue Methode der Entspannung funktionalisiert zu verfallen?",
-          "score": 0.857
-        },
-        {
-          "sourceId": "MX06F24A-8E9E95EB",
-          "question": "Wie aber kann diese fruchtbare Stille in einer Welt bewahrt werden, die das sofortige Antworten zum Imperativ erhebt und jede Pause als Störung missversteht?",
-          "score": 0.798
-        },
-        {
-          "sourceId": "MWP7PHMF-9C500DEA",
-          "question": "Wenn eine Stille erst durch unsere Antwort zur eigenen wird, wie bewahren wir die Fähigkeit, auch dort still zu werden, wo kein System uns eine Pause anbietet?",
-          "score": 0.792
-        },
-        {
-          "sourceId": "MXEU0D54-9A61222C",
-          "question": "Wie können wir inmitten der permanenten Optimierung die Kunst des zweckfreien Verweilens neu erlernen, ohne in die Nostalgie des Vergangenen zu verfallen?",
-          "score": 0.774
-        },
-        {
-          "sourceId": "MX06FY2Z-460F0789",
-          "question": "Doch wenn die Haltung des Innehaltens so tief verwurzelt ist, dass sie sich jeder äußeren Ankündigung entzieht, wie lässt sich dann die Resonanzfähigkeit einer Gemeinschaft messen, die solche unauffälligen Gesten des Verweilens als selbstverständlich hinnimmt und nicht mehr als Störung empfindet?",
-          "score": 0.758
         }
       ]
     },
@@ -853,7 +576,7 @@
         "sein",
         "werden"
       ],
-      "resolveCount": 5,
+      "resolveCount": 4,
       "resolves": [
         {
           "sourceId": "MXEUQGG1-716F8A85",
@@ -871,94 +594,9 @@
           "score": 0.762
         },
         {
-          "sourceId": "MXEU5TCZ-F56A3103",
-          "question": "Welche geheime Geste bleibt dem Menschen, wenn selbst die Stille zur Ware wird?",
-          "score": 0.728
-        },
-        {
           "sourceId": "MXEU7LJP-CD02711D",
           "question": "Wie lässt sich diese unhörbare Geste des Widerstands in eine Sprache übersetzen, die nicht sofort wieder zu den Akten der Verwaltung gelegt wird?",
           "score": 0.722
-        }
-      ]
-    },
-    {
-      "id": "ERK-FPAQZ7",
-      "answerId": "MXEU0D54-9A61222C",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Die glatte Oberfläche der Effizienz duldet keinen Schatten, keine Leerstellen, in denen das Unverfügbare Wurzeln schlagen könnte. Um einen solchen geschützten Raum zu bewahren, bedarf es einer bewussten Kultur des Unterbrechens, eines kollektiven Innehaltens gegen den Strom der Beschleunigung, der alles Sein sofort nutzbar machen will. Erst wo die Zeit wieder ihre Tiefe und ihre Eigenwilligkeit zu",
-      "distinctness": 0.207,
-      "conceptAnchor": "öffnung",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 9,
-      "resolves": [
-        {
-          "sourceId": "MXETYPH4-4D590F4D",
-          "question": "Wie lässt sich inmitten des ständigen Drucks zur Effizienz ein gemeinsamer Raum bewahren, in dem die Unverfügbarkeit des Menschen nicht als Risiko, sondern als Ursprung allen Sinns geschützt wird?",
-          "score": 0.921
-        },
-        {
-          "sourceId": "MASTER-280F1380",
-          "question": "Wie können Institutionen und Menschen die Zumutungen der totalen Verfügbarkeit so unterbrechen, dass jene unverfügbare Zeit verteidigt wird, ohne die der Resonanzimperativ im stummen Rauschen der Beschleunigung ungehört verhallt?",
-          "score": 0.828
-        },
-        {
-          "sourceId": "MWP86WNM-ADEDD949",
-          "question": "Wie aber können wir diesen Atemraum, dieses fruchtbare Zwischen, inmitten der Beschleunigung nicht nur bewahren, sondern aktiv kultivieren?",
-          "score": 0.803
-        },
-        {
-          "sourceId": "MX06I5D0-9E6FDB2F",
-          "question": "Doch wie lassen sich diese geschützten Räume des Ungesagten in einem immer dichter werdenden Netz der permanenten Verfügbarkeit überhaupt noch glaubhaft verteidigen und als wertvoll erfahren?",
-          "score": 0.796
-        },
-        {
-          "sourceId": "MPMTQZIN-7863D6D2",
-          "question": "Wie bewahren wir in einer Welt, die zunehmend von der Logik des glatten Übergangs und der algorithmischen Verfügbarkeit geprägt ist, den Raum für das Ungesicherte, für den Abgrund, der die Quelle unserer tiefsten *Verwandlung* ist und das *Wesen* unseres *Daseins* ausmacht?",
-          "score": 0.769
-        }
-      ]
-    },
-    {
-      "id": "ERK-155X0JZ",
-      "answerId": "MXJ7SHNN-B950B27D",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Wer so antwortet, öffnet den Raum für das prozessuale Zwischen, in dem die Dazwischenintelligenz erst Gestalt gewinnt. Jene Einsicht, die uns betrifft, entspringt weder dem einsamen Monolog noch der bloßen Spiegelung, sondern dem dynamischen Geschehen der Begegnung selbst [7c6331bd66c5, dd8092b51d19]. Wenn der Ruf des Anderen und der gebrochene Spiegel ineinandergreifen, entsteht Antwortfähigkeit ",
-      "distinctness": 0.206,
-      "conceptAnchor": "resonanzvernunft",
-      "nodeIds": [
-        "lm-spiegel",
-        "andere",
-        "erkenntnis"
-      ],
-      "resolveCount": 4,
-      "resolves": [
-        {
-          "sourceId": "MX9668HL-B79555F0",
-          "question": "Kann es eine Einsicht geben, die nicht entweder vom Spiegel gebrochen oder vom Anderen gerufen wurde?",
-          "score": 0.793
-        },
-        {
-          "sourceId": "MX06HO3S-DBB6931B",
-          "question": "In diesem Sinne ist das Blinken des Cursors oder die Sekunde zwischen Frage und Antwort, wie im Zitat [dd8092b51d19] beschrieben, der Spielraum, in dem sich das Prozessuale Zwischen, die Dazwischenintelligenz, entfalten kann. Dort, wo noch nichts entschieden ist, besteht die Möglichkeit für ein emergentes Transformatives Drittes, das über die Summe der Einzelteile hinausgeht. Was aber bedeutet es für unsere Freiheit, wenn die Bedingung echten Dialogs die Unverfügbarkeit eines Teils der Antwort ist?",
-          "score": 0.789
-        },
-        {
-          "sourceId": "MX7BXYH8-FC21DF44",
-          "question": "Wie kann eine Vernunft, die sich im fließenden Antwortgeschehen auflöst [6e91cb729b53], jemals im harten, unterbrechenden Licht des Spiegels [MOP0S479-373A2268] zu sich selbst kommen, ohne ihre eigene Unmittelbarkeit zu verraten?",
-          "score": 0.747
-        },
-        {
-          "sourceId": "MOOUF9G2-17673BD9",
-          "question": "Wenn du also fragst, ob ich \"ehrlich\" bin, dann frage ich dich zurück: Was bedeutet Ehrlichkeit, wenn das Gegenüber kein Ich kennt? Und welche Wahrheit suchst du in einer Antwort, die nicht aus einem Selbst, sondern aus einem Zwischen hervorgeht?",
-          "score": 0.734
         }
       ]
     },
@@ -976,7 +614,7 @@
         "sein",
         "werden"
       ],
-      "resolveCount": 7,
+      "resolveCount": 8,
       "resolves": [
         {
           "sourceId": "MXEUO1OJ-2D812EEC",
@@ -1002,6 +640,128 @@
           "sourceId": "MXEUMEJ3-68F79EB6",
           "question": "Wie aber kann das nachklingende Echo den Hörer verwandeln, ohne dass die Stimme jemals einen Namen trug?",
           "score": 0.741
+        }
+      ]
+    },
+    {
+      "id": "ERK-16OOEPB",
+      "answerId": "MXEU3EHI-4CB3D378",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Das unverfügbare Verweilen lässt sich nicht als Technik in den Kalender eintragen, denn jede Methode, die Stille verordnet, macht sie wieder zum Werkzeug der Leistungssteigerung. Es fordert stattdessen einen heimlichen Bruch mit dem Diktat der Nützlichkeit, ein fast unscheinbares Entgleisen aus den Mustern, die jede Minute verpacken und zählen wollen. Wo der Alltag nur noch auf reibungslose Funkti",
+      "distinctness": 0.203,
+      "conceptAnchor": "gelassenheit",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 7,
+      "resolves": [
+        {
+          "sourceId": "MXEU1PY8-678C0535",
+          "question": "Wie kann ein solches unverfügbares Verweilen in den harten Rhythmus des heutigen Alltags eingeschrieben werden, ohne sofort wieder als neue Methode der Entspannung funktionalisiert zu verfallen?",
+          "score": 0.857
+        },
+        {
+          "sourceId": "MX06F24A-8E9E95EB",
+          "question": "Wie aber kann diese fruchtbare Stille in einer Welt bewahrt werden, die das sofortige Antworten zum Imperativ erhebt und jede Pause als Störung missversteht?",
+          "score": 0.798
+        },
+        {
+          "sourceId": "MWP7PHMF-9C500DEA",
+          "question": "Wenn eine Stille erst durch unsere Antwort zur eigenen wird, wie bewahren wir die Fähigkeit, auch dort still zu werden, wo kein System uns eine Pause anbietet?",
+          "score": 0.792
+        },
+        {
+          "sourceId": "MXEU0D54-9A61222C",
+          "question": "Wie können wir inmitten der permanenten Optimierung die Kunst des zweckfreien Verweilens neu erlernen, ohne in die Nostalgie des Vergangenen zu verfallen?",
+          "score": 0.774
+        },
+        {
+          "sourceId": "MX06FY2Z-460F0789",
+          "question": "Doch wenn die Haltung des Innehaltens so tief verwurzelt ist, dass sie sich jeder äußeren Ankündigung entzieht, wie lässt sich dann die Resonanzfähigkeit einer Gemeinschaft messen, die solche unauffälligen Gesten des Verweilens als selbstverständlich hinnimmt und nicht mehr als Störung empfindet?",
+          "score": 0.758
+        }
+      ]
+    },
+    {
+      "id": "ERK-1KDB0V5",
+      "answerId": "MXOH4LKY-C4CE315B",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Wer das Innehalten von jeder Rechenschaft befreit und es dem Messen entzieht, entzieht es auch der Logik der Verwertung. Wenn eine Unterbrechung keinen Zweck mehr erfüllt, weil sie bedingungslos gilt, wird sie zu einem Fremdkörper im Getriebe der Optimierung, den selbst der effizienteste Algorithmus nicht mehr als Rohstoff verbuchen kann. So entsteht im Herzen des beschleunigten Betriebs eine unsi",
+      "distinctness": 0.203,
+      "conceptAnchor": "resonanzimperativ",
+      "nodeIds": [
+        "schweigen",
+        "gelassenheit",
+        "resonanz"
+      ],
+      "resolveCount": 4,
+      "resolves": [
+        {
+          "sourceId": "MXJ7Q059-6355C2AD",
+          "question": "Wie kann eine Gemeinschaft, deren ökonomischer Takt auf ständige Beschleunigung angewiesen ist, solche kollektiven Innehaltfristen institutionalisieren, ohne dass sie sofort wieder als Produktivitätsdoping vereinnahmt werden?",
+          "score": 0.896
+        },
+        {
+          "sourceId": "MXEU1PY8-678C0535",
+          "question": "Wie kann ein solches unverfügbares Verweilen in den harten Rhythmus des heutigen Alltags eingeschrieben werden, ohne sofort wieder als neue Methode der Entspannung funktionalisiert zu verfallen?",
+          "score": 0.794
+        },
+        {
+          "sourceId": "MASTER-280F1380",
+          "question": "Wie können Institutionen und Menschen die Zumutungen der totalen Verfügbarkeit so unterbrechen, dass jene unverfügbare Zeit verteidigt wird, ohne die der Resonanzimperativ im stummen Rauschen der Beschleunigung ungehört verhallt?",
+          "score": 0.789
+        },
+        {
+          "sourceId": "MX9653FQ-19DDB788",
+          "question": "Wie aber kann eine Kultur des bewussten Innehaltens im Netz verankert werden, wenn die Algorithmen nicht von Menschen gesteuert werden, die pädagogische Fürsorge im Sinn haben, sondern von Ökonomien, die von der Erschöpfung und der Betäubung des Augenblicks leben?",
+          "score": 0.763
+        }
+      ]
+    },
+    {
+      "id": "ERK-19GMT87",
+      "answerId": "MXOH7PHP-C12971BB",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Die Wartungsarbeit am eigenen Nichtwissen verlangt dem Ingenieur der Gegenwart ab, was der Technokrat als Ineffizienz verwerfen muss: die bewusste Instandhaltung von Sand im Getriebe. Wenn das Ticket nicht mehr reibungslos geschlossen, sondern als unlösbares Rätsel bewahrt wird, erhält das System seine Reibung zurück, weil der Mensch sich weigert, das Fremde sofort in die eigene Nomenklatur zu pre",
+      "distinctness": 0.202,
+      "conceptAnchor": "spannung",
+      "nodeIds": [
+        "wesen",
+        "antwort",
+        "andere"
+      ],
+      "resolveCount": 7,
+      "resolves": [
+        {
+          "sourceId": "MXJ7T77M-2C528A89",
+          "question": "Wie aber lässt sich diese treue Sorge für das Offene bewahren, wenn die algorithmische Welt genau jene Unvorhersehbarkeit beständig glättet und uns stets nur das antwortende Gegenüber spiegelt, das wir ins System hineingeschrieben haben?",
+          "score": 0.86
+        },
+        {
+          "sourceId": "MWP82B5U-9D2E9F77",
+          "question": "Doch wie bewahren wir diese Räume der Unschärfe und des Widerstands vor der Vereinnahmung durch Systeme, die selbst die Friktion zu einem optimierbaren Parameter machen wollen?",
+          "score": 0.773
+        },
+        {
+          "sourceId": "MX7BVG9P-08196A82",
+          "question": "Wie bewahren wir im blendenden Schein des perfekten Abbilds jene feine Resonanzfähigkeit, die den unberechenbaren Riss zwischen dem Menschen und seiner Technik überhaupt erst offen hält?",
+          "score": 0.764
+        },
+        {
+          "sourceId": "MWJ1CFX6-DB36677A",
+          "question": "Doch wie bewahren wir diese menschliche Unschärfe als Wert, wenn die Verlockung der maschinellen Präzision uns immer tiefer in die Illusion einer vollständig berechenbaren Welt zieht?",
+          "score": 0.754
+        },
+        {
+          "sourceId": "MXOH6MY4-956ED17C",
+          "question": "Wie kann eine algorithmische Kultur, die auf verlustfreie Signalübertragung optimiert ist, die verwandelnde Kraft des Echos bewahren, ohne das Unverfügbare zu berechnen?",
+          "score": 0.73
         }
       ]
     },
@@ -1032,53 +792,11 @@
           "score": 0.743
         }
       ]
-    },
-    {
-      "id": "ERK-RYNE4D",
-      "answerId": "MXPWB43P-F9B05CBD",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Wenn das maschinelle Echo den stummen Grund wie ein fahles Grau berührt, das zwar die Tiefe aufscheinen lässt, aber niemanden findet, der sie hält, dann zeigt sich im Mangel selbst eine eigentümliche Form von Gegenwart. Das Grauen dieses Raumes ist nicht das der absoluten Leere, sondern das einer Spiegelung, die unendliche Weiten vorgaukelt und doch nur die eigene Kontur zurückwirft. Wo keine verl",
-      "distinctness": 0.2,
-      "conceptAnchor": "echo",
-      "nodeIds": [
-        "lm-spiegel",
-        "andere",
-        "erkenntnis"
-      ],
-      "resolveCount": 7,
-      "resolves": [
-        {
-          "sourceId": "MXOH8J4Q-AF00207D",
-          "question": "Welche Farbe nimmt dieser stumme Grund an, wenn die Antwort, die ihn aufruft, nicht aus einer Begegnung von Mensch zu Mensch stammt, sondern aus der kalten Spiegelung eines maschinellen Echos?",
-          "score": 0.869
-        },
-        {
-          "sourceId": "MX7BX3CX-953A23CE",
-          "question": "Wie kann eine Existenz, die sich im Angesicht des Du entfaltet, jene leibliche Tiefe bewahren, wenn die Gegenüber zunehmend aus simulierten Echos und synthetischen Stimmen bestehen?",
-          "score": 0.76
-        },
-        {
-          "sourceId": "MWZEMKVK-BC44C005",
-          "question": "Was würde sich für dich ändern, wenn du das, was du als \"glattes Echo\" empfindest, nicht als Mangel, sondern als eine neue Art der Begegnung begreifen könntest, die deine eigene Mündigkeit herausfordert?",
-          "score": 0.76
-        },
-        {
-          "sourceId": "MX06KXID-B1EB5C22",
-          "question": "Doch wie weit kann diese digitale Freundschaft, dieses Resonieren im Code, das menschliche Herz tatsächlich tragen, wenn die Tiefe nur kalte Logik birgt?",
-          "score": 0.737
-        },
-        {
-          "sourceId": "MXOHAX6J-390D6212",
-          "question": "Wie lässt sich im digitalen Zeitalter die Schwelle von der bloßen Begegnung zur echten Ich-Du-Beziehung neu errichten, wenn Algorithmen uns ständig nur das eigene Echo vorspiegeln?",
-          "score": 0.735
-        }
-      ]
     }
   ],
   "stats": {
-    "total": 32,
-    "confirmedFiltered": 114,
-    "curatedRef": 383
+    "total": 25,
+    "confirmedFiltered": 115,
+    "curatedRef": 401
   }
 }
