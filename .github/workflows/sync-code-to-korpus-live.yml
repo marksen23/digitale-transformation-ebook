@@ -17,6 +17,10 @@ name: Sync Code nach korpus-live
 # Live-Append und Rebuild ohnehin täglich direkt schreiben (gemessen rund
 # 45 Commits am Tag). Ein Review-PR auf diesen Branch hätte niemanden.
 #
+# Dieser Sync legt auch Kopien der beiden Sync-Workflows auf korpus-live ab.
+# Die sind wirkungslos: GitHub startet geplante Läufe nur vom Default-Branch
+# (main, geprüft am 23.12.2026), und keiner der beiden hat einen push-Trigger.
+#
 # Mit dem Actions-GITHUB_TOKEN startet dieser Push KEINEN validate-corpus-
 # Lauf (GitHubs Schutz gegen rekursive Läufe). Der neue Code wirkt dann ab
 # dem nächsten Daten-Commit, also binnen Stunden. Liegt SYNC_PR_TOKEN vor,

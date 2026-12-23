@@ -124,3 +124,38 @@ Groß­schreibung in der Mitte steht. Ich hatte daraus schon geschlossen, es
 gebe keinen globalen Error-Handler, und wollte einen bauen — es gab ihn seit
 demselben Tag. Bei Bezeichnern case-insensitiv suchen (`grep -i`) oder am
 Wortstamm (`Error.?Handler`).
+
+## 2026-12-23 — Ein Glob, der eine Unterscheidung trifft, trifft auch eine Lücke
+
+Beim Bau des Spiegel-Syncs `main → korpus-live` musste ich wissen, welche
+Pfade auf `korpus-live` entstehen. Die bestehende Datenliste wirkte
+vollständig. Sie war es nicht: `concepts-embeddings.json` und
+`philosophers-embeddings.json` schreibt der Rebuild dort, aber der Glob
+`client/public/concept-*` trifft sie nicht — `concepts-` hat ein `s` vor dem
+Bindestrich. Die Unterscheidung war **Absicht** und stand sogar als
+Kommentar daneben („nicht concepts-*"). Genau deshalb fiel sie niemandem
+auf: sie sah nach einer getroffenen Entscheidung aus, nicht nach einer Lücke.
+
+Der Fehler wäre still gewesen. Ein Code-Sync hätte die frischen Vektoren mit
+`main`s Stand überschrieben — aber **erst beim nächsten erhobenen Begriff**,
+weil Embedding-Reuse die Dateien sonst nicht neu schreibt. Am Tag der
+Messung waren beide Fassungen identisch; ein Vergleich hätte „passt" gesagt.
+
+Zwei Lehren:
+
+1. **Eine bewusste Ausnahme in einem Muster ist kein Beweis, dass ihr Fall
+   bedacht wurde.** Der Kommentar erklärte, warum `concepts-*` nicht
+   mitgeführt wird — nicht, wo die Datei stattdessen steht. Sie stand
+   nirgends.
+2. **Gegen eine Lücke hilft kein Vergleich, sondern eine Regel.** Dass die
+   Dateien an dem Tag gleich waren, sagte nichts. Der Wächter prüft jetzt
+   nicht zwei Listen gegeneinander, sondern: jeder Pfad, den ein
+   `korpus-live`-Workflow nennt, muss als Datenpfad gelten oder mit Grund als
+   nur-gelesen markiert sein. Das ist dieselbe Form wie
+   `corpusArtifacts.test.ts` — Voreinstellung „gehört dazu", Ausnahme braucht
+   Begründung.
+
+Und eine Methodennotiz: vor dem Schreiben des Workflows habe ich gemessen,
+was die vier `korpus-live`-Workflows committen. Das war kein Umweg, das war
+der Fund. Hätte ich die Liste aus der bestehenden übernommen, wäre der
+Spiegel-Sync mit eingebautem Datenverlust in Betrieb gegangen.
