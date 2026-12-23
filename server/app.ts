@@ -15,6 +15,7 @@ import { createEbookLoader } from "./lib/ebookContent.js";
 import { rawAssetMiddleware } from "./lib/rawAssets.js";
 import { canonicalHostRedirect } from "./lib/seo.js";
 import { securityHeaders, staticCacheControl } from "./lib/securityHeaders.js";
+import { apiErrorHandler } from "./middleware/apiErrors.js";
 import { createAdminRouter } from "./routes/admin/index.js";
 import { createCorpusReadRouter } from "./routes/corpusRead.js";
 import { createAnalyseRouter } from "./routes/analyse.js";
@@ -114,6 +115,8 @@ export function createApp(serverDir: string): { app: Express; server: Server } {
   app.use(createCorpusReadRouter());
   app.use(createErkenntnisOgRouter());
   app.use(createSeoRouter(staticPath));
+  // Error-Handler zuletzt: er sieht nur, was die Router davor durchreichen.
+  app.use(apiErrorHandler);
 
   return { app, server };
 }

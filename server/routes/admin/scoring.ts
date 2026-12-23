@@ -3,6 +3,7 @@
  */
 import { type Router } from "express";
 import { recordAdminAction } from "../../lib/adminActionLog.js";
+import { describeError } from "../../lib/describeError.js";
 import { resolveAutoCurateConfig, resolvePrescoreConfig } from "../../lib/adminConfig.js";
 import { lastIndexLoadError, loadIndex, updateInIndex } from "../../lib/indexUpdater.js";
 import { rateLimiter } from "../../middleware/rateLimit.js";
@@ -18,6 +19,22 @@ import {
   ScoredEntry,
   classifyForAutoCurate,
 } from "./helpers.js";
+/**
+ * Ein Netzwerkfehler bei EINEM Eintrag darf den Lauf nicht abbrechen: sonst
+ * bleiben alle folgenden liegen und der Aufrufer erfährt nicht, welcher es war.
+ */
+async function perEntry<T extends { ok: boolean }>(
+  id: string, step: string, run: () => Promise<T>,
+): Promise<T | { ok: false; error: string }> {
+  try {
+    return await run();
+  } catch (err) {
+    const error = `${step} abgebrochen: ${describeError(err)}`;
+    console.error(`[auto-curate] ${id}: ${error}`);
+    return { ok: false, error };
+  }
+}
+
 export function mountScoring(router: Router): void {
 // ─── AI-Pre-Score (Tier-1-3-Roadmap, Feature E) ──────────────────────────
 // Bewertet einen oder mehrere raw/pending-Einträge auf einer 1-5-Skala
@@ -182,14 +199,17 @@ router.post("/api/admin/auto-curate", rateLimiter('admin-auto-curate', 60, 60 * 
   // unter einem alten Rubric (z.B. die flat-5-Scores vor der Rubric-Härtung)
   // stammt. So wirkt eine Rubric-Änderung auch auf schon bewertete Einträge.
   let scored = 0, rescored = 0;
+  const scoreFailed: Array<{ id: string; error: string }> = [];
   if (mode === "apply") {
     for (const e of candidates) {
       const isStale = rescore === true && e.ai_score !== undefined;
       if (e.ai_score === undefined || isStale) {
-        const r = await preScoreSingle(e.id);
-        if (r.ok && typeof r.score === "number") {
+        const r = await perEntry(e.id, "Pre-Score", () => preScoreSingle(e.id));
+        if (r.ok && "score" in r && typeof r.score === "number") {
           if (isStale) rescored++; else scored++;
           e.ai_score = r.score; e.ai_score_model = judgeModel;
+        } else {
+          scoreFailed.push({ id: e.id, error: r.error ?? "kein Score" });
         }
         await new Promise(r2 => setTimeout(r2, 200));
       }
@@ -220,7 +240,7 @@ router.post("/api/admin/auto-curate", rateLimiter('admin-auto-curate', 60, 60 * 
   // applyt. ai_score-Mutationen bleiben (sind harmlos + gewünscht).
   if (mode === "apply" && !scoreOnly) {
     for (const c of approve) {
-      const r = await curateEntryStatus(c.id, "approved", "auto-curate");
+      const r = await perEntry(c.id, "Freigabe", () => curateEntryStatus(c.id, "approved", "auto-curate"));
       applied.push({ id: c.id, to: "approved", ok: r.ok, ...(r.ok ? {} : { error: r.error }) });
     }
     // skipReject (approve-only): die Reject-Klassifikation bleibt in der
@@ -228,7 +248,7 @@ router.post("/api/admin/auto-curate", rateLimiter('admin-auto-curate', 60, 60 * 
     // werknah, aber ai_score niedrig) bleiben `raw` für die manuelle Sichtung.
     if (!skipReject) {
       for (const c of reject) {
-        const r = await curateEntryStatus(c.id, "rejected", "auto-curate");
+        const r = await perEntry(c.id, "Ablehnung", () => curateEntryStatus(c.id, "rejected", "auto-curate"));
         applied.push({ id: c.id, to: "rejected", ok: r.ok, ...(r.ok ? {} : { error: r.error }) });
       }
     }
@@ -254,7 +274,7 @@ router.post("/api/admin/auto-curate", rateLimiter('admin-auto-curate', 60, 60 * 
     scored,             // im apply: so viele wurden frisch bewertet
     judgeModel,         // aktueller Pre-Score-Richter
     approve, reject, review,
-    ...(mode === "apply" ? { applied, skipReject: skipReject === true, scoreOnly: scoreOnly === true, rescored } : {}),
+    ...(mode === "apply" ? { applied, skipReject: skipReject === true, scoreOnly: scoreOnly === true, rescored, scoreFailed } : {}),
   });
 });
 }

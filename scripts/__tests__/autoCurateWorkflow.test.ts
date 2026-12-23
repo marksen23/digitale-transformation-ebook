@@ -36,10 +36,10 @@ function autoCurateRun(): string {
   return step!.run!;
 }
 
-function runStep(exitCode: number, marker: string): { status: number | null; summary: string } {
+function runStep(exitCode: number, marker: string, stream: "log" | "error" = "log"): { status: number | null; summary: string } {
   const script = autoCurateRun().replace(
     "pnpm tsx scripts/auto-curate.ts --apply --limit 200",
-    `node -e 'console.log(${JSON.stringify(marker)}); process.exit(${exitCode})'`,
+    `node -e 'console.${stream}(${JSON.stringify(marker)}); process.exit(${exitCode})'`,
   );
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "auto-curate-"));
   const summaryPath = path.join(dir, "summary.md");
@@ -68,6 +68,9 @@ describe("auto-curate: ein Abbruch des Skripts färbt den Step rot", () => {
     expect(failed.status).toBe(1);
     expect(failed.summary).toContain("[auto-curate] HTTP 503: Index nicht ladbar");
     expect(failed.summary).toContain("### Auto-Curate —");
+
+    // auto-curate.ts meldet Abbrüche über console.error.
+    expect(runStep(1, "grund-auf-stderr", "error").summary).toContain("grund-auf-stderr");
 
     const ok = runStep(0, "curated-ok");
     expect(ok.status).toBe(0);
