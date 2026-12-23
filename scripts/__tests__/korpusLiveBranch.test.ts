@@ -252,3 +252,37 @@ describe("der Server zieht den Daten-Branch mit, der Dispatch bleibt auf main", 
     expect(handler).not.toContain("process.env.GITHUB_REPO_BRANCH");
   });
 });
+
+/**
+ * Der Umzug nach korpus-live wurde in den Workflows geprüft (oben) — aber die
+ * Stelle, an der eine neue Session nachliest, erfuhr ihn nicht: CLAUDE.md
+ * beschrieb am 23.12.2026 noch einen Push auf `main`, während die Daten seit
+ * fünf Tagen woanders lagen. Wer dann `client/public/*.json` im Checkout
+ * ansieht, hält einen eingefrorenen Stand für den Korpus (Fallstrick #21).
+ *
+ * Deshalb liest dieser Wächter den Branch aus dem Workflow, nicht aus einer
+ * Konstanten: eine Umbenennung bricht ihn, und die Dokumentation muss folgen.
+ */
+describe("die Dokumentation kennt den Daten-Branch", () => {
+  const workflowText = read(".github/workflows/validate-corpus.yml");
+  const dataBranch = /^env:\n {2}DATA_BRANCH: (\S+)/m.exec(workflowText)?.[1];
+  const claudeMd = read("CLAUDE.md");
+
+  it("der Branch steht im Workflow und ist auslesbar", () => {
+    expect(dataBranch, "DATA_BRANCH im env-Block von validate-corpus.yml").toBeTruthy();
+  });
+
+  it("CLAUDE.md nennt den Branch, den der Rebuild wirklich benutzt", () => {
+    expect(claudeMd).toContain(String(dataBranch));
+  });
+
+  it("CLAUDE.md behauptet nicht mehr, der Rebuild triggere auf main", () => {
+    expect(claudeMd).not.toContain("Push auf main triggert");
+    expect(claudeMd).not.toContain("Commit von corpus-guardian-bot zurück auf main");
+  });
+
+  it("CLAUDE.md sagt, dass der Sync-PR nicht von selbst mergt", () => {
+    // Ohne diesen Satz liest man den main-Stand für den Korpus-Stand.
+    expect(claudeMd).toMatch(/mergt ihn \*\*nicht\*\*|mergt ihn\s+NICHT/);
+  });
+});

@@ -84,3 +84,43 @@ mit-verankern.
 Das ist die Schwester der ersten Lehre in dieser Datei. Dort hieß es „Stille
 ist kein Erfolg" (keine Workflow-Läufe ≠ fertig); hier heißt es: ein grüner
 Wächter ist kein Beweis, solange er nie rot war.
+
+---
+
+## 2026-12-23 — Ein Checkout ist keine Auskunft über den Korpus
+
+Beim Nachsehen, was Phase B nach elf Tagen urteilt, stand in
+`client/public/concept-gravitation.json` ein Verlauf, der am 18.12. endete.
+Fünf Tage alt, obwohl `validate-corpus` am 22. und 23.12. grün gelaufen war.
+Der naheliegende Schluss — der Verlauf ist stehengeblieben, Phase A tot —
+war falsch. Seit #195 leben die Daten auf `korpus-live`; dort standen 11
+Punkte und 401 kuratierte Einträge, und die Live-Seite lieferte genau die
+aus. `main` hielt nur den Stand des zuletzt gemergten Sync-PRs, und #198
+stand offen.
+
+**Regel:** Korpus-Fragen gegen `korpus-live` prüfen, nie gegen den lokalen
+Checkout. Der Checkout zeigt, was zuletzt nach `main` gemergt wurde — eine
+Momentaufnahme der Synchronisation, keine des Korpus.
+
+### Und zweimal daneben, bevor das stimmte
+
+Auf dem Weg dahin habe ich zwei Befunde fast gemeldet, die keine waren.
+
+`jq '.points | length'` gab **0** zurück — die Datei heißt den Schlüssel
+`snapshots`. Einen Satz lang sah es aus, als sei genau die eine Datei
+verloren, die kein Rebuild zurückholt. Dasselbe danach mit `.edges`
+(heißt `emerging`) und `.measures` (die Maße liegen flach am Eintrag).
+
+jq liefert für einen unbekannten Pfad `null`, und `null | length` ist `0`.
+Ein falscher Pfad und ein leerer Datensatz sind im Ergebnis
+ununterscheidbar — wie grüner Wächter und nie geprüfter Wächter weiter oben.
+
+**Regel:** Bevor eine Messung zum Befund wird, einmal `keys_unsorted` auf den
+Datensatz. Eine `0` aus einer Abfrage, deren Form ich nicht geprüft habe, ist
+kein Messwert, sondern eine unbeantwortete Frage.
+
+Dazu, kleiner: `grep "errorHandler"` fand `apiErrorHandler` nicht, weil die
+Groß­schreibung in der Mitte steht. Ich hatte daraus schon geschlossen, es
+gebe keinen globalen Error-Handler, und wollte einen bauen — es gab ihn seit
+demselben Tag. Bei Bezeichnern case-insensitiv suchen (`grep -i`) oder am
+Wortstamm (`Error.?Handler`).
