@@ -6,8 +6,8 @@ endpoint: analyse
 model: editorial
 anchor: analyse:echo-kammer+unverfuegbarkeit
 nodeIds: [ echo-kammer, unverfuegbarkeit ]
-status: raw
-content_hash: e60b1553b87ce4d5
+status: rejected
+content_hash: "e60b1553b87ce4d5"
 copyright: "© 2026 Markus Oehring. Alle Rechte vorbehalten."
 license: personal-use-only
 license_url: https://github.com/marksen23/digitale-transformation-ebook/blob/main/LICENSE
@@ -15,15 +15,20 @@ audit_trail:
   - event: created
     ts: 2026-11-27T21:21:33.333Z
     actor: editorial
-    content_hash: e60b1553b87ce4d5
+    content_hash: "e60b1553b87ce4d5"
+  - event: status-changed
+    ts: 2026-12-20T09:49:35.944Z
+    actor: auto-curate
+    from: raw
+    to: rejected
 context_meta:
   origin: editorial
   nodeA_label: Echo-Kammer
   nodeB_label: Unverfügbarkeit
 ai_score: 1
-ai_score_reason: Durch Aufzählungszeichen, nummerierte Ratgeber-Übungen und formale
-  Verweislisten verletzt der Text fundamental die werktypische Prosakomposition
-  und zerstört den philosophischen Duktus.
+ai_score_reason: Durch Aufzählungszeichen, nummerierte Ratgeber-Übungen und
+  formale Verweislisten verletzt der Text fundamental die werktypische
+  Prosakomposition und zerstört den philosophischen Duktus.
 ai_score_at: 2026-12-05T22:27:47.378Z
 ai_score_model: gemini-2.5-pro
 ---
