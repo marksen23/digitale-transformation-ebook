@@ -1,6 +1,9 @@
 # Code-Rückführung nach `korpus-live`
 
-Vorschlag, Stand 23.12.2026. Entscheidung offen.
+Vorschlag, Stand 23.12.2026. **Entschieden am 23.12.2026: Variante A.**
+Umgesetzt in `.github/workflows/sync-code-to-korpus-live.yml` mit der
+geteilten Pfadliste `.github/scripts/korpus-datenpfade.sh`; was bei der
+Umsetzung zusätzlich gemessen wurde, steht in Abschnitt 5.
 
 Seit #195 (18.12.2026) ist das Repo auf zwei lange lebende Branches geteilt:
 `main` trägt den Code, `korpus-live` die Daten. Die Richtung
@@ -188,3 +191,66 @@ Branches über demselben Baum braucht in **beide** Richtungen ein Verfahren;
 bisher gibt es eines in einer Richtung und eine Handkopie in der anderen.
 Alternativen — Daten in ein eigenes Repository, oder Artefakte gar nicht
 versionieren — sind größer als dieser Vorschlag und hier nicht bewertet.
+
+---
+
+## 5. Was die Umsetzung zusätzlich ergab (23.12.2026)
+
+Variante A ist gebaut. Drei Befunde, die beim Bauen anfielen und im
+Vorschlag oben noch nicht stehen konnten:
+
+### 5.1 Zwei Artefakte standen in keiner Sync-Liste
+
+`build-search-index.ts` schreibt im Rebuild auf `korpus-live`
+`client/public/concepts-embeddings.json` und
+`client/public/philosophers-embeddings.json`, und der Commit-Step addet
+beide. Die Datenpfad-Liste erfasste sie nicht: ihr Glob trifft
+`concept-*`, nicht `concepts-*` — die Unterscheidung ist Absicht, damit der
+Glob die Begriffs-Embeddings nicht mitführt, aber dadurch fielen sie durch.
+
+Folgen in beide Richtungen: nach `main` flossen sie nie zurück, und ein
+naiver Code-Sync hätte sie als Code behandelt und `korpus-live`s frische
+Vektoren mit `main`s Stand überschrieben. Gemessen waren beide Fassungen an
+dem Tag **identisch** — Embedding-Reuse schreibt sie ohne Begriffsänderung
+nicht neu (Fallstrick #9). Beim nächsten erhobenen Begriff wäre das anders
+gewesen. Beide stehen jetzt in `DATA_FILES`.
+
+Der Wächter dagegen ist kein Listenabgleich, sondern eine Regel: jeder
+Pfad, den ein `korpus-live`-Workflow nennt, muss als Datenpfad gelten oder
+mit Grund in `NUR_GELESEN` stehen
+(`scripts/__tests__/korpusLiveBranch.test.ts`).
+
+### 5.2 Es gibt eine dritte Liste, und sie bleibt getrennt
+
+`validate-corpus.yml` führt ein eigenes `DATA_GLOBS`/`CODE_GLOBS`-Gate. Es
+beantwortet eine **andere** Frage — welcher Branch für eine geänderte Datei
+einen Rebuild auslösen darf — und nicht, welche Pfade auf `korpus-live`
+leben. Beide stufen `content/i18n/**` und `client/public/ebook_structured.json`
+als Code ein, widersprechen sich also nicht. Sie zusammenzulegen wäre
+Scheineleganz: zwei Fragen, zwei Antwortmengen.
+
+### 5.3 Ein Streu-File, das nur auf korpus-live existiert
+
+`.claire/worktrees/competent-feynman/client/src/components/enkidu/AnalyticsScreen.tsx`
+— eine einzelne Datei, die der `pre-score`-Commit `74452fa` der Admin-API
+versehentlich mitschrieb. Auf `main` gibt es sie nicht. Der Code-Sync
+entfernt sie, weil sie ein Code-Pfad ohne Entsprechung auf `main` ist. Das
+ist Aufräumen, kein Datenverlust.
+
+### 5.4 Probelauf gegen die echten Branches
+
+In einem Wegwerf-Worktree, nichts gepusht: **71 Code-Pfade** würden sich
+ändern, **0 Datenpfade**, eine Löschung (5.3). Darunter die vier
+#196-Dateien, deretwegen das Ganze nötig war, und `sync-korpus-live.yml`
+selbst, die auf `korpus-live` bis heute fehlt. `validate-corpus.yml`
+erscheint nicht im Diff — sie ist byte-identisch, wie in 1.2 gemessen.
+
+### 5.5 Was offen bleibt
+
+- `SYNC_PR_TOKEN` (Schritt 4) ist nicht gesetzt. Ohne das Secret startet der
+  Code-Push keinen Rebuild; der neue Code wirkt ab dem nächsten
+  Daten-Commit, also binnen Stunden.
+- Die zwei `content_hash`-Reparaturen aus #196 (Schritt 2) sind Datenpfade
+  und wandern mit diesem Sync **nicht** mit. Sie gehören auf `korpus-live`
+  repariert.
+- Variante C (Code-Overlay zur Laufzeit) bleibt als zweiter Schritt offen.

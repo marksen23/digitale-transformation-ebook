@@ -14,6 +14,16 @@ import YAML from "yaml";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 
+/**
+ * Der Daten-Branch, wie ihn der Rebuild wirklich benutzt — aus dem
+ * env-Block von validate-corpus.yml, nicht aus einer Konstante hier.
+ */
+function datenBranchAusRebuild(): string {
+  const treffer = /^env:\n {2}DATA_BRANCH: (\S+)/m.exec(read(".github/workflows/validate-corpus.yml"));
+  expect(treffer?.[1], "DATA_BRANCH im env-Block von validate-corpus.yml").toBeTruthy();
+  return treffer![1];
+}
+
 function read(rel: string): string {
   return fs.readFileSync(path.join(ROOT, rel), "utf8");
 }
@@ -174,6 +184,11 @@ describe("sync-korpus-live öffnet einen Pull Request und mergt nicht", () => {
   });
 
   it("nennt genau die festgelegten Datenpfade", () => {
+    // Die Liste steht seit 23.12.2026 in .github/scripts/korpus-datenpfade.sh,
+    // weil der Spiegel-Sync main → korpus-live ihr Komplement braucht. Der
+    // Workflow liest sie; geprüft wird sie dort, wo sie steht.
+    expect(run).toContain("source .github/scripts/korpus-datenpfade.sh");
+    const liste = read(".github/scripts/korpus-datenpfade.sh");
     for (const fragment of [
       "content/resonanzen",
       "content/history",
@@ -184,8 +199,12 @@ describe("sync-korpus-live öffnet einen Pull Request und mergt nicht", () => {
       ".github/triggers/regenerate-erkenntnisse",
       "client/public/resonanzen-*",
       "client/public/concept-*",
+      // Am 23.12.2026 ergänzt: der Rebuild committet sie, keine Sync-Liste
+      // kannte sie. Siehe den Spiegel-Sync-Block weiter unten.
+      "client/public/concepts-embeddings.json",
+      "client/public/philosophers-embeddings.json",
     ]) {
-      expect(run, fragment).toContain(fragment);
+      expect(liste, fragment).toContain(fragment);
     }
   });
 
@@ -284,5 +303,171 @@ describe("die Dokumentation kennt den Daten-Branch", () => {
   it("CLAUDE.md sagt, dass der Sync-PR nicht von selbst mergt", () => {
     // Ohne diesen Satz liest man den main-Stand für den Korpus-Stand.
     expect(claudeMd).toMatch(/mergt ihn \*\*nicht\*\*|mergt ihn\s+NICHT/);
+  });
+});
+
+/**
+ * Der Spiegel-Sync main → korpus-live (23.12.2026).
+ *
+ * Zwei Richtungen, EINE Liste von Datenpfaden: die zweite Richtung trägt
+ * deren Komplement. Zwei getrennte Aufzählungen würden auseinanderlaufen,
+ * und ein Pfad, der in der einen fehlt und in der anderen steht, wird in
+ * beiden Richtungen überschrieben. Dieser Block hält die Workflows an die
+ * geteilte Liste und die Liste an das, was auf korpus-live wirklich
+ * entsteht.
+ */
+describe("Spiegel-Sync main nach korpus-live", () => {
+  const PFADLISTE = ".github/scripts/korpus-datenpfade.sh";
+  const CODE_SYNC = ".github/workflows/sync-code-to-korpus-live.yml";
+  const DATEN_SYNC = ".github/workflows/sync-korpus-live.yml";
+
+  /** Fragt den echten Klassifizierer, nicht einen Nachbau. */
+  function istDatenpfad(p: string): boolean {
+    const res = spawnSync(
+      "bash",
+      ["-c", `source "${PFADLISTE}"; if is_data_path "$1"; then echo ja; else echo nein; fi`, "_", p],
+      { cwd: ROOT, encoding: "utf8" },
+    );
+    expect(res.status, `bash-Fehler für ${p}: ${res.stderr}`).toBe(0);
+    return res.stdout.trim() === "ja";
+  }
+
+  it("beide Sync-Richtungen lesen dieselbe Pfadliste", () => {
+    expect(fs.existsSync(path.join(ROOT, PFADLISTE))).toBe(true);
+    for (const wf of [CODE_SYNC, DATEN_SYNC]) {
+      expect(read(wf), `${wf} liest die geteilte Pfadliste nicht`).toContain(
+        `source ${PFADLISTE}`,
+      );
+    }
+  });
+
+  it("kein Workflow führt die Datenpfade noch einmal selbst auf", () => {
+    // Die Namen gehören in die geteilte Liste. Stehen sie als Aufzählung in
+    // einer `for`- oder `case`-Zeile eines Sync-Workflows, gibt es wieder
+    // zwei Quellen (CLAUDE.md Fallstrick #20: eine Aufzählung altert).
+    for (const wf of [CODE_SYNC, DATEN_SYNC]) {
+      const zeilen = read(wf)
+        .split("\n")
+        .filter((l) => !l.trim().startsWith("#"))
+        .filter((l) => /^\s*(for p in|case "\$f" in)/.test(l));
+      for (const z of zeilen) {
+        expect(z, `${wf}: Datenpfad in einer Aufzählung statt in der Liste`).not.toMatch(
+          /content\/resonanzen|content\/history|client\/public\/(exports|resonanzen-|concept-|werk-chunks)/,
+        );
+      }
+    }
+  });
+
+  it("der Code-Sync läuft auf main und pusht nach korpus-live", () => {
+    const text = read(CODE_SYNC);
+    const doc = workflow(CODE_SYNC) as {
+      jobs: { sync: { steps: Array<Record<string, unknown>>; env?: Record<string, string> } };
+    };
+    // Er darf nicht VON korpus-live laufen: bei push-Events führt GitHub die
+    // Datei des gepushten Branches aus, und genau deshalb muss dieser
+    // Workflow auf main liegen.
+    const checkout = doc.jobs.sync.steps.find((s) => String(s.uses ?? "").includes("checkout"));
+    expect((checkout?.with as { ref?: string } | undefined)?.ref).toBe("main");
+    expect(doc.jobs.sync.env?.DATA_BRANCH).toBe(datenBranchAusRebuild());
+    expect(text).toContain('git push origin "HEAD:${DATA_BRANCH}"');
+    // Kein Push nach main aus diesem Workflow.
+    expect(text).not.toMatch(/git push[^\n]*\bHEAD:main\b/);
+    expect(text).not.toMatch(/git push[^\n]*\borigin main\b/);
+  });
+
+  it("der Code-Sync bricht ab, wenn ein Datenpfad im Commit landet", () => {
+    // Der Baum ist so gebaut, dass das nicht passieren kann. Die Prüfung
+    // steht trotzdem drin, weil ein Fehler hier stillen Datenverlust
+    // bedeutete — und sie muss VOR dem Push stehen.
+    const text = read(CODE_SYNC);
+    const pruefung = text.indexOf("Datenpfad im Code-Sync-Commit");
+    const push = text.indexOf("git push origin");
+    expect(pruefung, "die Abbruch-Prüfung fehlt").toBeGreaterThan(-1);
+    expect(pruefung).toBeLessThan(push);
+  });
+
+  it("alles, was ein korpus-live-Workflow schreibt, gilt als Datenpfad", () => {
+    // Der eigentliche Wächter. `concepts-embeddings.json` und
+    // `philosophers-embeddings.json` standen am 23.12.2026 in keiner
+    // Sync-Liste, obwohl der Rebuild sie committet: der Glob trifft
+    // `concept-*`, nicht `concepts-*`. Gemessen waren beide Fassungen an
+    // dem Tag identisch (Embedding-Reuse schreibt sie ohne
+    // Begriffsänderung nicht neu) — beim nächsten erhobenen Begriff hätte
+    // der Code-Sync die frischen Vektoren überschrieben.
+    const WORKFLOWS = [
+      "validate-corpus",
+      "daily-history-snapshot",
+      "regenerate-erkenntnisse",
+      "fix-orphan-leitmotive",
+    ];
+    // Pfade, die diese Workflows nur LESEN. Die Voreinstellung ist bewusst
+    // „muss Datenpfad sein"; eine Ausnahme braucht einen Grund.
+    const NUR_GELESEN = new Map<string, string>([
+      [
+        "client/public/ebook_structured.json",
+        "Eingabe von build-werk-chunks, vom Rebuild gelesen und nie geschrieben (CLAUDE.md #17/#20)",
+      ],
+      [
+        "content/i18n",
+        "englische Kernsatz-Quelle, von Hand auf main gepflegt — build-kernsatz-en ergänzt sie nicht, es meldet nur (validate-corpus CODE_GLOBS stuft sie ebenso ein)",
+      ],
+    ]);
+
+    const kandidaten = new Set<string>();
+    for (const w of WORKFLOWS) {
+      const text = read(`.github/workflows/${w}.yml`);
+      for (const m of text.matchAll(
+        /(?:client\/public|content|versions|\.github\/triggers)\/[a-z0-9][A-Za-z0-9._/-]*/g,
+      )) {
+        kandidaten.add(m[0].replace(/\/+$/, ""));
+      }
+    }
+    expect(kandidaten.size).toBeGreaterThan(20);
+
+    const unerfasst: string[] = [];
+    for (const p of kandidaten) {
+      if (NUR_GELESEN.has(p)) continue;
+      // Glob-Rümpfe wie `client/public/resonanzen-` oder `versions/snapshot-`
+      // deckt die Liste über ihr Präfix ab; der Klassifizierer sagt es.
+      if (!istDatenpfad(p)) unerfasst.push(p);
+    }
+    expect(
+      unerfasst,
+      `Diese Pfade nennt ein korpus-live-Workflow, aber die geteilte Liste erfasst sie nicht. ` +
+        `Entweder in ${PFADLISTE} eintragen oder mit Grund in NUR_GELESEN aufnehmen.`,
+    ).toEqual([]);
+  });
+
+  it("der Klassifizierer trennt Daten von Code", () => {
+    for (const p of [
+      "content/resonanzen/raw/analyse/x.md",
+      "content/history/2026-12-23.json",
+      "versions/snapshot-1.json",
+      "client/public/exports/resonanzvernunft.pdf",
+      "client/public/resonanzen-index.json",
+      "client/public/concept-gravitation.json",
+      "client/public/concept-nodes.json",
+      "client/public/werk-chunks.json",
+      "client/public/concepts-embeddings.json",
+      "client/public/philosophers-embeddings.json",
+      "content/admin-config.json",
+      ".github/triggers/regenerate-erkenntnisse",
+    ]) {
+      expect(istDatenpfad(p), `${p} müsste Datenpfad sein`).toBe(true);
+    }
+    for (const p of [
+      "scripts/lib/frontmatter.ts",
+      "scripts/validate-resonanzen.ts",
+      "server/app.ts",
+      "client/src/pages/WerkPage.tsx",
+      "client/public/ebook_structured.json",
+      "client/public/robots.txt",
+      "content/i18n/kernsaetze.en.json",
+      "content/metawerk/apparat/x.md",
+      ".github/workflows/validate-corpus.yml",
+      "CLAUDE.md",
+    ]) {
+      expect(istDatenpfad(p), `${p} müsste Code sein`).toBe(false);
+    }
   });
 });
