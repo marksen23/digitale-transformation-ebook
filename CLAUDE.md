@@ -414,6 +414,22 @@ Settings → Secrets and variables → Actions gesetzt werden muss, identisch zu
 Render-Wert. `scripts/auto-curate.ts` bricht ohne Token ebenfalls mit Exit 1
 ab.
 
+**„HTTP 500: {}" (19.12.2026, Lauf `50472120668`).** Ein geworfener Fehler im
+async-Handler brach den ganzen Lauf ab, Express antwortete mit HTML, und das
+Skript zeigte davon nur `{}`. Nachgestellt mit einem abgerissenen
+GitHub-Abruf; welcher Fehler an diesem Tag wirklich flog, steht nur im
+Render-Log. Seitdem: ein Netzwerkfehler betrifft nur seinen Eintrag (`applied[].error`
+bzw. `scoreFailed[]`), `server/middleware/apiErrors.ts` macht aus jedem
+geworfenen `/api`-Fehler JSON plus Logzeile `[api] …` (Fehlertext nur mit
+Admin-Token), und der Lauf wird auch bei fehlgeschlagenen Pre-Scores rot.
+
+**Auto-Curate entscheidet nicht über redaktionelle und Leser-Texte.** Redaktionelle Antworten
+(`context_meta.origin: editorial`) und Leser-Beiträge aus Duellen landen immer
+in `review` und bekommen keine KI-Note (`needsHumanDecision`). Anlass: vom 20. bis
+22.12.2026 wurden 37 redaktionelle Antworten abgelehnt, weil das Rubric Listen
+verbietet, die ihr Format vorsieht; 12 beantwortete Fragen standen danach
+wieder offen.
+
 ### 15. „Metawerk-CI rot: Text einer bestehenden Fassung überschrieben“
 
 `content/metawerk/` (Resonanzstelle + Werkfortschreibung, siehe
