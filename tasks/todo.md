@@ -258,3 +258,26 @@ Config deckt jetzt `scripts/**/*` ab, drei Fehler fielen an:
   `gravitation`-Feld). Lokal nicht neu baubar: der Index-Build braucht die
   GitHub-Tree-API und einen Gemini-Key. Der Client liest sie fail-soft.
 - Phase 0b, erster Punkt (Anker-Obergrenze in beiden Dienst-Prompts) steht noch.
+
+---
+
+## Nachgelagert: Code-Rückführung nach `korpus-live` (23.12.2026)
+
+Beim Mergen der Sync-PR #198 aufgefallen, nicht geplant. Seit #195 trägt
+`main` den Code und `korpus-live` die Daten, aber nur die Richtung
+`korpus-live → main` hat ein Verfahren. Gemessen fehlen `korpus-live`
+**5874 Zeilen in 56 Dateien**, darunter der Validator und der
+Frontmatter-Parser aus #196 — der nächtliche Rebuild fährt sie also alt.
+Einmal wurde das schon von Hand geflickt (`3bc55f8`, zwei Workflow-Dateien).
+
+Vorschlag mit Messungen, Optionen und Schrittfolge:
+**`docs/korpus-live-code-rueckfuehrung.md`**. Empfohlen ist ein Spiegel-Sync
+`main → korpus-live` (0 Code-Konflikte gemessen), plus die Regel, dass
+Korpus-Daten auf `korpus-live` repariert werden und nicht auf `main`.
+
+- [ ] Entscheidung über das Verfahren (A/B/C aus dem Dokument) — Autor
+- [ ] Einmalige Aufholung von `main`s Code-Stand nach `korpus-live`
+- [ ] Die zwei `content_hash`-Reparaturen aus #196 wiederherstellen; #198 hat
+      sie auf `main` zurückgedreht, auf `korpus-live` kamen sie nie an
+      (`validate-resonanzen` meldet beide als Warnung)
+- [ ] `SYNC_PR_TOKEN` als Repo-Secret, damit der Sync-PR Checks bekommt (#18)
