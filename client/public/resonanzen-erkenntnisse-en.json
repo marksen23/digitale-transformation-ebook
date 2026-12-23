@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T12:30:17.834Z",
+  "generatedAt": "2026-12-23T17:55:08.181Z",
   "kind": "translation",
   "sourceLang": "de",
   "note": "Englische Übersetzungen der Kernsätze. Nicht die Stimme des Werks.",
@@ -685,6 +685,12 @@
     {
       "id": "ERK-531BB",
       "text": "In that purposeless dwelling refuses seamless exploitability in the midst of the stream, it transforms the noise of the net into the contrasting background for an unmeasurable, subversive resonance of the present.",
+      "translated": true,
+      "sourceLang": "de"
+    },
+    {
+      "id": "ERK-EU2JE",
+      "text": "In that heaviness is transformed into swinging permeability, one's own limitation proves to be not a deficiency but a legible contour of the infinite in the unsecured in-between space.",
       "translated": true,
       "sourceLang": "de"
     }
