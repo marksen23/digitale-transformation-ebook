@@ -1,5 +1,9 @@
 name: Sync korpus-live nach main
 
+# Die Datenpfade stehen in .github/scripts/korpus-datenpfade.sh — eine
+# Liste für beide Sync-Richtungen (sync-code-to-korpus-live.yml trägt
+# ihr Komplement zurück). Ein Test bindet beide Workflows daran.
+#
 # Täglich die festgelegten Datenpfade von origin/korpus-live auf einen
 # Branch sync/korpus-live legen und daraus einen Pull Request gegen main
 # öffnen oder aktualisieren. Kein Auto-Merge, kein direkter Push auf main.
@@ -50,6 +54,8 @@ jobs:
       - name: Datenpfade übernehmen und Pull Request aktualisieren
         run: |
           set -euo pipefail
+          source .github/scripts/korpus-datenpfade.sh
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
@@ -63,7 +69,7 @@ jobs:
 
           # Verzeichnisbäume: erst entfernen, dann die Fassung von
           # korpus-live zurückholen. So erscheinen auch Löschungen im Diff.
-          for p in content/resonanzen content/history client/public/exports versions; do
+          for p in "${DATA_TREES[@]}"; do
             if git cat-file -e "HEAD:$p" 2>/dev/null; then
               git rm -rq --ignore-unmatch -- "$p"
             fi
@@ -72,29 +78,22 @@ jobs:
             fi
           done
 
-          for p in client/public/werk-chunks.json content/admin-config.json .github/triggers/regenerate-erkenntnisse; do
+          for p in "${DATA_FILES[@]}"; do
             git rm -q --ignore-unmatch -- "$p" || true
             if git cat-file -e "origin/$DATA_BRANCH:$p" 2>/dev/null; then
               git checkout "origin/$DATA_BRANCH" -- "$p"
             fi
           done
 
-          # client/public/resonanzen-* und client/public/concept-*
-          # (nicht concepts-*: das trifft die Embeddings der Begriffe nicht).
+          # Der Glob aus der geteilten Liste: client/public/resonanzen-*
+          # und client/public/concept-* (nicht concepts-* — die stehen in
+          # DATA_FILES und sind oben schon übernommen).
           while IFS= read -r f; do
-            case "$f" in
-              client/public/resonanzen-*|client/public/concept-*)
-                git rm -q --ignore-unmatch -- "$f"
-                ;;
-            esac
+            if is_data_glob "$f"; then git rm -q --ignore-unmatch -- "$f"; fi
           done < <(git ls-tree -r --name-only HEAD -- client/public)
 
           while IFS= read -r f; do
-            case "$f" in
-              client/public/resonanzen-*|client/public/concept-*)
-                git checkout "origin/$DATA_BRANCH" -- "$f"
-                ;;
-            esac
+            if is_data_glob "$f"; then git checkout "origin/$DATA_BRANCH" -- "$f"; fi
           done < <(git ls-tree -r --name-only "origin/$DATA_BRANCH" -- client/public)
 
           LIVE_SHA=$(git rev-parse "origin/$DATA_BRANCH")
