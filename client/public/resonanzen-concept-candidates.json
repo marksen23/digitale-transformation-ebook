@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T18:06:01.643Z",
+  "generatedAt": "2026-12-24T19:47:46.222Z",
   "thresholds": {
     "distinctQ": 0.25,
     "distinctMin": null,
@@ -112,8 +112,8 @@
       "suggestedLabel": "frage",
       "belongsTo": null,
       "labelReason": null,
-      "docFrequency": 0.211,
-      "nounShare": 0.837,
+      "docFrequency": 0.213,
+      "nounShare": 0.84,
       "keywords": [
         {
           "word": "frage",
@@ -152,35 +152,35 @@
       "siblingClusters": 1
     },
     {
-      "suggestedLabel": "pause",
+      "suggestedLabel": "stille",
       "belongsTo": null,
       "labelReason": null,
-      "docFrequency": 0.017,
-      "nounShare": 0.947,
+      "docFrequency": 0.055,
+      "nounShare": 0.885,
       "keywords": [
         {
-          "word": "digitale",
-          "count": 2
+          "word": "stille",
+          "count": 6
+        },
+        {
+          "word": "signal",
+          "count": 5
         },
         {
           "word": "lässt",
-          "count": 2
+          "count": 4
         },
         {
           "word": "pause",
-          "count": 2
+          "count": 4
         },
         {
-          "word": "stille",
-          "count": 2
+          "word": "digitale",
+          "count": 3
         },
         {
-          "word": "antwortbereitschaft",
-          "count": 1
-        },
-        {
-          "word": "architekturen",
-          "count": 1
+          "word": "erst",
+          "count": 3
         }
       ],
       "evidence": 4,
@@ -244,32 +244,32 @@
       "suggestedLabel": "prinzip",
       "belongsTo": null,
       "labelReason": null,
-      "docFrequency": 0.064,
-      "nounShare": 0.472,
+      "docFrequency": 0.065,
+      "nounShare": 0.479,
       "keywords": [
         {
           "word": "digitale",
-          "count": 6
+          "count": 10
         },
         {
           "word": "prinzip",
-          "count": 6
+          "count": 7
         },
         {
           "word": "resonanzvernunft",
-          "count": 5
+          "count": 6
         },
         {
           "word": "schatten",
+          "count": 6
+        },
+        {
+          "word": "erkenntnis",
           "count": 5
         },
         {
-          "word": "bloßen",
-          "count": 3
-        },
-        {
-          "word": "digitalen",
-          "count": 3
+          "word": "können",
+          "count": 5
         }
       ],
       "evidence": 13,
@@ -282,6 +282,51 @@
         "MX2HY7YU-1FCDA804",
         "MX2HULQ4-35E39694",
         "MX06O7JR-1A03485A"
+      ],
+      "siblingClusters": 0
+    },
+    {
+      "suggestedLabel": "dinge",
+      "belongsTo": null,
+      "labelReason": null,
+      "docFrequency": 0.025,
+      "nounShare": 0.84,
+      "keywords": [
+        {
+          "word": "dinge",
+          "count": 4
+        },
+        {
+          "word": "beziehung",
+          "count": 3
+        },
+        {
+          "word": "existiert",
+          "count": 3
+        },
+        {
+          "word": "gibt",
+          "count": 3
+        },
+        {
+          "word": "selbst",
+          "count": 3
+        },
+        {
+          "word": "anderen",
+          "count": 2
+        }
+      ],
+      "evidence": 6,
+      "distinctness": 0.213,
+      "nearestConcept": "resonanzvernunft",
+      "nearestSim": 0.787,
+      "sampleEntryIds": [
+        "MWCB8047-41980A2A",
+        "MUAD2ZEF-BF1C7E18",
+        "MQ5XK9H2-8A6837CC",
+        "MPVCLR8S-F523777E",
+        "MOIXN7OL-B18642AC"
       ],
       "siblingClusters": 0
     },
@@ -331,79 +376,34 @@
   ],
   "gravitation": [
     {
-      "suggestedLabel": "verwandlung",
-      "belongsTo": "lm-verwandlung",
+      "suggestedLabel": "erkenntnis",
+      "belongsTo": "erkenntnis",
       "labelReason": null,
-      "docFrequency": 0.138,
-      "nounShare": 0.739,
+      "docFrequency": 0.211,
+      "nounShare": 0.85,
       "keywords": [
         {
-          "word": "spannungsfeld",
-          "count": 2
+          "word": "erkenntnis",
+          "count": 7
         },
-        {
-          "word": "verwandlung",
-          "count": 2
-        },
-        {
-          "word": "analyse",
-          "count": 1
-        },
-        {
-          "word": "artikuliert",
-          "count": 1
-        },
-        {
-          "word": "begründen",
-          "count": 1
-        },
-        {
-          "word": "bewusstsein",
-          "count": 1
-        }
-      ],
-      "evidence": 6,
-      "distinctness": 0.213,
-      "nearestConcept": "resonanzvernunft",
-      "nearestSim": 0.787,
-      "sampleEntryIds": [
-        "MWCB8047-41980A2A",
-        "MUAD2ZEF-BF1C7E18",
-        "MQ5XK9H2-8A6837CC",
-        "MPVCLR8S-F523777E",
-        "MOIXN7OL-B18642AC"
-      ],
-      "siblingClusters": 0
-    },
-    {
-      "suggestedLabel": "andere",
-      "belongsTo": "andere",
-      "labelReason": null,
-      "docFrequency": 0.122,
-      "nounShare": 0.559,
-      "keywords": [
         {
           "word": "andere",
           "count": 4
         },
         {
-          "word": "erkenntnis",
-          "count": 4
+          "word": "allgemeine",
+          "count": 2
+        },
+        {
+          "word": "anstrengung",
+          "count": 2
+        },
+        {
+          "word": "bereits",
+          "count": 2
         },
         {
           "word": "delegiert",
-          "count": 2
-        },
-        {
-          "word": "entsteht",
-          "count": 2
-        },
-        {
-          "word": "grenze",
-          "count": 2
-        },
-        {
-          "word": "können",
           "count": 2
         }
       ],
@@ -423,8 +423,8 @@
       "suggestedLabel": "resonanz",
       "belongsTo": "resonanzvernunft",
       "labelReason": null,
-      "docFrequency": 0.413,
-      "nounShare": 0.785,
+      "docFrequency": 0.416,
+      "nounShare": 0.784,
       "keywords": [
         {
           "word": "resonanz",
@@ -447,7 +447,7 @@
           "count": 2
         },
         {
-          "word": "produkt",
+          "word": "können",
           "count": 2
         }
       ],
@@ -511,8 +511,8 @@
     "curated": 401,
     "uncovered": 302,
     "clusters": 12,
-    "candidatesCount": 7,
-    "gravitationCount": 4,
+    "candidatesCount": 8,
+    "gravitationCount": 3,
     "ohneLabel": 0,
     "keinNomen": 0,
     "keineKeywords": 0,

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T18:06:01.330Z",
+  "generatedAt": "2026-12-24T19:47:45.874Z",
   "method": "umap-js",
   "params": {
     "nComponents": 2,
@@ -1365,7 +1365,7 @@
       "y": 806,
       "isOutlier": false,
       "isMaster": false,
-      "promptPreview": "3.  **Erkenntnis für Mensch-Maschine-Verhältnis und digitale Existenz:**"
+      "promptPreview": "3.  **Erkenntnis für Mensch-Maschine-Verhältnis und digitale Existenz:**\n    Die"
     },
     {
       "id": "MX2ZN933-934FD7F1",
@@ -5163,7 +5163,7 @@
       "y": 187,
       "isOutlier": false,
       "isMaster": false,
-      "promptPreview": "Authentizität wird systematisch verdrängt"
+      "promptPreview": "Authentizität wird systematisch verdrängt\nJe stärker ein Mensch:\nsichtbar,\nbewer"
     },
     {
       "id": "MPMM2YAK-A7491D44",
@@ -5172,7 +5172,7 @@
       "y": 195,
       "isOutlier": false,
       "isMaster": false,
-      "promptPreview": "Gesellschaft funktioniert über psychologische Programmierung"
+      "promptPreview": "Gesellschaft funktioniert über psychologische Programmierung\nMenschen glauben of"
     },
     {
       "id": "MPMLZAEP-35849C9E",
@@ -5181,7 +5181,7 @@
       "y": 200,
       "isOutlier": false,
       "isMaster": false,
-      "promptPreview": "Vergangenheit und Zukunft dominieren das Bewusstsein"
+      "promptPreview": "Vergangenheit und Zukunft dominieren das Bewusstsein\nKanye vertritt die Idee:\nMe"
     },
     {
       "id": "MPMLW8I0-8852B480",
@@ -5190,7 +5190,7 @@
       "y": 196,
       "isOutlier": false,
       "isMaster": false,
-      "promptPreview": "Das Selbst wird performativ"
+      "promptPreview": "Das Selbst wird performativ\nMenschen spielen Versionen ihrer selbst, die sozial "
     },
     {
       "id": "MPMLQX6D-E6B61F8E",
@@ -5199,7 +5199,7 @@
       "y": 436,
       "isOutlier": false,
       "isMaster": false,
-      "promptPreview": "Realität wird sozial konstruiert"
+      "promptPreview": "Realität wird sozial konstruiert\nDie Welt, die Menschen erleben, ist nicht „roh“"
     },
     {
       "id": "MPMKE3CC-4E75CE39",
