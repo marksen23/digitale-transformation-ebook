@@ -379,11 +379,19 @@ describe("Spiegel-Sync main nach korpus-live", () => {
     // Der Baum ist so gebaut, dass das nicht passieren kann. Die Prüfung
     // steht trotzdem drin, weil ein Fehler hier stillen Datenverlust
     // bedeutete — und sie muss VOR dem Push stehen.
+    //
+    // Und vor dem dry_run-Ausstieg: am 24.12.2026 stand sie dahinter, der
+    // erste Trockenlauf bewies damit nur die Zusammensetzung (71 Pfade),
+    // nicht den Schutzwall. Eine Probe, die den geprüften Teil auslässt,
+    // ist keine.
     const text = read(CODE_SYNC);
     const pruefung = text.indexOf("Datenpfad im Code-Sync-Commit");
     const push = text.indexOf("git push origin");
+    const dryAusstieg = text.indexOf('if [ "$DRY_RUN" = "1" ]');
     expect(pruefung, "die Abbruch-Prüfung fehlt").toBeGreaterThan(-1);
+    expect(dryAusstieg, "der dry_run-Ausstieg fehlt").toBeGreaterThan(-1);
     expect(pruefung).toBeLessThan(push);
+    expect(pruefung, "die Prüfung steht hinter dem dry_run-Ausstieg").toBeLessThan(dryAusstieg);
   });
 
   it("alles, was ein korpus-live-Workflow schreibt, gilt als Datenpfad", () => {
