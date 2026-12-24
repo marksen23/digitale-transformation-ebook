@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const routes = ["/", "/werk/vorwort", "/erkenntnisse", "/landkarte"];
+const routes = ["/", "/werk/vorwort", "/erkenntnisse", "/landkarte", "/begruendungsgang"];
 
 test("Tastaturfokus bleibt sichtbar", async ({ page }) => {
   await page.goto("/landkarte");

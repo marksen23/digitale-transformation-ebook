@@ -122,6 +122,7 @@ export const PRUEFART = [
   "extraktion",
   "formale-gueltigkeit",
   "grundsatz-konsistenz",
+  "kohaerenz",
 ] as const;
 export type Pruefart = (typeof PRUEFART)[number];
 
@@ -304,6 +305,20 @@ export type ModalGegenmodell = {
 export type Gegenmodell = AussagenGegenmodell | ModalGegenmodell;
 
 /**
+ * Widerspruchskandidat der Kohärenzprüfung (M6). Liegt am Befund, nicht
+ * im `content_hash`. `ergebnis` bleibt `offen`: Markus entscheidet.
+ */
+export interface KohaerenzAnhang {
+  art: "werk" | "korpus" | "these" | string;
+  gegen: string;
+  these_satz: string;
+  gegen_satz: string;
+  hinweis: string;
+  /** Live-Lauf: ob Gemini und Claude denselben Kandidaten nannten. Heuristik: `heuristik`. */
+  uebereinstimmung: "heuristik" | "beide" | "einer" | "keine" | string;
+}
+
+/**
  * Was Z3 gerechnet hat. Liegt am Befund, nicht im `content_hash` — wie das
  * Extraktionsprotokoll. `lesart: unbestaetigt` heißt: die Rechnung zählt
  * nicht als bestätigter formaler Befund, `ergebnis` bleibt `offen`.
@@ -448,6 +463,8 @@ export interface BefundRecord {
   protokoll?: ExtraktionsProtokoll;
   /** Nur bei `formale-gueltigkeit` und `grundsatz-konsistenz`. */
   z3?: Z3Anhang;
+  /** Nur bei `pruefart: kohaerenz`. */
+  kohaerenz?: KohaerenzAnhang;
 }
 
 export interface OffenRecord extends Gemeinsam {
@@ -713,6 +730,7 @@ export function parseBefund(json: string): {
   const fm = JSON.parse(json) as Record<string, unknown>;
   const protokoll = liesProtokoll(fm.protokoll);
   const z3 = liesZ3(fm.z3);
+  const kohaerenz = liesKohaerenz(fm.kohaerenz);
   const rec: BefundRecord = {
     kind: "befund",
     id: str(fm.id),
@@ -733,8 +751,25 @@ export function parseBefund(json: string): {
     audit_trail: audit(fm.audit_trail),
     ...(protokoll ? { protokoll } : {}),
     ...(z3 ? { z3 } : {}),
+    ...(kohaerenz ? { kohaerenz } : {}),
   };
   return { rec, fm };
+}
+
+function liesKohaerenz(v: unknown): KohaerenzAnhang | undefined {
+  if (!v || typeof v !== "object" || Array.isArray(v)) return undefined;
+  const o = v as Record<string, unknown>;
+  if (typeof o.art !== "string" || typeof o.gegen !== "string") return undefined;
+  if (typeof o.these_satz !== "string" || typeof o.gegen_satz !== "string") return undefined;
+  if (typeof o.hinweis !== "string" || typeof o.uebereinstimmung !== "string") return undefined;
+  return {
+    art: o.art,
+    gegen: o.gegen,
+    these_satz: o.these_satz,
+    gegen_satz: o.gegen_satz,
+    hinweis: o.hinweis,
+    uebereinstimmung: o.uebereinstimmung,
+  };
 }
 
 function liesZ3(v: unknown): Z3Anhang | undefined {

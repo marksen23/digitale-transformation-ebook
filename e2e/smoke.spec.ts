@@ -41,3 +41,11 @@ test("Landkarte", async ({ page }) => {
   await page.goto("/landkarte");
   await expect(page.getByRole("heading", { name: "Wissens-Landkarte" })).toBeVisible();
 });
+
+test("Begründungsgang", async ({ page }) => {
+  await page.goto("/begruendungsgang");
+  await expect(page.getByRole("heading", { level: 1, name: "Begründungsgang" })).toBeVisible();
+  await expect(page.getByText("Formale Prüfungen sind gültig relativ zu Prämissen.")).toBeVisible();
+  await expect(page.getByRole("status")).toContainText("kein Satz aufgenommen");
+  await expect(page.getByText(/Fehler|Rosa versteht|vierfache-abgrenzung/)).toHaveCount(0);
+});

@@ -171,13 +171,55 @@ export async function writeOrDeleteFileRetry(
   return { ok: false, error: lastErr };
 }
 
+/**
+ * Unquoted `content_hash` vor dem Parse in Anführungszeichen setzen.
+ * Die yaml-Bibliothek liest Hex, das wie eine Zahl aussieht, als Float oder
+ * Infinity (`1371952213581e14` → `1.371952213581e+26`, `67488783e3172707` → `.inf`)
+ * und schreibt den Wert dann verfälscht zurück.
+ */
+export function quoteContentHashScalars(yamlText: string): string {
+  return yamlText.replace(
+    /^([ \t]*content_hash:[ \t]*)([^#\n]*?)[ \t]*$/gm,
+    (full, prefix: string, rawValue: string) => {
+      const value = rawValue.trim();
+      if (value === "") return full;
+      if (
+        (value.startsWith('"') && value.endsWith('"')) ||
+        (value.startsWith("'") && value.endsWith("'")) ||
+        value.startsWith("|") ||
+        value.startsWith(">")
+      ) {
+        return full;
+      }
+      const escaped = value.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+      return `${prefix}"${escaped}"`;
+    },
+  );
+}
+
+/** Jedes `content_hash` — oben und im audit_trail — als gequoteten String schreiben. */
+function forceQuotedContentHashes(yaml: typeof import("yaml"), doc: import("yaml").Document): void {
+  yaml.visit(doc, {
+    Pair(key, pair) {
+      // 'key'/'value' sind die Kinder eines Paars, nicht das Paar selbst.
+      if (typeof key === "string") return;
+      if (!yaml.isScalar(pair.key) || pair.key.value !== "content_hash") return;
+      if (!yaml.isScalar(pair.value) || typeof pair.value.value !== "string") return;
+      const scalar = new yaml.Scalar(pair.value.value);
+      scalar.type = yaml.Scalar.QUOTE_DOUBLE;
+      pair.value = scalar;
+    },
+  });
+}
+
 /** Modifiziert Frontmatter mit YAML-Library (Reihenfolge bleibt erhalten). */
 export async function mutateFrontmatter(content: string, mutator: (doc: import("yaml").Document.Parsed) => void): Promise<string> {
   const yaml = await import("yaml");
   const m = content.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
   if (!m) throw new Error("Kein Frontmatter im File");
-  const doc = yaml.parseDocument(m[1]);
+  const doc = yaml.parseDocument(quoteContentHashScalars(m[1]));
   mutator(doc);
+  forceQuotedContentHashes(yaml, doc);
   const newFm = doc.toString().trimEnd();
   return `---\n${newFm}\n---\n${m[2]}`;
 }
@@ -299,11 +341,24 @@ export interface ScoredEntry {
   corpusVoiceScore?: number; werkVoiceScore?: number;
   conceptVoiceScore?: number;
   novelty?: boolean; nearDuplicates?: string[];
+  contextMeta?: Record<string, unknown> | null;
+}
+
+/**
+ * Kein KI-Dialog: redaktionelle Antworten und Leser-Beiträge aus den
+ * Duellen. Das Rubric misst KI-Prosa („KI-Marker", keine Listen) und trifft
+ * hier das Falsche: vom 20. bis 22.12.2026 hat Auto-Curate 37 redaktionelle
+ * Antworten wegen ihres vorgesehenen Listen-Teils abgelehnt und damit
+ * beantwortete Fragen wieder geöffnet. Über diese Einträge entscheidet Markus.
+ */
+export function needsHumanDecision(e: Pick<ScoredEntry, "contextMeta">): boolean {
+  return e.contextMeta?.origin === "editorial" || e.contextMeta?.kind === "duell";
 }
 
 export function classifyForAutoCurate(e: ScoredEntry, AUTO_CURATE: AutoCurateThresholds): { decision: "approve" | "reject" | "review"; reason: string } {
   const ai = e.ai_score, cv = e.corpusVoiceScore, wv = e.werkVoiceScore, cn = e.conceptVoiceScore;
   const echoCount = e.nearDuplicates?.length ?? 0;
+  if (needsHumanDecision(e)) return { decision: "review", reason: "redaktionell oder Leser-Beitrag — Mensch entscheidet" };
   // Harte Ablehnung zuerst (Sicherheit: nichts klar Schlechtes durchlassen)
   if (ai !== undefined && ai <= AUTO_CURATE.aiReject) return { decision: "reject", reason: `ai_score ${ai} ≤ ${AUTO_CURATE.aiReject}` };
   if (cv !== undefined && cv < AUTO_CURATE.corpusReject) return { decision: "reject", reason: `corpusVoice ${cv.toFixed(2)} < ${AUTO_CURATE.corpusReject} (buch-fern)` };

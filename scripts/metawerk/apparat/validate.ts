@@ -66,6 +66,7 @@ import {
   type TheseRecord,
 } from "./schema.js";
 import { ladeBegriffe } from "./begriffe.js";
+import { artefaktPfad, leseArtefakt, pruefeVeroeffentlichung } from "./export.js";
 import {
   apparatVerzeichnis,
   loadApparat,
@@ -1016,7 +1017,37 @@ function pruefeBefund(
   } else if ("z3" in d.fm && d.fm.z3 != null) {
     prob(out, id, "schema", "z3 gilt nur für formale-gueltigkeit und grundsatz-konsistenz");
   }
+  if (r.pruefart === "kohaerenz") {
+    pruefeKohaerenzAnhang(out, id, r);
+  } else if ("kohaerenz" in d.fm && d.fm.kohaerenz != null) {
+    prob(out, id, "schema", "kohaerenz gilt nur für pruefart kohaerenz");
+  }
   hashPasst(out, id, r.content_hash, hashBefund(r));
+}
+
+function pruefeKohaerenzAnhang(out: Problem[], id: string, r: BefundRecord): void {
+  if (r.ergebnis !== "offen") {
+    prob(
+      out,
+      id,
+      "schema",
+      "ein Kohärenzbefund bleibt offen: der Widerspruch wird nicht automatisch entschieden"
+    );
+  }
+  const k = r.kohaerenz;
+  if (!k) {
+    prob(out, id, "schema", "eine Kohärenzprüfung braucht den Anhang kohaerenz");
+    return;
+  }
+  if (k.art !== "werk" && k.art !== "korpus" && k.art !== "these") {
+    prob(out, id, "schema", "kohaerenz.art ist werk, korpus oder these");
+  }
+  if (!k.gegen.trim() || !k.these_satz.trim() || !k.gegen_satz.trim() || !k.hinweis.trim()) {
+    prob(out, id, "schema", "kohaerenz braucht gegen, these_satz, gegen_satz und hinweis");
+  }
+  if (!THESE_REF_RE.test(r.ziel)) {
+    prob(out, id, "schema", "ein Kohärenzbefund zielt auf THS-…@vN");
+  }
 }
 
 function pruefeZ3Anhang(out: Problem[], id: string, r: BefundRecord): void {
@@ -1340,6 +1371,9 @@ function referenzen(out: Problem[], dateien: ApparatDatei[]): void {
         }
       }
     }
+    if (r.pruefart === "kohaerenz" && THESE_REF_RE.test(r.ziel) && !these.has(r.ziel)) {
+      prob(out, id, "referenz", `These ${r.ziel} existiert nicht`);
+    }
   }
   for (const [id, r] of offen) {
     for (const t of r.thesen)
@@ -1552,6 +1586,12 @@ export function validateApparatBestand(
   ketten(out, gruppen);
   referenzen(out, bestand.dateien);
   if (opts.base && opts.repo) unveraenderlichkeit(out, opts.base);
+  if (opts.repo) {
+    const datei = artefaktPfad(ROOT);
+    for (const p of pruefeVeroeffentlichung(bestand.dateien, leseArtefakt(datei))) {
+      prob(out, "client/public/metawerk-apparat.json", p.regel, p.detail);
+    }
+  }
   return out;
 }
 

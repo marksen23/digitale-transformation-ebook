@@ -73,6 +73,7 @@ interface AutoCurateResponse {
   unscored: number;
   scored: number;
   rescored?: number;
+  scoreFailed?: Array<{ id: string; error: string }>;
   judgeModel?: string;
   approve: ClassifiedEntry[]; reject: ClassifiedEntry[]; review: ClassifiedEntry[];
   applied?: Array<{ id: string; to: string; ok: boolean; error?: string }>;
@@ -102,8 +103,17 @@ async function main() {
     headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
     body: JSON.stringify({ mode, limit: LIMIT, offset: OFFSET, ...(NO_REJECT ? { skipReject: true } : {}), ...(RESCORE ? { rescore: true } : {}), ...(SCORE_ONLY ? { scoreOnly: true } : {}) }),
   });
-  const data = await r.json().catch(() => ({})) as AutoCurateResponse & { error?: string };
-  if (!r.ok) { console.error(`[auto-curate] HTTP ${r.status}:`, data.error ?? data); process.exit(1); }
+  // Erst Text, dann JSON: eine HTML-Fehlerseite (Express, Render-Proxy) soll
+  // im Log stehen und nicht als „{}" verschwinden.
+  const body = await r.text();
+  let data: (AutoCurateResponse & { error?: string }) | null = null;
+  try { data = JSON.parse(body) as AutoCurateResponse & { error?: string }; } catch { /* kein JSON */ }
+  if (!r.ok || !data) {
+    const plain = body.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 300);
+    const detail = data?.error ?? `keine JSON-Fehlermeldung (${r.headers.get("content-type") ?? "ohne Content-Type"}): ${plain || "leerer Body"}`;
+    console.error(`[auto-curate] HTTP ${r.status}: ${detail}`);
+    process.exit(1);
+  }
 
   const window = data.poolSize != null ? ` [Fenster ${data.offset ?? 0}–${(data.offset ?? 0) + data.candidateCount} von ${data.poolSize}]` : "";
   console.log(
@@ -130,10 +140,14 @@ async function main() {
     console.log(`\n[auto-curate] FERTIG — ${ok} angewandt, ${fail} fehlgeschlagen (${data.scored} frisch bewertet${data.rescored ? `, ${data.rescored} neu bewertet [${data.judgeModel}]` : ""}).`);
     if (data.scoreOnly) console.log(`[auto-curate] score-only: NUR bewertet, KEIN Status geändert. ${data.counts.approve} würden bei echtem --apply approved. Verteilung oben prüfen, dann bewusst applyen.`);
     else if (data.skipReject) console.log(`[auto-curate] approve-only: ${data.counts.reject} Rejects NICHT angewandt — bleiben raw für manuelle Sichtung.`);
+    const scoreFailed = data.scoreFailed ?? [];
+    if (scoreFailed.length > 0) {
+      console.log(`[auto-curate] ${scoreFailed.length} Pre-Scores fehlgeschlagen:`, scoreFailed.slice(0, 5));
+    }
     if (fail > 0) {
       console.log("[auto-curate] Fehler:", (data.applied ?? []).filter(a => !a.ok).slice(0, 5));
-      process.exit(1);
     }
+    if (fail > 0 || scoreFailed.length > 0) process.exit(1);
   } else {
     console.log("\n[auto-curate] PREVIEW — nichts geändert. Mit `--apply` (und ADMIN_TOKEN) ausführen.");
   }

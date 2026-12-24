@@ -72,6 +72,24 @@ export async function loadErkenntnisAnswerIds(): Promise<Set<string>> {
   } catch { return new Set(); }
 }
 
+/**
+ * Master-IDs der Withdrawn-Liste. `known: false`, wenn die Datei nicht
+ * lesbar ist — der Aufrufer darf dann nicht auto-publizieren.
+ */
+export async function loadWithdrawnMasterIds(): Promise<{ known: boolean; masterIds: string[] }> {
+  try {
+    const r = await fetch(`${RAW_BASE}/resonanzen-erkenntnis-withdrawn.json`);
+    if (!r.ok) return { known: false, masterIds: [] };
+    const data = await r.json() as Partial<WithdrawnFile>;
+    return {
+      known: true,
+      masterIds: Array.isArray(data.masterIds) ? data.masterIds.filter((id): id is string => typeof id === "string") : [],
+    };
+  } catch {
+    return { known: false, masterIds: [] };
+  }
+}
+
 /** Persistiert eine bestätigte Erkenntnis (dedup per id) nach GitHub. */
 export async function acceptErkenntnis(
   record: ErkenntnisRecord,

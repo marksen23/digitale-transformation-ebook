@@ -1,0 +1,168 @@
+name: Sync Code nach korpus-live
+
+# Die Gegenrichtung zu sync-korpus-live.yml: trägt den Code-Stand von main
+# nach korpus-live, damit der nächtliche Rebuild dort nicht mit alten
+# Skripten läuft. Übertragen wird das KOMPLEMENT der Datenpfade aus
+# .github/scripts/korpus-datenpfade.sh — kein eigenes Namensverzeichnis,
+# das altert (CLAUDE.md Fallstrick #20).
+#
+# Warum dieser Workflow auf main liegt und nicht auf korpus-live: bei
+# push-Events führt GitHub die Workflow-Datei des gepushten Branches aus.
+# Die vier Daten-Workflows müssen deshalb auf korpus-live aktuell sein —
+# dieser hier pusht nur dorthin und läuft nie von dort. Sein erster
+# Dispatch holt damit auch die Aufholung nach, die am 19.12.2026 von Hand
+# gemacht wurde (3bc55f8, zwei Workflow-Dateien).
+#
+# Direkter Push, kein Pull Request: korpus-live ist ein Bot-Branch, auf den
+# Live-Append und Rebuild ohnehin täglich direkt schreiben (gemessen rund
+# 45 Commits am Tag). Ein Review-PR auf diesen Branch hätte niemanden.
+#
+# Dieser Sync legt auch Kopien der beiden Sync-Workflows auf korpus-live ab.
+# Die sind wirkungslos: GitHub startet geplante Läufe nur vom Default-Branch
+# (main, geprüft am 23.12.2026), und keiner der beiden hat einen push-Trigger.
+#
+# Mit dem Actions-GITHUB_TOKEN startet dieser Push KEINEN validate-corpus-
+# Lauf (GitHubs Schutz gegen rekursive Läufe). Der neue Code wirkt dann ab
+# dem nächsten Daten-Commit, also binnen Stunden. Liegt SYNC_PR_TOKEN vor,
+# läuft der Rebuild sofort.
+
+on:
+  schedule:
+    - cron: "17 3 * * *" # täglich 03:17 UTC, vor dem Daten-Sync um 04:00
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Nur zeigen, was sich ändern würde — nicht pushen"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-code-to-korpus-live
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DATA_BRANCH: korpus-live
+      DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v5
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ secrets.SYNC_PR_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: Code-Stand nach korpus-live tragen
+        run: |
+          set -euo pipefail
+          source .github/scripts/korpus-datenpfade.sh
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git fetch --no-tags origin main
+          if ! git fetch --no-tags origin "$DATA_BRANCH"; then
+            echo "::error::Branch ${DATA_BRANCH} existiert nicht oder ist nicht lesbar. Dieser Workflow legt ihn nicht an."
+            exit 1
+          fi
+
+          # Setzt den Arbeitsbaum aus korpus-live plus main's Code-Pfaden
+          # zusammen. Wird bei einem verlorenen Push-Rennen wiederholt, dann
+          # auf dem neuen Tip — Neuaufbau statt Rebase, weil der Rebuild
+          # zwischendurch nur Datenpfade schreibt und ein Neuaufbau damit
+          # garantiert konfliktfrei ist.
+          compose() {
+            git checkout -q -B sync-code "origin/$DATA_BRANCH"
+            git reset -q --hard "origin/$DATA_BRANCH"
+            git clean -qfd
+
+            : > /tmp/take.nul
+            : > /tmp/drop.nul
+            local f
+
+            # Alles, was main hat und kein Datenpfad ist, von main holen.
+            while IFS= read -r -d '' f; do
+              if ! is_data_path "$f"; then printf '%s\0' "$f" >> /tmp/take.nul; fi
+            done < <(git ls-tree -r -z --name-only origin/main)
+
+            # Code-Pfade, die korpus-live hat und main nicht mehr: löschen.
+            while IFS= read -r -d '' f; do
+              if is_data_path "$f"; then continue; fi
+              if ! git cat-file -e "origin/main:$f" 2>/dev/null; then
+                printf '%s\0' "$f" >> /tmp/drop.nul
+              fi
+            done < <(git ls-tree -r -z --name-only "origin/$DATA_BRANCH")
+
+            if [ -s /tmp/take.nul ]; then
+              git checkout origin/main --pathspec-from-file=/tmp/take.nul --pathspec-file-nul
+            fi
+            if [ -s /tmp/drop.nul ]; then
+              git rm -q -f --pathspec-from-file=/tmp/drop.nul --pathspec-file-nul
+            fi
+            # Kein `git add -A`: die beiden Befehle oben stagen genau die
+            # Code-Pfade. Ein Rundumschlag könnte Datenpfade mitnehmen.
+          }
+
+          summarize() {
+            {
+              echo "### Code-Sync main → ${DATA_BRANCH}"
+              echo
+              echo "Basis: \`$(git rev-parse --short "origin/$DATA_BRANCH")\` · Code von main: \`$(git rev-parse --short origin/main)\`"
+              echo
+              echo '```'
+              git diff --cached --stat | tail -40
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          }
+
+          compose
+
+          if git diff --cached --quiet; then
+            echo "Kein Code-Unterschied zwischen main und ${DATA_BRANCH}."
+            echo "Kein Code-Unterschied zwischen main und \`${DATA_BRANCH}\`." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          CHANGED=$(git diff --cached --name-only | wc -l)
+          echo "[code-sync] ${CHANGED} Code-Pfade weichen ab."
+          summarize
+
+          if [ "$DRY_RUN" = "1" ]; then
+            echo "::notice::dry_run: ${CHANGED} Code-Pfade würden nach ${DATA_BRANCH} getragen. Nichts gepusht."
+            exit 0
+          fi
+
+          # Datenpfade dürfen in diesem Commit nicht vorkommen. Der Baum ist
+          # so gebaut, dass das nicht passieren kann — geprüft wird es
+          # trotzdem, weil ein Fehler hier stillen Datenverlust bedeutete.
+          while IFS= read -r f; do
+            if is_data_path "$f"; then
+              echo "::error::Datenpfad im Code-Sync-Commit: ${f}. Abbruch, nichts gepusht."
+              exit 1
+            fi
+          done < <(git diff --cached --name-only)
+
+          for attempt in 1 2 3; do
+            git commit -q -m "sync: Code-Stand von main ($(git rev-parse --short origin/main))"
+            if git push origin "HEAD:${DATA_BRANCH}"; then
+              echo "[code-sync] gepusht auf ${DATA_BRANCH} (Versuch ${attempt})."
+              echo "Gepusht: \`$(git rev-parse --short HEAD)\` auf \`${DATA_BRANCH}\`." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            echo "::warning::Push auf ${DATA_BRANCH} abgelehnt (Versuch ${attempt}) — der Branch ist weitergelaufen. Neuaufbau."
+            git fetch --no-tags origin "$DATA_BRANCH"
+            compose
+            if git diff --cached --quiet; then
+              echo "Nach dem Neuaufbau kein Code-Unterschied mehr."
+              exit 0
+            fi
+          done
+
+          echo "::error::Push auf ${DATA_BRANCH} nach 3 Versuchen nicht durchgekommen."
+          exit 1

@@ -258,3 +258,48 @@ Config deckt jetzt `scripts/**/*` ab, drei Fehler fielen an:
   `gravitation`-Feld). Lokal nicht neu baubar: der Index-Build braucht die
   GitHub-Tree-API und einen Gemini-Key. Der Client liest sie fail-soft.
 - Phase 0b, erster Punkt (Anker-Obergrenze in beiden Dienst-Prompts) steht noch.
+
+---
+
+## Nachgelagert: Code-Rückführung nach `korpus-live` (23.12.2026)
+
+Beim Mergen der Sync-PR #198 aufgefallen, nicht geplant. Seit #195 trägt
+`main` den Code und `korpus-live` die Daten, aber nur die Richtung
+`korpus-live → main` hat ein Verfahren. Gemessen fehlen `korpus-live`
+**5874 Zeilen in 56 Dateien**, darunter der Validator und der
+Frontmatter-Parser aus #196 — der nächtliche Rebuild fährt sie also alt.
+Einmal wurde das schon von Hand geflickt (`3bc55f8`, zwei Workflow-Dateien).
+
+Vorschlag mit Messungen, Optionen und Schrittfolge:
+**`docs/korpus-live-code-rueckfuehrung.md`**. Empfohlen ist ein Spiegel-Sync
+`main → korpus-live` (0 Code-Konflikte gemessen), plus die Regel, dass
+Korpus-Daten auf `korpus-live` repariert werden und nicht auf `main`.
+
+- [x] Entscheidung über das Verfahren: **A**, am 23.12.2026 vom Autor gewählt
+- [x] Spiegel-Sync gebaut: `.github/workflows/sync-code-to-korpus-live.yml`
+      plus geteilte Pfadliste `.github/scripts/korpus-datenpfade.sh`
+      (beide Richtungen lesen sie, die zweite überträgt ihr Komplement)
+- [ ] Einmalige Aufholung: der erste `workflow_dispatch` des neuen Workflows
+      erledigt sie selbst — er liegt auf `main` und pusht nur nach
+      `korpus-live`, muss dort also nie laufen
+- [ ] Die zwei `content_hash`-Reparaturen aus #196 wiederherstellen; #198 hat
+      sie auf `main` zurückgedreht, auf `korpus-live` kamen sie nie an
+      (`validate-resonanzen` meldet beide als Warnung)
+- [ ] `SYNC_PR_TOKEN` als Repo-Secret, damit der Sync-PR Checks bekommt (#18)
+
+### Beim Bauen des Spiegel-Syncs zusätzlich gefunden (23.12.2026)
+
+`concepts-embeddings.json` und `philosophers-embeddings.json` committet der
+Rebuild auf `korpus-live`, aber **keine** der beiden Sync-Listen kannte sie:
+der Glob trifft `concept-*`, nicht `concepts-*`. An dem Tag waren beide
+Fassungen identisch (Embedding-Reuse schreibt sie ohne Begriffsänderung
+nicht neu) — beim nächsten erhobenen Begriff hätte ein naiver Code-Sync die
+frischen Vektoren überschrieben. Beide stehen jetzt in der Liste, und der
+Wächter ist eine Regel statt eines Abgleichs: jeder Pfad, den ein
+`korpus-live`-Workflow nennt, muss als Datenpfad gelten oder mit Grund in
+`NUR_GELESEN` stehen.
+
+Probelauf gegen die echten Branches (Wegwerf-Worktree, nichts gepusht):
+71 Code-Pfade, 0 Datenpfade, eine Löschung — ein Streu-File unter `.claire/`,
+das der `pre-score`-Commit `74452fa` versehentlich mitschrieb und das es auf
+`main` nicht gibt. Details in `docs/korpus-live-code-rueckfuehrung.md` → 5.

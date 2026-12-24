@@ -1,0 +1,172 @@
+name: Sync korpus-live nach main
+
+# Die Datenpfade stehen in .github/scripts/korpus-datenpfade.sh — eine
+# Liste für beide Sync-Richtungen (sync-code-to-korpus-live.yml trägt
+# ihr Komplement zurück). Ein Test bindet beide Workflows daran.
+#
+# Täglich die festgelegten Datenpfade von origin/korpus-live auf einen
+# Branch sync/korpus-live legen und daraus einen Pull Request gegen main
+# öffnen oder aktualisieren. Kein Auto-Merge, kein direkter Push auf main.
+# Fehlt korpus-live, endet der Lauf rot — dieser Workflow legt ihn nicht an.
+#
+# Token: `contents: write` und `pull-requests: write`. Ein Pull Request,
+# den der Actions-GITHUB_TOKEN anlegt, startet keine weiteren Workflows
+# (GitHubs Schutz gegen rekursive Läufe). ci.yml und agent-policy bleiben
+# dann bei null Checks. Für automatische PR-Checks bei späterem
+# main-Schutz ein PAT oder App-Token als optionales Secret SYNC_PR_TOKEN
+# hinterlegen; fehlt es, fällt der Lauf auf GITHUB_TOKEN zurück. Der
+# Commit bleibt von github-actions[bot], die Herkunft bleibt sichtbar.
+#
+# sync/korpus-live gehört diesem Workflow. Jeder Lauf setzt ihn neu aus
+# origin/main plus den Datenpfaden von origin/korpus-live zusammen und
+# schreibt ihn mit --force-with-lease. Reviews passieren am Pull Request,
+# nicht durch Commits auf diesen Branch.
+
+on:
+  schedule:
+    - cron: "0 4 * * *" # täglich 04:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-korpus-live
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DATA_BRANCH: korpus-live
+      SYNC_BRANCH: sync/korpus-live
+      GH_TOKEN: ${{ secrets.SYNC_PR_TOKEN || secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v5
+        with:
+          ref: main
+          fetch-depth: 1
+          token: ${{ secrets.SYNC_PR_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: Datenpfade übernehmen und Pull Request aktualisieren
+        run: |
+          set -euo pipefail
+          source .github/scripts/korpus-datenpfade.sh
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git fetch --no-tags origin main
+          if ! git fetch --no-tags origin "$DATA_BRANCH"; then
+            echo "::error::Branch ${DATA_BRANCH} existiert nicht oder ist nicht lesbar. Dieser Workflow legt ihn nicht an."
+            exit 1
+          fi
+
+          git checkout -B "$SYNC_BRANCH" origin/main
+
+          # Verzeichnisbäume: erst entfernen, dann die Fassung von
+          # korpus-live zurückholen. So erscheinen auch Löschungen im Diff.
+          for p in "${DATA_TREES[@]}"; do
+            if git cat-file -e "HEAD:$p" 2>/dev/null; then
+              git rm -rq --ignore-unmatch -- "$p"
+            fi
+            if git cat-file -e "origin/$DATA_BRANCH:$p" 2>/dev/null; then
+              git checkout "origin/$DATA_BRANCH" -- "$p"
+            fi
+          done
+
+          for p in "${DATA_FILES[@]}"; do
+            git rm -q --ignore-unmatch -- "$p" || true
+            if git cat-file -e "origin/$DATA_BRANCH:$p" 2>/dev/null; then
+              git checkout "origin/$DATA_BRANCH" -- "$p"
+            fi
+          done
+
+          # Der Glob aus der geteilten Liste: client/public/resonanzen-*
+          # und client/public/concept-* (nicht concepts-* — die stehen in
+          # DATA_FILES und sind oben schon übernommen).
+          while IFS= read -r f; do
+            if is_data_glob "$f"; then git rm -q --ignore-unmatch -- "$f"; fi
+          done < <(git ls-tree -r --name-only HEAD -- client/public)
+
+          while IFS= read -r f; do
+            if is_data_glob "$f"; then git checkout "origin/$DATA_BRANCH" -- "$f"; fi
+          done < <(git ls-tree -r --name-only "origin/$DATA_BRANCH" -- client/public)
+
+          LIVE_SHA=$(git rev-parse "origin/$DATA_BRANCH")
+          BASE_SHA=$(git rev-parse origin/main)
+          DATE=$(date -u +%Y-%m-%d)
+          RUN_URL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+
+          write_body() {
+            local head_sha="$1"
+            cat > /tmp/sync-pr-body.md <<EOF
+          ## Intent
+
+          Datenpfade von \`$DATA_BRANCH\` (\`${LIVE_SHA}\`) nach main übernehmen, damit der reviewte Stand dem Live-Korpus folgt. Auftraggeber/Kanal: Workflow sync-korpus-live, Lauf ${DATE}.
+
+          ## Akzeptanzkriterien
+
+          - [x] Der Branch \`$SYNC_BRANCH\` steht auf main (\`${BASE_SHA}\`) plus genau den festgelegten Datenpfaden aus \`$DATA_BRANCH\`.
+          - [x] Kein direkter Push auf main und kein Auto-Merge.
+          - [ ] Ein Mensch prüft den Diff und mergt.
+
+          ## Ziel
+
+          - [ ] nur PR
+          - [x] Merge in main
+          - [ ] lokal Coolify
+          - [ ] Render live
+
+          Der Workflow öffnet oder aktualisiert nur diesen Pull Request. Mergen bleibt menschlich. Render-Einstellungen ändert der Lauf nicht.
+
+          ## Risiken
+
+          Migration: nein · Mail: nein · Credentials: nein · externe Dienste: nein
+
+          Der Diff kann große generierte JSON-Dateien enthalten. \`sync/korpus-live\` wird bei jedem Lauf neu aufgesetzt (force-with-lease), main nie. Head dieses Laufs: \`${head_sha}\`.
+
+          ## Evidence
+
+          Head-SHA: \`${head_sha}\` · Quell-Branch: ${DATA_BRANCH} @ \`${LIVE_SHA}\` · Basis: main @ \`${BASE_SHA}\` · CI-Lauf: ${RUN_URL} · Checks: nach dem Öffnen dieses Pull Requests (vom Reviewer aus der Quelle)
+          EOF
+            # Heredoc oben ist mit der Einrückung des Run-Blocks geschrieben.
+            # Die Zeilen beginnen nach dem YAML-Strip an Spalte 0; führende
+            # Leerzeichen, die der Block stehen lässt, hier abschneiden,
+            # damit die Vorlage-Überschriften in Spalte 0 stehen.
+            sed -i 's/^[[:space:]]*//' /tmp/sync-pr-body.md
+          }
+
+          if git diff --cached --quiet; then
+            echo "Keine Unterschiede auf den Datenpfaden."
+            EXISTING=$(gh pr list --base main --head "$SYNC_BRANCH" --state open --json number --jq '.[0].number // ""')
+            if [ -n "$EXISTING" ]; then
+              gh pr close "$EXISTING" --comment "Keine Unterschiede mehr auf den Datenpfaden zwischen ${DATA_BRANCH} und main. Dieser Pull Request ist gegenstandslos."
+              echo "Pull Request #${EXISTING} geschlossen."
+            fi
+            exit 0
+          fi
+
+          git commit -m "sync: Datenpfade aus ${DATA_BRANCH} (${DATE})"
+          HEAD_SHA=$(git rev-parse HEAD)
+
+          git fetch --no-tags origin "$SYNC_BRANCH" || true
+          if git rev-parse --verify --quiet "origin/$SYNC_BRANCH" >/dev/null; then
+            git push --force-with-lease="refs/heads/${SYNC_BRANCH}" origin "HEAD:${SYNC_BRANCH}"
+          else
+            git push -u origin "HEAD:${SYNC_BRANCH}"
+          fi
+
+          write_body "$HEAD_SHA"
+          TITLE="sync: Korpus-Daten aus ${DATA_BRANCH} (${DATE})"
+          EXISTING=$(gh pr list --base main --head "$SYNC_BRANCH" --state open --json number --jq '.[0].number // ""')
+          if [ -n "$EXISTING" ]; then
+            gh pr edit "$EXISTING" --title "$TITLE" --body-file /tmp/sync-pr-body.md
+            echo "Pull Request #${EXISTING} aktualisiert."
+          else
+            gh pr create --base main --head "$SYNC_BRANCH" --title "$TITLE" --body-file /tmp/sync-pr-body.md
+            echo "Pull Request gegen main geöffnet."
+          fi

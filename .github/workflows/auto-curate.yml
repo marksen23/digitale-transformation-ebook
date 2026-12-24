@@ -74,14 +74,15 @@ jobs:
       # tee lieferte 0 und hat den Exit 1 von auto-curate.ts verschluckt —
       # die Läufe vom 17. und 18.12.2026 waren grün, obwohl der Server 503
       # antwortete. pipefail macht den Step rot; die Zusammenfassung wird
-      # trotzdem geschrieben.
+      # trotzdem geschrieben. 2>&1, weil das Skript Abbrüche auf stderr
+      # meldet — sonst fehlt genau diese Zeile in der Zusammenfassung.
       - name: Run auto-curate --apply
         env:
           ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
         run: |
           set +e
           set -o pipefail
-          pnpm tsx scripts/auto-curate.ts --apply --limit 200 | tee auto-curate-output.txt
+          pnpm tsx scripts/auto-curate.ts --apply --limit 200 2>&1 | tee auto-curate-output.txt
           code=$?
           set -e
           {

@@ -150,4 +150,29 @@ Resonanzvernunft beschreibt eine philosophische Haltung...
     expect(response).toContain("Erster Absatz der Synthese.");
     expect(response.endsWith("Was bleibt offen?")).toBe(true);
   });
+
+  it("liest mehrzeilige Fragen inklusive [Leser-Antwort] bis zum Antwort-Abschnitt", () => {
+    const body = [
+      "## Frage",
+      "",
+      "Wie hängt Schweigen mit Scheitern zusammen?",
+      "",
+      "[Leser-Antwort] Stille lässt ein Gegenüber sein, was es ist.",
+      "",
+      "## Antwort",
+      "",
+      "Die Stille ist ein Grundakkord.",
+    ].join("\n");
+    const { prompt, response } = extractFrageAntwort(body);
+    expect(prompt).toBe(
+      "Wie hängt Schweigen mit Scheitern zusammen?\n\n[Leser-Antwort] Stille lässt ein Gegenüber sein, was es ist.",
+    );
+    expect(response).toBe("Die Stille ist ein Grundakkord.");
+  });
+
+  it("liest eine Frage ohne Antwort-Abschnitt bis zum Textende, nicht nur bis zur ersten Zeile", () => {
+    const { prompt, response } = extractFrageAntwort("## Frage\nErste Zeile\nZweite Zeile\n");
+    expect(prompt).toBe("Erste Zeile\nZweite Zeile");
+    expect(response).toBe("");
+  });
 });

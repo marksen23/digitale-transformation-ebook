@@ -175,6 +175,11 @@ const ROUTE_META: Record<string, Meta> = {
     title: `Herkunft — ${WORK_TITLE}`,
     description: "Was an den Texten von einem Modell stammt, was ein Mensch freigegeben hat, und dass die täglichen Leser synthetisch sind.",
   },
+  "/begruendungsgang": {
+    title: `Begründungsgang — ${WORK_TITLE}`,
+    description:
+      "Die öffentliche Spalte neben der Prosa: aufgenommene Argumente, Prämissen, Schlussform und Folgerung. Eine formale Prüfung ist gültig relativ zu Prämissen.",
+  },
   "/suche": {
     title: `Suche im Werk — ${WORK_TITLE}`,
     description: "Stellen im Werk, semantisch gesucht. Jeder Treffer springt zum Absatz.",
@@ -360,6 +365,7 @@ const NAV_LINKS: { href: string; label: string }[] = [
   { href: "/erkenntnisse", label: "Erkenntnisse" },
   { href: "/hoeren", label: "Hörfassung" },
   { href: "/landkarte", label: "Wissens-Landkarte" },
+  { href: "/begruendungsgang", label: "Begründungsgang" },
 ];
 function navSnapshot(): string {
   const items = NAV_LINKS.map(

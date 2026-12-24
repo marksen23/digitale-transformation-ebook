@@ -110,18 +110,20 @@ describe("Slug-Zuordnung (Resonanzvernunft PR #1)", () => {
 });
 
 describe("Deploy-Workflow", () => {
-  it("postet den Hook nur auf main und überspringt ein fehlendes Secret still", () => {
+  it("postet den Hook nur auf main und hält die Secret-URL aus dem Log", () => {
     expect(workflow).toContain("branches: [main]");
     expect(workflow).not.toContain("pull_request");
     expect(workflow).toContain("content/metawerk/**");
     expect(workflow).toContain("prompts/metawerk/spannungen.json");
     expect(workflow).toContain("client/src/data/conceptGraph.ts");
-    const paths = workflow.slice(workflow.indexOf("paths:"), workflow.indexOf("permissions:"));
+    const paths = workflow.slice(workflow.indexOf("paths:"), workflow.indexOf("workflow_dispatch:"));
     expect(paths).not.toContain("werk-chunks");
     expect(workflow).toContain("secrets.RENDER_DEPLOY_HOOK_RESONANZVERNUNFT");
     expect(workflow).toContain('if [ -z "${RENDER_DEPLOY_HOOK_RESONANZVERNUNFT}" ]; then');
     expect(workflow).toContain("exit 0");
-    expect(workflow).toContain("curl -fsS --max-time 30 -X POST -o /dev/null");
-    expect(workflow).not.toMatch(/echo\s+.*RENDER_DEPLOY_HOOK/);
+    expect(workflow).toContain("curl --silent --show-error --max-time 30 --retry 2 --retry-delay 3 -X POST");
+    expect(workflow).toContain('-o /dev/null -w "%{http_code}"');
+    expect(workflow).not.toMatch(/echo\s+.*\$\{?RENDER_DEPLOY_HOOK_RESONANZVERNUNFT/);
+    expect(workflow).not.toMatch(/set\s+-x/);
   });
 });

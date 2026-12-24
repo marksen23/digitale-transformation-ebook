@@ -75,6 +75,19 @@ jobs:
       # (Selbsttest Modus Ponens) und schreibt nichts.
       - name: Apparat Z3 (Gültigkeit und Konsistenz, dry-run)
         run: pnpm metawerk apparat pruefen --dry-run
+      # Veröffentlichung: nur `aufgenommen` darf in client/public stehen.
+      # --dry-run schreibt nicht. Weicht die Datei ab oder enthält sie raw,
+      # geprueft oder ein Extraktionsprotokoll, endet der Schritt mit Exit 1.
+      # `apparat validate` prüft dasselbe am committeten Artefakt.
+      - name: Apparat Veröffentlichung (Leak-Prüfung, dry-run)
+        run: pnpm metawerk apparat export --dry-run
+      # M6: Abdeckung aller fünf Spannungen, Kohärenz-Heuristik und
+      # Literatur-Startliste. Ohne Schlüssel, ohne Schreiben, ohne Modell.
+      - name: Apparat Kohärenz und Abdeckung (M6, dry-run)
+        run: |
+          pnpm metawerk apparat abdeckung
+          pnpm metawerk apparat kohaerenz --dry-run
+          pnpm metawerk apparat literatur-startliste
       - name: Playwright (Smoke, axe, offline)
         run: |
           pnpm exec playwright install --with-deps chromium
