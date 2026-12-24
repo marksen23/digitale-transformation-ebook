@@ -159,3 +159,28 @@ Und eine Methodennotiz: vor dem Schreiben des Workflows habe ich gemessen,
 was die vier `korpus-live`-Workflows committen. Das war kein Umweg, das war
 der Fund. Hätte ich die Liste aus der bestehenden übernommen, wäre der
 Spiegel-Sync mit eingebautem Datenverlust in Betrieb gegangen.
+
+## 2026-12-24 — Eine Probe, die den geprüften Teil auslässt, ist keine
+
+Der Spiegel-Sync hat zwei Sicherungen: er stagt nur das Komplement der
+Datenpfade, und er bricht ab, falls doch ein Datenpfad im Commit steht. Der
+`dry_run`-Modus sollte beides vorführen, bevor zum ersten Mal auf
+`korpus-live` geschrieben wird.
+
+Tat er nicht. Der Ausstieg stand **vor** der Abbruch-Prüfung, der
+Trockenlauf bewies also nur die Zusammensetzung (71 Pfade) und ließ genau
+den Schutzwall aus, dessentwegen man einen Trockenlauf macht. Aufgefallen
+ist es mir beim Lesen des Laufprotokolls, nicht beim Schreiben des
+Workflows — und auch nicht meinem eigenen Test, der nur verlangte, dass die
+Prüfung vor dem *Push* steht. Vor dem Push stand sie. Nur war sie im
+Trockenlauf nie erreicht.
+
+Die Lehre ist nicht „Reihenfolge beachten". Sie ist: **wer einen
+Probemodus baut, muss sagen, was er beweisen soll, und das dann prüfen.**
+Ich hatte für den Schutzwall einen Test und für den Trockenlauf einen Modus,
+aber keine Zusage, dass der Modus den Wall durchläuft. Der Test prüft das
+jetzt — dass die Prüfung vor dem Ausstieg steht, nicht nur vor dem Push.
+
+Dasselbe Muster wie die Fallstricke #14/#16/#18/#19/#20: eine Regel
+existiert, wird geprüft, aber die Stelle, die sie erfüllen soll, erfährt es
+nicht. Hier war die Stelle der eigene Probemodus.
