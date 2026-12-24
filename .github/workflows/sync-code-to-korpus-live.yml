@@ -133,20 +133,25 @@ jobs:
           echo "[code-sync] ${CHANGED} Code-Pfade weichen ab."
           summarize
 
-          if [ "$DRY_RUN" = "1" ]; then
-            echo "::notice::dry_run: ${CHANGED} Code-Pfade würden nach ${DATA_BRANCH} getragen. Nichts gepusht."
-            exit 0
-          fi
-
           # Datenpfade dürfen in diesem Commit nicht vorkommen. Der Baum ist
           # so gebaut, dass das nicht passieren kann — geprüft wird es
           # trotzdem, weil ein Fehler hier stillen Datenverlust bedeutete.
+          #
+          # Diese Prüfung steht VOR dem dry_run-Ausstieg, damit ein
+          # Trockenlauf den Schutzwall wirklich durchläuft. Stand sie
+          # dahinter, bewies er nur die Zusammensetzung — die Probe wäre
+          # unvollständig gewesen, und genau dafür ist sie da.
           while IFS= read -r f; do
             if is_data_path "$f"; then
               echo "::error::Datenpfad im Code-Sync-Commit: ${f}. Abbruch, nichts gepusht."
               exit 1
             fi
           done < <(git diff --cached --name-only)
+
+          if [ "$DRY_RUN" = "1" ]; then
+            echo "::notice::dry_run: ${CHANGED} Code-Pfade würden nach ${DATA_BRANCH} getragen, kein Datenpfad darunter. Nichts gepusht."
+            exit 0
+          fi
 
           for attempt in 1 2 3; do
             git commit -q -m "sync: Code-Stand von main ($(git rev-parse --short origin/main))"
