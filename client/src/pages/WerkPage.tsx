@@ -36,7 +36,7 @@ import {
 } from "@/lib/readingSettings";
 import {
   type EbookFile, type WerkChunk,
-  deoverlapTexts, paragraphsForChapter, loadWerkChapterChunks,
+  chapterBlocks, loadWerkChapterChunks,
 } from "@/lib/werkChunks";
 import MobileIndexOverlay from "@/pages/mobile/MobileIndexOverlay";
 import MobileSearchOverlay from "@/pages/mobile/MobileSearchOverlay";
@@ -168,15 +168,18 @@ export default function WerkPage() {
     return [...chunkState.chunks].sort((a, b) => a.position - b.position);
   }, [currentChapter, chunkState]);
 
-  // BUGFIX (Lesequalität): werk-chunks.json nutzt ein Sliding-Window mit
-  // 1-Satz-Overlap (gut für RAG-Recall). Beim VERBATIM-Rendern als Lese-Absätze
-  // erschien dadurch der letzte Satz jedes Chunks am Anfang des nächsten doppelt
-  // („Seiten brechen ab"). Hier ent-überlappen wir die ANZEIGE auf Satz-Ebene;
-  // die chunkId pro Absatz (für den Passage-Resonanz-Hook) bleibt unverändert.
-  const chapterDisplay = useMemo(
-    () => deoverlapTexts(chapterChunks.map(c => c.text)),
-    [chapterChunks],
-  );
+  // Anzeige kommt aus dem Buchtext, die Chunks liefern nur die Anker. Blöcke
+  // ohne Chunk (Überschriften, kurze Einträge) bekommen eine Id am Wortlaut.
+  const blocks = useMemo(() => {
+    if (!currentChapter) return [];
+    const seen = new Map<string, number>();
+    return chapterBlocks(currentChapter.content, chapterChunks).map(block => {
+      const base = block.chunkId ?? fallbackParagraphId(currentChapter.id, block.text);
+      const n = seen.get(base) ?? 0;
+      seen.set(base, n + 1);
+      return { ...block, id: n === 0 ? base : `${base}-${n + 1}` };
+    });
+  }, [currentChapter, chapterChunks]);
 
   // ?chunk= aus älteren Links wird zum Absatz-Permalink. Der Hash bleibt.
   useEffect(() => {
@@ -251,18 +254,9 @@ export default function WerkPage() {
     return () => el.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Fallback: rekonstruiere paragraphs lokal falls werk-chunks.json fehlt
-  const fallbackParagraphs = useMemo(() => {
-    if (chapterChunks.length > 0 || !currentChapter) return [];
-    return paragraphsForChapter(currentChapter.content);
-  }, [chapterChunks, currentChapter]);
-
   const marginRows = useMemo((): MarginRow[] => {
     if (!currentChapter) return [];
-    const paras = chapterChunks.length > 0
-      ? chapterChunks.map((chunk, index) => ({ id: chunk.id, text: chapterDisplay[index] ?? chunk.text }))
-      : fallbackParagraphs.map(text => ({ id: fallbackParagraphId(currentChapter.id, text), text }));
-    return paras.filter(para => para.text.trim()).map(para => ({
+    return blocks.filter(block => block.kind === "paragraph").map(para => ({
       anchor: paragraphAnchor(para.id),
       text: para.text,
       cite: citeStelle({
@@ -274,7 +268,7 @@ export default function WerkPage() {
       erkenntnisse: marginErkenntnisse.get(para.id) ?? [],
       threads: marginThreads.get(para.id) ?? [],
     }));
-  }, [currentChapter, chapterChunks, chapterDisplay, fallbackParagraphs, resonanzenByChunk, marginErkenntnisse, marginThreads]);
+  }, [currentChapter, blocks, resonanzenByChunk, marginErkenntnisse, marginThreads]);
 
   // Selection-Handler: nach mouseup im Lesebereich prüfen
   useEffect(() => {
@@ -455,53 +449,47 @@ export default function WerkPage() {
 
           {/* Lesebereich */}
           <div style={{ position: "relative" }}>
-            {chapterChunks.length > 0 ? (
-              chapterChunks.map((chunk, ci) => {
-                const reso = resonanzenByChunk.get(chunk.id);
-                const isExpanded = expandedChunk === chunk.id;
-                const displayText = chapterDisplay[ci] ?? chunk.text;
-                if (!displayText.trim()) return null;  // vollständig vom Vorgänger überlappt
+            {blocks.map(block => {
+              if (block.kind === "heading") {
+                const Tag = block.level === 4 ? "h3" : "h2";
                 return (
-                  <ParagraphBlock
-                    key={chunk.id}
-                    C={C}
-                    chunkId={chunk.id}
-                    text={displayText}
-                    resonanzen={reso}
-                    erkenntnisse={marginErkenntnisse.get(chunk.id)}
-                    threads={marginThreads.get(chunk.id)}
-                    chapterId={currentChapter?.id ?? ""}
-                    chapterTitle={currentChapter?.title ?? ""}
-                    showMarks={!isMobile}
-                    isExpanded={isExpanded}
-                    onToggle={() => setExpandedChunk(isExpanded ? null : chunk.id)}
-                    fontScale={reading.fontScale}
-                    bodyFont={readBodyFont}
-                  />
+                  <Tag
+                    key={block.id}
+                    id={paragraphAnchor(block.id)}
+                    style={{
+                      margin: block.level === 4 ? "1.6rem 0 0.7rem" : "2.4rem 0 0.9rem",
+                      fontFamily: DISPLAY, fontWeight: 600, lineHeight: 1.3, color: C.textBright,
+                      fontSize: `${(block.level === 4 ? 1.12 : 1.35) * reading.fontScale}rem`,
+                      scrollMarginTop: 60,
+                    }}
+                  >
+                    {block.text}
+                  </Tag>
                 );
-              })
-            ) : (
-              fallbackParagraphs.map(para => {
-                const id = fallbackParagraphId(currentChapter?.id ?? "werk", para);
-                return (
-                  <ParagraphBlock
-                    key={id}
-                    C={C}
-                    chunkId={id}
-                    text={para}
-                    chapterId={currentChapter?.id ?? ""}
-                    chapterTitle={currentChapter?.title ?? ""}
-                    showMarks={!isMobile}
-                    isExpanded={expandedChunk === id}
-                    onToggle={() => setExpandedChunk(expandedChunk === id ? null : id)}
-                    fontScale={reading.fontScale}
-                    bodyFont={readBodyFont}
-                  />
-                );
-              })
-            )}
+              }
+              const isExpanded = expandedChunk === block.id;
+              return (
+                <ParagraphBlock
+                  key={block.id}
+                  C={C}
+                  chunkId={block.id}
+                  selectable={!!block.chunkId}
+                  text={block.text}
+                  resonanzen={resonanzenByChunk.get(block.id)}
+                  erkenntnisse={marginErkenntnisse.get(block.id)}
+                  threads={marginThreads.get(block.id)}
+                  chapterId={currentChapter?.id ?? ""}
+                  chapterTitle={currentChapter?.title ?? ""}
+                  showMarks={!isMobile}
+                  isExpanded={isExpanded}
+                  onToggle={() => setExpandedChunk(isExpanded ? null : block.id)}
+                  fontScale={reading.fontScale}
+                  bodyFont={readBodyFont}
+                />
+              );
+            })}
 
-            {chapterChunks.length === 0 && fallbackParagraphs.length === 0 && (
+            {blocks.length === 0 && (
               <p style={{ fontStyle: "italic", color: C.muted }}>Kein Inhalt für dieses Kapitel verfügbar.</p>
             )}
           </div>
@@ -628,7 +616,7 @@ function chapterNavBtn(C: Palette, dir: "prev" | "next"): React.CSSProperties {
 
 export function ParagraphBlock({
   C, chunkId, text, resonanzen, erkenntnisse = [], threads = [], chapterId = "", chapterTitle = "",
-  showMarks = true, isExpanded, onToggle, fontScale = 1, bodyFont = SERIF_BODY, isActive = false,
+  showMarks = true, selectable = true, isExpanded, onToggle, fontScale = 1, bodyFont = SERIF_BODY, isActive = false,
 }: {
   C: Palette; chunkId: string; text: string;
   resonanzen?: ResonanzEntry[];
@@ -637,6 +625,8 @@ export function ParagraphBlock({
   chapterId?: string;
   chapterTitle?: string;
   showMarks?: boolean;
+  /** Nur echte Werk-Chunks: der Server kennt keine anderen Stellen. */
+  selectable?: boolean;
   isExpanded: boolean; onToggle: () => void;
   fontScale?: number; bodyFont?: string;
   /** Aktuell vorgelesener Absatz (Hörfassung) — dezente Mitlese-Markierung. */
@@ -692,7 +682,7 @@ export function ParagraphBlock({
       }}
     >
       <p
-        data-chunk-id={chunkId}
+        data-chunk-id={selectable ? chunkId : undefined}
         style={{
           fontFamily: bodyFont, fontSize: `${1.05 * fontScale}rem`, lineHeight: 1.65,
           color: isActive ? C.textBright : C.text, margin: 0,
