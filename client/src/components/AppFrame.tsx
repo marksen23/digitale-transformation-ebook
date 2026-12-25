@@ -27,6 +27,7 @@ import { useT, useLocale, switchLocaleHref } from "@/i18n";
 import { GlobalSearch } from "@/components/search/GlobalSearch";
 import { useIsMobile } from "@/hooks/useMobile";
 import { navClustersFor } from "@/lib/siteNav";
+import { localizeHref, stripLocale } from "@/lib/localePath";
 
 const FRAME_HEIGHT_TOOL = 48;
 const FRAME_HEIGHT_READING = 40;
@@ -36,8 +37,7 @@ const FRAME_HEIGHT_READING = 40;
  *  AppFrames Header/Drawer auf dem Telefon nicht. Wächst mit jedem
  *  Mobile-Screen, der dazukommt. */
 const MOBILE_FULLSCREEN_PREFIXES = [
-  "/philosophie", "/en/philosophie",
-  "/landkarte", "/en/landkarte",
+  "/philosophie", "/landkarte",
   "/fragen", "/erkenntnisse", "/mein-werk", "/projekt",
   "/admin", "/status",
 ];
@@ -46,14 +46,13 @@ const MOBILE_FULLSCREEN_PREFIXES = [
  *  bekommt sein eigenes schlankes Chrome (❦-Home-Link + ≡-Menü) auf JEDER
  *  Bildschirmgröße, nicht nur mobil — AppFrames Werkzeugleiste passt nicht
  *  zum ruhigen Lesemodus, den das Redesign für die ganze Plattform will. */
-const ALL_VIEWPORTS_FULLSCREEN_PREFIXES = ["/werk", "/en/werk"];
+const ALL_VIEWPORTS_FULLSCREEN_PREFIXES = ["/werk"];
 
 /** Erkennt Lesemodi anhand der URL (D2). Reading-Modi haben kompakteren
  *  Frame + geringeren Opacity-Konflikt mit dem Buchtext. */
 function isReadingPath(path: string): boolean {
-  if (path === "/" || path === "/en") return true;
+  if (path === "/") return true;
   if (path.startsWith("/werk")) return true;
-  if (path.startsWith("/en/werk")) return true;
   if (path.startsWith("/resonanz/")) return true;
   return false;
 }
@@ -63,7 +62,9 @@ const CLUSTERS = navClustersFor("appFrame");
 export default function AppFrame({ children }: { children: React.ReactNode }) {
   const isDark = useEbookTheme();
   const C = isDark ? C_DARK : C_LIGHT;
-  const [location] = useLocation();
+  const [rawLocation] = useLocation();
+  // Ohne /en: Aktiv-Markierung und Vollbild-Regeln gelten in beiden Sprachen.
+  const location = stripLocale(rawLocation);
   const [drawerOpen, setDrawerOpen] = useState(false);
   // Welches der vier Desktop-Nav-Cluster gerade sein Dropdown zeigt (null = keins).
   const [openCluster, setOpenCluster] = useState<string | null>(null);
@@ -88,7 +89,7 @@ export default function AppFrame({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     setDrawerOpen(false);
     setOpenCluster(null);
-  }, [location]);
+  }, [rawLocation]);
 
   // Cluster-Dropdown schließt bei Klick außerhalb der Nav
   useEffect(() => {
@@ -218,7 +219,7 @@ export default function AppFrame({ children }: { children: React.ReactNode }) {
                   >
                     {cluster.items.map(item => {
                       const active = item.match.test(location);
-                      const href = locale === "en" ? (item.href === "/" ? "/en" : `/en${item.href}`) : item.href;
+                      const href = localizeHref(item.href, locale);
                       return (
                         <Link
                           key={item.href}
@@ -361,7 +362,7 @@ export default function AppFrame({ children }: { children: React.ReactNode }) {
             </div>
             {cluster.items.map(item => {
               const active = item.match.test(location);
-              const href = locale === "en" ? (item.href === "/" ? "/en" : `/en${item.href}`) : item.href;
+              const href = localizeHref(item.href, locale);
               return (
                 <Link
                   key={item.href}

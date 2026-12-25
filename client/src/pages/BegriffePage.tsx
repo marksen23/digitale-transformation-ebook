@@ -2,7 +2,8 @@
  * /begriffe und /begriff/:id — eine Seite je Begriff, mit den Verbindungen
  * aus dem kanonischen Netz.
  */
-import { Link, useRoute } from "wouter";
+import { Link } from "wouter";
+import { useLocaleRouteParams } from "@/lib/localePath";
 import { useTheme } from "@/contexts/ThemeContext";
 import { EDGES, NODES } from "@/data/conceptGraph";
 import { C_DARK, C_LIGHT, DISPLAY, MONO, SERIF, type Palette } from "@/lib/theme";
@@ -24,7 +25,7 @@ function relatedOf(id: string): Array<{ id: string; fullLabel: string }> {
 export default function BegriffePage() {
   const { theme } = useTheme();
   const C: Palette = theme === "dark" ? C_DARK : C_LIGHT;
-  const [, params] = useRoute<{ id: string }>("/begriff/:id");
+  const params = useLocaleRouteParams("/begriff/:id");
   const id = params?.id ? decodeURIComponent(params.id) : "";
   const node = id ? NODES.find(item => item.id === id) : undefined;
 

@@ -3,7 +3,8 @@
  * Nur Lesen, nur aus dem öffentlichen Korpus.
  */
 import { useEffect, useState } from "react";
-import { Link, useRoute } from "wouter";
+import { Link } from "wouter";
+import { useLocaleRouteParams } from "@/lib/localePath";
 import { useTheme } from "@/contexts/ThemeContext";
 import { C_DARK, C_LIGHT, DISPLAY, MONO, SERIF, type Palette } from "@/lib/theme";
 import { NODES } from "@/data/conceptGraph";
@@ -52,7 +53,7 @@ function ThreadView({ C, thread }: { C: Palette; thread: DialogThread }) {
 export default function DialogePage() {
   const { theme } = useTheme();
   const C: Palette = theme === "dark" ? C_DARK : C_LIGHT;
-  const [, params] = useRoute("/dialoge/:conceptId");
+  const params = useLocaleRouteParams("/dialoge/:conceptId");
   const [entries, setEntries] = useState<PublicDialogEntry[] | null>(null);
 
   useEffect(() => {

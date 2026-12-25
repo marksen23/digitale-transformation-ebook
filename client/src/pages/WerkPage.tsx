@@ -14,7 +14,8 @@
  * der zugehörigen Resonanzen unter dem Absatz aus.
  */
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useLocation, useRoute, Link } from "wouter";
+import { useLocation, Link } from "wouter";
+import { useLocaleRouteParams } from "@/lib/localePath";
 import { SERIF, SERIF_BODY, MONO, DISPLAY, C_DARK, C_LIGHT, PAPER, TRACKED, ORNAMENT, MAX_WIDTH, RADIUS, TRANSITION, type Palette } from "@/lib/theme";
 import { useTheme } from "@/contexts/ThemeContext";
 import SectionLabel from "@/components/SectionLabel";
@@ -65,7 +66,7 @@ export default function WerkPage() {
     document.body.style.background = isDark ? PAPER.warmDark : PAPER.warmLight;
     return () => { document.body.style.background = prev; };
   }, [isDark]);
-  const [, params] = useRoute<{ chapter?: string }>("/werk/:chapter?");
+  const params = useLocaleRouteParams("/werk/:chapter?");
   const [, navigate] = useLocation();
   // Desktop-Pendant zu MobileReaders eigenem Chrome (Redesign Phase 2):
   // AppFrame ist auf /werk jetzt auf jeder Bildschirmgröße unterdrückt, das
@@ -886,7 +887,7 @@ export function PassageResonanzModal({
             background: `${C.accent}14`, borderLeft: `3px solid ${C.accent}`,
             fontFamily: SERIF, fontStyle: "italic", fontSize: "0.8rem", color: C.textDim, lineHeight: 1.5,
           }}>
-            Deine Auswahl geht an eine KI, die daraus eine philosophische Antwort verfasst — sie landet danach öffentlich im wachsenden Korpus des Werks.
+            Deine Auswahl geht an eine KI, die daraus eine philosophische Antwort verfasst — sie landet öffentlich im Korpus, wird geprüft und kann, wenn sie trägt, Teil des Werks werden.
           </div>
         )}
 

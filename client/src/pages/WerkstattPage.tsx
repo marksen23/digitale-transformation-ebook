@@ -3,7 +3,8 @@
  * Teilbarer Code, Beiträge, Abschluss als herunterladbare Sammlung.
  */
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
-import { Link, useRoute } from "wouter";
+import { Link } from "wouter";
+import { useLocaleRouteParams } from "@/lib/localePath";
 import { useTheme } from "@/contexts/ThemeContext";
 import { C_DARK, C_LIGHT, DISPLAY, MONO, SERIF, type Palette } from "@/lib/theme";
 import { NODES } from "@/data/conceptGraph";
@@ -40,7 +41,7 @@ const field = (C: Palette): CSSProperties => ({
 export default function WerkstattPage() {
   const { theme } = useTheme();
   const C: Palette = theme === "dark" ? C_DARK : C_LIGHT;
-  const [, params] = useRoute("/werkstatt/:code");
+  const params = useLocaleRouteParams("/werkstatt/:code");
   const code = params?.code?.toLowerCase() ?? "";
   const preset = useMemo(() => {
     if (typeof window === "undefined") return "";

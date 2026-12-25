@@ -49,3 +49,10 @@ test("Begründungsgang", async ({ page }) => {
   await expect(page.getByRole("status")).toContainText("kein Satz aufgenommen");
   await expect(page.getByText(/Fehler|Rosa versteht|vierfache-abgrenzung/)).toHaveCount(0);
 });
+
+test("Englisches Menü führt nicht ins Leere", async ({ page }) => {
+  for (const path of ["/en/erkunden", "/en/fragen", "/en/blog"]) {
+    await page.goto(path);
+    await expect(page.getByRole("heading", { level: 1 })).not.toContainText("404");
+  }
+});
