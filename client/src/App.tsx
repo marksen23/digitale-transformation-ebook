@@ -41,6 +41,7 @@ const StatusPage = lazy(() => import("./pages/StatusPage"));
 const StatistikPage = lazy(() => import("./pages/StatistikPage"));
 const ProjektPage = lazy(() => import("./pages/ProjektPage"));
 const InfoPage = lazy(() => import("./pages/InfoPage"));
+const WachstumPage = lazy(() => import("./pages/WachstumPage"));
 const ErkundenPage = lazy(() => import("./pages/ErkundenPage"));
 const LesepfadePage = lazy(() => import("./pages/LesepfadePage"));
 const ZeitrafferPage = lazy(() => import("./pages/ZeitrafferPage"));
@@ -193,6 +194,9 @@ function Router() {
       </Route>
       <Route path={"/datenschutz"}>
         <Framed><Suspense fallback={fallback}><InfoPage kind="datenschutz" /></Suspense></Framed>
+      </Route>
+      <Route path={"/wachstum"}>
+        <Framed><Suspense fallback={fallback}><WachstumPage /></Suspense></Framed>
       </Route>
       <Route path={"/statistik"}>
         <Framed><Suspense fallback={fallback}><StatistikPage /></Suspense></Framed>

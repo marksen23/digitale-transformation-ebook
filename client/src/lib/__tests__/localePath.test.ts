@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { localizeHref, stripLocale } from "@/lib/localePath";
-import { navItemsFor } from "@/lib/siteNav";
+import { SITE_NAV_CLUSTERS } from "@/lib/siteNav";
 
 const app = readFileSync(path.resolve(__dirname, "../../App.tsx"), "utf8");
 const routes = [...app.matchAll(/<Route path=\{"([^"]+)"\}/g)].map(m => m[1]);
@@ -27,8 +27,8 @@ describe("localePath", () => {
     expect(app).toContain("<Switch location={stripLocale(location)}>");
   });
 
-  it("resolves every menu entry in both languages (404 guard)", () => {
-    const dead = navItemsFor("mobileIndex").flatMap(i =>
+  it("resolves every area in both languages (404 guard)", () => {
+    const dead = SITE_NAV_CLUSTERS.flatMap(c => c.items).flatMap(i =>
       (["de", "en"] as const).map(l => localizeHref(i.href, l)).filter(p => !resolves(p)));
     expect(dead).toEqual([]);
   });

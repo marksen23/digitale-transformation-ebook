@@ -407,6 +407,11 @@ mobile Inhalt (plus die globale Bereichssuche) lesen dieselbe Quelle, Status
 bleibt nur im Mobile-Index. Wächter: `client/src/lib/__tests__/siteNav.test.ts`
 (AppFrame-Einträge dürfen im Mobile-Index nicht fehlen).
 
+**Höchstens fünf Einträge pro Cluster** (`MAX_CLUSTER_ITEMS`, vom selben Test
+geprüft). Weitere Bereiche bekommen `under: "/erkunden"` oder
+`under: "/wachstum"`: sie stehen dann auf der Sammelseite statt im Menü,
+bleiben aber in der Bereichssuche. Im Mobile-Index kommt Status dazu.
+
 ### 14. „Auto-Curate-Workflow ist grün, der raw-Pool wächst aber weiter"
 
 Der tägliche Workflow `.github/workflows/auto-curate.yml` ruft die
