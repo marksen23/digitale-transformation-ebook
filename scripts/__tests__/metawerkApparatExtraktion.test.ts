@@ -132,6 +132,20 @@ function regeln(dir: string): string[] {
   );
 }
 
+/**
+ * Zustand von content/metawerk im Arbeitsbaum. Der Dry-Run darf ihn nicht
+ * ändern — gemessen wird die Wirkung des Laufs, nicht die Sauberkeit des
+ * Baums. Vorher stand hier ein Vergleich gegen "": wer ein Metawerk-Objekt
+ * anlegte und vor dem Commit testete, sah zwei rote Tests mit einer Meldung,
+ * die auf die falsche Ursache zeigte (am 25.12.2026 an A1 passiert).
+ */
+function metawerkStatus(): string {
+  return execFileSync("git", ["status", "--porcelain", "--", "content/metawerk"], {
+    cwd: ROOT,
+    encoding: "utf8",
+  });
+}
+
 describe("Filter", () => {
   const ctx = {
     chunks: new Map([[CHUNK, TEXT]]),
@@ -482,6 +496,7 @@ describe("Abschnitt und Budget", () => {
 
 describe("CLI dry-run ohne Schlüssel", () => {
   it("läuft für thesen und begriffe und lässt den Apparat unberührt", () => {
+    const vorher = metawerkStatus();
     const env = {
       ...process.env,
       GEMINI_API_KEY: "",
@@ -500,10 +515,6 @@ describe("CLI dry-run ohne Schlüssel", () => {
       expect(r).toMatch(/kein Modell-Aufruf/);
       expect(r).not.toMatch(/über dem Token-Deckel/);
     }
-    const status = execFileSync("git", ["status", "--porcelain", "--", "content/metawerk"], {
-      cwd: ROOT,
-      encoding: "utf8",
-    });
-    expect(status).toBe("");
+    expect(metawerkStatus()).toBe(vorher);
   }, 180000);
 });
