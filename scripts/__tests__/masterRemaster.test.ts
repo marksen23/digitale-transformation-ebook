@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { parseFrontmatter } from "../lib/frontmatter.js";
+import { parseFrontmatter } from "../../shared/frontmatter.js";
 import {
   autoPublishedFromFrontmatter,
   buildAdminMasterMarkdown,
   parsePreviousMaster,
   shouldCarryAutoPublished,
-} from "../lib/masterRemaster.js";
+} from "../../shared/masterRemaster.js";
 
 const NOW = "2026-12-16T21:40:11.343Z";
 const SYNTHESIS = "## Synthese\n\nEin geschlossener Gedanke.\n\n## Offene Frage\n\nWas folgt daraus?";

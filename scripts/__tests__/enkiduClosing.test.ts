@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { hasEnkiduClosing, stripEnkiduClosing } from "../lib/enkiduClosing.js";
 import { appendAuditEvent } from "../strip-enkidu-closing.js";
-import { parseFrontmatter, extractFrageAntwort } from "../lib/frontmatter.js";
+import { parseFrontmatter, extractFrageAntwort } from "../../shared/frontmatter.js";
 import { contentHashFor } from "../lib/resonanzen-utils.js";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");

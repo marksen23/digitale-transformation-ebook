@@ -756,6 +756,47 @@ Die waren echter Schaden, sind nachgerechnet und seit `c5f1ec8` auf
 `korpus-live` repariert — parser-unabhängig, beide Parser liefern denselben
 Wert.
 
+### 23. „Der Image-Build nach GHCR scheitert an `Could not resolve`"
+
+Vom **20. bis 25.12.2026 fiel jeder Lauf von `image.yml`** — 15 in Folge,
+davor seit Monaten grün. Niemandem fiel es auf, weil `pnpm check` und
+`pnpm test` grün blieben: beide sehen das ganze Repo, der Docker-Build-Kontext
+nicht.
+
+**Die Ursache.** `.dockerignore` schließt `scripts` aus, mit dem Kommentar
+„Nicht Teil von build:frontend / build:server (kein Korpus-Rebuild)". Der Satz
+war wahr, als er geschrieben wurde. Am 19.12. (`9ec6a41`) begann
+`server/routes/admin/synthesis.ts`, aus `scripts/lib/masterRemaster.js` zu
+importieren — und die Zeile erfuhr es nicht. Im Image fehlt die Datei also,
+esbuild bricht ab, die Kette `pnpm build:frontend && pnpm build:server && …`
+endet mit Exit 1.
+
+**Der Fix ist der Ort, nicht die Ausnahme.** `masterRemaster.ts` und der
+`frontmatter.ts`, den es seinerseits zieht, liegen jetzt in **`shared/`** —
+dort, wo Code hingehört, den Server und Skripte teilen, und was `.dockerignore`
+nie ausgeschlossen hat. Eine Ausnahme (`!scripts/lib/…`) hätte denselben Lauf
+grün gemacht und die Schichtung krumm gelassen: der Server hätte weiter in ein
+Verzeichnis gegriffen, das das Image bewusst nicht kopiert.
+
+**Wächter:** `scripts/__tests__/dockerContext.test.ts` läuft den Importgraphen
+ab `server/index.ts` ab und prüft jede erreichte Datei gegen die Verzeichnisse,
+die `.dockerignore` ausschließt. Am alten Stand schlägt er mit genau
+`scripts/lib/masterRemaster.ts` an (nachgestellt). Belegt wurde der Fix im
+nachgebauten Kontext: dieselbe Dockerfile-Zeile, alter Import rot mit
+`Could not resolve`, neuer grün samt `assert-server-imports`.
+
+**Nebenbefund.** `scripts/lib/frontmatter.test.ts` lag neben der Quelle und
+stand in **keiner** Include-Liste von `vitest.config.ts` — 10 Tests, die die
+CRLF-Robustheit „festsperren" sollten und seit ihrer Entstehung nie liefen. Sie
+liegen jetzt als `scripts/__tests__/frontmatterCrlf.test.ts` und sind grün
+(982 → 992 Tests).
+
+Neuntes Vorkommen des Musters aus #14, #16, #18, #19, #20 und #21: eine Regel
+existiert, aber die Stelle, die sie erfüllen soll, erfährt es nicht. Hier war
+die Regel ein **Kommentar** — die billigste Form einer Behauptung, und die
+einzige, die nichts prüft. Ein Satz über den Code gehört neben einen Test, der
+ihn hält.
+
 ---
 
 ## Korpus-Datenfluss
@@ -1147,7 +1188,7 @@ semantisch (Embedding) nach 300 ms — kein Toggle.
   (`wrapUntrusted` + `UNTRUSTED_RULE`) in `<USER_INPUT>`-Delimiter gerahmt;
   Begriffs-`description`/`fullLabel` in Cluster-Prompts werden
   **server-autoritativ** aus `nodeSrv` aufgelöst (nie Client-Text vertrauen).
-- **Frontmatter-Parser**: EINE Quelle — `scripts/lib/frontmatter.ts`
+- **Frontmatter-Parser**: EINE Quelle — `shared/frontmatter.ts`
   (CRLF-robust, von build + validate geteilt). Korpus-MDs sind via
   `.gitattributes` auf LF gepinnt.
 

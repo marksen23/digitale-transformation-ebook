@@ -220,3 +220,33 @@ Methodennotiz: der lokale Klon ist flach (50 Commits), `git log -S` meldete
 deshalb den ältesten vorhandenen Commit als „Einführung" einer Zeile, die
 Monate älter ist. Für Herkunftsfragen die API nehmen, nicht den Checkout —
 dieselbe Lehre wie am 23.12. („ein Checkout ist keine Auskunft").
+
+## Ein Kommentar ist eine Behauptung, die nichts prüft (25.12.2026)
+
+`.dockerignore` schloss `scripts` aus und begründete es: „Nicht Teil von
+build:frontend / build:server." Als der Server anfing, von dort zu
+importieren, blieb der Satz stehen und wurde falsch. 15 Image-Builds
+scheiterten, fünf Tage lang, unbemerkt — weil `pnpm check` und `pnpm test`
+das ganze Repo sehen und der Build-Kontext nicht.
+
+**Regel für mich:** Wenn ich eine Datei ausschließe, filtere oder
+auswähle und *begründe*, warum etwas nicht gebraucht wird, gehört neben
+die Begründung ein Test, der sie hält. Sonst altert sie lautlos, und zwar
+genau dann, wenn jemand etwas Vernünftiges tut (hier: Logik nicht
+duplizieren).
+
+**Zweitens:** Ein Fix, der eine Ausnahme einträgt (`!scripts/lib/x.ts`),
+macht den Lauf grün und die Begründung dauerhaft falsch. Der Fix, der den
+Code dorthin legt, wo die Begründung stimmt (`shared/`), macht beides
+richtig. Bei der Wahl zwischen „Regel aufweichen" und „Sache an den
+richtigen Ort legen" ist Letzteres fast immer die tragfähigere.
+
+**Drittens, zum Messen:** Ich habe den Docker-Kontext nachgebaut (tar mit
+den Ausschlüssen, node_modules verlinkt) und dieselbe Dockerfile-Zeile
+laufen lassen — alter Import rot, neuer grün. Ohne Docker im Container war
+das der einzige Weg, den Fix wirklich zu belegen statt ihn zu behaupten.
+
+**Nebenbefund derselben Art:** `scripts/lib/frontmatter.test.ts` stand in
+keiner vitest-Include-Liste. Zehn Tests, die die CRLF-Robustheit
+„festsperren" sollten, liefen seit ihrer Entstehung nie. Ein Test, der
+nicht läuft, ist ein Kommentar.

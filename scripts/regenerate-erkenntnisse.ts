@@ -28,7 +28,7 @@ import {
   MASTER_SYNTHESIS_SYSTEM,
   buildSynthesisUserPrompt,
 } from "../server/lib/insightPrompts.js";
-import { parseFrontmatter, extractFrageAntwort } from "./lib/frontmatter.js";
+import { parseFrontmatter, extractFrageAntwort } from "../shared/frontmatter.js";
 import { evalPublishBatch } from "./lib/insightEval.js";
 import {
   cleanKernsatz,
