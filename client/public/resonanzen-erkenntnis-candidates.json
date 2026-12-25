@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T11:00:35.867Z",
+  "generatedAt": "2026-12-25T06:06:44.723Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -344,6 +344,27 @@
       ]
     },
     {
+      "id": "ERK-1KIJ8MM",
+      "answerId": "MX2ZVNQG-179E1E62",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Für Gelassenheit: das loslassen von dem drang alles zu jeder zeit verfügbar haben zu müssen. Die dafür notwendige gelasseneheit resutiert aus dem ausstieg aus der tiefsitzenden Beherschungssucht.",
+      "distinctness": 0.22,
+      "conceptAnchor": "gelassenheit",
+      "nodeIds": [
+        "freiheit",
+        "gelassenheit"
+      ],
+      "resolveCount": 1,
+      "resolves": [
+        {
+          "sourceId": "MWCB7L4B-A3A5FE6F",
+          "question": "Während `Gelassenheit` also eine Haltung des Sein-Lassens ist, die den Raum für die Dinge öffnet, ist `Öffnung` die aktive Bereitschaft, sich von den Dingen berühren zu lassen und in eine `Ich–Du-Beziehung` zu treten. `Unverfügbarkeit` hingegen ist die fundamentale Eigenschaft des emergenten Geschehens im `Zwischen` selbst. Könnte man sagen, dass `Gelassenheit` die notwendige Vorbereitung für `Öffnung` ist, welche wiederum die Bedingung für die Erfahrung der `Unverfügbarkeit` darstellt?",
+          "score": 0.806
+        }
+      ]
+    },
+    {
       "id": "ERK-1UO3NXG",
       "answerId": "MXI1J49O-D1BF5075",
       "answerEndpoint": "dialog",
@@ -614,7 +635,7 @@
         "sein",
         "werden"
       ],
-      "resolveCount": 8,
+      "resolveCount": 7,
       "resolves": [
         {
           "sourceId": "MXEUO1OJ-2D812EEC",
@@ -699,7 +720,7 @@
         "gelassenheit",
         "resonanz"
       ],
-      "resolveCount": 4,
+      "resolveCount": 5,
       "resolves": [
         {
           "sourceId": "MXJ7Q059-6355C2AD",
@@ -720,6 +741,11 @@
           "sourceId": "MX9653FQ-19DDB788",
           "question": "Wie aber kann eine Kultur des bewussten Innehaltens im Netz verankert werden, wenn die Algorithmen nicht von Menschen gesteuert werden, die pädagogische Fürsorge im Sinn haben, sondern von Ökonomien, die von der Erschöpfung und der Betäubung des Augenblicks leben?",
           "score": 0.763
+        },
+        {
+          "sourceId": "MWP942PY-5EF7032A",
+          "question": "Wenn gemeinsame Schonzeiten das Unverfügbare schützen, weil sie den Einzelnen vom Wettbewerb entlasten, wie verhindert eine Gemeinschaft, dass ihre Schonzeit zu einer Leistung wird, die man vorzeigt?",
+          "score": 0.731
         }
       ]
     },
@@ -795,7 +821,7 @@
     }
   ],
   "stats": {
-    "total": 25,
+    "total": 26,
     "confirmedFiltered": 115,
     "curatedRef": 401
   }
