@@ -51,6 +51,20 @@ jobs:
       DATA_BRANCH: korpus-live
       DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
     steps:
+      # Ohne SYNC_PR_TOKEN laeuft der Push ueber den Actions-GITHUB_TOKEN.
+      # Der Code landet, aber kein Rebuild prueft ihn — und zwar lautlos.
+      # Fallstrick #14: ein fehlendes Secret darf kein stummer Zustand sein.
+      - name: Token-Lage melden
+        env:
+          HAS_PAT: ${{ secrets.SYNC_PR_TOKEN != '' }}
+        run: |
+          set -euo pipefail
+          if [ "${HAS_PAT:-false}" = "true" ]; then
+            echo "[token] SYNC_PR_TOKEN — der Push startet sofort einen validate-corpus-Lauf"
+          else
+            echo "::warning title=Kein SYNC_PR_TOKEN::Der Push laeuft ueber GITHUB_TOKEN und startet deshalb KEINEN validate-corpus-Lauf. Der neue Code auf korpus-live wird erst beim naechsten Daten-Commit wirksam geprueft, also binnen Stunden statt sofort. Abhilfe: Repo-Secret SYNC_PR_TOKEN setzen (fine-grained PAT auf dieses Repo, Contents: write + Pull requests: write)."
+          fi
+
       - name: Checkout main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v5
         with:
