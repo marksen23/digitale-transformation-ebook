@@ -115,3 +115,69 @@ describe("validate-corpus: der Trigger kennt, was der Rebuild ausführt", () => 
     }
   });
 });
+
+/**
+ * Server-Abhängigkeiten des Rebuilds sind eine Entscheidung, kein Zufall.
+ *
+ * `importedModules` oben sammelt nur `scripts/lib` und `shared`. Ein Import
+ * aus `server/` ist dort **unsichtbar**, während der Test „baut den Korpus
+ * nicht neu" festhält, dass `server/**` keinen Rebuild auslöst. Eine neue
+ * Server-Abhängigkeit entstünde also stillschweigend — dasselbe Muster wie
+ * in den Fallstricken #14/#16/#18/#19/#20.
+ *
+ * Hier stand zuerst die Regel „kein Skript im Rebuild importiert aus
+ * server/". Die ist falsch, und zwar nachweislich: drei Build-Skripte
+ * importieren `server/lib/embeddingClient.js`, und CLAUDE.md nennt es
+ * ausdrücklich als EINZIGE Quelle für Embeddings. Der Test hält deshalb den
+ * **gemessenen Stand** fest, statt eine Regel zu behaupten: eine neue
+ * Server-Abhängigkeit lässt ihn fehlschlagen und verlangt eine
+ * Entscheidung — Trigger-Pfad ergänzen, Logik nach `scripts/lib` ziehen oder
+ * hier mit Grund eintragen.
+ */
+describe("Server-Abhängigkeiten des Rebuilds", () => {
+  /**
+   * Bekannte und bewusste Server-Importe der Rebuild-Skripte.
+   * Grund: `embeddingClient` ist die einzige Stelle, die Gemini-Embeddings
+   * holt (Key-Rotation, Billing-Klassifizierung). Ein Rebuild ohne sie gäbe
+   * es nicht. Sie steht NICHT in den Trigger-Pfaden, und das ist vertretbar:
+   * eine Änderung dort ändert, *wie* eingebettet wird, nicht die Texte —
+   * und ohne Textänderung bettet der Reuse (#9) ohnehin nichts neu ein.
+   */
+  const BEKANNT = [
+    "scripts/build-resonanzen-index.ts → ../server/lib/embeddingClient.js",
+    "scripts/build-search-index.ts → ../server/lib/embeddingClient.js",
+    "scripts/build-werk-chunks.ts → ../server/lib/embeddingClient.js",
+  ];
+
+  /** Importe aus `server/` in den Skripten, die der Workflow startet. */
+  function serverImporte(scripts: string[]): string[] {
+    const treffer: string[] = [];
+    for (const rel of scripts) {
+      const abs = path.join(ROOT, rel);
+      if (!fs.existsSync(abs)) continue;
+      const txt = fs.readFileSync(abs, "utf8");
+      for (const m of txt.matchAll(/from\s+"((?:\.\.\/)+server\/[\w./-]+)"/g)) {
+        treffer.push(`${rel} → ${m[1]}`);
+      }
+    }
+    return treffer.sort();
+  }
+
+  it("hat genau die bekannten Server-Importe, keinen neuen", () => {
+    expect(
+      serverImporte(executedScripts()),
+      "Neue Server-Abhängigkeit im Rebuild: entweder Trigger-Pfad ergänzen, " +
+        "die reine Logik nach scripts/lib ziehen, oder hier mit Grund eintragen.",
+    ).toEqual(BEKANNT);
+  });
+
+  it("findet Server-Importe, wo es welche gibt", () => {
+    // Gegenprobe gegen ein kaputtes Suchmuster: verify-auto-curate.ts hat so
+    // einen Import (es misst den echten Klassifizierer, #19) und läuft genau
+    // deshalb NICHT im Rebuild, sondern auf Zuruf.
+    const gefunden = serverImporte(["scripts/verify-auto-curate.ts"]);
+    expect(gefunden.length).toBeGreaterThan(0);
+    expect(gefunden.join("\n")).toContain("server/routes/admin/helpers.js");
+    expect(executedScripts()).not.toContain("scripts/verify-auto-curate.ts");
+  });
+});

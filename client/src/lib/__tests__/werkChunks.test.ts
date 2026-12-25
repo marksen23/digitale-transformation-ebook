@@ -1,64 +1,68 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { deoverlapTexts, paragraphsForChapter } from "@/lib/werkChunks";
+import { chapterBlocks, type EbookFile, type WerkChunk } from "@/lib/werkChunks";
 
-describe("deoverlapTexts", () => {
-  it("passes through a single chunk unchanged", () => {
-    const result = deoverlapTexts(["Erster Satz. Zweiter Satz."]);
-    expect(result).toHaveLength(1);
-    expect(result[0]).toBe("Erster Satz. Zweiter Satz.");
+const A = "Der erste Satz ist lang genug für einen Chunk.";
+const B = "Der zweite Satz folgt ihm im selben Absatz nach.";
+const C = "Der dritte Satz schließt den Absatz ruhig ab.";
+const D = "Der vierte Satz steht schon im nächsten Fenster.";
+const bare = (s: string) => s.replace(/\s+/g, "");
+
+describe("chapterBlocks", () => {
+  it("shows overlapping chunks once and keeps both anchors", () => {
+    const blocks = chapterBlocks([A, B, C, D].join(" "), [
+      { id: "eins", text: [A, B, C].join(" ") },
+      { id: "zwei", text: [C, D].join(" ") },
+    ]);
+    expect(blocks).toEqual([
+      { kind: "paragraph", text: [A, B, C].join(" "), chunkId: "eins" },
+      { kind: "paragraph", text: D, chunkId: "zwei" },
+    ]);
   });
 
-  it("removes the overlapping trailing sentence between adjacent chunks", () => {
-    const chunks = [
-      "Satz A. Satz B. Satz C.",
-      "Satz C. Satz D. Satz E.",
-    ];
-    const result = deoverlapTexts(chunks);
-    expect(result[0]).toContain("Satz A");
-    expect(result[1]).not.toContain("Satz C");
-    expect(result[1]).toContain("Satz D");
+  it("keeps headings and short paragraphs that have no chunk", () => {
+    const blocks = chapterBlocks(`### Handeln als Antwort\n\n${A}\n\nBuber, Martin: Ich und Du. 1923.`, [
+      { id: "eins", text: A },
+    ]);
+    expect(blocks).toEqual([
+      { kind: "heading", level: 3, text: "Handeln als Antwort" },
+      { kind: "paragraph", text: A, chunkId: "eins" },
+      { kind: "paragraph", text: "Buber, Martin: Ich und Du. 1923." },
+    ]);
   });
 
-  it("does not strip anything when chunks share no overlap", () => {
-    const chunks = ["Satz A. Satz B.", "Satz C. Satz D."];
-    const result = deoverlapTexts(chunks);
-    expect(result[0]).toBe("Satz A. Satz B.");
-    expect(result[1]).toBe("Satz C. Satz D.");
+  it("puts a short sentence the chunker dropped back into its paragraph", () => {
+    const blocks = chapterBlocks(`${A} Ja. ${B}`, [{ id: "eins", text: `${A} ${B}` }]);
+    expect(blocks).toEqual([{ kind: "paragraph", text: `${A} Ja. ${B}`, chunkId: "eins" }]);
   });
 
-  it("handles an empty array", () => {
-    expect(deoverlapTexts([])).toEqual([]);
-  });
-
-  it("handles a chunk that is entirely the overlap of the previous", () => {
-    const chunks = ["Satz A. Satz B.", "Satz A. Satz B.", "Satz C."];
-    const result = deoverlapTexts(chunks);
-    expect(result[0]).toBe("Satz A. Satz B.");
-    expect(result[2]).toContain("Satz C");
+  it("still shows everything when a chunk is stale or none are loaded", () => {
+    for (const chunks of [[], [{ id: "alt", text: "Dieser Text steht nicht mehr im Buch, er wurde geändert." }]]) {
+      expect(chapterBlocks(`${A}\n\n${B}`, chunks).map(b => b.text)).toEqual([A, B]);
+    }
   });
 });
 
-describe("paragraphsForChapter", () => {
-  it("splits on double newlines", () => {
-    const long = (s: string) => s.padEnd(100, " und mehr Text");
-    const content = `${long("Erster Absatz")}\n\n${long("Zweiter Absatz")}`;
-    const result = paragraphsForChapter(content);
-    expect(result.length).toBeGreaterThanOrEqual(2);
+describe("chapterBlocks am ganzen Buch", () => {
+  const read = (f: string) => JSON.parse(readFileSync(path.resolve(__dirname, "../../../public", f), "utf8"));
+  const book = read("ebook_structured.json") as EbookFile;
+  const chunks = (read("werk-chunks.json") as { chunks: WerkChunk[] }).chunks;
+  const chapters = book.chapters.filter(c => c.content);
+
+  it("loses, doubles and reorders nothing", () => {
+    for (const ch of chapters) {
+      const own = chunks.filter(c => c.chapter === ch.id).sort((a, b) => a.position - b.position);
+      const shown = chapterBlocks(ch.content, own).map(b => b.text).join("");
+      expect(bare(shown), ch.id).toBe(bare(ch.content.replace(/^#{1,6}\s+/gm, "")));
+    }
   });
 
-  it("filters out very short paragraphs", () => {
-    const content = "Kurz.\n\nDieser Absatz ist lang genug um den Mindestschwellenwert von achtzig Zeichen zu überschreiten und damit durchzukommen.";
-    const result = paragraphsForChapter(content);
-    expect(result.every(p => p.length >= 80)).toBe(true);
-  });
-
-  it("collapses internal whitespace", () => {
-    const content = "Satz   mit  extra   Leerzeichen und noch mehr Text damit es die Mindestlänge überschreitet.";
-    const result = paragraphsForChapter(content);
-    expect(result[0]).not.toMatch(/  /);
-  });
-
-  it("returns empty array for content with no long paragraphs", () => {
-    expect(paragraphsForChapter("Kurz.\n\nAuch kurz.")).toEqual([]);
+  it("keeps the anchor of every chunk, so resonances and permalinks survive", () => {
+    for (const ch of chapters) {
+      const own = chunks.filter(c => c.chapter === ch.id).sort((a, b) => a.position - b.position);
+      const anchored = new Set(chapterBlocks(ch.content, own).map(b => b.chunkId).filter(Boolean));
+      expect(own.filter(c => !anchored.has(c.id)).map(c => c.id), ch.id).toEqual([]);
+    }
   });
 });
