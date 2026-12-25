@@ -2,7 +2,8 @@ import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
 import { lazy, Suspense, useEffect } from "react";
-import { Route, Switch } from "wouter";
+import { Route, Switch, useLocation } from "wouter";
+import { stripLocale } from "@/lib/localePath";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
@@ -40,6 +41,7 @@ const StatusPage = lazy(() => import("./pages/StatusPage"));
 const StatistikPage = lazy(() => import("./pages/StatistikPage"));
 const ProjektPage = lazy(() => import("./pages/ProjektPage"));
 const InfoPage = lazy(() => import("./pages/InfoPage"));
+const WachstumPage = lazy(() => import("./pages/WachstumPage"));
 const ErkundenPage = lazy(() => import("./pages/ErkundenPage"));
 const LesepfadePage = lazy(() => import("./pages/LesepfadePage"));
 const ZeitrafferPage = lazy(() => import("./pages/ZeitrafferPage"));
@@ -58,23 +60,14 @@ function Framed({ children }: { children: React.ReactNode }) {
 }
 
 function Router() {
+  const [location] = useLocation();
   const fallback = <div style={{ minHeight: "100dvh", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: SERIF_BODY, fontStyle: "italic", color: "#888" }}>lädt …</div>;
+  // /en/<pfad> trifft dieselbe Route wie /<pfad>; die Sprache liest useLocale.
   return (
-    <Switch>
+    <Switch location={stripLocale(location)}>
       <Route path={"/"} component={Home} />
-      <Route path={"/en"} component={Home} />
       <Route path={"/enkidu"}>
         <Suspense fallback={fallback}><EnkiduPage /></Suspense>
-      </Route>
-      {/* English locale routes — same components, locale resolved from URL prefix. */}
-      <Route path={"/en/resonanzen"}>
-        <Framed><Suspense fallback={fallback}><ResonanzenPage /></Suspense></Framed>
-      </Route>
-      <Route path={"/en/philosophie"}>
-        <Framed><Suspense fallback={fallback}><PhilosophyPage /></Suspense></Framed>
-      </Route>
-      <Route path={"/en/begriffsnetz"}>
-        <Framed><Suspense fallback={fallback}><ConceptGraphPage /></Suspense></Framed>
       </Route>
       <Route path={"/resonanzen"}>
         <Framed><Suspense fallback={fallback}><ResonanzenPage /></Suspense></Framed>
@@ -90,9 +83,6 @@ function Router() {
       </Route>
       <Route path={"/werk/:chapter?"}>
         <Framed><Suspense fallback={fallback}><WerkPage /></Suspense></Framed>
-      </Route>
-      <Route path={"/en/meine-begriffe"}>
-        <Framed><Suspense fallback={fallback}><MeineBegriffePage /></Suspense></Framed>
       </Route>
       <Route path={"/meine-begriffe"}>
         <Framed><Suspense fallback={fallback}><MeineBegriffePage /></Suspense></Framed>
@@ -139,9 +129,6 @@ function Router() {
       <Route path={"/landkarte"}>
         <Framed><Suspense fallback={fallback}><LandkartePage /></Suspense></Framed>
       </Route>
-      <Route path={"/en/landkarte"}>
-        <Framed><Suspense fallback={fallback}><LandkartePage /></Suspense></Framed>
-      </Route>
       <Route path={"/resonanz/:id"}>
         <Framed><Suspense fallback={fallback}><ResonanzDetailPage /></Suspense></Framed>
       </Route>
@@ -169,14 +156,8 @@ function Router() {
       <Route path={"/fragen"}>
         <Framed><Suspense fallback={fallback}><FragenPage /></Suspense></Framed>
       </Route>
-      <Route path={"/en/erkenntnisse/:id"}>
-        <Framed><Suspense fallback={fallback}><ErkenntnisCitePage /></Suspense></Framed>
-      </Route>
       <Route path={"/erkenntnisse/:id"}>
         <Framed><Suspense fallback={fallback}><ErkenntnisCitePage /></Suspense></Framed>
-      </Route>
-      <Route path={"/en/erkenntnisse"}>
-        <Framed><Suspense fallback={fallback}><ErkenntnissePage /></Suspense></Framed>
       </Route>
       <Route path={"/herkunft"}>
         <Framed><Suspense fallback={fallback}><HerkunftPage /></Suspense></Framed>
@@ -213,6 +194,9 @@ function Router() {
       </Route>
       <Route path={"/datenschutz"}>
         <Framed><Suspense fallback={fallback}><InfoPage kind="datenschutz" /></Suspense></Framed>
+      </Route>
+      <Route path={"/wachstum"}>
+        <Framed><Suspense fallback={fallback}><WachstumPage /></Suspense></Framed>
       </Route>
       <Route path={"/statistik"}>
         <Framed><Suspense fallback={fallback}><StatistikPage /></Suspense></Framed>

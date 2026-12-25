@@ -14,7 +14,9 @@ import { useTheme } from "@/contexts/ThemeContext";
 import { C_DARK, C_LIGHT, DISPLAY, MONO, SERIF_BODY } from "@/lib/theme";
 import type { EbookFile } from "@/lib/werkChunks";
 import DailyInsight from "@/components/DailyInsight";
-import { useT } from "@/i18n";
+import { useLocale, useT } from "@/i18n";
+import { useEncounterCount } from "@/lib/encounterCount";
+import { localizeHref } from "@/lib/localePath";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import MobileIndexOverlay from "@/pages/mobile/MobileIndexOverlay";
 import MobileSearchOverlay from "@/pages/mobile/MobileSearchOverlay";
@@ -25,6 +27,8 @@ export default function MobileCover() {
   const C = isDark ? C_DARK : C_LIGHT;
   const [, navigate] = useLocation();
   const tr = useT();
+  const locale = useLocale();
+  const encounters = useEncounterCount();
   const [ebook, setEbook] = useState<EbookFile | null>(null);
   const [indexOpen, setIndexOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -71,6 +75,14 @@ export default function MobileCover() {
           <div style={{ fontFamily: SERIF_BODY, fontStyle: "italic", fontSize: 13, lineHeight: 1.55, color: "#d6d3d1" }}>
             {tr("home.subtitle")}
           </div>
+          <div style={{ fontFamily: SERIF_BODY, fontStyle: "italic", fontSize: 13, lineHeight: 1.55, color: "#fbbf24" }}>
+            {tr("home.growing")}
+          </div>
+          {encounters != null && (
+            <div style={{ fontFamily: SERIF_BODY, fontSize: 12, color: "#a8a29e" }}>
+              {encounters} {tr("home.encounters")}
+            </div>
+          )}
         </div>
         {bands.length > 0 && (
           <div style={{ display: "flex", flexDirection: "column", gap: 5, textAlign: "center" }}>
@@ -90,8 +102,13 @@ export default function MobileCover() {
             style={{ minHeight: 48, background: "#92400e", border: "none", borderRadius: 8, color: "#fff", fontFamily: MONO, fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase", cursor: "pointer" }}
           >{tr("home.read")}</button>
           <button
-            type="button" onClick={() => setIndexOpen(true)}
+            type="button" onClick={() => navigate(localizeHref("/erkunden", locale))}
             style={{ minHeight: 44, background: "transparent", border: "1px solid rgba(245,158,11,0.35)", borderRadius: 8, color: "#f59e0b", fontFamily: MONO, fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase", cursor: "pointer" }}
+          >{tr("home.explore")}</button>
+          {/* Der Index ist kein dritter Weg, sondern das Verzeichnis dahinter. */}
+          <button
+            type="button" onClick={() => setIndexOpen(true)}
+            style={{ minHeight: 44, background: "transparent", border: "none", color: "#d6d3d1", fontFamily: MONO, fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase", cursor: "pointer" }}
           >{tr("home.contents")}</button>
         </div>
         <DailyInsight compact />

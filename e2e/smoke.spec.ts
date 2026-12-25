@@ -49,3 +49,17 @@ test("Begründungsgang", async ({ page }) => {
   await expect(page.getByRole("status")).toContainText("kein Satz aufgenommen");
   await expect(page.getByText(/Fehler|Rosa versteht|vierfache-abgrenzung/)).toHaveCount(0);
 });
+
+test("Wie das Werk wächst führt zu den gebündelten Seiten", async ({ page }) => {
+  await page.goto("/wachstum");
+  await page.getByRole("link", { name: /Statistik/ }).first().click();
+  await expect(page).toHaveURL(/\/statistik$/);
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+});
+
+test("Englisches Menü führt nicht ins Leere", async ({ page }) => {
+  for (const path of ["/en/erkunden", "/en/fragen", "/en/blog"]) {
+    await page.goto(path);
+    await expect(page.getByRole("heading", { level: 1 })).not.toContainText("404");
+  }
+});

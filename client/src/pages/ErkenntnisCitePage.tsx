@@ -2,7 +2,8 @@
  * Eine Erkenntnis unter ihrer festen Adresse (/erkenntnisse/:id).
  */
 import { useEffect, useState } from "react";
-import { Link, useRoute } from "wouter";
+import { Link } from "wouter";
+import { useLocaleRouteParams } from "@/lib/localePath";
 import { useTheme } from "@/contexts/ThemeContext";
 import { C_DARK, C_LIGHT, DISPLAY, MONO, SERIF, type Palette } from "@/lib/theme";
 import { NODES } from "@/data/conceptGraph";
@@ -19,9 +20,8 @@ const labels = new Map(NODES.map(node => [node.id, node.fullLabel]));
 export default function ErkenntnisCitePage() {
   const { theme } = useTheme();
   const C: Palette = theme === "dark" ? C_DARK : C_LIGHT;
-  const [, params] = useRoute("/erkenntnisse/:id");
-  const [, enParams] = useRoute("/en/erkenntnisse/:id");
-  const id = decodeURIComponent(params?.id || enParams?.id || "");
+  const params = useLocaleRouteParams("/erkenntnisse/:id");
+  const id = decodeURIComponent(params?.id || "");
   const [item, setItem] = useState<FeedItem | null | undefined>(undefined);
   const [copied, setCopied] = useState<"apa" | "plain" | null>(null);
 

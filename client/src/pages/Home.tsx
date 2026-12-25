@@ -1,3 +1,5 @@
+import { useEncounterCount } from "@/lib/encounterCount";
+import { localizeHref } from "@/lib/localePath";
 import { useState, useEffect, useLayoutEffect, useCallback, useRef, useMemo, lazy, Suspense, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -64,6 +66,7 @@ function OverlayLoader() {
 // ─── Main Component ─────────────────────────────────────────────────
 export default function Home() {
   const tr = useT();
+  const encounters = useEncounterCount();
   const locale = useLocale();
   // Data
   const [ebook, setEbook] = useState<EbookData>(() => coverEbook());
@@ -883,6 +886,11 @@ export default function Home() {
             <p className="text-amber-400/90 text-xs md:text-sm font-serif italic max-w-sm mx-auto leading-relaxed pt-1">
               {tr("home.growing")}
             </p>
+            {encounters != null && (
+              <p className="text-stone-400 text-xs font-serif">
+                {encounters} {tr("home.encounters")}
+              </p>
+            )}
           </div>
 
           <div className="space-y-3 text-stone-400 text-xs">
@@ -910,7 +918,7 @@ export default function Home() {
                 seit Phase 2 zum gemeinsamen Erkunden-Einstieg (/erkunden),
                 nicht mehr direkt in eine der drei Linsen. */}
             <button
-              onClick={() => setLocation(locale === "en" ? "/en/erkunden" : "/erkunden")}
+              onClick={() => setLocation(localizeHref("/erkunden", locale))}
               className="px-8 py-3 border border-amber-600/50 text-amber-400 hover:bg-amber-600/10 rounded-lg font-medium transition-colors text-sm inline-flex items-center justify-center gap-2"
             >
               <Compass size={16} />
