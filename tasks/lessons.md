@@ -250,3 +250,33 @@ das der einzige Weg, den Fix wirklich zu belegen statt ihn zu behaupten.
 keiner vitest-Include-Liste. Zehn Tests, die die CRLF-Robustheit
 „festsperren" sollten, liefen seit ihrer Entstehung nie. Ein Test, der
 nicht läuft, ist ein Kommentar.
+
+## Was zur Laufzeit eine andere Sprache ist, gehört von ihr geprüft (25.12.2026)
+
+Ein `run:`-Block in einem Workflow ist kein YAML-Text. Er ist ein
+Shell-Skript, das in YAML wohnt. Dreizehn Tage lang konnte der
+Metawerk-Lauf keinen Entwurf abliefern, weil in einer Warn-Meldung ein
+deutsches `„` mit einem geraden `"` geschlossen wurde: die Zeichenkette
+endete mitten im Satz, die folgende `)` kippte den Parser, und der Schritt
+starb vor seinem ersten Befehl.
+
+**Regel für mich:** Wenn ich Prosa in ein `run:`, ein `-c`, ein
+`--eval`-Argument oder einen Heredoc schreibe, prüfe ich sie mit dem
+Werkzeug, das sie später liest — `bash -n`, nicht Augenmaß. Und wo so
+etwas im Repo steht, gehört ein Test daneben, der alle solchen Blöcke
+durchgeht.
+
+**Zweitens, über meine eigene Messung:** Mein erster Scan zählte gerade
+Anführungszeichen und fand **nichts** — ihre Zahl war gerade (vier). Eine
+Heuristik, die plausibel klingt, ist kein Beleg. Erst `bash -n` auf dem
+echten Muster reproduzierte den CI-Fehler Byte für Byte.
+
+**Drittens, das Unangenehmste:** Die Zeile kam mit dem Commit, der
+Fallstrick #18 beheben sollte — also an genau der Stelle, um die es ging.
+Ein Fix ist kein Freibrief. Gerade der Code, der eine Lücke schließt,
+verdient denselben Beleg wie der, der sie gerissen hat.
+
+**Viertens, zur Sichtbarkeit:** Aufgefallen ist es nur, weil jemand den
+Workflow endlich wieder startete. Ein `workflow_dispatch` ohne Zeitplan
+sammelt stillen Verfall — bei so einem Workflow ist ein Wächter im PR-Gate
+nicht Luxus, sondern der einzige Melder.

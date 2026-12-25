@@ -818,6 +818,71 @@ die Regel ein **Kommentar** — die billigste Form einer Behauptung, und die
 einzige, die nichts prüft. Ein Satz über den Code gehört neben einen Test, der
 ihn hält.
 
+### 24. „Der Metawerk-Lauf erzeugt den Text, liefert aber keinen PR"
+
+Vom **12. bis 25.12.2026** konnte `metawerk.yml` keinen Entwurf mehr abliefern.
+Der Lauf sah fast richtig aus: „Erzeugen (Status raw)" grün, „Schutzwälle
+(gesamter Bereich, gegen main)" grün — und dann starb „Draft-PR zur Prüfung"
+**vor seinem ersten Befehl**:
+
+```
+/home/runner/work/_temp/….sh: line 5: syntax error near unexpected token `)'
+```
+
+**Die Ursache ist ein Anführungszeichen.** In der Warn-Meldung für den Fall
+eines fehlenden `METAWERK_PAT` stand deutsche Typografie mit **öffnend `„`,
+schließend aber einem geraden `"`**:
+
+```
+… sieht aus wie „wartet auf Review"), bis jemand im Actions-Tab …
+```
+
+Das gerade `"` beendet die Bash-Zeichenkette mitten im Satz, die folgende `)`
+steht dann unzitiert da. Bash parst das `if` als Ganzes, bevor es irgendetwas
+ausführt — der Zweig musste also gar nicht genommen werden, und `HAS_PAT` war
+sogar `true`.
+
+**Bitter daran:** eingeführt hat die Zeile `7758eb7c` (12.12.) — ausgerechnet
+der Commit, der Fallstrick #18 beheben sollte, damit CI am Entwurfs-PR läuft
+wie bei einem Menschen. Gemerkt hat es 13 Tage niemand, weil der Workflow
+`workflow_dispatch` ist und in der Zeit niemand ihn startete: der letzte Lauf
+davor war am 11.12.
+
+**Was nicht gefangen hätte.** Eine Zählung gerader Anführungszeichen: ihre Zahl
+war **gerade** (vier). `pnpm check` und `pnpm test` sehen YAML-Strings nicht,
+und `actionlint` prüft Workflow-Schema, nicht Shell-Syntax im `run:`-Block.
+
+**Wächter:** `scripts/__tests__/workflowShell.test.ts` zieht jeden `run:`-Block
+aus jedem Workflow, ersetzt `${{ … }}` durch ein Platzhalterwort (wie GitHub es
+vor dem Lauf tut) und gibt ihn `bash -n`. Am alten Stand schlägt er mit
+`metawerk.yml · run · Draft-PR zur Prüfung` und demselben Bash-Fehler an
+(nachgestellt). Ein dritter Test führt den auslösenden Fall selbst vor, damit
+der Wächter nicht wertlos grün wird.
+
+Zehntes Vorkommen des Musters aus #14, #16, #18, #19, #20, #21 und #23 — mit
+der schärfsten Wendung bisher: hier hat **die Behebung eines Fallstricks den
+nächsten gelegt**, und zwar an genau der Stelle, um die es ging. Die Lehre ist
+nicht „Vorsicht bei Anführungszeichen", sondern: **was zur Laufzeit eine andere
+Sprache ist, gehört von dieser Sprache geprüft.** Ein `run:`-Block ist kein
+YAML-Text, sondern ein Shell-Skript, das nur zufällig in YAML wohnt.
+
+**Derselbe PAT, zweite Wirkung: der Entwurf kam rot an.** Nach der Reparatur
+legte der Lauf seinen Draft-PR an — und `agent-policy` schlug fehl, fünfmal
+„Abschnitt … fehlt". Grund: `.github/scripts/agent-policy.mjs` kennt eine
+Autoren-Ausnahme (`TEMPLATE_EXEMPT_LOGINS`), ausdrücklich für die
+Metawerk-Entwürfe — sie hängt aber an `github-actions[bot]`. Mit `METAWERK_PAT`
+kommt der PR als **Mensch** an, und damit greift sie nicht mehr. Zwei Fixes
+desselben Fallstricks kollidierten also.
+
+Behoben, ohne die Ausnahmeliste aufzuweichen: der erzeugte Body trägt die fünf
+Abschnitte jetzt selbst (`Intent`, `Akzeptanzkriterien`, `Ziel` mit genau einem
+Haken, `Risiken`, `Evidence`), die dienstspezifische Prosa steht unverändert
+dazwischen. Bei `apparat-einwaende` steht der Haken auf „nur PR" — der Body
+sagt selbst, dass dieser PR nicht gemergt wird. Wächter:
+`scripts/__tests__/metawerkPrBody.test.ts` führt den `run:`-Block wirklich aus
+und legt das Ergebnis dem **echten** `validatePrBody` vor; der alte Body
+scheitert dort mit genau den fünf Befunden aus CI.
+
 ---
 
 ## Korpus-Datenfluss
