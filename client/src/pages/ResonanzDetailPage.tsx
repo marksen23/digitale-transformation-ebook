@@ -10,7 +10,8 @@
  *   - Link zurück zum Werk-Anker (falls passage_chunk_id existiert)
  */
 import { useEffect, useMemo, useState } from "react";
-import { useRoute, useLocation, Link } from "wouter";
+import { useLocation, Link } from "wouter";
+import { useLocaleRouteParams } from "@/lib/localePath";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useIsMobile } from "@/hooks/useMobile";
 import { MAX_WIDTH, SERIF, MONO, DISPLAY, RADIUS, C_DARK, C_LIGHT, type Palette } from "@/lib/theme";
@@ -27,7 +28,7 @@ export default function ResonanzDetailPage() {
   // bleibt beim eigenen Reader-first-Kern /werk.
   const werkHref = isMobile ? "/werk" : "/";
   const [, navigate] = useLocation();
-  const [, params] = useRoute<{ id: string }>("/resonanz/:id");
+  const params = useLocaleRouteParams("/resonanz/:id");
   const [entry, setEntry] = useState<ResonanzEntry | null>(null);
   const [allEntries, setAllEntries] = useState<ResonanzEntry[]>([]);
   const [notFound, setNotFound] = useState(false);

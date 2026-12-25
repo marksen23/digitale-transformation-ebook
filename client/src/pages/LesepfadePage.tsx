@@ -3,7 +3,8 @@
  * Kuratierte Wege durch die Landkarte; Leser-Resonanzen aus dem öffentlichen Korpus.
  */
 import { useEffect, useMemo, useState } from "react";
-import { Link, useRoute } from "wouter";
+import { Link } from "wouter";
+import { useLocaleRouteParams } from "@/lib/localePath";
 import { useTheme } from "@/contexts/ThemeContext";
 import { C_DARK, C_LIGHT, DISPLAY, MONO, SERIF, type Palette } from "@/lib/theme";
 import { NODES } from "@/data/conceptGraph";
@@ -106,7 +107,7 @@ function PathDetail({ C, slug }: { C: Palette; slug: string }) {
 export default function LesepfadePage() {
   const { theme } = useTheme();
   const C = theme === "dark" ? C_DARK : C_LIGHT;
-  const [, params] = useRoute("/lesepfade/:slug");
+  const params = useLocaleRouteParams("/lesepfade/:slug");
   return (
     <div data-scroll style={{
       position: "fixed", top: "var(--app-frame-h, 48px)", left: 0, right: 0, bottom: 0,

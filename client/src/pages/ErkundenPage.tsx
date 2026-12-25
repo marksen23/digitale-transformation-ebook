@@ -42,7 +42,7 @@ export default function ErkundenPage() {
     {
       key: "begriffsnetz", href: "/begriffsnetz",
       title: "Begriffsnetz", tag: "Struktur",
-      description: "Die feste Architektur des Werks — 50 Begriffe, ihre kanonischen Verbindungen, begehbar per Pfadanalyse und Cluster-Zoom.",
+      description: "Die feste Architektur des Werks — seine Begriffe, ihre kanonischen Verbindungen, begehbar per Pfadanalyse und Cluster-Zoom.",
       stat: String(NODES.length), statLabel: "Begriffe",
     },
     {
@@ -54,7 +54,7 @@ export default function ErkundenPage() {
     {
       key: "philosophie", href: "/philosophie",
       title: "Philosophie", tag: "Denker",
-      description: "Wer dieses Netz vorgedacht hat — 25 Philosoph:innen über acht Traditionen, verortet auf dem Pfad zur Resonanzvernunft.",
+      description: "Wer dieses Netz vorgedacht hat — Philosoph:innen aus mehreren Traditionen, verortet auf dem Pfad zur Resonanzvernunft.",
       stat: String(PHILOSOPHERS.length), statLabel: `Denker:innen · ${TRADITIONS.length} Traditionen`,
     },
   ];
