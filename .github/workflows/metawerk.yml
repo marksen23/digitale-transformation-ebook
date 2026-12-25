@@ -251,7 +251,7 @@ jobs:
           git commit -m "metawerk(${{ inputs.dienst }}): neuer Entwurf (raw, ungeprüft)"
           git push origin "$BR"
           SUBJECT="${IN_SPANNUNG:-${{ inputs.dienst }}}"
-          BODY=$(mktemp)
+          PROSA=$(mktemp)
           if [ "$IN_DIENST" = "apparat-einwaende" ]; then
             {
               echo "Zweitstimme, Status raw, vorläufig, Herkunft modell-einwand. Nicht geprüft, nicht freigegeben. Dieser PR wird nicht gemergt."
@@ -263,7 +263,7 @@ jobs:
               echo "Lesen, dann mit \`pnpm metawerk apparat review <EIN-…> --status geprueft|verworfen --actor <Name>\` entscheiden."
               echo
               echo "Lauf: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-            } > "$BODY"
+            } > "$PROSA"
           elif [ "$IN_DIENST" = "apparat-thesen" ] || [ "$IN_DIENST" = "apparat-begriffe" ] || [ "$IN_DIENST" = "apparat-argumente" ]; then
             {
               echo "Apparat-Extraktion, Status raw, vorläufig, Herkunft meta-rekonstruktion. Nicht geprüft. Dieser PR wird nicht gemergt."
@@ -275,7 +275,7 @@ jobs:
               echo "Prüfen mit \`pnpm metawerk apparat validate\`. Freigeben mit \`pnpm metawerk apparat review <ID> --status geprueft|verworfen --actor <Name>\`. Das Laufprotokoll \`PRF-…\` nennt Modell, geschätzte Tokens und verworfene Kandidaten."
               echo
               echo "Lauf: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-            } > "$BODY"
+            } > "$PROSA"
           else
             {
               echo "Maschinell erzeugt, Status raw, nicht geprüft."
@@ -291,8 +291,53 @@ jobs:
                 echo
                 printf '%s\n' "$IN_HINWEIS" | sed 's/^/> /'
               fi
-            } > "$BODY"
+            } > "$PROSA"
           fi
+          # Steckbrief nach .github/pull_request_template.md. Seit METAWERK_PAT
+          # (Fallstrick #18) legt ein Mensch den PR an, nicht github-actions[bot]
+          # — damit greift die Autoren-Ausnahme in
+          # .github/scripts/agent-policy.mjs nicht mehr, und der Entwurf braucht
+          # die fuenf Abschnitte selbst. Die Ausnahmeliste bleibt unberuehrt.
+          if [ "$IN_DIENST" = "apparat-einwaende" ]; then
+            ZIEL_NUR_PR="x"; ZIEL_MERGE=" "
+            INTENT="Zweitstimme zu ${SUBJECT}: Einwaende suchen, Status raw"
+          elif [ "$IN_DIENST" = "apparat-thesen" ] || [ "$IN_DIENST" = "apparat-begriffe" ] || [ "$IN_DIENST" = "apparat-argumente" ]; then
+            ZIEL_NUR_PR=" "; ZIEL_MERGE="x"
+            INTENT="Apparat-Extraktion ${IN_DIENST} zu ${SUBJECT}, Status raw"
+          else
+            ZIEL_NUR_PR=" "; ZIEL_MERGE="x"
+            INTENT="Metawerk-Entwurf ${IN_DIENST} zu ${SUBJECT}, Status raw"
+          fi
+          BODY=$(mktemp)
+          {
+            echo "## Intent"
+            echo
+            echo "${INTENT} · Auftraggeber/Kanal: workflow_dispatch durch @${GITHUB_ACTOR}"
+            echo
+            echo "## Akzeptanzkriterien"
+            echo
+            echo "- [x] Schutzwaelle des gesamten Bereichs gegen \`main\` bestanden"
+            echo "- [x] Status bleibt \`raw\` und \`vorlaeufig: true\` — nichts ist freigegeben"
+            echo "- [x] Branch von \`origin/main\` geschnitten, enthaelt nur \`content/metawerk\`"
+            echo "- [ ] Menschliche Pruefung steht aus — dieser PR ist der Vorgang dafuer"
+            echo
+            echo "## Ziel"
+            echo
+            echo "- [${ZIEL_NUR_PR}] nur PR"
+            echo "- [${ZIEL_MERGE}] Merge in main"
+            echo "- [ ] lokal Coolify"
+            echo "- [ ] Render live"
+            echo
+            echo "## Risiken"
+            echo
+            echo "Migration: nein · Mail: nein · Credentials: nein · externe Dienste: nein"
+            echo
+            cat "$PROSA"
+            echo
+            echo "## Evidence"
+            echo
+            echo "Head-SHA: \`${GITHUB_SHA}\` · Lauf: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} · erzeugt auf Ref \`${{ github.ref_name }}\`"
+          } > "$BODY"
           gh pr create --draft --base main --head "$BR" \
             --title "metawerk(${{ inputs.dienst }}): ${SUBJECT} (raw, ungeprüft)" \
             --body-file "$BODY" \

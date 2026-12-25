@@ -866,6 +866,23 @@ nicht „Vorsicht bei Anführungszeichen", sondern: **was zur Laufzeit eine ande
 Sprache ist, gehört von dieser Sprache geprüft.** Ein `run:`-Block ist kein
 YAML-Text, sondern ein Shell-Skript, das nur zufällig in YAML wohnt.
 
+**Derselbe PAT, zweite Wirkung: der Entwurf kam rot an.** Nach der Reparatur
+legte der Lauf seinen Draft-PR an — und `agent-policy` schlug fehl, fünfmal
+„Abschnitt … fehlt". Grund: `.github/scripts/agent-policy.mjs` kennt eine
+Autoren-Ausnahme (`TEMPLATE_EXEMPT_LOGINS`), ausdrücklich für die
+Metawerk-Entwürfe — sie hängt aber an `github-actions[bot]`. Mit `METAWERK_PAT`
+kommt der PR als **Mensch** an, und damit greift sie nicht mehr. Zwei Fixes
+desselben Fallstricks kollidierten also.
+
+Behoben, ohne die Ausnahmeliste aufzuweichen: der erzeugte Body trägt die fünf
+Abschnitte jetzt selbst (`Intent`, `Akzeptanzkriterien`, `Ziel` mit genau einem
+Haken, `Risiken`, `Evidence`), die dienstspezifische Prosa steht unverändert
+dazwischen. Bei `apparat-einwaende` steht der Haken auf „nur PR" — der Body
+sagt selbst, dass dieser PR nicht gemergt wird. Wächter:
+`scripts/__tests__/metawerkPrBody.test.ts` führt den `run:`-Block wirklich aus
+und legt das Ergebnis dem **echten** `validatePrBody` vor; der alte Body
+scheitert dort mit genau den fünf Befunden aus CI.
+
 ---
 
 ## Korpus-Datenfluss
