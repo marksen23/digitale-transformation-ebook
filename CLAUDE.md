@@ -703,6 +703,60 @@ lokaler Checkout ist seitdem keine Auskunft mehr über den Korpus. Wächter:
 
 ---
 
+### 22. „validate-resonanzen meldet 12 × content-hash-mismatch — ist der Korpus manipuliert?"
+
+**Nein.** Die Meldung lautet „Tampering oder nachträgliche Edit?", und die
+Antwort ist beides nicht: die 12 Hashes wurden unter einem **Parser-Fehler**
+berechnet, den #196 behoben hat. Gemessen am 24.12.2026, nicht vermutet.
+
+**Der Fehler.** `extractFrageAntwort` suchte die Frage mit
+`/^##\s+Frage…([\s\S]*?)(?=\n##\s+Antwort…|$)/m`. Durch `/m` trifft `$`
+schon das **Ende der ersten Zeile**, der faule Quantor hält dort an — eine
+mehrzeilige Frage wurde also nach ihrer ersten Zeile abgeschnitten. #196
+nahm `/m` heraus; die Frage läuft seitdem bis `## Antwort`. Bei einzeiligen
+Fragen ändert das nichts, deshalb betrifft es nur 12 von 723 Dateien.
+
+**Der Beleg.** Alle **12 von 12** reproduzieren exakt unter dem Parser von
+**vor** `f8594a4`, **keine** unter dem heutigen. Zwei Gruppen:
+
+- **8 × `enkidu`** (2026-05-26, 2026-08-28): ihr `content_hash` wurde am
+  20.11.2026 von `strip-enkidu-closing.ts` neu geschrieben
+  (`event: content-edited`, `to_hash` = der heutige Wert) — mit demselben
+  `contentHashFor`, aber unter dem abschneidenden Parser. Der Hash
+  **kodiert also nachweislich die abgeschnittene Frage.**
+- **4 × `dialog`** (2026-11-11): kein `content-edited`-Ereignis, der Hash
+  stammt aus der Erzeugung. Er deckt die Frage **ohne** den Block
+  `[Leser-Antwort]`, den die Datei enthält. `weiterdenkenPrompt.ts:100` baut
+  diesen Block heute in `logPrompt`, und `resonanzLog` hasht und schreibt
+  dieselbe Zeichenkette — mit dem heutigen Code kann diese Kombination nicht
+  entstehen. Am selben 11.11. änderte `1b6cdc6a` (#58), was geloggt wird
+  (`lastUserTurn.text` → der vorbereitete Prompt). **Welcher Pfad diese vier
+  erzeugt hat, ist nicht geklärt** — nur, dass es der heutige nicht ist.
+
+**Welcher Schnitt stimmt.** Der neue. Die Datei ist der Beleg, und die
+Extraktion soll lesen, was dort steht; der alte Regex schnitt ab. Das
+Verhalten ist seit #196 festgehalten
+(`scripts/__tests__/frontmatter.test.ts` → „liest mehrzeilige Fragen
+inklusive `[Leser-Antwort]`").
+
+**Was NICHT zu tun ist.** Die 12 Hashes auf den aktuellen Inhalt
+nachzuziehen. Das löscht genau die Spur, derentwegen die Prüfung existiert,
+und wäre hier eine Daten-Änderung für ein Code-Problem. Die Warnungen sind
+ehrlich: „dieser Hash wurde nicht über diesen Text gerechnet." Offen und
+Autoren-Entscheidung: ob die 8 `enkidu` mit einem Audit-Eintrag neu gehasht
+werden (Inhalt unverändert, Kette bliebe lückenlos), ob `[Leser-Antwort]`
+in den gehashten Prompt gehört (der heutige Code sagt ja), und ob der
+Validator diese Klasse eigens benennen soll, damit sie nicht nach
+Manipulation aussieht.
+
+**Nicht zu verwechseln** mit den zwei von YAML verfälschten Hashes
+(`1371952213581e14` → `1.371952213581e+26`, `67488783e3172707` → `.inf`).
+Die waren echter Schaden, sind nachgerechnet und seit `c5f1ec8` auf
+`korpus-live` repariert — parser-unabhängig, beide Parser liefern denselben
+Wert.
+
+---
+
 ## Korpus-Datenfluss
 
 ```
