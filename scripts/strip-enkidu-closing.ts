@@ -16,7 +16,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { extractFrageAntwort, parseFrontmatter } from "./lib/frontmatter.js";
+import { extractFrageAntwort, parseFrontmatter } from "../shared/frontmatter.js";
 import { contentHashFor } from "./lib/resonanzen-utils.js";
 import { hasEnkiduClosing, stripEnkiduClosing } from "./lib/enkiduClosing.js";
 

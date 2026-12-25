@@ -22,7 +22,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseFrontmatter, extractFrageAntwort } from "./lib/frontmatter.js";
+import { parseFrontmatter, extractFrageAntwort } from "../shared/frontmatter.js";
 import { EDITORIAL_ORIGIN, KNOWN_CONTEXT_ORIGINS } from "./lib/questionAnswers.js";
 import { hasEnkiduClosing } from "./lib/enkiduClosing.js";
 import { contentHashFor } from "./lib/resonanzen-utils.js";
@@ -85,7 +85,7 @@ interface ParsedFile {
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
 // parseFrontmatter/stripQuotes/extractFrageAntwort kommen jetzt aus
-// ./lib/frontmatter.ts (geteilt mit build-resonanzen-index.ts, CRLF-robust).
+// ../shared/frontmatter.ts (geteilt mit build-resonanzen-index.ts, CRLF-robust).
 
 function loadChapterIds(): Set<string> {
   try {

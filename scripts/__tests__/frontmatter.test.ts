@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { stripQuotes, parseFrontmatter, extractFrageAntwort, normalizeNewlines } from "../lib/frontmatter.js";
+import { stripQuotes, parseFrontmatter, extractFrageAntwort, normalizeNewlines } from "../../shared/frontmatter.js";
 
 describe("normalizeNewlines", () => {
   it("converts CRLF to LF", () => {
