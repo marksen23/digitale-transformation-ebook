@@ -459,6 +459,22 @@ Der **Begründungsgang** (`content/metawerk/apparat/`, `docs/metawerk-apparat.md
 für alle acht Objekttypen. `pnpm metawerk validate` prüft ihn mit; allein
 steht er unter `pnpm metawerk apparat validate`.
 
+**Die Veröffentlichungsschwelle des Apparats ist strenger als die der Prosa:
+öffentlich wird nur `aufgenommen`.** `geprueft` bleibt im Repo (Entscheidung E7
+in `docs/metawerk-apparat.md`) — anders als bei Bestimmungen und Ausgaben, wo
+`PUBLISH_STATUSES` in `marksen23/resonanzvernunft` **beides** listet. Wer die
+Prosa-Schwelle ändert, muss zwei Repos anfassen; die Apparat-Schwelle liegt
+allein in `scripts/metawerk/apparat/export.ts` und speist nur
+`client/public/metawerk-apparat.json` und die Route `/begruendungsgang` in
+diesem Repo. Gemessen am 25.12.2026 an den 14 Pilot-Objekten: auf `geprueft`
+gesetzt ergäben sie **0** öffentliche Einträge, auf `aufgenommen` **8** (die 6
+Quellen fallen an E8 heraus, `stelle.bestaetigt_von: null`). Wächter:
+`scripts/__tests__/apparatSchwelle.test.ts` leitet die Schwelle aus der echten
+Export-Rechnung ab und hält diesen Absatz daran — ein Satz über eine Regel, den
+nichts prüft, ist nur ein Kommentar (Fallstrick #23). Den Status setzt
+ausschließlich ein Mensch: `pnpm metawerk apparat review <ID> --status … --actor …`.
+Offene Schritte und die gemessene Lage: `tasks/begruendungsgang-freigabe.md`.
+
 **Ausgaben** (`ausgaben/A<N>.md`, seit 12.12.2026) sind der erklärte Werkstand:
 ein Manifest auf geprüfte Fassungen (`BST-<slug>@v<N>`) plus menschliches
 Vorwort, erzeugt mit `pnpm metawerk ausgabe --anlass … --vorwort … --actor …`.
