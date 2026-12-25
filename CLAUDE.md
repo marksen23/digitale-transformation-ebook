@@ -116,7 +116,7 @@ Browser (Netlify)                  Render-Server (Express)
 | `ADMIN_TOKEN` | Render Env + GitHub Repo-Secrets | ja für `/admin` und den Auto-Curate-Workflow | Ohne Render-Env kein Admin-Login. Ohne GitHub-Secret schlägt `.github/workflows/auto-curate.yml` rot fehl (früher stiller Skip mit Exit 0, Lauf erschien grün, `raw`-Pool wuchs weiter). Gleicher Wert in beiden Stellen. Siehe Fallstrick #14. |
 | `EMBEDDINGS_REQUIRED` | nur im CI gesetzt (Workflow-YAML) | nein | Wenn 1 + 0 Embeddings: Workflow rot. Wenn 0/leer: Soft-warn auf Netlify-Build. |
 | `GEMINI_EMBED_MODEL` | optional ENV-Overwrite | nein | Default `gemini-embedding-001`. Falls Google das Modell deprecaten: hier umschalten ohne Code-Change. |
-| `AUTO_CURATE_*` | optional Render Env | nein | Schwellen für `/api/admin/auto-curate`: `AI_MIN` (4), `CORPUS_MIN` (0.55), `AI_REJECT` (2), `CORPUS_REJECT` (0.30), `WERK_MIN` (0.55), `CONCEPT_MIN` (0.65 — seit 2026-06-22 von 0.68 gesenkt: bei 0.68 saßen 29 sonst freigabefähige Einträge in der Totzone [0.62,0.68), cn-Median im Pool ist 0.703), `CONCEPT_REJECT` (0.62). Niedriger = aggressivere Auto-Freigabe. Default konservativ. `CONCEPT_*` = dritter (Begriffs-)Anker des triangulierten Schutzwalls. |
+| `AUTO_CURATE_*` | optional Render Env | nein | Schwellen für `/api/admin/auto-curate`: `AI_MIN` (4), `CORPUS_MIN` (0.55), `AI_REJECT` (2), `CORPUS_REJECT` (0.30), `WERK_MIN` (0.55), `CONCEPT_MIN` (0.65 — seit 2026-06-22 von 0.68 gesenkt: bei 0.68 saßen 29 sonst freigabefähige Einträge in der Totzone [0.62,0.68), cn-Median im Pool ist 0.703), `CONCEPT_REJECT` (0.62). Niedriger = aggressivere Auto-Freigabe. Default konservativ. **Gemessen am 25.12.2026 (`pnpm verify:auto-curate`, ruft den echten `classifyForAutoCurate` auf): bei `AI_MIN` 4 gibt das Gate NICHTS frei** — im `raw`-Pool steht keine 4 und keine 5 (1×27 · 2×12 · 3×225), alles ab 4 ist längst abgeflossen. Zum Vergleich liegen 83 % des menschlich kuratierten Korpus bei ≥ 3 und 149 Einträge bei genau 3: die Schwelle ist strenger als die eigene Kuratierungspraxis. Senken flutet nicht — bei `aiMin` 3 blieben 69 der 225 durch Echo (54) und `corpusVoice` (15) liegen. Die null Ablehnungen sind Absicht: die 39 Einträge mit `ai_score ≤ 2` sind exakt die redaktionellen aus Fallstrick #14, die `needsHumanDecision` abfängt. Zahlen und offene Entscheidung in `tasks/todo.md` → „AI_MIN gemessen". `CONCEPT_*` = dritter (Begriffs-)Anker des triangulierten Schutzwalls. |
 | `CONCEPT_NEW_*` | optional Render Env | nein | Schutzwall für **neue Begriffe** (`/api/admin/propose-concept`, Phase 5c): `DISTINCT_MIN` (0.10 — min. Distinktheit `1−maxCosine` zu bestehenden Begriffen, kein Beinah-Duplikat), `EVIDENCE_SIM` (0.70 — Cosine-Schwelle, ab der eine kuratierte Resonanz den Begriff „trägt"), `EVIDENCE_MIN` (1 — min. Anzahl tragender kuratierter Erkenntnisse). Höher = strenger. |
 | `CONCEPT_CAND_*` | optional (Build/CI Env) | nein | Schwellen der **Auto-Begriffs-Kandidaten** (`scripts/lib/concept-candidates-utils.ts:computeConceptCandidates`, geschrieben von `build-resonanzen-index.ts:writeConceptCandidates` → `resonanzen-concept-candidates.json`): `DISTINCT_Q` (**0.25** — Quantil der gemessenen Distinktheits-Verteilung, das schneidet; seit 12.12.2026 **statt** einer absoluten Schwelle, siehe Fallstrick #19), `DISTINCT_MIN` (ungesetzt; gesetzt = absoluter Notausgang, übergeht `DISTINCT_Q`), `EVIDENCE_MIN` (3 — min. Clustergröße), `CLUSTER_SIM` (0.78 — Greedy-Cosine-Schwelle), `MAX_FRACTION` (0.20 — Cluster, die einen größeren Bruchteil des kuratierten Korpus spannen, werden als Prompt-Template-Moden verworfen), `NOUN_SHARE` (0.40 — Mindest-Nomen-Anteil des Labels in diesem Korpus; gemessene Lücke 32 % → 49 %). Advisory-Artefakt, nur Vorbefüllung fürs Propose-Formular. |
 | `GRAVITATION_MIN_CO` | optional (Build/CI Env) | nein | Mindest-Kookkurrenz (Default 2), ab der ein Begriffspaar im **Gravitations-Verlauf** (`client/public/concept-gravitation.json`, Phase A) als werdende Verbindung zählt — gleiche Schwelle wie `MIN_CO` in `LandkartePage.tsx`. Eine Änderung macht ältere Punkte unvergleichbar; der Build warnt dann sichtbar und schreibt den Verlauf trotzdem weiter. |
@@ -128,6 +128,7 @@ Browser (Netlify)                  Render-Server (Express)
 | `VITE_RESONANZVERNUNFT_URL` | Render Env (Build + Laufzeit), Default `https://resonanzvernunft.com` | nein | Ziel der Brücke zur Denkrichtung. Ungültige Werte fallen auf die Default-Domain zurück. |
 | `VITE_RESONANZVERNUNFT_LIVE` | Render Env, Blueprint-Default `0` | nein | `1`/`true`/`yes`/`on` zeigt die Bereichsleiste und die Links „Auf resonanzvernunft.com“ an Resonanzvernunft, Resonanzimperativ, Weltfaltung und der Prinzip-Gruppe Schattenlicht. Vite brennt das ins Frontend — nach dem Umschalten neu bauen. Der Server liest dasselbe Flag zur Laufzeit (`llms-full.txt`). |
 | `RENDER_DEPLOY_HOOK_RESONANZVERNUNFT` | GitHub Actions Secret, nicht Render | nein | Deploy-Hook der Static Site resonanzvernunft.com. Workflow `.github/workflows/resonanzvernunft-deploy.yml` postet ihn bei Push auf `main`, der `content/metawerk/**`, `prompts/metawerk/spannungen.json` oder `client/src/data/conceptGraph.ts` trifft, sowie bei `workflow_dispatch`. Fehlt das Secret, überspringt ein Push weich (Exit 0, Hinweis in der Step-Summary); ein manueller Start schlägt fehl. `dry_run` prüft nur, ob das Secret gesetzt ist. Die URL nie loggen. |
+| `SYNC_PR_TOKEN` | GitHub Actions Secret, nicht Render | nein | Fine-grained PAT auf dieses Repo (Contents: write + Pull requests: write) für die beiden Sync-Workflows zwischen `main` und `korpus-live`. Fehlt es, laufen PR und Push über `GITHUB_TOKEN`: der Daten-Sync-PR bleibt bei **null Checks** (der Stand erreicht `main` ungeprüft — so rutschte am 23.12.2026 eine fehlende Kernsatz-Übersetzung durch, #206 war die Reparatur), und der Code-Sync-Push startet **keinen** `validate-corpus`-Lauf. Beide Workflows warnen dann sichtbar. Siehe Fallstrick #18. |
 | `METAWERK_PAT` | GitHub Actions Secret, nicht Render | nein | Fine-grained PAT auf dieses Repo (Contents: write + Pull requests: write) für `.github/workflows/metawerk.yml`. Fehlt es, laufen Push und Draft-PR über `GITHUB_TOKEN`; GitHub startet an so erzeugten PRs keine Workflows → `ci.yml` bleibt bei null Checks. Der Workflow warnt dann sichtbar. Siehe Fallstrick #18. |
 
 ---
@@ -700,6 +701,60 @@ und die Stelle, die ihn beschreibt (dieses Dokument), erfuhr es nicht. Ein
 lokaler Checkout ist seitdem keine Auskunft mehr über den Korpus. Wächter:
 `scripts/__tests__/korpusLiveBranch.test.ts` hält CLAUDE.md an den
 `DATA_BRANCH`, den der Workflow wirklich benutzt.
+
+---
+
+### 22. „validate-resonanzen meldet 12 × content-hash-mismatch — ist der Korpus manipuliert?"
+
+**Nein.** Die Meldung lautet „Tampering oder nachträgliche Edit?", und die
+Antwort ist beides nicht: die 12 Hashes wurden unter einem **Parser-Fehler**
+berechnet, den #196 behoben hat. Gemessen am 24.12.2026, nicht vermutet.
+
+**Der Fehler.** `extractFrageAntwort` suchte die Frage mit
+`/^##\s+Frage…([\s\S]*?)(?=\n##\s+Antwort…|$)/m`. Durch `/m` trifft `$`
+schon das **Ende der ersten Zeile**, der faule Quantor hält dort an — eine
+mehrzeilige Frage wurde also nach ihrer ersten Zeile abgeschnitten. #196
+nahm `/m` heraus; die Frage läuft seitdem bis `## Antwort`. Bei einzeiligen
+Fragen ändert das nichts, deshalb betrifft es nur 12 von 723 Dateien.
+
+**Der Beleg.** Alle **12 von 12** reproduzieren exakt unter dem Parser von
+**vor** `f8594a4`, **keine** unter dem heutigen. Zwei Gruppen:
+
+- **8 × `enkidu`** (2026-05-26, 2026-08-28): ihr `content_hash` wurde am
+  20.11.2026 von `strip-enkidu-closing.ts` neu geschrieben
+  (`event: content-edited`, `to_hash` = der heutige Wert) — mit demselben
+  `contentHashFor`, aber unter dem abschneidenden Parser. Der Hash
+  **kodiert also nachweislich die abgeschnittene Frage.**
+- **4 × `dialog`** (2026-11-11): kein `content-edited`-Ereignis, der Hash
+  stammt aus der Erzeugung. Er deckt die Frage **ohne** den Block
+  `[Leser-Antwort]`, den die Datei enthält. `weiterdenkenPrompt.ts:100` baut
+  diesen Block heute in `logPrompt`, und `resonanzLog` hasht und schreibt
+  dieselbe Zeichenkette — mit dem heutigen Code kann diese Kombination nicht
+  entstehen. Am selben 11.11. änderte `1b6cdc6a` (#58), was geloggt wird
+  (`lastUserTurn.text` → der vorbereitete Prompt). **Welcher Pfad diese vier
+  erzeugt hat, ist nicht geklärt** — nur, dass es der heutige nicht ist.
+
+**Welcher Schnitt stimmt.** Der neue. Die Datei ist der Beleg, und die
+Extraktion soll lesen, was dort steht; der alte Regex schnitt ab. Das
+Verhalten ist seit #196 festgehalten
+(`scripts/__tests__/frontmatter.test.ts` → „liest mehrzeilige Fragen
+inklusive `[Leser-Antwort]`").
+
+**Was NICHT zu tun ist.** Die 12 Hashes auf den aktuellen Inhalt
+nachzuziehen. Das löscht genau die Spur, derentwegen die Prüfung existiert,
+und wäre hier eine Daten-Änderung für ein Code-Problem. Die Warnungen sind
+ehrlich: „dieser Hash wurde nicht über diesen Text gerechnet." Offen und
+Autoren-Entscheidung: ob die 8 `enkidu` mit einem Audit-Eintrag neu gehasht
+werden (Inhalt unverändert, Kette bliebe lückenlos), ob `[Leser-Antwort]`
+in den gehashten Prompt gehört (der heutige Code sagt ja), und ob der
+Validator diese Klasse eigens benennen soll, damit sie nicht nach
+Manipulation aussieht.
+
+**Nicht zu verwechseln** mit den zwei von YAML verfälschten Hashes
+(`1371952213581e14` → `1.371952213581e+26`, `67488783e3172707` → `.inf`).
+Die waren echter Schaden, sind nachgerechnet und seit `c5f1ec8` auf
+`korpus-live` repariert — parser-unabhängig, beide Parser liefern denselben
+Wert.
 
 ---
 

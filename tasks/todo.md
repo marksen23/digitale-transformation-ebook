@@ -286,6 +286,7 @@ Korpus-Daten auf `korpus-live` repariert werden und nicht auf `main`.
       sie auf `main` zurückgedreht, auf `korpus-live` kamen sie nie an
       (`validate-resonanzen` meldet beide als Warnung)
 - [ ] `SYNC_PR_TOKEN` als Repo-Secret, damit der Sync-PR Checks bekommt (#18)
+      → **priorisiert am 25.12.2026**, Einzelheiten am Ende dieser Datei
 
 ### Beim Bauen des Spiegel-Syncs zusätzlich gefunden (23.12.2026)
 
@@ -303,3 +304,144 @@ Probelauf gegen die echten Branches (Wegwerf-Worktree, nichts gepusht):
 71 Code-Pfade, 0 Datenpfade, eine Löschung — ein Streu-File unter `.claire/`,
 das der `pre-score`-Commit `74452fa` versehentlich mitschrieb und das es auf
 `main` nicht gibt. Details in `docs/korpus-live-code-rueckfuehrung.md` → 5.
+
+---
+
+## Als Nächstes: `SYNC_PR_TOKEN` (25.12.2026, von Markus priorisiert)
+
+Das Secret fehlt weiterhin. Direkt prüfen kann ich es nicht — der Proxy
+sperrt `actions/secrets` (HTTP 403) —, aber der Stellvertreter ist eindeutig:
+
+| Sync-PR | Autor | Checks auf dem Head |
+|---|---|---|
+| #198 (19.12., gemergt) | `github-actions[bot]` | **0** |
+| #210 (24.12., offen) | `github-actions[bot]` | **0** |
+
+Das ist genau Fallstrick #18: ein PR, den der Actions-`GITHUB_TOKEN` anlegt,
+startet keine weiteren Workflows. Der Datenstand erreicht `main` also
+ungeprüft — am 23.12. ist genau dadurch die fehlende Kernsatz-Übersetzung
+durchgerutscht (#206 war die Reparatur).
+
+**Was zu tun ist — nur Markus kann das.** Ein Token gehört nicht in diesen
+Chat und nicht in meine Hände.
+
+- Fine-grained PAT auf **dieses** Repo, Rechte: **Contents: write** +
+  **Pull requests: write** — dieselbe Form wie `METAWERK_PAT` (Fallstrick #18).
+- Ablegen unter Settings → Secrets and variables → Actions → `SYNC_PR_TOKEN`.
+- Kein Code-Change nötig: `sync-korpus-live.yml` und
+  `sync-code-to-korpus-live.yml` lesen beide bereits
+  `secrets.SYNC_PR_TOKEN || secrets.GITHUB_TOKEN`.
+
+**Was sich danach ändert.** Sync-PRs bekommen `check` und `agent-policy` wie
+ein menschlicher PR; der Commit bleibt von `github-actions[bot]` signiert,
+die Herkunft bleibt sichtbar. Und der Code-Sync-Push nach `korpus-live`
+startet dann sofort einen `validate-corpus`-Lauf, statt auf den nächsten
+Live-Append-Commit zu warten.
+
+**Offen und bewusst nicht gebaut:** solange das Secret fehlt, fallen beide
+Sync-Workflows **still** auf den `GITHUB_TOKEN` zurück. `metawerk.yml` sagt
+in demselben Fall per `::warning::`, dass CI nicht startet und was fehlt —
+dieselbe Lehre wie Fallstrick #14. Die zwei Sync-Workflows könnten das auch;
+das wäre ein kleiner, eigener PR und wartet auf eine Entscheidung.
+
+- [ ] `SYNC_PR_TOKEN` setzen — Markus
+- [ ] danach prüfen, ob der nächste Sync-PR Checks bekommt
+- [ ] optional: sichtbare Warnung statt stillem Fallback in beiden
+      Sync-Workflows
+
+---
+
+## AI_MIN gemessen (25.12.2026)
+
+Gemessen gegen `korpus-live` (Index vom 24.12., 714 Einträge, 264 `raw`) mit
+`pnpm verify:auto-curate` — der Messung, die **den echten Klassifizierer**
+aufruft, nicht eine Nachbildung.
+
+### Was tatsächlich der Fall ist
+
+`ai_score` im `raw`-Pool: **1×27 · 2×12 · 3×225**. Keine einzige 4, keine 5.
+Damit:
+
+| aiMin | freigeben | ablehnen | Mensch |
+|---|---|---|---|
+| **4** (geltend) | **0** | 0 | 264 |
+| 3.5 | 0 | 0 | 264 |
+| 3 | 156 | 0 | 108 |
+| 2.5 | 156 | 0 | 108 |
+
+Die Auto-Kuratierung gibt also **nichts** frei und hat das auch nie getan —
+der tägliche Lauf ist seit Tagen grün und folgenlos. Das ist kein Defekt:
+alles ab 4 ist längst abgeflossen, die 225 Dreien sind der Bodensatz.
+
+**Die null Ablehnungen sind kein Fehler, sondern ein Erfolg.** Die 39
+Einträge mit `ai_score ≤ 2` sind **exakt** die 37 redaktionellen plus 2
+Duell-Beiträge aus Fallstrick #14. `needsHumanDecision` fängt sie alle, bevor
+die harte Ablehnung greift. Der Schutz, der nach dem 20.–22.12. eingebaut
+wurde, arbeitet genau wie gedacht.
+
+### Das Argument, das die Frage beantwortet
+
+Was Markus selbst kuratiert hat (401 Einträge, 281 davon bewertet):
+
+| | trifft | Anteil |
+|---|---|---|
+| `ai_score ≥ 4` (geltende Schwelle) | 85 | **30 %** |
+| `ai_score ≥ 3` | 234 | **83 %** |
+
+**149 kuratierte Einträge stehen bei genau 3** — mehr als bei jeder anderen
+Note. Die Schwelle ist damit deutlich strenger als die eigene
+Kuratierungspraxis: 70 % des kuratierten Korpus hätte sie nie durchgelassen.
+
+### Was ein Senken nicht täte
+
+Fluten. Von den 225 Dreien blieben auch bei `aiMin=2.5` **69 liegen**, und
+zwar durch die anderen Anker: 54 × Echo (Near-Duplikate), 15 × `corpusVoice`
+unter Schwelle. Der triangulierte Wall bindet weiter. Die 156, die frei
+würden, stehen auf soliden Ankern:
+
+| Anker | min | median | max |
+|---|---|---|---|
+| `corpusVoice` (Gate 0.55) | 0.682 | 0.758 | 0.824 |
+| `conceptVoice` (Gate 0.65) | **0.650** | 0.712 | 0.857 |
+| `werkVoice` (Gate 0.55) | 0.756 | 0.810 | 0.871 |
+
+Bindender Anker ist `conceptVoice` — sein Minimum liegt exakt auf der
+Schwelle.
+
+### Was die Zahlen nicht sagen
+
+Was eine 3 inhaltlich bedeutet. Die Begründungen des Richters lauten
+sinngemäß „stilistisch gefällig, reproduziert jedoch nur bekannte …",
+„paraphrasiert das Begriffsnetz stilsicher …" — also kompetent, aber
+abgeleitet. 156 solche Einträge auf einmal freizugeben ist etwas anderes, als
+über Monate 149 von Hand freizugeben. Das ist eine Autoren-Entscheidung, und
+die Messung trifft sie nicht.
+
+### Empfehlung
+
+**`AUTO_CURATE_AI_MIN` auf 3.** Begründung ist nicht „4 fühlt sich hoch an",
+sondern die eigene Praxis: 83 % des kuratierten Korpus liegt darüber, 149
+Einträge liegen genau darauf. Bei 4 ist der Mechanismus eine Attrappe.
+
+Wenn 156 auf einmal zu viel sind, wäre der nächstliegende Hebel ein
+strengerer Begriffs-Anker — mit einem **Vorbehalt**: `conceptMin` wurde am
+22.06.2026 bewusst von 0.68 auf 0.65 gesenkt, weil bei 0.68 29 sonst
+freigabefähige Einträge in der Totzone saßen. Ihn anzuheben kehrt diese
+Entscheidung um. Gemessen, falls doch:
+
+| `conceptMin` | freigegeben bei `aiMin=3` |
+|---|---|
+| 0.65 (geltend) | 156 |
+| 0.68 | 126 |
+| 0.71 | 82 |
+| 0.75 | 28 |
+
+- [ ] `AUTO_CURATE_AI_MIN` entscheiden — Markus (Render-Env oder `/admin` → Konfiguration)
+- [ ] danach einen Lauf beobachten: `/admin` → Auto-Kuratierung, `preview` vor `apply`
+
+### Was diese Messung nicht sieht
+
+In `/admin` gespeicherte Overrides und die Render-Env. Steht dort etwas
+anderes als 4, gilt das. `content/admin-config.json` existiert auf
+`korpus-live` nicht, gespeicherte Overrides gibt es also keine; die Render-Env
+kann ich von hier nicht lesen.

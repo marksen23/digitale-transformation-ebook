@@ -479,3 +479,77 @@ describe("Spiegel-Sync main nach korpus-live", () => {
     }
   });
 });
+
+/**
+ * Ein fehlendes Secret darf kein stummer Zustand sein — die Lehre aus den
+ * Fallstricken #14 und #18. Geprüft wird deshalb nicht „diese zwei Dateien
+ * warnen", sondern die Regel: **wer auf GITHUB_TOKEN zurückfällt, muss es
+ * sagen.** Eine Aufzählung von Namen altert, eine Regel nicht (#20).
+ */
+describe("der Rückfall auf GITHUB_TOKEN ist nie stumm", () => {
+  /** Workflows, die `secrets.SYNC_PR_TOKEN || secrets.GITHUB_TOKEN` benutzen. */
+  function mitTokenRueckfall(): string[] {
+    const dir = path.join(ROOT, ".github/workflows");
+    return fs
+      .readdirSync(dir)
+      .filter((f) => f.endsWith(".yml") || f.endsWith(".yaml"))
+      .filter((f) =>
+        /secrets\.SYNC_PR_TOKEN\s*\|\|\s*secrets\.GITHUB_TOKEN/.test(
+          fs.readFileSync(path.join(dir, f), "utf8"),
+        ),
+      )
+      .sort();
+  }
+
+  it("findet überhaupt Workflows mit diesem Rückfall", () => {
+    // Fängt den Fall ab, dass ein Umbau die Suche ins Leere laufen lässt und
+    // die folgenden Prüfungen dann nichts mehr prüfen.
+    expect(mitTokenRueckfall()).toEqual([
+      "sync-code-to-korpus-live.yml",
+      "sync-korpus-live.yml",
+    ]);
+  });
+
+  it.each(mitTokenRueckfall())("%s meldet die Token-Lage", (datei) => {
+    const text = read(`.github/workflows/${datei}`);
+
+    // Die Anwesenheit wird aus dem Secret selbst abgeleitet, nicht geraten.
+    expect(text, "Präsenz-Flag aus secrets.SYNC_PR_TOKEN").toMatch(
+      /HAS_PAT:\s*\$\{\{\s*secrets\.SYNC_PR_TOKEN\s*!=\s*''\s*\}\}/,
+    );
+
+    // Fehlt das Secret, steht eine sichtbare Warnung im Log — kein echo,
+    // das in 300 Zeilen Lauf-Ausgabe untergeht.
+    const warnung = /::warning title=Kein SYNC_PR_TOKEN::([^"]+)/.exec(text);
+    expect(warnung?.[1], "::warning bei fehlendem SYNC_PR_TOKEN").toBeTruthy();
+
+    // Und sie sagt, was zu tun ist. Eine Warnung ohne Abhilfe verschiebt das
+    // Rätsel nur.
+    expect(warnung![1]).toContain("SYNC_PR_TOKEN setzen");
+    expect(warnung![1]).toMatch(/Contents: write.*Pull requests: write/);
+  });
+
+  it("nennt beide Male die richtige Folge, nicht dieselbe Floskel", () => {
+    // Die zwei Verluste sind verschieden: beim Daten-Sync fehlen dem PR die
+    // Checks, beim Code-Sync startet der Push keinen Rebuild. Eine
+    // gemeinsame Formulierung wäre für je einen der beiden falsch.
+    const daten = read(".github/workflows/sync-korpus-live.yml");
+    const code = read(".github/workflows/sync-code-to-korpus-live.yml");
+
+    expect(daten).toMatch(/::warning title=Kein SYNC_PR_TOKEN::[^"]*null Checks/);
+    expect(code).toMatch(/::warning title=Kein SYNC_PR_TOKEN::[^"]*validate-corpus-Lauf/);
+
+    const satz = (t: string) => /::warning title=Kein SYNC_PR_TOKEN::([^"]+)/.exec(t)![1];
+    expect(satz(daten)).not.toEqual(satz(code));
+  });
+
+  it("die Warn-Schritte laufen vor dem Schritt, der den Token braucht", () => {
+    for (const datei of mitTokenRueckfall()) {
+      const text = read(`.github/workflows/${datei}`);
+      const warn = text.indexOf("- name: Token-Lage melden");
+      const nutzung = text.indexOf("token: ${{ secrets.SYNC_PR_TOKEN");
+      expect(warn, `Token-Lage-Schritt in ${datei}`).toBeGreaterThan(-1);
+      expect(warn, `Warnung vor der Nutzung in ${datei}`).toBeLessThan(nutzung);
+    }
+  });
+});

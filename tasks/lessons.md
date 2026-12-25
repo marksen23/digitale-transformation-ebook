@@ -184,3 +184,39 @@ jetzt — dass die Prüfung vor dem Ausstieg steht, nicht nur vor dem Push.
 Dasselbe Muster wie die Fallstricke #14/#16/#18/#19/#20: eine Regel
 existiert, wird geprüft, aber die Stelle, die sie erfüllen soll, erfährt es
 nicht. Hier war die Stelle der eigene Probemodus.
+
+## 2026-12-25 — „Tampering oder nachträgliche Edit?" war beides nicht
+
+Zwölf Einträge meldeten `content-hash-mismatch`. Die Meldung des Validators
+nennt als Verdacht Manipulation oder nachträgliche Bearbeitung — und beides
+traf nicht zu. Die Hashes waren unter einem Parser-Fehler berechnet worden,
+den #196 behoben hat: ein `/m` im Frage-Regex ließ `$` schon am Ende der
+ersten Zeile greifen, mehrzeilige Fragen wurden abgeschnitten.
+
+Was mich zum Fund führte, war nicht Nachdenken, sondern eine Probe: alle
+zwölf gegen den **alten** Parser rechnen. 12 von 12 gingen auf, 0 unter dem
+neuen. Vorher hatte ich drei Zeilenumbruch-Varianten durchprobiert — alle
+widerlegt. Die Vermutung „abschließender Zeilenumbruch" war plausibel,
+begründet und falsch.
+
+Drei Lehren:
+
+1. **Die Formulierung eines Prüfers ist eine Hypothese, kein Befund.**
+   „Tampering?" stand zwölfmal da und war zwölfmal falsch. Hätte ich den
+   Hashes geglaubt statt sie nachzurechnen, hätte ich entweder Alarm
+   geschlagen oder — schlimmer — sie „repariert" und damit die einzige Spur
+   gelöscht, die der Mechanismus erzeugt.
+2. **Ein Code-Problem repariert man nicht in den Daten.** Die zwölf Hashes
+   auf den aktuellen Inhalt nachzuziehen hätte die Warnungen sofort
+   stillgelegt. Es hätte auch die neue Extraktion als Wahrheit
+   festgeschrieben und die Prüfung für diese Einträge dauerhaft entwertet.
+3. **Sagen, wo die Messung endet.** Bei 8 der 12 ist die Ursache belegt (das
+   Strip-Skript schrieb den Hash unter dem alten Parser, der audit_trail
+   zeigt es). Bei den 4 `dialog`-Einträgen weiß ich, dass der heutige
+   Code-Pfad sie nicht erzeugt haben kann, aber nicht, welcher es war. Das
+   steht so in Fallstrick #22 — als offene Stelle, nicht als Erklärung.
+
+Methodennotiz: der lokale Klon ist flach (50 Commits), `git log -S` meldete
+deshalb den ältesten vorhandenen Commit als „Einführung" einer Zeile, die
+Monate älter ist. Für Herkunftsfragen die API nehmen, nicht den Checkout —
+dieselbe Lehre wie am 23.12. („ein Checkout ist keine Auskunft").
