@@ -13,6 +13,7 @@ import { useEffect, useState } from "react";
 import { useLocation } from "wouter";
 import { useTheme } from "@/contexts/ThemeContext";
 import { C_DARK, C_LIGHT, MAX_WIDTH, MONO, SERIF, DISPLAY, type Palette } from "@/lib/theme";
+import AreaLinks from "@/components/AreaLinks";
 import SiteFooter from "@/components/SiteFooter";
 import { NODES, EDGES } from "@/data/conceptGraph";
 import { PHILOSOPHERS, TRADITIONS } from "@/data/philosophyMap";
@@ -114,6 +115,9 @@ export default function ErkundenPage() {
         <p style={{ fontFamily: MONO, fontSize: "0.62rem", letterSpacing: "0.04em", color: c.muted, marginBottom: "2rem" }}>
           {EDGES.length} kanonische Kanten im Begriffsnetz · alle drei Ansichten teilen sich dieselben Begriffe.
         </p>
+
+        <h2 style={{ margin: "0 0 0.2rem", fontFamily: DISPLAY, fontSize: "1.3rem", color: c.textBright }}>Am einzelnen Begriff</h2>
+        <AreaLinks c={c} hub="/erkunden" />
 
         <SiteFooter c={c} />
       </div>

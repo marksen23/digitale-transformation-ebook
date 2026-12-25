@@ -17,4 +17,9 @@ describe("areasSource", () => {
     expect(hit?.title).toBe("Hörfassung");
     expect(hit?.snippet).toBe("Lesen");
   });
+
+  it("still finds areas that left the menu for a hub page", () => {
+    expect(areasSource.search("Statistik").map(h => h.anchor)).toContain("/statistik");
+    expect(areasSource.search("Duelle").map(h => h.anchor)).toContain("/duelle");
+  });
 });

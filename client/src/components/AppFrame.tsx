@@ -26,7 +26,7 @@ import OnboardingHint from "@/components/OnboardingHint";
 import { useT, useLocale, switchLocaleHref } from "@/i18n";
 import { GlobalSearch } from "@/components/search/GlobalSearch";
 import { useIsMobile } from "@/hooks/useMobile";
-import { navClustersFor } from "@/lib/siteNav";
+import { isNavItemActive, navClustersFor } from "@/lib/siteNav";
 import { localizeHref, stripLocale } from "@/lib/localePath";
 
 const FRAME_HEIGHT_TOOL = 48;
@@ -180,7 +180,7 @@ export default function AppFrame({ children }: { children: React.ReactNode }) {
             dieselbe „subtile Disclosure"-Geste wie WerkPage's Werkzeuge-Menü. */}
         <nav className="appframe-nav-inline" style={{ display: "flex", gap: "0.1rem", position: "relative" }}>
           {CLUSTERS.map(cluster => {
-            const clusterActive = cluster.items.some(item => item.match.test(location));
+            const clusterActive = cluster.items.some(item => isNavItemActive(item, location));
             const open = openCluster === cluster.key;
             return (
               <div key={cluster.key} style={{ position: "relative" }}>
@@ -218,7 +218,7 @@ export default function AppFrame({ children }: { children: React.ReactNode }) {
                     }}
                   >
                     {cluster.items.map(item => {
-                      const active = item.match.test(location);
+                      const active = isNavItemActive(item, location);
                       const href = localizeHref(item.href, locale);
                       return (
                         <Link
@@ -361,7 +361,7 @@ export default function AppFrame({ children }: { children: React.ReactNode }) {
               {t(cluster.i18nKey)}
             </div>
             {cluster.items.map(item => {
-              const active = item.match.test(location);
+              const active = isNavItemActive(item, location);
               const href = localizeHref(item.href, locale);
               return (
                 <Link

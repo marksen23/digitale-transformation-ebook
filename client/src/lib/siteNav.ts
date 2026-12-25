@@ -9,6 +9,10 @@
  * AppFrame-Drawer) — öffentliche Ecke, aber kein Cluster-Eintrag auf dem
  * Desktop, wie bisher.
  */
+/** Mehr Einträge pro Cluster machen aus dem Menü wieder ein Regal. Neue
+ *  Bereiche gehören dann mit `under` auf eine Sammelseite. */
+export const MAX_CLUSTER_ITEMS = 5;
+
 export type NavSurface = "appFrame" | "mobileIndex";
 
 export interface SiteNavItem {
@@ -19,6 +23,11 @@ export interface SiteNavItem {
   match: RegExp;
   /** Rechte Mono-Spalte im Mobile-Index, Fallback wenn kein Zähler da ist. */
   mobileSub?: string;
+  /** Sammelseite, unter der dieser Bereich liegt. Er steht dann in keinem
+   *  Menü, bleibt aber über die Sammelseite und die Bereichssuche erreichbar. */
+  under?: string;
+  /** Ein Satz für die Sammelseite; Pflicht, sobald `under` gesetzt ist. */
+  hint?: string;
   /** Fehlt die Angabe, erscheint der Eintrag auf beiden Flächen. */
   surfaces?: NavSurface[];
 }
@@ -50,8 +59,10 @@ export const SITE_NAV_CLUSTERS: SiteNavCluster[] = [
       { href: "/suche",        label: "Suche",        i18nKey: "nav.suche",             match: /^\/suche/,        mobileSub: "STELLEN" },
       { href: "/begriffsnetz", label: "Begriffsnetz", i18nKey: "nav.begriffsnetz",      match: /^\/begriffsnetz/, mobileSub: "KARTE" },
       { href: "/landkarte",    label: "Landkarte",    i18nKey: "nav.landkarte",         match: /^\/landkarte/,    mobileSub: "WISSEN" },
-      { href: "/begriffe",     label: "Begriffe",     i18nKey: "nav.begriffe",          match: /^\/begriff/,      mobileSub: "WORT" },
-      { href: "/duelle",       label: "Duelle",       i18nKey: "nav.duelle",            match: /^\/duelle/,       mobileSub: "STIMME" },
+      { href: "/begriffe",     label: "Begriffe",     i18nKey: "nav.begriffe",          match: /^\/begriff(e$|\/)/, mobileSub: "WORT",
+        under: "/erkunden", hint: "Jeder Begriff auf einer eigenen Seite, mit seinen Verbindungen." },
+      { href: "/duelle",       label: "Duelle",       i18nKey: "nav.duelle",            match: /^\/duelle/,       mobileSub: "STIMME",
+        under: "/erkunden", hint: "Zwei Begriffe, eine Stimme, eine Begründung." },
       { href: "/philosophie",  label: "Philosophie",  i18nKey: "nav.philosophie",       match: /^\/philosophie/,  mobileSub: "VERORTUNG" },
     ],
   },
@@ -63,11 +74,16 @@ export const SITE_NAV_CLUSTERS: SiteNavCluster[] = [
       { href: "/enkidu",       label: "Enkidu",       i18nKey: "nav.enkidu",       match: /^\/enkidu/,       mobileSub: "BEGEGNUNG" },
       { href: "/fragen",       label: "Fragen",       i18nKey: "nav.fragen",       match: /^\/fragen/,       mobileSub: "OFFEN" },
       { href: "/erkenntnisse", label: "Erkenntnisse", i18nKey: "nav.erkenntnisse", match: /^\/erkenntnisse/ },
-      { href: "/herkunft", label: "Herkunft", i18nKey: "nav.herkunft", match: /^\/herkunft/, mobileSub: "MODELL" },
-      { href: "/begruendungsgang", label: "Begründungsgang", i18nKey: "nav.begruendungsgang", match: /^\/begruendungsgang/, mobileSub: "GANG" },
+      { href: "/herkunft", label: "Herkunft", i18nKey: "nav.herkunft", match: /^\/herkunft/, mobileSub: "MODELL",
+        under: "/wachstum", hint: "Was von einem Modell stammt und was ein Mensch freigegeben hat." },
+      { href: "/begruendungsgang", label: "Begründungsgang", i18nKey: "nav.begruendungsgang", match: /^\/begruendungsgang/, mobileSub: "GANG",
+        under: "/wachstum", hint: "Aufgenommene Argumente mit Prämissen, Schlussform und Folgerung." },
       { href: "/resonanzen",   label: "Wissen",       i18nKey: "nav.resonanzen",   match: /^\/resonanzen/,   mobileSub: "BEGEGNUNGEN" },
-      { href: "/live",         label: "Live",         i18nKey: "nav.live",         match: /^\/live/,         mobileSub: "STROM" },
-      { href: "/statistik",    label: "Statistik",    i18nKey: "nav.statistik",    match: /^\/statistik/,    mobileSub: "ZAHLEN" },
+      { href: "/live",         label: "Live",         i18nKey: "nav.live",         match: /^\/live/,         mobileSub: "STROM",
+        under: "/wachstum", hint: "Die jüngsten Begegnungen, das Neueste zuerst." },
+      { href: "/statistik",    label: "Statistik",    i18nKey: "nav.statistik",    match: /^\/statistik/,    mobileSub: "ZAHLEN",
+        under: "/wachstum", hint: "Wie sich der Korpus auf Bereiche, Status und Monate verteilt." },
+      { href: "/wachstum",     label: "Wie das Werk wächst", i18nKey: "nav.wachstum", match: /^\/wachstum/, mobileSub: "EINBLICKE" },
       { href: "/status",       label: "Status",       i18nKey: "nav.status",       match: /^\/status/,       mobileSub: "ÖFFENTLICH", surfaces: ["mobileIndex"] },
     ],
   },
@@ -87,11 +103,21 @@ export function navClustersFor(surface: NavSurface): SiteNavCluster[] {
   return SITE_NAV_CLUSTERS
     .map(cluster => ({
       ...cluster,
-      items: cluster.items.filter(item => !item.surfaces || item.surfaces.includes(surface)),
+      items: cluster.items.filter(item => !item.under && (!item.surfaces || item.surfaces.includes(surface))),
     }))
     .filter(cluster => cluster.items.length > 0);
 }
 
 export function navItemsFor(surface: NavSurface): SiteNavItem[] {
   return navClustersFor(surface).flatMap(cluster => cluster.items);
+}
+
+/** Bereiche einer Sammelseite, in Katalog-Reihenfolge. */
+export function navItemsUnder(hub: string): SiteNavItem[] {
+  return SITE_NAV_CLUSTERS.flatMap(cluster => cluster.items).filter(item => item.under === hub);
+}
+
+/** Aktiv ist ein Menüpunkt auch auf den Seiten, die unter ihm liegen. */
+export function isNavItemActive(item: SiteNavItem, path: string): boolean {
+  return item.match.test(path) || navItemsUnder(item.href).some(child => child.match.test(path));
 }

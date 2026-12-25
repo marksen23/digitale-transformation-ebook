@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
+  MAX_CLUSTER_ITEMS,
   SITE_NAV_CLUSTERS,
+  isNavItemActive,
   navClustersFor,
   navItemsFor,
+  navItemsUnder,
 } from "@/lib/siteNav";
 
 describe("siteNav", () => {
@@ -43,12 +46,39 @@ describe("siteNav", () => {
     expect(appFrame.filter(href => !mobile.has(href))).toEqual([]);
   });
 
-  it("lists the Begründungsgang on both surfaces", () => {
-    expect(navItemsFor("appFrame").map(i => i.href)).toContain("/begruendungsgang");
-    expect(navItemsFor("mobileIndex").map(i => i.href)).toContain("/begruendungsgang");
-    const gang = navItemsFor("mobileIndex").find(i => i.href === "/begruendungsgang");
-    expect(gang?.label).toBe("Begründungsgang");
-    expect(gang?.match.test("/begruendungsgang")).toBe(true);
+  it("keeps every menu cluster short enough to read", () => {
+    const tooLong = navClustersFor("appFrame")
+      .filter(c => c.items.length > MAX_CLUSTER_ITEMS).map(c => c.key);
+    expect(tooLong).toEqual([]);
+  });
+
+  it("puts bundled areas on a hub that is itself in both menus", () => {
+    const bundled = SITE_NAV_CLUSTERS.flatMap(c => c.items).filter(i => i.under);
+    expect(navItemsUnder("/wachstum").map(i => i.href).sort())
+      .toEqual(["/begruendungsgang", "/herkunft", "/live", "/statistik"]);
+    for (const item of bundled) {
+      expect(item.hint, item.href).toBeTruthy();
+      for (const surface of ["appFrame", "mobileIndex"] as const) {
+        const hrefs = navItemsFor(surface).map(i => i.href);
+        expect(hrefs, item.href).toContain(item.under);
+        expect(hrefs).not.toContain(item.href);
+      }
+    }
+  });
+
+  it("marks the hub as active on its bundled pages", () => {
+    const hub = navItemsFor("appFrame").find(i => i.href === "/wachstum")!;
+    expect(isNavItemActive(hub, "/statistik")).toBe(true);
+    expect(isNavItemActive(hub, "/fragen")).toBe(false);
+  });
+
+  it("marks exactly one menu entry per page", () => {
+    const paths = [...SITE_NAV_CLUSTERS.flatMap(c => c.items.map(i => i.href)), "/begriff/echo"]
+      .filter(p => p !== "/status");
+    for (const path of paths) {
+      const active = navItemsFor("appFrame").filter(i => isNavItemActive(i, path)).map(i => i.href);
+      expect(active, path).toHaveLength(1);
+    }
   });
 
   it("places Enkidu first in the Mitdenken cluster", () => {
