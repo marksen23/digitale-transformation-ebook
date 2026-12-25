@@ -188,6 +188,52 @@ describe("Filter", () => {
     expect(echt.gueltig).toHaveLength(1);
   });
 
+  // Der Prompt zeigt jeden Chunk als `[werk:<id>]`, die Nachschlage-Map ist
+  // nach der blanken ID geschlüsselt. Gibt das Modell die ID so zurück, wie es
+  // sie gelesen hat, fiel der Kandidat bis zum 25.12.2026 mit
+  // `chunk-unbekannt` heraus — an jenem Tag 8 von 8 im Abschnitt
+  // teil-vi-resonanzimperativ (Lauf 51866618158), obwohl alle acht IDs
+  // existieren und alle acht im Fenster des Abschnitts liegen. Der Prüfer
+  // nannte das „gehört nicht zum Abschnitt", und das stimmte nicht.
+  it("nimmt eine Chunk-ID auch mit werk:-Präfix an, so wie der Prompt sie zeigt", () => {
+    const mitPraefix = filterThesen(
+      {
+        kandidaten: [
+          { satz: "Ein Satz zur Stelle.", zitat: ZITAT, chunk: `werk:${CHUNK}`, art: "these", begriffe: [] },
+        ],
+      },
+      ctx
+    );
+    expect(mitPraefix.verworfen, "mit Präfix darf nichts verworfen werden").toEqual([]);
+    expect(mitPraefix.gueltig).toHaveLength(1);
+    // Der Anker trägt das Präfix danach genau einmal, nicht doppelt.
+    expect(mitPraefix.gueltig[0]?.chunkId).toBe(CHUNK);
+
+    // Ohne Präfix bleibt es wie bisher.
+    const ohne = filterThesen(
+      {
+        kandidaten: [
+          { satz: "Derselbe Satz, blanke ID.", zitat: ZITAT, chunk: CHUNK, art: "these", begriffe: [] },
+        ],
+      },
+      ctx
+    );
+    expect(ohne.gueltig).toHaveLength(1);
+
+    // Eine ID, die es wirklich nicht gibt, bleibt verworfen — sonst prüfte
+    // dieser Zweig nichts mehr.
+    const erfunden = filterThesen(
+      {
+        kandidaten: [
+          { satz: "Satz zu einer erfundenen Stelle.", zitat: ZITAT, chunk: "werk:ffffffffffff", art: "these", begriffe: [] },
+        ],
+      },
+      ctx
+    );
+    expect(erfunden.gueltig).toEqual([]);
+    expect(erfunden.verworfen[0]?.grund).toBe("chunk-unbekannt");
+  });
+
   it("erkennt eine Dublette am Zitat, im Bestand und innerhalb des Laufs", () => {
     const imLauf = filterThesen(
       {
