@@ -22,6 +22,7 @@ import {
   unbegruendetePraemissen,
 } from "../metawerk/apparat/graph";
 import { zitatInChunk } from "../metawerk/apparat/zitat";
+import { STATUS } from "../metawerk/lib/schema";
 import {
   compareApparatRevision,
   hashText,
@@ -215,11 +216,31 @@ describe("Pilot: Spannung 2, Teil V 1.3", () => {
     ])
       expect(namen.some(d => d.includes(id))).toBe(true);
   });
-  it("trägt nur wörtliche Zitate, raw, vorläufig, ohne bestätigte Lesart", () => {
+  // Hier stand bis zum 25.12.2026 `status === "raw"` und `model === "keines"`
+  // über JEDE Apparat-Datei — und `loadApparat()` lädt den ganzen Apparat, nicht
+  // nur den Piloten. Beides war ein Moment, keine Regel, und beides sperrte
+  // genau die nächsten Schritte:
+  //   · `status`: eine einzige menschliche Prüfung macht den Test rot
+  //     (nachgestellt: `pnpm metawerk apparat review … --status geprueft` →
+  //     „expected 'geprueft' to be 'raw'"). Der Status SOLL sich ändern.
+  //   · `model`: ein maschinell erzeugtes Objekt nennt sein Modell — so sagt es
+  //     `lauf.ts` („nennt das Modell") und CLAUDE.md über das Laufprotokoll.
+  //     Am 25.12. brach daran der erste echte Apparat-Lauf (PR #227).
+  // Geblieben ist, was wirklich gilt: `vorlaeufig` (vom Validator als Regel
+  // `nie-vollendet` erzwungen), die Wörtlichkeit der Werkzitate, und dass
+  // Herkunft und Modell zusammenpassen.
+  it("trägt nur wörtliche Zitate, bleibt vorläufig, Herkunft und Modell passen zusammen", () => {
     for (const d of bestand.dateien) {
-      expect(d.rec.status).toBe("raw");
+      expect(STATUS, `Status von ${d.rec.id}`).toContain(d.rec.status);
       expect(d.rec.vorlaeufig).toBe(true);
-      if ("model" in d.rec) expect(d.rec.model).toBe("keines");
+      // Nur diese eine Richtung gilt: was von Hand kommt, nennt kein Modell.
+      // Die Umkehrung NICHT — `ARG-vierfache-abgrenzung-rosa` trägt
+      // `herkunft: meta-rekonstruktion` und `model: keines`, weil der Pilot
+      // vom 18.12.2026 von Hand rekonstruiert wurde. Eine Herkunft sagt also
+      // nicht, dass ein Modell im Spiel war; das wäre hier erfunden.
+      if ("model" in d.rec && (d.rec.herkunft === "werk-zitat" || d.rec.herkunft === "human-redaktion")) {
+        expect(d.rec.model, `${d.rec.id} kommt von Hand`).toBe("keines");
+      }
     }
     const arg = bestand.dateien.find(d => d.rec.kind === "argument");
     expect(
