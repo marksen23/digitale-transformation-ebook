@@ -286,6 +286,7 @@ Korpus-Daten auf `korpus-live` repariert werden und nicht auf `main`.
       sie auf `main` zurückgedreht, auf `korpus-live` kamen sie nie an
       (`validate-resonanzen` meldet beide als Warnung)
 - [ ] `SYNC_PR_TOKEN` als Repo-Secret, damit der Sync-PR Checks bekommt (#18)
+      → **priorisiert am 25.12.2026**, Einzelheiten am Ende dieser Datei
 
 ### Beim Bauen des Spiegel-Syncs zusätzlich gefunden (23.12.2026)
 
@@ -303,3 +304,47 @@ Probelauf gegen die echten Branches (Wegwerf-Worktree, nichts gepusht):
 71 Code-Pfade, 0 Datenpfade, eine Löschung — ein Streu-File unter `.claire/`,
 das der `pre-score`-Commit `74452fa` versehentlich mitschrieb und das es auf
 `main` nicht gibt. Details in `docs/korpus-live-code-rueckfuehrung.md` → 5.
+
+---
+
+## Als Nächstes: `SYNC_PR_TOKEN` (25.12.2026, von Markus priorisiert)
+
+Das Secret fehlt weiterhin. Direkt prüfen kann ich es nicht — der Proxy
+sperrt `actions/secrets` (HTTP 403) —, aber der Stellvertreter ist eindeutig:
+
+| Sync-PR | Autor | Checks auf dem Head |
+|---|---|---|
+| #198 (19.12., gemergt) | `github-actions[bot]` | **0** |
+| #210 (24.12., offen) | `github-actions[bot]` | **0** |
+
+Das ist genau Fallstrick #18: ein PR, den der Actions-`GITHUB_TOKEN` anlegt,
+startet keine weiteren Workflows. Der Datenstand erreicht `main` also
+ungeprüft — am 23.12. ist genau dadurch die fehlende Kernsatz-Übersetzung
+durchgerutscht (#206 war die Reparatur).
+
+**Was zu tun ist — nur Markus kann das.** Ein Token gehört nicht in diesen
+Chat und nicht in meine Hände.
+
+- Fine-grained PAT auf **dieses** Repo, Rechte: **Contents: write** +
+  **Pull requests: write** — dieselbe Form wie `METAWERK_PAT` (Fallstrick #18).
+- Ablegen unter Settings → Secrets and variables → Actions → `SYNC_PR_TOKEN`.
+- Kein Code-Change nötig: `sync-korpus-live.yml` und
+  `sync-code-to-korpus-live.yml` lesen beide bereits
+  `secrets.SYNC_PR_TOKEN || secrets.GITHUB_TOKEN`.
+
+**Was sich danach ändert.** Sync-PRs bekommen `check` und `agent-policy` wie
+ein menschlicher PR; der Commit bleibt von `github-actions[bot]` signiert,
+die Herkunft bleibt sichtbar. Und der Code-Sync-Push nach `korpus-live`
+startet dann sofort einen `validate-corpus`-Lauf, statt auf den nächsten
+Live-Append-Commit zu warten.
+
+**Offen und bewusst nicht gebaut:** solange das Secret fehlt, fallen beide
+Sync-Workflows **still** auf den `GITHUB_TOKEN` zurück. `metawerk.yml` sagt
+in demselben Fall per `::warning::`, dass CI nicht startet und was fehlt —
+dieselbe Lehre wie Fallstrick #14. Die zwei Sync-Workflows könnten das auch;
+das wäre ein kleiner, eigener PR und wartet auf eine Entscheidung.
+
+- [ ] `SYNC_PR_TOKEN` setzen — Markus
+- [ ] danach prüfen, ob der nächste Sync-PR Checks bekommt
+- [ ] optional: sichtbare Warnung statt stillem Fallback in beiden
+      Sync-Workflows
