@@ -445,3 +445,49 @@ In `/admin` gespeicherte Overrides und die Render-Env. Steht dort etwas
 anderes als 4, gilt das. `content/admin-config.json` existiert auf
 `korpus-live` nicht, gespeicherte Overrides gibt es also keine; die Render-Env
 kann ich von hier nicht lesen.
+
+---
+
+## A1: Vorwort und Anlass liegen als Entwurf bereit (25.12.2026)
+
+Der Werkstand für A1 ist vollständig — vier geprüfte Bestimmungen (zwei in
+v2), vier geprüfte Resonanzstellen, drei Impulse, keine Spannung ohne
+Bestimmung. Es fehlten nur die zwei Texte, die die CLI verlangt. Beide liegen
+jetzt als **Entwurf** bereit, damit die Stelle gefüllt ist und es weitergehen
+kann.
+
+**Der Entwurf ist ein Vorschlag, kein Ersatz.** Eine Ausgabe ändert sich nach
+dem Schreiben gar nicht mehr — auch ihr Status nicht —, eine Korrektur ist
+A2. Was hier steht, stünde also dauerhaft als der erklärende Text. Deshalb
+liegt es als Datei und ist noch keine Ausgabe: zu ändern, bevor sie entsteht,
+kostet nichts; danach nichts weniger als eine weitere Ausgabe.
+
+- **Vorwort:** `tasks/ausgabe-a1-vorwort.md` (1538 Zeichen, Warnschwelle 400).
+  Die Datei enthält **nur** Vorwort-Prosa — die CLI liest sie vollständig ein,
+  ein Hinweis darin stünde mit in der Ausgabe.
+- **Anlass** (Mindestlänge 40 Zeichen), als Vorschlag:
+
+  > Erster erklärter Werkstand: die vier geprüften Bestimmungen und die
+  > Resonanzstellen, aus denen sie hervorgingen.
+
+Der Aufruf, wenn der Text steht:
+
+```bash
+pnpm metawerk ausgabe \
+  --anlass "Erster erklärter Werkstand: die vier geprüften Bestimmungen und die Resonanzstellen, aus denen sie hervorgingen." \
+  --vorwort tasks/ausgabe-a1-vorwort.md \
+  --actor "Markus" \
+  --titel "Zur ersten Ausgabe"
+```
+
+Was der Entwurf inhaltlich offenlegt, weil es offenliegt: der Apparat ist
+**vollständig `raw`**, keines seiner 14 Objekte ist geprüft. Die Bestimmung
+zur Rosa-Abgrenzung steht also erklärt da, während das Argument und die
+Quelle, die sie tragen, es nicht sind. Das gehört nach der eigenen Regel ins
+Vorwort („Was die Ausgabe offen lässt, gehört ins Vorwort — nicht ins
+Schweigen"), nicht ins Schweigen — und es ist zugleich der Grund, warum der
+Entwurf nicht behauptet, A1 sei mehr als ein Stand.
+
+- [ ] Vorwort lesen und zu deinem machen — Markus
+- [ ] `pnpm metawerk ausgabe …` ausführen (oder mich darum bitten)
+- [ ] danach erst: `/ausgaben/`-Routen im Seiten-Repo (Schritt 3)
