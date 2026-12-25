@@ -44,6 +44,21 @@ jobs:
       SYNC_BRANCH: sync/korpus-live
       GH_TOKEN: ${{ secrets.SYNC_PR_TOKEN || secrets.GITHUB_TOKEN }}
     steps:
+      # Ohne SYNC_PR_TOKEN laeuft alles ueber den Actions-GITHUB_TOKEN. Das
+      # funktioniert, aber still: der PR bekommt keine Checks. Fallstrick #14
+      # ist dieselbe Lehre — ein fehlendes Secret darf kein stummer Zustand
+      # sein.
+      - name: Token-Lage melden
+        env:
+          HAS_PAT: ${{ secrets.SYNC_PR_TOKEN != '' }}
+        run: |
+          set -euo pipefail
+          if [ "${HAS_PAT:-false}" = "true" ]; then
+            echo "[token] SYNC_PR_TOKEN — der Sync-PR bekommt Checks wie bei einem Menschen"
+          else
+            echo "::warning title=Kein SYNC_PR_TOKEN::Der PR laeuft ueber GITHUB_TOKEN. GitHub startet an einem so erzeugten PR keine Workflows: ci.yml bleibt bei null Checks, der Datenstand erreicht main also ungeprueft (so rutschte am 23.12.2026 eine fehlende Kernsatz-Uebersetzung durch, PR #206 war die Reparatur). Abhilfe: Repo-Secret SYNC_PR_TOKEN setzen (fine-grained PAT auf dieses Repo, Contents: write + Pull requests: write)."
+          fi
+
       - name: Checkout main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v5
         with:
