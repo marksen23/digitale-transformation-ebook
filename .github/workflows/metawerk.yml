@@ -221,7 +221,7 @@ jobs:
           if [ "${HAS_PAT:-false}" = "true" ]; then
             echo "[token] METAWERK_PAT — CI läuft am Draft-PR wie bei einem Menschen"
           else
-            echo "::warning title=Kein METAWERK_PAT::PR und Push laufen über GITHUB_TOKEN. GitHub startet an einem so erzeugten PR keine Workflows: ci.yml bleibt bei null Checks (Zustand unstable, sieht aus wie „wartet auf Review"), bis jemand im Actions-Tab „Approve and run" klickt. Abhilfe: Repo-Secret METAWERK_PAT setzen (fine-grained PAT auf dieses Repo, Contents: write + Pull requests: write)."
+            echo "::warning title=Kein METAWERK_PAT::PR und Push laufen über GITHUB_TOKEN. GitHub startet an einem so erzeugten PR keine Workflows: ci.yml bleibt bei null Checks (Zustand unstable, sieht aus wie „wartet auf Review“), bis jemand im Actions-Tab „Approve and run“ klickt. Abhilfe: Repo-Secret METAWERK_PAT setzen (fine-grained PAT auf dieses Repo, Contents: write + Pull requests: write)."
           fi
           git config user.name "metawerk-bot"
           git config user.email "metawerk-bot@users.noreply.github.com"
