@@ -1,0 +1,73 @@
+{
+  "id": "PRF-thesen-20261225235000833-4a2986",
+  "pruefart": "extraktion",
+  "ergebnis": "offen",
+  "werkzeug": "apparat-thesen",
+  "werkzeug_version": "1",
+  "eingabe_hash": "4a29864a8947a29e",
+  "ziel": "PRF-thesen-20261225235000833-4a2986",
+  "reproduzierbar": false,
+  "vorlaeufig": true,
+  "ts": "2026-12-25T23:50:00.833Z",
+  "herkunft": "meta-rekonstruktion",
+  "model": "gemini-2.5-pro",
+  "status": "raw",
+  "apparatprinzipien_version": 1,
+  "content_hash": "5cb88a91c704674b",
+  "audit_trail": [
+    {
+      "event": "created",
+      "ts": "2026-12-25T23:50:00.833Z",
+      "actor": "metawerk-pipeline",
+      "content_hash": "5cb88a91c704674b",
+      "notiz": "M2 Extraktion, Vorschlag, ungeprüft"
+    }
+  ],
+  "protokoll": {
+    "dienst": "thesen",
+    "prompt_version": 1,
+    "modell": "gemini-2.5-pro",
+    "tokens_eingabe": 6449,
+    "tokens_ausgabe": 757,
+    "tokens_quelle": "schaetzung",
+    "aufrufe": 1,
+    "angenommen": [],
+    "verworfen": [
+      {
+        "grund": "chunk-unbekannt",
+        "hinweis": "Chunk werk:8ccdd09eeb91 gehört nicht zum Abschnitt"
+      },
+      {
+        "grund": "chunk-unbekannt",
+        "hinweis": "Chunk werk:bdedb9900f35 gehört nicht zum Abschnitt"
+      },
+      {
+        "grund": "chunk-unbekannt",
+        "hinweis": "Chunk werk:5ede1b8073a0 gehört nicht zum Abschnitt"
+      },
+      {
+        "grund": "chunk-unbekannt",
+        "hinweis": "Chunk werk:985b2a5abcaf gehört nicht zum Abschnitt"
+      },
+      {
+        "grund": "chunk-unbekannt",
+        "hinweis": "Chunk werk:bba73f425ed3 gehört nicht zum Abschnitt"
+      },
+      {
+        "grund": "chunk-unbekannt",
+        "hinweis": "Chunk werk:6d4c9236aed8 gehört nicht zum Abschnitt"
+      },
+      {
+        "grund": "chunk-unbekannt",
+        "hinweis": "Chunk werk:2a59cd36a1a6 gehört nicht zum Abschnitt"
+      },
+      {
+        "grund": "chunk-unbekannt",
+        "hinweis": "Chunk werk:eaa7c351bc71 gehört nicht zum Abschnitt"
+      }
+    ],
+    "budget_max_aufrufe": 2,
+    "budget_max_tokens": 8000,
+    "budget_erreicht": false
+  }
+}
