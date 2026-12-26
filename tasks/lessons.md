@@ -425,3 +425,18 @@ Schreiben, Referenzieren, Prüfen.
 **Die Regel für mich:** „Jetzt fehlt nur noch X" ist eine Behauptung über einen
 Weg, den ich nicht gegangen bin. Wo ein Trockenlauf möglich ist, gehört er vor
 den Satz. Wo nicht, gehört der Satz als Vermutung gekennzeichnet.
+
+## 26.12.2026 — Ich habe Fallstrick #24 in meinem eigenen Wächter wiederholt
+
+Beim Schreiben des Hinweis-Tests habe ich einen Testnamen mit öffnendem `„` und
+schließendem geraden `"` gesetzt — exakt der Fehler, dessen Behebung in #24
+steht, den ich kurz zuvor gelesen und in CLAUDE.md zitiert hatte. esbuild brach
+ab, der Wächter lief gar nicht erst.
+
+Die Lehre ist nicht „Vorsicht bei Anführungszeichen". Die stand schon da und hat
+nichts genützt. Sie ist: **einen Fallstrick zu kennen, schützt nicht vor ihm.**
+Was schützt, ist der Lauf — hätte ich den Test nicht sofort ausgeführt, wäre eine
+Datei mit null laufenden Tests im Commit gelandet und hätte grün ausgesehen
+(derselbe Nebenbefund wie `frontmatter.test.ts` in #23). Ein Test, den ich
+geschrieben, aber nicht laufen sehen habe, ist kein Wächter, sondern ein Text.
+

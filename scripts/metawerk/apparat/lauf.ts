@@ -73,6 +73,8 @@ export interface LaufOptionen {
   prinzipienVersion: number;
   prinzipienText: string;
   prompt: PromptTemplate;
+  /** Optionaler Prüfhinweis; lenkt den Fokus, ersetzt keinen Schutzwall. */
+  hinweis?: string;
   budget: BudgetGrenzen;
   jetzt: string;
   /** Apparat-Ordner. Dry-Run schreibt hier nicht hin. */
@@ -111,6 +113,7 @@ export async function fuehreExtraktion(opts: LaufOptionen): Promise<LaufErgebnis
     abschnittTitel: opts.abschnitt.titel,
     spannung: opts.spannung,
     spannungTitel: opts.spannungTitel,
+    ...(opts.hinweis ? { hinweis: opts.hinweis } : {}),
     chunks: opts.chunks,
     begriffe: opts.begriffe,
     bestandThesen: sichtbareThesen.map(t => ({

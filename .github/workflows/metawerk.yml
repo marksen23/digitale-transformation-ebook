@@ -160,7 +160,7 @@ jobs:
             [ -n "${IN_SPANNUNG:-}" ] && ARGS+=(--spannung "$IN_SPANNUNG")
             [ -n "${IN_MAX_CALLS:-}" ] && ARGS+=(--max-calls "$IN_MAX_CALLS")
             [ -n "${IN_MAX_TOKENS:-}" ] && ARGS+=(--max-tokens "$IN_MAX_TOKENS")
-            pnpm metawerk "${ARGS[@]}"
+            pnpm metawerk "${ARGS[@]}" "${HINWEIS_ARGS[@]}"
           elif [ "$IN_DIENST" = "resonanzstelle" ]; then
             ID="$IN_IMPULS_ID"
             if [ -n "$IN_IMPULS_TEXT" ]; then

@@ -6,6 +6,7 @@
  *   pnpm metawerk impuls --aus-werk <chunk> --zitat "…" (Passage aus dem Grundwerk)
  *   pnpm metawerk resonanz --impuls <IMP-…> [--dry-run] [--embed] [--backend auto|gemini|claude] [--hinweis "…"]
  *   pnpm metawerk fortschreibung [--spannung <id>] [--thema "…"] [--slug <slug>] [--dry-run] [--hinweis "…"]
+ *   pnpm metawerk apparat {thesen|begriffe|argumente} --abschnitt <id> [--hinweis "…"] [--dry-run]
  *   pnpm metawerk review <RST-…|BST-slug@vN|IMP-…> --status geprueft|aufgenommen|verworfen|raw --actor <Name> [--notiz "…"]
  *   pnpm metawerk ausgabe [--dry-run]                 (zeigt den geprüften Werkstand)
  *   pnpm metawerk ausgabe --anlass "…" --vorwort <datei> --actor <Name> [--titel "…"] [--bestimmungen BST-a@v1,BST-b@v2]
@@ -845,6 +846,12 @@ async function cmdApparatExtraktion(dienst: ExtraktionsDienst): Promise<void> {
     if (backend === "claude" && !av.claude) die("ANTHROPIC_API_KEY fehlt (--backend claude).");
     rufe = (system, user) => callModel(system, user, backend, { temperature: 0.2, maxTokens: 4096 });
   }
+  // Der Prüfhinweis lenkt den Fokus (etwa auf einen Satz, den noch kein Argument
+  // trägt). Er ersetzt keinen Schutzwall: alles, was zurückkommt, läuft durch
+  // dieselben Prüfungen. Der Kohärenz-Richter bekommt ihn bewusst NICHT — einen
+  // Prüfer zu lenken hieße, die Prüfung zu lenken.
+  const apparatHinweis = readHinweis();
+  if (apparatHinweis) console.log(`· Prüfhinweis (Meta-Verarbeitung): ${apparatHinweis}`);
   const ergebnis = await fuehreExtraktion({
     dienst,
     abschnitt,
@@ -859,6 +866,7 @@ async function cmdApparatExtraktion(dienst: ExtraktionsDienst): Promise<void> {
     prinzipienVersion: prinzipien.version,
     prinzipienText: prinzipien.text,
     prompt,
+    ...(apparatHinweis ? { hinweis: apparatHinweis } : {}),
     budget,
     jetzt: now(),
     dir: apparatVerzeichnis(),
