@@ -1,55 +1,46 @@
-# Reifegrade erreichen die Entscheidung (Phase B → Admin-Panel)
+# Weiterentwicklung — Plan (Stand 26.12.2026)
 
-## Befund (gemessen 26.12.2026, Daten frisch nach dem Sync-Merge #239)
+Gemessen auf `korpus-live` (714 Einträge, 401 kuratiert, 264 `raw`).
+Leitgedanke: **erst die Qualität dessen sichern, was einfließt, dann mehr
+automatisieren.** Ein langes Gespräch zählt heute an mehreren Stellen wie viele
+unabhängige Belege.
 
-- `concept-ripeness.json` kommt im Frontend **nirgends** vor (kein Treffer für
-  `ripeness` in `client/src`). Die sechs Maße aus Phase B laufen im Rebuild,
-  melden `::notice::` — und der Mensch, der erhebt, sieht sie nie.
-- Der Erheben-Knopf sitzt in `AdminHealthPage.tsx` an der Liste aus
-  `resonanzen-link-predictions.json`: **148 Kandidaten, nach Kookkurrenz
-  sortiert**. Also genau die rohe Zahl, deren Unzulänglichkeit der Anlass für
-  Phase B war.
-- **7 von 54** Reifegrad-Paaren sind reif; alle 7 sind weder im Kanon (127
-  Kanten) noch unter den 7 bereits erhobenen.
-- **Alle 54 Reifegrad-Paare sind eine Teilmenge der 148 Kandidaten.** Deshalb
-  keine zweite Liste: anreichern, nicht danebenstellen.
+## 1. Serien-Riegel in der Auto-Kuratierung (vor dem nächsten Lauf)
 
-## Plan
+- [ ] `classifyForAutoCurate`: Varianten eines veröffentlichten Masters → `review`
+- Befund: Mit `AI_MIN` 3 gibt der nächste Lauf 156 Einträge frei. **74 davon
+  stecken schon in einer Master-Synthese**, 26 aus einem einzigen Faden
+  (`lm-spiegel+zeit+sein+werden`, 24 am 08. und 10.12.). `werden ↔ zeit` spränge
+  von 4 auf 30 kuratierte Belege. Der Echo-Wächter sieht das nicht.
+- Gegenargument: 98 von 344 kuratierten Nicht-Master-Einträgen sind ebenfalls
+  Varianten. Von Hand freigeben bleibt deshalb möglich.
 
-1. `client/src/lib/conceptRipeness.ts` — Laden + Parsen (fail-soft, wie
-   `conceptCandidates.ts`), Nachschlagen per ungeordnetem Paar-Schlüssel,
-   Ableiten der fehlenden Bedingungen.
-2. `AdminHealthPage.tsx` — Datei laden, offene Kandidaten **reif zuerst**
-   sortieren, je Zeile die Maße zeigen (reif / was fehlt).
-3. Tests: Parsen, fail-soft, Symmetrie des Schlüssels, Sortierung, fehlende
-   Bedingungen.
-4. Wächter gegen den Rückfall: ein Test hält fest, dass die Seite das Artefakt
-   wirklich liest — sonst ist der Befund in einem Monat wieder da.
+## 2. Reifegrade benutzbar machen
 
-## Nicht in diesem Schritt
+- [ ] #251 mergen
+- [ ] Sieben reife Verbindungen sichten und erheben (Markus, `/admin`)
+- [ ] Belege nach **Gelegenheiten** zählen (Anker + Tag) statt nach Einträgen
+      — ändert die Reifekriterien, Autoren-Entscheidung
 
-- Erheben selbst (braucht Admin-Token, bleibt menschlich).
-- Ein siebtes Maß über **Gelegenheiten** statt Einträge (`erkenntnis ↔ sprache`
-  trägt 9 Einträge, 5 davon in 107 Sekunden am 04.09.2026). Das ändert die
-  Reifekriterien und ist eine Autoren-Entscheidung — nur vorgeschlagen.
+## 3. Zufluss wiederherstellen
 
-## Ergebnis
+- [ ] Leser-Lauf: letzter Eintrag 20.12.2026 (Issue #188). Gestartet wird er
+      nicht aus diesem Repo; wo, ist hier nicht sichtbar.
+- [ ] Issue #202: kein Rückstand mehr (`missing=0`), kann zu. Der Sonntagslauf
+      wird aber wieder rot, sobald ein neuer Kernsatz ohne Übersetzung entsteht.
 
-(wird nach der Umsetzung ergänzt)
+## 4. Kanten automatisch erheben (Phase D)
 
-## Ergebnis (26.12.2026)
+- [ ] Erst nach 1 und 2: `promoteEdge` mit `actor: "auto"`, Knoten nie.
 
-- `client/src/lib/conceptRipeness.ts` + Anreicherung des bestehenden Abschnitts
-  „Edge-Kandidaten" in `AdminHealthPage.tsx`: reif zuerst, je Zeile die Maße
-  bzw. „es fehlt: …". Keine zweite Liste.
-- Lokal gegen den echten Server gesehen (eigener Wegwerf-Token, keine echten
-  Schlüssel): **7 reif-Plaketten, 3 × „es fehlt:"** in den ersten zehn Zeilen.
-  Sichtbar wird dabei genau der Unterschied, um den es geht —
-  `Werden ↔ Zeitlichkeit` führt die Kookkurrenz mit **33×** an und ist nicht
-  reif; `Dasein ↔ Resonanz` trägt mit 3×.
-- 7 neue Tests (136 Dateien / 1075 Tests grün, vorher 135 / 1068).
-- **Eigener Fehler, behoben:** der erste Wächter suchte die Namen im ganzen
-  Dateitext und blieb grün, als der Gegenbeweis jeden Aufruf entfernte — die
-  Import-Zeile nennt sie ja weiter. Er prüft jetzt Aufrufe; der Gegenbeweis
-  schlägt an (`Admin-Seite lädt die Reifegrade nicht`).
-- Erheben bleibt menschlich: `/admin` → Visualisierungen → „Kante übernehmen".
+## 5. Metawerk
+
+- [ ] Grundsätze benennen: kein Satz im Apparat ist einer, daher 9 Warnungen
+- [ ] Lesarten bestätigen, danach formale Prüfung einzelner Argumente
+- [ ] Ausgabe A2, wenn genug Neues geprüft ist
+
+## Bewusst nicht jetzt
+
+- Live-Append entkoppeln (Stufe 2): Signal dafür wären neue
+  `CONFLICT-RECOVERY`-Serien; das ist noch auszuwerten.
+- Begriffsanker von UND auf ODER: Autoren-Entscheidung.
