@@ -584,7 +584,7 @@ häufige Begriffe so oft, wie der Zufall es vorsieht?
 
 | Maß | Was es misst |
 |---|---|
-| `evidence` | kuratierte Einträge, die **beide** Begriffe berühren |
+| `evidence` | Gelegenheiten, bei denen **beide** Begriffe gewählt wurden (bis 26.12.2026: kuratierte Einträge, die beide berühren — siehe Nachtrag unten) |
 | `degree` | Zahl **verschiedener** weiterer Begriffe, die diese Einträge berühren |
 | `spread` | Gleichmäßigkeit dieser Richtungen (normierte Entropie) |
 | `endpointSpread` | dieselbe Rechnung über die `endpoint`-Felder |
@@ -666,3 +666,38 @@ Und sie rührt die **Begriffs**-Kandidaten nicht an. Die behalten ihre Maße aus
 Phase 0, bis die Entscheidung über `pfad` (36 Einträge) und `prinzip` (13)
 gefallen ist — ob das Begriffe sind oder Prompt-Schablonen-Moden. Diese
 Entscheidung ändert, was in der Liste stehen soll, und sie ist nicht meine.
+
+### Nachtrag 26.12.2026: Gelegenheiten statt Einträge
+
+Bei einer Pfad-Analyse wählt der Leser Start und Ziel; die Begriffe dazwischen
+sucht der Code entlang der vorhandenen Kanten, und `nodeIds` speichert alle.
+Zählten sie, belegte das Netz sich selbst. Gemessen am Stand von `korpus-live`
+(714 Einträge, 401 kuratiert → 265 Gelegenheiten):
+
+| Verbindung | Einträge | Gelegenheiten |
+|---|---|---|
+| `erkenntnis ↔ sprache` | 9 | 3 |
+| `denken ↔ echo` | 4 | 2 |
+| `lm-verwandlung ↔ stimme` | 4 | 2 |
+| `vernunft ↔ zwischen` | 3 | 2 |
+| `bewusstsein ↔ dasein` | 4 | 1 |
+| `denken ↔ resonanzvernunft` | 4 | 1 |
+| `dasein ↔ resonanz` | 3 | 1 |
+
+Reif vorher 7, nachher **0 von 54**. Die Regeln stehen im Kopf von
+`concept-ripeness-utils.ts`. Die sieben schon **erhobenen** Kanten, mit demselben
+Maß:
+
+| Erhobene Kante | Einträge | Gelegenheiten |
+|---|---|---|
+| `erkenntnis ↔ lm-verwandlung` | 24 | 4 |
+| `echo-kammer ↔ unverfuegbarkeit` | 5 | 3 |
+| `antwort ↔ resonanz` | 4 | 1 |
+| `bewusstsein ↔ moment` | 1 | 1 |
+| `moment ↔ zwischen` | 2 | 0 |
+| `stimme ↔ zwischen` | 2 | 0 |
+| `klang ↔ zwischen` | 1 | 0 |
+
+Null heißt: kein Leser hat die beiden gewählt, nur Pfade führten vorbei. Es
+heißt **nicht**, dass die Kante falsch ist — das entscheidet der Begriff, nicht
+die Zahl.

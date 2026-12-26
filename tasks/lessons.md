@@ -476,3 +476,14 @@ der Datei. TypeScript prüft einen `as`-Cast auf JSON nicht.
 
 Regel: **Fixtures für ein Artefakt aus dem Artefakt nehmen.** Und beim Ansehen
 einer Seite den Text jeder neuen Stelle lesen, nicht ihr Vorhandensein zählen.
+
+## 26.12.2026 — Empfohlen, sieben Verbindungen zu erheben, ohne zu fragen, woher die Belege kommen
+
+Alle sechs Maße hielten, also empfahl ich zu erheben. Alle sieben trugen
+Belege aus Zwischenstationen von Pfad-Analysen, drei überwiegend — Begriffe, die der Code
+entlang der vorhandenen Kanten gefunden hatte. Aufgefallen ist es erst beim
+Auflisten der einzelnen Belege, nicht an den Maßen.
+
+Regel: **Vor einer Empfehlung die Belege selbst ansehen, nicht nur ihre Zahl.**
+Beim Berichten passierte es gleich noch einmal: ich schrieb „fünf überwiegend",
+gemeint waren die fünf unter der Schwelle. Und bei jeder Zählung fragen, ob das Gezählte von dem abhängt, was es belegen soll.

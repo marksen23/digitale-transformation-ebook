@@ -11,6 +11,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   CONDITION_LABEL,
+  belegText,
   compareByRipeness,
   loadConceptRipeness,
   missingLabel,
@@ -93,6 +94,13 @@ describe("conceptRipeness", () => {
     expect(missingLabel("neuesMass 1 < 2")).toBe("neuesMass 1 < 2");
   });
 
+  it("nennt Gelegenheiten und Einträge nebeneinander", () => {
+    expect(belegText({ evidence: 1, entries: 3 })).toBe("1 Beleg aus 3 Einträgen");
+    expect(belegText({ evidence: 0, entries: 1 })).toBe("0 Belege aus 1 Eintrag");
+    // Eine Datei aus der Zeit davor zählt Einträge — und wird so benannt.
+    expect(belegText({ evidence: 4 })).toBe("4 Einträge");
+  });
+
   it("liest das echte Artefakt mit diesen Typen", async () => {
     const roh = JSON.parse(
       fs.readFileSync(path.join(ROOT, "client/public/concept-ripeness.json"), "utf8"),
@@ -122,6 +130,7 @@ describe("conceptRipeness", () => {
     expect(ohneImporte, "Admin-Seite lädt die Reifegrade nicht").toMatch(/loadConceptRipeness\s*\(/);
     expect(ohneImporte, "Reifegrade werden nicht nachgeschlagen").toMatch(/ripenessIndex\s*\(/);
     expect(ohneImporte, "Kandidaten werden nicht nach Reife sortiert").toMatch(/compareByRipeness\s*\(/);
+    expect(ohneImporte, "die Belegzahl erscheint nicht an der Zeile").toMatch(/belegText\s*\(/);
     expect(ohneImporte, "die Maße erscheinen nicht an der Zeile").toMatch(/\.missing\.map\(missingLabel\)/);
     const lib = fs.readFileSync(path.join(ROOT, "client/src/lib/conceptRipeness.ts"), "utf8");
     expect(lib).toMatch(/concept-ripeness\.json/);

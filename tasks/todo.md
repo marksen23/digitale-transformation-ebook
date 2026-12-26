@@ -19,9 +19,11 @@ unabhängige Belege.
 ## 2. Reifegrade benutzbar machen
 
 - [x] #251 mergen
-- [ ] Sieben reife Verbindungen sichten und erheben (Markus, `/admin`)
-- [ ] Belege nach **Gelegenheiten** zählen (Anker + Tag) statt nach Einträgen
-      — ändert die Reifekriterien, Autoren-Entscheidung
+- [x] Belege nach Gelegenheiten zählen (`toOccasions`) — danach ist **keine** der
+      54 reif; die sieben „reifen" also **nicht** erheben
+- [x] Die sieben erhobenen Kanten mit demselben Maß geprüft: drei haben null
+      Gelegenheiten (`stimme`, `moment`, `klang ↔ zwischen`)
+- [ ] Entscheiden, ob diese drei bleiben (Markus)
 
 ## 3. Zufluss wiederherstellen
 

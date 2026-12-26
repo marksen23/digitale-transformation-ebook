@@ -32,8 +32,10 @@ export type RipenessCondition =
 export interface EdgeRipeness {
   a: string;
   b: string;
-  /** Zahl tragender kuratierter Einträge. Zählt Einträge, nicht Gelegenheiten. */
+  /** Gelegenheiten, bei denen beide Begriffe gewählt wurden (siehe `counting`). */
   evidence: number;
+  /** Kuratierte Einträge, die beide berühren — die ältere, größere Zählung. */
+  entries?: number;
   /** Verschiedene weitere Begriffe, die die tragenden Einträge berühren. */
   degree: number;
   spread: number;
@@ -68,6 +70,9 @@ export interface RipenessThresholds {
 export interface ConceptRipenessFile {
   generatedAt: string;
   basis?: string;
+  /** Was `evidence` zählt. Fehlt das Feld, stammt die Datei aus einem Rebuild vor
+   *  dem 26.12.2026 und zählt Einträge — dann ist „reif" dort zu großzügig. */
+  counting?: "occasions";
   thresholds: RipenessThresholds;
   edges: EdgeRipeness[];
   stats: {
@@ -119,6 +124,17 @@ export function missingLabel(aussage: string): string {
   const [mass = "", ...rest] = aussage.split(" ");
   const label = (CONDITION_LABEL as Record<string, string | undefined>)[mass];
   return label ? [label, ...rest].join(" ") : aussage;
+}
+
+/**
+ * `"1 Beleg aus 3 Einträgen"` — beide Zahlen nebeneinander, damit sichtbar
+ * bleibt, was die Zählung nach Gelegenheiten weglässt. Ohne `entries` (ältere
+ * Datei) nur, was dort steht: Einträge.
+ */
+export function belegText(e: Pick<EdgeRipeness, "evidence" | "entries">): string {
+  const eintraege = (n: number, dativ: boolean) => `${n} ${n === 1 ? "Eintrag" : dativ ? "Einträgen" : "Einträge"}`;
+  if (e.entries === undefined) return eintraege(e.evidence, false);
+  return `${e.evidence} ${e.evidence === 1 ? "Beleg" : "Belege"} aus ${eintraege(e.entries, true)}`;
 }
 
 /**

@@ -26,7 +26,7 @@ import {
   type GravitationHistory, type GravitationSnapshot,
 } from "./lib/concept-gravitation-utils.js";
 import {
-  computeEdgeRipeness, ripenessThresholdsFromEnv,
+  computeEdgeRipeness, ripenessThresholdsFromEnv, type RipenessEntry,
 } from "./lib/concept-ripeness-utils.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -47,7 +47,7 @@ function main(): void {
     process.exit(1);
   }
   const index = JSON.parse(fs.readFileSync(INDEX, "utf-8")) as {
-    entries?: Array<{ status: string; nodeIds?: string[] }>;
+    entries?: RipenessEntry[];
   };
   const entries = index.entries ?? [];
   const minCo = parseInt(process.env.GRAVITATION_MIN_CO ?? "2", 10);
@@ -130,6 +130,7 @@ function main(): void {
     `endpointSpread≥${thresholds.endpointSpreadMin} · persistence≥${thresholds.persistenceMin} · ` +
     `evidence≥${thresholds.evidenceMin} · lift≥${thresholds.liftMin}`);
   console.log(`  Reif           ${ripe.stats.ripe} von ${ripe.stats.pairs}`);
+  console.log(`  Gelegenheiten  ${ripe.stats.occasions} aus ${ripe.stats.curated} kuratierten Einträgen`);
   console.log(`  Median         degree ${ripe.stats.medianDegree} · spread ${ripe.stats.medianSpread} · lift ${ripe.stats.medianLift}`);
   console.log(`  Maximum        degree ${ripe.stats.maxDegree} · persistence ${ripe.stats.maxPersistence}`);
   const quant = (vals: number[], q: number) => {
@@ -147,7 +148,7 @@ function main(): void {
   }
   console.log("\n  Die acht stärksten (ohne persistence, die braucht Zeit):");
   for (const e of ripe.edges.slice().sort((x, y) => y.degree - x.degree || y.lift - x.lift).slice(0, 8)) {
-    console.log(`    ${`${e.a} ↔ ${e.b}`.padEnd(42)} ev ${String(e.evidence).padStart(2)} · deg ${String(e.degree).padStart(2)} · ` +
+    console.log(`    ${`${e.a} ↔ ${e.b}`.padEnd(42)} ev ${String(e.evidence).padStart(2)} (${e.entries} Einträge) · deg ${String(e.degree).padStart(2)} · ` +
       `spread ${e.spread.toFixed(2)} · eps ${e.endpointSpread.toFixed(2)} · lift ${e.lift.toFixed(1)} · ` +
       (e.ripe ? "REIF" : `fehlt: ${e.missing.join(", ")}`));
   }
@@ -157,6 +158,22 @@ function main(): void {
   if (ripe.stats.points < thresholds.persistenceMin) {
     notice(`der Verlauf hat ${ripe.stats.points} Punkt(e), persistence≥${thresholds.persistenceMin} ist ` +
       `damit für keine Verbindung erfüllbar — die Reifegrade sind noch kein Urteil.`);
+  }
+
+  // ── Erhobene Kanten ──────────────────────────────────────────────────
+  // Halten sie dieselben Maße aus? Sie stehen nicht mehr im Verlauf (dort nur
+  // werdende), deshalb ein künstlicher Punkt — und `persistence` bleibt außen
+  // vor. Auskunft, kein Urteil: erhoben hat ein Mensch.
+  if (ctx.promotedPairs.size > 0) {
+    const promoted = computeEdgeRipeness({
+      history: { ...emptyHistory(minCo), snapshots: [{ ...snapshot, emerging: Object.fromEntries(Array.from(ctx.promotedPairs, k => [k, 0])) }] },
+      entries, knownNodeIds: ctx.knownNodeIds, thresholds: { ...thresholds, persistenceMin: 0 },
+    });
+    console.log("\n── Erhobene Kanten, mit demselben Maß gemessen ───────");
+    for (const e of promoted.edges) {
+      console.log(`    ${`${e.a} ↔ ${e.b}`.padEnd(42)} ev ${String(e.evidence).padStart(2)} (${e.entries} Einträge) · deg ${String(e.degree).padStart(2)} · ` +
+        (e.ripe ? "trägt" : `fehlt: ${e.missing.join(", ")}`));
+    }
   }
 
   if (notices.length === 0) console.log("\nKeine Auffälligkeiten.");
