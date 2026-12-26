@@ -1,0 +1,44 @@
+{
+  "id": "PRF-argumente-20261226093246312-673e14",
+  "pruefart": "extraktion",
+  "ergebnis": "offen",
+  "werkzeug": "apparat-argumente",
+  "werkzeug_version": "1",
+  "eingabe_hash": "673e14c7913f69bb",
+  "ziel": "ARG-resonanzimperativ-zu-strukturgestaltung@v1",
+  "reproduzierbar": false,
+  "vorlaeufig": true,
+  "ts": "2026-12-26T09:32:46.312Z",
+  "herkunft": "meta-rekonstruktion",
+  "model": "gemini-2.5-pro",
+  "status": "raw",
+  "apparatprinzipien_version": 1,
+  "content_hash": "d2a7072808b7341a",
+  "audit_trail": [
+    {
+      "event": "created",
+      "ts": "2026-12-26T09:32:46.312Z",
+      "actor": "metawerk-pipeline",
+      "content_hash": "d2a7072808b7341a",
+      "notiz": "M2 Extraktion, Vorschlag, ungeprüft"
+    }
+  ],
+  "protokoll": {
+    "dienst": "argumente",
+    "prompt_version": 1,
+    "modell": "gemini-2.5-pro",
+    "tokens_eingabe": 5926,
+    "tokens_ausgabe": 592,
+    "tokens_quelle": "schaetzung",
+    "aufrufe": 1,
+    "angenommen": [
+      "ARG-resonanzimperativ-zu-strukturgestaltung@v1",
+      "ARG-friktionslosigkeit-untergraebt-resonantes-handeln@v1",
+      "ARG-handlung-als-antwort-und-entfaltung@v1"
+    ],
+    "verworfen": [],
+    "budget_max_aufrufe": 2,
+    "budget_max_tokens": 8000,
+    "budget_erreicht": false
+  }
+}
