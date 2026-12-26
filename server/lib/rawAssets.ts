@@ -5,8 +5,8 @@
  * Hintergrund: Render redeployt nicht bei Daten-Commits (buildFilters ignorieren
  * client/**), die statischen JSONs sind in den Deploy eingebacken → wären zwischen
  * Server-Deploys veraltet. Diese Middleware liefert die zwischen Deploys
- * wachsenden Artefakte (resonanzen-* außer Embedding-Blobs, concept-edges/nodes)
- * frisch aus GitHub-Raw mit kurzem TTL-Cache — dasselbe Prinzip wie werkRetrieval
+ * wachsenden Artefakte (resonanzen-* außer Embedding-Blobs, concept-edges/nodes,
+ * metawerk-apparat) frisch aus GitHub-Raw mit kurzem TTL-Cache — dasselbe Prinzip wie werkRetrieval
  * für die RAG. So ist das Frontend immer aktuell OHNE Redeploy und OHNE Netlify.
  *
  * Serviert den ROHEN Text (kein parse/stringify). Embedding-Dateien
@@ -24,6 +24,21 @@ const REPO_NAME = process.env.GITHUB_REPO_NAME ?? "digitale-transformation-ebook
 const REPO_BRANCH = process.env.GITHUB_REPO_BRANCH ?? "main";
 const RAW_BASE = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${REPO_BRANCH}/client/public`;
 
+// Zweiter Ursprung: die Metawerk-Artefakte leben auf `main`, nicht auf dem
+// Daten-Branch. `content/metawerk/**` wird nach main geschrieben, der Korpus
+// nach `korpus-live` (Fallstrick #21) — ein Branch für beides gibt es nicht.
+// Am 26.12.2026 trug `metawerk-apparat.json` auf main 15 Einträge und auf
+// korpus-live null: die Datei in die Live-Liste zu nehmen, ohne den Branch zu
+// trennen, hätte die Seite geleert statt aufgefrischt.
+const METAWERK_BRANCH = process.env.METAWERK_REPO_BRANCH ?? "main";
+const METAWERK_BASE = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${METAWERK_BRANCH}/client/public`;
+const METAWERK_LIVE = new Set(["metawerk-apparat.json"]);
+
+/** Woher ein Live-Asset kommt. Exportiert, damit die Branch-Wahl prüfbar ist. */
+export function rawBasisFuer(name: string): string {
+  return METAWERK_LIVE.has(name) ? METAWERK_BASE : RAW_BASE;
+}
+
 // Genau die Artefakte, die CI/Admin ZWISCHEN Server-Deploys nach main committen.
 // ebook_structured.json / bands_pages.json bleiben baked (ändern sich nur bei
 // Code/Content-Deploy, der ohnehin rebuildet).
@@ -31,9 +46,14 @@ const STABLE_LIVE = new Set([
   "concept-edges.json",
   "concept-nodes.json",
 ]);
-function isLiveAsset(name: string): boolean {
+/** Exportiert, damit die Liste prüfbar ist statt nur behauptet. */
+export function isLiveAsset(name: string): boolean {
   if (isHeavyPublicJson(name)) return false;
-  return /^resonanzen-[a-z0-9-]+\.json$/.test(name) || STABLE_LIVE.has(name);
+  return (
+    /^resonanzen-[a-z0-9-]+\.json$/.test(name) ||
+    STABLE_LIVE.has(name) ||
+    METAWERK_LIVE.has(name)
+  );
 }
 function ttlFor(name: string): number {
   // Embeddings sind groß + ändern nur bei Full-Rebuild → längerer TTL.
@@ -63,7 +83,7 @@ export async function rawAssetMiddleware(req: Request, res: Response, next: Next
   const name = req.path.replace(/^\/+/, ""); // ohne führenden Slash; Query ist nicht in req.path
   if (!isLiveAsset(name)) return next();
 
-  const url = `${RAW_BASE}/${name}`;
+  const url = `${rawBasisFuer(name)}/${name}`;
   const ttl = ttlFor(name);
   const now = Date.now();
   const entry = _cache.get(url);
