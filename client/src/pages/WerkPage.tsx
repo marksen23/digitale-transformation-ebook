@@ -13,7 +13,7 @@
  * einen ◇N-Indikator. Klick auf den Indikator klappt eine Mini-Liste
  * der zugehörigen Resonanzen unter dem Absatz aus.
  */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, Link } from "wouter";
 import { useLocaleRouteParams } from "@/lib/localePath";
 import { SERIF, SERIF_BODY, MONO, DISPLAY, C_DARK, C_LIGHT, PAPER, TRACKED, ORNAMENT, MAX_WIDTH, RADIUS, TRANSITION, type Palette } from "@/lib/theme";
@@ -41,7 +41,9 @@ import {
   chapterBlocks, loadWerkChapterChunks,
 } from "@/lib/werkChunks";
 import ChapterMarks from "@/components/ChapterMarks";
+import GlossaryNote from "@/components/GlossaryNote";
 import ReaderTools from "@/components/ReaderTools";
+import { leadSegments, markFirstTerms, parseGlossaryEntries, separateGlossaryEntries, type TextSegment } from "@/lib/glossary";
 import { useAudioPlayer } from "@/hooks/useAudioPlayer";
 import { READ_THRESHOLD, isAutoReadable, useReadingMarks } from "@/lib/readingProgress";
 import MobileIndexOverlay from "@/pages/mobile/MobileIndexOverlay";
@@ -179,13 +181,34 @@ export default function WerkPage() {
   const blocks = useMemo(() => {
     if (!currentChapter) return [];
     const seen = new Map<string, number>();
-    return chapterBlocks(currentChapter.content, chapterChunks).map(block => {
+    const content = currentChapter.id === "glossar" ? separateGlossaryEntries(currentChapter.content) : currentChapter.content;
+    return chapterBlocks(content, chapterChunks).map(block => {
       const base = block.chunkId ?? fallbackParagraphId(currentChapter.id, block.text);
       const n = seen.get(base) ?? 0;
       seen.set(base, n + 1);
       return { ...block, id: n === 0 ? base : `${base}-${n + 1}` };
     });
   }, [currentChapter, chapterChunks]);
+
+  // Glossar-Begriffe im Text; im Glossar selbst nur das Stichwort hervorgehoben.
+  const glossary = useMemo(
+    () => parseGlossaryEntries(ebook?.chapters.find(c => c.id === "glossar")?.content ?? ""),
+    [ebook],
+  );
+  const segmentsById = useMemo(() => {
+    const id = currentChapter?.id;
+    if (!id || id === "literatur") return new Map<string, TextSegment[]>();
+    const terms = glossary.map(e => e.term);
+    const paragraphs = blocks.filter(b => b.kind === "paragraph");
+    const marked = id === "glossar"
+      ? paragraphs.map(b => leadSegments(b.text, terms))
+      : markFirstTerms(paragraphs.map(b => b.text), terms);
+    return new Map(paragraphs.map((b, i) => [b.id, marked[i]]));
+  }, [blocks, glossary, currentChapter?.id]);
+  const [openTerm, setOpenTerm] = useState<{ term: string; anchor: HTMLElement } | null>(null);
+  const closeTerm = useCallback(() => setOpenTerm(null), []);
+  const openEntry = openTerm ? glossary.find(e => e.term === openTerm.term) : undefined;
+  useEffect(() => { setOpenTerm(null); }, [currentChapter?.id]);
 
   // ?chunk= aus älteren Links wird zum Absatz-Permalink. Der Hash bleibt.
   useEffect(() => {
@@ -266,6 +289,20 @@ export default function WerkPage() {
     setScrollPct(0);
   }, [currentChapter?.id]);
 
+  // /werk/glossar?begriff=… springt zum Eintrag. Steht nach dem Sprung an den
+  // Seitenanfang; der Parameter fällt weg, sobald die Absatz-Ids feststehen.
+  useEffect(() => {
+    if (currentChapter?.id !== "glossar") return;
+    const url = new URL(window.location.href);
+    const term = url.searchParams.get("begriff");
+    const hit = term ? blocks.find(b => b.text.startsWith(`${term} `)) : undefined;
+    if (!hit) return;
+    document.getElementById(paragraphAnchor(hit.id))?.scrollIntoView({ block: "start" });
+    if (chapterChunks.length === 0) return;
+    url.searchParams.delete("begriff");
+    window.history.replaceState({}, "", url.pathname + url.search + url.hash);
+  }, [currentChapter?.id, blocks, chapterChunks.length]);
+
   // Reading-Progress-Bar: Scroll-Position in 0–1. Der Container existiert erst,
   // wenn das Buch geladen ist; ohne `ready` hing der Listener nie.
   const ready = ebook !== null;
@@ -278,6 +315,7 @@ export default function WerkPage() {
         ? el.scrollTop / (el.scrollHeight - el.clientHeight)
         : 0;
       setScrollPct(Math.min(1, Math.max(0, pct)));
+      closeTerm();
       // Hier und nicht in einem Effect auf scrollPct: der trüge beim Blättern
       // den alten Stand ins neue Kapitel und markierte es ungelesen als gelesen.
       const id = currentIdRef.current;
@@ -288,7 +326,7 @@ export default function WerkPage() {
     }
     el.addEventListener("scroll", onScroll, { passive: true });
     return () => el.removeEventListener("scroll", onScroll);
-  }, [ready, markComplete]);
+  }, [ready, markComplete, closeTerm]);
 
   const marginRows = useMemo((): MarginRow[] => {
     if (!currentChapter) return [];
@@ -533,6 +571,9 @@ export default function WerkPage() {
                   chunkId={block.id}
                   selectable={!!block.chunkId}
                   text={block.text}
+                  segments={segmentsById.get(block.id)}
+                  openTerm={openTerm?.term}
+                  onTerm={(term, anchor) => setOpenTerm(cur => (cur?.term === term ? null : { term, anchor }))}
                   resonanzen={resonanzenByChunk.get(block.id)}
                   erkenntnisse={marginErkenntnisse.get(block.id)}
                   threads={marginThreads.get(block.id)}
@@ -672,6 +713,13 @@ export default function WerkPage() {
     {desktopSearchOpen && (
       <MobileSearchOverlay C={C} navigate={navigate} onClose={() => setDesktopSearchOpen(false)} />
     )}
+    {openTerm && openEntry && (
+      <GlossaryNote
+        key={openEntry.term} C={C} entry={openEntry} anchor={openTerm.anchor} isMobile={isMobile}
+        onClose={closeTerm}
+        onOpenGlossary={() => { closeTerm(); navigate(`/werk/glossar?begriff=${encodeURIComponent(openEntry.term)}`); }}
+      />
+    )}
     <WerkMargin C={C} open={marginOpen} onClose={() => setMarginOpen(false)} rows={marginRows} />
     <ChapterChatSheet
       C={C} chapterTitle={currentChapter?.title ?? ""}
@@ -694,10 +742,14 @@ function chapterNavBtn(C: Palette, dir: "prev" | "next"): React.CSSProperties {
 }
 
 export function ParagraphBlock({
-  C, chunkId, text, resonanzen, erkenntnisse = [], threads = [], chapterId = "", chapterTitle = "",
+  C, chunkId, text, segments, openTerm, onTerm, resonanzen, erkenntnisse = [], threads = [], chapterId = "", chapterTitle = "",
   showMarks = true, selectable = true, isExpanded, onToggle, fontScale = 1, bodyFont = SERIF_BODY, isActive = false,
 }: {
   C: Palette; chunkId: string; text: string;
+  /** Der Text, zerlegt an den Glossar-Begriffen. */
+  segments?: TextSegment[];
+  openTerm?: string;
+  onTerm?: (term: string, anchor: HTMLElement) => void;
   resonanzen?: ResonanzEntry[];
   erkenntnisse?: MarginErkenntnis[];
   threads?: MarginThread[];
@@ -769,7 +821,21 @@ export function ParagraphBlock({
           transition: "color 0.2s",
         }}
       >
-        {text}
+        {segments && onTerm ? segments.map((seg, i) => seg.term ? (
+          // span statt button: Text in einem button lässt sich nicht mitmarkieren,
+          // und Markieren ist hier der Weg zur Resonanz.
+          <span
+            key={i} role="button" tabIndex={0} aria-haspopup="dialog" aria-expanded={openTerm === seg.term}
+            title="Im Glossar erklärt"
+            onClick={e => { if (window.getSelection()?.isCollapsed !== false) onTerm(seg.term!, e.currentTarget); }}
+            onKeyDown={e => {
+              if (e.key !== "Enter" && e.key !== " ") return;
+              e.preventDefault();
+              onTerm(seg.term!, e.currentTarget);
+            }}
+            style={{ cursor: "help", textDecoration: "underline dotted", textDecorationColor: C.accentText, textDecorationThickness: "1px", textUnderlineOffset: "0.22em" }}
+          >{seg.text}</span>
+        ) : seg.lead ? <strong key={i} style={{ color: C.textBright }}>{seg.text}</strong> : seg.text) : text}
       </p>
       {/* W1: Reverse-Lookup-Indikator subtiler — kein Border-Pill mehr,
           nur ein Italic-Mini-Hinweis im Margin. Liest sich wie eine
