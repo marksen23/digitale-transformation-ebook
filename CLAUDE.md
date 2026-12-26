@@ -590,6 +590,23 @@ aber die Stelle, die sie erfüllen soll, erfährt sie nicht. Vgl.
 `verify-concept-voice.mjs`, das in keinem Workflow lief (Selbst-Erweiterungs-
 Abschnitt), und den `auto-curate`-Gate-Step (Fallstrick #14).
 
+**Der Dienst war nicht anzielbar (26.12.2026).** `metawerk.yml` beschreibt seine
+Eingabe `hinweis` mit „Steuert den Fokus" — das stimmte für `resonanzstelle` und
+`werkfortschreibung` und für **keinen** Apparat-Dienst: `HINWEIS_ARGS` ging nur
+an die beiden Prosa-Dienste, und kein Apparat-Prompt hatte einen Platzhalter
+dafür. Folge: Auf einen Satz, den noch kein Argument trägt, konnte niemand
+zeigen; `apparat-argumente` baute, was es wollte, und ein zweiter Lauf auf
+denselben Abschnitt war ein Würfeln. Seitdem reicht der Workflow den Hinweis an
+`apparat-{thesen,begriffe,argumente}` durch, `montierePrompt` füllt `{{HINWEIS}}`
+(ohne Hinweis steht dort „(keiner)", nie ein offener Platzhalter), und die drei
+Prompts haben den Platz dafür. **Zweitstimme und Kohärenz-Richter bekommen ihn
+bewusst nicht** — ein Einwand, den man bestellt hat, ist keiner, und ein
+gelenkter Prüfer prüft nur noch den Hinweis. Wächter:
+`scripts/__tests__/metawerkApparatHinweis.test.ts` hält beide Hälften zusammen
+(Prompt-Platz **und** Verrohrung, samt der Begründung, wer ungelenkt bleibt);
+am alten Stand schlägt er mit genau diesen zwei Befunden an. Dreizehntes
+Vorkommen des Musters.
+
 **Prüf-Lauf statt Merge-zuerst:** `metawerk.yml` checkte fest `ref: main` aus,
 ein Fix am Metawerk war also erst nach seinem Merge belegbar. Jetzt baut der
 Workflow den Dispatch-Ref: auf `main` wie bisher mit Draft-PR, auf jedem

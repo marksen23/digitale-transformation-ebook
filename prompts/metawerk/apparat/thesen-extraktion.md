@@ -1,8 +1,8 @@
 ---
 kind: metawerk-prompt
 dienst: apparat-thesen
-version: 1
-stand: 2026-12-18
+version: 2
+stand: 2026-12-26
 benutzt: [apparatprinzipien.md]
 ---
 
@@ -55,6 +55,15 @@ BESTAND. Diese Thesen gibt es schon. Dieselben Sätze und dieselben Zitate
 nicht wieder vorschlagen:
 
 {{BESTAND_THESEN}}
+
+
+PRÜFHINWEIS. Ein Mensch hat ihn gesetzt; er lenkt den Fokus und sagt nicht,
+was wahr ist. Steht hier „(keiner)", arbeitest du wie sonst. Steht hier ein
+Satz, richte deinen Versuch danach aus — und wenn du dem Hinweis nicht folgen
+kannst, ohne etwas zu behaupten, das der Abschnitt nicht hergibt, dann folge
+ihm nicht.
+
+{{HINWEIS}}
 
 AUSGABE. Genau ein JSON-Objekt, ohne Markdown, ohne Vorwort, ohne
 Schlusswort. Höchstens {{MAX_THESEN}} Kandidaten. Mehr wird verworfen.
