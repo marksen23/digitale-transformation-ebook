@@ -144,3 +144,20 @@ test("Kapiteltreffer der Suche und der Passagen-Link öffnen den Lesemodus", asy
   await expect(page).toHaveURL(/\/werk\/band3-kap3#absatz-/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Das Hören im Rauschen");
 });
+
+test("Glossar-Begriffe erklären sich im Lesetext", async ({ page }) => {
+  await page.goto("/werk/praeambel");
+  const term = page.locator("[data-scroll] p").getByRole("button").first();
+  const name = await term.innerText();
+  await term.click();
+  const note = page.getByRole("dialog", { name: `Glossar: ${name}` });
+  await expect(note).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(note).toHaveCount(0);
+  await expect(term).toBeFocused();
+
+  await page.keyboard.press("Enter");
+  await note.getByRole("button", { name: /Im Glossar ansehen/ }).click();
+  await expect(page).toHaveURL(/\/werk\/glossar/);
+  await expect(page.locator("[data-scroll] p").filter({ hasText: new RegExp(`^${name}\\s`) }).first()).toBeInViewport();
+});
