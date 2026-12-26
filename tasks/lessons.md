@@ -440,3 +440,26 @@ Datei mit null laufenden Tests im Commit gelandet und hätte grün ausgesehen
 (derselbe Nebenbefund wie `frontmatter.test.ts` in #23). Ein Test, den ich
 geschrieben, aber nicht laufen sehen habe, ist kein Wächter, sondern ein Text.
 
+
+## 26.12.2026 — Ein grüner Wächter ist noch kein Wächter: ich habe wieder Text statt Ausführung gemessen
+
+Der Test, der sicherstellen sollte, dass die Admin-Seite die Reifegrade wirklich
+liest, suchte `loadConceptRipeness` im **ganzen Dateitext**. Als ich zum
+Gegenbeweis jeden Aufruf aus der Seite entfernte, blieb er grün: die Import-Zeile
+nennt den Namen ja weiter. Der Wächter maß meine Verdrahtungs*absicht*, nicht die
+Verdrahtung.
+
+Das ist dieselbe Sorte Fehler wie am Vortag im Sync-Gate (#18), wo mein erster
+Entwurf den Compose-Schritt fand, weil dessen Kommentare `pnpm test` erwähnen.
+Zweimal in zwei Tagen, in zwei verschiedenen Sprachen (YAML-Block, TSX-Import).
+
+Die Lehre ist schärfer als „genauer hinsehen": **wer Quelltext als Zeichenkette
+prüft, prüft Erwähnungen, nicht Ausführung.** Erwähnungen stehen auch dort, wo
+nichts passiert — in Importen, Kommentaren, Typen, totem Code. Ein solcher Test
+braucht entweder einen Schnitt, der die nicht-ausführenden Teile wegnimmt (hier:
+Import-Zeilen raus, dann auf `name(` prüfen), oder er muss den Code wirklich
+laufen lassen.
+
+Und: **der Gegenbeweis ist der Wächter des Wächters.** Beide Male hat nicht das
+Nachdenken den Fehler gefunden, sondern das Kaputtmachen. Ein Test, den ich nicht
+habe fehlschlagen sehen, weiß ich nicht, ob er etwas prüft.

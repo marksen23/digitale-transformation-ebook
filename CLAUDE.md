@@ -1386,8 +1386,32 @@ JSON-Schichten lagern sich an:
   Verbindung (`evidence`, `degree`, `spread`, `endpointSpread`, `persistence`,
   `lift`) → `client/public/concept-ripeness.json`, geschrieben von
   `build-resonanzen-index.ts:writeEdgeRipeness`. Reif = alle sechs Bedingungen.
-  Das Ergebnis ist ein **Signal** (`::notice::`), keine Tat: erhoben wird von
-  Hand über `/api/admin/promote-edge`. Der Plan nennt als fünftes Maß
+  Das Ergebnis ist ein **Signal**, keine Tat: erhoben wird von Hand über
+  `/api/admin/promote-edge`.
+  **Seit 26.12.2026 erreicht das Signal die Hand.** Bis dahin war
+  `concept-ripeness.json` im Frontend **nirgends** gelesen (gemessen: kein
+  Treffer für `ripeness` in `client/src`) — die sechs Maße liefen im Rebuild und
+  meldeten `::notice::`, und am Erheben-Knopf in `AdminHealthPage.tsx` stand nur
+  `resonanzen-link-predictions.json`: die rohe Kookkurrenz, deren
+  Unzulänglichkeit der Anlass für Phase B war. Der Abschnitt „Edge-Kandidaten"
+  sortiert jetzt **reif zuerst** und nennt je Zeile die Maße bzw. was fehlt
+  (`client/src/lib/conceptRipeness.ts`). Keine zweite Liste, weil alle 54
+  Reifegrad-Paare eine Teilmenge der 148 Kandidaten sind. Was das sichtbar
+  macht: `werden ↔ zeitlichkeit` steht mit **33×** an der Spitze der
+  Kookkurrenz und ist **nicht** reif, während `dasein ↔ resonanz` mit 3×
+  trägt. Dasselbe Muster wie #14/#16/#18/#20 — die Regel lief, die Stelle, die
+  danach handeln soll, erfuhr nichts davon. Wächter:
+  `client/src/lib/__tests__/conceptRipeness.test.ts` prüft **Aufrufe, nicht
+  Erwähnungen** (ein erster Entwurf suchte die Namen im ganzen Dateitext und
+  blieb grün, als der Gegenbeweis jeden Aufruf entfernte: die Import-Zeile nennt
+  sie ja weiter — derselbe Fehler wie im Sync-Gate, #18).
+  **Offen und Autoren-Entscheidung:** `evidence` zählt Einträge, nicht
+  Gelegenheiten. `erkenntnis ↔ sprache` trägt 9 Einträge, **5 davon in 107
+  Sekunden** am 04.09.2026, sechs der neun unter demselben Anker
+  `dialog:raum+erkenntnis+sprache`. Die Verbindung trägt trotzdem (5
+  verschiedene Tage, die meisten der sieben), aber „9" liest sich stärker als
+  sie ist; `endpointSpread` fängt davon nur einen Teil (0.773, der niedrigste
+  Wert der reifen). Der Plan nennt als fünftes Maß
   `distinctness` (`1−maxCosine`) — das ist für ein Begriffs-PAAR nicht
   definiert und durch `lift` ersetzt; der Dateikopf sagt, warum. Tests:
   `scripts/__tests__/conceptRipeness.test.ts`.
