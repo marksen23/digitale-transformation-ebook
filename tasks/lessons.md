@@ -380,3 +380,27 @@ Graph bildet jedes Argument ab, eine Kante je Prämisse. Beide Tests schlagen
 an, wenn man die Warnung abschaltet (nachgestellt), und beide haben eine
 Untergrenze (`toBeGreaterThan(0)`), damit sie nicht leer grün werden, wenn der
 Bestand einmal keine Argumente trägt.
+
+## 26.12.2026 — Ich habe einen Befehl empfohlen, den es so nicht gab
+
+Den ganzen Tag habe ich Markus denselben Satz gesagt und ihn in CLAUDE.md
+geschrieben: die sechs Pilot-Thesen bekämen ihren Beleg zurück mit
+`pnpm metawerk apparat review QLL-werk-… --stelle --actor …`. Beim fünften Mal
+hat er es verlangt — und alle fünf Aufrufe antworteten
+`✗ Eine Stelle bestätigt man an einer Literaturquelle`.
+
+**Der Befehl konnte das nie.** `planeStelle` verlangte `typ === "literatur"`.
+Ich hatte die Aktion im CLI-Hilfetext gesehen, den Zweck plausibel gefunden und
+nie geprüft, ob sie für den Typ gilt, über den ich rede. Das ist dieselbe
+Nachlässigkeit, die dieses Repo elfmal als Fallstrick dokumentiert hat — nur
+diesmal von mir, in einem Dokument, das andere Sessions als Wahrheit lesen.
+
+**Die Regel für mich:** Ein Befehl, den ich jemandem nenne, ist erst dann eine
+Auskunft, wenn ich ihn gegen sein echtes Ziel laufen lassen habe — notfalls mit
+`--dry-run`. Vorher ist er eine Vermutung, und die gehört als Vermutung
+gekennzeichnet.
+
+Der Befund dahinter war echt und hat eine Reparatur verdient (E8 verlangt die
+bestätigte Stelle für jede Quelle, der Export behandelt `werk` eigens, nur der
+schreibende Weg schloss den Typ aus). Aber gefunden habe ich ihn nicht durch
+Nachdenken, sondern weil ein Befehl scheiterte, den ich fünfmal empfohlen hatte.

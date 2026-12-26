@@ -51,6 +51,7 @@ import {
   ausgabeId, ausgabeKatalog, hashAusgabe, hashImpuls, impulsId, renderAusgabe, renderBestimmung, renderImpuls, renderResonanz, slugify,
   tensionCoverage, nextTension, validateAusgabe, validateImpuls, werkstand, type AusgabeRecord, type ImpulsRecord, type Problem, type Status, STATUS,
 } from "./lib/schema.js";
+import { werkFingerprint } from "./lib/schema.js";
 import { DIRS, MW, ROOT, ankerKontext, ankerMappingPerFingerprint, changeStatus, corpusHumanQuestion, korrigiereAnker, loadKontext, loadRecords, writeNew } from "./lib/store.js";
 import { validateAll } from "./lib/validate.js";
 import { abschnittFuerSpannung, abschnittNachId, bekannteAbschnitte, chunksFuerAbschnitt, ladeWerkChunks, type AbschnittChunk } from "./apparat/abschnitt.js";
@@ -582,6 +583,31 @@ function cmdApparatExport(): void {
   console.log(wie === "geschrieben" ? `✓ ${rel(ziel)} geschrieben` : `✓ ${rel(ziel)} unverändert`);
 }
 
+/**
+ * Belegt eine Werkstelle am heutigen Werktext: das Zitat muss wörtlich im Chunk
+ * stehen, und der gespeicherte Fingerabdruck muss sich mit ihm decken. Beides
+ * zusammen heißt: die Stelle existiert noch so, wie die Quelle sie nennt.
+ * Gerechnet wird mit `werkFingerprint` selbst — eine nachgebaute Rechnung misst
+ * irgendwann etwas anderes als die, die gilt.
+ */
+function werkBelegPruefer(fingerabdruecke: Record<string, { fp: string }> | undefined) {
+  return (anker: string, zitat: string): string | null => {
+    const id = anker.replace(/^werk:/, "");
+    const chunk = loadKontext().werk.find(c => c.id === id);
+    if (!chunk) return `Werkstelle ${anker} steht nicht in werk-chunks.json`;
+    const norm = (s: string) => s.replace(/\s+/g, " ").trim().toLowerCase();
+    if (!norm(chunk.text).includes(norm(zitat))) {
+      return `das Zitat steht nicht wörtlich in ${anker}`;
+    }
+    const soll = fingerabdruecke?.[anker]?.fp;
+    if (soll) {
+      const ist = werkFingerprint(chunk.text);
+      if (soll !== ist) return `der Werktext an ${anker} hat sich geändert (${soll} → ${ist})`;
+    }
+    return null;
+  };
+}
+
 function cmdApparatReview(): void {
   const ziel = pos[1] ?? die("Ziel fehlt (THS-…@vN, ARG-…@vN, DEF-…@vN, QLL-…, EIN-…, ERW-…, PRF-…, OPP-…)");
   const aktionen = [
@@ -603,8 +629,14 @@ function cmdApparatReview(): void {
   } else if (has("lesart")) {
     aktion = { typ: "lesart", ...(flag("notiz") ? { notiz: flag("notiz") } : {}) };
   } else if (has("stelle")) {
+    const quelle = loadApparat().dateien.find(d => d.rec.id === ziel)?.rec;
+    const fps =
+      quelle && quelle.kind === "quelle"
+        ? (quelle.anker_fingerprints as Record<string, { fp: string }> | undefined)
+        : undefined;
     aktion = {
       typ: "stelle",
+      werkBeleg: werkBelegPruefer(fps),
       ...(flag("angabe") ? { angabe: flag("angabe") } : {}),
       ...(flag("notiz") ? { notiz: flag("notiz") } : {}),
     };

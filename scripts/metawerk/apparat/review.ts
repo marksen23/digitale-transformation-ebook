@@ -39,7 +39,19 @@ import { loadApparat, type ApparatBestand } from "./store.js";
 export type ReviewAktion =
   | { typ: "status"; to: Status; notiz?: string }
   | { typ: "lesart"; notiz?: string }
-  | { typ: "stelle"; angabe?: string; notiz?: string }
+  | {
+      typ: "stelle";
+      angabe?: string;
+      notiz?: string;
+      /**
+       * Pflicht bei `typ: "werk"`: prüft, dass das Zitat wörtlich an der
+       * genannten Werkstelle steht und der Fingerabdruck sich mit dem heutigen
+       * Werktext deckt. Gibt `null` zurück, wenn es stimmt, sonst den Grund.
+       * Fehlt der Prüfer, wird die Bestätigung VERWEIGERT statt durchgelassen:
+       * eine Bestätigung, die nichts geprüft hat, ist eine Behauptung.
+       */
+      werkBeleg?: (anker: string, zitat: string) => string | null;
+    }
   | { typ: "grundsatz"; notiz?: string };
 
 export interface ReviewSchritt {
@@ -324,12 +336,31 @@ function planeStelle(
   actor: string,
   angabe: string | undefined,
   notiz: string | undefined,
-  ts: string
+  ts: string,
+  werkBeleg?: (anker: string, zitat: string) => string | null
 ): ReviewSchritt {
-  if (datei.rec.kind !== "quelle" || datei.rec.typ !== "literatur") {
-    throw new Error("Eine Stelle bestätigt man an einer Literaturquelle (QLL-…)");
+  // Hier stand `typ !== "literatur"` — und damit war E8 für Werkstellen
+  // unerfüllbar: `quelleDarfRaus` verlangt `stelle.bestaetigt_von` für JEDE
+  // Quelle (docs/metawerk-apparat.md, Z. 732; export.ts behandelt `werk`
+  // eigens), aber die einzige Aktion, die das Feld schreibt, wies den Typ ab.
+  // Die fünf Pilot-Werkstellen standen deshalb am 26.12.2026 ohne Beleg
+  // draußen, und CLAUDE.md nannte einen Befehl, der sie nicht schließen konnte.
+  if (datei.rec.kind !== "quelle") {
+    throw new Error("Eine Stelle bestätigt man an einer Quelle (QLL-…)");
   }
   const alt = datei.rec;
+  if (alt.typ === "werk") {
+    const anker = alt.werk_anker?.trim();
+    if (!anker) throw new Error("Werkquelle ohne werk_anker: die Stelle ist nicht nachprüfbar");
+    if (!alt.zitat?.trim()) throw new Error("Werkquelle ohne zitat: die Stelle ist nicht nachprüfbar");
+    if (!werkBeleg) {
+      throw new Error(
+        "Werkstelle ohne Beleg-Prüfer: eine Bestätigung, die das Zitat nicht am Werktext prüft, wäre eine Behauptung"
+      );
+    }
+    const grund = werkBeleg(anker, alt.zitat);
+    if (grund) throw new Error(`Werkstelle nicht belegt: ${grund}`);
+  }
   if (alt.stelle?.bestaetigt_von?.trim()) {
     throw new Error(`Stelle ist bereits von ${alt.stelle.bestaetigt_von} bestätigt`);
   }
@@ -392,7 +423,7 @@ export function planeReview(
       throw new Error("Eine Lesart bestätigt man an ARG-…@vN oder an einer Grundsatz-Formel THS-…@vN");
     }
   } else if (aktion.typ === "stelle") {
-    schritt = planeStelle(bestand, datei, actor, aktion.angabe, aktion.notiz, ts);
+    schritt = planeStelle(bestand, datei, actor, aktion.angabe, aktion.notiz, ts, aktion.werkBeleg);
   } else {
     schritt = planeGrundsatz(bestand, datei, actor, aktion.notiz, ts);
   }
