@@ -13,7 +13,7 @@
  * nicht.
  */
 import { describe, expect, it } from "vitest";
-import { oeffentlicherExport } from "../metawerk/apparat/export";
+import { exportJson, findeLeaks, oeffentlicherExport } from "../metawerk/apparat/export";
 import {
   BESTAETIGUNG_SUFFIX,
   bestaetigteQuelle,
@@ -54,7 +54,10 @@ function these(status: "raw" | "aufgenommen", quelle: string): TheseRecord {
 }
 
 function quelle(id: string, status: "raw" | "aufgenommen", bestaetigtVon?: string): QuelleRecord {
-  const nachweis = `Nachweis zu ${id}.`;
+  // Ohne ID im Text: die echten Werkquellen nennen ihre eigene ID nicht, und eine
+  // öffentlich stehende Referenz auf ein nicht aufgenommenes Objekt wäre zu Recht
+  // ein Leck — diese Vorlage soll die Nachfolge prüfen, nicht jene Regel.
+  const nachweis = `Werkstelle Teil V, Probe. Das Zitat dieser Quelle steht wörtlich im Chunk ${id.slice(-6)}.`;
   return {
     kind: "quelle",
     id,
@@ -135,5 +138,33 @@ describe("Nachfolge-Auflösung im Export", () => {
     ) as string;
     expect(review).toContain("bestaetigungsId(alt.id)");
     expect(review).not.toContain("-bestaetigt`");
+  });
+
+  it("wertet den Text des bestätigten Originals nicht als Leck", () => {
+    // `planeStelle` schreibt den Nachweis des Originals fort und übernimmt die
+    // Stellenangabe. Ohne Ausnahme fände der Leck-Fund den Text des (nicht
+    // öffentlichen) Originals im Export und machte `aufgenommen` unerreichbar.
+    const original = quelle(ORIGINAL, "raw");
+    const bestaetigt = {
+      ...quelle(BESTAETIGT, "aufgenommen"),
+      nachweis: `${original.nachweis}\n\nStelle Teil V, Probe, bestätigt von Markus.`,
+    } as QuelleRecord;
+    const satz = dateien(these("aufgenommen", ORIGINAL), original, bestaetigt);
+    const { dokument } = oeffentlicherExport(satz);
+    expect(findeLeaks(exportJson(dokument), satz)).toEqual([]);
+  });
+
+  it("findet das Leck weiterhin, wenn die Bestätigung NICHT öffentlich ist", () => {
+    const original = quelle(ORIGINAL, "raw");
+    // Ein fremdes aufgenommenes Objekt trägt den Text des Originals nach draußen.
+    const fremd = {
+      ...quelle("QLL-werk-fremd-bestaetigt", "aufgenommen"),
+      nachweis: `${original.nachweis} Fortgeschrieben ohne Nachfolge-Beziehung.`,
+    } as QuelleRecord;
+    const satz = dateien(these("aufgenommen", "QLL-werk-fremd-bestaetigt"), original, fremd);
+    const { dokument } = oeffentlicherExport(satz);
+    expect(findeLeaks(exportJson(dokument), satz)).toContain(
+      "Text eines nicht aufgenommenen Objekts steht im öffentlichen Export"
+    );
   });
 });

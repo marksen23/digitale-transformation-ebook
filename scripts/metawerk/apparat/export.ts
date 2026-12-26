@@ -27,7 +27,7 @@ import type {
   TheseRecord,
   Z3Anhang,
 } from "./schema.js";
-import { bestaetigteQuelle } from "./schema.js";
+import { bestaetigteQuelle, bestaetigungsId } from "./schema.js";
 
 export const EXPORT_FASSUNG = 1;
 export const EXPORT_REL = "client/public/metawerk-apparat.json";
@@ -731,6 +731,14 @@ export function findeLeaks(json: string, dateien: readonly ApparatDatei[]): stri
   for (const d of dateien) {
     const ref = refVon(d.rec);
     if (legitim.has(ref) || legitim.has(d.rec.id)) continue;
+    // Eine bestätigte Stelle schreibt den Nachweis ihres Originals fort
+    // (`planeStelle` hängt den Bestätigungssatz an) und trägt dieselbe
+    // `stelle.angabe`. Steht die Bestätigung öffentlich, leckt das Original also
+    // nicht: sein Text gehört dem aufgenommenen Nachfolger, und ein Mensch hat
+    // ihn aufgenommen. Ohne diese Ausnahme ist `aufgenommen` für jede Werkstelle
+    // unerreichbar — gemessen am 26.12.2026 schlug der Leck-Fund bei allen fünf
+    // zu (Nachweis 263 Zeichen, Angabe 44, beide wörtlich im Export).
+    if (legitim.has(bestaetigungsId(d.rec.id))) continue;
     for (const text of texteVon(d.rec)) {
       const f = falte(text);
       if (f.length < 24 || legitimTexte.has(f)) continue;

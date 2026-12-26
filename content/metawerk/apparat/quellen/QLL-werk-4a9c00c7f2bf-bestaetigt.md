@@ -4,7 +4,7 @@ vorlaeufig: true
 ts: 2026-12-26T10:28:12.399Z
 herkunft: werk-zitat
 model: keines
-status: raw
+status: aufgenommen
 apparatprinzipien_version: 1
 content_hash: 681637f616e49704
 audit_trail:
@@ -13,6 +13,16 @@ audit_trail:
     actor: Markus
     content_hash: 681637f616e49704
     notiz: Stelle bestätigt; Nachfolger von QLL-werk-4a9c00c7f2bf. Dieselbe ID umzuschreiben wäre eine gefälschte Bestätigung.
+  - event: status-changed
+    ts: 2026-12-26T10:48:48.195Z
+    actor: Markus
+    from: raw
+    to: geprueft
+  - event: status-changed
+    ts: 2026-12-26T10:51:19.326Z
+    actor: Markus
+    from: geprueft
+    to: aufgenommen
 anker:
   - werk:4a9c00c7f2bf
 anker_fingerprints:

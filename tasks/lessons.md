@@ -404,3 +404,24 @@ Der Befund dahinter war echt und hat eine Reparatur verdient (E8 verlangt die
 bestätigte Stelle für jede Quelle, der Export behandelt `werk` eigens, nur der
 schreibende Weg schloss den Typ aus). Aber gefunden habe ich ihn nicht durch
 Nachdenken, sondern weil ein Befehl scheiterte, den ich fünfmal empfohlen hatte.
+
+## 26.12.2026 — Dreimal verriegelt, dreimal „nur noch ein Handgriff"
+
+Die fünf Werkstellen öffentlich zu bekommen, hat heute drei Anläufe gebraucht,
+und vor jedem habe ich Markus gesagt, es fehle nur noch sein Wort:
+
+1. `--stelle` wies Werkquellen ab (`typ !== "literatur"`), obwohl E8 sie verlangt.
+2. Die Bestätigung trägt eine neue ID, die Thesen die alte — der Export strich
+   den Beleg, den die Bestätigung gerade erzeugt hatte.
+3. Der Leck-Fund hielt den fortgeschriebenen Nachweis des Originals für einen
+   Austritt nicht-öffentlichen Texts.
+
+Jedes Mal sah es nach dem letzten Schritt aus, und jedes Mal lag dahinter ein
+Riegel, den niemand gesehen hatte, weil **niemand den Weg je zu Ende gegangen
+war**. Die drei Riegel sind kein Zufall: sie liegen an den drei Stellen, an denen
+ein append-only-Apparat und eine Veröffentlichungsschwelle sich berühren —
+Schreiben, Referenzieren, Prüfen.
+
+**Die Regel für mich:** „Jetzt fehlt nur noch X" ist eine Behauptung über einen
+Weg, den ich nicht gegangen bin. Wo ein Trockenlauf möglich ist, gehört er vor
+den Satz. Wo nicht, gehört der Satz als Vermutung gekennzeichnet.
