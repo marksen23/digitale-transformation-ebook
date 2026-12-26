@@ -127,6 +127,7 @@ Browser (Netlify)                  Render-Server (Express)
 | `VITAL_CLAUDE_FALLBACK` | optional Render Env | nein | **Claude als Notnagel für die lebensnotwendigen Leser-Flächen** (`ask`, `enkidu`, `analyse`, `dialog`). Default **an**; `0` schaltet ab. Greift NUR bei erschöpftem Gemini-Kontingent (`classifyError` → `billing`/`quota`, nachdem alle Gemini-Keys rotiert wurden), nicht bei transienten Fehlern. `passage`, `translate` und `werkRetrieval` bleiben bewusst ohne — siehe „Notnagel-Politik“. |
 | `VITE_RESONANZVERNUNFT_URL` | Render Env (Build + Laufzeit), Default `https://resonanzvernunft.com` | nein | Ziel der Brücke zur Denkrichtung. Ungültige Werte fallen auf die Default-Domain zurück. |
 | `VITE_RESONANZVERNUNFT_LIVE` | Render Env, Blueprint-Default `0` | nein | `1`/`true`/`yes`/`on` zeigt die Bereichsleiste und die Links „Auf resonanzvernunft.com“ an Resonanzvernunft, Resonanzimperativ, Weltfaltung und der Prinzip-Gruppe Schattenlicht. Vite brennt das ins Frontend — nach dem Umschalten neu bauen. Der Server liest dasselbe Flag zur Laufzeit (`llms-full.txt`). |
+| `METAWERK_REPO_BRANCH` | optional Render Env, Default `main` | nein | Branch, aus dem `server/lib/rawAssets.ts` die **Metawerk**-Artefakte live liest (heute nur `metawerk-apparat.json`). Bewusst getrennt von `GITHUB_REPO_BRANCH`: der Korpus wächst auf `korpus-live`, das Metawerk auf `main` (Fallstrick #21). Falsch gesetzt = der Begründungsgang zeigt live einen anderen Stand als `main`; am 26.12.2026 trug die Datei auf main 15 Einträge und auf korpus-live **null**. Wächter: `server/__tests__/rawAssets.test.ts`. |
 | `RENDER_DEPLOY_HOOK_RESONANZVERNUNFT` | GitHub Actions Secret, nicht Render | nein | Deploy-Hook der Static Site resonanzvernunft.com. Workflow `.github/workflows/resonanzvernunft-deploy.yml` postet ihn bei Push auf `main`, der `content/metawerk/**`, `prompts/metawerk/spannungen.json` oder `client/src/data/conceptGraph.ts` trifft, sowie bei `workflow_dispatch`. Fehlt das Secret, überspringt ein Push weich (Exit 0, Hinweis in der Step-Summary); ein manueller Start schlägt fehl. `dry_run` prüft nur, ob das Secret gesetzt ist. Die URL nie loggen. |
 | `SYNC_PR_TOKEN` | GitHub Actions Secret, nicht Render | nein | Fine-grained PAT auf dieses Repo (Contents: write + Pull requests: write) für die beiden Sync-Workflows zwischen `main` und `korpus-live`. Fehlt es, laufen PR und Push über `GITHUB_TOKEN`: der Daten-Sync-PR bleibt bei **null Checks** (der Stand erreicht `main` ungeprüft — so rutschte am 23.12.2026 eine fehlende Kernsatz-Übersetzung durch, #206 war die Reparatur), und der Code-Sync-Push startet **keinen** `validate-corpus`-Lauf. Beide Workflows warnen dann sichtbar. Siehe Fallstrick #18. |
 | `METAWERK_PAT` | GitHub Actions Secret, nicht Render | nein | Fine-grained PAT auf dieses Repo (Contents: write + Pull requests: write) für `.github/workflows/metawerk.yml`. Fehlt es, laufen Push und Draft-PR über `GITHUB_TOKEN`; GitHub startet an so erzeugten PRs keine Workflows → `ci.yml` bleibt bei null Checks. Der Workflow warnt dann sichtbar. Siehe Fallstrick #18. |
@@ -981,6 +982,19 @@ Suite nicht: dieser Container hat `chromium_headless_shell-1243`, das Projekt
 erwartet `-1255`. Mit einer Konfiguration auf `/opt/pw-browsers/chromium`
 läuft sie (15 von 16, eine übersprungen) — **wer eine Seite ändert, sollte sie
 vor dem Push einmal sehen.**
+
+**Vierter Befund: sichtbar heißt nicht live.** `client/public/**` steht in
+Renders `ignoredPaths` — eine reine Statusänderung löst also keinen Redeploy
+aus, und das eingebackene Artefakt bliebe stehen. Dass der Gang am 26.12. live
+ging, lag allein daran, dass derselbe PR auch `client/src/**` anfasste. Die
+naheliegende Reparatur — die Datei in `STABLE_LIVE` von `rawAssets` eintragen —
+wäre **falsch** gewesen: Render liest `GITHUB_REPO_BRANCH` = `korpus-live`, und
+dort trug die Datei **null** Einträge gegen 15 auf `main`. Sie hätte die Seite
+geleert statt aufgefrischt. `rawAssets` hat deshalb seit 26.12.2026 einen
+**zweiten Ursprung**: `rawBasisFuer(name)` liefert Metawerk-Artefakte aus
+`METAWERK_REPO_BRANCH` (Default `main`), alles andere weiter aus
+`GITHUB_REPO_BRANCH`. Mit einem Ursprung schlagen drei Tests in
+`server/__tests__/rawAssets.test.ts` fehl (nachgestellt).
 
 **Nebenbefund: drei Tests froren den Pilot-Stand ein.** „Pilot bleibt privat"
 (`anzahl === 0`, „jede Datei ist `raw`") und „liest den committeten Export als
