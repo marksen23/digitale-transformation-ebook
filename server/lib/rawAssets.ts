@@ -45,6 +45,9 @@ export function rawBasisFuer(name: string): string {
 const STABLE_LIVE = new Set([
   "concept-edges.json",
   "concept-nodes.json",
+  // Steht im Admin-Panel neben resonanzen-link-predictions.json (live). Baked
+  // geliefert, zeigte dieselbe Zeile zwei verschiedene Korpus-Stände.
+  "concept-ripeness.json",
 ]);
 /** Exportiert, damit die Liste prüfbar ist statt nur behauptet. */
 export function isLiveAsset(name: string): boolean {

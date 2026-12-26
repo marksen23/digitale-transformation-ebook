@@ -27,7 +27,7 @@ import {
 } from "./adminShared";
 import {
   loadConceptRipeness, ripenessIndex, ripenessPairKey, compareByRipeness,
-  CONDITION_LABEL, type ConceptRipenessFile, type EdgeRipeness,
+  missingLabel, type ConceptRipenessFile, type EdgeRipeness,
 } from "@/lib/conceptRipeness";
 
 function pairKey(a: string, b: string): string {
@@ -841,7 +841,7 @@ export default function AdminHealthPage() {
                 <p style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: "0.85rem", color: C.textDim, lineHeight: 1.5, marginTop: 0, marginBottom: "0.8rem" }}>
                   Davon sind <strong>{ripeOpen}</strong> <em>reif</em> — sie halten alle sechs Maße aus
                   dem Gravitations-Verlauf (Phase B) und stehen oben. Die Kookkurrenz zählt, wie oft
-                  zwei Begriffe zusammen auftauchen; die Reife misst, <em>ob die Verbindung trägt</em>.
+                  zwei Begriffe zusammen auftauchen, auch in unkuratierten Einträgen; die Reife misst nur am kuratierten Korpus, <em>ob die Verbindung trägt</em>.
                   Bei den übrigen steht, was noch fehlt. Grundlage: {ripeness.stats.points} Tagespunkte
                   über {ripeness.stats.curated} kuratierten Einträgen.
                 </p>
@@ -869,7 +869,13 @@ export default function AdminHealthPage() {
                       </span>
                       {(() => {
                         const r = ripeOf(c);
-                        if (!r) return null;
+                        // Ohne Reifegrad-Datei nichts behaupten; mit ihr heißt „kein
+                        // Eintrag": unter der Mindest-Kookkurrenz im kuratierten Korpus.
+                        if (!r) return ripeness ? (
+                          <span style={{ fontFamily: MONO, fontSize: "0.5rem", letterSpacing: "0.08em", color: C.muted }}>
+                            nicht gemessen: kuratiert noch zu selten zusammen
+                          </span>
+                        ) : null;
                         return r.ripe ? (
                           <span
                             title={`Belege ${r.evidence} · Umfeld ${r.degree} · Streuung ${r.spread} · Herkunft ${r.endpointSpread} · Dauer ${r.persistence}/${r.runs} Punkte · Dichte ${r.lift}× · getragen seit ${r.firstSeen}`}
@@ -886,7 +892,7 @@ export default function AdminHealthPage() {
                             title={`Belege ${r.evidence} · Umfeld ${r.degree} · Streuung ${r.spread} · Herkunft ${r.endpointSpread} · Dauer ${r.persistence}/${r.runs} Punkte · Dichte ${r.lift}×`}
                             style={{ fontFamily: MONO, fontSize: "0.5rem", letterSpacing: "0.08em", color: C.muted }}
                           >
-                            es fehlt: {r.missing.map(m => CONDITION_LABEL[m]).join(", ")}
+                            es fehlt: {r.missing.map(missingLabel).join(" · ")}
                           </span>
                         );
                       })()}

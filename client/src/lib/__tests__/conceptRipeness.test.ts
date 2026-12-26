@@ -13,6 +13,7 @@ import {
   CONDITION_LABEL,
   compareByRipeness,
   loadConceptRipeness,
+  missingLabel,
   ripenessIndex,
   ripenessPairKey,
   type ConceptRipenessFile,
@@ -42,8 +43,8 @@ describe("conceptRipeness", () => {
 
   it("sortiert reife zuerst, dann nach dem, was am wenigsten fehlt", () => {
     const reif = kante({ a: "x", b: "y" });
-    const fastReif = kante({ a: "p", b: "q", ripe: false, missing: ["lift"] });
-    const fern = kante({ a: "m", b: "n", ripe: false, missing: ["lift", "degree", "evidence"] });
+    const fastReif = kante({ a: "p", b: "q", ripe: false, missing: ["lift 1.20 < 1.5"] });
+    const fern = kante({ a: "m", b: "n", ripe: false, missing: ["lift 1.20 < 1.5", "degree 1 < 3", "evidence 2 < 3"] });
     const ungemessen = undefined;
     const sortiert = [fern, ungemessen, reif, fastReif].sort(compareByRipeness);
     expect(sortiert.map(e => e?.a ?? "—")).toEqual(["x", "p", "m", "—"]);
@@ -72,6 +73,24 @@ describe("conceptRipeness", () => {
     for (const b of bedingungen) {
       expect(CONDITION_LABEL[b as keyof typeof CONDITION_LABEL], b).toBeTruthy();
     }
+  });
+
+  it("benennt jede fehlende Bedingung des echten Artefakts", () => {
+    // Bis #250 schlug die Seite `CONDITION_LABEL["evidence 2 < 3"]` nach und
+    // zeigte „es fehlt: " mit nichts dahinter. Die Fixtures hier trugen erfundene
+    // nackte Schlüssel, deshalb blieb das grün — darum die echte Datei.
+    const file = JSON.parse(
+      fs.readFileSync(path.join(ROOT, "client/public/concept-ripeness.json"), "utf8"),
+    ) as ConceptRipenessFile;
+    const aussagen = file.edges.flatMap(e => e.missing);
+    expect(aussagen.length).toBeGreaterThan(0);
+    const namen = Object.values(CONDITION_LABEL);
+    for (const a of aussagen) {
+      const text = missingLabel(a);
+      expect(namen.some(n => text.startsWith(`${n} `)), a).toBe(true);
+      expect(text, "Ist- und Sollwert gehen verloren").toMatch(/[\d.]+ < [\d.]+$/);
+    }
+    expect(missingLabel("neuesMass 1 < 2")).toBe("neuesMass 1 < 2");
   });
 
   it("liest das echte Artefakt mit diesen Typen", async () => {
@@ -103,7 +122,7 @@ describe("conceptRipeness", () => {
     expect(ohneImporte, "Admin-Seite lädt die Reifegrade nicht").toMatch(/loadConceptRipeness\s*\(/);
     expect(ohneImporte, "Reifegrade werden nicht nachgeschlagen").toMatch(/ripenessIndex\s*\(/);
     expect(ohneImporte, "Kandidaten werden nicht nach Reife sortiert").toMatch(/compareByRipeness\s*\(/);
-    expect(ohneImporte, "die Maße erscheinen nicht an der Zeile").toMatch(/CONDITION_LABEL\[/);
+    expect(ohneImporte, "die Maße erscheinen nicht an der Zeile").toMatch(/\.missing\.map\(missingLabel\)/);
     const lib = fs.readFileSync(path.join(ROOT, "client/src/lib/conceptRipeness.ts"), "utf8");
     expect(lib).toMatch(/concept-ripeness\.json/);
   });
