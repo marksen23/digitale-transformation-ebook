@@ -1,0 +1,49 @@
+{
+  "id": "PRF-thesen-20261226082039274-4a2986",
+  "pruefart": "extraktion",
+  "ergebnis": "offen",
+  "werkzeug": "apparat-thesen",
+  "werkzeug_version": "1",
+  "eingabe_hash": "4a29864a8947a29e",
+  "ziel": "THS-praktische-resonanzvernunft-begreift-handeln-nic@v1",
+  "reproduzierbar": false,
+  "vorlaeufig": true,
+  "ts": "2026-12-26T08:20:39.274Z",
+  "herkunft": "meta-rekonstruktion",
+  "model": "gemini-2.5-pro",
+  "status": "raw",
+  "apparatprinzipien_version": 1,
+  "content_hash": "8c777a2d032f28a1",
+  "audit_trail": [
+    {
+      "event": "created",
+      "ts": "2026-12-26T08:20:39.274Z",
+      "actor": "metawerk-pipeline",
+      "content_hash": "8c777a2d032f28a1",
+      "notiz": "M2 Extraktion, Vorschlag, ungeprüft"
+    }
+  ],
+  "protokoll": {
+    "dienst": "thesen",
+    "prompt_version": 1,
+    "modell": "gemini-2.5-pro",
+    "tokens_eingabe": 6449,
+    "tokens_ausgabe": 840,
+    "tokens_quelle": "schaetzung",
+    "aufrufe": 1,
+    "angenommen": [
+      "THS-praktische-resonanzvernunft-begreift-handeln-nic@v1",
+      "THS-das-handlungsprinzip-der-praktischen-resonanzver@v1",
+      "THS-resonantes-handeln-im-digitalen-kontext-erforder@v1",
+      "THS-die-oekonomische-logik-des-ueberwachungskapitali@v1",
+      "THS-die-eliminierung-von-widerstand-durch-friktionsl@v1",
+      "THS-auf-quantifizierung-optimierte-digitale-architek@v1",
+      "THS-der-resonanzimperativ-transformiert-kants-handlu@v1",
+      "THS-als-gestaltungsprinzip-verlangt-der-resonanzimpe@v1"
+    ],
+    "verworfen": [],
+    "budget_max_aufrufe": 2,
+    "budget_max_tokens": 8000,
+    "budget_erreicht": false
+  }
+}
