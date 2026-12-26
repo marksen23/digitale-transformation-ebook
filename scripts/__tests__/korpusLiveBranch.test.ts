@@ -53,21 +53,13 @@ function stepRun(doc: Record<string, unknown>, job: string, stepName: string): s
   return String(step?.run);
 }
 
-function heredoc(script: string, name: string): string[] {
-  const re = new RegExp(String.raw`${name}=\$\(cat <<'EOF'\n([\s\S]*?)\nEOF\n\)`);
-  const match = script.match(re);
-  expect(match, `${name} fehlt`).toBeTruthy();
-  return match![1].split("\n").map(line => line.trim()).filter(Boolean);
-}
 
 describe("validate-corpus arbeitet auf korpus-live", () => {
   const rel = ".github/workflows/validate-corpus.yml";
   const text = read(rel);
   const doc = workflow(rel);
-  const decide = stepRun(doc, "gate", "Daten- oder Code-Trigger");
 
   it("ist gültiges Bash und pusht auf den Daten-Branch", () => {
-    expect(bashOk(decide)).toBe("");
     expect(bashOk(stepRun(doc, "validate", "Build-Basis auf aktuellen korpus-live-Tip setzen"))).toBe("");
     expect(bashOk(stepRun(doc, "validate", "Commit snapshot + index + tag last-stable"))).toBe("");
     expect(text).toMatch(/^env:\n {2}DATA_BRANCH: korpus-live\n {2}GITHUB_REPO_BRANCH: korpus-live/m);
@@ -79,62 +71,21 @@ describe("validate-corpus arbeitet auf korpus-live", () => {
     expect(text).not.toContain("git push origin HEAD:main");
   });
 
-  it("lässt Datenpfade nur auf korpus-live und Codepfade nur auf main durch", () => {
+  it("hört nur auf den Branch, dessen Baum er baut", () => {
+    // Ein Push auf main löste bis 26.12.2026 einen Rebuild mit dem ALTEN Code
+    // von korpus-live aus (#253: neue Zählung gemergt, Lauf grün, Ergebnis
+    // unverändert). Auslöser und gebauter Baum müssen derselbe Branch sein.
     const push = onBlock(doc).push;
-    expect(push?.branches).toEqual(["korpus-live", "main"]);
-    const data = heredoc(decide, "DATA_GLOBS");
-    const code = heredoc(decide, "CODE_GLOBS");
-    expect(data).toContain("content/resonanzen/**");
-    expect(data).toContain("client/public/resonanzen-erkenntnisse.json");
-    expect(code).toContain("scripts/build-*.ts");
-    expect(code).toContain("content/i18n/**");
-    expect(new Set([...data, ...code])).toEqual(new Set(push?.paths));
-    expect(decide).toContain('refs/heads/$DATA_BRANCH" ] && [ "$data" = true ]');
-    expect(decide).toContain('refs/heads/main" ] && [ "$code" = true ]');
+    expect(push?.branches).toEqual([datenBranchAusRebuild()]);
   });
 
-  it("der Glob-Vergleich trifft verschachtelte Daten und keine Frontend-Datei", () => {
-    const start = decide.indexOf("glob_match()");
-    const end = decide.indexOf("data=false");
-    const fn = decide.slice(start, end);
-    const quote = (value: string) => `'${value.replace(/'/g, `'\\''`)}'`;
-    const script = `
-      set -euo pipefail
-      ${fn}
-      DATA_GLOBS=${quote(heredoc(decide, "DATA_GLOBS").join("\n"))}
-      CODE_GLOBS=${quote(heredoc(decide, "CODE_GLOBS").join("\n"))}
-      say() {
-        local file="$1" kind="none"
-        if matches_list "$file" "$DATA_GLOBS"; then kind="data"; fi
-        if matches_list "$file" "$CODE_GLOBS"; then kind="code"; fi
-        printf '%s %s\n' "$kind" "$file"
-      }
-      say "content/resonanzen/raw/analyse/x/2026-01-01-ab.md"
-      say "client/public/resonanzen-erkenntnisse.json"
-      say "scripts/build-resonanzen-index.ts"
-      say "scripts/lib/concept-graph-utils.ts"
-      say "scripts/verify-concept-voice.mjs"
-      say "content/i18n/kernsaetze/en.json"
-      say "client/public/ebook_structured.json"
-      say "client/src/pages/LandkartePage.tsx"
-      say "prompts/metawerk/formprinzipien.md"
-    `;
-    const result = spawnSync("bash", ["-s"], { input: script, encoding: "utf8" });
-    expect(result.status, result.stderr).toBe(0);
-    expect(result.stdout).toBe(
-      [
-        "data content/resonanzen/raw/analyse/x/2026-01-01-ab.md",
-        "data client/public/resonanzen-erkenntnisse.json",
-        "code scripts/build-resonanzen-index.ts",
-        "code scripts/lib/concept-graph-utils.ts",
-        "code scripts/verify-concept-voice.mjs",
-        "code content/i18n/kernsaetze/en.json",
-        "code client/public/ebook_structured.json",
-        "none client/src/pages/LandkartePage.tsx",
-        "none prompts/metawerk/formprinzipien.md",
-        "",
-      ].join("\n"),
-    );
+  it("kein Job überspringt einen Lauf, den der Trigger verlangt", () => {
+    // Die zweite Hälfte desselben Fehlers: der Lauf NACH dem Code-Sync hatte
+    // den neuen Code, und ein Job `gate` übersprang ihn.
+    const jobs = doc.jobs as Record<string, { if?: string; needs?: unknown }>;
+    expect(jobs.validate).toBeTruthy();
+    expect(jobs.validate.if).toBeUndefined();
+    expect(jobs.validate.needs).toBeUndefined();
   });
 });
 
@@ -375,6 +326,34 @@ describe("Spiegel-Sync main nach korpus-live", () => {
     expect(text).not.toMatch(/git push[^\n]*\borigin main\b/);
   });
 
+  it("jeder Push auf main trägt den Code herüber, ohne eigene Pfadliste", () => {
+    const push = onBlock(workflow(CODE_SYNC)).push as
+      | { branches?: string[]; paths?: string[]; "paths-ignore"?: string[] }
+      | undefined;
+    expect(push?.branches).toEqual(["main"]);
+    // Eine Pfadliste hier wäre die dritte neben Datenpfaden und Rebuild-Trigger.
+    expect(push?.paths).toBeUndefined();
+    expect(push?.["paths-ignore"]).toBeUndefined();
+  });
+
+  it("jeder Code-Pfad, der den Rebuild auslöst, kommt mit dem Sync an", () => {
+    // Der Rebuild hört nur auf korpus-live. Ein Trigger-Pfad, der auf main
+    // gepflegt wird und als Datenpfad gälte, würde nie getragen — und nie
+    // auslösen. Was auf korpus-live selbst entsteht, steht hier mit Namen.
+    const AUF_KORPUS_LIVE = ["content/resonanzen/**", "client/public/resonanzen-erkenntnisse.json"];
+    const paths = onBlock(workflow(".github/workflows/validate-corpus.yml")).push?.paths ?? [];
+    expect(paths).toEqual(expect.arrayContaining(AUF_KORPUS_LIVE));
+    const code = paths.filter((p) => !AUF_KORPUS_LIVE.includes(p));
+    expect(code.length).toBeGreaterThan(5);
+    for (const glob of code) {
+      const beispiel = glob.replace(/\*\*/g, "a/b.ts").replace(/\*/g, "x");
+      expect(istDatenpfad(beispiel), `${glob} würde nicht getragen`).toBe(false);
+    }
+    for (const glob of AUF_KORPUS_LIVE) {
+      expect(istDatenpfad(glob.replace(/\*\*/g, "raw/x.md")), glob).toBe(true);
+    }
+  });
+
   it("der Code-Sync bricht ab, wenn ein Datenpfad im Commit landet", () => {
     // Der Baum ist so gebaut, dass das nicht passieren kann. Die Prüfung
     // steht trotzdem drin, weil ein Fehler hier stillen Datenverlust
@@ -417,7 +396,7 @@ describe("Spiegel-Sync main nach korpus-live", () => {
       ],
       [
         "content/i18n",
-        "englische Kernsatz-Quelle, von Hand auf main gepflegt — build-kernsatz-en ergänzt sie nicht, es meldet nur (validate-corpus CODE_GLOBS stuft sie ebenso ein)",
+        "englische Kernsatz-Quelle, von Hand auf main gepflegt — build-kernsatz-en ergänzt sie nicht, es meldet nur; kommt mit dem Code-Sync",
       ],
     ]);
 

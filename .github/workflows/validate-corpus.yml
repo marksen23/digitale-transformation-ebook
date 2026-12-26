@@ -10,22 +10,22 @@ name: Validate Resonanz-Korpus
 #   - Keine stille Korruption: das System verlässt nicht unbemerkt den Pfad
 #   - Manuelle Intervention statt heimlicher Fortschritt
 #
-# Push-Trigger (GitHub erlaubt nur EINEN push-Filter, die Aufteilung
-# erzwingt der Job `gate`):
-#   - korpus-live: Datenpfade. Ein Sync-Merge derselben Pfade nach main
-#     startet den Lauf nicht — sonst baute main gegen sich selbst und
-#     puschte zurück.
-#   - main: Code-, Skript- und Quellpfade. Prompt-Dateien, die der Rebuild
-#     ausführt, gehören in diese Gruppe; heute liest keines der
-#     Build-Skripte `prompts/`, deshalb steht dort kein Prompt-Glob.
+# Push-Trigger: NUR korpus-live, für Daten wie für Code. Gerechnet wird mit
+# dem Baum von korpus-live, also darf erst ausgelöst werden, was dort liegt.
+#   - Daten entstehen auf korpus-live (Live-Append, Admin-API).
+#   - Code entsteht auf main; sync-code-to-korpus-live.yml trägt ihn bei
+#     jedem Push auf main herüber, und DESSEN Push startet diesen Lauf.
+#
+# Bis 26.12.2026 löste ein Code-Push auf main den Rebuild direkt aus — mit
+# dem alten Code von korpus-live. Der Lauf nach dem Sync, der den neuen
+# gehabt hätte, wurde von einem Job `gate` übersprungen. Jede Änderung an
+# Build-Skripten lief also grün durch und wirkte nicht (gemessen an #253).
+#
+# Ein Sync-Merge der Daten nach main startet nichts: main ist kein Trigger.
 #
 # Ziel jedes Laufs, auch workflow_dispatch von main: Checkout, Reset,
-# Recovery, Pull/Rebase und Push auf DATA_BRANCH. Die Workflow-Datei
-# kommt vom auslösenden Ref (bei Dispatch von main die aktuelle
-# Definition), der Baum ist der Daten-Branch. Ein Code-Push auf main
-# startet also diese Datei und arbeitet auf korpus-live; die neuen
-# Skripte wirken, sobald sie auf korpus-live liegen. Der Lauf pusht
-# nur Daten zurück, nie den Code-Commit.
+# Recovery, Pull/Rebase und Push auf DATA_BRANCH. Der Lauf pusht nur Daten
+# zurück, nie Code.
 #
 # korpus-live wird hier nicht angelegt. Fehlt der Branch, schlägt der
 # Checkout fehl — das ist das Signal, ihn von main zu schneiden, nicht
@@ -33,19 +33,18 @@ name: Validate Resonanz-Korpus
 
 on:
   push:
-    branches: [korpus-live, main]
+    branches: [korpus-live]
     paths:
-      # Datenpfade — der Job gate lässt sie nur auf korpus-live durch.
+      # Datenpfade.
       - "content/resonanzen/**"
       # Kernsatz-Übersetzungen: die deutsche Quelle schreibt die Admin-API
       # nach client/public/ (das ist der Daten-Branch), die englische steht
       # von Hand in content/i18n/ und wird auf main gepflegt. Ohne diese
       # beiden Pfade lief bei einem neu veröffentlichten Kernsatz GAR KEIN
       # Workflow — der Übersetzungsrückstand wuchs so unbemerkt auf 15
-      # (Stand 2026-12-02). Die Aufteilung auf die beiden Branches macht
-      # der gate, nicht diese Liste.
+      # (Stand 2026-12-02).
       - "client/public/resonanzen-erkenntnisse.json"
-      # Code-, Skript- und Quellpfade — der Job gate lässt sie nur auf main durch.
+      # Code-, Skript- und Quellpfade — kommen mit dem Code-Sync von main.
       - "content/i18n/**"
       # Der Werktext als Struktur: Eingabe von build-werk-chunks (RAG-Chunks
       # + Embeddings), vom Rebuild gelesen und nie geschrieben — kein
@@ -103,131 +102,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Datenpfade nur auf korpus-live, Code-/Skript-/Quellpfade nur auf main.
-  # workflow_dispatch läuft immer und arbeitet danach auf DATA_BRANCH.
-  # Die Glob-Listen sind die einzige Zuordnung; der Test liest sie und
-  # hält sie gegen push.paths.
-  gate:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: read
-    outputs:
-      run: ${{ steps.decide.outputs.run }}
-    steps:
-      - name: Checkout für den Vergleich
-        if: github.event_name == 'push'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v5
-        with:
-          # Voller Tip, kein Sparse-Checkout: `git diff --name-only` braucht
-          # die Trees der beiden SHAs. Ein Partial-Clone lässt sie weg.
-          fetch-depth: 1
-
-      - name: Daten- oder Code-Trigger
-        id: decide
-        run: |
-          set -euo pipefail
-          if [ "${{ github.event_name }}" != "push" ]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-            echo "[gate] ${{ github.event_name }} — Rebuild auf $DATA_BRANCH"
-            exit 0
-          fi
-          BEFORE="${{ github.event.before }}"
-          AFTER="${{ github.sha }}"
-          if ! [[ "$BEFORE" =~ ^[0-9a-f]{40}$ ]]; then
-            echo "::error::Push ohne Before-SHA."
-            exit 1
-          fi
-          if [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
-            echo "::error::Neuer Branch ohne Vor-Commit — kein Pfadvergleich."
-            exit 1
-          fi
-          git fetch --no-tags origin "$BEFORE" "$AFTER"
-          mapfile -t FILES < <(git diff --name-only "$BEFORE" "$AFTER")
-
-          # Datenpfade — Push nur auf korpus-live.
-          DATA_GLOBS=$(cat <<'EOF'
-          content/resonanzen/**
-          client/public/resonanzen-erkenntnisse.json
-          EOF
-          )
-          # Code-, Skript- und Quellpfade — Push nur auf main.
-          # Prompt-Globs kämen hierher, sobald ein Build-Skript prompts/ liest.
-          CODE_GLOBS=$(cat <<'EOF'
-          content/i18n/**
-          client/public/ebook_structured.json
-          scripts/build-*.ts
-          scripts/check-*.ts
-          scripts/validate-resonanzen.ts
-          scripts/verify-*
-          scripts/lib/**
-          shared/**
-          client/src/data/conceptGraph.ts
-          client/src/data/philosophyMap.ts
-          EOF
-          )
-
-          glob_match() {
-            local file="$1" glob="$2" re="" i=0 c two
-            while [ "$i" -lt "${#glob}" ]; do
-              two="${glob:$i:2}"
-              c="${glob:$i:1}"
-              if [ "$two" = "**" ]; then
-                re="${re}.*"
-                i=$((i + 2))
-              elif [ "$c" = "*" ]; then
-                re="${re}[^/]*"
-                i=$((i + 1))
-              else
-                case "$c" in
-                  '.'|'+'|'^'|'$'|'{'|'}'|'('|')'|'|'|'['|']'|'\\') re="${re}\\${c}" ;;
-                  *) re="${re}${c}" ;;
-                esac
-                i=$((i + 1))
-              fi
-            done
-            [[ "$file" =~ ^${re}$ ]]
-          }
-
-          matches_list() {
-            local file="$1" list="$2" g
-            while IFS= read -r g; do
-              g="${g#"${g%%[![:space:]]*}"}"
-              g="${g%"${g##*[![:space:]]}"}"
-              [ -z "$g" ] && continue
-              if glob_match "$file" "$g"; then
-                return 0
-              fi
-            done <<< "$list"
-            return 1
-          }
-
-          data=false
-          code=false
-          for f in "${FILES[@]}"; do
-            [ -z "$f" ] && continue
-            if matches_list "$f" "$DATA_GLOBS"; then
-              data=true
-              echo "[gate] Datenpfad: $f"
-            fi
-            if matches_list "$f" "$CODE_GLOBS"; then
-              code=true
-              echo "[gate] Code-/Quellpfad: $f"
-            fi
-          done
-
-          run=false
-          if [ "${{ github.ref }}" = "refs/heads/$DATA_BRANCH" ] && [ "$data" = true ]; then
-            run=true
-          elif [ "${{ github.ref }}" = "refs/heads/main" ] && [ "$code" = true ]; then
-            run=true
-          fi
-          echo "run=$run" >> "$GITHUB_OUTPUT"
-          echo "[gate] ref=${{ github.ref }} data=$data code=$code run=$run"
-
   validate:
-    needs: gate
-    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write  # für Snapshot-Commit + Tag-Push
@@ -238,10 +113,9 @@ jobs:
       # Kommentare nennen die ursprüngliche Tag-Version für Lesbarkeit.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v5
         with:
-          # Immer der Daten-Branch, auch wenn der Lauf von main kam
-          # (Code-Push oder workflow_dispatch). Die Workflow-Datei ist
-          # dann die von main; der Baum, den der Rebuild liest und auf
-          # den er pusht, ist korpus-live.
+          # Immer der Daten-Branch, auch bei workflow_dispatch von main.
+          # Die Workflow-Datei ist dann die von main; der Baum, den der
+          # Rebuild liest und auf den er pusht, ist korpus-live.
           ref: ${{ env.DATA_BRANCH }}
           # Volle History: pull --rebase / Recovery gegen origin/$DATA_BRANCH
           # brauchen mehr als den shallow Default (fetch-depth: 1), sonst
@@ -259,7 +133,7 @@ jobs:
       # origin/$DATA_BRANCH zurücksetzen. Kam der Lauf selbst von diesem
       # Branch, muss der auslösende Commit im Tip stecken; fehlt er
       # (Force-Push), wird gewarnt und trotzdem der Tip gebaut. Ein Lauf
-      # von main (Code oder Dispatch) baut absichtlich den Daten-Tip —
+      # von main (nur Dispatch) baut absichtlich den Daten-Tip —
       # der Trigger-SHA liegt dort nicht. Die Konflikt-Recovery im
       # Commit-Step bleibt als Netz für Live-Append-Commits während des Builds.
       - name: Build-Basis auf aktuellen korpus-live-Tip setzen
