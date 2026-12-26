@@ -101,3 +101,28 @@ test("Werk merkt sich gelesene Kapitel, das nächste bleibt ungelesen", async ({
   await expect(page).not.toHaveURL(/teil6/);
   await expect(page.getByRole("button", { name: "Als gelesen markieren" })).toBeVisible();
 });
+
+test("Lesen auf der Titelseite führt nach /werk, die frühere Ansicht bleibt erreichbar", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Lesen", exact: true }).click();
+  await expect(page).toHaveURL(/\/werk$/);
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+
+  await page.goto("/");
+  await page.getByRole("button", { name: "Ansicht mit Übersetzung und Glossar im Text" }).click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator("[data-content-protected] h1, [data-content-protected] h2").filter({ hasText: "Vorwort" }).first()).toBeVisible();
+
+  // Aus der früheren Ansicht zurück: dasselbe Kapitel, nicht der Anfang.
+  await page.getByTitle("Menü").click();
+  await page.getByRole("button", { name: "Kapitel im Lesemodus öffnen" }).click();
+  await expect(page).toHaveURL(/\/werk\/vorwort$/);
+
+  // Band-Titelseiten kennt /werk nicht: dort beginnt das erste Kapitel des Bandes.
+  await page.evaluate(() => localStorage.setItem("ebook-chapter", JSON.stringify("band2-title")));
+  await page.goto("/");
+  await page.getByTitle("Menü").click();
+  await page.getByRole("button", { name: "Kapitel im Lesemodus öffnen" }).click();
+  await expect(page).toHaveURL(/\/werk\/band2-prolog$/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Prolog");
+});
