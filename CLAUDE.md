@@ -152,7 +152,7 @@ Override oder eine Env-Variable, gilt die und nicht dieser Default. `CONCEPT_*` 
 | `VITE_RESONANZVERNUNFT_LIVE` | Render Env, Blueprint-Default `0` | nein | `1`/`true`/`yes`/`on` zeigt die Bereichsleiste und die Links „Auf resonanzvernunft.com“ an Resonanzvernunft, Resonanzimperativ, Weltfaltung und der Prinzip-Gruppe Schattenlicht. Vite brennt das ins Frontend — nach dem Umschalten neu bauen. Der Server liest dasselbe Flag zur Laufzeit (`llms-full.txt`). |
 | `METAWERK_REPO_BRANCH` | optional Render Env, Default `main` | nein | Branch, aus dem `server/lib/rawAssets.ts` die **Metawerk**-Artefakte live liest (heute nur `metawerk-apparat.json`). Bewusst getrennt von `GITHUB_REPO_BRANCH`: der Korpus wächst auf `korpus-live`, das Metawerk auf `main` (Fallstrick #21). Falsch gesetzt = der Begründungsgang zeigt live einen anderen Stand als `main`; am 26.12.2026 trug die Datei auf main 15 Einträge und auf korpus-live **null**. Wächter: `server/__tests__/rawAssets.test.ts`. |
 | `RENDER_DEPLOY_HOOK_RESONANZVERNUNFT` | GitHub Actions Secret, nicht Render | nein | Deploy-Hook der Static Site resonanzvernunft.com. Workflow `.github/workflows/resonanzvernunft-deploy.yml` postet ihn bei Push auf `main`, der `content/metawerk/**`, `prompts/metawerk/spannungen.json` oder `client/src/data/conceptGraph.ts` trifft, sowie bei `workflow_dispatch`. Fehlt das Secret, überspringt ein Push weich (Exit 0, Hinweis in der Step-Summary); ein manueller Start schlägt fehl. `dry_run` prüft nur, ob das Secret gesetzt ist. Die URL nie loggen. |
-| `SYNC_PR_TOKEN` | GitHub Actions Secret, nicht Render | nein | Fine-grained PAT auf dieses Repo (Contents: write + Pull requests: write) für die beiden Sync-Workflows zwischen `main` und `korpus-live`. Fehlt es, laufen PR und Push über `GITHUB_TOKEN`: der Daten-Sync-PR bleibt bei **null Checks** (der Stand erreicht `main` ungeprüft — so rutschte am 23.12.2026 eine fehlende Kernsatz-Übersetzung durch, #206 war die Reparatur), und der Code-Sync-Push startet **keinen** `validate-corpus`-Lauf. Beide Workflows warnen dann sichtbar. Siehe Fallstrick #18. |
+| `SYNC_PR_TOKEN` | GitHub Actions Secret, nicht Render | nein | Fine-grained PAT auf dieses Repo (Contents: write + Pull requests: write) für die beiden Sync-Workflows zwischen `main` und `korpus-live`. Fehlt es, laufen PR und Push über `GITHUB_TOKEN`: der Daten-Sync-PR bleibt bei **null Checks**, und der Code-Sync-Push startet **keinen** `validate-corpus`-Lauf. Beide Workflows warnen dann sichtbar. **Seit 26.12.2026 kostet das Fehlen nur noch Sichtbarkeit, nicht Sicherheit:** `sync-korpus-live.yml` fährt `pnpm check` + `pnpm test` selbst, am zusammengesetzten Baum, und meldet das Urteil als PR-Kommentar; ein rotes Gate macht den Lauf rot. Siehe Fallstrick #18. Siehe Fallstrick #18. |
 | `METAWERK_PAT` | GitHub Actions Secret, nicht Render | nein | Fine-grained PAT auf dieses Repo (Contents: write + Pull requests: write) für `.github/workflows/metawerk.yml`. Fehlt es, laufen Push und Draft-PR über `GITHUB_TOKEN`; GitHub startet an so erzeugten PRs keine Workflows → `ci.yml` bleibt bei null Checks. Der Workflow warnt dann sichtbar. Siehe Fallstrick #18. |
 
 ---
@@ -701,6 +701,24 @@ Zustand (dieselbe Lehre wie Fallstrick #14).
 
 Der Klick-Weg bleibt gültig: wer keinen PAT im Repo will, klickt pro Lauf
 „Approve and run". Dann sind null Checks erwartbar und kein Befund.
+
+**Der bessere Ort ist der Lauf, nicht der PR (26.12.2026).** Am Daten-Sync hing
+mehr als Komfort: ohne `SYNC_PR_TOKEN` erreichte der Stand aus `korpus-live`
+`main` **ungeprüft** — gemessen an #239 (0 Checks, kombinierter Status
+`pending`), und so rutschte am 23.12.2026 eine fehlende Kernsatz-Übersetzung
+durch (#206 war die Reparatur). Ein Secret zu fordern, behebt das nur, solange
+jemand es gesetzt hat. Seitdem fährt `sync-korpus-live.yml` dasselbe Gate wie
+`ci.yml` — `pnpm check` + `pnpm test`, ohne Playwright — **selbst**, am
+zusammengesetzten Baum, hängt das Urteil als Kommentar an den PR und macht den
+Lauf rot, wenn es rot war. Dort liegt auch der Test, der #206 gefangen hätte
+(`client/src/lib/__tests__/kernsatzI18n.test.ts` deckt jeden veröffentlichten
+Kernsatz gegen seine Übersetzung ab). Das Secret macht die Checks jetzt nur noch
+**sichtbar**. Wächter: `scripts/__tests__/syncGate.test.ts`; am Stand davor
+fallen 4 von 6 Tests. Eine Feinheit daran, die ich mir selbst eingebrockt habe:
+der erste Entwurf suchte den Gate-Schritt über `pnpm test` im rohen
+YAML-Block — und fand den Compose-Schritt, weil dessen Block die Kommentare bis
+zum nächsten `- name:` schluckt und die `pnpm test` erwähnen. Ein Wächter, der
+Text für Ausführung hält, misst seine eigene Dokumentation.
 
 ### 19. „Begriffs-Kandidaten sind unbenutzbar: `bedeutet`, `scheint`, `deine`, bestehende Begriffe, Duplikate"
 
