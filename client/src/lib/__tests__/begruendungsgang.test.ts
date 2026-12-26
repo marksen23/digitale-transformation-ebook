@@ -33,13 +33,27 @@ function gang(extra: Partial<Begruendungsgang> = {}): Begruendungsgang {
 }
 
 describe("parseBegruendungsgang", () => {
-  it("liest den committeten Export als leeren Gang", () => {
+  // Hier stand „liest den committeten Export als leeren Gang" mit `anzahl === 0`.
+  // Das war der Pilot-Stand, nicht die Regel — am 26.12.2026 wurden 14 Thesen
+  // aufgenommen, und der Test wurde rot, obwohl die Seite genau dann etwas
+  // anzuzeigen hat. Geprüft wird jetzt, dass der Leser bekommt, was in der
+  // Datei steht, und nichts Halbes.
+  it("liest den committeten Export vollständig und ohne Verlust", () => {
     const raw = JSON.parse(fs.readFileSync(path.join(ROOT, "client/public/metawerk-apparat.json"), "utf8"));
     const doc = parseBegruendungsgang(raw);
-    expect(doc.anzahl).toBe(0);
-    expect(istLeer(doc)).toBe(true);
-    expect(JSON.stringify(doc)).not.toContain("vierfache-abgrenzung");
-    expect(JSON.stringify(doc)).not.toContain("Rosa versteht");
+    const inDatei = Object.values(raw).filter(Array.isArray).flat().length;
+    expect(doc.anzahl).toBe(inDatei);
+    expect(istLeer(doc)).toBe(inDatei === 0);
+    // Jeder gelesene Eintrag ist aufgenommen — der Parser ist die letzte Schranke
+    // vor der Anzeige, und ein anderer Status dürfte hier nie ankommen.
+    for (const gruppe of Object.values(doc) as unknown[]) {
+      if (!Array.isArray(gruppe)) continue;
+      for (const e of gruppe as { id?: string; status?: string }[]) {
+        if (e && typeof e === "object" && "status" in e) {
+          expect(e.status, `${e.id ?? "?"} wird angezeigt`).toBe("aufgenommen");
+        }
+      }
+    }
   });
 
   it("verwirft raw, geprueft, verworfen und Extraktionsprotokolle", () => {

@@ -466,9 +466,13 @@ in `docs/metawerk-apparat.md`) — anders als bei Bestimmungen und Ausgaben, wo
 Prosa-Schwelle ändert, muss zwei Repos anfassen; die Apparat-Schwelle liegt
 allein in `scripts/metawerk/apparat/export.ts` und speist nur
 `client/public/metawerk-apparat.json` und die Route `/begruendungsgang` in
-diesem Repo. Gemessen am 25.12.2026 an den 14 Pilot-Objekten: auf `geprueft`
-gesetzt ergäben sie **0** öffentliche Einträge, auf `aufgenommen` **8** (die 6
-Quellen fallen an E8 heraus, `stelle.bestaetigt_von: null`). Wächter:
+diesem Repo. **Seit 26.12.2026 ist der Begründungsgang öffentlich**: die 14
+Thesen stehen auf `aufgenommen`, das Artefakt trägt 14 Einträge. Dabei wurden
+**6 Quellen-Referenzen bereinigt** — die `QLL-werk-*` der sechs Pilot-Thesen
+fallen an E8 heraus (`stelle.bestaetigt_von: null`), die Thesen stehen also
+**ohne ihren Beleg** draußen. Das ist gewollt (ein unbestätigter Beleg wäre eine
+behauptete Bestätigung), aber es ist die Lücke, die
+`pnpm metawerk apparat review QLL-… --stelle --actor …` schließt. Wächter:
 `scripts/__tests__/apparatSchwelle.test.ts` leitet die Schwelle aus der echten
 Export-Rechnung ab und hält diesen Absatz daran — ein Satz über eine Regel, den
 nichts prüft, ist nur ein Kommentar (Fallstrick #23). Den Status setzt
@@ -923,6 +927,51 @@ Schreibweise, der Prüfer erwartet eine andere, und niemand hielt beide
 zusammen.
 
 ---
+
+### 26. „`aufgenommen` lässt sich nicht setzen: Artefakt weicht vom Export ab"
+
+Am 26.12.2026 sollten die 14 Thesen des Begründungsgangs öffentlich werden.
+`raw → geprueft` lief 14-mal durch. `geprueft → aufgenommen` scheiterte
+**14-mal**, jedes Mal mit
+
+```
+✗ client/public/metawerk-apparat.json veroeffentlichung:
+  öffentliches Artefakt weicht vom deterministischen Export ab
+```
+
+und schrieb **nichts**: Der Status stand danach unverändert auf `geprueft`.
+Die Veröffentlichungsschwelle war über den vorgesehenen Weg nicht erreichbar.
+
+**Die Ursache ist eine Reihenfolge.** `fuehreReview` schreibt, prüft und stellt
+bei einem Fehler wieder her (`scripts/metawerk/apparat/review.ts`). Der Wächter
+`pruefeVeroeffentlichung` verlangt ein Artefakt, das die neuen
+`aufgenommen`-Einträge enthält — geschrieben wird das aber erst von
+`apparat export`, also **nach** der Prüfung, die den Statuswechsel längst
+zurückgerollt hat. Kein Aufruf konnte die Bedingung erfüllen, die er selbst
+auslöste.
+
+**Der Fix ist die Transaktion, nicht die Ausnahme.** `fuehreReview` nimmt jetzt
+`nachziehen: { dateien, ausfuehren }` und führt es zwischen Schreiben und Prüfen
+aus; der CLI-Review reicht `zieheArtefaktNach` durch. Die nachgezogene Datei
+gehört **mit in den Schnappschuss** — sonst bliebe bei einem Rollback ein
+Artefakt stehen, das einen Status behauptet, den keine Datei trägt. Genau das
+prüft `scripts/__tests__/metawerkApparatVeroeffentlichung.test.ts`; ohne den
+externen Schnappschuss schlägt es mit
+`expected '{"stand":"nachgezogen"}' to be '{"stand":"vorher"}'` an (nachgestellt).
+
+**Nebenbefund: drei Tests froren den Pilot-Stand ein.** „Pilot bleibt privat"
+(`anzahl === 0`, „jede Datei ist `raw`") und „liest den committeten Export als
+leeren Gang" wurden rot, obwohl der Vorgang der vorgesehene war — dieselbe Sorte
+wie der Pilot-Test aus #228. Sie prüfen jetzt die Regel: im Export steht nur
+Aufgenommenes, bereinigt wird nur Nicht-Öffentliches, und der Parser lässt
+nichts anderes zur Anzeige durch. Der Schwellen-Test von #222 blieb grün — er
+leitet seine Zahl aus der echten Rechnung ab statt sie hinzuschreiben.
+
+Elftes Vorkommen des Musters aus #14, #16, #18, #19, #20, #21, #23, #24 und
+#25, und das erste, bei dem die Regel sich **selbst** im Weg stand: nicht die
+auslösende Stelle erfuhr nichts von ihr, sondern die erfüllende konnte nicht
+laufen. **Wo eine Prüfung einen abgeleiteten Stand misst, muss das Ableiten in
+denselben Schreibvorgang** — sonst ist die Bedingung nur scheinbar erfüllbar.
 
 ## Korpus-Datenfluss
 

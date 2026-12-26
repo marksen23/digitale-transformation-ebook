@@ -638,6 +638,26 @@ function legitimeIds(dokument: OeffentlicherGang): Set<string> {
  * Die erlaubten IDs kommen aus dem Filter, nicht aus der geprüften Datei —
  * sonst würde eine hineingeschmuggelte ID sich selbst für erlaubt erklären.
  */
+/**
+ * Zieht das öffentliche Artefakt auf den aktuellen Bestand nach. Gedacht für
+ * `fuehreReview`: ein Statuswechsel über die Veröffentlichungsschwelle ändert,
+ * was öffentlich ist, und der Wächter misst Artefakt gegen Bestand. Bei einem
+ * Leck wird NICHT geschrieben — dann soll die Prüfung anschlagen und
+ * zurückrollen, statt ein leckendes Artefakt zu hinterlassen.
+ */
+export function zieheArtefaktNach(
+  root: string,
+  bestandLesen: () => readonly ApparatDatei[]
+): "geschrieben" | "unveraendert" | "leck" {
+  const dateien = bestandLesen();
+  const { dokument } = oeffentlicherExport(dateien);
+  const json = exportJson(dokument);
+  if (findeLeaks(json, dateien).length) return "leck";
+  return schreibeExport(artefaktPfad(root), json, false) === "geschrieben"
+    ? "geschrieben"
+    : "unveraendert";
+}
+
 export function findeLeaks(json: string, dateien: readonly ApparatDatei[]): string[] {
   const { dokument } = oeffentlicherExport(dateien);
   const legitim = legitimeIds(dokument);

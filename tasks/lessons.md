@@ -303,3 +303,40 @@ genau gelesen zu haben.
 Thesen geliefert. Nicht, weil sie funktionierte, sondern weil das Modell das
 Präfix damals wegließ. Ein gelungener Lauf ist kein Beleg für einen
 Mechanismus, wenn sein Gelingen von der Laune der Ausgabe abhängt.
+
+## 26.12.2026 — Eine Regel, die sich selbst im Weg stand
+
+**Vorfall.** Die 14 Thesen des Begründungsgangs sollten auf `aufgenommen`. Der
+Schritt scheiterte 14-mal und schrieb nichts: Der Veröffentlichungs-Wächter
+verlangt ein Artefakt mit den neuen Einträgen, erzeugt wird es aber erst nach
+der Prüfung, die den Statuswechsel schon zurückgerollt hat.
+
+**Was ich falsch gemacht habe, und zwar dreimal:**
+
+1. **Ich habe „keine Übergangs-Beschränkung" behauptet**, nachdem ein `grep` in
+   `review.ts` nichts fand. Die Regel stand in `lib/schema.ts` (`TRANSITIONS`).
+   Eine Suche, die nichts findet, belegt nichts — sie sagt nur, dass ich an der
+   falschen Stelle gesucht habe. Vor einer Aussage über „es gibt keine Regel"
+   gehört die Suche nach der *Fehlermeldung*, nicht nach dem Begriff.
+
+2. **Ich habe „rücknehmbar" gesagt, bevor ich es geprüft hatte.** Von
+   `aufgenommen` führt nur ein Weg weg: `verworfen`. Der Rückweg schreibt also
+   eine Verwerfung in den Audit-Trail, die inhaltlich nie stattfand. Das ändert
+   die Entscheidung, die Markus auf meine Auskunft hin getroffen hat. Bei einer
+   Aussage über Umkehrbarkeit zuerst die Tabelle lesen.
+
+3. **Mein erster Wächter schlug am alten Stand nicht an.** Der Test rief
+   `fuehreReview` mit einem Ziel auf, das es nicht gibt — die Funktion brach
+   beim Planen ab, bevor sie schrieb oder nachzog. Er prüfte eine Strecke, die
+   er nie betrat, und war trotzdem grün. Erst ein Zähler (`nachgezogen === 1`)
+   machte sichtbar, dass der Hebel überhaupt betätigt wurde. **Ein Gegenbeweis,
+   der nicht fehlschlägt, ist kein Beweis, sondern ein Hinweis auf einen Test,
+   der am Gegenstand vorbeiläuft.**
+
+**Regel für künftige Wächter:** Jeder Test, der ein Rollback oder einen
+Seiteneffekt prüft, braucht eine Zusicherung, dass der geprüfte Pfad wirklich
+durchlaufen wurde. Sonst bestätigt er Abwesenheit mit Abwesenheit.
+
+**Regel für Mechanismen:** Wo eine Prüfung einen abgeleiteten Stand misst, muss
+das Ableiten in denselben Schreibvorgang — und die abgeleitete Datei in denselben
+Schnappschuss. Siehe CLAUDE.md → Fallstrick #26.
