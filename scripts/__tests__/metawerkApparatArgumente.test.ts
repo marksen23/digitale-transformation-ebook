@@ -147,7 +147,17 @@ describe("Argument-Rekonstruktion", () => {
     expect(ergebnis.prompt.user).toContain("THS-alpha@v1");
     expect(ergebnis.prompt.system).not.toMatch(/\{\{[A-Z_]+\}\}/);
     expect(ergebnis.prompt.user).not.toMatch(/\{\{[A-Z_]+\}\}/);
-    expect(prompt.version).toBe(1);
+    // Hier stand `toBe(1)` — eine festgeschriebene Tagesform, die bei jedem
+    // Prompt-Bump bricht, ohne etwas zu schützen (dieselbe Sorte wie die
+    // Pilot-Tests aus CLAUDE.md #26). Geprüft gehört, dass der Lader die
+    // Version DER DATEI meldet, welche auch immer das ist.
+    const kopf = fs.readFileSync(
+      path.join(ROOT, "prompts/metawerk/apparat/argumente-rekonstruktion.md"),
+      "utf8"
+    );
+    const inDatei = Number(/^version:\s*(\d+)$/m.exec(kopf)?.[1]);
+    expect(Number.isInteger(inDatei) && inDatei >= 1).toBe(true);
+    expect(prompt.version).toBe(inDatei);
   });
 
   it("schreibt nur raw, bestätigt keine Lesart und besteht die Prüfung", async () => {

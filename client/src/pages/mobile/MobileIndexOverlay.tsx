@@ -14,7 +14,8 @@ import type { EbookChapter } from "@/lib/werkChunks";
 import { loadResonanzenIndexLazy } from "@/lib/resonanzenIndex";
 import { loadQuestions, questionCounts } from "@/lib/questions";
 import { loadErkenntnisse } from "@/lib/erkenntnisse";
-import { getCompletedChapters } from "@/lib/readingProgress";
+import ChapterMarks from "@/components/ChapterMarks";
+import { getBookmarks, getCompletedChapters, getNotes } from "@/lib/readingProgress";
 import { navClustersFor, type SiteNavItem } from "@/lib/siteNav";
 
 interface Props {
@@ -37,6 +38,8 @@ export default function MobileIndexOverlay({ C, tocChapters, navigate, onClose, 
   // Gelesen-Markierungen (wie im Desktop-Reader) — einmal beim Öffnen lesen,
   // dieses kurzlebige Overlay braucht keine Live-Synchronisierung.
   const [completed] = useState<Set<string>>(() => new Set(getCompletedChapters()));
+  const [bookmarks] = useState(getBookmarks);
+  const [notes] = useState(getNotes);
 
   useEffect(() => {
     let live = true;
@@ -152,6 +155,7 @@ export default function MobileIndexOverlay({ C, tocChapters, navigate, onClose, 
                       style={{ flexShrink: 0, width: 14, textAlign: "center", fontFamily: MONO, fontSize: 11, color: isRead ? C.accentText : C.border }}
                     >{isRead ? "✓" : "·"}</span>
                     <span style={{ fontFamily: SERIF, fontSize: 15, color: C.text, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{ch.title}</span>
+                    <ChapterMarks C={C} bookmarked={bookmarks.includes(ch.id)} noted={!!notes[ch.id]} />
                   </span>
                   <span style={{ fontFamily: MONO, fontSize: 10, color: C.muted, fontVariantNumeric: "tabular-nums", flexShrink: 0 }}>{ch.page}</span>
                 </button>

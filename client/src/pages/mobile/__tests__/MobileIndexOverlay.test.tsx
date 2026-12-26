@@ -21,6 +21,8 @@ vi.mock("@/lib/erkenntnisse", () => ({
 }));
 vi.mock("@/lib/readingProgress", () => ({
   getCompletedChapters: () => [],
+  getBookmarks: () => [],
+  getNotes: () => ({}),
 }));
 
 describe("MobileIndexOverlay", () => {

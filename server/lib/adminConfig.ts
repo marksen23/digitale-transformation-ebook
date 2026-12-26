@@ -54,7 +54,7 @@ export interface ConfigFieldDef {
 // werden. `key` ist zugleich der Env-Var-Name (AUTO_CURATE_AI_MIN etc.),
 // damit Override und Env-Default exakt dasselbe Feld meinen.
 export const CONFIG_FIELDS: ConfigFieldDef[] = [
-  { key: "AUTO_CURATE_AI_MIN", label: "AI-Score min. (Freigabe)", group: "Auto-Kuratierung", type: "number", min: 1, max: 5, step: 0.5, default: 4 },
+  { key: "AUTO_CURATE_AI_MIN", label: "AI-Score min. (Freigabe)", group: "Auto-Kuratierung", type: "number", min: 1, max: 5, step: 0.5, default: 3 },
   { key: "AUTO_CURATE_CORPUS_MIN", label: "Korpus-Stimme min. (Freigabe)", group: "Auto-Kuratierung", type: "number", min: 0, max: 1, step: 0.01, default: 0.55 },
   { key: "AUTO_CURATE_AI_REJECT", label: "AI-Score max. (Ablehnung)", group: "Auto-Kuratierung", type: "number", min: 1, max: 5, step: 0.5, default: 2 },
   { key: "AUTO_CURATE_CORPUS_REJECT", label: "Korpus-Stimme max. (Ablehnung)", group: "Auto-Kuratierung", type: "number", min: 0, max: 1, step: 0.01, default: 0.30 },
@@ -102,11 +102,25 @@ export async function getConfigOverrides(): Promise<Record<string, ConfigValue>>
   return _cache?.file.values ?? {};
 }
 
-function numOverride(overrides: Record<string, ConfigValue>, key: string, def: number): number {
+/**
+ * Der Default steht an EINER Stelle: in `CONFIG_FIELDS`. Bis zum 26.12.2026
+ * stand er zweimal da — einmal dort (fürs Admin-Formular) und einmal als
+ * Literal im Aufruf hier. Zwei Schreibweisen an zwei Orten sind der Bruch aus
+ * CLAUDE.md #25: das Formular hätte 3 angezeigt und der Gate mit 4 gerechnet.
+ */
+function defaultFor(key: string): number {
+  const feld = CONFIG_FIELDS.find(f => f.key === key);
+  if (!feld || typeof feld.default !== "number") {
+    throw new Error(`Kein numerischer Default für ${key} in CONFIG_FIELDS`);
+  }
+  return feld.default;
+}
+
+function numOverride(overrides: Record<string, ConfigValue>, key: string): number {
   const ov = overrides[key];
   if (typeof ov === "number" && Number.isFinite(ov)) return ov;
   const envVal = process.env[key];
-  return envVal !== undefined ? parseFloat(envVal) : def;
+  return envVal !== undefined ? parseFloat(envVal) : defaultFor(key);
 }
 
 function strOverride(overrides: Record<string, ConfigValue>, key: string, def: string): string {
@@ -122,13 +136,13 @@ export interface AutoCurateThresholds {
 export async function resolveAutoCurateConfig(): Promise<AutoCurateThresholds> {
   const o = await getConfigOverrides();
   return {
-    aiMin: numOverride(o, "AUTO_CURATE_AI_MIN", 4),
-    corpusMin: numOverride(o, "AUTO_CURATE_CORPUS_MIN", 0.55),
-    aiReject: numOverride(o, "AUTO_CURATE_AI_REJECT", 2),
-    corpusReject: numOverride(o, "AUTO_CURATE_CORPUS_REJECT", 0.30),
-    werkMin: numOverride(o, "AUTO_CURATE_WERK_MIN", 0.55),
-    conceptMin: numOverride(o, "AUTO_CURATE_CONCEPT_MIN", 0.65),
-    conceptReject: numOverride(o, "AUTO_CURATE_CONCEPT_REJECT", 0.62),
+    aiMin: numOverride(o, "AUTO_CURATE_AI_MIN"),
+    corpusMin: numOverride(o, "AUTO_CURATE_CORPUS_MIN"),
+    aiReject: numOverride(o, "AUTO_CURATE_AI_REJECT"),
+    corpusReject: numOverride(o, "AUTO_CURATE_CORPUS_REJECT"),
+    werkMin: numOverride(o, "AUTO_CURATE_WERK_MIN"),
+    conceptMin: numOverride(o, "AUTO_CURATE_CONCEPT_MIN"),
+    conceptReject: numOverride(o, "AUTO_CURATE_CONCEPT_REJECT"),
   };
 }
 
@@ -136,9 +150,9 @@ export interface ConceptNewThresholds { distinctMin: number; evidenceSim: number
 export async function resolveConceptNewConfig(): Promise<ConceptNewThresholds> {
   const o = await getConfigOverrides();
   return {
-    distinctMin: numOverride(o, "CONCEPT_NEW_DISTINCT_MIN", 0.10),
-    evidenceSim: numOverride(o, "CONCEPT_NEW_EVIDENCE_SIM", 0.70),
-    evidenceMin: numOverride(o, "CONCEPT_NEW_EVIDENCE_MIN", 1),
+    distinctMin: numOverride(o, "CONCEPT_NEW_DISTINCT_MIN"),
+    evidenceSim: numOverride(o, "CONCEPT_NEW_EVIDENCE_SIM"),
+    evidenceMin: numOverride(o, "CONCEPT_NEW_EVIDENCE_MIN"),
   };
 }
 

@@ -562,6 +562,14 @@ export interface MontageEingabe {
   prinzipienVersion: number;
   prinzipienText: string;
   prompt: PromptTemplate;
+  /**
+   * Optionaler Prüfhinweis aus dem Dispatch. Lenkt den Fokus (etwa auf einen
+   * Satz, den noch kein Argument trägt) und steht im Audit. Ohne ihn konnte der
+   * Dienst nicht angezielt werden: die Workflow-Eingabe `hinweis` erreichte bis
+   * zum 26.12.2026 nur die Prosa-Dienste, und kein Apparat-Prompt hatte einen
+   * Platz dafür — dreizehntes Vorkommen des Musters aus CLAUDE.md #14…#26.
+   */
+  hinweis?: string;
 }
 
 /** Füllt nur Platzhalter, die in der Vorlage stehen. Chunk-Text wird nicht noch einmal gelesen. */
@@ -583,6 +591,7 @@ export function montierePrompt(
     APPARATPRINZIPIEN: eingabe.prinzipienText.trim() || "(keine)",
     ABSCHNITT: `${eingabe.abschnittId} — ${eingabe.abschnittTitel}`,
     SPANNUNG: `${eingabe.spannung} — ${eingabe.spannungTitel}`,
+    HINWEIS: eingabe.hinweis?.trim() || "(keiner)",
     CHUNKS: chunkBlock(eingabe.chunks),
     BEGRIFFE: begriffBlock(eingabe.begriffe),
     BESTAND_THESEN: thesenBlock(eingabe.bestandThesen),

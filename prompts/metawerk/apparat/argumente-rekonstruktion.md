@@ -1,8 +1,8 @@
 ---
 kind: metawerk-prompt
 dienst: apparat-argumente
-version: 1
-stand: 2026-12-18
+version: 2
+stand: 2026-12-26
 benutzt: [apparatprinzipien.md]
 ---
 
@@ -56,6 +56,14 @@ THESEN DIESES ABSCHNITTS. Nur diese Referenzen darfst du nennen:
 ARGUMENTE, DIE ES SCHON GIBT. Dieselbe Struktur nicht noch einmal:
 
 {{BESTAND_ARGUMENTE}}
+
+PRÜFHINWEIS. Ein Mensch hat ihn gesetzt; er lenkt den Fokus und sagt nicht,
+was wahr ist. Steht hier „(keiner)", arbeitest du wie sonst. Steht hier ein
+Satz, richte deinen Versuch danach aus — und wenn du dem Hinweis nicht folgen
+kannst, ohne einen Schluss zu behaupten, der nicht trägt, dann folge ihm
+nicht: ein erfundenes Argument ist schlechter als keines.
+
+{{HINWEIS}}
 
 AUSGABE. Genau ein JSON-Objekt, ohne Markdown, ohne Vorwort, ohne
 Schlusswort. Höchstens {{MAX_ARGUMENTE}} Kandidaten. Mehr wird verworfen.

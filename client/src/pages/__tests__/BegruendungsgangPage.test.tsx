@@ -125,3 +125,54 @@ describe("Begründungsgang, Fixture", () => {
     expect(screen.queryByRole("status")).toBeNull();
   });
 });
+describe("Begründungsgang, Beleg am Satz", () => {
+  /**
+   * Veröffentlicht heißt nicht sichtbar (CLAUDE.md #26). Die bestätigten
+   * Werkstellen standen im Artefakt, und die Seite nannte sie nur in einer
+   * eigenen Liste — kein Satz sagte, auf welcher Stelle er ruht.
+   */
+  const mitBeleg = (quelleAufgenommen: boolean) =>
+    parseBegruendungsgang({
+      art: "begruendungsgang",
+      fassung: 1,
+      hinweis: "Formale Prüfungen sind gültig relativ zu Prämissen.",
+      thesen: [
+        { id: "THS-b@v1", status: "aufgenommen", art: "these", satz: "Ein Satz, der auf einer Werkstelle ruht.", zitat: "Ein Satz, der auf einer Werkstelle ruht.", spannungen: [], ...(quelleAufgenommen ? { quelle: "QLL-werk-x-bestaetigt" } : {}) },
+        { id: "THS-ff@v1", status: "aufgenommen", art: "folgerung", satz: "Die Folgerung ruht auf nichts Belegtem.", zitat: "Die Folgerung ruht auf nichts Belegtem.", spannungen: [] },
+      ],
+      argumente: [
+        { id: "ARG-b@v1", status: "aufgenommen", schlussform: "deduktiv", praemissen: ["THS-b@v1"], folgerung: "THS-ff@v1", karte: "Ein Gang mit einem belegten Satz.", spannungen: [], einwaende: [], befunde: [] },
+      ],
+      quellen: quelleAufgenommen
+        ? [
+            {
+              id: "QLL-werk-x-bestaetigt",
+              status: "aufgenommen",
+              typ: "werk",
+              werk_anker: "werk:x",
+              stelle: { angabe: "Teil V, Resonanzvernunft, Chunk x", bestaetigt_von: "Markus" },
+              nachweis: "Werkstelle, Zitat wörtlich im Chunk.",
+            },
+          ]
+        : [],
+      definitionen: [],
+      einwaende: [],
+      erwiderungen: [],
+      befunde: [],
+      offen: [],
+    });
+
+  it("nennt die bestätigte Stelle an der Prämisse, die auf ihr ruht", () => {
+    ansicht(mitBeleg(true));
+    expect(screen.getByText(/Beleg: Teil V, Resonanzvernunft, Chunk x, bestätigt von Markus\./)).toBeTruthy();
+    // Eine Werkstelle ist keine Literaturstelle und steht im eigenen Abschnitt.
+    expect(screen.getByRole("heading", { level: 2, name: "Weitere bestätigte Stellen" })).toBeTruthy();
+    expect(screen.queryByRole("heading", { level: 2, name: "Literaturstellen" })).toBeNull();
+  });
+
+  it("behauptet keine Herkunft, wenn die Stelle nicht öffentlich ist", () => {
+    ansicht(mitBeleg(false));
+    expect(screen.getByText("Ein Satz, der auf einer Werkstelle ruht.")).toBeTruthy();
+    expect(screen.queryByText(/Beleg:/)).toBeNull();
+  });
+});

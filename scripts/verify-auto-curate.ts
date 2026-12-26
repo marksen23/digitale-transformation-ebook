@@ -23,6 +23,7 @@ import { pathToFileURL } from "node:url";
 import {
   classifyForAutoCurate,
   needsHumanDecision,
+  synthesizedVariants,
   type ScoredEntry,
 } from "../server/routes/admin/helpers.js";
 import { CONFIG_FIELDS, type AutoCurateThresholds } from "../server/lib/adminConfig.js";
@@ -71,6 +72,8 @@ interface IndexEntry extends ScoredEntry {
   endpoint?: string;
   anchor?: string;
   ai_score_reason?: string;
+  is_master?: boolean;
+  master_of?: string[];
 }
 
 /** Die Kandidaten für AUTO_CURATE_AI_MIN, grob bis fein. */
@@ -84,6 +87,7 @@ export function main(): void {
   };
   const alle = doc.entries ?? [];
   const raw = alle.filter((e) => e.status === "raw");
+  const synthesized = synthesizedVariants(alle);
 
   console.log(`[auto-curate] Index: ${path.relative(ROOT, indexPath) || indexPath}`);
   console.log(`[auto-curate] generatedAt=${doc.generatedAt ?? "—"} · ${alle.length} Einträge · ${raw.length} raw`);
@@ -114,7 +118,7 @@ export function main(): void {
     const zaehler = { approve: 0, reject: 0, review: 0 };
     const frei = new Set<string>();
     for (const e of raw) {
-      const { decision } = classifyForAutoCurate(e, { ...basis, aiMin });
+      const { decision } = classifyForAutoCurate(e, { ...basis, aiMin }, synthesized);
       zaehler[decision] += 1;
       if (decision === "approve") frei.add(e.id);
     }
@@ -128,25 +132,27 @@ export function main(): void {
 
   // 3. Der eigentliche Punkt: Senken gibt nicht alles frei, was die Schwelle
   //    berührt — die anderen Anker binden weiter. Welcher hält was?
-  const grenzfall = raw.filter(
-    (e) => e.ai_score !== undefined && e.ai_score < basis.aiMin && e.ai_score > basis.aiReject,
-  );
+  //    Alles über aiReject, nicht nur bis aiMin: seit aiMin=3 liegt dazwischen
+  //    nichts mehr, und die Haltegründe verschwanden aus dem Bericht.
+  const grenzfall = raw.filter((e) => e.ai_score !== undefined && e.ai_score > basis.aiReject);
   const niedrigste = AI_MIN_KANDIDATEN[AI_MIN_KANDIDATEN.length - 1];
   const freiBeiNiedrigster = proSchwelle.get(niedrigste) ?? new Set<string>();
   const gehalten = grenzfall.filter((e) => !freiBeiNiedrigster.has(e.id));
 
   console.log(
-    `\nZwischen aiReject und aiMin liegen ${grenzfall.length} Einträge. ` +
+    `\nÜber aiReject liegen ${grenzfall.length} Einträge. ` +
       `Auch bei aiMin=${niedrigste} blieben ${gehalten.length} davon liegen — gehalten von:`,
   );
   const gruende = new Map<string, number>();
   for (const e of gehalten) {
-    const { reason } = classifyForAutoCurate(e, { ...basis, aiMin: niedrigste });
+    const { reason } = classifyForAutoCurate(e, { ...basis, aiMin: niedrigste }, synthesized);
     // Den Grund auf seine Art verkürzen, nicht auf seine Zahlen.
     const art = needsHumanDecision(e)
       ? "redaktionell/Leser"
       : /Echo/.test(reason)
         ? "Echo (Near-Duplikate)"
+        : /Master-Synthese/.test(reason)
+          ? "schon in einer Master-Synthese"
         : /novelty/.test(reason)
           ? "novelty"
           : /corpusVoice/.test(reason)
@@ -201,7 +207,7 @@ export function main(): void {
     const frei = proSchwelle.get(basis.aiMin)?.size ?? 0;
     console.log(
       `::notice title=Auto-Kuratierung::aiMin=${basis.aiMin} gäbe ${frei} von ${raw.length} raw-Einträgen frei; ` +
-        `${grenzfall.length} liegen zwischen aiReject und aiMin.`,
+        `${grenzfall.length} liegen über aiReject.`,
     );
   }
 }

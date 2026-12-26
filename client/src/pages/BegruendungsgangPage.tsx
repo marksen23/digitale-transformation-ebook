@@ -15,6 +15,7 @@ import {
   type GangEinwand,
   type GangOffen,
   type GangQuelle,
+  type PraemisseZeile,
   freistehendeThesen,} from "@/lib/begruendungsgang";
 import { C_DARK, C_LIGHT, DISPLAY, MAX_WIDTH, MONO, RADIUS, SERIF, type Palette } from "@/lib/theme";
 import SiteFooter from "@/components/SiteFooter";
@@ -72,6 +73,7 @@ export default function BegruendungsgangPage() {
 export function BegruendungsgangAnsicht({ doc, c }: { doc: Begruendungsgang; c: Palette }) {
   const karten = argumentKarten(doc);
   const freieThesen = freistehendeThesen(doc);
+  const stellen = new Map(doc.quellen.map(q => [q.id, q]));
   const hinweis = doc.hinweis || "Was hier erscheint, hat ein Mensch aufgenommen.";
   return (
     <>
@@ -86,7 +88,7 @@ export function BegruendungsgangAnsicht({ doc, c }: { doc: Begruendungsgang; c: 
             <section aria-labelledby="gang-argumente">
               <h2 id="gang-argumente" style={h2(c)}>Argumente</h2>
               {karten.map(karte => (
-                <ArgumentKarteAnsicht key={karte.id} karte={karte} c={c} />
+                <ArgumentKarteAnsicht key={karte.id} karte={karte} stellen={stellen} c={c} />
               ))}
             </section>
           )}
@@ -101,6 +103,7 @@ export function BegruendungsgangAnsicht({ doc, c }: { doc: Begruendungsgang; c: 
                   <li key={these.id} style={listenPunkt}>
                     {these.grundsatz && <span style={tag(c)}>Grundsatz </span>}
                     {these.satz}
+                    <BelegZeile zeile={these} stellen={stellen} c={c} />
                   </li>
                 ))}
               </ul>
@@ -160,7 +163,15 @@ export function BegruendungsgangAnsicht({ doc, c }: { doc: Begruendungsgang; c: 
   );
 }
 
-function ArgumentKarteAnsicht({ karte, c }: { karte: ArgumentKarte; c: Palette }) {
+function ArgumentKarteAnsicht({
+  karte,
+  stellen,
+  c,
+}: {
+  karte: ArgumentKarte;
+  stellen: Map<string, GangQuelle>;
+  c: Palette;
+}) {
   const form = SCHLUSSFORM[karte.schlussform] ?? karte.schlussform;
   return (
     <article style={karteStil(c)} aria-labelledby={`arg-${karte.id}`}>
@@ -178,6 +189,7 @@ function ArgumentKarteAnsicht({ karte, c }: { karte: ArgumentKarte; c: Palette }
             <li key={p.id} style={listenPunkt}>
               {p.grundsatz && <span style={tag(c)}>Grundsatz </span>}
               {p.satz}
+              <BelegZeile zeile={p} stellen={stellen} c={c} />
             </li>
           ))}
         </ul>
@@ -189,6 +201,7 @@ function ArgumentKarteAnsicht({ karte, c }: { karte: ArgumentKarte; c: Palette }
         <p style={graf(c)}>
           {karte.folgerung.grundsatz && <span style={tag(c)}>Grundsatz </span>}
           {karte.folgerung.satz}
+          <BelegZeile zeile={karte.folgerung} stellen={stellen} c={c} />
         </p>
       ) : (
         <p style={meta(c)}>Keine aufgenommene Folgerung.</p>
@@ -214,6 +227,29 @@ function EinwandZeile({ einwand, c }: { einwand: GangEinwand; c: Palette }) {
       <span style={tag(c)}>{einwand.rolle} </span>
       {einwand.steelman}
     </p>
+  );
+}
+
+/**
+ * Nennt die bestätigte Stelle, auf die ein Satz sich stützt. Zeigt nichts, wenn
+ * der Satz keine hat oder sie nicht aufgenommen ist — eine behauptete Herkunft
+ * wäre schlimmer als keine.
+ */
+function BelegZeile({
+  zeile,
+  stellen,
+  c,
+}: {
+  zeile: PraemisseZeile;
+  stellen: Map<string, GangQuelle>;
+  c: Palette;
+}) {
+  const quelle = zeile.quelle ? stellen.get(zeile.quelle) : undefined;
+  if (!quelle) return null;
+  return (
+    <span style={meta(c)}>
+      {" "}Beleg: {quelle.stelle.angabe}, bestätigt von {quelle.stelle.bestaetigt_von}.
+    </span>
   );
 }
 

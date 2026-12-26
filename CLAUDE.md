@@ -116,11 +116,41 @@ Browser (Netlify)                  Render-Server (Express)
 | `ADMIN_TOKEN` | Render Env + GitHub Repo-Secrets | ja für `/admin` und den Auto-Curate-Workflow | Ohne Render-Env kein Admin-Login. Ohne GitHub-Secret schlägt `.github/workflows/auto-curate.yml` rot fehl (früher stiller Skip mit Exit 0, Lauf erschien grün, `raw`-Pool wuchs weiter). Gleicher Wert in beiden Stellen. Siehe Fallstrick #14. |
 | `EMBEDDINGS_REQUIRED` | nur im CI gesetzt (Workflow-YAML) | nein | Wenn 1 + 0 Embeddings: Workflow rot. Wenn 0/leer: Soft-warn auf Netlify-Build. |
 | `GEMINI_EMBED_MODEL` | optional ENV-Overwrite | nein | Default `gemini-embedding-001`. Falls Google das Modell deprecaten: hier umschalten ohne Code-Change. |
-| `AUTO_CURATE_*` | optional Render Env | nein | Schwellen für `/api/admin/auto-curate`: `AI_MIN` (4), `CORPUS_MIN` (0.55), `AI_REJECT` (2), `CORPUS_REJECT` (0.30), `WERK_MIN` (0.55), `CONCEPT_MIN` (0.65 — seit 2026-06-22 von 0.68 gesenkt: bei 0.68 saßen 29 sonst freigabefähige Einträge in der Totzone [0.62,0.68), cn-Median im Pool ist 0.703), `CONCEPT_REJECT` (0.62). Niedriger = aggressivere Auto-Freigabe. Default konservativ. **Gemessen am 25.12.2026 (`pnpm verify:auto-curate`, ruft den echten `classifyForAutoCurate` auf): bei `AI_MIN` 4 gibt das Gate NICHTS frei** — im `raw`-Pool steht keine 4 und keine 5 (1×27 · 2×12 · 3×225), alles ab 4 ist längst abgeflossen. Zum Vergleich liegen 83 % des menschlich kuratierten Korpus bei ≥ 3 und 149 Einträge bei genau 3: die Schwelle ist strenger als die eigene Kuratierungspraxis. Senken flutet nicht — bei `aiMin` 3 blieben 69 der 225 durch Echo (54) und `corpusVoice` (15) liegen. Die null Ablehnungen sind Absicht: die 39 Einträge mit `ai_score ≤ 2` sind exakt die redaktionellen aus Fallstrick #14, die `needsHumanDecision` abfängt. Zahlen und offene Entscheidung in `tasks/todo.md` → „AI_MIN gemessen". `CONCEPT_*` = dritter (Begriffs-)Anker des triangulierten Schutzwalls. |
+| `AUTO_CURATE_*` | optional Render Env | nein | Schwellen für `/api/admin/auto-curate`: `AI_MIN` (**3** — seit 26.12.2026 von 4 gesenkt), `CORPUS_MIN` (0.55), `AI_REJECT` (2), `CORPUS_REJECT` (0.30), `WERK_MIN` (0.55), `CONCEPT_MIN` (0.65 — seit 2026-06-22 von 0.68 gesenkt: bei 0.68 saßen 29 sonst freigabefähige Einträge in der Totzone [0.62,0.68), cn-Median im Pool ist 0.703), `CONCEPT_REJECT` (0.62). Niedriger = aggressivere Auto-Freigabe. Default konservativ. **Gemessen am 26.12.2026 (`pnpm verify:auto-curate`, ruft den echten
+`classifyForAutoCurate` auf), danach von Markus auf 3 gesetzt:** Bei `AI_MIN` 4
+gab das Gate **nichts** frei — im `raw`-Pool steht keine 4 und keine 5
+(1×27 · 2×12 · 3×225), alles ab 4 ist längst abgeflossen. Bei 3 fließen **156
+der 264 `raw`-Einträge** ab, 108 bleiben beim Menschen, **null** werden
+abgelehnt. Die 156 halten alle drei Anker: `corpusVoice` ab 0.682 (Schwelle
+0.55, Median 0.758), `werkVoice` ab 0.756, `conceptVoice` ab 0.650. Begründung
+der Höhe: **83 % des menschlich kuratierten Korpus liegen bei ≥ 3** gegen 30 %
+bei ≥ 4 — 4 war strenger als die eigene Kuratierungspraxis, 3 trifft sie. Die
+null Ablehnungen sind Absicht: die Einträge mit `ai_score ≤ 2` sind die
+redaktionellen aus Fallstrick #14, die `needsHumanDecision` abfängt. Hier
+stand „Senken flutet nicht". Das stimmte für die Anker und nicht für Serien:
+**74 der 156** waren Varianten bereits veröffentlichter Master-Synthesen, 26
+davon aus einem einzigen Gesprächsfaden (`lm-spiegel+zeit+sein+werden`), und
+`werden ↔ zeit` wäre von 4 auf 30 kuratierte Belege gesprungen. Der Echo-Wächter
+sieht solche Serien nicht. Seit 26.12.2026 gehen Varianten eines kuratierten
+Masters deshalb auf `review` (`synthesizedVariants`, Pflicht-Argument von
+`classifyForAutoCurate`); von Hand freigeben bleibt möglich. Es bleiben **82**
+Freigaben. Grenze der Regel: sie kennt nur, was in `master_of` steht — eine neue
+Serie an einem Anker fällt bis zur nächsten Master-Synthese nicht darunter.
+
+**Der Default steht an EINER Stelle**: `CONFIG_FIELDS` in
+`server/lib/adminConfig.ts`. Bis zum 26.12.2026 stand jeder Default zweimal da —
+einmal im Feld (fürs Admin-Formular) und einmal als Literal im
+`numOverride`-Aufruf (fürs Gate). Wer nur eine Stelle änderte, bekam ein
+Formular, das 3 anzeigt, und einen Schutzwall, der mit 4 rechnet; der Bruch aus
+#25. Wächter: `server/__tests__/adminConfigDefaults.test.ts` vergleicht beide
+Seiten, ohne eine Zahl festzuschreiben (die Höhe einer Schwelle ist eine
+Autoren-Entscheidung, ihre Einheitlichkeit nicht). **Vorrang bleibt:**
+gespeicherter Override aus `/admin` → Render-Env → Code-Default. Steht live ein
+Override oder eine Env-Variable, gilt die und nicht dieser Default. `CONCEPT_*` = dritter (Begriffs-)Anker des triangulierten Schutzwalls. |
 | `CONCEPT_NEW_*` | optional Render Env | nein | Schutzwall für **neue Begriffe** (`/api/admin/propose-concept`, Phase 5c): `DISTINCT_MIN` (0.10 — min. Distinktheit `1−maxCosine` zu bestehenden Begriffen, kein Beinah-Duplikat), `EVIDENCE_SIM` (0.70 — Cosine-Schwelle, ab der eine kuratierte Resonanz den Begriff „trägt"), `EVIDENCE_MIN` (1 — min. Anzahl tragender kuratierter Erkenntnisse). Höher = strenger. |
 | `CONCEPT_CAND_*` | optional (Build/CI Env) | nein | Schwellen der **Auto-Begriffs-Kandidaten** (`scripts/lib/concept-candidates-utils.ts:computeConceptCandidates`, geschrieben von `build-resonanzen-index.ts:writeConceptCandidates` → `resonanzen-concept-candidates.json`): `DISTINCT_Q` (**0.25** — Quantil der gemessenen Distinktheits-Verteilung, das schneidet; seit 12.12.2026 **statt** einer absoluten Schwelle, siehe Fallstrick #19), `DISTINCT_MIN` (ungesetzt; gesetzt = absoluter Notausgang, übergeht `DISTINCT_Q`), `EVIDENCE_MIN` (3 — min. Clustergröße), `CLUSTER_SIM` (0.78 — Greedy-Cosine-Schwelle), `MAX_FRACTION` (0.20 — Cluster, die einen größeren Bruchteil des kuratierten Korpus spannen, werden als Prompt-Template-Moden verworfen), `NOUN_SHARE` (0.40 — Mindest-Nomen-Anteil des Labels in diesem Korpus; gemessene Lücke 32 % → 49 %). Advisory-Artefakt, nur Vorbefüllung fürs Propose-Formular. |
 | `GRAVITATION_MIN_CO` | optional (Build/CI Env) | nein | Mindest-Kookkurrenz (Default 2), ab der ein Begriffspaar im **Gravitations-Verlauf** (`client/public/concept-gravitation.json`, Phase A) als werdende Verbindung zählt — gleiche Schwelle wie `MIN_CO` in `LandkartePage.tsx`. Eine Änderung macht ältere Punkte unvergleichbar; der Build warnt dann sichtbar und schreibt den Verlauf trotzdem weiter. |
-| `RIPENESS_*` | optional (Build/CI Env) | nein | Schwellen der **Reifegrade werdender Verbindungen** (`scripts/lib/concept-ripeness-utils.ts:computeEdgeRipeness` → `client/public/concept-ripeness.json`, Phase B): `DEGREE_MIN` (3 — Zahl verschiedener weiterer Begriffe, die die tragenden Einträge berühren), `SPREAD_MIN` (0.5), `ENDPOINT_SPREAD_MIN` (**0.5** — Gleichmäßigkeit über die `endpoint`-Felder; die Bedingung, die den Zweck heute tatsächlich erfüllt), `PERSISTENCE_MIN` (3 — aufeinanderfolgende Tagespunkte am Ende des Gravitations-Verlaufs), `EVIDENCE_MIN` (3), `LIFT_MIN` (1.5 — beobachtet/erwartet). **`SPREAD_MIN` schneidet heute nichts**, was `DEGREE_MIN` nicht schon schneidet (gemessen: 12 verworfene Paare, alle mit degree 1; die 25 darüber liegen bei 0.890–1.000) — siehe `docs/begriffs-reifung.md` → 10. Advisory: `::notice::` im Rebuild, kein Gate. |
+| `RIPENESS_*` | optional (Build/CI Env) | nein | Schwellen der **Reifegrade werdender Verbindungen** (`scripts/lib/concept-ripeness-utils.ts:computeEdgeRipeness` → `client/public/concept-ripeness.json`, Phase B): `DEGREE_MIN` (3 — Zahl verschiedener weiterer Begriffe, die die tragenden Einträge berühren), `SPREAD_MIN` (0.5), `ENDPOINT_SPREAD_MIN` (**0.5** — Gleichmäßigkeit über die `endpoint`-Felder; die Bedingung, die den Zweck heute tatsächlich erfüllt), `PERSISTENCE_MIN` (3 — aufeinanderfolgende Tagespunkte am Ende des Gravitations-Verlaufs), `EVIDENCE_MIN` (3 — **Gelegenheiten**, nicht Einträge), `LIFT_MIN` (1.5 — beobachtet/erwartet). **`SPREAD_MIN` schneidet heute nichts**, was `DEGREE_MIN` nicht schon schneidet (gemessen: 12 verworfene Paare, alle mit degree 1; die 25 darüber liegen bei 0.890–1.000) — siehe `docs/begriffs-reifung.md` → 10. Advisory: `::notice::` im Rebuild, kein Gate. |
 | `QUESTIONS_ANSWER_SIM` | optional (Build/CI Env) | nein | Cosine-Schwelle (Default 0.72), ab der ein *späterer* Eintrag als „Antwort" auf die Schlussfrage eines früheren gilt (`build-resonanzen-index.ts:writeQuestions` → `resonanzen-questions.json`, Fragenansicht `/fragen`, Erkenntnisse-Phase 1). Höher = strenger (weniger „beantwortet"). |
 | `ERKENNTNIS_CAND_DISTINCT_MIN` | optional (Build/CI Env) | nein | Distinktheits-Schwelle (Default 0.20; `1−maxCosine` der Antwort zum kuratierten Kanon) für **Erkenntnis-Kandidaten** (`build-resonanzen-index.ts:writeErkenntnisCandidates` → `resonanzen-erkenntnis-candidates.json`, Erkenntnisse-Phase 2). Antwort-zentrisch: eine Antwort, die offene Fragen löst + distinkt ist. Admin destilliert Kernsatz + bestätigt (`/api/admin/{distill,confirm}-erkenntnis` → `resonanzen-erkenntnisse.json`). Höher = selektiver. |
 | `PRESCORE_*` / `SYNTHESIS_*` | optional Render Env | nein | **LLM-Anbieter** für Pre-Scoring bzw. Master-Synthese. `_BACKEND` = `gemini` (Default) \| `claude`. `PRESCORE_MODEL` (Default `gemini-2.5-pro`) / `SYNTHESIS_MODEL` (Default `gemini-2.5-pro`) wählt das Gemini-Modell. **Bewusst `pro` (nicht `flash`):** die Resonanzen erzeugt `gemini-2.5-flash` — ein stärkeres, anderes Modell als Richter vermeidet Selbst-Bewertungs-Bias. `GEMINI_TEXT_MODEL` setzt den globalen `callGemini`-Default. Provider-Wechsel deploy-frei via ENV (`server/lib/geminiText.ts`, `claudeClient.ts`). |
@@ -129,7 +159,7 @@ Browser (Netlify)                  Render-Server (Express)
 | `VITE_RESONANZVERNUNFT_LIVE` | Render Env, Blueprint-Default `0` | nein | `1`/`true`/`yes`/`on` zeigt die Bereichsleiste und die Links „Auf resonanzvernunft.com“ an Resonanzvernunft, Resonanzimperativ, Weltfaltung und der Prinzip-Gruppe Schattenlicht. Vite brennt das ins Frontend — nach dem Umschalten neu bauen. Der Server liest dasselbe Flag zur Laufzeit (`llms-full.txt`). |
 | `METAWERK_REPO_BRANCH` | optional Render Env, Default `main` | nein | Branch, aus dem `server/lib/rawAssets.ts` die **Metawerk**-Artefakte live liest (heute nur `metawerk-apparat.json`). Bewusst getrennt von `GITHUB_REPO_BRANCH`: der Korpus wächst auf `korpus-live`, das Metawerk auf `main` (Fallstrick #21). Falsch gesetzt = der Begründungsgang zeigt live einen anderen Stand als `main`; am 26.12.2026 trug die Datei auf main 15 Einträge und auf korpus-live **null**. Wächter: `server/__tests__/rawAssets.test.ts`. |
 | `RENDER_DEPLOY_HOOK_RESONANZVERNUNFT` | GitHub Actions Secret, nicht Render | nein | Deploy-Hook der Static Site resonanzvernunft.com. Workflow `.github/workflows/resonanzvernunft-deploy.yml` postet ihn bei Push auf `main`, der `content/metawerk/**`, `prompts/metawerk/spannungen.json` oder `client/src/data/conceptGraph.ts` trifft, sowie bei `workflow_dispatch`. Fehlt das Secret, überspringt ein Push weich (Exit 0, Hinweis in der Step-Summary); ein manueller Start schlägt fehl. `dry_run` prüft nur, ob das Secret gesetzt ist. Die URL nie loggen. |
-| `SYNC_PR_TOKEN` | GitHub Actions Secret, nicht Render | nein | Fine-grained PAT auf dieses Repo (Contents: write + Pull requests: write) für die beiden Sync-Workflows zwischen `main` und `korpus-live`. Fehlt es, laufen PR und Push über `GITHUB_TOKEN`: der Daten-Sync-PR bleibt bei **null Checks** (der Stand erreicht `main` ungeprüft — so rutschte am 23.12.2026 eine fehlende Kernsatz-Übersetzung durch, #206 war die Reparatur), und der Code-Sync-Push startet **keinen** `validate-corpus`-Lauf. Beide Workflows warnen dann sichtbar. Siehe Fallstrick #18. |
+| `SYNC_PR_TOKEN` | GitHub Actions Secret, nicht Render | nein | Fine-grained PAT auf dieses Repo (Contents: write + Pull requests: write) für die beiden Sync-Workflows zwischen `main` und `korpus-live`. Fehlt es, laufen PR und Push über `GITHUB_TOKEN`: der Daten-Sync-PR bleibt bei **null Checks**, und der Code-Sync-Push startet **keinen** `validate-corpus`-Lauf. Beide Workflows warnen dann sichtbar. **Seit 26.12.2026 kostet das Fehlen nur noch Sichtbarkeit, nicht Sicherheit:** `sync-korpus-live.yml` fährt `pnpm check` + `pnpm test` selbst, am zusammengesetzten Baum, und meldet das Urteil als PR-Kommentar; ein rotes Gate macht den Lauf rot. Siehe Fallstrick #18. Siehe Fallstrick #18. |
 | `METAWERK_PAT` | GitHub Actions Secret, nicht Render | nein | Fine-grained PAT auf dieses Repo (Contents: write + Pull requests: write) für `.github/workflows/metawerk.yml`. Fehlt es, laufen Push und Draft-PR über `GITHUB_TOKEN`; GitHub startet an so erzeugten PRs keine Workflows → `ci.yml` bleibt bei null Checks. Der Workflow warnt dann sichtbar. Siehe Fallstrick #18. |
 
 ---
@@ -482,8 +512,43 @@ Dabei wurden
 **6 Quellen-Referenzen bereinigt** — die `QLL-werk-*` der sechs Pilot-Thesen
 fallen an E8 heraus (`stelle.bestaetigt_von: null`), die Thesen stehen also
 **ohne ihren Beleg** draußen. Das ist gewollt (ein unbestätigter Beleg wäre eine
-behauptete Bestätigung), aber es ist die Lücke, die
-`pnpm metawerk apparat review QLL-… --stelle --actor …` schließt. Wächter:
+behauptete Bestätigung). **Hier stand, `pnpm metawerk apparat review QLL-…
+--stelle --actor …` schließe die Lücke. Das war falsch, zweifach.** Erstens wies
+`planeStelle` bis zum 26.12.2026 jede Werkquelle ab (`typ !== "literatur"`),
+obwohl E8 `stelle.bestaetigt_von` für **jede** Quelle verlangt
+(`docs/metawerk-apparat.md` Z. 732) und `quelleDarfRaus` `typ: werk` eigens
+behandelt — der vorgesehene Weg konnte die Bedingung nicht erfüllen (zwölftes
+Vorkommen des Musters, zweites der Sorte aus #26). Seitdem geht es, aber nur mit
+Beleg: bei `typ: werk` verlangt die Aktion einen Prüfer, der das Zitat wörtlich
+im Chunk und den Fingerabdruck am heutigen Werktext nachweist; fehlt er, wird
+verweigert statt durchgelassen (`scripts/__tests__/metawerkApparatStelle.test.ts`,
+5 von 6 Tests fallen am alten Stand). Zweitens genügt das allein **nicht**: die
+Bestätigung ist append-only eine **neue** Quelle `QLL-…-bestaetigt`, die Thesen
+verweisen aber auf die Original-ID. Ohne Auflösung machte also **jede**
+Bestätigung den Beleg unsichtbar statt sichtbar — sie zerriss genau die
+Referenzen auf die Quelle, die sie bestätigt. Seit 26.12.2026 führt der Export
+eine Quellen-Referenz an ihre **öffentliche** Bestätigung nach
+(`loeseNachfolge`, gemessen: 6 bereinigte Referenzen → 0, fünf Thesen-Belege
+zurück). Die Schwelle weitet das nicht: aufgelöst wird nur auf eine Quelle, die
+selbst `aufgenommen` ist und eine bestätigte Stelle trägt (E8). Die ID-Konvention
+steht an **einer** Stelle (`bestaetigungsId`/`bestaetigteQuelle` in
+`apparat/schema.ts`), weil Erzeuger (`planeStelle`) und Auflöser sie teilen —
+zwei Schreibweisen an zwei Orten sind der Bruch aus #25. Und weil veröffentlicht
+nicht sichtbar heißt (#26, vierter Befund): die Seite nennt die Stelle jetzt
+**am Satz** (`BelegZeile`), nicht nur in einer eigenen Liste. **Seit 26.12.2026
+stehen die fünf Bestätigungen auf `aufgenommen`**: das Artefakt trägt 23
+Einträge, fünf bestätigte Werkstellen und sechs belegte Thesen, null bereinigte
+Referenzen. Dabei fiel ein dritter Riegel: der Leck-Fund schlug bei allen fünf zu
+(„Text eines nicht aufgenommenen Objekts steht im öffentlichen Export"), weil
+`planeStelle` den Nachweis des Originals **fortschreibt** und dieselbe
+`stelle.angabe` übernimmt — gemessen 263 und 44 Zeichen, beide wörtlich im
+Export. Das Original leckt dabei nicht: sein Text gehört dem aufgenommenen
+Nachfolger. `findeLeaks` nimmt deshalb ein Objekt aus, dessen **Bestätigung
+öffentlich ist** — und nur das; trägt ein fremdes Objekt denselben Text nach
+draußen, schlägt der Fund weiter an (beide Richtungen geprüft in
+`metawerkApparatNachfolge.test.ts`). Hier stand bis dahin, der Status sei nur
+noch ein menschlicher Handgriff. Das war wahr und unvollständig: der Handgriff
+war dreimal verriegelt (Aktion, Referenz, Leck). Wächter:
 `scripts/__tests__/apparatSchwelle.test.ts` leitet die Schwelle aus der echten
 Export-Rechnung ab und hält diesen Absatz daran — ein Satz über eine Regel, den
 nichts prüft, ist nur ein Kommentar (Fallstrick #23). Den Status setzt
@@ -555,11 +620,46 @@ aber die Stelle, die sie erfüllen soll, erfährt sie nicht. Vgl.
 `verify-concept-voice.mjs`, das in keinem Workflow lief (Selbst-Erweiterungs-
 Abschnitt), und den `auto-curate`-Gate-Step (Fallstrick #14).
 
+**Der Dienst war nicht anzielbar (26.12.2026).** `metawerk.yml` beschreibt seine
+Eingabe `hinweis` mit „Steuert den Fokus" — das stimmte für `resonanzstelle` und
+`werkfortschreibung` und für **keinen** Apparat-Dienst: `HINWEIS_ARGS` ging nur
+an die beiden Prosa-Dienste, und kein Apparat-Prompt hatte einen Platzhalter
+dafür. Folge: Auf einen Satz, den noch kein Argument trägt, konnte niemand
+zeigen; `apparat-argumente` baute, was es wollte, und ein zweiter Lauf auf
+denselben Abschnitt war ein Würfeln. Seitdem reicht der Workflow den Hinweis an
+`apparat-{thesen,begriffe,argumente}` durch, `montierePrompt` füllt `{{HINWEIS}}`
+(ohne Hinweis steht dort „(keiner)", nie ein offener Platzhalter), und die drei
+Prompts haben den Platz dafür. **Zweitstimme und Kohärenz-Richter bekommen ihn
+bewusst nicht** — ein Einwand, den man bestellt hat, ist keiner, und ein
+gelenkter Prüfer prüft nur noch den Hinweis. Wächter:
+`scripts/__tests__/metawerkApparatHinweis.test.ts` hält beide Hälften zusammen
+(Prompt-Platz **und** Verrohrung, samt der Begründung, wer ungelenkt bleibt);
+am alten Stand schlägt er mit genau diesen zwei Befunden an. Dreizehntes
+Vorkommen des Musters.
+
 **Prüf-Lauf statt Merge-zuerst:** `metawerk.yml` checkte fest `ref: main` aus,
 ein Fix am Metawerk war also erst nach seinem Merge belegbar. Jetzt baut der
 Workflow den Dispatch-Ref: auf `main` wie bisher mit Draft-PR, auf jedem
 anderen Ref ein reiner Prüf-Lauf mit Artefakt `metawerk-pruef-<run_id>` und
 ohne PR — dieselbe Trennung wie in `validate-corpus.yml` (#11).
+
+**Und „ohne PR" galt nur halb (26.12.2026).** Der Artefakt-Schritt trug
+`if: github.ref != 'refs/heads/main'`, der PR-Schritt trug **gar keine**
+Bedingung — jeder Prüf-Lauf öffnete also zusätzlich einen Draft-PR gegen `main`.
+Beobachtet an #241 (Lauf `51939256870`): dessen Argument baute der eigentliche
+Lauf auf `main` danach ein zweites Mal, inhaltlich gleich, im Wortlaut anders.
+Zwei Fassungen desselben Gangs hätten nebeneinander im Apparat gestanden, und
+weil der Apparat append-only ist, wäre die eine danach nur noch auf `verworfen`
+zu setzen, nicht zu entfernen. Seitdem hängt der PR-Schritt an
+`github.ref == 'refs/heads/main'`. Wächter:
+`scripts/__tests__/metawerkPruefLauf.test.ts` prüft **die Regel, nicht den
+Schritt** — jeder Schritt, der nach außen schreibt (`git push`, `gh pr create`,
+schreibende `gh api`-Aufrufe), muss am main-Ref hängen, und Artefakt und PR
+schließen sich gegenseitig aus. Am alten Stand schlägt er mit
+„`Draft-PR zur Prüfung` schreibt nach außen und hat keine Ref-Bedingung" an.
+Vierzehntes Vorkommen des Musters — hier war die Regel sogar schon **zur Hälfte
+implementiert**, was sie am besten versteckte: der Schritt daneben tat ja das
+Richtige.
 ---
 
 ### 17. „Im Werk-Reader fehlen Reflexionen / Kapitel, oder eine Reflexion steht beim falschen Band“
@@ -608,6 +708,31 @@ Zustand (dieselbe Lehre wie Fallstrick #14).
 
 Der Klick-Weg bleibt gültig: wer keinen PAT im Repo will, klickt pro Lauf
 „Approve and run". Dann sind null Checks erwartbar und kein Befund.
+
+**Der bessere Ort ist der Lauf, nicht der PR (26.12.2026).** Am Daten-Sync hing
+mehr als Komfort: ohne `SYNC_PR_TOKEN` erreichte der Stand aus `korpus-live`
+`main` **ungeprüft** — gemessen an #239 (0 Checks, kombinierter Status
+`pending`), und so rutschte am 23.12.2026 eine fehlende Kernsatz-Übersetzung
+durch (#206 war die Reparatur). Ein Secret zu fordern, behebt das nur, solange
+jemand es gesetzt hat. Seitdem fährt `sync-korpus-live.yml` dasselbe Gate wie
+`ci.yml` — `pnpm check` + `pnpm test`, ohne Playwright — **selbst**, am
+zusammengesetzten Baum, hängt das Urteil als Kommentar an den PR und macht den
+Lauf rot, wenn es rot war. Dort liegt auch der Test, der #206 gefangen hätte
+(`client/src/lib/__tests__/kernsatzI18n.test.ts` deckt jeden veröffentlichten
+Kernsatz gegen seine Übersetzung ab). Das Secret macht die Checks jetzt nur noch
+**sichtbar**. Und es kostet beim Setzen nichts: mit dem PAT kommt
+derselbe PR als **Mensch** an, `agent-policy` prüft seinen Steckbrief dann
+wirklich (`TEMPLATE_EXEMPT_LOGINS` deckt nur die Bots) — genau die Kollision, die
+beim `METAWERK_PAT` zugeschlagen hat. Der erzeugte Body besteht den echten
+Prüfer, gemessen: `{"ok":true,"errors":[]}`. Wächter:
+`scripts/__tests__/syncPrBody.test.ts`, nach demselben Muster wie
+`metawerkPrBody.test.ts` — er führt den `run:`-Block aus und legt das Ergebnis
+`validatePrBody` vor. Wächter: `scripts/__tests__/syncGate.test.ts`; am Stand davor
+fallen 4 von 6 Tests. Eine Feinheit daran, die ich mir selbst eingebrockt habe:
+der erste Entwurf suchte den Gate-Schritt über `pnpm test` im rohen
+YAML-Block — und fand den Compose-Schritt, weil dessen Block die Kommentare bis
+zum nächsten `- name:` schluckt und die `pnpm test` erwähnen. Ein Wächter, der
+Text für Ausführung hält, misst seine eigene Dokumentation.
 
 ### 19. „Begriffs-Kandidaten sind unbenutzbar: `bedeutet`, `scheint`, `deine`, bestehende Begriffe, Duplikate"
 
@@ -1268,8 +1393,47 @@ JSON-Schichten lagern sich an:
   Verbindung (`evidence`, `degree`, `spread`, `endpointSpread`, `persistence`,
   `lift`) → `client/public/concept-ripeness.json`, geschrieben von
   `build-resonanzen-index.ts:writeEdgeRipeness`. Reif = alle sechs Bedingungen.
-  Das Ergebnis ist ein **Signal** (`::notice::`), keine Tat: erhoben wird von
-  Hand über `/api/admin/promote-edge`. Der Plan nennt als fünftes Maß
+  Das Ergebnis ist ein **Signal**, keine Tat: erhoben wird von Hand über
+  `/api/admin/promote-edge`.
+  **Seit 26.12.2026 erreicht das Signal die Hand.** Bis dahin war
+  `concept-ripeness.json` im Frontend **nirgends** gelesen (gemessen: kein
+  Treffer für `ripeness` in `client/src`) — die sechs Maße liefen im Rebuild und
+  meldeten `::notice::`, und am Erheben-Knopf in `AdminHealthPage.tsx` stand nur
+  `resonanzen-link-predictions.json`: die rohe Kookkurrenz, deren
+  Unzulänglichkeit der Anlass für Phase B war. Der Abschnitt „Edge-Kandidaten"
+  sortiert jetzt **reif zuerst** und nennt je Zeile die Maße bzw. was fehlt
+  (`client/src/lib/conceptRipeness.ts`). Keine zweite Liste, weil alle 54
+  Reifegrad-Paare eine Teilmenge der 148 Kandidaten sind. Was das sichtbar
+  macht: `werden ↔ zeit` steht mit **33×** an der Spitze der
+  Kookkurrenz und ist **nicht** reif (29 der 33 Einträge sind `raw`), während `dasein ↔ resonanz` mit 3×
+  trägt. Dasselbe Muster wie #14/#16/#18/#20 — die Regel lief, die Stelle, die
+  danach handeln soll, erfuhr nichts davon. Wächter:
+  `client/src/lib/__tests__/conceptRipeness.test.ts` prüft **Aufrufe, nicht
+  Erwähnungen** (ein erster Entwurf suchte die Namen im ganzen Dateitext und
+  blieb grün, als der Gegenbeweis jeden Aufruf entfernte: die Import-Zeile nennt
+  sie ja weiter — derselbe Fehler wie im Sync-Gate, #18).
+  In #250 stand hinter „es fehlt:" allerdings **nichts**: `missing` trägt
+  Aussagen wie `"evidence 2 < 3"`, der Client-Typ behauptete nackte Schlüssel,
+  und die Fixtures trugen dieselbe Erfindung. Ein `as`-Cast auf JSON ist eine
+  Behauptung; Tests dafür gehören an das echte Artefakt. Zugleich steht die
+  Datei jetzt in `STABLE_LIVE` (`rawAssets.ts`) — vorher kam sie aus dem Deploy,
+  die Kandidatenliste daneben live.
+  **Seit 26.12.2026 zählt `evidence` Gelegenheiten, nicht Einträge**
+  (`toOccasions`, Entscheidung Markus): aus einer Pfad-Analyse nur Start und
+  Ziel, mehrere Einträge zum selben Anker am selben Tag einmal, Master-Synthesen
+  nicht. Anlass: die Zwischenstationen eines Pfads findet `bfsPath` entlang der
+  vorhandenen Kanten, und `nodeIds` speichert sie mit — **das Netz belegte sich
+  selbst.** Alle sieben „reifen" Verbindungen trugen solche Belege, drei
+  überwiegend, und fünf fielen ohne sie unter drei; seitdem ist **keine** der 54 reif. `entries` trägt die alte Zahl weiter,
+  die Admin-Seite zeigt beide („2 Belege aus 4 Einträgen") und warnt bei einer
+  Datei ohne `counting: "occasions"`. Der Gravitations-Verlauf (und damit
+  `persistence`), `resonanzen-link-predictions.json`, `node-density` und die
+  Landkarte zählen **weiter Einträge samt Zwischenstationen**.
+  Dieselbe Rechnung über die sieben **erhobenen** Kanten steht jetzt am Ende von
+  `pnpm verify:concept-gravitation`: `stimme`, `moment` und `klang ↔ zwischen`
+  hat nie jemand zusammengebracht (0 Gelegenheiten). Ob sie bleiben, ist
+  Begriffsarbeit, keine Folge der Zahl. Offen: bei 18 von 57 kuratierten Mastern
+  ist keine Einzelfassung kuratiert; deren Gelegenheit fällt ganz weg. Der Plan nennt als fünftes Maß
   `distinctness` (`1−maxCosine`) — das ist für ein Begriffs-PAAR nicht
   definiert und durch `lift` ersetzt; der Dateikopf sagt, warum. Tests:
   `scripts/__tests__/conceptRipeness.test.ts`.

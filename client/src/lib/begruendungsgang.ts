@@ -126,6 +126,13 @@ export interface PraemisseZeile {
   id: string;
   satz: string;
   grundsatz: boolean;
+  /**
+   * ID der Quelle, die diesen Satz belegt — nur gesetzt, wenn sie selbst
+   * aufgenommen ist (der Export streicht hängende Referenzen). Ohne dieses Feld
+   * stünden die bestätigten Stellen zwar öffentlich, aber kein Satz nennte seine:
+   * veröffentlicht wäre wieder nicht sichtbar (CLAUDE.md #26).
+   */
+  quelle?: string;
 }
 
 export interface ArgumentKarte {
@@ -374,7 +381,12 @@ export async function ladeBegruendungsgang(): Promise<Begruendungsgang> {
 }
 
 function zeile(these: GangThese): PraemisseZeile {
-  return { id: these.id, satz: these.satz, grundsatz: these.art === "grundsatz" };
+  return {
+    id: these.id,
+    satz: these.satz,
+    grundsatz: these.art === "grundsatz",
+    ...(these.quelle ? { quelle: these.quelle } : {}),
+  };
 }
 
 /**

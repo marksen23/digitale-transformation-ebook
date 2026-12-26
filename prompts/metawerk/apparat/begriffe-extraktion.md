@@ -1,8 +1,8 @@
 ---
 kind: metawerk-prompt
 dienst: apparat-begriffe
-version: 1
-stand: 2026-12-18
+version: 2
+stand: 2026-12-26
 benutzt: [apparatprinzipien.md]
 ---
 
@@ -68,6 +68,15 @@ THESEN, die es schon gibt. Dieselben Sätze und dieselben Zitate nicht als
 Ausgangssatz vorschlagen:
 
 {{BESTAND_THESEN}}
+
+
+PRÜFHINWEIS. Ein Mensch hat ihn gesetzt; er lenkt den Fokus und sagt nicht,
+was wahr ist. Steht hier „(keiner)", arbeitest du wie sonst. Steht hier ein
+Satz, richte deinen Versuch danach aus — und wenn du dem Hinweis nicht folgen
+kannst, ohne etwas zu behaupten, das der Abschnitt nicht hergibt, dann folge
+ihm nicht.
+
+{{HINWEIS}}
 
 AUSGABE. Genau ein JSON-Objekt, ohne Markdown, ohne Vorwort, ohne
 Schlusswort. Höchstens {{MAX_DEFINITIONEN}} Definitionen und höchstens

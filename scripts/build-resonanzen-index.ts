@@ -719,7 +719,9 @@ function writeEdgeRipeness(entries: ResonanzEntry[]): void {
   }
   const result = computeEdgeRipeness({
     history,
-    entries: entries.map(e => ({ status: e.status, endpoint: e.endpoint, nodeIds: e.nodeIds })),
+    // Ganze Einträge: die Zählung nach Gelegenheiten braucht Anker, Zeit und
+    // `is_master`. Eine Auswahl von Feldern hier ließe sie still zurückfallen.
+    entries,
     knownNodeIds: gravitationContext().knownNodeIds,
     thresholds: ripenessThresholdsFromEnv(process.env),
   });

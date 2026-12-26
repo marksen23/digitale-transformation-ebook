@@ -380,3 +380,110 @@ Graph bildet jedes Argument ab, eine Kante je Prämisse. Beide Tests schlagen
 an, wenn man die Warnung abschaltet (nachgestellt), und beide haben eine
 Untergrenze (`toBeGreaterThan(0)`), damit sie nicht leer grün werden, wenn der
 Bestand einmal keine Argumente trägt.
+
+## 26.12.2026 — Ich habe einen Befehl empfohlen, den es so nicht gab
+
+Den ganzen Tag habe ich Markus denselben Satz gesagt und ihn in CLAUDE.md
+geschrieben: die sechs Pilot-Thesen bekämen ihren Beleg zurück mit
+`pnpm metawerk apparat review QLL-werk-… --stelle --actor …`. Beim fünften Mal
+hat er es verlangt — und alle fünf Aufrufe antworteten
+`✗ Eine Stelle bestätigt man an einer Literaturquelle`.
+
+**Der Befehl konnte das nie.** `planeStelle` verlangte `typ === "literatur"`.
+Ich hatte die Aktion im CLI-Hilfetext gesehen, den Zweck plausibel gefunden und
+nie geprüft, ob sie für den Typ gilt, über den ich rede. Das ist dieselbe
+Nachlässigkeit, die dieses Repo elfmal als Fallstrick dokumentiert hat — nur
+diesmal von mir, in einem Dokument, das andere Sessions als Wahrheit lesen.
+
+**Die Regel für mich:** Ein Befehl, den ich jemandem nenne, ist erst dann eine
+Auskunft, wenn ich ihn gegen sein echtes Ziel laufen lassen habe — notfalls mit
+`--dry-run`. Vorher ist er eine Vermutung, und die gehört als Vermutung
+gekennzeichnet.
+
+Der Befund dahinter war echt und hat eine Reparatur verdient (E8 verlangt die
+bestätigte Stelle für jede Quelle, der Export behandelt `werk` eigens, nur der
+schreibende Weg schloss den Typ aus). Aber gefunden habe ich ihn nicht durch
+Nachdenken, sondern weil ein Befehl scheiterte, den ich fünfmal empfohlen hatte.
+
+## 26.12.2026 — Dreimal verriegelt, dreimal „nur noch ein Handgriff"
+
+Die fünf Werkstellen öffentlich zu bekommen, hat heute drei Anläufe gebraucht,
+und vor jedem habe ich Markus gesagt, es fehle nur noch sein Wort:
+
+1. `--stelle` wies Werkquellen ab (`typ !== "literatur"`), obwohl E8 sie verlangt.
+2. Die Bestätigung trägt eine neue ID, die Thesen die alte — der Export strich
+   den Beleg, den die Bestätigung gerade erzeugt hatte.
+3. Der Leck-Fund hielt den fortgeschriebenen Nachweis des Originals für einen
+   Austritt nicht-öffentlichen Texts.
+
+Jedes Mal sah es nach dem letzten Schritt aus, und jedes Mal lag dahinter ein
+Riegel, den niemand gesehen hatte, weil **niemand den Weg je zu Ende gegangen
+war**. Die drei Riegel sind kein Zufall: sie liegen an den drei Stellen, an denen
+ein append-only-Apparat und eine Veröffentlichungsschwelle sich berühren —
+Schreiben, Referenzieren, Prüfen.
+
+**Die Regel für mich:** „Jetzt fehlt nur noch X" ist eine Behauptung über einen
+Weg, den ich nicht gegangen bin. Wo ein Trockenlauf möglich ist, gehört er vor
+den Satz. Wo nicht, gehört der Satz als Vermutung gekennzeichnet.
+
+## 26.12.2026 — Ich habe Fallstrick #24 in meinem eigenen Wächter wiederholt
+
+Beim Schreiben des Hinweis-Tests habe ich einen Testnamen mit öffnendem `„` und
+schließendem geraden `"` gesetzt — exakt der Fehler, dessen Behebung in #24
+steht, den ich kurz zuvor gelesen und in CLAUDE.md zitiert hatte. esbuild brach
+ab, der Wächter lief gar nicht erst.
+
+Die Lehre ist nicht „Vorsicht bei Anführungszeichen". Die stand schon da und hat
+nichts genützt. Sie ist: **einen Fallstrick zu kennen, schützt nicht vor ihm.**
+Was schützt, ist der Lauf — hätte ich den Test nicht sofort ausgeführt, wäre eine
+Datei mit null laufenden Tests im Commit gelandet und hätte grün ausgesehen
+(derselbe Nebenbefund wie `frontmatter.test.ts` in #23). Ein Test, den ich
+geschrieben, aber nicht laufen sehen habe, ist kein Wächter, sondern ein Text.
+
+
+## 26.12.2026 — Ein grüner Wächter ist noch kein Wächter: ich habe wieder Text statt Ausführung gemessen
+
+Der Test, der sicherstellen sollte, dass die Admin-Seite die Reifegrade wirklich
+liest, suchte `loadConceptRipeness` im **ganzen Dateitext**. Als ich zum
+Gegenbeweis jeden Aufruf aus der Seite entfernte, blieb er grün: die Import-Zeile
+nennt den Namen ja weiter. Der Wächter maß meine Verdrahtungs*absicht*, nicht die
+Verdrahtung.
+
+Das ist dieselbe Sorte Fehler wie am Vortag im Sync-Gate (#18), wo mein erster
+Entwurf den Compose-Schritt fand, weil dessen Kommentare `pnpm test` erwähnen.
+Zweimal in zwei Tagen, in zwei verschiedenen Sprachen (YAML-Block, TSX-Import).
+
+Die Lehre ist schärfer als „genauer hinsehen": **wer Quelltext als Zeichenkette
+prüft, prüft Erwähnungen, nicht Ausführung.** Erwähnungen stehen auch dort, wo
+nichts passiert — in Importen, Kommentaren, Typen, totem Code. Ein solcher Test
+braucht entweder einen Schnitt, der die nicht-ausführenden Teile wegnimmt (hier:
+Import-Zeilen raus, dann auf `name(` prüfen), oder er muss den Code wirklich
+laufen lassen.
+
+Und: **der Gegenbeweis ist der Wächter des Wächters.** Beide Male hat nicht das
+Nachdenken den Fehler gefunden, sondern das Kaputtmachen. Ein Test, den ich nicht
+habe fehlschlagen sehen, weiß ich nicht, ob er etwas prüft.
+
+## 26.12.2026 — Ich habe auf den Screenshot geschaut und den Fehler nicht gesehen
+
+In #250 stand bei jeder unreifen Zeile „es fehlt:" und dahinter nichts. Das Bild
+lag vor mir, ich habe es verschickt und „genau das Beabsichtigte" dazu
+geschrieben. Gezählt hatte ich die Plaketten, nicht gelesen, was in ihnen steht.
+
+Ursache: `missing` im Artefakt ist `"evidence 2 < 3"`, mein Typ sagte
+`RipenessCondition[]`, und meine Fixtures hatte ich nach dem Typ gebaut statt nach
+der Datei. TypeScript prüft einen `as`-Cast auf JSON nicht.
+
+Regel: **Fixtures für ein Artefakt aus dem Artefakt nehmen.** Und beim Ansehen
+einer Seite den Text jeder neuen Stelle lesen, nicht ihr Vorhandensein zählen.
+
+## 26.12.2026 — Empfohlen, sieben Verbindungen zu erheben, ohne zu fragen, woher die Belege kommen
+
+Alle sechs Maße hielten, also empfahl ich zu erheben. Alle sieben trugen
+Belege aus Zwischenstationen von Pfad-Analysen, drei überwiegend — Begriffe, die der Code
+entlang der vorhandenen Kanten gefunden hatte. Aufgefallen ist es erst beim
+Auflisten der einzelnen Belege, nicht an den Maßen.
+
+Regel: **Vor einer Empfehlung die Belege selbst ansehen, nicht nur ihre Zahl.**
+Beim Berichten passierte es gleich noch einmal: ich schrieb „fünf überwiegend",
+gemeint waren die fünf unter der Schwelle. Und bei jeder Zählung fragen, ob das Gezählte von dem abhängt, was es belegen soll.

@@ -12,8 +12,8 @@ import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import {
-  computeEdgeRipeness, evenness, ripeNotices, ripenessThresholdsFromEnv,
-  trailingPersistence, type RipenessEntry, type RipenessThresholds,
+  chosenNodeIds, computeEdgeRipeness, evenness, ripeNotices, ripenessThresholdsFromEnv,
+  toOccasions, trailingPersistence, type RipenessEntry, type RipenessThresholds,
 } from "../lib/concept-ripeness-utils.js";
 import type { GravitationHistory, GravitationSnapshot } from "../lib/concept-gravitation-utils.js";
 
@@ -254,6 +254,70 @@ describe("computeEdgeRipeness", () => {
   });
 });
 
+describe("Gelegenheiten statt Einträge", () => {
+  const known = ["a", "b", "c", "d", "e"];
+  const eintrag = (over: Partial<RipenessEntry>): RipenessEntry => ({
+    status: "published", endpoint: "dialog", anchor: "dialog:a+b", ts: "2026-09-04T18:49:46Z",
+    nodeIds: ["a", "b"], ...over,
+  });
+  const messe = (entries: RipenessEntry[], pair = "a|b") => computeEdgeRipeness({
+    history: hist(snap("2026-12-01", [pair])), entries, knownNodeIds: known, thresholds: T }).edges[0];
+
+  it("zählt aus einer Pfad-Analyse nur Start und Ziel", () => {
+    // Weg von a nach c, das Netz führt ihn über b und d.
+    const pfad = eintrag({ endpoint: "path-analyse", anchor: "path-analyse:a+c", nodeIds: ["a", "b", "c", "d"] });
+    expect(messe([pfad], "a|b")).toMatchObject({ evidence: 0, entries: 1 });
+    expect(messe([pfad], "b|d")).toMatchObject({ evidence: 0, entries: 1 });
+    // Start und Ziel sind gewählt; b und d sind keine Richtungen.
+    expect(messe([pfad], "a|c")).toMatchObject({ evidence: 1, entries: 1, degree: 0 });
+  });
+
+  it("liest Start und Ziel aus dem Anker, auch wenn nodeIds leer blieb", () => {
+    expect(chosenNodeIds(eintrag({ endpoint: "path-analyse", anchor: "path-analyse:a+c", nodeIds: [] }))).toEqual(["a", "c"]);
+  });
+
+  it("zählt denselben Anker am selben Tag einmal, an zwei Tagen zweimal", () => {
+    const serie = [0, 1, 2, 3].map(i => eintrag({ ts: `2026-09-04T18:5${i}:00Z` }));
+    expect(messe(serie)).toMatchObject({ evidence: 1, entries: 4 });
+    expect(messe([...serie, eintrag({ ts: "2026-10-15T14:49:17Z" })]).evidence).toBe(2);
+    // Die Reihenfolge der Begriffe im Anker macht keine neue Gelegenheit …
+    expect(messe([...serie, eintrag({ anchor: "dialog:b+a" })]).evidence).toBe(1);
+    // … ein anderer Zugang schon.
+    expect(messe([...serie, eintrag({ endpoint: "analyse", anchor: "analyse:a+b" })]).evidence).toBe(2);
+  });
+
+  it("zählt Master-Synthesen nicht", () => {
+    expect(messe([eintrag({}), eintrag({ is_master: true, ts: "2026-11-11T16:41:48Z" })]))
+      .toMatchObject({ evidence: 1, entries: 2 });
+  });
+
+  it("legt nichts zusammen, was sich nicht zuordnen lässt", () => {
+    expect(toOccasions([eintrag({ ts: undefined }), eintrag({ ts: undefined }), eintrag({ anchor: "" }), eintrag({ anchor: "" })]))
+      .toHaveLength(4);
+  });
+
+  it("rechnet lift gegen Gelegenheiten, nicht gegen Einträge", () => {
+    // Vier Gelegenheiten, a und b je in zwei, gemeinsam in zwei → 2 / (2·2/4) = 2.
+    const entries = [
+      eintrag({}), eintrag({}), eintrag({}), eintrag({ ts: "2026-09-05T00:00:00Z" }),
+      eintrag({ anchor: "dialog:c+d", nodeIds: ["c", "d"] }), eintrag({ anchor: "dialog:d+e", nodeIds: ["d", "e"] }),
+    ];
+    expect(messe(entries).lift).toBe(2);
+  });
+
+  it("hält am echten Korpus: keine Verbindung lebt von Zwischenstationen", () => {
+    const pub = (f: string) => JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../client/public", f), "utf-8"));
+    const entries = pub("resonanzen-index.json").entries as RipenessEntry[];
+    const kuratiert = entries.filter(x => x.status === "published" || x.status === "approved");
+    const pfade = kuratiert.filter(x => x.endpoint === "path-analyse");
+    expect(pfade.length).toBeGreaterThan(0);
+    for (const p of pfade) expect(chosenNodeIds(p).length, p.anchor).toBe(2);
+    // Trüge der Index Anker oder Zeit nicht mehr, fiele nichts zusammen.
+    const einzeln = kuratiert.filter(x => !x.is_master).length;
+    expect(toOccasions(entries).length).toBeLessThan(einzeln);
+  });
+});
+
 describe("ripenessThresholdsFromEnv", () => {
   it("hat gesetzte Vorgaben", () => {
     expect(ripenessThresholdsFromEnv({})).toEqual({
@@ -297,6 +361,15 @@ describe("Verdrahtung im Build", () => {
     expect(build).toContain("knownNodeIds: gravitationContext().knownNodeIds");
     const ripeness = build.slice(build.indexOf("function writeEdgeRipeness"));
     expect(ripeness).not.toContain("loadAllNodeIds()");
+  });
+
+  it("reicht ganze Einträge durch, nicht eine Auswahl von Feldern", () => {
+    // Fehlte Anker, Zeit oder `is_master`, fiele die Zählung ohne Fehler auf
+    // Einträge zurück — alle Felder sind optional.
+    const fn = build.slice(build.indexOf("function writeEdgeRipeness"));
+    const aufruf = fn.slice(fn.indexOf("computeEdgeRipeness({"), fn.indexOf("ripenessThresholdsFromEnv("));
+    expect(aufruf).toMatch(/^\s*entries,$/m);
+    expect(aufruf).not.toContain("entries.map");
   });
 
   it("schreibt die Reifegrade neben den Verlauf", () => {
