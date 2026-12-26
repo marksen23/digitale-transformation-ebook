@@ -5,7 +5,7 @@
 import { Router } from "express";
 import { getKeys } from "../lib/embeddingClient.js";
 import { endsComplete, generateFlashContent } from "../lib/geminiText.js";
-import { PASSAGE_PROMPT_MAX, PASSAGE_SELECTION_MAX, selectionInSource } from "../lib/passageGuard.js";
+import { PASSAGE_PROMPT_MAX, PASSAGE_SELECTION_MAX, joinChunks, selectionInSource } from "../lib/passageGuard.js";
 import { flashErrorDetail, FLASH_THINKING_BUDGET, PROSE_MAX_TOKENS } from "../lib/proseAssist.js";
 import { OUTPUT_VOICE_RULE, UNTRUSTED_RULE, wrapUntrusted } from "../lib/promptSafety.js";
 import { logResonanz } from "../lib/resonanzLog.js";
@@ -59,9 +59,10 @@ export function createPassageRouter(): Router {
     const chunk = lookup.get(chunkId);
     if (lookup.size > 0) {
       if (!chunk) return res.status(400).json({ error: "Unbekannte Stelle." });
-      const sources: string[] = [];
-      lookup.forEach(c => { if (c.chapter === chunk.chapter) sources.push(c.text); });
-      if (!selectionInSource(selectedRaw, sources)) {
+      const chapterChunks: { position: number; text: string }[] = [];
+      lookup.forEach(c => { if (c.chapter === chunk.chapter) chapterChunks.push(c); });
+      chapterChunks.sort((a, b) => a.position - b.position);
+      if (!selectionInSource(selectedRaw, [joinChunks(chapterChunks.map(c => c.text))])) {
         return res.status(400).json({ error: "Die Markierung gehört nicht zu dieser Stelle." });
       }
     }
