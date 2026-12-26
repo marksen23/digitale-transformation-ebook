@@ -612,7 +612,6 @@ ein Fix am Metawerk war also erst nach seinem Merge belegbar. Jetzt baut der
 Workflow den Dispatch-Ref: auf `main` wie bisher mit Draft-PR, auf jedem
 anderen Ref ein reiner Prüf-Lauf mit Artefakt `metawerk-pruef-<run_id>` und
 ohne PR — dieselbe Trennung wie in `validate-corpus.yml` (#11).
----
 
 **Und „ohne PR" galt nur halb (26.12.2026).** Der Artefakt-Schritt trug
 `if: github.ref != 'refs/heads/main'`, der PR-Schritt trug **gar keine**
@@ -631,6 +630,7 @@ schließen sich gegenseitig aus. Am alten Stand schlägt er mit
 Vierzehntes Vorkommen des Musters — hier war die Regel sogar schon **zur Hälfte
 implementiert**, was sie am besten versteckte: der Schritt daneben tat ja das
 Richtige.
+---
 
 ### 17. „Im Werk-Reader fehlen Reflexionen / Kapitel, oder eine Reflexion steht beim falschen Band“
 
