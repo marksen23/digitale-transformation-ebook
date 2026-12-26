@@ -401,6 +401,13 @@ article,
   -webkit-user-select: none;
   user-select: none;
 }
+/* Ausnahme: die Absätze in /werk. Aus einer Markierung entsteht dort die
+   Resonanz. Überschriften und Knöpfe dazwischen bleiben gesperrt, damit die
+   Markierung nur Werktext enthält; sonst weist der Server sie ab. */
+article [data-werk-text] {
+  -webkit-user-select: text;
+  user-select: text;
+}
 
 /* ─── Print-/PDF-Schutz ────────────────────────────────────────
    Beim Drucken oder „Als PDF speichern" wird der eigentliche
