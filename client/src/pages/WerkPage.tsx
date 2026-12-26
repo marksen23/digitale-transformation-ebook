@@ -344,29 +344,39 @@ export default function WerkPage() {
     }));
   }, [currentChapter, blocks, resonanzenByChunk, marginErkenntnisse, marginThreads]);
 
-  // Selection-Handler: nach mouseup im Lesebereich prüfen
+  // Selection-Handler. selectionchange statt mouseup: auf dem Telefon ändern die
+  // Anfasser die Auswahl, ohne dass ein touchend ankommt. Solange das Modal offen
+  // ist, gilt die Stelle, mit der es geöffnet wurde.
   useEffect(() => {
-    function onMouseUp() {
+    if (modalOpen) return;
+    let timer = 0;
+    let lastTracked = "";
+    function read() {
       const sel = window.getSelection();
       if (!sel || sel.isCollapsed) { setSelection(null); return; }
       const text = sel.toString().trim();
       if (text.length < 20) { setSelection(null); return; }
-      // Finde das umschließende [data-chunk-id]-Element
-      const anchorNode = sel.anchorNode;
-      let el: HTMLElement | null = anchorNode?.parentElement ?? null;
-      while (el && !el.dataset?.chunkId) el = el.parentElement;
-      if (!el?.dataset.chunkId) { setSelection(null); return; }
-      const cid = el.dataset.chunkId;
+      // Der Absatz am Anfang der Auswahl, sonst der am Ende: kurze Absätze sind
+      // keine eigene Stelle. Ist ein ganzer Absatz markiert, ist er selbst der Knoten.
+      const chunkOf = (node: Node | null) =>
+        (node instanceof Element ? node : node?.parentElement)?.closest<HTMLElement>("[data-chunk-id]")?.dataset.chunkId;
+      const cid = chunkOf(sel.anchorNode) ?? chunkOf(sel.focusNode);
+      if (!cid) { setSelection(null); return; }
       setSelection({ chunkId: cid, text, chapterTitle: currentChapter?.title ?? "" });
+      if (text === lastTracked) return;
+      lastTracked = text;
       try { trackTrajectory({ type: "passage-select", chunkId: cid, text }); } catch {}
     }
-    document.addEventListener("mouseup", onMouseUp);
-    document.addEventListener("touchend", onMouseUp);
+    function onChange() {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(read, 250);
+    }
+    document.addEventListener("selectionchange", onChange);
     return () => {
-      document.removeEventListener("mouseup", onMouseUp);
-      document.removeEventListener("touchend", onMouseUp);
+      window.clearTimeout(timer);
+      document.removeEventListener("selectionchange", onChange);
     };
-  }, [currentChapter]);
+  }, [currentChapter, modalOpen]);
 
   async function askChapterQuestion() {
     const q = chatQuestion.trim();
@@ -428,7 +438,7 @@ export default function WerkPage() {
       onTouchEnd={e => {
         const start = touchStartRef.current;
         touchStartRef.current = null;
-        if (!start) return;
+        if (!start || window.getSelection()?.isCollapsed === false) return; // Markieren ist kein Blättern
         const t = e.changedTouches[0];
         const dx = t.clientX - start.x;
         const dy = t.clientY - start.y;
@@ -698,7 +708,7 @@ export default function WerkPage() {
           chunkId={selection.chunkId}
           selectedText={selection.text}
           chapterTitle={currentChapter.title}
-          onClose={() => { setModalOpen(false); setSelection(null); }}
+          onClose={() => { window.getSelection()?.removeAllRanges(); setModalOpen(false); setSelection(null); }}
         />
       )}
     </div>
@@ -813,6 +823,7 @@ export function ParagraphBlock({
       }}
     >
       <p
+        data-werk-text=""
         data-chunk-id={selectable ? chunkId : undefined}
         style={{
           fontFamily: bodyFont, fontSize: `${1.05 * fontScale}rem`, lineHeight: 1.65,

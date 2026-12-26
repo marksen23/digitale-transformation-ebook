@@ -161,3 +161,48 @@ test("Glossar-Begriffe erklären sich im Lesetext", async ({ page }) => {
   await expect(page).toHaveURL(/\/werk\/glossar/);
   await expect(page.locator("[data-scroll] p").filter({ hasText: new RegExp(`^${name}\\s`) }).first()).toBeInViewport();
 });
+
+test("Text in /werk markieren führt zur Resonanz", async ({ page }) => {
+  let sent: { selectedText?: string } = {};
+  await page.route("**/api/passage-resonanz", route => {
+    sent = route.request().postDataJSON();
+    return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ entryId: "X", response: "Antwort aus dem Test." }) });
+  });
+  // Nur Absätze mit Chunk sind Stellen, die der Server kennt.
+  const chunks = JSON.parse(
+    readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), "../client/public/werk-chunks.json"), "utf8")
+  ).chunks as { id: string; chapter: string; position: number; text: string }[];
+  await page.route("**/api/werk/chunks**", route => route.fulfill({
+    status: 200, contentType: "application/json",
+    body: JSON.stringify({ chunks: chunks.filter(c => c.chapter === "praeambel").map(({ id, chapter, position, text }) => ({ id, chapter, position, text })) }),
+  }));
+  await page.goto("/werk/praeambel");
+  const paragraphs = page.locator("p[data-chunk-id]");
+  const from = (await paragraphs.nth(0).boundingBox())!;
+  const to = (await paragraphs.nth(1).boundingBox())!;
+  await page.mouse.move(from.x + 4, from.y + 14);
+  await page.mouse.down();
+  await page.mouse.move(to.x + 200, to.y + 14, { steps: 8 });
+  await page.mouse.up();
+  await page.getByRole("button", { name: /Resonanz erzeugen/ }).click();
+
+  // Klicks im Modal heben die Markierung auf; es muss trotzdem offen bleiben.
+  await page.getByRole("button", { name: "Analysieren" }).click();
+  await page.waitForTimeout(400);
+  await page.getByRole("button", { name: /Resonanz erzeugen/ }).last().click();
+  await expect(page.getByText("Antwort aus dem Test.")).toBeVisible();
+  expect(sent.selectedText).toContain("drei Gesängen erzählt");
+  expect(sent.selectedText).toContain("Die drei Säulen");
+  expect(sent.selectedText).not.toContain("Stelle zitieren");
+  await page.getByRole("button", { name: /Schließen|Fertig/ }).last().click();
+
+  // Anfasser auf dem Telefon: ein ganzer Absatz, ohne mouseup oder touchend.
+  await expect(page.getByRole("button", { name: /Resonanz erzeugen/ })).toHaveCount(0);
+  await paragraphs.nth(2).evaluate(p => {
+    const range = document.createRange();
+    range.selectNodeContents(p);
+    getSelection()!.removeAllRanges();
+    getSelection()!.addRange(range);
+  });
+  await expect(page.getByRole("button", { name: /Resonanz erzeugen/ })).toBeVisible();
+});
