@@ -74,7 +74,13 @@ export default function Home() {
   const [loadError, setLoadError] = useState(false);
 
   // Navigation
-  const [currentId, setCurrentId] = useLocalStorage<string>('ebook-chapter', '__cover__');
+  // „/" beginnt immer mit der Titelseite. Das zuletzt offene Kapitel dieser
+  // Ansicht bleibt gemerkt, der Link auf der Titelseite setzt dort fort.
+  const [currentId, setCurrentId] = useState('__cover__');
+  const [lastChapter, setLastChapter] = useLocalStorage<string>('ebook-chapter', '__cover__');
+  useEffect(() => {
+    if (currentId !== '__cover__') setLastChapter(currentId);
+  }, [currentId, setLastChapter]);
   const [sidebarOpen, setSidebarOpen] = useState(() => typeof window !== 'undefined' && window.innerWidth >= 768);
   const [expandedParts, setExpandedParts] = useState<Set<string>>(new Set());
   const [burgerMenuOpen, setBurgerMenuOpen] = useState(false);
@@ -212,7 +218,7 @@ export default function Home() {
     return () => { live = false; };
   }, [currentId, searchOpen, bodyReady]);
 
-  // M7: ?chapter=<id> Deep-Link — wird von der globalen Cmd-K-Suche genutzt.
+  // M7: ?chapter=<id> Deep-Link — öffnet diese Ansicht; ältere Links nutzen ihn.
   // Wenn der Param gesetzt ist und das Kapitel existiert, dorthin navigieren.
   useEffect(() => {
     if (!ebook) return;
@@ -946,7 +952,7 @@ export default function Home() {
           {/* Übersetzung, Glossar im Text, OpenDyslexic und Spracheingabe
               gibt es nur hier, nicht in /werk. */}
           <button
-            onClick={() => navigateTo('vorwort')}
+            onClick={() => navigateTo(ebook.chapters.some(c => c.id === lastChapter) ? lastChapter : 'vorwort')}
             className="text-stone-400 hover:text-amber-400 text-xs font-serif italic underline underline-offset-4 transition-colors"
           >
             {tr("home.classicReader")}
