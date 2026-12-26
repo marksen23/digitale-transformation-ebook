@@ -15,7 +15,7 @@ import {
   type GangEinwand,
   type GangOffen,
   type GangQuelle,
-} from "@/lib/begruendungsgang";
+  freistehendeThesen,} from "@/lib/begruendungsgang";
 import { C_DARK, C_LIGHT, DISPLAY, MAX_WIDTH, MONO, RADIUS, SERIF, type Palette } from "@/lib/theme";
 import SiteFooter from "@/components/SiteFooter";
 
@@ -71,6 +71,7 @@ export default function BegruendungsgangPage() {
 
 export function BegruendungsgangAnsicht({ doc, c }: { doc: Begruendungsgang; c: Palette }) {
   const karten = argumentKarten(doc);
+  const freieThesen = freistehendeThesen(doc);
   const hinweis = doc.hinweis || "Was hier erscheint, hat ein Mensch aufgenommen.";
   return (
     <>
@@ -87,6 +88,22 @@ export function BegruendungsgangAnsicht({ doc, c }: { doc: Begruendungsgang; c: 
               {karten.map(karte => (
                 <ArgumentKarteAnsicht key={karte.id} karte={karte} c={c} />
               ))}
+            </section>
+          )}
+          {freieThesen.length > 0 && (
+            <section aria-labelledby="gang-thesen">
+              <h2 id="gang-thesen" style={h2(c)}>Thesen</h2>
+              <p style={meta(c)}>
+                Aufgenommen, aber von keinem aufgenommenen Argument getragen.
+              </p>
+              <ul style={liste(c)}>
+                {freieThesen.map(these => (
+                  <li key={these.id} style={listenPunkt}>
+                    {these.grundsatz && <span style={tag(c)}>Grundsatz </span>}
+                    {these.satz}
+                  </li>
+                ))}
+              </ul>
             </section>
           )}
           {doc.einwaende.length > 0 && (

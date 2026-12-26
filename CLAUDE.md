@@ -959,6 +959,22 @@ prüft `scripts/__tests__/metawerkApparatVeroeffentlichung.test.ts`; ohne den
 externen Schnappschuss schlägt es mit
 `expected '{"stand":"nachgezogen"}' to be '{"stand":"vorher"}'` an (nachgestellt).
 
+**Dritter Befund: veröffentlicht heißt nicht sichtbar.** Nach dem Setzen trug
+das Artefakt 14 Einträge — und `/begruendungsgang` zeigte **nichts**. Die Seite
+kennt Abschnitte für Argumente, Einwände, Literaturstellen und offene Punkte;
+Sätze erscheinen nur **innerhalb** eines Arguments. Das einzige Argument steht
+auf `raw`, also war jede der 14 Thesen unsichtbar, und weil `anzahl > 0` ist,
+sagte die Seite nicht einmal mehr „kein Satz aufgenommen": sie schwieg.
+`freistehendeThesen` (`client/src/lib/begruendungsgang.ts`) nennt jetzt die
+Thesen, die kein aufgenommenes Argument trägt, und die Seite zeigt sie unter
+„Thesen". Gefunden hat das **nicht** der Testsatz, sondern die
+Playwright-Prüfung in CI (`element(s) not found`) — die 1023 Vitest-Tests waren
+grün, weil der Seiten-Test mit einem leeren Fixture arbeitet. Lokal lief die
+Suite nicht: dieser Container hat `chromium_headless_shell-1243`, das Projekt
+erwartet `-1255`. Mit einer Konfiguration auf `/opt/pw-browsers/chromium`
+läuft sie (15 von 16, eine übersprungen) — **wer eine Seite ändert, sollte sie
+vor dem Push einmal sehen.**
+
 **Nebenbefund: drei Tests froren den Pilot-Stand ein.** „Pilot bleibt privat"
 (`anzahl === 0`, „jede Datei ist `raw`") und „liest den committeten Export als
 leeren Gang" wurden rot, obwohl der Vorgang der vorgesehene war — dieselbe Sorte

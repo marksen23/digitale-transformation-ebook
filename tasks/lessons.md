@@ -340,3 +340,14 @@ durchlaufen wurde. Sonst bestätigt er Abwesenheit mit Abwesenheit.
 **Regel für Mechanismen:** Wo eine Prüfung einen abgeleiteten Stand misst, muss
 das Ableiten in denselben Schreibvorgang — und die abgeleitete Datei in denselben
 Schnappschuss. Siehe CLAUDE.md → Fallstrick #26.
+
+**Nachtrag, selber Tag: „veröffentlicht" ist nicht „sichtbar".** Nachdem die 14
+Thesen auf `aufgenommen` standen, hielt ich den Auftrag für erfüllt und pushte.
+Die Seite zeigte nichts — Thesen erscheinen nur innerhalb eines Arguments, und
+das eine Argument war `raw`. Gefunden hat es die Playwright-Prüfung in CI, nicht
+mein Testlauf: Der Seiten-Test arbeitet mit einem leeren Fixture, die 1023
+Vitest-Tests waren also grün. **Wer eine Fläche ändert, die ein Mensch ansieht,
+sieht sie vor dem Push einmal selbst an.** In diesem Container geht das mit einer
+Playwright-Konfiguration auf `/opt/pw-browsers/chromium` — die Projekt-Version
+erwartet eine Browser-Binärdatei, die hier nicht liegt, und das Scheitern sieht
+aus wie 16 kaputte Tests, ist aber nur ein fehlender Browser.

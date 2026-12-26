@@ -1,12 +1,14 @@
 /**
- * Der Client liest nur die öffentliche Fassung. Ein fremder Status fällt
- * beim Parsen weg, der committete Export des Piloten ist leer.
+ * Der Client liest nur die öffentliche Fassung: ein fremder Status fällt beim
+ * Parsen weg, und was aufgenommen ist, muss auf der Seite ankommen — auch eine
+ * These, die kein Argument trägt (Befund vom 26.12.2026, CLAUDE.md #26).
  */
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   argumentKarten,
+  freistehendeThesen,
   istLeer,
   parseBegruendungsgang,
   type Begruendungsgang,
@@ -182,5 +184,60 @@ describe("argumentKarten", () => {
     expect(karte?.schlussform).toBe("deduktiv");
     expect(karte?.rahmen).toBe("gültig relativ zu Prämissen");
     expect(JSON.stringify(karte)).not.toContain("THS-fehlt");
+  });
+});
+
+describe("freistehende Thesen", () => {
+  // Der Befund vom 26.12.2026: 14 Thesen aufgenommen, Seite zeigt nichts. Sie
+  // kennt Argumente, Einwände, Stellen und offene Punkte — Sätze nur INNERHALB
+  // eines Arguments. Eine aufgenommene These ohne aufgenommenes Argument fiel
+  // damit zwischen Export und Anzeige, und wegen `anzahl > 0` sagte die Seite
+  // nicht einmal mehr „kein Satz aufgenommen".
+  const these = (id: string, art = "folgerung") => ({
+    id,
+    status: "aufgenommen" as const,
+    art,
+    satz: `Satz von ${id}.`,
+    zitat: "",
+    spannungen: ["s"],
+  });
+
+  it("nennt genau die Thesen, die kein Argument trägt", () => {
+    const doc = gang({
+      thesen: [these("THS-a"), these("THS-b"), these("THS-c", "grundsatz")],
+      argumente: [
+        {
+          id: "ARG-1",
+          status: "aufgenommen",
+          schlussform: "deduktiv",
+          praemissen: ["THS-a"],
+          folgerung: "THS-b",
+          befunde: [],
+        },
+      ],
+    });
+    const frei = freistehendeThesen(doc);
+    expect(frei.map(z => z.id)).toEqual(["THS-c"]);
+    expect(frei[0].grundsatz, "ein Grundsatz bleibt als solcher kenntlich").toBe(true);
+  });
+
+  it("ohne Argument steht jede aufgenommene These frei — sonst wäre sie unsichtbar", () => {
+    const doc = gang({ thesen: [these("THS-a"), these("THS-b")], argumente: [] });
+    expect(freistehendeThesen(doc).map(z => z.id)).toEqual(["THS-a", "THS-b"]);
+  });
+
+  it("der committete Gang lässt keine aufgenommene These unsichtbar", () => {
+    const raw = JSON.parse(fs.readFileSync(path.join(ROOT, "client/public/metawerk-apparat.json"), "utf8"));
+    const doc = parseBegruendungsgang(raw);
+    const inArgumenten = new Set(
+      doc.argumente.flatMap(a => [...a.praemissen, ...(a.folgerung ? [a.folgerung] : [])])
+    );
+    const frei = new Set(freistehendeThesen(doc).map(z => z.id));
+    for (const t of doc.thesen) {
+      expect(
+        inArgumenten.has(t.id) || frei.has(t.id),
+        `${t.id} ist aufgenommen und muss irgendwo erscheinen`
+      ).toBe(true);
+    }
   });
 });

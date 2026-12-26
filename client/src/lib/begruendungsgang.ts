@@ -377,6 +377,25 @@ function zeile(these: GangThese): PraemisseZeile {
   return { id: these.id, satz: these.satz, grundsatz: these.art === "grundsatz" };
 }
 
+/**
+ * Aufgenommene Thesen, die kein aufgenommenes Argument trägt.
+ *
+ * Ohne diese Liste ist eine aufgenommene These unsichtbar: die Seite zeigt
+ * Argumente (mit ihren Sätzen darin), Einwände, Stellen und offene Punkte —
+ * aber keinen Abschnitt für Sätze. Am 26.12.2026 standen deshalb 14 öffentliche
+ * Thesen im Artefakt, während die Seite nichts zeigte und wegen `anzahl > 0`
+ * nicht einmal mehr „kein Satz aufgenommen" sagte. Ein veröffentlichter Satz,
+ * der nirgends erscheint, ist eine Lücke zwischen Export und Anzeige.
+ */
+export function freistehendeThesen(doc: Begruendungsgang): PraemisseZeile[] {
+  const getragen = new Set<string>();
+  for (const arg of doc.argumente) {
+    for (const id of arg.praemissen) getragen.add(id);
+    if (arg.folgerung) getragen.add(arg.folgerung);
+  }
+  return doc.thesen.filter(t => !getragen.has(t.id)).map(zeile);
+}
+
 /** Karten für die Seite. Eine ID, die nicht im Gang steht, wird nicht gezeigt. */
 export function argumentKarten(doc: Begruendungsgang): ArgumentKarte[] {
   const thesen = new Map(doc.thesen.map(t => [t.id, t]));

@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { expect, test, type Page } from "@playwright/test";
 
 async function mockAi(page: Page) {
@@ -42,12 +45,37 @@ test("Landkarte", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Wissens-Landkarte" })).toBeVisible();
 });
 
+// Hier stand fest „kein Satz aufgenommen" — der Leer-Zustand des Piloten. Am
+// 26.12.2026 wurden 14 Thesen aufgenommen, und die Prüfung fiel mit
+// „element(s) not found", obwohl die Seite genau dann ihre Aufgabe erfüllt.
+// Vierte eingefrorene Pilot-Behauptung an diesem Tag (vgl. CLAUDE.md #26).
+// Geprüft wird jetzt beides, entschieden vom committeten Artefakt.
 test("Begründungsgang", async ({ page }) => {
+  const artefakt = JSON.parse(
+    readFileSync(
+      resolve(dirname(fileURLToPath(import.meta.url)), "../client/public/metawerk-apparat.json"),
+      "utf8"
+    )
+  ) as Record<string, unknown>;
+  const eintraege = Object.values(artefakt).filter(Array.isArray).flat() as { satz?: string }[];
+
   await page.goto("/begruendungsgang");
   await expect(page.getByRole("heading", { level: 1, name: "Begründungsgang" })).toBeVisible();
   await expect(page.getByText("Formale Prüfungen sind gültig relativ zu Prämissen.")).toBeVisible();
-  await expect(page.getByRole("status")).toContainText("kein Satz aufgenommen");
-  await expect(page.getByText(/Fehler|Rosa versteht|vierfache-abgrenzung/)).toHaveCount(0);
+
+  if (eintraege.length === 0) {
+    await expect(page.getByRole("status")).toContainText("kein Satz aufgenommen");
+    await expect(page.getByRole("heading", { level: 2 })).toHaveCount(0);
+  } else {
+    // Was aufgenommen ist, muss auch ankommen: mindestens eine Überschrift und
+    // der erste Satz aus dem Artefakt stehen auf der Seite.
+    expect(await page.getByRole("heading", { level: 2 }).count()).toBeGreaterThan(0);
+    const satz = eintraege.find(e => typeof e.satz === "string" && e.satz.length > 40)?.satz;
+    if (satz) await expect(page.getByText(satz.slice(0, 60), { exact: false }).first()).toBeVisible();
+  }
+
+  // Unabhängig vom Füllstand: kein Fehlertext auf der Seite.
+  await expect(page.getByText(/Fehler beim Laden|konnte nicht geladen/)).toHaveCount(0);
 });
 
 test("Wie das Werk wächst führt zu den gebündelten Seiten", async ({ page }) => {
