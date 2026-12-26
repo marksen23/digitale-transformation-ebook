@@ -18,6 +18,7 @@ import {
   callTextLLM,
   ScoredEntry,
   classifyForAutoCurate,
+  synthesizedVariants,
   needsHumanDecision,
 } from "./helpers.js";
 /**
@@ -185,6 +186,7 @@ router.post("/api/admin/auto-curate", rateLimiter('admin-auto-curate', 60, 60 * 
   // können, ohne dass ein einzelner Request am Render-Timeout scheitert.
   const pool = (entries as unknown as ScoredEntry[]).filter(e => e.status === "raw" || e.status === "pending");
   const candidates = pool.slice(off, off + cap);
+  const synthesized = synthesizedVariants(entries as unknown as Parameters<typeof synthesizedVariants>[0]);
 
   const AUTO_CURATE = await resolveAutoCurateConfig();
   // Aktueller Richter (muss zur Wahl in preScoreSingle passen) — für die
@@ -219,7 +221,7 @@ router.post("/api/admin/auto-curate", rateLimiter('admin-auto-curate', 60, 60 * 
   }
 
   const classified = candidates.map(e => {
-    const { decision, reason } = classifyForAutoCurate(e, AUTO_CURATE);
+    const { decision, reason } = classifyForAutoCurate(e, AUTO_CURATE, synthesized);
     return {
       id: e.id, decision, reason,
       prompt: (e.prompt ?? "").slice(0, 100),

@@ -12,7 +12,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest
 import { createApp } from "../app.js";
 import { describeError } from "../lib/describeError.js";
 import { apiErrorHandler } from "../middleware/apiErrors.js";
-import { classifyForAutoCurate } from "../routes/admin/helpers.js";
+import { classifyForAutoCurate, synthesizedVariants } from "../routes/admin/helpers.js";
 
 const ADMIN = "test-admin-token";
 const GH = "test-github-token-secret";
@@ -46,7 +46,7 @@ function networkError(): TypeError {
 }
 
 /** GitHub-Attrappe. `failTreeCall` = welcher Tree-Abruf (1-basiert) abreißt. */
-function stubGithub(opts: { failTreeCall?: number; withoutScore?: boolean }): { written: string[] } {
+function stubGithub(opts: { failTreeCall?: number; withoutScore?: boolean; masterOf?: string[] }): { written: string[] } {
   const written: string[] = [];
   let trees = 0;
   const b64 = (s: string) => Buffer.from(s, "utf-8").toString("base64");
@@ -60,7 +60,9 @@ function stubGithub(opts: { failTreeCall?: number; withoutScore?: boolean }): { 
     }
     if (url.includes("resonanzen-index.json")) {
       if (init?.method === "PUT") return reply({});
-      const entries = IDS.map(id => ({ id, status: "raw", prompt: "Frage", ...(opts.withoutScore ? {} : { ai_score: 1 }) }));
+      const guete = opts.masterOf ? { ai_score: 5, corpusVoiceScore: 0.9 } : { ai_score: 1 };
+      const entries: unknown[] = IDS.map(id => ({ id, status: "raw", prompt: "Frage", ...(opts.withoutScore ? {} : guete) }));
+      if (opts.masterOf) entries.push({ id: "MASTER-1", status: "published", prompt: "Synthese", is_master: true, master_of: opts.masterOf });
       return reply({ sha: "index-sha", encoding: "base64", content: b64(JSON.stringify({ entries })) });
     }
     const id = IDS.find(i => url.includes(i));
@@ -113,6 +115,16 @@ describe("auto-curate bei Netzwerkfehlern", () => {
     expect(scoreFailed[0]).toMatchObject({ id: "AAAA-1", error: expect.stringContaining("ECONNRESET") });
   });
 
+  it("lässt Varianten eines veröffentlichten Masters liegen, auch wenn er außerhalb des Fensters steht", async () => {
+    const { written } = stubGithub({ masterOf: ["AAAA-1", "CCCC-3"] });
+    const hit = await post(port, "/api/admin/auto-curate", JSON.stringify({ mode: "apply" }), ADMIN);
+    expect(hit.status).toBe(200);
+    const r = JSON.parse(hit.body) as { approve: Array<{ id: string }>; review: Array<{ id: string }> };
+    expect(r.approve.map(a => a.id)).toEqual(["BBBB-2"]);
+    expect(r.review.map(a => a.id)).toEqual(["AAAA-1", "CCCC-3"]);
+    expect(written).toEqual(["BBBB-2"]);
+  });
+
   it("ungültiges JSON bleibt ein 400er, jetzt mit JSON-Antwort", async () => {
     const hit = await post(port, "/api/admin/auto-curate", "{kaputt");
     expect(hit.status).toBe(400);
@@ -122,17 +134,36 @@ describe("auto-curate bei Netzwerkfehlern", () => {
 
 describe("classifyForAutoCurate", () => {
   const limits = { aiMin: 4, corpusMin: 0.55, aiReject: 2, corpusReject: 0.3, werkMin: 0.55, conceptMin: 0.65, conceptReject: 0.62 };
+  const keine = new Map<string, string>();
   const bad = { id: "X", status: "raw", prompt: "Frage", ai_score: 1, corpusVoiceScore: 0.8 };
 
   it("lehnt redaktionelle und Leser-Texte nie ab, KI-Texte weiterhin", () => {
-    expect(classifyForAutoCurate({ ...bad, contextMeta: { origin: "editorial" } }, limits).decision).toBe("review");
-    expect(classifyForAutoCurate({ ...bad, contextMeta: { kind: "duell" } }, limits).decision).toBe("review");
-    expect(classifyForAutoCurate(bad, limits).decision).toBe("reject");
+    expect(classifyForAutoCurate({ ...bad, contextMeta: { origin: "editorial" } }, limits, keine).decision).toBe("review");
+    expect(classifyForAutoCurate({ ...bad, contextMeta: { kind: "duell" } }, limits, keine).decision).toBe("review");
+    expect(classifyForAutoCurate(bad, limits, keine).decision).toBe("reject");
   });
 
   it("gibt redaktionelle und Leser-Texte auch nicht automatisch frei", () => {
     const good = { ...bad, ai_score: 5, contextMeta: { origin: "editorial" } };
-    expect(classifyForAutoCurate(good, limits).decision).toBe("review");
+    expect(classifyForAutoCurate(good, limits, keine).decision).toBe("review");
+  });
+
+  it("gibt eine Variante eines veröffentlichten Masters nicht automatisch frei", () => {
+    const good = { ...bad, ai_score: 5 };
+    expect(classifyForAutoCurate(good, limits, keine).decision).toBe("approve");
+    const drin = synthesizedVariants([{ id: "MASTER-1", status: "published", is_master: true, master_of: ["X"] }]);
+    const urteil = classifyForAutoCurate(good, limits, drin);
+    expect(urteil.decision).toBe("review");
+    expect(urteil.reason).toContain("MASTER-1");
+    // Klar Schlechtes bleibt abgelehnt, auch als Variante.
+    expect(classifyForAutoCurate(bad, limits, drin).decision).toBe("reject");
+  });
+
+  it("ein verworfener Master und ein Nicht-Master halten nichts zurück", () => {
+    expect(synthesizedVariants([
+      { id: "MASTER-1", status: "rejected", is_master: true, master_of: ["X"] },
+      { id: "E", status: "published", master_of: ["X"] },
+    ]).size).toBe(0);
   });
 });
 

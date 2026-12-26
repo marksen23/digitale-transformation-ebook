@@ -355,7 +355,32 @@ export function needsHumanDecision(e: Pick<ScoredEntry, "contextMeta">): boolean
   return e.contextMeta?.origin === "editorial" || e.contextMeta?.kind === "duell";
 }
 
-export function classifyForAutoCurate(e: ScoredEntry, AUTO_CURATE: AutoCurateThresholds): { decision: "approve" | "reject" | "review"; reason: string } {
+/** Variante → Master, der sie schon zusammenfasst. */
+export type SynthesizedVariants = ReadonlyMap<string, string>;
+
+/**
+ * Welche Einträge stecken schon in einem kuratierten Master? Gehört über den
+ * GANZEN Index gerechnet, nicht über das Kandidaten-Fenster: Master sind
+ * `published` und stehen nie im raw-Pool.
+ */
+export function synthesizedVariants(
+  entries: ReadonlyArray<{ id: string; status: string; is_master?: boolean; master_of?: string[] }>,
+): SynthesizedVariants {
+  const map = new Map<string, string>();
+  for (const m of entries) {
+    if (!m.is_master || (m.status !== "published" && m.status !== "approved")) continue;
+    for (const id of m.master_of ?? []) map.set(id, m.id);
+  }
+  return map;
+}
+
+/**
+ * `synthesized` ist bewusst Pflicht: Am 26.12.2026 hätten 74 von 156 Freigaben
+ * Varianten bestehender Master getroffen, 26 davon aus einem einzigen Faden.
+ * Der Echo-Wächter sieht solche Serien nicht, weil die Texte verschieden genug
+ * sind; für Korpus-Gewicht und Reifegrade zählen sie trotzdem jede für sich.
+ */
+export function classifyForAutoCurate(e: ScoredEntry, AUTO_CURATE: AutoCurateThresholds, synthesized: SynthesizedVariants): { decision: "approve" | "reject" | "review"; reason: string } {
   const ai = e.ai_score, cv = e.corpusVoiceScore, wv = e.werkVoiceScore, cn = e.conceptVoiceScore;
   const echoCount = e.nearDuplicates?.length ?? 0;
   if (needsHumanDecision(e)) return { decision: "review", reason: "redaktionell oder Leser-Beitrag — Mensch entscheidet" };
@@ -367,6 +392,8 @@ export function classifyForAutoCurate(e: ScoredEntry, AUTO_CURATE: AutoCurateThr
   if (ai === undefined) return { decision: "review", reason: "noch nicht bewertet (Pre-Score nötig)" };
   if (cv === undefined) return { decision: "review", reason: "kein corpusVoiceScore (kein Drift-Anker)" };
   if (echoCount > 0) return { decision: "review", reason: `Echo (${echoCount} Near-Duplikate)` };
+  const master = synthesized.get(e.id);
+  if (master) return { decision: "review", reason: `schon in Master-Synthese ${master} — Mensch entscheidet` };
   if (e.novelty === true) return { decision: "review", reason: "novelty/peripher — Mensch entscheidet" };
   // Triangulierter Anker: ai + Prosa-Nähe + (Begriffs-Nähe, wenn vorhanden) +
   // (Werk-Stimme, wenn vorhanden). conceptVoice härtet, blockt aber nicht bei
