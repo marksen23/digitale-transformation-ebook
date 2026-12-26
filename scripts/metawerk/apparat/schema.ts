@@ -227,6 +227,25 @@ export function apparatArtForFile(f: string): ApparatKind | null {
 export function hashThese(satz: string, zitat: string): string {
   return contentHashFor(zitat.trim(), satz.trim());
 }
+/**
+ * Eine bestätigte Stelle ist append-only eine NEUE Quelle: dieselbe ID
+ * umzuschreiben wäre eine gefälschte Bestätigung. Die Nachfolge steckt deshalb
+ * allein in der ID — und sie steht hier, weil zwei Stellen sie brauchen:
+ * `planeStelle` schreibt sie, der Export löst sie auf. Zwei Schreibweisen an
+ * zwei Orten sind genau der Bruch aus CLAUDE.md #25.
+ */
+export const BESTAETIGUNG_SUFFIX = "-bestaetigt";
+
+/** Die ID, unter der die Bestätigung einer Quelle steht. */
+export function bestaetigungsId(quellId: string): string {
+  return `${quellId}${BESTAETIGUNG_SUFFIX}`;
+}
+
+/** Die bestätigte Quelle hinter einer Bestätigung, oder null. */
+export function bestaetigteQuelle(id: string): string | null {
+  return id.endsWith(BESTAETIGUNG_SUFFIX) ? id.slice(0, -BESTAETIGUNG_SUFFIX.length) : null;
+}
+
 export function hashText(text: string): string {
   return contentHashFor("", text.trim());
 }

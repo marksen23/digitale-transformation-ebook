@@ -27,6 +27,7 @@ import type {
   TheseRecord,
   Z3Anhang,
 } from "./schema.js";
+import { bestaetigteQuelle } from "./schema.js";
 
 export const EXPORT_FASSUNG = 1;
 export const EXPORT_REL = "client/public/metawerk-apparat.json";
@@ -296,6 +297,22 @@ function eine(
   return undefined;
 }
 
+/**
+ * Führt eine Quellen-Referenz an ihre öffentliche Bestätigung nach. Eine Kette
+ * kann über `--stelle` nicht entstehen (eine bestätigte Stelle lässt sich nicht
+ * noch einmal bestätigen), der Lauf ist trotzdem begrenzt: eine stillschweigende
+ * Endlosschleife wäre schlimmer als eine Referenz, die stehen bleibt.
+ */
+function loeseNachfolge(ref: string, erlaubt: Set<string>, nachfolge: Map<string, string>): string {
+  let aktuell = ref;
+  for (let i = 0; i < 8 && !erlaubt.has(aktuell); i += 1) {
+    const naechste = nachfolge.get(aktuell);
+    if (!naechste || naechste === aktuell) break;
+    aktuell = naechste;
+  }
+  return erlaubt.has(aktuell) ? aktuell : ref;
+}
+
 function kennzeichnungFuer(ergebnis: string): string | undefined {
   if (ergebnis === "gueltig-relativ-zu-praemissen" || ergebnis === "gueltig-relativ") {
     return KENNZEICHNUNG_GUELTIG;
@@ -345,6 +362,17 @@ export function oeffentlicherExport(dateien: readonly ApparatDatei[]): ExportErg
   const defIds = new Set(definitionen.map(refVon));
   const argIds = new Set(argumente.map(refVon));
   const quelleIds = new Set(quellen.map(q => q.id));
+  // Eine bestätigte Stelle ist append-only eine NEUE Quelle (`QLL-X-bestaetigt`),
+  // die Thesen nennen aber `QLL-X`. Ohne Auflösung zerrisse also JEDE Bestätigung
+  // genau die Referenzen auf die Quelle, die sie bestätigt — die Bestätigung
+  // machte den Beleg unsichtbar statt sichtbar. Aufgelöst wird nur auf etwas, das
+  // selbst öffentlich ist: die Auflösung weitet die Schwelle nicht, sie führt die
+  // Referenz an den Nachfolger nach.
+  const nachfolge = new Map<string, string>();
+  for (const q of quellen) {
+    const vorgaenger = bestaetigteQuelle(q.id);
+    if (vorgaenger && !quelleIds.has(vorgaenger)) nachfolge.set(vorgaenger, q.id);
+  }
   const einwandIds = new Set(einwaende.map(e => e.id));
   const befundIds = new Set(befunde.map(b => b.id));
   const alleIds = new Set<string>([
@@ -363,7 +391,13 @@ export function oeffentlicherExport(dateien: readonly ApparatDatei[]): ExportErg
   const theseOut = nachId(
     thesen.map(t => {
       const id = refVon(t);
-      const quelle = eine(t.quelle, quelleIds, id, "quelle", bereinigt);
+      const quelle = eine(
+        t.quelle ? loeseNachfolge(t.quelle, quelleIds, nachfolge) : undefined,
+        quelleIds,
+        id,
+        "quelle",
+        bereinigt
+      );
       return {
         id,
         status: "aufgenommen" as const,

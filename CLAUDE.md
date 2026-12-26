@@ -494,10 +494,19 @@ im Chunk und den Fingerabdruck am heutigen Werktext nachweist; fehlt er, wird
 verweigert statt durchgelassen (`scripts/__tests__/metawerkApparatStelle.test.ts`,
 5 von 6 Tests fallen am alten Stand). Zweitens genügt das allein **nicht**: die
 Bestätigung ist append-only eine **neue** Quelle `QLL-…-bestaetigt`, die Thesen
-verweisen aber auf die Original-ID. Der Beleg erscheint also erst öffentlich,
-wenn der Nachfolger `aufgenommen` ist **und** die Referenz ihn erreicht — über
-neue Thesen-Fassungen oder eine Nachfolge-Auflösung im Export. Das ist eine
-offene Autoren-Entscheidung, keine Einstellung. Wächter:
+verweisen aber auf die Original-ID. Ohne Auflösung machte also **jede**
+Bestätigung den Beleg unsichtbar statt sichtbar — sie zerriss genau die
+Referenzen auf die Quelle, die sie bestätigt. Seit 26.12.2026 führt der Export
+eine Quellen-Referenz an ihre **öffentliche** Bestätigung nach
+(`loeseNachfolge`, gemessen: 6 bereinigte Referenzen → 0, fünf Thesen-Belege
+zurück). Die Schwelle weitet das nicht: aufgelöst wird nur auf eine Quelle, die
+selbst `aufgenommen` ist und eine bestätigte Stelle trägt (E8). Die ID-Konvention
+steht an **einer** Stelle (`bestaetigungsId`/`bestaetigteQuelle` in
+`apparat/schema.ts`), weil Erzeuger (`planeStelle`) und Auflöser sie teilen —
+zwei Schreibweisen an zwei Orten sind der Bruch aus #25. Und weil veröffentlicht
+nicht sichtbar heißt (#26, vierter Befund): die Seite nennt die Stelle jetzt
+**am Satz** (`BelegZeile`), nicht nur in einer eigenen Liste. Was bleibt: die
+fünf Nachfolger stehen auf `raw`; `aufgenommen` setzt allein ein Mensch. Wächter:
 `scripts/__tests__/apparatSchwelle.test.ts` leitet die Schwelle aus der echten
 Export-Rechnung ab und hält diesen Absatz daran — ein Satz über eine Regel, den
 nichts prüft, ist nur ein Kommentar (Fallstrick #23). Den Status setzt

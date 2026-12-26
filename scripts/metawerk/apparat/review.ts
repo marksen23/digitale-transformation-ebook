@@ -21,6 +21,7 @@ import {
 import { splitFrontmatter } from "../lib/spec.js";
 import {
   ID_RE,
+  bestaetigungsId,
   hashText,
   hashThese,
   renderArgument,
@@ -366,7 +367,7 @@ function planeStelle(
   }
   const ort = (angabe ?? alt.stelle?.angabe ?? "").trim();
   if (!ort) throw new Error("--angabe fehlt: die Stelle braucht eine Angabe");
-  const id = `${alt.id}-bestaetigt`;
+  const id = bestaetigungsId(alt.id);
   if (!ID_RE.quelle.test(id)) throw new Error(`Nachfolge-ID ${id} ist keine QLL-ID`);
   if (bestand.dateien.some(d => d.rec.id === id)) {
     throw new Error(`Quelle ${id} existiert schon`);
