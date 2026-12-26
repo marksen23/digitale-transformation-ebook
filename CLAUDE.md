@@ -126,9 +126,16 @@ abgelehnt. Die 156 halten alle drei Anker: `corpusVoice` ab 0.682 (Schwelle
 der Höhe: **83 % des menschlich kuratierten Korpus liegen bei ≥ 3** gegen 30 %
 bei ≥ 4 — 4 war strenger als die eigene Kuratierungspraxis, 3 trifft sie. Die
 null Ablehnungen sind Absicht: die Einträge mit `ai_score ≤ 2` sind die
-redaktionellen aus Fallstrick #14, die `needsHumanDecision` abfängt. Senken
-flutet nicht — 69 der 225 im Fenster bleiben durch Echo (54) und `corpusVoice`
-(15) liegen, auch bei 2.5.
+redaktionellen aus Fallstrick #14, die `needsHumanDecision` abfängt. Hier
+stand „Senken flutet nicht". Das stimmte für die Anker und nicht für Serien:
+**74 der 156** waren Varianten bereits veröffentlichter Master-Synthesen, 26
+davon aus einem einzigen Gesprächsfaden (`lm-spiegel+zeit+sein+werden`), und
+`werden ↔ zeit` wäre von 4 auf 30 kuratierte Belege gesprungen. Der Echo-Wächter
+sieht solche Serien nicht. Seit 26.12.2026 gehen Varianten eines kuratierten
+Masters deshalb auf `review` (`synthesizedVariants`, Pflicht-Argument von
+`classifyForAutoCurate`); von Hand freigeben bleibt möglich. Es bleiben **82**
+Freigaben. Grenze der Regel: sie kennt nur, was in `master_of` steht — eine neue
+Serie an einem Anker fällt bis zur nächsten Master-Synthese nicht darunter.
 
 **Der Default steht an EINER Stelle**: `CONFIG_FIELDS` in
 `server/lib/adminConfig.ts`. Bis zum 26.12.2026 stand jeder Default zweimal da —

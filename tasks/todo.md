@@ -7,7 +7,8 @@ unabhängige Belege.
 
 ## 1. Serien-Riegel in der Auto-Kuratierung (vor dem nächsten Lauf)
 
-- [ ] `classifyForAutoCurate`: Varianten eines veröffentlichten Masters → `review`
+- [x] `classifyForAutoCurate`: Varianten eines veröffentlichten Masters → `review`
+      (gemessen: 156 → 82 Freigaben)
 - Befund: Mit `AI_MIN` 3 gibt der nächste Lauf 156 Einträge frei. **74 davon
   stecken schon in einer Master-Synthese**, 26 aus einem einzigen Faden
   (`lm-spiegel+zeit+sein+werden`, 24 am 08. und 10.12.). `werden ↔ zeit` spränge
@@ -17,7 +18,7 @@ unabhängige Belege.
 
 ## 2. Reifegrade benutzbar machen
 
-- [ ] #251 mergen
+- [x] #251 mergen
 - [ ] Sieben reife Verbindungen sichten und erheben (Markus, `/admin`)
 - [ ] Belege nach **Gelegenheiten** zählen (Anker + Tag) statt nach Einträgen
       — ändert die Reifekriterien, Autoren-Entscheidung
