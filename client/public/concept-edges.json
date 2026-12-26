@@ -1,13 +1,6 @@
 {
-  "generatedAt": "2026-12-05T22:28:18.452Z",
+  "generatedAt": "2026-12-26T14:16:43.135Z",
   "edges": [
-    {
-      "source": "stimme",
-      "target": "zwischen",
-      "evidence": 2,
-      "createdAt": "2026-06-09T10:09:06.122Z",
-      "actor": "admin"
-    },
     {
       "source": "bewusstsein",
       "target": "moment",
@@ -26,6 +19,7 @@
       "source": "moment",
       "target": "zwischen",
       "evidence": 3,
+      "note": "„Das Zwischen hat eine eigene Zeitlichkeit […]. Es ist die Zeit des Kairós — des günstigen Augenblicks, in dem etwas geschehen kann, aber nicht muss.“ (Dritte Kritik, Temporalität des Zwischen)",
       "createdAt": "2026-10-20T10:57:18.050Z",
       "actor": "admin"
     },
@@ -33,6 +27,7 @@
       "source": "klang",
       "target": "zwischen",
       "evidence": 2,
+      "note": "„[…] das dynamische Geschehen der Begegnung zwischen menschlicher und maschineller Erkenntnis – die Schwingung im Zwischen.“ (Glossar, Dazwischenintelligenz)",
       "createdAt": "2026-10-20T10:57:22.514Z",
       "actor": "admin"
     },
