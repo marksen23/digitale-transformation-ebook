@@ -2,7 +2,7 @@
   "art": "begruendungsgang",
   "fassung": 1,
   "hinweis": "Formale Prüfungen sind gültig relativ zu Prämissen.",
-  "anzahl": 18,
+  "anzahl": 23,
   "thesen": [
     {
       "id": "THS-als-gestaltungsprinzip-verlangt-der-resonanzimpe@v1",
@@ -32,7 +32,8 @@
       "zitat": "Auch wenn Resonanz nicht herstellbar ist, können die Bedingungen ihrer Möglichkeit bewusst gestaltet werden.",
       "spannungen": [
         "epistemologische-wendung-rosa"
-      ]
+      ],
+      "quelle": "QLL-werk-68bec796a2be-bestaetigt"
     },
     {
       "id": "THS-das-handlungsprinzip-der-praktischen-resonanzver@v1",
@@ -82,7 +83,8 @@
       "zitat": "Sie behauptet, dass die Begegnung mit maschineller Intelligenz neue Resonanzachsen eröffnen kann, die in rein menschlichen Konstellationen nicht zugänglich sind.",
       "spannungen": [
         "epistemologische-wendung-rosa"
-      ]
+      ],
+      "quelle": "QLL-werk-4a9c00c7f2bf-bestaetigt"
     },
     {
       "id": "THS-praktische-resonanzvernunft-begreift-handeln-nic@v1",
@@ -112,7 +114,8 @@
       "zitat": "Resonanz ist nicht Eigenschaft einer Beziehung, sondern das Beziehungsgeschehen selbst – vor jeder Subjekt-Objekt-Trennung.",
       "spannungen": [
         "epistemologische-wendung-rosa"
-      ]
+      ],
+      "quelle": "QLL-werk-567ba07a0bfc-bestaetigt"
     },
     {
       "id": "THS-rosa-ausgangspunkt-nicht-horizont@v1",
@@ -122,7 +125,8 @@
       "zitat": "Rosa bleibt damit ein entscheidender Ausgangspunkt, aber nicht der Horizont der Resonanzvernunft.",
       "spannungen": [
         "epistemologische-wendung-rosa"
-      ]
+      ],
+      "quelle": "QLL-werk-9445a26ea0db-bestaetigt"
     },
     {
       "id": "THS-rosa-qualitaet-einer-beziehung@v1",
@@ -132,7 +136,8 @@
       "zitat": "Rosa versteht Resonanz als Qualität einer Beziehung zwischen Subjekt und Welt.",
       "spannungen": [
         "epistemologische-wendung-rosa"
-      ]
+      ],
+      "quelle": "QLL-werk-567ba07a0bfc-bestaetigt"
     },
     {
       "id": "THS-verschiebung-zur-antwortfrage@v1",
@@ -142,7 +147,8 @@
       "zitat": "Die Verschiebung von der Wahrheitsfrage zur Antwortfrage (Abschnitt 4.1) ist der Kern dieser Wendung.",
       "spannungen": [
         "epistemologische-wendung-rosa"
-      ]
+      ],
+      "quelle": "QLL-werk-7639b78b292d-bestaetigt"
     }
   ],
   "definitionen": [],
@@ -229,7 +235,63 @@
       }
     }
   ],
-  "quellen": [],
+  "quellen": [
+    {
+      "id": "QLL-werk-4a9c00c7f2bf-bestaetigt",
+      "status": "aufgenommen",
+      "typ": "werk",
+      "stelle": {
+        "angabe": "Teil V, Resonanzvernunft, Chunk 4a9c00c7f2bf",
+        "bestaetigt_von": "Markus"
+      },
+      "nachweis": "Werkstelle Teil V, Resonanzvernunft, Chunk 4a9c00c7f2bf. Das Zitat dieser Quelle ist wörtlich derselbe Chunk. Weitere Sätze aus derselben Stelle tragen die Thesen, die hierher zeigen. Die Stelle ist mechanisch am Chunk geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil V, Resonanzvernunft, Chunk 4a9c00c7f2bf, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
+      "werk_anker": "werk:4a9c00c7f2bf"
+    },
+    {
+      "id": "QLL-werk-567ba07a0bfc-bestaetigt",
+      "status": "aufgenommen",
+      "typ": "werk",
+      "stelle": {
+        "angabe": "Teil V, Resonanzvernunft, Chunk 567ba07a0bfc",
+        "bestaetigt_von": "Markus"
+      },
+      "nachweis": "Werkstelle Teil V, Resonanzvernunft, Chunk 567ba07a0bfc. Das Zitat dieser Quelle ist wörtlich derselbe Chunk. Weitere Sätze aus derselben Stelle tragen die Thesen, die hierher zeigen. Die Stelle ist mechanisch am Chunk geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil V, Resonanzvernunft, Chunk 567ba07a0bfc, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
+      "werk_anker": "werk:567ba07a0bfc"
+    },
+    {
+      "id": "QLL-werk-68bec796a2be-bestaetigt",
+      "status": "aufgenommen",
+      "typ": "werk",
+      "stelle": {
+        "angabe": "Teil V, Resonanzvernunft, Chunk 68bec796a2be",
+        "bestaetigt_von": "Markus"
+      },
+      "nachweis": "Werkstelle Teil V, Resonanzvernunft, Chunk 68bec796a2be. Das Zitat dieser Quelle ist wörtlich derselbe Chunk. Weitere Sätze aus derselben Stelle tragen die Thesen, die hierher zeigen. Die Stelle ist mechanisch am Chunk geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil V, Resonanzvernunft, Chunk 68bec796a2be, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
+      "werk_anker": "werk:68bec796a2be"
+    },
+    {
+      "id": "QLL-werk-7639b78b292d-bestaetigt",
+      "status": "aufgenommen",
+      "typ": "werk",
+      "stelle": {
+        "angabe": "Teil V, Resonanzvernunft, Chunk 7639b78b292d",
+        "bestaetigt_von": "Markus"
+      },
+      "nachweis": "Werkstelle Teil V, Resonanzvernunft, Chunk 7639b78b292d. Das Zitat dieser Quelle ist wörtlich derselbe Chunk. Weitere Sätze aus derselben Stelle tragen die Thesen, die hierher zeigen. Die Stelle ist mechanisch am Chunk geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil V, Resonanzvernunft, Chunk 7639b78b292d, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
+      "werk_anker": "werk:7639b78b292d"
+    },
+    {
+      "id": "QLL-werk-9445a26ea0db-bestaetigt",
+      "status": "aufgenommen",
+      "typ": "werk",
+      "stelle": {
+        "angabe": "Teil V, Resonanzvernunft, Chunk 9445a26ea0db",
+        "bestaetigt_von": "Markus"
+      },
+      "nachweis": "Werkstelle Teil V, Resonanzvernunft, Chunk 9445a26ea0db. Das Zitat dieser Quelle ist wörtlich derselbe Chunk. Weitere Sätze aus derselben Stelle tragen die Thesen, die hierher zeigen. Die Stelle ist mechanisch am Chunk geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil V, Resonanzvernunft, Chunk 9445a26ea0db, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
+      "werk_anker": "werk:9445a26ea0db"
+    }
+  ],
   "einwaende": [],
   "erwiderungen": [],
   "befunde": [],

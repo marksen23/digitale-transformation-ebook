@@ -505,8 +505,20 @@ steht an **einer** Stelle (`bestaetigungsId`/`bestaetigteQuelle` in
 `apparat/schema.ts`), weil Erzeuger (`planeStelle`) und Auflöser sie teilen —
 zwei Schreibweisen an zwei Orten sind der Bruch aus #25. Und weil veröffentlicht
 nicht sichtbar heißt (#26, vierter Befund): die Seite nennt die Stelle jetzt
-**am Satz** (`BelegZeile`), nicht nur in einer eigenen Liste. Was bleibt: die
-fünf Nachfolger stehen auf `raw`; `aufgenommen` setzt allein ein Mensch. Wächter:
+**am Satz** (`BelegZeile`), nicht nur in einer eigenen Liste. **Seit 26.12.2026
+stehen die fünf Bestätigungen auf `aufgenommen`**: das Artefakt trägt 23
+Einträge, fünf bestätigte Werkstellen und sechs belegte Thesen, null bereinigte
+Referenzen. Dabei fiel ein dritter Riegel: der Leck-Fund schlug bei allen fünf zu
+(„Text eines nicht aufgenommenen Objekts steht im öffentlichen Export"), weil
+`planeStelle` den Nachweis des Originals **fortschreibt** und dieselbe
+`stelle.angabe` übernimmt — gemessen 263 und 44 Zeichen, beide wörtlich im
+Export. Das Original leckt dabei nicht: sein Text gehört dem aufgenommenen
+Nachfolger. `findeLeaks` nimmt deshalb ein Objekt aus, dessen **Bestätigung
+öffentlich ist** — und nur das; trägt ein fremdes Objekt denselben Text nach
+draußen, schlägt der Fund weiter an (beide Richtungen geprüft in
+`metawerkApparatNachfolge.test.ts`). Hier stand bis dahin, der Status sei nur
+noch ein menschlicher Handgriff. Das war wahr und unvollständig: der Handgriff
+war dreimal verriegelt (Aktion, Referenz, Leck). Wächter:
 `scripts/__tests__/apparatSchwelle.test.ts` leitet die Schwelle aus der echten
 Export-Rechnung ab und hält diesen Absatz daran — ein Satz über eine Regel, den
 nichts prüft, ist nur ein Kommentar (Fallstrick #23). Den Status setzt
