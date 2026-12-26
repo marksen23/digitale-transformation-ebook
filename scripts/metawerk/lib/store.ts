@@ -8,7 +8,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { stringify as stringifyYaml } from "yaml";
 import { NODES, PRINZIP_GROUPS } from "../../../client/src/data/conceptGraph.js";
-import { parseFrontmatter as parseCorpusFm, extractFrageAntwort } from "../../lib/frontmatter.js";
+import { parseFrontmatter as parseCorpusFm, extractFrageAntwort } from "../../../shared/frontmatter.js";
 import { splitFrontmatter } from "./spec.js";
 import {
   parseRecord, ankerFingerprints, parseAnker, resolveWerkViaFingerprint, type AnkerKontext, type Art, type AuditEvent, type AusgabeRecord, type BestimmungRecord, type ImpulsRecord,

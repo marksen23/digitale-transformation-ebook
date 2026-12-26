@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
-import { parseFrontmatter, extractFrageAntwort, stripQuotes, normalizeNewlines } from "./frontmatter";
+import { parseFrontmatter, extractFrageAntwort, stripQuotes, normalizeNewlines } from "../../shared/frontmatter.js";
 
-// Diese Tests sperren die CRLF-Robustheit fest: scripts/lib/frontmatter.ts ist
+// Diese Tests sperren die CRLF-Robustheit fest: shared/frontmatter.ts ist
 // die EINZIGE Quelle, durch die der ganze Korpus (build + validate) parst. Eine
 // Regression beim Newline-Handling würde nodeIds/Anchors/content_hash still
 // korrumpieren (Windows-Checkout → CRLF). Vorher waren die Parser dupliziert

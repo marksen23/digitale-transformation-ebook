@@ -8,7 +8,7 @@ import {
   isEditorialEntry, isFollowUpQuestion, summarizeQuestions, EDITORIAL_ORIGIN,
   type FollowUpSourceEntry,
 } from "../lib/questionAnswers.js";
-import { parseFrontmatter, extractFrageAntwort } from "../lib/frontmatter.js";
+import { parseFrontmatter, extractFrageAntwort } from "../../shared/frontmatter.js";
 import { contentHashFor } from "../lib/resonanzen-utils.js";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");

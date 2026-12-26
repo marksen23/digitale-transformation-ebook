@@ -127,6 +127,7 @@ Browser (Netlify)                  Render-Server (Express)
 | `VITAL_CLAUDE_FALLBACK` | optional Render Env | nein | **Claude als Notnagel für die lebensnotwendigen Leser-Flächen** (`ask`, `enkidu`, `analyse`, `dialog`). Default **an**; `0` schaltet ab. Greift NUR bei erschöpftem Gemini-Kontingent (`classifyError` → `billing`/`quota`, nachdem alle Gemini-Keys rotiert wurden), nicht bei transienten Fehlern. `passage`, `translate` und `werkRetrieval` bleiben bewusst ohne — siehe „Notnagel-Politik“. |
 | `VITE_RESONANZVERNUNFT_URL` | Render Env (Build + Laufzeit), Default `https://resonanzvernunft.com` | nein | Ziel der Brücke zur Denkrichtung. Ungültige Werte fallen auf die Default-Domain zurück. |
 | `VITE_RESONANZVERNUNFT_LIVE` | Render Env, Blueprint-Default `0` | nein | `1`/`true`/`yes`/`on` zeigt die Bereichsleiste und die Links „Auf resonanzvernunft.com“ an Resonanzvernunft, Resonanzimperativ, Weltfaltung und der Prinzip-Gruppe Schattenlicht. Vite brennt das ins Frontend — nach dem Umschalten neu bauen. Der Server liest dasselbe Flag zur Laufzeit (`llms-full.txt`). |
+| `METAWERK_REPO_BRANCH` | optional Render Env, Default `main` | nein | Branch, aus dem `server/lib/rawAssets.ts` die **Metawerk**-Artefakte live liest (heute nur `metawerk-apparat.json`). Bewusst getrennt von `GITHUB_REPO_BRANCH`: der Korpus wächst auf `korpus-live`, das Metawerk auf `main` (Fallstrick #21). Falsch gesetzt = der Begründungsgang zeigt live einen anderen Stand als `main`; am 26.12.2026 trug die Datei auf main 15 Einträge und auf korpus-live **null**. Wächter: `server/__tests__/rawAssets.test.ts`. |
 | `RENDER_DEPLOY_HOOK_RESONANZVERNUNFT` | GitHub Actions Secret, nicht Render | nein | Deploy-Hook der Static Site resonanzvernunft.com. Workflow `.github/workflows/resonanzvernunft-deploy.yml` postet ihn bei Push auf `main`, der `content/metawerk/**`, `prompts/metawerk/spannungen.json` oder `client/src/data/conceptGraph.ts` trifft, sowie bei `workflow_dispatch`. Fehlt das Secret, überspringt ein Push weich (Exit 0, Hinweis in der Step-Summary); ein manueller Start schlägt fehl. `dry_run` prüft nur, ob das Secret gesetzt ist. Die URL nie loggen. |
 | `SYNC_PR_TOKEN` | GitHub Actions Secret, nicht Render | nein | Fine-grained PAT auf dieses Repo (Contents: write + Pull requests: write) für die beiden Sync-Workflows zwischen `main` und `korpus-live`. Fehlt es, laufen PR und Push über `GITHUB_TOKEN`: der Daten-Sync-PR bleibt bei **null Checks** (der Stand erreicht `main` ungeprüft — so rutschte am 23.12.2026 eine fehlende Kernsatz-Übersetzung durch, #206 war die Reparatur), und der Code-Sync-Push startet **keinen** `validate-corpus`-Lauf. Beide Workflows warnen dann sichtbar. Siehe Fallstrick #18. |
 | `METAWERK_PAT` | GitHub Actions Secret, nicht Render | nein | Fine-grained PAT auf dieses Repo (Contents: write + Pull requests: write) für `.github/workflows/metawerk.yml`. Fehlt es, laufen Push und Draft-PR über `GITHUB_TOKEN`; GitHub startet an so erzeugten PRs keine Workflows → `ci.yml` bleibt bei null Checks. Der Workflow warnt dann sichtbar. Siehe Fallstrick #18. |
@@ -407,6 +408,11 @@ mobile Inhalt (plus die globale Bereichssuche) lesen dieselbe Quelle, Status
 bleibt nur im Mobile-Index. Wächter: `client/src/lib/__tests__/siteNav.test.ts`
 (AppFrame-Einträge dürfen im Mobile-Index nicht fehlen).
 
+**Höchstens fünf Einträge pro Cluster** (`MAX_CLUSTER_ITEMS`, vom selben Test
+geprüft). Weitere Bereiche bekommen `under: "/erkunden"` oder
+`under: "/wachstum"`: sie stehen dann auf der Sammelseite statt im Menü,
+bleiben aber in der Bereichssuche. Im Mobile-Index kommt Status dazu.
+
 ### 14. „Auto-Curate-Workflow ist grün, der raw-Pool wächst aber weiter"
 
 Der tägliche Workflow `.github/workflows/auto-curate.yml` ruft die
@@ -453,6 +459,36 @@ Der **Begründungsgang** (`content/metawerk/apparat/`, `docs/metawerk-apparat.md
 `formprinzipien.md` nicht. Dieselben Unveränderlichkeitsregeln gelten dort
 für alle acht Objekttypen. `pnpm metawerk validate` prüft ihn mit; allein
 steht er unter `pnpm metawerk apparat validate`.
+
+**Die Veröffentlichungsschwelle des Apparats ist strenger als die der Prosa:
+öffentlich wird nur `aufgenommen`.** `geprueft` bleibt im Repo (Entscheidung E7
+in `docs/metawerk-apparat.md`) — anders als bei Bestimmungen und Ausgaben, wo
+`PUBLISH_STATUSES` in `marksen23/resonanzvernunft` **beides** listet. Wer die
+Prosa-Schwelle ändert, muss zwei Repos anfassen; die Apparat-Schwelle liegt
+allein in `scripts/metawerk/apparat/export.ts` und speist nur
+`client/public/metawerk-apparat.json` und die Route `/begruendungsgang` in
+diesem Repo. **Seit 26.12.2026 ist der Begründungsgang öffentlich**: die 14
+Thesen und **vier Argumente** stehen auf `aufgenommen`, das Artefakt trägt 18
+Einträge. Die Seite zeigt jeden Gang mit wörtlichen Prämissen, Schlussform und
+Folgerung; darunter nennt der Abschnitt „Thesen" die Sätze, die noch kein
+Argument verbindet — nach dem Lauf `apparat-argumente` (26.12.) ist das **eine**
+von ursprünglich acht (die über Echo und Quantifizierung). Die Argumente nennen
+ihre Einschränkung selbst mit: `lesart_bestaetigt_von` bleibt überall null, es
+gibt keinen Befund, und **kein einziger Satz im Apparat ist ein Grundsatz** —
+daher die 9 Warnungen `unbegruendete-praemisse`, die kein Mangel der Daten sind,
+sondern die offene Begründungslage. Zwei der drei neuen Argumente tragen nur
+eine Prämisse; das ist zulässig und bleibt eine Autoren-, keine Prüffrage.
+Dabei wurden
+**6 Quellen-Referenzen bereinigt** — die `QLL-werk-*` der sechs Pilot-Thesen
+fallen an E8 heraus (`stelle.bestaetigt_von: null`), die Thesen stehen also
+**ohne ihren Beleg** draußen. Das ist gewollt (ein unbestätigter Beleg wäre eine
+behauptete Bestätigung), aber es ist die Lücke, die
+`pnpm metawerk apparat review QLL-… --stelle --actor …` schließt. Wächter:
+`scripts/__tests__/apparatSchwelle.test.ts` leitet die Schwelle aus der echten
+Export-Rechnung ab und hält diesen Absatz daran — ein Satz über eine Regel, den
+nichts prüft, ist nur ein Kommentar (Fallstrick #23). Den Status setzt
+ausschließlich ein Mensch: `pnpm metawerk apparat review <ID> --status … --actor …`.
+Offene Schritte und die gemessene Lage: `tasks/begruendungsgang-freigabe.md`.
 
 **Ausgaben** (`ausgaben/A<N>.md`, seit 12.12.2026) sind der erklärte Werkstand:
 ein Manifest auf geprüfte Fassungen (`BST-<slug>@v<N>`) plus menschliches
@@ -756,7 +792,226 @@ Die waren echter Schaden, sind nachgerechnet und seit `c5f1ec8` auf
 `korpus-live` repariert — parser-unabhängig, beide Parser liefern denselben
 Wert.
 
+### 23. „Der Image-Build nach GHCR scheitert an `Could not resolve`"
+
+Vom **20. bis 25.12.2026 fiel jeder Lauf von `image.yml`** — 15 in Folge,
+davor seit Monaten grün. Niemandem fiel es auf, weil `pnpm check` und
+`pnpm test` grün blieben: beide sehen das ganze Repo, der Docker-Build-Kontext
+nicht.
+
+**Die Ursache.** `.dockerignore` schließt `scripts` aus, mit dem Kommentar
+„Nicht Teil von build:frontend / build:server (kein Korpus-Rebuild)". Der Satz
+war wahr, als er geschrieben wurde. Am 19.12. (`9ec6a41`) begann
+`server/routes/admin/synthesis.ts`, aus `scripts/lib/masterRemaster.js` zu
+importieren — und die Zeile erfuhr es nicht. Im Image fehlt die Datei also,
+esbuild bricht ab, die Kette `pnpm build:frontend && pnpm build:server && …`
+endet mit Exit 1.
+
+**Der Fix ist der Ort, nicht die Ausnahme.** `masterRemaster.ts` und der
+`frontmatter.ts`, den es seinerseits zieht, liegen jetzt in **`shared/`** —
+dort, wo Code hingehört, den Server und Skripte teilen, und was `.dockerignore`
+nie ausgeschlossen hat. Eine Ausnahme (`!scripts/lib/…`) hätte denselben Lauf
+grün gemacht und die Schichtung krumm gelassen: der Server hätte weiter in ein
+Verzeichnis gegriffen, das das Image bewusst nicht kopiert.
+
+**Wächter:** `scripts/__tests__/dockerContext.test.ts` läuft den Importgraphen
+ab `server/index.ts` ab und prüft jede erreichte Datei gegen die Verzeichnisse,
+die `.dockerignore` ausschließt. Am alten Stand schlägt er mit genau
+`scripts/lib/masterRemaster.ts` an (nachgestellt). Belegt wurde der Fix im
+nachgebauten Kontext: dieselbe Dockerfile-Zeile, alter Import rot mit
+`Could not resolve`, neuer grün samt `assert-server-imports`.
+
+**Nebenbefund.** `scripts/lib/frontmatter.test.ts` lag neben der Quelle und
+stand in **keiner** Include-Liste von `vitest.config.ts` — 10 Tests, die die
+CRLF-Robustheit „festsperren" sollten und seit ihrer Entstehung nie liefen. Sie
+liegen jetzt als `scripts/__tests__/frontmatterCrlf.test.ts` und sind grün
+(982 → 992 Tests).
+
+Neuntes Vorkommen des Musters aus #14, #16, #18, #19, #20 und #21: eine Regel
+existiert, aber die Stelle, die sie erfüllen soll, erfährt es nicht. Hier war
+die Regel ein **Kommentar** — die billigste Form einer Behauptung, und die
+einzige, die nichts prüft. Ein Satz über den Code gehört neben einen Test, der
+ihn hält.
+
+### 24. „Der Metawerk-Lauf erzeugt den Text, liefert aber keinen PR"
+
+Vom **12. bis 25.12.2026** konnte `metawerk.yml` keinen Entwurf mehr abliefern.
+Der Lauf sah fast richtig aus: „Erzeugen (Status raw)" grün, „Schutzwälle
+(gesamter Bereich, gegen main)" grün — und dann starb „Draft-PR zur Prüfung"
+**vor seinem ersten Befehl**:
+
+```
+/home/runner/work/_temp/….sh: line 5: syntax error near unexpected token `)'
+```
+
+**Die Ursache ist ein Anführungszeichen.** In der Warn-Meldung für den Fall
+eines fehlenden `METAWERK_PAT` stand deutsche Typografie mit **öffnend `„`,
+schließend aber einem geraden `"`**:
+
+```
+… sieht aus wie „wartet auf Review"), bis jemand im Actions-Tab …
+```
+
+Das gerade `"` beendet die Bash-Zeichenkette mitten im Satz, die folgende `)`
+steht dann unzitiert da. Bash parst das `if` als Ganzes, bevor es irgendetwas
+ausführt — der Zweig musste also gar nicht genommen werden, und `HAS_PAT` war
+sogar `true`.
+
+**Bitter daran:** eingeführt hat die Zeile `7758eb7c` (12.12.) — ausgerechnet
+der Commit, der Fallstrick #18 beheben sollte, damit CI am Entwurfs-PR läuft
+wie bei einem Menschen. Gemerkt hat es 13 Tage niemand, weil der Workflow
+`workflow_dispatch` ist und in der Zeit niemand ihn startete: der letzte Lauf
+davor war am 11.12.
+
+**Was nicht gefangen hätte.** Eine Zählung gerader Anführungszeichen: ihre Zahl
+war **gerade** (vier). `pnpm check` und `pnpm test` sehen YAML-Strings nicht,
+und `actionlint` prüft Workflow-Schema, nicht Shell-Syntax im `run:`-Block.
+
+**Wächter:** `scripts/__tests__/workflowShell.test.ts` zieht jeden `run:`-Block
+aus jedem Workflow, ersetzt `${{ … }}` durch ein Platzhalterwort (wie GitHub es
+vor dem Lauf tut) und gibt ihn `bash -n`. Am alten Stand schlägt er mit
+`metawerk.yml · run · Draft-PR zur Prüfung` und demselben Bash-Fehler an
+(nachgestellt). Ein dritter Test führt den auslösenden Fall selbst vor, damit
+der Wächter nicht wertlos grün wird.
+
+Zehntes Vorkommen des Musters aus #14, #16, #18, #19, #20, #21 und #23 — mit
+der schärfsten Wendung bisher: hier hat **die Behebung eines Fallstricks den
+nächsten gelegt**, und zwar an genau der Stelle, um die es ging. Die Lehre ist
+nicht „Vorsicht bei Anführungszeichen", sondern: **was zur Laufzeit eine andere
+Sprache ist, gehört von dieser Sprache geprüft.** Ein `run:`-Block ist kein
+YAML-Text, sondern ein Shell-Skript, das nur zufällig in YAML wohnt.
+
+**Derselbe PAT, zweite Wirkung: der Entwurf kam rot an.** Nach der Reparatur
+legte der Lauf seinen Draft-PR an — und `agent-policy` schlug fehl, fünfmal
+„Abschnitt … fehlt". Grund: `.github/scripts/agent-policy.mjs` kennt eine
+Autoren-Ausnahme (`TEMPLATE_EXEMPT_LOGINS`), ausdrücklich für die
+Metawerk-Entwürfe — sie hängt aber an `github-actions[bot]`. Mit `METAWERK_PAT`
+kommt der PR als **Mensch** an, und damit greift sie nicht mehr. Zwei Fixes
+desselben Fallstricks kollidierten also.
+
+Behoben, ohne die Ausnahmeliste aufzuweichen: der erzeugte Body trägt die fünf
+Abschnitte jetzt selbst (`Intent`, `Akzeptanzkriterien`, `Ziel` mit genau einem
+Haken, `Risiken`, `Evidence`), die dienstspezifische Prosa steht unverändert
+dazwischen. Bei `apparat-einwaende` steht der Haken auf „nur PR" — der Body
+sagt selbst, dass dieser PR nicht gemergt wird. Wächter:
+`scripts/__tests__/metawerkPrBody.test.ts` führt den `run:`-Block wirklich aus
+und legt das Ergebnis dem **echten** `validatePrBody` vor; der alte Body
+scheitert dort mit genau den fünf Befunden aus CI.
+
 ---
+
+### 25. „Der Apparat-Lauf ist grün und liefert keine einzige These"
+
+Am 25.12.2026 lief `apparat-thesen` auf `teil-vi-resonanzimperativ` durch —
+grün, mit Draft-PR — und der PR enthielt **nur das Laufprotokoll**, kein
+einziges Objekt. Im Protokoll (`apparat/befunde/PRF-thesen-…json`, Feld
+`protokoll`) stand: `angenommen: []`, `verworfen: 8`, achtmal derselbe Grund
+`chunk-unbekannt: "Chunk werk:… gehört nicht zum Abschnitt"`.
+
+**Die Meldung war falsch.** Nachgerechnet, nicht gedeutet: alle acht IDs
+existieren in `werk-chunks.json`, alle acht liegen in `part: teil6`, und alle
+acht liegen **im Fenster** des Abschnitts (Index 5–39 von 3–39). Es war kein
+Modellfehler.
+
+**Die Ursache ist ein Präfix.** Der Prompt zeigt jeden Chunk als
+`[werk:<id>]` (`extraktion.ts`, Chunk-Block), die Nachschlage-Map ist nach der
+**blanken** ID geschlüsselt, und `werk:` setzen die Anker-Bauer selbst wieder
+davor (`werk_anker`, `anker_fingerprints`). Ein Modell, das die ID so
+zurückgibt, wie es sie gelesen hat, war damit chancenlos. Der Pilot vom
+18.12. gelang, weil das Modell das Präfix damals weggelassen hatte — Glück,
+keine Konstruktion.
+
+Seitdem räumt `blankeChunkId` das Präfix an beiden Lesestellen der
+Modellantwort ab. Eine ID, die es wirklich nicht gibt, bleibt verworfen;
+`scripts/__tests__/metawerkApparatExtraktion.test.ts` prüft beide Richtungen
+und schlägt am alten Stand mit genau `chunk-unbekannt` an.
+
+**Diagnose-Pfad für den nächsten Fall:** Ein Apparat-PR ohne Objekte ist kein
+leeres Ergebnis, sondern eine Frage. Das Protokoll nennt sie — `verworfen[]`
+mit Grund und Hinweis. Steht dort **einmal** derselbe Grund, hat ein
+Schutzwall gearbeitet. Steht er **achtmal**, ist der Schutzwall die
+wahrscheinlichere Ursache als das Modell.
+
+Elftes Vorkommen des Musters aus #14, #16, #18, #19, #20, #21, #23 und #24 —
+hier zwischen zwei Teilen **desselben** Mechanismus: der Prompt zeigt eine
+Schreibweise, der Prüfer erwartet eine andere, und niemand hielt beide
+zusammen.
+
+---
+
+### 26. „`aufgenommen` lässt sich nicht setzen: Artefakt weicht vom Export ab"
+
+Am 26.12.2026 sollten die 14 Thesen des Begründungsgangs öffentlich werden.
+`raw → geprueft` lief 14-mal durch. `geprueft → aufgenommen` scheiterte
+**14-mal**, jedes Mal mit
+
+```
+✗ client/public/metawerk-apparat.json veroeffentlichung:
+  öffentliches Artefakt weicht vom deterministischen Export ab
+```
+
+und schrieb **nichts**: Der Status stand danach unverändert auf `geprueft`.
+Die Veröffentlichungsschwelle war über den vorgesehenen Weg nicht erreichbar.
+
+**Die Ursache ist eine Reihenfolge.** `fuehreReview` schreibt, prüft und stellt
+bei einem Fehler wieder her (`scripts/metawerk/apparat/review.ts`). Der Wächter
+`pruefeVeroeffentlichung` verlangt ein Artefakt, das die neuen
+`aufgenommen`-Einträge enthält — geschrieben wird das aber erst von
+`apparat export`, also **nach** der Prüfung, die den Statuswechsel längst
+zurückgerollt hat. Kein Aufruf konnte die Bedingung erfüllen, die er selbst
+auslöste.
+
+**Der Fix ist die Transaktion, nicht die Ausnahme.** `fuehreReview` nimmt jetzt
+`nachziehen: { dateien, ausfuehren }` und führt es zwischen Schreiben und Prüfen
+aus; der CLI-Review reicht `zieheArtefaktNach` durch. Die nachgezogene Datei
+gehört **mit in den Schnappschuss** — sonst bliebe bei einem Rollback ein
+Artefakt stehen, das einen Status behauptet, den keine Datei trägt. Genau das
+prüft `scripts/__tests__/metawerkApparatVeroeffentlichung.test.ts`; ohne den
+externen Schnappschuss schlägt es mit
+`expected '{"stand":"nachgezogen"}' to be '{"stand":"vorher"}'` an (nachgestellt).
+
+**Dritter Befund: veröffentlicht heißt nicht sichtbar.** Nach dem Setzen trug
+das Artefakt 14 Einträge — und `/begruendungsgang` zeigte **nichts**. Die Seite
+kennt Abschnitte für Argumente, Einwände, Literaturstellen und offene Punkte;
+Sätze erscheinen nur **innerhalb** eines Arguments. Das einzige Argument steht
+auf `raw`, also war jede der 14 Thesen unsichtbar, und weil `anzahl > 0` ist,
+sagte die Seite nicht einmal mehr „kein Satz aufgenommen": sie schwieg.
+`freistehendeThesen` (`client/src/lib/begruendungsgang.ts`) nennt jetzt die
+Thesen, die kein aufgenommenes Argument trägt, und die Seite zeigt sie unter
+„Thesen". Gefunden hat das **nicht** der Testsatz, sondern die
+Playwright-Prüfung in CI (`element(s) not found`) — die 1023 Vitest-Tests waren
+grün, weil der Seiten-Test mit einem leeren Fixture arbeitet. Lokal lief die
+Suite nicht: dieser Container hat `chromium_headless_shell-1243`, das Projekt
+erwartet `-1255`. Mit einer Konfiguration auf `/opt/pw-browsers/chromium`
+läuft sie (15 von 16, eine übersprungen) — **wer eine Seite ändert, sollte sie
+vor dem Push einmal sehen.**
+
+**Vierter Befund: sichtbar heißt nicht live.** `client/public/**` steht in
+Renders `ignoredPaths` — eine reine Statusänderung löst also keinen Redeploy
+aus, und das eingebackene Artefakt bliebe stehen. Dass der Gang am 26.12. live
+ging, lag allein daran, dass derselbe PR auch `client/src/**` anfasste. Die
+naheliegende Reparatur — die Datei in `STABLE_LIVE` von `rawAssets` eintragen —
+wäre **falsch** gewesen: Render liest `GITHUB_REPO_BRANCH` = `korpus-live`, und
+dort trug die Datei **null** Einträge gegen 15 auf `main`. Sie hätte die Seite
+geleert statt aufgefrischt. `rawAssets` hat deshalb seit 26.12.2026 einen
+**zweiten Ursprung**: `rawBasisFuer(name)` liefert Metawerk-Artefakte aus
+`METAWERK_REPO_BRANCH` (Default `main`), alles andere weiter aus
+`GITHUB_REPO_BRANCH`. Mit einem Ursprung schlagen drei Tests in
+`server/__tests__/rawAssets.test.ts` fehl (nachgestellt).
+
+**Nebenbefund: drei Tests froren den Pilot-Stand ein.** „Pilot bleibt privat"
+(`anzahl === 0`, „jede Datei ist `raw`") und „liest den committeten Export als
+leeren Gang" wurden rot, obwohl der Vorgang der vorgesehene war — dieselbe Sorte
+wie der Pilot-Test aus #228. Sie prüfen jetzt die Regel: im Export steht nur
+Aufgenommenes, bereinigt wird nur Nicht-Öffentliches, und der Parser lässt
+nichts anderes zur Anzeige durch. Der Schwellen-Test von #222 blieb grün — er
+leitet seine Zahl aus der echten Rechnung ab statt sie hinzuschreiben.
+
+Elftes Vorkommen des Musters aus #14, #16, #18, #19, #20, #21, #23, #24 und
+#25, und das erste, bei dem die Regel sich **selbst** im Weg stand: nicht die
+auslösende Stelle erfuhr nichts von ihr, sondern die erfüllende konnte nicht
+laufen. **Wo eine Prüfung einen abgeleiteten Stand misst, muss das Ableiten in
+denselben Schreibvorgang** — sonst ist die Bedingung nur scheinbar erfüllbar.
 
 ## Korpus-Datenfluss
 
@@ -1147,7 +1402,7 @@ semantisch (Embedding) nach 300 ms — kein Toggle.
   (`wrapUntrusted` + `UNTRUSTED_RULE`) in `<USER_INPUT>`-Delimiter gerahmt;
   Begriffs-`description`/`fullLabel` in Cluster-Prompts werden
   **server-autoritativ** aus `nodeSrv` aufgelöst (nie Client-Text vertrauen).
-- **Frontmatter-Parser**: EINE Quelle — `scripts/lib/frontmatter.ts`
+- **Frontmatter-Parser**: EINE Quelle — `shared/frontmatter.ts`
   (CRLF-robust, von build + validate geteilt). Korpus-MDs sind via
   `.gitattributes` auf LF gepinnt.
 

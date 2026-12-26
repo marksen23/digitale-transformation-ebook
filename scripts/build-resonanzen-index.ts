@@ -18,8 +18,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import crypto from "node:crypto";
 import { fetchEmbedding, getKeys } from "../server/lib/embeddingClient.js";
-import { parseFrontmatter, extractFrageAntwort } from "./lib/frontmatter.js";
-import { autoPublishedFromFrontmatter } from "./lib/masterRemaster.js";
+import { parseFrontmatter, extractFrageAntwort } from "../shared/frontmatter.js";
+import { autoPublishedFromFrontmatter } from "../shared/masterRemaster.js";
 import {
   applyAnswerOverrides, loadAnswerOverrides, collectQuestions, foldMasterQuestions,
   isSelfAnswer, normalizeQuestion, isFollowUpQuestion, summarizeQuestions,
@@ -175,7 +175,7 @@ interface ResonanzEntry {
 
 interface TreeEntry { path: string; type: "blob" | "tree"; }
 
-// parseFrontmatter/stripQuotes/extractFrageAntwort: siehe ./lib/frontmatter.ts
+// parseFrontmatter/stripQuotes/extractFrageAntwort: siehe ../shared/frontmatter.ts
 // (geteilt mit validate-resonanzen.ts, CRLF-robust).
 
 async function fetchTree(): Promise<TreeEntry[]> {

@@ -220,3 +220,163 @@ Methodennotiz: der lokale Klon ist flach (50 Commits), `git log -S` meldete
 deshalb den ältesten vorhandenen Commit als „Einführung" einer Zeile, die
 Monate älter ist. Für Herkunftsfragen die API nehmen, nicht den Checkout —
 dieselbe Lehre wie am 23.12. („ein Checkout ist keine Auskunft").
+
+## Ein Kommentar ist eine Behauptung, die nichts prüft (25.12.2026)
+
+`.dockerignore` schloss `scripts` aus und begründete es: „Nicht Teil von
+build:frontend / build:server." Als der Server anfing, von dort zu
+importieren, blieb der Satz stehen und wurde falsch. 15 Image-Builds
+scheiterten, fünf Tage lang, unbemerkt — weil `pnpm check` und `pnpm test`
+das ganze Repo sehen und der Build-Kontext nicht.
+
+**Regel für mich:** Wenn ich eine Datei ausschließe, filtere oder
+auswähle und *begründe*, warum etwas nicht gebraucht wird, gehört neben
+die Begründung ein Test, der sie hält. Sonst altert sie lautlos, und zwar
+genau dann, wenn jemand etwas Vernünftiges tut (hier: Logik nicht
+duplizieren).
+
+**Zweitens:** Ein Fix, der eine Ausnahme einträgt (`!scripts/lib/x.ts`),
+macht den Lauf grün und die Begründung dauerhaft falsch. Der Fix, der den
+Code dorthin legt, wo die Begründung stimmt (`shared/`), macht beides
+richtig. Bei der Wahl zwischen „Regel aufweichen" und „Sache an den
+richtigen Ort legen" ist Letzteres fast immer die tragfähigere.
+
+**Drittens, zum Messen:** Ich habe den Docker-Kontext nachgebaut (tar mit
+den Ausschlüssen, node_modules verlinkt) und dieselbe Dockerfile-Zeile
+laufen lassen — alter Import rot, neuer grün. Ohne Docker im Container war
+das der einzige Weg, den Fix wirklich zu belegen statt ihn zu behaupten.
+
+**Nebenbefund derselben Art:** `scripts/lib/frontmatter.test.ts` stand in
+keiner vitest-Include-Liste. Zehn Tests, die die CRLF-Robustheit
+„festsperren" sollten, liefen seit ihrer Entstehung nie. Ein Test, der
+nicht läuft, ist ein Kommentar.
+
+## Was zur Laufzeit eine andere Sprache ist, gehört von ihr geprüft (25.12.2026)
+
+Ein `run:`-Block in einem Workflow ist kein YAML-Text. Er ist ein
+Shell-Skript, das in YAML wohnt. Dreizehn Tage lang konnte der
+Metawerk-Lauf keinen Entwurf abliefern, weil in einer Warn-Meldung ein
+deutsches `„` mit einem geraden `"` geschlossen wurde: die Zeichenkette
+endete mitten im Satz, die folgende `)` kippte den Parser, und der Schritt
+starb vor seinem ersten Befehl.
+
+**Regel für mich:** Wenn ich Prosa in ein `run:`, ein `-c`, ein
+`--eval`-Argument oder einen Heredoc schreibe, prüfe ich sie mit dem
+Werkzeug, das sie später liest — `bash -n`, nicht Augenmaß. Und wo so
+etwas im Repo steht, gehört ein Test daneben, der alle solchen Blöcke
+durchgeht.
+
+**Zweitens, über meine eigene Messung:** Mein erster Scan zählte gerade
+Anführungszeichen und fand **nichts** — ihre Zahl war gerade (vier). Eine
+Heuristik, die plausibel klingt, ist kein Beleg. Erst `bash -n` auf dem
+echten Muster reproduzierte den CI-Fehler Byte für Byte.
+
+**Drittens, das Unangenehmste:** Die Zeile kam mit dem Commit, der
+Fallstrick #18 beheben sollte — also an genau der Stelle, um die es ging.
+Ein Fix ist kein Freibrief. Gerade der Code, der eine Lücke schließt,
+verdient denselben Beleg wie der, der sie gerissen hat.
+
+**Viertens, zur Sichtbarkeit:** Aufgefallen ist es nur, weil jemand den
+Workflow endlich wieder startete. Ein `workflow_dispatch` ohne Zeitplan
+sammelt stillen Verfall — bei so einem Workflow ist ein Wächter im PR-Gate
+nicht Luxus, sondern der einzige Melder.
+
+## Ein grüner Lauf ohne Ergebnis ist ein Befund, keine Antwort (25.12.2026)
+
+`apparat-thesen` lief durch, legte seinen PR an und enthielt null Thesen. Es
+wäre bequem gewesen, das als „das Modell hat nichts Brauchbares gefunden" zu
+melden. Acht Zurückweisungen mit **demselben** Grund sind aber kein Zufall:
+bei einem Modell, das sich vergreift, erwartet man eine Mischung.
+
+**Regel für mich:** Wenn ein Schutzwall alles verwirft, prüfe ich zuerst den
+Schutzwall. Konkret: existieren die genannten IDs? Liegen sie im Bereich?
+Erst wenn beides ja ist, war es das Modell. Hier existierten alle acht und
+lagen alle im Fenster — der Prüfer hatte unrecht, nicht das Modell.
+
+**Zweitens:** Die Ursache lag zwischen zwei Teilen desselben Mechanismus. Der
+Prompt zeigt `[werk:<id>]`, die Nachschlage-Map kennt nur `<id>`. Wo ein
+Programm einem Modell etwas zeigt und die Antwort danach prüft, gehören
+Anzeige und Prüfung zusammengehalten — sonst bestraft man das Modell dafür,
+genau gelesen zu haben.
+
+**Drittens, zum Glück des Piloten:** Dieselbe Stelle hatte am 18.12. sechs
+Thesen geliefert. Nicht, weil sie funktionierte, sondern weil das Modell das
+Präfix damals wegließ. Ein gelungener Lauf ist kein Beleg für einen
+Mechanismus, wenn sein Gelingen von der Laune der Ausgabe abhängt.
+
+## 26.12.2026 — Eine Regel, die sich selbst im Weg stand
+
+**Vorfall.** Die 14 Thesen des Begründungsgangs sollten auf `aufgenommen`. Der
+Schritt scheiterte 14-mal und schrieb nichts: Der Veröffentlichungs-Wächter
+verlangt ein Artefakt mit den neuen Einträgen, erzeugt wird es aber erst nach
+der Prüfung, die den Statuswechsel schon zurückgerollt hat.
+
+**Was ich falsch gemacht habe, und zwar dreimal:**
+
+1. **Ich habe „keine Übergangs-Beschränkung" behauptet**, nachdem ein `grep` in
+   `review.ts` nichts fand. Die Regel stand in `lib/schema.ts` (`TRANSITIONS`).
+   Eine Suche, die nichts findet, belegt nichts — sie sagt nur, dass ich an der
+   falschen Stelle gesucht habe. Vor einer Aussage über „es gibt keine Regel"
+   gehört die Suche nach der *Fehlermeldung*, nicht nach dem Begriff.
+
+2. **Ich habe „rücknehmbar" gesagt, bevor ich es geprüft hatte.** Von
+   `aufgenommen` führt nur ein Weg weg: `verworfen`. Der Rückweg schreibt also
+   eine Verwerfung in den Audit-Trail, die inhaltlich nie stattfand. Das ändert
+   die Entscheidung, die Markus auf meine Auskunft hin getroffen hat. Bei einer
+   Aussage über Umkehrbarkeit zuerst die Tabelle lesen.
+
+3. **Mein erster Wächter schlug am alten Stand nicht an.** Der Test rief
+   `fuehreReview` mit einem Ziel auf, das es nicht gibt — die Funktion brach
+   beim Planen ab, bevor sie schrieb oder nachzog. Er prüfte eine Strecke, die
+   er nie betrat, und war trotzdem grün. Erst ein Zähler (`nachgezogen === 1`)
+   machte sichtbar, dass der Hebel überhaupt betätigt wurde. **Ein Gegenbeweis,
+   der nicht fehlschlägt, ist kein Beweis, sondern ein Hinweis auf einen Test,
+   der am Gegenstand vorbeiläuft.**
+
+**Regel für künftige Wächter:** Jeder Test, der ein Rollback oder einen
+Seiteneffekt prüft, braucht eine Zusicherung, dass der geprüfte Pfad wirklich
+durchlaufen wurde. Sonst bestätigt er Abwesenheit mit Abwesenheit.
+
+**Regel für Mechanismen:** Wo eine Prüfung einen abgeleiteten Stand misst, muss
+das Ableiten in denselben Schreibvorgang — und die abgeleitete Datei in denselben
+Schnappschuss. Siehe CLAUDE.md → Fallstrick #26.
+
+**Nachtrag, selber Tag: „veröffentlicht" ist nicht „sichtbar".** Nachdem die 14
+Thesen auf `aufgenommen` standen, hielt ich den Auftrag für erfüllt und pushte.
+Die Seite zeigte nichts — Thesen erscheinen nur innerhalb eines Arguments, und
+das eine Argument war `raw`. Gefunden hat es die Playwright-Prüfung in CI, nicht
+mein Testlauf: Der Seiten-Test arbeitet mit einem leeren Fixture, die 1023
+Vitest-Tests waren also grün. **Wer eine Fläche ändert, die ein Mensch ansieht,
+sieht sie vor dem Push einmal selbst an.** In diesem Container geht das mit einer
+Playwright-Konfiguration auf `/opt/pw-browsers/chromium` — die Projekt-Version
+erwartet eine Browser-Binärdatei, die hier nicht liegt, und das Scheitern sieht
+aus wie 16 kaputte Tests, ist aber nur ein fehlender Browser.
+
+## 26.12.2026 — Ein Test, der einen Tag beschreibt, bricht am nächsten
+
+Der Apparat-Lauf `apparat-argumente` lieferte drei Argumente über den acht
+freistehenden Thesen. CI wurde rot — nicht am Lauf, sondern an zwei Tests:
+
+- `metawerkApparat.test.ts` → „warnt genau bei den **fünf** Werkzitaten"
+  (`expected 9 to equal 5`)
+- `metawerkApparatGraph.test.ts` → „liest den Pilot: **ein** Argument"
+  (`expected 4 arguments to equal ['ARG-vierfache-abgrenzung-rosa@v1']`)
+
+Beide prüften keine Eigenschaft, sondern einen **Stand**: die Lage am
+18.12.2026, als es ein Argument und fünf unbegründete Prämissen gab. Das
+vierte Argument machte sie falsch, obwohl nichts kaputt war. Viertes und
+fünftes Vorkommen derselben Sorte an einem Tag — die drei anderen
+(`metawerkApparatExport`, `begruendungsgang`) froren den Pilot ebenso ein.
+
+**Die Lehre ist nicht „keine Zahlen in Tests".** Eine Zahl, die aus der
+geprüften Rechnung stammt, ist richtig — `apparatSchwelle.test.ts` blieb an
+beiden Tagen grün, weil es seine Zahl aus dem echten Export ableitet. Falsch
+ist die **hingeschriebene** Zahl: sie behauptet, was heute zufällig gilt, und
+verwechselt den Zustand mit der Regel.
+
+Umgestellt auf die Regel, am Bestand gezählt: Gewarnt wird jede Prämisse ohne
+Grundsatz-Rang und ohne tragendes Argument — und eine getragene **nicht**. Der
+Graph bildet jedes Argument ab, eine Kante je Prämisse. Beide Tests schlagen
+an, wenn man die Warnung abschaltet (nachgestellt), und beide haben eine
+Untergrenze (`toBeGreaterThan(0)`), damit sie nicht leer grün werden, wenn der
+Bestand einmal keine Argumente trägt.

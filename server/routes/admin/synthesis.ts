@@ -7,7 +7,7 @@ import { resolveSynthesisConfig } from "../../lib/adminConfig.js";
 import { loadWithdrawnMasterIds } from "../../lib/erkenntnisse.js";
 import { MASTER_SYNTHESIS_SYSTEM, buildSynthesisUserPrompt } from "../../lib/insightPrompts.js";
 import { rateLimiter } from "../../middleware/rateLimit.js";
-import { buildAdminMasterMarkdown, parsePreviousMaster } from "../../../scripts/lib/masterRemaster.js";
+import { buildAdminMasterMarkdown, parsePreviousMaster } from "../../../shared/masterRemaster.js";
 import {
   checkAdminToken,
   writeOrDeleteFile,

@@ -193,6 +193,11 @@ const ROUTE_META: Record<string, Meta> = {
     description:
       "Einstieg in Begriffsnetz, Wissens-Landkarte und Philosophie: dasselbe Netz der Resonanzvernunft, aus drei Blickwinkeln.",
   },
+  "/wachstum": {
+    title: `Wie das Werk wächst — ${WORK_TITLE}`,
+    description:
+      "Von der Frage zur Erkenntnis: wie der Korpus wächst, was gerade geschieht, woher die Texte stammen und worauf sie sich stützen.",
+  },
   "/meine-begriffe": {
     title: `Meine Begriffe — ${WORK_TITLE}`,
     description:
@@ -366,6 +371,7 @@ const NAV_LINKS: { href: string; label: string }[] = [
   { href: "/hoeren", label: "Hörfassung" },
   { href: "/landkarte", label: "Wissens-Landkarte" },
   { href: "/begruendungsgang", label: "Begründungsgang" },
+  { href: "/wachstum", label: "Wie das Werk wächst" },
 ];
 function navSnapshot(): string {
   const items = NAV_LINKS.map(

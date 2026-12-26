@@ -424,30 +424,61 @@ describe("dry-run schreibt keine Datei", () => {
   });
 });
 
-describe("Pilot bleibt privat", () => {
+// Hier stand „Pilot bleibt privat" mit `anzahl === 0` und der Behauptung, jede
+// Apparat-Datei sei `raw`. Das war der Stand vom 18.12.2026, nicht die Regel:
+// am 26.12.2026 wurden 14 Thesen auf `aufgenommen` gesetzt, und der Testsatz
+// wurde rot, obwohl genau das der vorgesehene Vorgang ist. Dieselbe Sorte Fehler
+// wie der Pilot-Test in #228. Geprüft wird jetzt, was gilt: im Export steht nur
+// Aufgenommenes, und die committete Datei ist der deterministische Export.
+function dokumentFuerCli(): { anzahl: number } {
+  const b = loadApparat();
+  return oeffentlicherExport(b.dateien).dokument;
+}
+
+describe("Öffentlicher Export trägt nur Aufgenommenes", () => {
   const bestand = loadApparat();
   const { dokument, bereinigt } = oeffentlicherExport(bestand.dateien);
   const json = exportJson(dokument);
   const datei = path.join(ROOT, EXPORT_REL);
 
-  it("exportiert null Einträge und keinen Pilot-Satz", () => {
-    expect(dokument.anzahl).toBe(0);
-    expect(bereinigt).toEqual([]);
+  it("jeder Eintrag ist aufgenommen — und keiner, der es nicht ist, steht drin", () => {
     expect(bestand.dateien.length).toBeGreaterThan(0);
-    expect(bestand.dateien.every(d => d.rec.status === "raw")).toBe(true);
-    for (const marker of [
-      "vierfache-abgrenzung",
-      "Rosa versteht",
-      "apparat-pilot",
-      "extraktion",
-      "raw",
-      "geprueft",
-      "verworfen",
-      "bewiesen",
-      "QLL-rosa",
-    ]) {
-      expect(json, marker).not.toContain(marker);
+
+    // Bereinigt wird nur, was nicht öffentlich ist. Stand 26.12.2026 sind das
+    // die sechs `QLL-werk-*` der Pilot-Thesen: die Werkstellen sind unbestätigt
+    // (`stelle.bestaetigt_von: null`, Entscheidung E8), die Thesen stehen also
+    // ohne ihren Beleg draußen. Das ist gewollt — ein unbestätigter Beleg wäre
+    // eine behauptete Bestätigung —, aber es ist eine Lücke, die ein Mensch
+    // schließt (`apparat review QLL-… --stelle`). Hier wird nicht die Anzahl
+    // festgeschrieben, sondern dass nie eine öffentliche Referenz wegfällt.
+    const oeffentlicheIds = new Set(
+      bestand.dateien.filter(d => d.rec.status === "aufgenommen").map(d => d.rec.id)
+    );
+    const imExport = new Set(
+      (Object.values(JSON.parse(json) as Record<string, unknown>).filter(Array.isArray).flat() as {
+        id: string;
+      }[]).map(e => e.id.split("@")[0])
+    );
+    for (const b of bereinigt) {
+      const drin = oeffentlicheIds.has(b.ref) && imExport.has(b.ref);
+      expect(drin, `${b.ref} ist öffentlich und darf nicht bereinigt werden`).toBe(false);
     }
+
+    const gelesen = JSON.parse(json) as Record<string, unknown>;
+    const eintraege = Object.values(gelesen).filter(Array.isArray).flat() as { id: string; status: string }[];
+    expect(eintraege.length).toBe(dokument.anzahl);
+
+    // Die Regel, in beide Richtungen: was draußen steht, ist aufgenommen …
+    const aufgenommeneIds = new Set(
+      bestand.dateien.filter(d => d.rec.status === "aufgenommen").map(d => d.rec.id)
+    );
+    for (const e of eintraege) {
+      expect(e.status, `${e.id} steht im Export`).toBe("aufgenommen");
+      expect(aufgenommeneIds, `${e.id} muss eine aufgenommene Datei haben`).toContain(
+        e.id.split("@")[0]
+      );
+    }
+    // … und kein Text eines nicht aufgenommenen Objekts sickert durch.
     expect(findeLeaks(json, bestand.dateien)).toEqual([]);
     expect(fs.readFileSync(datei, "utf8")).toBe(json);
     expect(pruefeVeroeffentlichung(bestand.dateien, json)).toEqual([]);
@@ -476,7 +507,8 @@ describe("CLI export --dry-run", () => {
       encoding: "utf8",
       timeout: 60000,
     });
-    expect(out).toMatch(/0 Einträge/);
+    // Die Zahl kommt aus der Rechnung, nicht aus dem Testtext — sonst altert sie.
+    expect(out).toContain(`${dokumentFuerCli().anzahl} Einträge`);
     expect(out).toMatch(/nichts geschrieben/);
     expect(fs.readFileSync(datei, "utf8")).toBe(vorher);
     expect(fs.statSync(datei).mtimeMs).toBe(mtime);

@@ -194,9 +194,11 @@ Drei Befunde, alle an diesen Zahlen ablesbar:
 
 ### Danach, erst wenn A1 existiert
 
-- [ ] Ausgaben-Plan Schritt 3: Routen `/ausgaben/`, `/ausgaben/<A>/` im Repo
-      `marksen23/resonanzvernunft` (Astro). Das Repo hängt nicht an dieser
-      Session — muss attachiert werden.
+- [x] Ausgaben-Plan Schritt 3: Routen `/ausgaben/`, `/ausgaben/<A>/` im Repo
+      `marksen23/resonanzvernunft` (Astro). **Erledigt am 25.12.2026** mit PR #5
+      dort: `src/pages/ausgaben/index.astro` und `src/pages/ausgaben/[id].astro`.
+      Der Bau zeigt A1 (nachgeprüft am 26.12.: 26 Seiten, Katalog nennt die
+      Ausgabe).
 - [ ] Schritt 4 (Differenz-Ansicht) braucht A2, Schritt 5 braucht Schritt 4.
 
 ## Grenzen dieses Plans
@@ -445,3 +447,117 @@ In `/admin` gespeicherte Overrides und die Render-Env. Steht dort etwas
 anderes als 4, gilt das. `content/admin-config.json` existiert auf
 `korpus-live` nicht, gespeicherte Overrides gibt es also keine; die Render-Env
 kann ich von hier nicht lesen.
+
+---
+
+## A1: Vorwort und Anlass liegen als Entwurf bereit (25.12.2026)
+
+Der Werkstand für A1 ist vollständig — vier geprüfte Bestimmungen (zwei in
+v2), vier geprüfte Resonanzstellen, drei Impulse, keine Spannung ohne
+Bestimmung. Es fehlten nur die zwei Texte, die die CLI verlangt. Beide liegen
+jetzt als **Entwurf** bereit, damit die Stelle gefüllt ist und es weitergehen
+kann.
+
+**Der Entwurf ist ein Vorschlag, kein Ersatz.** Eine Ausgabe ändert sich nach
+dem Schreiben gar nicht mehr — auch ihr Status nicht —, eine Korrektur ist
+A2. Was hier steht, stünde also dauerhaft als der erklärende Text. Deshalb
+liegt es als Datei und ist noch keine Ausgabe: zu ändern, bevor sie entsteht,
+kostet nichts; danach nichts weniger als eine weitere Ausgabe.
+
+- **Vorwort:** `tasks/ausgabe-a1-vorwort.md` (1538 Zeichen, Warnschwelle 400).
+  Die Datei enthält **nur** Vorwort-Prosa — die CLI liest sie vollständig ein,
+  ein Hinweis darin stünde mit in der Ausgabe.
+- **Anlass** (Mindestlänge 40 Zeichen), als Vorschlag:
+
+  > Erster erklärter Werkstand: die vier geprüften Bestimmungen und die
+  > Resonanzstellen, aus denen sie hervorgingen.
+
+Der Aufruf, wenn der Text steht:
+
+```bash
+pnpm metawerk ausgabe \
+  --anlass "Erster erklärter Werkstand: die vier geprüften Bestimmungen und die Resonanzstellen, aus denen sie hervorgingen." \
+  --vorwort tasks/ausgabe-a1-vorwort.md \
+  --actor "Markus" \
+  --titel "Zur ersten Ausgabe"
+```
+
+Was der Entwurf inhaltlich offenlegt, weil es offenliegt: der Apparat ist
+**vollständig `raw`**, keines seiner 14 Objekte ist geprüft. Die Bestimmung
+zur Rosa-Abgrenzung steht also erklärt da, während das Argument und die
+Quelle, die sie tragen, es nicht sind. Das gehört nach der eigenen Regel ins
+Vorwort („Was die Ausgabe offen lässt, gehört ins Vorwort — nicht ins
+Schweigen"), nicht ins Schweigen — und es ist zugleich der Grund, warum der
+Entwurf nicht behauptet, A1 sei mehr als ein Stand.
+
+- [x] Vorwort lesen und zu deinem machen — Markus
+- [x] `pnpm metawerk ausgabe …` ausführen
+- [x] danach erst: `/ausgaben/`-Routen im Seiten-Repo (Schritt 3)
+
+**Erledigt am 25.12.2026.** `content/metawerk/ausgaben/A1.md` steht
+(`actor: Markus`, 11:41 Uhr) und listet vier Fassungen:
+`BST-antwortfaehigkeit-ohne-intentionalitaet@v1`,
+`BST-resonanzimperativ-und-kritik-resonanzverhindernder-strukture@v1`,
+`BST-schattenlicht-prinzip-und-weltfaltung@v2` und
+`BST-vierfache-abgrenzung-und-epistemologische-wendung-gegenueber@v2`.
+A1 ändert sich nicht mehr — die seitdem entstandenen Fassungen (v3 zur
+Rosa-Abgrenzung, v2 zum Resonanzimperativ) erscheinen erst in A2.
+
+
+---
+
+## Review: Der Abend des 25.12.2026 — vier Mechanismen, die nichts lieferten
+
+Angefangen hat es mit „metawerk fortschreiben". Dabei kam heraus, dass der
+Metawerk-Betrieb an vier Stellen stillstand, und keine davon war laut.
+
+**1. Der Lauf konnte keinen Entwurf abliefern (13 Tage).** Erzeugen grün,
+Schutzwälle grün, „Draft-PR zur Prüfung" tot vor seinem ersten Befehl:
+`syntax error near unexpected token ')'`. Ein deutsches `„` mit geradem `"`
+geschlossen beendete die Bash-Zeichenkette mitten im Satz. Eingeführt vom
+Commit, der Fallstrick #18 beheben sollte. Gemerkt hat es niemand, weil der
+Workflow `workflow_dispatch` ist. → Fallstrick #24, Wächter
+`workflowShell.test.ts` (`bash -n` über jeden `run:`-Block).
+
+**2. Der Entwurf kam rot an.** Die Autoren-Ausnahme von `agent-policy` hängt
+an `github-actions[bot]`; mit `METAWERK_PAT` kommt der PR als Mensch an.
+Zwei Fixes desselben Fallstricks kollidierten. Der Body trägt die fünf
+Abschnitte jetzt selbst, geprüft gegen den echten `validatePrBody`.
+
+**3. Der Apparat-Dienst verwarf 8 von 8.** `chunk-unbekannt` — und die
+Meldung stimmte nicht: alle acht IDs existieren, alle acht liegen im Fenster.
+Der Prompt zeigt `[werk:<id>]`, die Nachschlage-Map kennt nur `<id>`.
+→ Fallstrick #25.
+
+**4. Der Pilot-Test sperrte Prüfung und Maschine aus.** `status === "raw"`
+und `model === "keines"` über **jede** Apparat-Datei. Eine einzige
+menschliche Prüfung machte CI rot (nachgestellt), ein Laufprotokoll ebenso.
+
+Dazu, im Seiten-Repo: der Bau scheiterte an einem **Falschbefund** der
+Veröffentlichungsprüfung — `uniqueWindows` normalisiert Leerraum, die
+Ausnahmeliste trug ihn roh, also konnte ein Fenster über den Umbruch in
+`## Vorbemerkung\n\nMeta-Verarbeitung …` die Liste nie treffen. Geleakt war
+nichts (Resonanzvernunft#6).
+
+### Das Muster, zum elften Mal
+
+Jedes Mal existierte die Regel, und jedes Mal erfuhr die Stelle, die sie
+erfüllen oder auslösen soll, nichts davon. Neu an diesem Abend waren zwei
+Wendungen: einmal hat **die Behebung eines Fallstricks den nächsten gelegt**
+(#24), und einmal lag die Ursache **zwischen zwei Teilen desselben
+Mechanismus** — Anzeige und Prüfung derselben ID (#25).
+
+Die Lehre, die sich daraus für mich ergibt, steht in `tasks/lessons.md`: was
+zur Laufzeit eine andere Sprache ist, gehört von dieser Sprache geprüft; und
+wenn ein Schutzwall **alles** verwirft, prüfe zuerst den Schutzwall.
+
+### Offen — und zwar bei Markus
+
+- [ ] Fünf PRs: #225 (v3 `geprueft`), #226 (neue Bestimmung), #228 (zwei
+      Apparat-Fixes), Resonanzvernunft#6 (Bau der Seite) mergen; **#227
+      schließen statt mergen** — sein Protokoll hält 8 Zurückweisungen fest,
+      die auf dem Fehler beruhen.
+- [ ] Danach `apparat-thesen` neu laufen lassen, damit der Begründungsgang
+      zum ersten Mal wirklich etwas liefert.
+- [ ] Die 14 Apparat-Objekte prüfen (`pnpm metawerk apparat review … --actor`)
+      — ohne das bleibt `/begruendungsgang` leer (Entscheidung E7).
