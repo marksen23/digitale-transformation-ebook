@@ -713,7 +713,14 @@ zusammengesetzten Baum, hängt das Urteil als Kommentar an den PR und macht den
 Lauf rot, wenn es rot war. Dort liegt auch der Test, der #206 gefangen hätte
 (`client/src/lib/__tests__/kernsatzI18n.test.ts` deckt jeden veröffentlichten
 Kernsatz gegen seine Übersetzung ab). Das Secret macht die Checks jetzt nur noch
-**sichtbar**. Wächter: `scripts/__tests__/syncGate.test.ts`; am Stand davor
+**sichtbar**. Und es kostet beim Setzen nichts: mit dem PAT kommt
+derselbe PR als **Mensch** an, `agent-policy` prüft seinen Steckbrief dann
+wirklich (`TEMPLATE_EXEMPT_LOGINS` deckt nur die Bots) — genau die Kollision, die
+beim `METAWERK_PAT` zugeschlagen hat. Der erzeugte Body besteht den echten
+Prüfer, gemessen: `{"ok":true,"errors":[]}`. Wächter:
+`scripts/__tests__/syncPrBody.test.ts`, nach demselben Muster wie
+`metawerkPrBody.test.ts` — er führt den `run:`-Block aus und legt das Ergebnis
+`validatePrBody` vor. Wächter: `scripts/__tests__/syncGate.test.ts`; am Stand davor
 fallen 4 von 6 Tests. Eine Feinheit daran, die ich mir selbst eingebrockt habe:
 der erste Entwurf suchte den Gate-Schritt über `pnpm test` im rohen
 YAML-Block — und fand den Compose-Schritt, weil dessen Block die Kommentare bis
