@@ -141,15 +141,41 @@ describe("Ableitungsgraph", () => {
     expect(verworfen?.traegt).toBe(false);
   });
 
-  it("liest den Pilot: ein Argument, fünf unbegründete Prämissen, kein Kreis", () => {
-    const g = graphAusDateien(loadApparat().dateien);
+  // Hier standen die Zahlen des Pilot-Arguments (eines, fünf, eins). Sie beschrieben
+  // einen Tag, keine Eigenschaft des Graphen. Geprüft wird jetzt, dass der Graph den
+  // Bestand VOLLSTÄNDIG abbildet — gezählt wird am Bestand selbst.
+  it("bildet den Bestand vollständig ab: jede Prämisse eine Kante, kein Kreis", () => {
+    const dateien = loadApparat().dateien;
+    const g = graphAusDateien(dateien);
+    const argumente = dateien.flatMap(d => (d.rec.kind === "argument" ? [d.rec] : []));
+
     expect(g.zyklen).toEqual([]);
-    expect(g.knoten.filter(k => k.art === "argument").map(k => k.id)).toEqual([
-      "ARG-vierfache-abgrenzung-rosa@v1",
-    ]);
-    expect(g.unbegruendetePraemissen).toHaveLength(5);
-    expect(g.kanten.filter(k => k.art === "praemisse")).toHaveLength(5);
-    expect(g.kanten.filter(k => k.art === "folgerung")).toHaveLength(1);
+    expect(new Set(g.knoten.filter(k => k.art === "argument").map(k => k.id))).toEqual(
+      new Set(argumente.map(a => `${a.id}@v${a.version}`))
+    );
+    expect(g.kanten.filter(k => k.art === "praemisse")).toHaveLength(
+      argumente.reduce((n, a) => n + a.praemissen.length, 0)
+    );
+    expect(g.kanten.filter(k => k.art === "folgerung")).toHaveLength(
+      argumente.filter(a => a.folgerung).length
+    );
+
+    const folgerungen = new Set(argumente.flatMap(a => (a.folgerung ? [a.folgerung] : [])));
+    const grundsaetze = new Set(
+      dateien.flatMap(d =>
+        d.rec.kind === "these" && d.rec.art === "grundsatz" ? [`${d.rec.id}@v${d.rec.version}`] : []
+      )
+    );
+    expect(new Set(g.unbegruendetePraemissen.map(u => `${u.arg} → ${u.praemisse}`))).toEqual(
+      new Set(
+        argumente.flatMap(a =>
+          a.praemissen
+            .filter(r => !folgerungen.has(r) && !grundsaetze.has(r))
+            .map(r => `${a.id}@v${a.version} → ${r}`)
+        )
+      )
+    );
+    expect(argumente.length, "ohne Argument prüfte der Test nichts").toBeGreaterThan(0);
     expect(g.knoten.some(k => k.art === "offen")).toBe(true);
     expect(g.knoten.some(k => k.art === "quelle")).toBe(true);
   });
