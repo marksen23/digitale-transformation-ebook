@@ -150,7 +150,7 @@ Override oder eine Env-Variable, gilt die und nicht dieser Default. `CONCEPT_*` 
 | `CONCEPT_NEW_*` | optional Render Env | nein | Schutzwall für **neue Begriffe** (`/api/admin/propose-concept`, Phase 5c): `DISTINCT_MIN` (0.10 — min. Distinktheit `1−maxCosine` zu bestehenden Begriffen, kein Beinah-Duplikat), `EVIDENCE_SIM` (0.70 — Cosine-Schwelle, ab der eine kuratierte Resonanz den Begriff „trägt"), `EVIDENCE_MIN` (1 — min. Anzahl tragender kuratierter Erkenntnisse). Höher = strenger. |
 | `CONCEPT_CAND_*` | optional (Build/CI Env) | nein | Schwellen der **Auto-Begriffs-Kandidaten** (`scripts/lib/concept-candidates-utils.ts:computeConceptCandidates`, geschrieben von `build-resonanzen-index.ts:writeConceptCandidates` → `resonanzen-concept-candidates.json`): `DISTINCT_Q` (**0.25** — Quantil der gemessenen Distinktheits-Verteilung, das schneidet; seit 12.12.2026 **statt** einer absoluten Schwelle, siehe Fallstrick #19), `DISTINCT_MIN` (ungesetzt; gesetzt = absoluter Notausgang, übergeht `DISTINCT_Q`), `EVIDENCE_MIN` (3 — min. Clustergröße), `CLUSTER_SIM` (0.78 — Greedy-Cosine-Schwelle), `MAX_FRACTION` (0.20 — Cluster, die einen größeren Bruchteil des kuratierten Korpus spannen, werden als Prompt-Template-Moden verworfen), `NOUN_SHARE` (0.40 — Mindest-Nomen-Anteil des Labels in diesem Korpus; gemessene Lücke 32 % → 49 %). Advisory-Artefakt, nur Vorbefüllung fürs Propose-Formular. |
 | `GRAVITATION_MIN_CO` | optional (Build/CI Env) | nein | Mindest-Kookkurrenz (Default 2), ab der ein Begriffspaar im **Gravitations-Verlauf** (`client/public/concept-gravitation.json`, Phase A) als werdende Verbindung zählt — gleiche Schwelle wie `MIN_CO` in `LandkartePage.tsx`. Eine Änderung macht ältere Punkte unvergleichbar; der Build warnt dann sichtbar und schreibt den Verlauf trotzdem weiter. |
-| `RIPENESS_*` | optional (Build/CI Env) | nein | Schwellen der **Reifegrade werdender Verbindungen** (`scripts/lib/concept-ripeness-utils.ts:computeEdgeRipeness` → `client/public/concept-ripeness.json`, Phase B): `DEGREE_MIN` (3 — Zahl verschiedener weiterer Begriffe, die die tragenden Einträge berühren), `SPREAD_MIN` (0.5), `ENDPOINT_SPREAD_MIN` (**0.5** — Gleichmäßigkeit über die `endpoint`-Felder; die Bedingung, die den Zweck heute tatsächlich erfüllt), `PERSISTENCE_MIN` (3 — aufeinanderfolgende Tagespunkte am Ende des Gravitations-Verlaufs), `EVIDENCE_MIN` (3), `LIFT_MIN` (1.5 — beobachtet/erwartet). **`SPREAD_MIN` schneidet heute nichts**, was `DEGREE_MIN` nicht schon schneidet (gemessen: 12 verworfene Paare, alle mit degree 1; die 25 darüber liegen bei 0.890–1.000) — siehe `docs/begriffs-reifung.md` → 10. Advisory: `::notice::` im Rebuild, kein Gate. |
+| `RIPENESS_*` | optional (Build/CI Env) | nein | Schwellen der **Reifegrade werdender Verbindungen** (`scripts/lib/concept-ripeness-utils.ts:computeEdgeRipeness` → `client/public/concept-ripeness.json`, Phase B): `DEGREE_MIN` (3 — Zahl verschiedener weiterer Begriffe, die die tragenden Einträge berühren), `SPREAD_MIN` (0.5), `ENDPOINT_SPREAD_MIN` (**0.5** — Gleichmäßigkeit über die `endpoint`-Felder; die Bedingung, die den Zweck heute tatsächlich erfüllt), `PERSISTENCE_MIN` (3 — aufeinanderfolgende Tagespunkte am Ende des Gravitations-Verlaufs), `EVIDENCE_MIN` (3 — **Gelegenheiten**, nicht Einträge), `LIFT_MIN` (1.5 — beobachtet/erwartet). **`SPREAD_MIN` schneidet heute nichts**, was `DEGREE_MIN` nicht schon schneidet (gemessen: 12 verworfene Paare, alle mit degree 1; die 25 darüber liegen bei 0.890–1.000) — siehe `docs/begriffs-reifung.md` → 10. Advisory: `::notice::` im Rebuild, kein Gate. |
 | `QUESTIONS_ANSWER_SIM` | optional (Build/CI Env) | nein | Cosine-Schwelle (Default 0.72), ab der ein *späterer* Eintrag als „Antwort" auf die Schlussfrage eines früheren gilt (`build-resonanzen-index.ts:writeQuestions` → `resonanzen-questions.json`, Fragenansicht `/fragen`, Erkenntnisse-Phase 1). Höher = strenger (weniger „beantwortet"). |
 | `ERKENNTNIS_CAND_DISTINCT_MIN` | optional (Build/CI Env) | nein | Distinktheits-Schwelle (Default 0.20; `1−maxCosine` der Antwort zum kuratierten Kanon) für **Erkenntnis-Kandidaten** (`build-resonanzen-index.ts:writeErkenntnisCandidates` → `resonanzen-erkenntnis-candidates.json`, Erkenntnisse-Phase 2). Antwort-zentrisch: eine Antwort, die offene Fragen löst + distinkt ist. Admin destilliert Kernsatz + bestätigt (`/api/admin/{distill,confirm}-erkenntnis` → `resonanzen-erkenntnisse.json`). Höher = selektiver. |
 | `PRESCORE_*` / `SYNTHESIS_*` | optional Render Env | nein | **LLM-Anbieter** für Pre-Scoring bzw. Master-Synthese. `_BACKEND` = `gemini` (Default) \| `claude`. `PRESCORE_MODEL` (Default `gemini-2.5-pro`) / `SYNTHESIS_MODEL` (Default `gemini-2.5-pro`) wählt das Gemini-Modell. **Bewusst `pro` (nicht `flash`):** die Resonanzen erzeugt `gemini-2.5-flash` — ein stärkeres, anderes Modell als Richter vermeidet Selbst-Bewertungs-Bias. `GEMINI_TEXT_MODEL` setzt den globalen `callGemini`-Default. Provider-Wechsel deploy-frei via ENV (`server/lib/geminiText.ts`, `claudeClient.ts`). |
@@ -1418,13 +1418,22 @@ JSON-Schichten lagern sich an:
   Behauptung; Tests dafür gehören an das echte Artefakt. Zugleich steht die
   Datei jetzt in `STABLE_LIVE` (`rawAssets.ts`) — vorher kam sie aus dem Deploy,
   die Kandidatenliste daneben live.
-  **Offen und Autoren-Entscheidung:** `evidence` zählt Einträge, nicht
-  Gelegenheiten. `erkenntnis ↔ sprache` trägt 9 Einträge, **5 davon in 107
-  Sekunden** am 04.09.2026, sechs der neun unter demselben Anker
-  `dialog:raum+erkenntnis+sprache`. Die Verbindung trägt trotzdem (5
-  verschiedene Tage, die meisten der sieben), aber „9" liest sich stärker als
-  sie ist; `endpointSpread` fängt davon nur einen Teil (0.773, der niedrigste
-  Wert der reifen). Der Plan nennt als fünftes Maß
+  **Seit 26.12.2026 zählt `evidence` Gelegenheiten, nicht Einträge**
+  (`toOccasions`, Entscheidung Markus): aus einer Pfad-Analyse nur Start und
+  Ziel, mehrere Einträge zum selben Anker am selben Tag einmal, Master-Synthesen
+  nicht. Anlass: die Zwischenstationen eines Pfads findet `bfsPath` entlang der
+  vorhandenen Kanten, und `nodeIds` speichert sie mit — **das Netz belegte sich
+  selbst.** Alle sieben „reifen" Verbindungen trugen solche Belege, drei
+  überwiegend, und fünf fielen ohne sie unter drei; seitdem ist **keine** der 54 reif. `entries` trägt die alte Zahl weiter,
+  die Admin-Seite zeigt beide („2 Belege aus 4 Einträgen") und warnt bei einer
+  Datei ohne `counting: "occasions"`. Der Gravitations-Verlauf (und damit
+  `persistence`), `resonanzen-link-predictions.json`, `node-density` und die
+  Landkarte zählen **weiter Einträge samt Zwischenstationen**.
+  Dieselbe Rechnung über die sieben **erhobenen** Kanten steht jetzt am Ende von
+  `pnpm verify:concept-gravitation`: `stimme`, `moment` und `klang ↔ zwischen`
+  hat nie jemand zusammengebracht (0 Gelegenheiten). Ob sie bleiben, ist
+  Begriffsarbeit, keine Folge der Zahl. Offen: bei 18 von 57 kuratierten Mastern
+  ist keine Einzelfassung kuratiert; deren Gelegenheit fällt ganz weg. Der Plan nennt als fünftes Maß
   `distinctness` (`1−maxCosine`) — das ist für ein Begriffs-PAAR nicht
   definiert und durch `lift` ersetzt; der Dateikopf sagt, warum. Tests:
   `scripts/__tests__/conceptRipeness.test.ts`.

@@ -10,7 +10,9 @@
  * Fünf Maße. Vier kommen aus dem Plan (`docs/begriffs-reifung.md` → B),
  * eines ist ersetzt, und das gehört gesagt:
  *
- *   - `evidence`   Zahl kuratierter Einträge, die BEIDE Begriffe berühren.
+ *   - `evidence`   Zahl der GELEGENHEITEN, bei denen jemand BEIDE Begriffe
+ *                  zusammengebracht hat (siehe unten). `entries` nennt daneben
+ *                  die alte Zahl: kuratierte Einträge, die beide berühren.
  *   - `degree`     Zahl VERSCHIEDENER weiterer Begriffe, die diese Einträge
  *                  berühren. Der tragende Gedanke des Plans: eine Verbindung,
  *                  die nur zwischen zwei Begriffen pendelt, ist eine
@@ -34,6 +36,26 @@
  * Verteilung zu erwarten wäre? `lift` = beobachtet / erwartet, mit
  * erwartet = n(a)·n(b)/N. Ein `lift` um 1 heißt: zwei häufige Begriffe
  * treffen sich so oft, wie der Zufall es vorsieht.
+ *
+ * **Gezählt werden Gelegenheiten, nicht Einträge** (seit 26.12.2026,
+ * Entscheidung Markus). Drei Regeln, `toOccasions`:
+ *
+ *   1. Aus einer Pfad-Analyse zählen nur Start und Ziel. Die Begriffe
+ *      dazwischen findet `bfsPath`/`dijkstraSurprisingPath` entlang der
+ *      vorhandenen Kanten — zählten sie, belegte das Netz sich selbst. Alle
+ *      sieben damals „reifen" Verbindungen trugen solche Belege, drei
+ *      überwiegend: `dasein ↔ resonanz` galt als belegt, weil der Weg von `dasein` nach
+ *      `spannung` an `resonanz` vorbeiführt.
+ *   2. Mehrere Einträge zum selben Anker am selben Tag sind eine Gelegenheit.
+ *   3. Master-Synthesen zählen nicht: sie fassen Einträge zusammen, statt
+ *      selbst jemanden zu haben, der die Begriffe wählt. **Kosten:** bei 18 der
+ *      57 kuratierten Master (26.12.2026) ist KEINE Einzelfassung kuratiert —
+ *      deren Gelegenheit fällt ganz weg. Für die Reife machte es damals keinen
+ *      Unterschied (0 reif, so oder so).
+ *
+ * `evidence`, `degree`, `spread`, `endpointSpread` und `lift` rechnen darauf.
+ * `persistence` NICHT: der Gravitations-Verlauf ist fortgeschrieben und nicht
+ * rekonstruierbar, seine alten Punkte zählen Einträge und bleiben so.
  *
  * Alle Schwellen sind GESETZTE Zahlen, keine abgeleiteten. Die Verteilung
  * misst `pnpm verify:concept-gravitation`; was davon eine Schwelle sein soll,
@@ -64,6 +86,49 @@ export interface RipenessEntry {
   status: string;
   endpoint?: string;
   nodeIds?: string[];
+  anchor?: string;
+  ts?: string;
+  is_master?: boolean;
+}
+
+/** Eine Gelegenheit: jemand hat diese Begriffe zusammengebracht. */
+export interface Occasion {
+  endpoint: string;
+  nodeIds: string[];
+}
+
+/** Die Begriffe hinter dem Doppelpunkt: `path-analyse:echo+erkenntnis`. */
+function anchorIds(anchor: string | undefined): string[] {
+  if (!anchor || !anchor.includes(":")) return [];
+  return anchor.slice(anchor.indexOf(":") + 1).split("+").filter(Boolean);
+}
+
+/**
+ * Die Begriffe, die ein Mensch gewählt hat. Bei Pfad-Analysen nennt sie der
+ * Anker (Start und Ziel); `nodeIds` enthält dort auch die vom Netz gefundenen
+ * Zwischenstationen — oder, bei älteren Einträgen, gar nichts.
+ */
+export function chosenNodeIds(e: RipenessEntry): string[] {
+  return e.endpoint === "path-analyse" ? anchorIds(e.anchor) : (e.nodeIds ?? []);
+}
+
+/**
+ * Kuratierte Einträge → Gelegenheiten (Regeln im Dateikopf). Die Reihenfolge
+ * der Begriffe im Anker ist egal. Ein Eintrag ohne Anker oder Zeit lässt sich
+ * keiner Gelegenheit zuordnen und bleibt eine eigene.
+ */
+export function toOccasions(entries: RipenessEntry[]): Occasion[] {
+  const groups = new Map<string, { endpoint: string; ids: Set<string> }>();
+  entries.forEach((e, i) => {
+    if (!CURATED_STATUSES.has(e.status) || e.is_master) return;
+    const endpoint = e.endpoint ?? "unbekannt";
+    const topic = anchorIds(e.anchor).sort().join("+") || e.anchor;
+    const key = topic && e.ts ? `${endpoint}|${topic}|${e.ts.slice(0, 10)}` : `einzeln|${i}`;
+    const group = groups.get(key) ?? { endpoint, ids: new Set<string>() };
+    for (const id of chosenNodeIds(e)) group.ids.add(id);
+    groups.set(key, group);
+  });
+  return Array.from(groups.values()).map(g => ({ endpoint: g.endpoint, nodeIds: Array.from(g.ids) }));
 }
 
 export interface RipenessThresholds {
@@ -78,7 +143,7 @@ export interface RipenessThresholds {
   endpointSpreadMin: number;
   /** Zahl aufeinanderfolgender Tagespunkte am Ende der Reihe. */
   persistenceMin: number;
-  /** Mindestzahl tragender kuratierter Einträge. */
+  /** Mindestzahl tragender Gelegenheiten. */
   evidenceMin: number;
   /** Mindest-Überzufälligkeit (beobachtet/erwartet). */
   liftMin: number;
@@ -103,7 +168,11 @@ export function ripenessThresholdsFromEnv(env: Record<string, string | undefined
 export interface EdgeRipeness {
   a: string;
   b: string;
+  /** Gelegenheiten, bei denen beide Begriffe gewählt wurden. */
   evidence: number;
+  /** Kuratierte Einträge, die beide berühren — die Zählung bis 26.12.2026,
+   *  samt Zwischenstationen, Wiederholungen und Mastern. Nur zur Anzeige. */
+  entries: number;
   degree: number;
   spread: number;
   endpointSpread: number;
@@ -150,10 +219,14 @@ export function trailingPersistence(history: GravitationHistory, key: string): n
 }
 
 export interface RipenessResult {
+  /** Was `evidence` zählt. Dateien ohne dieses Feld zählten Einträge. */
+  counting: "occasions";
   thresholds: RipenessThresholds;
   edges: EdgeRipeness[];
   stats: {
     curated: number;
+    /** Gelegenheiten im kuratierten Korpus — Grundgesamtheit von `lift`. */
+    occasions: number;
     points: number;
     pairs: number;
     ripe: number;
@@ -189,14 +262,15 @@ export function computeEdgeRipeness(input: {
   const t = input.thresholds;
   const known = new Set(input.knownNodeIds);
   const curated = input.entries.filter(e => CURATED_STATUSES.has(e.status));
+  const occasions = toOccasions(input.entries);
   const newest = input.history.snapshots[input.history.snapshots.length - 1];
   const pairs = newest ? Object.keys(newest.emerging) : [];
 
   // Einzelhäufigkeit je Begriff — Grundlage des Erwartungswerts für `lift`.
   const single = new Map<string, number>();
-  const ids: string[][] = curated.map(e => Array.from(new Set(e.nodeIds ?? [])).filter(id => known.has(id)));
+  const ids: string[][] = occasions.map(o => o.nodeIds.filter(id => known.has(id)));
   for (const list of ids) for (const id of list) single.set(id, (single.get(id) ?? 0) + 1);
-  const N = curated.length;
+  const N = occasions.length;
 
   const edges: EdgeRipeness[] = [];
   for (const key of pairs) {
@@ -212,11 +286,12 @@ export function computeEdgeRipeness(input: {
         if (id === a || id === b) continue;
         neighbours.set(id, (neighbours.get(id) ?? 0) + 1);
       }
-      const ep = curated[i].endpoint ?? "unbekannt";
+      const ep = occasions[i].endpoint;
       endpoints.set(ep, (endpoints.get(ep) ?? 0) + 1);
     }
 
     const evidence = carriers.length;
+    const entries = curated.filter(e => e.nodeIds?.includes(a) && e.nodeIds.includes(b)).length;
     const degree = neighbours.size;
     const spread = evenness(Array.from(neighbours.values()));
     const endpointSpread = evenness(Array.from(endpoints.values()));
@@ -235,7 +310,7 @@ export function computeEdgeRipeness(input: {
     if (lift < t.liftMin) missing.push(`lift ${lift.toFixed(2)} < ${t.liftMin}`);
 
     edges.push({
-      a, b, evidence, degree,
+      a, b, evidence, entries, degree,
       spread: Number(spread.toFixed(3)),
       endpointSpread: Number(endpointSpread.toFixed(3)),
       persistence, runs,
@@ -259,10 +334,12 @@ export function computeEdgeRipeness(input: {
     || `${x.a}|${x.b}`.localeCompare(`${y.a}|${y.b}`));
 
   return {
+    counting: "occasions",
     thresholds: t,
     edges,
     stats: {
-      curated: N,
+      curated: curated.length,
+      occasions: N,
       points: input.history.snapshots.length,
       pairs: edges.length,
       ripe: edges.filter(e => e.ripe).length,
@@ -279,7 +356,7 @@ export function computeEdgeRipeness(input: {
  *  nicht die Tat: erhoben wird von Hand (`/api/admin/promote-edge`). */
 export function ripeNotices(result: RipenessResult): string[] {
   return result.edges.filter(e => e.ripe).map(e =>
-    `${e.a} ↔ ${e.b} ist reif: ${e.evidence} Erkenntnisse, ${e.degree} Richtungen `
+    `${e.a} ↔ ${e.b} ist reif: ${e.evidence} Gelegenheiten, ${e.degree} Richtungen `
     + `(spread ${e.spread}), hält ${e.persistence} Punkte, lift ${e.lift}. `
     + `Erheben ist eine Entscheidung, keine Folge.`);
 }

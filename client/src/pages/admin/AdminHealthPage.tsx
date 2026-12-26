@@ -27,7 +27,7 @@ import {
 } from "./adminShared";
 import {
   loadConceptRipeness, ripenessIndex, ripenessPairKey, compareByRipeness,
-  missingLabel, type ConceptRipenessFile, type EdgeRipeness,
+  belegText, missingLabel, type ConceptRipenessFile, type EdgeRipeness,
 } from "@/lib/conceptRipeness";
 
 function pairKey(a: string, b: string): string {
@@ -841,7 +841,10 @@ export default function AdminHealthPage() {
                 <p style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: "0.85rem", color: C.textDim, lineHeight: 1.5, marginTop: 0, marginBottom: "0.8rem" }}>
                   Davon sind <strong>{ripeOpen}</strong> <em>reif</em> — sie halten alle sechs Maße aus
                   dem Gravitations-Verlauf (Phase B) und stehen oben. Die Kookkurrenz zählt, wie oft
-                  zwei Begriffe zusammen auftauchen, auch in unkuratierten Einträgen; die Reife misst nur am kuratierten Korpus, <em>ob die Verbindung trägt</em>.
+                  zwei Begriffe zusammen auftauchen, auch in unkuratierten Einträgen; die Reife misst nur am kuratierten Korpus, <em>ob die Verbindung trägt</em>.{" "}
+                  {ripeness.counting === "occasions"
+                    ? <>Ein Beleg ist eine <em>Gelegenheit</em>, bei der jemand beide Begriffe gewählt hat: Zwischenstationen einer Pfad-Analyse und Master-Synthesen zählen nicht, mehrere Einträge zum selben Anker am selben Tag einmal. </>
+                    : <strong>Achtung: Diese Datei zählt noch Einträge statt Gelegenheiten, „reif" ist hier zu großzügig. Der nächste Korpus-Rebuild behebt das. </strong>}
                   Bei den übrigen steht, was noch fehlt. Grundlage: {ripeness.stats.points} Tagespunkte
                   über {ripeness.stats.curated} kuratierten Einträgen.
                 </p>
@@ -885,14 +888,14 @@ export default function AdminHealthPage() {
                               border: "1px solid rgba(122,184,152,0.4)", padding: "0.15rem 0.4rem",
                             }}
                           >
-                            ◆ reif · {r.persistence}/{r.runs} Punkte
+                            ◆ reif · {belegText(r)} · {r.persistence}/{r.runs} Punkte
                           </span>
                         ) : (
                           <span
                             title={`Belege ${r.evidence} · Umfeld ${r.degree} · Streuung ${r.spread} · Herkunft ${r.endpointSpread} · Dauer ${r.persistence}/${r.runs} Punkte · Dichte ${r.lift}×`}
                             style={{ fontFamily: MONO, fontSize: "0.5rem", letterSpacing: "0.08em", color: C.muted }}
                           >
-                            es fehlt: {r.missing.map(missingLabel).join(" · ")}
+                            {belegText(r)} · es fehlt: {r.missing.map(missingLabel).join(" · ")}
                           </span>
                         );
                       })()}
