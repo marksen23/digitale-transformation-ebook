@@ -463,3 +463,16 @@ laufen lassen.
 Und: **der Gegenbeweis ist der Wächter des Wächters.** Beide Male hat nicht das
 Nachdenken den Fehler gefunden, sondern das Kaputtmachen. Ein Test, den ich nicht
 habe fehlschlagen sehen, weiß ich nicht, ob er etwas prüft.
+
+## 26.12.2026 — Ich habe auf den Screenshot geschaut und den Fehler nicht gesehen
+
+In #250 stand bei jeder unreifen Zeile „es fehlt:" und dahinter nichts. Das Bild
+lag vor mir, ich habe es verschickt und „genau das Beabsichtigte" dazu
+geschrieben. Gezählt hatte ich die Plaketten, nicht gelesen, was in ihnen steht.
+
+Ursache: `missing` im Artefakt ist `"evidence 2 < 3"`, mein Typ sagte
+`RipenessCondition[]`, und meine Fixtures hatte ich nach dem Typ gebaut statt nach
+der Datei. TypeScript prüft einen `as`-Cast auf JSON nicht.
+
+Regel: **Fixtures für ein Artefakt aus dem Artefakt nehmen.** Und beim Ansehen
+einer Seite den Text jeder neuen Stelle lesen, nicht ihr Vorhandensein zählen.

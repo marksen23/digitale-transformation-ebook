@@ -48,8 +48,12 @@ export interface EdgeRipeness {
   lift: number;
   topNeighbours: Array<{ id: string; count: number }>;
   ripe: boolean;
-  /** Welche Bedingungen fehlen; leer bei `ripe`. */
-  missing: RipenessCondition[];
+  /**
+   * Was fehlt, als fertige Aussage aus dem Rebuild: `"evidence 2 < 3"` — Maß,
+   * Ist-Wert, Schwelle. KEINE nackten Schlüssel; zum Anzeigen `missingLabel`.
+   * Leer bei `ripe`.
+   */
+  missing: string[];
 }
 
 export interface RipenessThresholds {
@@ -105,6 +109,17 @@ export const CONDITION_LABEL: Record<RipenessCondition, string> = {
   persistence: "Dauer",
   lift: "Dichte",
 };
+
+/**
+ * `"evidence 2 < 3"` → `"Belege 2 < 3"`. Ist- und Sollwert bleiben stehen: erst
+ * sie sagen, ob ein Paar knapp oder weit davon entfernt ist. Ein unbekanntes Maß
+ * wird unübersetzt gezeigt statt verschluckt.
+ */
+export function missingLabel(aussage: string): string {
+  const [mass = "", ...rest] = aussage.split(" ");
+  const label = (CONDITION_LABEL as Record<string, string | undefined>)[mass];
+  return label ? [label, ...rest].join(" ") : aussage;
+}
 
 /**
  * Sortiert so, wie entschieden wird: reife zuerst, darunter die, denen am

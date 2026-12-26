@@ -31,6 +31,13 @@ describe("Live-Assets: welche Dateien, welcher Branch", () => {
     expect(m.isLiveAsset("concept-nodes.json")).toBe(true);
   });
 
+  it("Reifegrade und Kandidatenliste kommen aus demselben Stand", async () => {
+    // Beide stehen in derselben Zeile des Admin-Panels.
+    const m = await frisch({ GITHUB_REPO_BRANCH: "korpus-live" });
+    expect(m.isLiveAsset("concept-ripeness.json")).toBe(m.isLiveAsset("resonanzen-link-predictions.json"));
+    expect(m.rawBasisFuer("concept-ripeness.json")).toBe(m.rawBasisFuer("resonanzen-link-predictions.json"));
+  });
+
   it("baked bleibt baked, und Embedding-Blobs gehen nie an den Browser", async () => {
     const m = await frisch({});
     expect(m.isLiveAsset("ebook_structured.json")).toBe(false);

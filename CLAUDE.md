@@ -1397,14 +1397,20 @@ JSON-Schichten lagern sich an:
   sortiert jetzt **reif zuerst** und nennt je Zeile die Maße bzw. was fehlt
   (`client/src/lib/conceptRipeness.ts`). Keine zweite Liste, weil alle 54
   Reifegrad-Paare eine Teilmenge der 148 Kandidaten sind. Was das sichtbar
-  macht: `werden ↔ zeitlichkeit` steht mit **33×** an der Spitze der
-  Kookkurrenz und ist **nicht** reif, während `dasein ↔ resonanz` mit 3×
+  macht: `werden ↔ zeit` steht mit **33×** an der Spitze der
+  Kookkurrenz und ist **nicht** reif (29 der 33 Einträge sind `raw`), während `dasein ↔ resonanz` mit 3×
   trägt. Dasselbe Muster wie #14/#16/#18/#20 — die Regel lief, die Stelle, die
   danach handeln soll, erfuhr nichts davon. Wächter:
   `client/src/lib/__tests__/conceptRipeness.test.ts` prüft **Aufrufe, nicht
   Erwähnungen** (ein erster Entwurf suchte die Namen im ganzen Dateitext und
   blieb grün, als der Gegenbeweis jeden Aufruf entfernte: die Import-Zeile nennt
   sie ja weiter — derselbe Fehler wie im Sync-Gate, #18).
+  In #250 stand hinter „es fehlt:" allerdings **nichts**: `missing` trägt
+  Aussagen wie `"evidence 2 < 3"`, der Client-Typ behauptete nackte Schlüssel,
+  und die Fixtures trugen dieselbe Erfindung. Ein `as`-Cast auf JSON ist eine
+  Behauptung; Tests dafür gehören an das echte Artefakt. Zugleich steht die
+  Datei jetzt in `STABLE_LIVE` (`rawAssets.ts`) — vorher kam sie aus dem Deploy,
+  die Kandidatenliste daneben live.
   **Offen und Autoren-Entscheidung:** `evidence` zählt Einträge, nicht
   Gelegenheiten. `erkenntnis ↔ sprache` trägt 9 Einträge, **5 davon in 107
   Sekunden** am 04.09.2026, sechs der neun unter demselben Anker
