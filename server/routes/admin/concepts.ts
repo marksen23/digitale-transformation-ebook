@@ -14,7 +14,7 @@ export function mountConcepts(router: Router): void {
 // gesehen. Admin-gegated; jede Kante trägt Provenienz.
 router.post("/api/admin/promote-edge", async (req, res) => {
   if (!checkAdminToken(req)) return res.status(401).json({ error: "Nicht autorisiert" });
-  const { source, target, note, evidence } = req.body as { source?: string; target?: string; note?: string; evidence?: number };
+  const { source, target, note, evidence, restore } = req.body as { source?: string; target?: string; note?: string; evidence?: number; restore?: boolean };
   if (!source || !target) return res.status(400).json({ error: "source und target erforderlich" });
   const { promoteEdge } = await import("../../lib/conceptEdges.js");
   const { loadDynamicNodeIds } = await import("../../lib/conceptNodes.js");
@@ -23,18 +23,39 @@ router.post("/api/admin/promote-edge", async (req, res) => {
   const dynIds = await loadDynamicNodeIds().catch(() => new Set<string>());
   const validIds = new Set<string>([...Array.from(nodeSrv.keys()), ...Array.from(dynIds)]);
   const r = await promoteEdge({ source, target, note, evidence, actor: "admin", validIds,
-    canonicalKeys: canonicalEdgeKeys });
+    canonicalKeys: canonicalEdgeKeys, restore: restore === true });
   recordAdminAction({
     type: "promote-edge", actor: "admin", targetId: `${source}→${target}`, ok: r.ok,
     reason: r.ok ? undefined : r.error,
-    payload: { source, target, note, evidence },
+    payload: { source, target, note, evidence, ...(restore === true ? { restore: true } : {}) },
   });
   if (!r.ok) {
-    // unbekannter Begriff = 400 (Client-Fehler), Schreibfehler = 502
-    const code = r.error.startsWith("unbekannter Begriff") ? 400 : 502;
+    // unbekannter Begriff = 400 (Client-Fehler), bewusst entfernt = 409,
+    // Schreibfehler = 502
+    const code = r.status ?? (r.error.startsWith("unbekannter Begriff") ? 400 : 502);
     return res.status(code).json({ error: r.error });
   }
-  return res.json({ ok: true, already: r.already ?? false, canonical: r.canonical ?? false, source, target });
+  return res.json({ ok: true, already: r.already ?? false, canonical: r.canonical ?? false, source, target, layer: r.layer });
+});
+
+// Gegenrichtung: eine erhobene Kante wieder herausnehmen. Grund ist Pflicht und
+// bleibt in der Datei stehen (`removed`), damit das Paar nicht als unbesehener
+// Kandidat zurückkehrt.
+router.post("/api/admin/demote-edge", async (req, res) => {
+  if (!checkAdminToken(req)) return res.status(401).json({ error: "Nicht autorisiert" });
+  const { source, target, reason } = req.body as { source?: string; target?: string; reason?: string };
+  if (!source || !target) return res.status(400).json({ error: "source und target erforderlich" });
+  const { demoteEdge } = await import("../../lib/conceptEdges.js");
+  const { loadDynamicNodeIds } = await import("../../lib/conceptNodes.js");
+  const grownIds = await loadDynamicNodeIds().catch(() => new Set<string>());
+  const r = await demoteEdge({ source, target, reason: reason ?? "", actor: "admin", grownIds });
+  recordAdminAction({
+    type: "demote-edge", actor: "admin", targetId: `${source}→${target}`, ok: r.ok,
+    reason: r.ok ? undefined : r.error,
+    payload: { source, target, reason },
+  });
+  if (!r.ok) return res.status(r.status ?? 502).json({ error: r.error });
+  return res.json({ ok: true, already: r.already ?? false, source, target, layer: r.layer });
 });
 
 // ─── Begriffsnetz-Wachstum: neue Begriffe / Wortschöpfungen (Phase 5c) ────

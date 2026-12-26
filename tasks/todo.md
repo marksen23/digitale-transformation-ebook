@@ -23,7 +23,11 @@ unabhängige Belege.
       54 reif; die sieben „reifen" also **nicht** erheben
 - [x] Die sieben erhobenen Kanten mit demselben Maß geprüft: drei haben null
       Gelegenheiten (`stimme`, `moment`, `klang ↔ zwischen`)
-- [ ] Entscheiden, ob diese drei bleiben (Markus)
+- [x] Entschieden (Markus): `moment` und `klang ↔ zwischen` bleiben, mit Zitat;
+      `stimme ↔ zwischen` entfernt
+- [x] Admin-Bereich kennt entfernte Kanten, mit Grund und Rückweg
+- [ ] Nach dem Merge: Eintrag für `stimme ↔ zwischen` in `removed` nachtragen
+      (`korpus-live`; entfernt wurde sie, bevor es das Feld gab)
 
 ## 3. Zufluss wiederherstellen
 
@@ -35,6 +39,7 @@ unabhängige Belege.
 ## 4. Kanten automatisch erheben (Phase D)
 
 - [ ] Erst nach 1 und 2: `promoteEdge` mit `actor: "auto"`, Knoten nie.
+      Bewusst entfernte Kanten weist es bereits ab; `restore` bleibt dem Menschen.
 
 ## 5. Metawerk
 

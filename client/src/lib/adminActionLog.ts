@@ -30,6 +30,7 @@ export type AdminActionType =
   | "bulk-delete"
   | "bulk-pre-score"
   | "promote-edge"
+  | "demote-edge"
   | "propose-concept"
   | "confirm-erkenntnis"
   | "withdraw-erkenntnis"
@@ -144,6 +145,7 @@ export const ACTION_LABEL: Record<AdminActionType, string> = {
   "bulk-delete":        "Bulk-Löschung",
   "bulk-pre-score":     "Bulk-AI-Score",
   "promote-edge":       "Kante übernommen",
+  "demote-edge":        "Kante entfernt",
   "propose-concept":    "Begriff übernommen",
   "confirm-erkenntnis": "Erkenntnis bestätigt",
   "withdraw-erkenntnis": "Erkenntnis zurückgenommen",
