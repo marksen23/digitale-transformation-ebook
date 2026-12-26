@@ -280,3 +280,26 @@ verdient denselben Beleg wie der, der sie gerissen hat.
 Workflow endlich wieder startete. Ein `workflow_dispatch` ohne Zeitplan
 sammelt stillen Verfall — bei so einem Workflow ist ein Wächter im PR-Gate
 nicht Luxus, sondern der einzige Melder.
+
+## Ein grüner Lauf ohne Ergebnis ist ein Befund, keine Antwort (25.12.2026)
+
+`apparat-thesen` lief durch, legte seinen PR an und enthielt null Thesen. Es
+wäre bequem gewesen, das als „das Modell hat nichts Brauchbares gefunden" zu
+melden. Acht Zurückweisungen mit **demselben** Grund sind aber kein Zufall:
+bei einem Modell, das sich vergreift, erwartet man eine Mischung.
+
+**Regel für mich:** Wenn ein Schutzwall alles verwirft, prüfe ich zuerst den
+Schutzwall. Konkret: existieren die genannten IDs? Liegen sie im Bereich?
+Erst wenn beides ja ist, war es das Modell. Hier existierten alle acht und
+lagen alle im Fenster — der Prüfer hatte unrecht, nicht das Modell.
+
+**Zweitens:** Die Ursache lag zwischen zwei Teilen desselben Mechanismus. Der
+Prompt zeigt `[werk:<id>]`, die Nachschlage-Map kennt nur `<id>`. Wo ein
+Programm einem Modell etwas zeigt und die Antwort danach prüft, gehören
+Anzeige und Prüfung zusammengehalten — sonst bestraft man das Modell dafür,
+genau gelesen zu haben.
+
+**Drittens, zum Glück des Piloten:** Dieselbe Stelle hatte am 18.12. sechs
+Thesen geliefert. Nicht, weil sie funktionierte, sondern weil das Modell das
+Präfix damals wegließ. Ein gelungener Lauf ist kein Beleg für einen
+Mechanismus, wenn sein Gelingen von der Laune der Ausgabe abhängt.

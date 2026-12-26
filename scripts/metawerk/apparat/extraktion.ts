@@ -201,7 +201,7 @@ function pruefeTheseEintrag(
   if (!istObjekt(roh)) return verworfen("schema", "Kandidat ist kein Objekt");
   const satz = textFeld(roh.satz);
   const zitat = textFeld(roh.zitat);
-  const chunkId = textFeld(roh.chunk);
+  const chunkId = blankeChunkId(textFeld(roh.chunk));
   if (!satz) return verworfen("schema", "Satz fehlt");
   if (satz.length > MAX_SATZ) return verworfen("schema", "Satz ist länger als ein Satz");
   if (!zitat) {
@@ -668,6 +668,23 @@ function rohUndGeparst(roh: unknown): Record<string, unknown> | string {
   return roh;
 }
 
+/**
+ * Entfernt das `werk:`-Präfix einer vom Modell genannten Chunk-ID.
+ *
+ * Der Prompt zeigt jeden Chunk als `[werk:<id>]` (siehe die Chunk-Block-
+ * Funktion weiter unten), die Nachschlage-Map ist aber nach der blanken ID
+ * geschlüsselt, und das Präfix setzen die Anker-Bauer selbst wieder davor.
+ * Ein Modell, das die ID so zurückgibt, wie es sie gelesen hat, ist damit
+ * nicht im Unrecht — es wurde bis hierher nur verworfen. Am 25.12.2026 fielen
+ * so 8 von 8 Kandidaten des Abschnitts teil-vi-resonanzimperativ mit
+ * `chunk-unbekannt` heraus, obwohl alle acht IDs existieren und alle acht im
+ * Fenster des Abschnitts liegen (nachgerechnet, Lauf 51866618158).
+ */
+function blankeChunkId<T extends string | null | undefined>(value: T): T {
+  if (typeof value !== "string") return value;
+  return (value.startsWith("werk:") ? value.slice("werk:".length) : value) as T;
+}
+
 function istObjekt(v: unknown): v is Record<string, unknown> {
   return !!v && typeof v === "object" && !Array.isArray(v);
 }
@@ -692,7 +709,7 @@ function optionalesZitat(
   if (zitatLeer && chunkLeer) return null;
   if (zitatLeer || chunkLeer) return "kaputt";
   if (typeof o.zitat !== "string" || typeof o.chunk !== "string") return "kaputt";
-  return { zitat: o.zitat.trim(), chunk: o.chunk.trim() };
+  return { zitat: o.zitat.trim(), chunk: blankeChunkId(o.chunk.trim()) };
 }
 
 function verworfen(grund: string, hinweis: string): { verworfen: VerworfenEintrag } {
