@@ -63,6 +63,7 @@ import { fuehreReview, type ReviewAktion } from "./apparat/review.js";
 import { validateApparat } from "./apparat/validate.js";
 import {
   artefaktPfad,
+  zieheArtefaktNach,
   exportJson,
   fasseZusammen,
   findeLeaks,
@@ -619,6 +620,14 @@ function cmdApparatReview(): void {
       actor: flag("actor"),
       ts: now(),
       dryRun: has("dry-run"),
+      // Das Artefakt muss im selben Vorgang nachgezogen werden, sonst ist
+      // `aufgenommen` unerreichbar (siehe `nachziehen` in review.ts).
+      nachziehen: {
+        dateien: [artefaktPfad(ROOT)],
+        ausfuehren: () => {
+          zieheArtefaktNach(ROOT, () => loadApparat().dateien);
+        },
+      },
       pruefen: () => validateApparat({}),
     });
     console.log(ergebnis.text);

@@ -2,10 +2,175 @@
   "art": "begruendungsgang",
   "fassung": 1,
   "hinweis": "Formale Prüfungen sind gültig relativ zu Prämissen.",
-  "anzahl": 0,
-  "thesen": [],
+  "anzahl": 15,
+  "thesen": [
+    {
+      "id": "THS-als-gestaltungsprinzip-verlangt-der-resonanzimpe@v1",
+      "status": "aufgenommen",
+      "art": "folgerung",
+      "satz": "Als Gestaltungsprinzip verlangt der Resonanzimperativ die Veränderung von Systemstrukturen statt bloßer individueller Haltungen.",
+      "zitat": "Er verlangt eine Veränderung der Strukturen, nicht nur der Haltungen.",
+      "spannungen": [
+        "resonanzimperativ-kritik"
+      ]
+    },
+    {
+      "id": "THS-auf-quantifizierung-optimierte-digitale-architek@v1",
+      "status": "aufgenommen",
+      "art": "abgrenzung",
+      "satz": "Auf Quantifizierung optimierte digitale Architekturen verwechseln reines Echo mit echter Resonanz.",
+      "zitat": "Diese Metriken messen Schwingung ohne Transformation und verwechseln Echo mit Resonanz.",
+      "spannungen": [
+        "resonanzimperativ-kritik"
+      ]
+    },
+    {
+      "id": "THS-bedingungen-der-moeglichkeit@v1",
+      "status": "aufgenommen",
+      "art": "abgrenzung",
+      "satz": "Auch wenn Resonanz nicht herstellbar ist, können die Bedingungen ihrer Möglichkeit bewusst gestaltet werden.",
+      "zitat": "Auch wenn Resonanz nicht herstellbar ist, können die Bedingungen ihrer Möglichkeit bewusst gestaltet werden.",
+      "spannungen": [
+        "epistemologische-wendung-rosa"
+      ]
+    },
+    {
+      "id": "THS-das-handlungsprinzip-der-praktischen-resonanzver@v1",
+      "status": "aufgenommen",
+      "art": "these",
+      "satz": "Das Handlungsprinzip der praktischen Resonanzvernunft besteht im Entfalten von Möglichkeiten, die durch die Begegnung aktualisiert werden.",
+      "zitat": "Handeln ist das Entfalten von Möglichkeiten, die durch die Begegnung aktualisiert werden.",
+      "spannungen": [
+        "resonanzimperativ-kritik"
+      ]
+    },
+    {
+      "id": "THS-der-resonanzimperativ-transformiert-kants-handlu@v1",
+      "status": "aufgenommen",
+      "art": "these",
+      "satz": "Der Resonanzimperativ transformiert Kants Handlungsmaxime in das Gebot zur Bewahrung der Resonanzbedingungen.",
+      "zitat": "Handle so, dass dein Handeln die Bedingungen der Möglichkeit von Resonanz bewahrt.",
+      "spannungen": [
+        "resonanzimperativ-kritik"
+      ]
+    },
+    {
+      "id": "THS-die-eliminierung-von-widerstand-durch-friktionsl@v1",
+      "status": "aufgenommen",
+      "art": "these",
+      "satz": "Die Eliminierung von Widerstand durch friktionsloses Interface-Design zerstört die Ermöglichungsbedingung von Resonanz.",
+      "zitat": "Ein Interface, das jeden Widerstand eliminiert, eliminiert damit auch die Bedingung der Möglichkeit von Resonanz.",
+      "spannungen": [
+        "resonanzimperativ-kritik"
+      ]
+    },
+    {
+      "id": "THS-die-oekonomische-logik-des-ueberwachungskapitali@v1",
+      "status": "aufgenommen",
+      "art": "abgrenzung",
+      "satz": "Die ökonomische Logik des Überwachungskapitalismus untergräbt systematisch die formalen Bedingungen resonanter Erkenntnis.",
+      "zitat": "Für die Resonanzvernunft ist diese Diagnose von fundamentaler Bedeutung, weil sie zeigt, dass die drei formalen Bedingungen resonanter Erkenntnis systematisch untergraben werden.",
+      "spannungen": [
+        "resonanzimperativ-kritik"
+      ]
+    },
+    {
+      "id": "THS-neue-resonanzachsen@v1",
+      "status": "aufgenommen",
+      "art": "abgrenzung",
+      "satz": "Sie behauptet, dass die Begegnung mit maschineller Intelligenz neue Resonanzachsen eröffnen kann, die in rein menschlichen Konstellationen nicht zugänglich sind.",
+      "zitat": "Sie behauptet, dass die Begegnung mit maschineller Intelligenz neue Resonanzachsen eröffnen kann, die in rein menschlichen Konstellationen nicht zugänglich sind.",
+      "spannungen": [
+        "epistemologische-wendung-rosa"
+      ]
+    },
+    {
+      "id": "THS-praktische-resonanzvernunft-begreift-handeln-nic@v1",
+      "status": "aufgenommen",
+      "art": "these",
+      "satz": "Praktische Resonanzvernunft begreift Handeln nicht als zweckrationalen Eingriff eines isolierten Subjekts, sondern als Antwort.",
+      "zitat": "Sie versteht Handeln nicht als Eingriff, sondern als Antwort.",
+      "spannungen": [
+        "resonanzimperativ-kritik"
+      ]
+    },
+    {
+      "id": "THS-resonantes-handeln-im-digitalen-kontext-erforder@v1",
+      "status": "aufgenommen",
+      "art": "these",
+      "satz": "Resonantes Handeln im digitalen Kontext erfordert Offenheit, Irritierbarkeit und die Erfahrung von Widerständigkeit gegenüber der Technologie.",
+      "zitat": "Resonantes Handeln erfüllt alle drei Bedingungen: Der Handelnde begegnet dem technologischen Anderen mit Offenheit (er weiß nicht im Voraus, was die Begegnung hervorbringen wird), lässt sich irritieren (er ist bereit, seine Absichten im Licht der maschinellen Antwort zu revidieren) und erfährt Widerständigkeit (die Maschine ist nicht bloß Werkzeug, sondern Gegenüber, das Eigenes einbringt).",
+      "spannungen": [
+        "resonanzimperativ-kritik"
+      ]
+    },
+    {
+      "id": "THS-resonanz-ist-beziehungsgeschehen@v1",
+      "status": "aufgenommen",
+      "art": "abgrenzung",
+      "satz": "Resonanz ist nicht Eigenschaft einer Beziehung, sondern das Beziehungsgeschehen selbst – vor jeder Subjekt-Objekt-Trennung.",
+      "zitat": "Resonanz ist nicht Eigenschaft einer Beziehung, sondern das Beziehungsgeschehen selbst – vor jeder Subjekt-Objekt-Trennung.",
+      "spannungen": [
+        "epistemologische-wendung-rosa"
+      ]
+    },
+    {
+      "id": "THS-rosa-ausgangspunkt-nicht-horizont@v1",
+      "status": "aufgenommen",
+      "art": "folgerung",
+      "satz": "Rosa bleibt damit ein entscheidender Ausgangspunkt, aber nicht der Horizont der Resonanzvernunft.",
+      "zitat": "Rosa bleibt damit ein entscheidender Ausgangspunkt, aber nicht der Horizont der Resonanzvernunft.",
+      "spannungen": [
+        "epistemologische-wendung-rosa"
+      ]
+    },
+    {
+      "id": "THS-rosa-qualitaet-einer-beziehung@v1",
+      "status": "aufgenommen",
+      "art": "these",
+      "satz": "Rosa versteht Resonanz als Qualität einer Beziehung zwischen Subjekt und Welt.",
+      "zitat": "Rosa versteht Resonanz als Qualität einer Beziehung zwischen Subjekt und Welt.",
+      "spannungen": [
+        "epistemologische-wendung-rosa"
+      ]
+    },
+    {
+      "id": "THS-verschiebung-zur-antwortfrage@v1",
+      "status": "aufgenommen",
+      "art": "abgrenzung",
+      "satz": "Die Verschiebung von der Wahrheitsfrage zur Antwortfrage (Abschnitt 4.1) ist der Kern dieser Wendung.",
+      "zitat": "Die Verschiebung von der Wahrheitsfrage zur Antwortfrage (Abschnitt 4.1) ist der Kern dieser Wendung.",
+      "spannungen": [
+        "epistemologische-wendung-rosa"
+      ]
+    }
+  ],
   "definitionen": [],
-  "argumente": [],
+  "argumente": [
+    {
+      "id": "ARG-vierfache-abgrenzung-rosa@v1",
+      "status": "aufgenommen",
+      "schlussform": "deduktiv",
+      "praemissen": [
+        "THS-rosa-qualitaet-einer-beziehung@v1",
+        "THS-resonanz-ist-beziehungsgeschehen@v1",
+        "THS-neue-resonanzachsen@v1",
+        "THS-bedingungen-der-moeglichkeit@v1",
+        "THS-verschiebung-zur-antwortfrage@v1"
+      ],
+      "folgerung": "THS-rosa-ausgangspunkt-nicht-horizont@v1",
+      "karte": "Der Gang liest Teil V, Abschnitt 1.3, als Ableitung. Fünf Thesen tragen ihn, jede ein wörtliches Werkzitat, keine ein Grundsatz. Die Folgerung ist die Schlusszeile des Abschnitts, ebenfalls wörtlich.\n\nDie Schlussform deduktiv nennt das Muster dieser Lesart. Sie ist nicht bestätigt: lesart_bestaetigt_von bleibt null. Es gibt keinen Befund. Ob der Gang trägt, ist offen, solange die Prämissen keine Grundsätze sind und kein anderes Argument sie als Folgerung ausweist.\n\nPrämissen: THS-rosa-qualitaet-einer-beziehung@v1, THS-resonanz-ist-beziehungsgeschehen@v1, THS-neue-resonanzachsen@v1, THS-bedingungen-der-moeglichkeit@v1, THS-verschiebung-zur-antwortfrage@v1.\n\nFolgerung: THS-rosa-ausgangspunkt-nicht-horizont@v1.",
+      "spannungen": [
+        "epistemologische-wendung-rosa"
+      ],
+      "einwaende": [],
+      "befunde": [],
+      "formalisierung": {
+        "notation": "argumentkarte",
+        "lesart": "Die vier Abgrenzungen und die im Werk wiedergegebene Bestimmung Rosas werden als Prämissen gelesen, die Schlusszeile des Abschnitts als Folgerung. Ob der Gang deduktiv trägt, ist nicht geprüft."
+      }
+    }
+  ],
   "quellen": [],
   "einwaende": [],
   "erwiderungen": [],

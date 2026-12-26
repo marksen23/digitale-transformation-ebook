@@ -440,6 +440,24 @@ function wiederherstellen(dir: string, stand: Map<string, Buffer>): void {
   }
 }
 
+/** Schnappschuss von Dateien ausserhalb des Apparat-Verzeichnisses. `null` = gab es nicht. */
+function externerStand(dateien: readonly string[]): Map<string, Buffer | null> {
+  const m = new Map<string, Buffer | null>();
+  for (const f of dateien) m.set(f, fs.existsSync(f) ? fs.readFileSync(f) : null);
+  return m;
+}
+
+function externWiederherstellen(stand: Map<string, Buffer | null>): void {
+  for (const [f, buf] of stand) {
+    if (buf === null) {
+      if (fs.existsSync(f)) fs.unlinkSync(f);
+      continue;
+    }
+    fs.mkdirSync(path.dirname(f), { recursive: true });
+    fs.writeFileSync(f, buf);
+  }
+}
+
 function schreibe(dir: string, plan: ReviewPlan): void {
   for (const s of plan.schritte) {
     const file = path.join(dir, s.rel);
@@ -462,17 +480,29 @@ export function fuehreReview(opts: {
   ts: string;
   dryRun?: boolean;
   pruefen?: () => Problem[];
+  /**
+   * Zieht abgeleitete Artefakte im selben Schreibvorgang nach, bevor `pruefen`
+   * misst. Ohne das ist `aufgenommen` unerreichbar: der Veröffentlichungs-
+   * Wächter verlangt ein Artefakt, das die neuen Einträge enthält, geschrieben
+   * wird es aber erst vom Export — also nach der Prüfung, die den Statuswechsel
+   * längst zurückgerollt hat. `dateien` gehören deshalb mit in den Schnappschuss:
+   * sonst bliebe bei einem Rollback ein halb nachgezogenes Artefakt stehen.
+   */
+  nachziehen?: { dateien: readonly string[]; ausfuehren: () => void };
 }): ReviewErgebnis {
   const bestand = opts.bestand ?? loadApparat(opts.dir);
   const plan = planeReview(bestand, opts.ziel, opts.aktion, opts.actor, opts.ts);
   const text = formatReview(plan);
   if (opts.dryRun) return { plan, text, geschrieben: false };
   const stand = snapshot(opts.dir);
+  const extern = externerStand(opts.nachziehen?.dateien ?? []);
   schreibe(opts.dir, plan);
+  opts.nachziehen?.ausfuehren();
   if (opts.pruefen) {
     const fehler = opts.pruefen().filter(p => p.schwere === "fehler");
     if (fehler.length) {
       wiederherstellen(opts.dir, stand);
+      externWiederherstellen(extern);
       throw new Error(
         fehler.map(p => `${p.id} ${p.regel}: ${p.detail}`).join("\n")
       );
