@@ -468,14 +468,17 @@ Prosa-Schwelle ändert, muss zwei Repos anfassen; die Apparat-Schwelle liegt
 allein in `scripts/metawerk/apparat/export.ts` und speist nur
 `client/public/metawerk-apparat.json` und die Route `/begruendungsgang` in
 diesem Repo. **Seit 26.12.2026 ist der Begründungsgang öffentlich**: die 14
-Thesen und das Pilot-Argument stehen auf `aufgenommen`, das Artefakt trägt 15
-Einträge. Die Seite zeigt den Gang als Argument (5 wörtliche Prämissen,
-Schlussform, Folgerung) und darunter die **8 freistehenden Thesen** aus dem
-Apparat-Lauf, die noch kein Argument verbindet. Das Argument nennt seine eigene
-Einschränkung mit: `lesart_bestaetigt_von` bleibt null, es gibt keinen Befund,
-und seine fünf Prämissen sind keine Grundsätze — daher die 5 Warnungen
-`unbegruendete-praemisse`, die kein Mangel der Daten sind, sondern die offene
-Begründungslage. Dabei wurden
+Thesen und **vier Argumente** stehen auf `aufgenommen`, das Artefakt trägt 18
+Einträge. Die Seite zeigt jeden Gang mit wörtlichen Prämissen, Schlussform und
+Folgerung; darunter nennt der Abschnitt „Thesen" die Sätze, die noch kein
+Argument verbindet — nach dem Lauf `apparat-argumente` (26.12.) ist das **eine**
+von ursprünglich acht (die über Echo und Quantifizierung). Die Argumente nennen
+ihre Einschränkung selbst mit: `lesart_bestaetigt_von` bleibt überall null, es
+gibt keinen Befund, und **kein einziger Satz im Apparat ist ein Grundsatz** —
+daher die 9 Warnungen `unbegruendete-praemisse`, die kein Mangel der Daten sind,
+sondern die offene Begründungslage. Zwei der drei neuen Argumente tragen nur
+eine Prämisse; das ist zulässig und bleibt eine Autoren-, keine Prüffrage.
+Dabei wurden
 **6 Quellen-Referenzen bereinigt** — die `QLL-werk-*` der sechs Pilot-Thesen
 fallen an E8 heraus (`stelle.bestaetigt_von: null`), die Thesen stehen also
 **ohne ihren Beleg** draußen. Das ist gewollt (ein unbestätigter Beleg wäre eine

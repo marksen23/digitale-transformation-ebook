@@ -2,7 +2,7 @@
   "art": "begruendungsgang",
   "fassung": 1,
   "hinweis": "Formale Prüfungen sind gültig relativ zu Prämissen.",
-  "anzahl": 15,
+  "anzahl": 18,
   "thesen": [
     {
       "id": "THS-als-gestaltungsprinzip-verlangt-der-resonanzimpe@v1",
@@ -147,6 +147,64 @@
   ],
   "definitionen": [],
   "argumente": [
+    {
+      "id": "ARG-friktionslosigkeit-untergraebt-resonantes-handeln@v1",
+      "status": "aufgenommen",
+      "schlussform": "abduktiv",
+      "praemissen": [
+        "THS-die-eliminierung-von-widerstand-durch-friktionsl@v1",
+        "THS-resonantes-handeln-im-digitalen-kontext-erforder@v1"
+      ],
+      "folgerung": "THS-die-oekonomische-logik-des-ueberwachungskapitali@v1",
+      "karte": "Resonantes Handeln setzt die Konfrontation mit Widerständigkeit voraus. Wenn technische Architekturen systematisch auf Friktionslosigkeit ausgelegt sind und Widerstände tilgen, werden damit die Bedingungen für ein solches Handeln untergraben. Diese Zerstörung der Ermöglichungsbedingungen deckt sich mit der ökonomischen Logik des Überwachungskapitalismus, der auf reibungslose Verhaltensvorhersage statt auf störende Resonanzmomente setzt.",
+      "spannungen": [
+        "resonanzimperativ-kritik"
+      ],
+      "einwaende": [],
+      "befunde": [],
+      "formalisierung": {
+        "notation": "argumentkarte",
+        "lesart": "Architekturkritische Lesart der Entfremdung"
+      }
+    },
+    {
+      "id": "ARG-handlung-als-antwort-und-entfaltung@v1",
+      "status": "aufgenommen",
+      "schlussform": "deduktiv",
+      "praemissen": [
+        "THS-praktische-resonanzvernunft-begreift-handeln-nic@v1"
+      ],
+      "folgerung": "THS-das-handlungsprinzip-der-praktischen-resonanzver@v1",
+      "karte": "Versteht man Handeln nicht mehr als isolierten Eingriff eines Subjekts in eine objektive Außenwelt, sondern als antwortenden Bezug, transformiert sich das Handlungsprinzip. Das Agieren erweist sich dann als Vollzug und Entfaltung latenter Möglichkeiten, die erst im Beziehungsgeschehen der Begegnung freigesetzt werden.",
+      "spannungen": [
+        "resonanzimperativ-kritik"
+      ],
+      "einwaende": [],
+      "befunde": [],
+      "formalisierung": {
+        "notation": "argumentkarte",
+        "lesart": "Relational-handlungstheoretische Lesart"
+      }
+    },
+    {
+      "id": "ARG-resonanzimperativ-zu-strukturgestaltung@v1",
+      "status": "aufgenommen",
+      "schlussform": "transzendental",
+      "praemissen": [
+        "THS-der-resonanzimperativ-transformiert-kants-handlu@v1"
+      ],
+      "folgerung": "THS-als-gestaltungsprinzip-verlangt-der-resonanzimpe@v1",
+      "karte": "Wird der kategorische Imperativ dahingehend transformiert, dass das Handeln die Bedingungen der Möglichkeit von Resonanz bewahren muss, zielt das Gebot nicht bloß auf eine innere Haltung des Subjekts. Da Resonanzbedingungen in materiellen und soziotechnischen Kontexten verankert sind, erfordert ihre Ermöglichung und Bewahrung die aktive Gestaltung und Veränderung der institutionellen und technischen Strukturen selbst.",
+      "spannungen": [
+        "resonanzimperativ-kritik"
+      ],
+      "einwaende": [],
+      "befunde": [],
+      "formalisierung": {
+        "notation": "argumentkarte",
+        "lesart": "Strukturelle Lesart der praktischen Resonanzvernunft"
+      }
+    },
     {
       "id": "ARG-vierfache-abgrenzung-rosa@v1",
       "status": "aufgenommen",
