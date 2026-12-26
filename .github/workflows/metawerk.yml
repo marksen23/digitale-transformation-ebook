@@ -209,7 +209,16 @@ jobs:
           path: content/metawerk/
           if-no-files-found: ignore
 
+      # Ein Lauf auf einem anderen Ref ist ein reiner PRÜF-Lauf: er legt sein
+      # Ergebnis als Artefakt ab und öffnet KEINEN PR (docs: CLAUDE.md #16).
+      # Diese Bedingung fehlte bis zum 26.12.2026 — der Artefakt-Schritt oben
+      # trug sie, dieser nicht, und so öffnete jeder Prüf-Lauf zusätzlich einen
+      # Entwurfs-PR gegen main (beobachtet an #241, Lauf 51939256870, dessen
+      # Argument der eigentliche Lauf auf main dann ein zweites Mal baute).
+      # Vierzehntes Vorkommen des Musters: die Regel stand dokumentiert und zur
+      # Hälfte implementiert, die zweite Stelle erfuhr nichts davon.
       - name: Draft-PR zur Prüfung
+        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ secrets.METAWERK_PAT || secrets.GITHUB_TOKEN }}
           HAS_PAT: ${{ secrets.METAWERK_PAT != '' }}

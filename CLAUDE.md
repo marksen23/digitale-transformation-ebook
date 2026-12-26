@@ -612,6 +612,24 @@ ein Fix am Metawerk war also erst nach seinem Merge belegbar. Jetzt baut der
 Workflow den Dispatch-Ref: auf `main` wie bisher mit Draft-PR, auf jedem
 anderen Ref ein reiner Prüf-Lauf mit Artefakt `metawerk-pruef-<run_id>` und
 ohne PR — dieselbe Trennung wie in `validate-corpus.yml` (#11).
+
+**Und „ohne PR" galt nur halb (26.12.2026).** Der Artefakt-Schritt trug
+`if: github.ref != 'refs/heads/main'`, der PR-Schritt trug **gar keine**
+Bedingung — jeder Prüf-Lauf öffnete also zusätzlich einen Draft-PR gegen `main`.
+Beobachtet an #241 (Lauf `51939256870`): dessen Argument baute der eigentliche
+Lauf auf `main` danach ein zweites Mal, inhaltlich gleich, im Wortlaut anders.
+Zwei Fassungen desselben Gangs hätten nebeneinander im Apparat gestanden, und
+weil der Apparat append-only ist, wäre die eine danach nur noch auf `verworfen`
+zu setzen, nicht zu entfernen. Seitdem hängt der PR-Schritt an
+`github.ref == 'refs/heads/main'`. Wächter:
+`scripts/__tests__/metawerkPruefLauf.test.ts` prüft **die Regel, nicht den
+Schritt** — jeder Schritt, der nach außen schreibt (`git push`, `gh pr create`,
+schreibende `gh api`-Aufrufe), muss am main-Ref hängen, und Artefakt und PR
+schließen sich gegenseitig aus. Am alten Stand schlägt er mit
+„`Draft-PR zur Prüfung` schreibt nach außen und hat keine Ref-Bedingung" an.
+Vierzehntes Vorkommen des Musters — hier war die Regel sogar schon **zur Hälfte
+implementiert**, was sie am besten versteckte: der Schritt daneben tat ja das
+Richtige.
 ---
 
 ### 17. „Im Werk-Reader fehlen Reflexionen / Kapitel, oder eine Reflexion steht beim falschen Band“
