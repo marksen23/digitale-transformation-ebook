@@ -8,7 +8,7 @@
  *
  * Navigation auf Klick:
  *   area         → hit.anchor direkt (die Ziel-Route selbst)
- *   chapter      → /?chapter=<id>     (Home.tsx liest Param, navigateTo)
+ *   chapter      → /werk/<id>        (Lesemodus)
  *   concept      → /begriffsnetz?node=<id>  (ConceptGraphPage liest Param)
  *   philosopher  → /philosophie?id=<id>     (PhilosophyPage hört das schon)
  */
@@ -37,7 +37,7 @@ export function GlobalSearch() {
     if (hit.type === "area") {
       navigate(hit.anchor ?? "/");
     } else if (hit.type === "chapter") {
-      navigate(`/?chapter=${encodeURIComponent(hit.id)}`);
+      navigate(`/werk/${encodeURIComponent(hit.id)}`);
     } else if (hit.type === "concept") {
       navigate(`/begriffsnetz?node=${encodeURIComponent(hit.id)}`);
     } else if (hit.type === "philosopher") {

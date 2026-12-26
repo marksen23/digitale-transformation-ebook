@@ -22,6 +22,7 @@ import SectionLabel from "@/components/SectionLabel";
 import SiteFooter from "@/components/SiteFooter";
 import { loadResonanzenIndexLazy, broadcastIndexStale, type ResonanzEntry } from "@/lib/resonanzenIndex";
 import { loadErkenntnisse, type Erkenntnis } from "@/lib/erkenntnisse";
+import { resolveWerkChapter } from "@/lib/werkRoute";
 import {
   citeStelle, erkenntnisseByChunk, fallbackParagraphId, paragraphAnchor, paragraphPermalink, threadsByChunk,
   type MarginErkenntnis, type MarginThread,
@@ -144,7 +145,7 @@ export default function WerkPage() {
     if (!ebook) return null;
     const wanted = params?.chapter;
     if (wanted) {
-      const ch = ebook.chapters.find(c => c.id === wanted && c.content);
+      const ch = resolveWerkChapter(ebook.chapters, wanted);
       if (ch) return ch;
     }
     // Auto-Resume: zuletzt gelesenes Kapitel wiederherstellen

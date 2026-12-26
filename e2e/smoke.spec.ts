@@ -101,3 +101,46 @@ test("Werk merkt sich gelesene Kapitel, das nächste bleibt ungelesen", async ({
   await expect(page).not.toHaveURL(/teil6/);
   await expect(page.getByRole("button", { name: "Als gelesen markieren" })).toBeVisible();
 });
+
+test("Lesen auf der Titelseite führt nach /werk, die frühere Ansicht bleibt erreichbar", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Lesen", exact: true }).click();
+  await expect(page).toHaveURL(/\/werk$/);
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+
+  await page.goto("/");
+  await page.getByRole("button", { name: "Ansicht mit Übersetzung und Glossar im Text" }).click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator("[data-content-protected] h1, [data-content-protected] h2").filter({ hasText: "Vorwort" }).first()).toBeVisible();
+
+  // Aus der früheren Ansicht zurück: dasselbe Kapitel, nicht der Anfang.
+  await page.getByTitle("Menü").click();
+  await page.getByRole("button", { name: "Kapitel im Lesemodus öffnen" }).click();
+  await expect(page).toHaveURL(/\/werk\/vorwort$/);
+
+  // Band-Titelseiten kennt /werk nicht: dort beginnt das erste Kapitel des Bandes.
+  await page.evaluate(() => localStorage.setItem("ebook-chapter", JSON.stringify("band2-title")));
+  await page.goto("/");
+  // Die Startseite zeigt trotzdem die Titelseite, der Link setzt dort fort.
+  await expect(page.getByRole("button", { name: "Lesen", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Ansicht mit Übersetzung und Glossar im Text" }).click();
+  await page.getByTitle("Menü").click();
+  await page.getByRole("button", { name: "Kapitel im Lesemodus öffnen" }).click();
+  await expect(page).toHaveURL(/\/werk\/band2-prolog$/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Prolog");
+});
+
+test("Kapiteltreffer der Suche und der Passagen-Link öffnen den Lesemodus", async ({ page }) => {
+  await page.goto("/resonanzen");
+  // Vor dem ersten Rendern hört noch niemand auf Strg+K.
+  await expect(page.locator("h1").first()).toBeVisible();
+  await page.keyboard.press("Control+k");
+  await page.getByRole("dialog").getByRole("combobox").or(page.getByRole("dialog").getByRole("textbox")).first().fill("Hören im Rauschen");
+  await page.getByRole("dialog").getByText("Das Hören im Rauschen").first().click();
+  await expect(page).toHaveURL(/\/werk\/band3-kap3$/);
+
+  await page.goto("/resonanz/MXPWE74C-E2FC8678");
+  await page.getByRole("link", { name: /zur Passage im Werk/ }).click();
+  await expect(page).toHaveURL(/\/werk\/band3-kap3#absatz-/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Das Hören im Rauschen");
+});

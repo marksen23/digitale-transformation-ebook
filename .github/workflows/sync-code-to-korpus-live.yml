@@ -1,8 +1,7 @@
 name: Sync Code nach korpus-live
 
 # Die Gegenrichtung zu sync-korpus-live.yml: trägt den Code-Stand von main
-# nach korpus-live, damit der nächtliche Rebuild dort nicht mit alten
-# Skripten läuft. Übertragen wird das KOMPLEMENT der Datenpfade aus
+# nach korpus-live, damit der Rebuild dort nicht mit alten Skripten läuft. Übertragen wird das KOMPLEMENT der Datenpfade aus
 # .github/scripts/korpus-datenpfade.sh — kein eigenes Namensverzeichnis,
 # das altert (CLAUDE.md Fallstrick #20).
 #
@@ -19,16 +18,25 @@ name: Sync Code nach korpus-live
 #
 # Dieser Sync legt auch Kopien der beiden Sync-Workflows auf korpus-live ab.
 # Die sind wirkungslos: GitHub startet geplante Läufe nur vom Default-Branch
-# (main, geprüft am 23.12.2026), und keiner der beiden hat einen push-Trigger.
+# (main, geprüft am 23.12.2026), und der push-Trigger hier hört nur auf main.
 #
-# Mit dem Actions-GITHUB_TOKEN startet dieser Push KEINEN validate-corpus-
-# Lauf (GitHubs Schutz gegen rekursive Läufe). Der neue Code wirkt dann ab
-# dem nächsten Daten-Commit, also binnen Stunden. Liegt SYNC_PR_TOKEN vor,
-# läuft der Rebuild sofort.
+# Dieser Push ist der EINZIGE Weg, auf dem eine Änderung an Build-Skripten
+# den Rebuild auslöst (validate-corpus.yml hört nur auf korpus-live). Mit
+# dem Actions-GITHUB_TOKEN startet er keinen Lauf (GitHubs Schutz gegen
+# rekursive Läufe); der neue Code wirkt dann erst ab dem nächsten
+# Daten-Commit. Mit SYNC_PR_TOKEN läuft der Rebuild sofort, sofern der Sync
+# etwas trägt, das der Rebuild ausführt oder liest.
 
 on:
+  # Bei JEDEM Push auf main, bewusst ohne `paths`: was Code ist, entscheidet
+  # die Pfadliste unten, und eine zweite Aufzählung hier würde altern
+  # (#20). Ohne Code-Unterschied endet der Lauf ohne Commit. Bis 26.12.2026
+  # lief der Sync nur täglich, der Rebuild nach einem Merge also mit altem
+  # Code (CLAUDE.md #27).
+  push:
+    branches: [main]
   schedule:
-    - cron: "17 3 * * *" # täglich 03:17 UTC, vor dem Daten-Sync um 04:00
+    - cron: "17 3 * * *" # täglich 03:17 UTC, Netz für einen verpassten Push
   workflow_dispatch:
     inputs:
       dry_run:
@@ -60,7 +68,7 @@ jobs:
         run: |
           set -euo pipefail
           if [ "${HAS_PAT:-false}" = "true" ]; then
-            echo "[token] SYNC_PR_TOKEN — der Push startet sofort einen validate-corpus-Lauf"
+            echo "[token] SYNC_PR_TOKEN — aendert der Push Rebuild-Code, startet er sofort einen validate-corpus-Lauf"
           else
             echo "::warning title=Kein SYNC_PR_TOKEN::Der Push laeuft ueber GITHUB_TOKEN und startet deshalb KEINEN validate-corpus-Lauf. Der neue Code auf korpus-live wird erst beim naechsten Daten-Commit wirksam geprueft, also binnen Stunden statt sofort. Abhilfe: Repo-Secret SYNC_PR_TOKEN setzen (fine-grained PAT auf dieses Repo, Contents: write + Pull requests: write)."
           fi

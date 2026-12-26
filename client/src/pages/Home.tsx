@@ -74,7 +74,13 @@ export default function Home() {
   const [loadError, setLoadError] = useState(false);
 
   // Navigation
-  const [currentId, setCurrentId] = useLocalStorage<string>('ebook-chapter', '__cover__');
+  // „/" beginnt immer mit der Titelseite. Das zuletzt offene Kapitel dieser
+  // Ansicht bleibt gemerkt, der Link auf der Titelseite setzt dort fort.
+  const [currentId, setCurrentId] = useState('__cover__');
+  const [lastChapter, setLastChapter] = useLocalStorage<string>('ebook-chapter', '__cover__');
+  useEffect(() => {
+    if (currentId !== '__cover__') setLastChapter(currentId);
+  }, [currentId, setLastChapter]);
   const [sidebarOpen, setSidebarOpen] = useState(() => typeof window !== 'undefined' && window.innerWidth >= 768);
   const [expandedParts, setExpandedParts] = useState<Set<string>>(new Set());
   const [burgerMenuOpen, setBurgerMenuOpen] = useState(false);
@@ -212,7 +218,7 @@ export default function Home() {
     return () => { live = false; };
   }, [currentId, searchOpen, bodyReady]);
 
-  // M7: ?chapter=<id> Deep-Link — wird von der globalen Cmd-K-Suche genutzt.
+  // M7: ?chapter=<id> Deep-Link — öffnet diese Ansicht; ältere Links nutzen ihn.
   // Wenn der Param gesetzt ist und das Kapitel existiert, dorthin navigieren.
   useEffect(() => {
     if (!ebook) return;
@@ -904,8 +910,10 @@ export default function Home() {
           </div>
 
           <div className="flex flex-col sm:flex-row gap-3 justify-center pt-4">
+            {/* „Lesen" führt wie auf dem Telefon in den Lesemodus /werk; die
+                frühere Ansicht hängt am Link unter den Knöpfen. */}
             <button
-              onClick={() => navigateTo('vorwort')}
+              onClick={() => setLocation(localizeHref("/werk", locale))}
               // amber-700 statt -600: weiß auf amber-600 = 3.2:1 (unter WCAG AA).
               // amber-700 ≈ 5:1 → AA erfüllt. Hover eine Stufe heller (-600).
               className="px-8 py-3 bg-amber-700 hover:bg-amber-600 text-white rounded-lg font-medium transition-colors text-sm"
@@ -941,6 +949,14 @@ export default function Home() {
               PDF
             </a>
           </div>
+          {/* Übersetzung, Glossar im Text, OpenDyslexic und Spracheingabe
+              gibt es nur hier, nicht in /werk. */}
+          <button
+            onClick={() => navigateTo(ebook.chapters.some(c => c.id === lastChapter) ? lastChapter : 'vorwort')}
+            className="text-stone-400 hover:text-amber-400 text-xs font-serif italic underline underline-offset-4 transition-colors"
+          >
+            {tr("home.classicReader")}
+          </button>
           <DailyInsight />
           <NewsletterSignup tone="cover" />
         </div>
@@ -1491,11 +1507,17 @@ export default function Home() {
               >
                 <div className="py-1">
                   <button
-                    onClick={() => { navigateTo('vorwort'); setBurgerMenuOpen(false); }}
+                    onClick={() => {
+                      setBurgerMenuOpen(false);
+                      // Band-Titelseiten gibt es nur hier; /werk beginnt mit dem Kapitel danach.
+                      const from = ebook.chapters.findIndex(c => c.id === currentId);
+                      const target = ebook.chapters.slice(Math.max(from, 0)).find(c => !c.isTitlePage);
+                      setLocation(localizeHref(currentId === '__cover__' || !target ? "/werk" : `/werk/${target.id}`, locale));
+                    }}
                     className={`w-full text-left px-4 py-2.5 text-sm flex items-center gap-3 transition-colors ${darkMode ? 'text-stone-200 hover:bg-stone-700' : 'text-stone-700 hover:bg-stone-100'}`}
                   >
                     <BookOpen size={16} className="text-amber-500 flex-none" />
-                    Beginnen zu Lesen
+                    {currentId === '__cover__' ? "Beginnen zu Lesen" : "Kapitel im Lesemodus öffnen"}
                   </button>
                   {!isInstalled && (installPrompt || isIos) && (
                     <button
