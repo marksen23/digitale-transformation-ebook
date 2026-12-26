@@ -525,7 +525,7 @@ export default function ResonanzenPage() {
                 // In-Page-Scroll (Ziel ist sonst evtl. nicht gerendert).
                 navigate(`/resonanz/${encodeURIComponent(hit.id)}`);
               } else if (hit.type === "chapter") {
-                navigate(`/?chapter=${encodeURIComponent(hit.id)}`);
+                navigate(`/werk/${encodeURIComponent(hit.id)}`);
               } else if (hit.type === "concept") {
                 navigate(`/begriffsnetz?node=${encodeURIComponent(hit.id)}`);
               } else if (hit.type === "philosopher") {

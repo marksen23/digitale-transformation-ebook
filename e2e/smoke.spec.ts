@@ -121,8 +121,24 @@ test("Lesen auf der Titelseite führt nach /werk, die frühere Ansicht bleibt er
   // Band-Titelseiten kennt /werk nicht: dort beginnt das erste Kapitel des Bandes.
   await page.evaluate(() => localStorage.setItem("ebook-chapter", JSON.stringify("band2-title")));
   await page.goto("/");
+  // Die Startseite zeigt trotzdem die Titelseite, der Link setzt dort fort.
+  await expect(page.getByRole("button", { name: "Lesen", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Ansicht mit Übersetzung und Glossar im Text" }).click();
   await page.getByTitle("Menü").click();
   await page.getByRole("button", { name: "Kapitel im Lesemodus öffnen" }).click();
   await expect(page).toHaveURL(/\/werk\/band2-prolog$/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Prolog");
+});
+
+test("Kapiteltreffer der Suche und der Passagen-Link öffnen den Lesemodus", async ({ page }) => {
+  await page.goto("/resonanzen");
+  await page.keyboard.press("Control+k");
+  await page.getByRole("dialog").getByRole("combobox").or(page.getByRole("dialog").getByRole("textbox")).first().fill("Hören im Rauschen");
+  await page.getByRole("dialog").getByText("Das Hören im Rauschen").first().click();
+  await expect(page).toHaveURL(/\/werk\/band3-kap3$/);
+
+  await page.goto("/resonanz/MXPWE74C-E2FC8678");
+  await page.getByRole("link", { name: /zur Passage im Werk/ }).click();
+  await expect(page).toHaveURL(/\/werk\/band3-kap3#absatz-/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Das Hören im Rauschen");
 });
