@@ -885,6 +885,45 @@ scheitert dort mit genau den fünf Befunden aus CI.
 
 ---
 
+### 25. „Der Apparat-Lauf ist grün und liefert keine einzige These"
+
+Am 25.12.2026 lief `apparat-thesen` auf `teil-vi-resonanzimperativ` durch —
+grün, mit Draft-PR — und der PR enthielt **nur das Laufprotokoll**, kein
+einziges Objekt. Im Protokoll (`apparat/befunde/PRF-thesen-…json`, Feld
+`protokoll`) stand: `angenommen: []`, `verworfen: 8`, achtmal derselbe Grund
+`chunk-unbekannt: "Chunk werk:… gehört nicht zum Abschnitt"`.
+
+**Die Meldung war falsch.** Nachgerechnet, nicht gedeutet: alle acht IDs
+existieren in `werk-chunks.json`, alle acht liegen in `part: teil6`, und alle
+acht liegen **im Fenster** des Abschnitts (Index 5–39 von 3–39). Es war kein
+Modellfehler.
+
+**Die Ursache ist ein Präfix.** Der Prompt zeigt jeden Chunk als
+`[werk:<id>]` (`extraktion.ts`, Chunk-Block), die Nachschlage-Map ist nach der
+**blanken** ID geschlüsselt, und `werk:` setzen die Anker-Bauer selbst wieder
+davor (`werk_anker`, `anker_fingerprints`). Ein Modell, das die ID so
+zurückgibt, wie es sie gelesen hat, war damit chancenlos. Der Pilot vom
+18.12. gelang, weil das Modell das Präfix damals weggelassen hatte — Glück,
+keine Konstruktion.
+
+Seitdem räumt `blankeChunkId` das Präfix an beiden Lesestellen der
+Modellantwort ab. Eine ID, die es wirklich nicht gibt, bleibt verworfen;
+`scripts/__tests__/metawerkApparatExtraktion.test.ts` prüft beide Richtungen
+und schlägt am alten Stand mit genau `chunk-unbekannt` an.
+
+**Diagnose-Pfad für den nächsten Fall:** Ein Apparat-PR ohne Objekte ist kein
+leeres Ergebnis, sondern eine Frage. Das Protokoll nennt sie — `verworfen[]`
+mit Grund und Hinweis. Steht dort **einmal** derselbe Grund, hat ein
+Schutzwall gearbeitet. Steht er **achtmal**, ist der Schutzwall die
+wahrscheinlichere Ursache als das Modell.
+
+Elftes Vorkommen des Musters aus #14, #16, #18, #19, #20, #21, #23 und #24 —
+hier zwischen zwei Teilen **desselben** Mechanismus: der Prompt zeigt eine
+Schreibweise, der Prüfer erwartet eine andere, und niemand hielt beide
+zusammen.
+
+---
+
 ## Korpus-Datenfluss
 
 ```
