@@ -115,6 +115,10 @@ Bot-Branch, auf den Live-Append und Rebuild täglich direkt schreiben).
   genau das Muster wäre, das dieses Repo fünfmal dokumentiert hat.
 - **Takt:** täglich, plus `workflow_dispatch`. Nicht bei jedem Push auf
   `main`, sonst rennt der Code-Sync dem Rebuild in die Concurrency-Gruppe.
+  **Überholt am 26.12.2026:** er läuft jetzt bei jedem Push auf `main`. Der
+  Einwand galt, solange derselbe Push auch direkt einen Rebuild startete —
+  und genau der lief mit altem Code (CLAUDE.md #27). Jetzt startet nur noch
+  der Push des Syncs auf `korpus-live` einen Rebuild.
 - **Grenze:** `korpus-live` behält eine Kopie des Codes. Drift wird
   *verhindert*, nicht *unmöglich*.
 

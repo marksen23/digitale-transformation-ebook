@@ -1138,6 +1138,34 @@ auslösende Stelle erfuhr nichts von ihr, sondern die erfüllende konnte nicht
 laufen. **Wo eine Prüfung einen abgeleiteten Stand misst, muss das Ableiten in
 denselben Schreibvorgang** — sonst ist die Bedingung nur scheinbar erfüllbar.
 
+### 27. „Skript-Änderung gemergt, Rebuild grün, Ergebnis unverändert"
+
+Bis zum 26.12.2026 wirkte **keine** Änderung an Build-Skripten mit dem Rebuild,
+den sie auslöste. Gemessen an #253 (Zählung nach Gelegenheiten): der Lauf nach
+dem Merge war grün und meldete weiter „7 reif" — `[base] … built-on=7703b87`,
+der Tip von `korpus-live` mit dem alten Skript.
+
+Zwei Hälften, die einander verfehlten:
+
+1. Ein Code-Push auf `main` startete den Rebuild **direkt**. Der checkt aber
+   `korpus-live` aus, und dorthin kam Code nur einmal täglich.
+2. Der Push des Code-Syncs startete zwar einen Lauf, aber ein Job `gate` ließ
+   Code nur von `main` durch und übersprang ihn (Lauf `51956977578`:
+   `code=true run=false`) — während die Token-Meldung im Sync „startet sofort
+   einen validate-corpus-Lauf" versprach.
+
+Der neue Code wirkte also erst mit dem nächsten **Daten**-Commit nach dem
+nächsten Sync. Seitdem ein Weg: Push auf `main` → `sync-code-to-korpus-live`
+(ohne Pfadliste) → dessen Push auf `korpus-live` → Rebuild. `validate-corpus`
+hört **nur** auf `korpus-live`, der `gate`-Job ist weg. Das hängt an
+`SYNC_PR_TOKEN` (#18): ohne ihn startet der Sync-Push keinen Lauf, und der Sync
+warnt.
+
+Prüfen, womit ein Rebuild gerechnet hat: Zeile `[base] … built-on=<sha>`, dann
+`git show <sha>:scripts/…`. **Ein grüner Lauf sagt, dass er lief, nicht womit.**
+Wächter: `scripts/__tests__/korpusLiveBranch.test.ts` (Auslöser und gebauter Baum
+sind derselbe Branch, kein Job überspringt, jeder Code-Pfad kommt mit dem Sync an).
+
 ## Korpus-Datenfluss
 
 ```
