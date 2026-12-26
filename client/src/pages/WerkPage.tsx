@@ -39,6 +39,10 @@ import {
   type EbookFile, type WerkChunk,
   chapterBlocks, loadWerkChapterChunks,
 } from "@/lib/werkChunks";
+import ChapterMarks from "@/components/ChapterMarks";
+import ReaderTools from "@/components/ReaderTools";
+import { useAudioPlayer } from "@/hooks/useAudioPlayer";
+import { READ_THRESHOLD, isAutoReadable, useReadingMarks } from "@/lib/readingProgress";
 import MobileIndexOverlay from "@/pages/mobile/MobileIndexOverlay";
 import MobileSearchOverlay from "@/pages/mobile/MobileSearchOverlay";
 
@@ -229,6 +233,27 @@ export default function WerkPage() {
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   // Reading-Progress-Bar: Scroll-Position im aktuellen Kapitel (0–1).
   const [scrollPct, setScrollPct] = useState(0);
+  const { completed, bookmarks, notes, saveFailed, markComplete, markBookmark, writeNote } = useReadingMarks();
+  // Pro Kapitelbesuch höchstens einmal automatisch: Wer die Markierung
+  // zurücknimmt, soll sie beim nächsten Scrollen nicht wiederbekommen.
+  const autoReadRef = useRef<string | null>(null);
+  const currentIdRef = useRef<string | null>(null);
+  currentIdRef.current = currentChapter?.id ?? null;
+
+  // Vorlesen: ein Absatz nach dem anderen, Reihenfolge wie `blocks`.
+  const spokenTexts = useMemo(() => blocks.map(block => block.text), [blocks]);
+  const [spokenIdx, setSpokenIdx] = useState(-1);
+  const audio = useAudioPlayer(currentChapter?.id ?? null, "female", {
+    plainParagraphs: spokenTexts, onParaChange: setSpokenIdx,
+  });
+  const spokenId = audio.playing && spokenIdx >= 0 ? blocks[spokenIdx]?.id : undefined;
+  useEffect(() => {
+    if (!spokenId) return;
+    const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById(paragraphAnchor(spokenId))?.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
+  }, [spokenId]);
+  // Beim Kapitelwechsel beginnt das Vorlesen wieder oben.
+  useEffect(() => { setSpokenIdx(-1); autoReadRef.current = null; }, [currentChapter?.id]);
   // Refs für Tastaturnavigation (prevCh/nextCh sind nach dem Early-Return — Refs überbrücken das).
   const prevChIdRef = useRef<string | null>(null);
   const nextChIdRef = useRef<string | null>(null);
@@ -240,7 +265,9 @@ export default function WerkPage() {
     setScrollPct(0);
   }, [currentChapter?.id]);
 
-  // Reading-Progress-Bar: Scroll-Position in 0–1.
+  // Reading-Progress-Bar: Scroll-Position in 0–1. Der Container existiert erst,
+  // wenn das Buch geladen ist; ohne `ready` hing der Listener nie.
+  const ready = ebook !== null;
   useEffect(() => {
     const el = scrollRef.current;
     if (!el) return;
@@ -250,10 +277,17 @@ export default function WerkPage() {
         ? el.scrollTop / (el.scrollHeight - el.clientHeight)
         : 0;
       setScrollPct(Math.min(1, Math.max(0, pct)));
+      // Hier und nicht in einem Effect auf scrollPct: der trüge beim Blättern
+      // den alten Stand ins neue Kapitel und markierte es ungelesen als gelesen.
+      const id = currentIdRef.current;
+      if (id && pct >= READ_THRESHOLD && autoReadRef.current !== id && isAutoReadable(id)) {
+        autoReadRef.current = id;
+        markComplete(id, true);
+      }
     }
     el.addEventListener("scroll", onScroll, { passive: true });
     return () => el.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [ready, markComplete]);
 
   const marginRows = useMemo((): MarginRow[] => {
     if (!currentChapter) return [];
@@ -390,6 +424,17 @@ export default function WerkPage() {
         <span>Resonanzvernunft</span>
       </Link>
       <div style={{ display: "flex", gap: "0.4rem" }}>
+        {/* Pause muss beim Scrollen erreichbar bleiben. */}
+        {audio.playing && (
+          <button
+            type="button" onClick={audio.pause} aria-label="Vorlesen anhalten"
+            style={{
+              fontFamily: MONO, fontSize: "0.7rem", color: C.accentText, background: `${C.accent}1f`,
+              border: `1px solid ${C.border}`, width: 32, height: 32, cursor: "pointer", padding: 0,
+              borderRadius: RADIUS.button, display: "flex", alignItems: "center", justifyContent: "center",
+            }}
+          >❚❚</button>
+        )}
         <button
           type="button" onClick={() => setChatOpen(true)} aria-label="Frage zum Kapitel"
           style={{
@@ -439,6 +484,17 @@ export default function WerkPage() {
             {/* D3: Werkzeug-Dropdown statt permanent sichtbarer Links —
                 ein dezenter Italic-Link „Werkzeuge ▾", aufgeklappt:
                 PDF, Quer-Links, Sprache. Reading bleibt ruhig. */}
+            {currentChapter && (
+              <ReaderTools
+                key={currentChapter.id}
+                C={C} audio={audio}
+                bookmarked={bookmarks.includes(currentChapter.id)}
+                onBookmark={() => markBookmark(currentChapter.id, !bookmarks.includes(currentChapter.id))}
+                note={notes[currentChapter.id] ?? ""}
+                onNote={text => writeNote(currentChapter.id, text)}
+                saveFailed={saveFailed}
+              />
+            )}
             <WerkzeugeDropdown C={C} isDark={isDark} />
             <ReadingControls C={C} settings={reading} update={updateReading} reset={resetReading} />
             {isMobile && (
@@ -459,7 +515,7 @@ export default function WerkPage() {
                     id={paragraphAnchor(block.id)}
                     style={{
                       margin: block.level === 4 ? "1.6rem 0 0.7rem" : "2.4rem 0 0.9rem",
-                      fontFamily: DISPLAY, fontWeight: 600, lineHeight: 1.3, color: C.textBright,
+                      fontFamily: DISPLAY, fontWeight: 600, lineHeight: 1.3, color: block.id === spokenId ? C.accentText : C.textBright,
                       fontSize: `${(block.level === 4 ? 1.12 : 1.35) * reading.fontScale}rem`,
                       scrollMarginTop: 60,
                     }}
@@ -486,6 +542,7 @@ export default function WerkPage() {
                   onToggle={() => setExpandedChunk(isExpanded ? null : block.id)}
                   fontScale={reading.fontScale}
                   bodyFont={readBodyFont}
+                  isActive={block.id === spokenId}
                 />
               );
             })}
@@ -494,6 +551,25 @@ export default function WerkPage() {
               <p style={{ fontStyle: "italic", color: C.muted }}>Kein Inhalt für dieses Kapitel verfügbar.</p>
             )}
           </div>
+
+          {currentChapter && blocks.length > 0 && (
+            <button
+              type="button"
+              aria-pressed={completed.includes(currentChapter.id)}
+              onClick={() => {
+                autoReadRef.current = currentChapter.id;
+                markComplete(currentChapter.id, !completed.includes(currentChapter.id));
+              }}
+              style={{
+                marginTop: "1.5rem", minHeight: 40, padding: "0 0.9rem", cursor: "pointer",
+                fontFamily: MONO, fontSize: "0.65rem", letterSpacing: "0.06em",
+                color: completed.includes(currentChapter.id) ? C.accentText : C.textDim,
+                background: "none", border: `1px solid ${C.border}`, borderRadius: RADIUS.button,
+              }}
+            >
+              {completed.includes(currentChapter.id) ? "✓ Gelesen" : "Als gelesen markieren"}
+            </button>
+          )}
 
           {/* Lineares Blättern — vorheriges / nächstes Kapitel (Standard-eBook). */}
           {(prevCh || nextCh) && (
@@ -561,6 +637,7 @@ export default function WerkPage() {
                     }}
                   >
                     {ch.title}
+                    <ChapterMarks C={C} read={completed.includes(ch.id)} bookmarked={bookmarks.includes(ch.id)} noted={!!notes[ch.id]} />
                   </button>
                 </li>
               );

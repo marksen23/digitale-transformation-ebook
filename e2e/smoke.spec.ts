@@ -91,3 +91,13 @@ test("Englisches Menü führt nicht ins Leere", async ({ page }) => {
     await expect(page.getByRole("heading", { level: 1 })).not.toContainText("404");
   }
 });
+
+test("Werk merkt sich gelesene Kapitel, das nächste bleibt ungelesen", async ({ page }) => {
+  await page.goto("/werk/teil6");
+  await expect(page.getByRole("button", { name: "Als gelesen markieren" })).toBeVisible();
+  await page.evaluate(() => { const el = document.querySelector("[data-scroll]")!; el.scrollTop = el.scrollHeight; });
+  await expect(page.getByRole("button", { name: "✓ Gelesen" })).toBeVisible();
+  await page.getByRole("navigation", { name: "Kapitel-Navigation" }).getByRole("button", { name: /Weiter/ }).click();
+  await expect(page).not.toHaveURL(/teil6/);
+  await expect(page.getByRole("button", { name: "Als gelesen markieren" })).toBeVisible();
+});
