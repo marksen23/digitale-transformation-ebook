@@ -25,6 +25,10 @@ import {
   Section, Stat, useAdminTheme, MONO, SERIF,
   loadOptionalJson, type ValidationReport, type DriftReport, type HoldoutReport,
 } from "./adminShared";
+import {
+  loadConceptRipeness, ripenessIndex, ripenessPairKey, compareByRipeness,
+  CONDITION_LABEL, type ConceptRipenessFile, type EdgeRipeness,
+} from "@/lib/conceptRipeness";
 
 function pairKey(a: string, b: string): string {
   return a < b ? `${a}|${b}` : `${b}|${a}`;
@@ -221,6 +225,9 @@ export default function AdminHealthPage() {
   // Link-Predictions: Begriffspaare die in Resonanzen oft zusammen auftauchen
   // aber keine Concept-Graph-Kante haben → Edge-Kandidaten zum Review.
   const [linkPredictions, setLinkPredictions] = useState<LinkPredictionsFile | null>(null);
+  // Phase B: die sechs Maße je werdender Verbindung. Fail-soft — fehlt die
+  // Datei, bleibt die Kandidatenliste genau so brauchbar wie vorher.
+  const [ripeness, setRipeness] = useState<ConceptRipenessFile | null>(null);
   const [linkPredExpanded, setLinkPredExpanded] = useState(false);
   const [promotedEdges, setPromotedEdges] = useState<PromotedEdge[]>([]);
   const [promoting, setPromoting] = useState<string | null>(null);
@@ -275,6 +282,7 @@ export default function AdminHealthPage() {
       loadOptionalJson<LinkPredictionsFile>("/resonanzen-link-predictions.json").then(setLinkPredictions),
       loadOptionalJson<CorpusMapFile>("/resonanzen-corpus-map.json").then(setCorpusMap),
       loadOptionalJson<TimelineFile>("/resonanzen-timeline.json").then(setTimeline),
+      loadConceptRipeness(loadOptionalJson).then(setRipeness),
       loadPromotedEdges().then(setPromotedEdges),
     ]).then(() => setReportsLoaded(true));
   }, []);
@@ -798,7 +806,16 @@ export default function AdminHealthPage() {
           <Skeleton height={48} subtle />
         ) : linkPredictions && linkPredictions.candidates.length > 0 ? (() => {
           const promotedPairs = new Set(promotedEdges.map(e => pairKey(e.source, e.target)));
-          const openCandidates = linkPredictions.candidates.filter(c => !promotedPairs.has(pairKey(c.source, c.target)));
+          const ripeMap = ripenessIndex(ripeness);
+          const ripeOf = (c: { source: string; target: string }): EdgeRipeness | undefined =>
+            ripeMap.get(ripenessPairKey(c.source, c.target));
+          // Reif zuerst: die Kookkurrenz-Zahl sortiert nach Häufigkeit, die
+          // Reifegrade nach Tragfähigkeit. Ohne Reifegrad-Datei bleibt die
+          // bisherige Reihenfolge bestehen (compareByRipeness ist dann neutral).
+          const openCandidates = linkPredictions.candidates
+            .filter(c => !promotedPairs.has(pairKey(c.source, c.target)))
+            .sort((m, n) => compareByRipeness(ripeOf(m), ripeOf(n)));
+          const ripeOpen = openCandidates.filter(c => ripeOf(c)?.ripe).length;
           if (openCandidates.length === 0) {
             return (
               <p style={{ fontStyle: "italic", color: C.textDim, fontSize: "0.85rem" }}>
@@ -820,6 +837,15 @@ export default function AdminHealthPage() {
                 Resonanzen, aber ohne Kante im <code style={{ fontFamily: MONO, color: C.accentText }}>conceptGraph.ts</code>.
                 Empirische Brücken die der Werk-Graph noch nicht abbildet. Klick auf einen Pfeil → Pfad-Tool im Begriffsnetz.
               </p>
+              {ripeness ? (
+                <p style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: "0.85rem", color: C.textDim, lineHeight: 1.5, marginTop: 0, marginBottom: "0.8rem" }}>
+                  Davon sind <strong>{ripeOpen}</strong> <em>reif</em> — sie halten alle sechs Maße aus
+                  dem Gravitations-Verlauf (Phase B) und stehen oben. Die Kookkurrenz zählt, wie oft
+                  zwei Begriffe zusammen auftauchen; die Reife misst, <em>ob die Verbindung trägt</em>.
+                  Bei den übrigen steht, was noch fehlt. Grundlage: {ripeness.stats.points} Tagespunkte
+                  über {ripeness.stats.curated} kuratierten Einträgen.
+                </p>
+              ) : null}
               <div style={{ display: "flex", flexDirection: "column", gap: "0.35rem" }}>
                 {visible.map((c, idx) => {
                   const srcCat = nodeCat(c.source);
@@ -841,6 +867,29 @@ export default function AdminHealthPage() {
                       <span style={{ fontFamily: MONO, fontSize: "0.62rem", letterSpacing: "0.08em", color: tgtColor }}>
                         {nodeLabel(c.target)}
                       </span>
+                      {(() => {
+                        const r = ripeOf(c);
+                        if (!r) return null;
+                        return r.ripe ? (
+                          <span
+                            title={`Belege ${r.evidence} · Umfeld ${r.degree} · Streuung ${r.spread} · Herkunft ${r.endpointSpread} · Dauer ${r.persistence}/${r.runs} Punkte · Dichte ${r.lift}× · getragen seit ${r.firstSeen}`}
+                            style={{
+                              fontFamily: MONO, fontSize: "0.5rem", letterSpacing: "0.08em",
+                              textTransform: "uppercase", color: "#7ab898",
+                              border: "1px solid rgba(122,184,152,0.4)", padding: "0.15rem 0.4rem",
+                            }}
+                          >
+                            ◆ reif · {r.persistence}/{r.runs} Punkte
+                          </span>
+                        ) : (
+                          <span
+                            title={`Belege ${r.evidence} · Umfeld ${r.degree} · Streuung ${r.spread} · Herkunft ${r.endpointSpread} · Dauer ${r.persistence}/${r.runs} Punkte · Dichte ${r.lift}×`}
+                            style={{ fontFamily: MONO, fontSize: "0.5rem", letterSpacing: "0.08em", color: C.muted }}
+                          >
+                            es fehlt: {r.missing.map(m => CONDITION_LABEL[m]).join(", ")}
+                          </span>
+                        );
+                      })()}
                       <span style={{ fontFamily: MONO, fontSize: "0.55rem", color: c.cooccurrence >= 4 ? "#5aacb8" : C.muted, marginLeft: "auto" }}>
                         {c.cooccurrence}× zusammen
                       </span>
