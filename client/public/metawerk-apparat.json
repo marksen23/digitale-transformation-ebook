@@ -2,7 +2,7 @@
   "art": "begruendungsgang",
   "fassung": 1,
   "hinweis": "Formale Prüfungen sind gültig relativ zu Prämissen.",
-  "anzahl": 14,
+  "anzahl": 15,
   "thesen": [
     {
       "id": "THS-als-gestaltungsprinzip-verlangt-der-resonanzimpe@v1",
@@ -146,7 +146,31 @@
     }
   ],
   "definitionen": [],
-  "argumente": [],
+  "argumente": [
+    {
+      "id": "ARG-vierfache-abgrenzung-rosa@v1",
+      "status": "aufgenommen",
+      "schlussform": "deduktiv",
+      "praemissen": [
+        "THS-rosa-qualitaet-einer-beziehung@v1",
+        "THS-resonanz-ist-beziehungsgeschehen@v1",
+        "THS-neue-resonanzachsen@v1",
+        "THS-bedingungen-der-moeglichkeit@v1",
+        "THS-verschiebung-zur-antwortfrage@v1"
+      ],
+      "folgerung": "THS-rosa-ausgangspunkt-nicht-horizont@v1",
+      "karte": "Der Gang liest Teil V, Abschnitt 1.3, als Ableitung. Fünf Thesen tragen ihn, jede ein wörtliches Werkzitat, keine ein Grundsatz. Die Folgerung ist die Schlusszeile des Abschnitts, ebenfalls wörtlich.\n\nDie Schlussform deduktiv nennt das Muster dieser Lesart. Sie ist nicht bestätigt: lesart_bestaetigt_von bleibt null. Es gibt keinen Befund. Ob der Gang trägt, ist offen, solange die Prämissen keine Grundsätze sind und kein anderes Argument sie als Folgerung ausweist.\n\nPrämissen: THS-rosa-qualitaet-einer-beziehung@v1, THS-resonanz-ist-beziehungsgeschehen@v1, THS-neue-resonanzachsen@v1, THS-bedingungen-der-moeglichkeit@v1, THS-verschiebung-zur-antwortfrage@v1.\n\nFolgerung: THS-rosa-ausgangspunkt-nicht-horizont@v1.",
+      "spannungen": [
+        "epistemologische-wendung-rosa"
+      ],
+      "einwaende": [],
+      "befunde": [],
+      "formalisierung": {
+        "notation": "argumentkarte",
+        "lesart": "Die vier Abgrenzungen und die im Werk wiedergegebene Bestimmung Rosas werden als Prämissen gelesen, die Schlusszeile des Abschnitts als Folgerung. Ob der Gang deduktiv trägt, ist nicht geprüft."
+      }
+    }
+  ],
   "quellen": [],
   "einwaende": [],
   "erwiderungen": [],
