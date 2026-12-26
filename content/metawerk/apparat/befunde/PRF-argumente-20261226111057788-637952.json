@@ -1,0 +1,42 @@
+{
+  "id": "PRF-argumente-20261226111057788-637952",
+  "pruefart": "extraktion",
+  "ergebnis": "offen",
+  "werkzeug": "apparat-argumente",
+  "werkzeug_version": "2",
+  "eingabe_hash": "637952894c4d1d01",
+  "ziel": "ARG-quantifizierung-und-resonanzbedingungen-in-oekonomie@v1",
+  "reproduzierbar": false,
+  "vorlaeufig": true,
+  "ts": "2026-12-26T11:10:57.788Z",
+  "herkunft": "meta-rekonstruktion",
+  "model": "gemini-2.5-pro",
+  "status": "raw",
+  "apparatprinzipien_version": 1,
+  "content_hash": "b7d605eb51596977",
+  "audit_trail": [
+    {
+      "event": "created",
+      "ts": "2026-12-26T11:10:57.788Z",
+      "actor": "metawerk-pipeline",
+      "content_hash": "b7d605eb51596977",
+      "notiz": "M2 Extraktion, Vorschlag, ungeprüft"
+    }
+  ],
+  "protokoll": {
+    "dienst": "argumente",
+    "prompt_version": 2,
+    "modell": "gemini-2.5-pro",
+    "tokens_eingabe": 6246,
+    "tokens_ausgabe": 240,
+    "tokens_quelle": "schaetzung",
+    "aufrufe": 1,
+    "angenommen": [
+      "ARG-quantifizierung-und-resonanzbedingungen-in-oekonomie@v1"
+    ],
+    "verworfen": [],
+    "budget_max_aufrufe": 2,
+    "budget_max_tokens": 8000,
+    "budget_erreicht": false
+  }
+}
