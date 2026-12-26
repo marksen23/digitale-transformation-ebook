@@ -198,23 +198,35 @@ describe("Pilot: Spannung 2, Teil V 1.3", () => {
         .map(p => `${p.id} ${p.regel}: ${p.detail}`)
     ).toEqual([]);
   });
-  it("warnt genau bei den fünf Werkzitaten, die noch keine Grundsätze sind", () => {
-    expect(probs.map(p => p.regel)).toEqual([
-      "unbegruendete-praemisse",
-      "unbegruendete-praemisse",
-      "unbegruendete-praemisse",
-      "unbegruendete-praemisse",
-      "unbegruendete-praemisse",
-    ]);
-    const namen = probs.map(p => p.detail);
-    for (const id of [
-      "THS-rosa-qualitaet-einer-beziehung@v1",
-      "THS-resonanz-ist-beziehungsgeschehen@v1",
-      "THS-neue-resonanzachsen@v1",
-      "THS-bedingungen-der-moeglichkeit@v1",
-      "THS-verschiebung-zur-antwortfrage@v1",
-    ])
-      expect(namen.some(d => d.includes(id))).toBe(true);
+  // Hier stand eine Liste von fünf Warnungen und fünf Thesen-IDs — der Stand des
+  // Pilot-Arguments vom 18.12.2026. Mit dem ersten weiteren Argument war sie falsch
+  // (9 statt 5), obwohl nichts kaputt war. Geprüft wird jetzt die REGEL: eine Prämisse
+  // ohne Grundsatz-Rang und ohne tragendes Argument wird gewarnt, eine getragene nicht.
+  it("warnt bei jeder Prämisse, die weder Grundsatz noch Folgerung eines Arguments ist", () => {
+    expect(new Set(probs.map(p => p.regel))).toEqual(new Set(["unbegruendete-praemisse"]));
+
+    const argumente = bestand.dateien.flatMap(d => (d.rec.kind === "argument" ? [d.rec] : []));
+    const grundsaetze = new Set(
+      bestand.dateien.flatMap(d =>
+        d.rec.kind === "these" && d.rec.art === "grundsatz" ? [`${d.rec.id}@v${d.rec.version}`] : []
+      )
+    );
+    const folgerungen = new Set(argumente.flatMap(a => (a.folgerung ? [a.folgerung] : [])));
+    const erwartet = new Set(
+      argumente.flatMap(a => a.praemissen.filter(ref => !grundsaetze.has(ref) && !folgerungen.has(ref)))
+    );
+
+    const gewarnt = new Set(
+      [...erwartet, ...folgerungen, ...grundsaetze].filter(ref =>
+        probs.some(p => p.detail.includes(ref))
+      )
+    );
+    expect(gewarnt).toEqual(erwartet);
+    // Der Kern: was ein anderes Argument trägt, wird NICHT gewarnt.
+    for (const ref of folgerungen) {
+      if (!erwartet.has(ref)) expect(probs.some(p => p.detail.includes(ref))).toBe(false);
+    }
+    expect(erwartet.size, "ohne unbegründete Prämisse wäre der Test leer").toBeGreaterThan(0);
   });
   // Hier stand bis zum 25.12.2026 `status === "raw"` und `model === "keines"`
   // über JEDE Apparat-Datei — und `loadApparat()` lädt den ganzen Apparat, nicht

@@ -351,3 +351,32 @@ sieht sie vor dem Push einmal selbst an.** In diesem Container geht das mit eine
 Playwright-Konfiguration auf `/opt/pw-browsers/chromium` — die Projekt-Version
 erwartet eine Browser-Binärdatei, die hier nicht liegt, und das Scheitern sieht
 aus wie 16 kaputte Tests, ist aber nur ein fehlender Browser.
+
+## 26.12.2026 — Ein Test, der einen Tag beschreibt, bricht am nächsten
+
+Der Apparat-Lauf `apparat-argumente` lieferte drei Argumente über den acht
+freistehenden Thesen. CI wurde rot — nicht am Lauf, sondern an zwei Tests:
+
+- `metawerkApparat.test.ts` → „warnt genau bei den **fünf** Werkzitaten"
+  (`expected 9 to equal 5`)
+- `metawerkApparatGraph.test.ts` → „liest den Pilot: **ein** Argument"
+  (`expected 4 arguments to equal ['ARG-vierfache-abgrenzung-rosa@v1']`)
+
+Beide prüften keine Eigenschaft, sondern einen **Stand**: die Lage am
+18.12.2026, als es ein Argument und fünf unbegründete Prämissen gab. Das
+vierte Argument machte sie falsch, obwohl nichts kaputt war. Viertes und
+fünftes Vorkommen derselben Sorte an einem Tag — die drei anderen
+(`metawerkApparatExport`, `begruendungsgang`) froren den Pilot ebenso ein.
+
+**Die Lehre ist nicht „keine Zahlen in Tests".** Eine Zahl, die aus der
+geprüften Rechnung stammt, ist richtig — `apparatSchwelle.test.ts` blieb an
+beiden Tagen grün, weil es seine Zahl aus dem echten Export ableitet. Falsch
+ist die **hingeschriebene** Zahl: sie behauptet, was heute zufällig gilt, und
+verwechselt den Zustand mit der Regel.
+
+Umgestellt auf die Regel, am Bestand gezählt: Gewarnt wird jede Prämisse ohne
+Grundsatz-Rang und ohne tragendes Argument — und eine getragene **nicht**. Der
+Graph bildet jedes Argument ab, eine Kante je Prämisse. Beide Tests schlagen
+an, wenn man die Warnung abschaltet (nachgestellt), und beide haben eine
+Untergrenze (`toBeGreaterThan(0)`), damit sie nicht leer grün werden, wenn der
+Bestand einmal keine Argumente trägt.
