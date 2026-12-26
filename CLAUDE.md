@@ -482,8 +482,22 @@ Dabei wurden
 **6 Quellen-Referenzen bereinigt** — die `QLL-werk-*` der sechs Pilot-Thesen
 fallen an E8 heraus (`stelle.bestaetigt_von: null`), die Thesen stehen also
 **ohne ihren Beleg** draußen. Das ist gewollt (ein unbestätigter Beleg wäre eine
-behauptete Bestätigung), aber es ist die Lücke, die
-`pnpm metawerk apparat review QLL-… --stelle --actor …` schließt. Wächter:
+behauptete Bestätigung). **Hier stand, `pnpm metawerk apparat review QLL-…
+--stelle --actor …` schließe die Lücke. Das war falsch, zweifach.** Erstens wies
+`planeStelle` bis zum 26.12.2026 jede Werkquelle ab (`typ !== "literatur"`),
+obwohl E8 `stelle.bestaetigt_von` für **jede** Quelle verlangt
+(`docs/metawerk-apparat.md` Z. 732) und `quelleDarfRaus` `typ: werk` eigens
+behandelt — der vorgesehene Weg konnte die Bedingung nicht erfüllen (zwölftes
+Vorkommen des Musters, zweites der Sorte aus #26). Seitdem geht es, aber nur mit
+Beleg: bei `typ: werk` verlangt die Aktion einen Prüfer, der das Zitat wörtlich
+im Chunk und den Fingerabdruck am heutigen Werktext nachweist; fehlt er, wird
+verweigert statt durchgelassen (`scripts/__tests__/metawerkApparatStelle.test.ts`,
+5 von 6 Tests fallen am alten Stand). Zweitens genügt das allein **nicht**: die
+Bestätigung ist append-only eine **neue** Quelle `QLL-…-bestaetigt`, die Thesen
+verweisen aber auf die Original-ID. Der Beleg erscheint also erst öffentlich,
+wenn der Nachfolger `aufgenommen` ist **und** die Referenz ihn erreicht — über
+neue Thesen-Fassungen oder eine Nachfolge-Auflösung im Export. Das ist eine
+offene Autoren-Entscheidung, keine Einstellung. Wächter:
 `scripts/__tests__/apparatSchwelle.test.ts` leitet die Schwelle aus der echten
 Export-Rechnung ab und hält diesen Absatz daran — ein Satz über eine Regel, den
 nichts prüft, ist nur ein Kommentar (Fallstrick #23). Den Status setzt
