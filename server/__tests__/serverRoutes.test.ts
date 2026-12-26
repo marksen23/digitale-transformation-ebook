@@ -37,6 +37,7 @@ const ROUTES = [
   "POST /api/admin/curate",
   "POST /api/admin/curate-bulk",
   "POST /api/admin/promote-edge",
+  "POST /api/admin/demote-edge",
   "POST /api/admin/propose-concept",
   "POST /api/admin/distill-erkenntnis",
   "POST /api/admin/confirm-erkenntnis",

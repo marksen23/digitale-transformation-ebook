@@ -27,7 +27,7 @@ import {
 } from "@/data/conceptGraph";
 import { loadResonanzenIndexLazy, type ResonanzEntry } from "@/lib/resonanzenIndex";
 import { readBookmarks, toggleBookmark, writeBookmarks } from "@/lib/begriffBookmarks";
-import { loadPromotedEdges, invalidatePromotedEdges, type PromotedEdge } from "@/lib/promotedEdges";
+import { adoptEdgeLayer, decidedPairs, EMPTY_EDGE_LAYER, invalidatePromotedEdges, loadEdgeLayer, type EdgeLayer } from "@/lib/promotedEdges";
 import { loadDynamicNodes, type DynamicConceptNode } from "@/lib/dynamicNodes";
 import { useAdminAuth, callAdminAction } from "@/lib/adminAuth";
 import SectionLabel from "@/components/SectionLabel";
@@ -60,7 +60,8 @@ export default function LandkartePage() {
     writeBookmarks(next);
     setMarks(next);
   };
-  const [promoted, setPromoted] = useState<PromotedEdge[]>([]);
+  const [edgeLayer, setEdgeLayer] = useState<EdgeLayer>(EMPTY_EDGE_LAYER);
+  const promoted = edgeLayer.edges;
   const [dynamic, setDynamic] = useState<DynamicConceptNode[]>([]);
   const [promoting, setPromoting] = useState<string | null>(null);
   const [promoteMsg, setPromoteMsg] = useState<string | null>(null);
@@ -74,7 +75,7 @@ export default function LandkartePage() {
 
   useEffect(() => {
     loadResonanzenIndexLazy().then(idx => idx && setAllEntries(idx.entries));
-    loadPromotedEdges().then(setPromoted);
+    loadEdgeLayer().then(setEdgeLayer);
     loadDynamicNodes().then(setDynamic);
   }, []);
 
@@ -88,12 +89,8 @@ export default function LandkartePage() {
     })),
   ], [dynamic]);
 
-  // Erhobene Kanten als Paar-Set — für „bereits kanonisch"-Ausschluss.
-  const promotedPairs = useMemo(() => {
-    const s = new Set<string>();
-    for (const e of promoted) s.add(pairKey(e.source, e.target));
-    return s;
-  }, [promoted]);
+  // Erhoben oder bewusst entfernt — beides ist entschieden, also nicht „werdend".
+  const settledPairs = useMemo(() => decidedPairs(edgeLayer), [edgeLayer]);
 
   async function handlePromote(a: string, b: string, evidence: number) {
     const key = pairKey(a, b);
@@ -103,8 +100,9 @@ export default function LandkartePage() {
     setPromoting(null);
     if (r.ok) {
       setPromoteMsg(`„${nodeById.get(a)?.fullLabel ?? a} — ${nodeById.get(b)?.fullLabel ?? b}" in den Kanon erhoben.`);
-      invalidatePromotedEdges();
-      loadPromotedEdges().then(setPromoted);
+      const layer = adoptEdgeLayer(r.data);
+      if (layer) setEdgeLayer(layer);
+      else { invalidatePromotedEdges(); loadEdgeLayer().then(setEdgeLayer); }
     } else {
       setPromoteMsg(`Fehler: ${r.error ?? "unbekannt"}`);
     }
@@ -155,7 +153,7 @@ export default function LandkartePage() {
       for (let i = 0; i < ids.length; i++) {
         for (let j = i + 1; j < ids.length; j++) {
           const k = pairKey(ids[i], ids[j]);
-          if (canonicalPairs.has(k) || promotedPairs.has(k)) continue;
+          if (canonicalPairs.has(k) || settledPairs.has(k)) continue;
           co.set(k, (co.get(k) ?? 0) + 1);
         }
       }
@@ -164,7 +162,7 @@ export default function LandkartePage() {
       .filter(([, n]) => n >= MIN_CO)
       .map(([k, n]) => { const [a, b] = k.split("|"); return { a, b, count: n }; })
       .sort((x, y) => y.count - x.count);
-  }, [entries, canonicalPairs, promotedPairs, nodeById]);
+  }, [entries, canonicalPairs, settledPairs, nodeById]);
   const maxEmerging = useMemo(() => Math.max(1, ...emerging.map(e => e.count)), [emerging]);
 
   const engagedCount = engagement.size;

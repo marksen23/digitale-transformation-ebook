@@ -1332,6 +1332,13 @@ bleibt der handgesetzte kanonische Kern. Zwei additive, server-persistierte
 JSON-Schichten lagern sich an:
 - **Kanten** (5b): `client/public/concept-edges.json` — werdende Verbindungen aus
   der Landkarte, admin-erhoben (`server/lib/conceptEdges.ts`, `promoteEdge`).
+  Seit 26.12.2026 auch zurücknehmbar (`demoteEdge`, `/api/admin/demote-edge`,
+  `/admin/health` → „Erhobene Kanten"): die Kante wandert mit Pflicht-Grund nach
+  `removed` in derselben Datei. Das Paar fehlt danach unter den Kandidaten und
+  auf der Landkarte (`decidedPairs`), und **jeder** Weg zum Erheben — auch
+  Leser-Vorschläge — scheitert mit dem Grund von damals, bis jemand mit
+  `restore: true` ausdrücklich zurückholt. Gemessen wird weiter; wird das Paar
+  reif, steht das dabei. **Wer die Datei schreibt, muss `removed` mitführen.**
 - **Knoten** (5c): `client/public/concept-nodes.json` — neue Begriffe/
   Wortschöpfungen, admin-vorgeschlagen (`server/lib/conceptNodes.ts`,
   `/api/admin/propose-concept`). Schutzwall: **Distinktheit** (`1−maxCosine` zu
@@ -1459,8 +1466,9 @@ JSON-Schichten lagern sich an:
   Landkarte zählen **weiter Einträge samt Zwischenstationen**.
   Dieselbe Rechnung über die sieben **erhobenen** Kanten steht jetzt am Ende von
   `pnpm verify:concept-gravitation`: `stimme`, `moment` und `klang ↔ zwischen`
-  hat nie jemand zusammengebracht (0 Gelegenheiten). Ob sie bleiben, ist
-  Begriffsarbeit, keine Folge der Zahl. Offen: bei 18 von 57 kuratierten Mastern
+  hat nie jemand zusammengebracht (0 Gelegenheiten). Entschieden am 26.12.2026
+  am Werktext, nicht an der Zahl: `moment` und `klang` sind dort belegt und
+  tragen das Zitat als Notiz, `stimme ↔ zwischen` ist entfernt. Offen: bei 18 von 57 kuratierten Mastern
   ist keine Einzelfassung kuratiert; deren Gelegenheit fällt ganz weg. Der Plan nennt als fünftes Maß
   `distinctness` (`1−maxCosine`) — das ist für ein Begriffs-PAAR nicht
   definiert und durch `lift` ersetzt; der Dateikopf sagt, warum. Tests:

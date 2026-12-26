@@ -20,7 +20,8 @@ import SectionLabel from "@/components/SectionLabel";
 import { NODES, CAT_COLOR } from "@/data/conceptGraph";
 import { callAdminAction } from "@/lib/adminAuth";
 import { recordAction } from "@/lib/adminActionLog";
-import { loadPromotedEdges, invalidatePromotedEdges, type PromotedEdge } from "@/lib/promotedEdges";
+import { adoptEdgeLayer, decidedPairs, EMPTY_EDGE_LAYER, invalidatePromotedEdges, loadEdgeLayer, type EdgeLayer } from "@/lib/promotedEdges";
+import ErhobeneKantenPanel from "@/components/admin/ErhobeneKantenPanel";
 import {
   Section, Stat, useAdminTheme, MONO, SERIF,
   loadOptionalJson, type ValidationReport, type DriftReport, type HoldoutReport,
@@ -229,7 +230,7 @@ export default function AdminHealthPage() {
   // Datei, bleibt die Kandidatenliste genau so brauchbar wie vorher.
   const [ripeness, setRipeness] = useState<ConceptRipenessFile | null>(null);
   const [linkPredExpanded, setLinkPredExpanded] = useState(false);
-  const [promotedEdges, setPromotedEdges] = useState<PromotedEdge[]>([]);
+  const [edgeLayer, setEdgeLayer] = useState<EdgeLayer>(EMPTY_EDGE_LAYER);
   const [promoting, setPromoting] = useState<string | null>(null);
   const [promoteMsg, setPromoteMsg] = useState<string | null>(null);
   // Korpus-Landkarte (UMAP-2D der Embeddings)
@@ -283,7 +284,7 @@ export default function AdminHealthPage() {
       loadOptionalJson<CorpusMapFile>("/resonanzen-corpus-map.json").then(setCorpusMap),
       loadOptionalJson<TimelineFile>("/resonanzen-timeline.json").then(setTimeline),
       loadConceptRipeness(loadOptionalJson).then(setRipeness),
-      loadPromotedEdges().then(setPromotedEdges),
+      loadEdgeLayer().then(setEdgeLayer),
     ]).then(() => setReportsLoaded(true));
   }, []);
 
@@ -300,8 +301,9 @@ export default function AdminHealthPage() {
     setPromoting(null);
     if (r.ok) {
       setPromoteMsg(`„${source} — ${target}" in den Kanon erhoben.`);
-      invalidatePromotedEdges();
-      loadPromotedEdges().then(setPromotedEdges);
+      const layer = adoptEdgeLayer(r.data);
+      if (layer) setEdgeLayer(layer);
+      else { invalidatePromotedEdges(); loadEdgeLayer().then(setEdgeLayer); }
     } else {
       setPromoteMsg(`Fehler: ${r.error ?? "unbekannt"}`);
     }
@@ -805,7 +807,8 @@ export default function AdminHealthPage() {
         {!reportsLoaded ? (
           <Skeleton height={48} subtle />
         ) : linkPredictions && linkPredictions.candidates.length > 0 ? (() => {
-          const promotedPairs = new Set(promotedEdges.map(e => pairKey(e.source, e.target)));
+          // Bewusst entfernte Paare stehen unten mit ihrem Grund, nicht hier.
+          const settled = decidedPairs(edgeLayer);
           const ripeMap = ripenessIndex(ripeness);
           const ripeOf = (c: { source: string; target: string }): EdgeRipeness | undefined =>
             ripeMap.get(ripenessPairKey(c.source, c.target));
@@ -813,13 +816,13 @@ export default function AdminHealthPage() {
           // Reifegrade nach Tragfähigkeit. Ohne Reifegrad-Datei bleibt die
           // bisherige Reihenfolge bestehen (compareByRipeness ist dann neutral).
           const openCandidates = linkPredictions.candidates
-            .filter(c => !promotedPairs.has(pairKey(c.source, c.target)))
+            .filter(c => !settled.has(pairKey(c.source, c.target)))
             .sort((m, n) => compareByRipeness(ripeOf(m), ripeOf(n)));
           const ripeOpen = openCandidates.filter(c => ripeOf(c)?.ripe).length;
           if (openCandidates.length === 0) {
             return (
               <p style={{ fontStyle: "italic", color: C.textDim, fontSize: "0.85rem" }}>
-                Alle {linkPredictions.candidates.length} Edge-Kandidaten sind bereits in den Kanon erhoben.
+                Alle {linkPredictions.candidates.length} Edge-Kandidaten sind entschieden: erhoben oder bewusst entfernt.
               </p>
             );
           }
@@ -959,7 +962,7 @@ export default function AdminHealthPage() {
               )}
               <p style={{ fontFamily: MONO, fontSize: "0.55rem", color: C.muted, marginTop: "0.8rem", lineHeight: 1.5 }}>
                 Aufnahme ins Werk: „Kante übernehmen" persistiert direkt nach{" "}
-                <code style={{ color: C.accentText }}>content/concept-edges.json</code> (Kanon).
+                <code style={{ color: C.accentText }}>client/public/concept-edges.json</code> (Kanon).
                 Alternativ manuell in <code style={{ color: C.accentText }}>client/src/data/conceptGraph.ts</code> →
                 <code style={{ color: C.accentText }}> EDGES</code> ergänzen.
                 {linkPredictions.stats.existingEdges} Kanten existieren bereits · max Co-Occurrence: {linkPredictions.stats.maxCooccurrence}× ·
@@ -977,6 +980,12 @@ export default function AdminHealthPage() {
             link-predictions.json nicht verfügbar (älterer Build oder Workflow-Run pending).
           </p>
         )}
+      </Section>
+
+      <Section title="Erhobene Kanten — und was bewusst wieder entfernt wurde" c={C}>
+        {reportsLoaded
+          ? <ErhobeneKantenPanel C={C} layer={edgeLayer} ripeness={ripeness} onLayer={setEdgeLayer} />
+          : <Skeleton height={48} subtle />}
       </Section>
 
       <Section title="Drift-Status" c={C}>
