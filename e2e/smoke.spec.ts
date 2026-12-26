@@ -132,6 +132,8 @@ test("Lesen auf der Titelseite führt nach /werk, die frühere Ansicht bleibt er
 
 test("Kapiteltreffer der Suche und der Passagen-Link öffnen den Lesemodus", async ({ page }) => {
   await page.goto("/resonanzen");
+  // Vor dem ersten Rendern hört noch niemand auf Strg+K.
+  await expect(page.locator("h1").first()).toBeVisible();
   await page.keyboard.press("Control+k");
   await page.getByRole("dialog").getByRole("combobox").or(page.getByRole("dialog").getByRole("textbox")).first().fill("Hören im Rauschen");
   await page.getByRole("dialog").getByText("Das Hören im Rauschen").first().click();
