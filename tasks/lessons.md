@@ -487,3 +487,13 @@ Auflisten der einzelnen Belege, nicht an den Maßen.
 Regel: **Vor einer Empfehlung die Belege selbst ansehen, nicht nur ihre Zahl.**
 Beim Berichten passierte es gleich noch einmal: ich schrieb „fünf überwiegend",
 gemeint waren die fünf unter der Schwelle. Und bei jeder Zählung fragen, ob das Gezählte von dem abhängt, was es belegen soll.
+
+## 27.12.2026 — Der Commit, der den CI-Skip einbaut, übersprang seine eigene CI
+
+Die Commit-Nachricht von #267 zitierte die Marke zum Überspringen wörtlich.
+GitHub liest sie überall in der Nachricht, also lief kein einziger Check, und
+der PR stand trotzdem auf `clean`. Beim Squash wäre sie nach `main` gewandert
+und hätte dort CI und Code-Sync verhindert.
+
+Regel: **Steuerzeichen in Commit-Nachrichten und PR-Titeln umschreiben, nie
+zitieren.** Und `clean` ist kein Grün: vor dem Mergen die Checks zählen.
