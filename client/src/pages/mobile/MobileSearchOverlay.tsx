@@ -2,7 +2,7 @@
  * MobileSearchOverlay — vollflächige Suche für den mobilen Reader-first-Kern.
  * Reuses dieselben Sources wie GlobalSearch (Cmd-K auf Desktop), aber als
  * eigener Vollbild-Screen statt zentriertem Modal, mit einer Kapitel-Route,
- * die in den neuen Mobile-Reader (/werk/:id) statt in Home.tsx führt.
+ * die in den Reader (/werk/:id) führt.
  */
 import { useMemo } from "react";
 import { MONO, type Palette } from "@/lib/theme";

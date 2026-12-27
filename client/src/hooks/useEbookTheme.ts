@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 
 /**
- * Observes the `dark` class on <html> — set by Home.tsx's dark mode toggle.
+ * Observes the `dark` class on <html> — set by lib/globalTheme.ts.
  * Works for same-tab toggles, keyboard shortcuts, and cross-tab storage changes.
  */
 export function useEbookTheme(): boolean {

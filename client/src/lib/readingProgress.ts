@@ -2,9 +2,8 @@
  * readingProgress — was sich eine Leserin im Werk merkt: gelesene Kapitel,
  * Lesezeichen und Notizen. Alles bleibt in diesem Browser.
  *
- * Bewusst dieselben localStorage-Keys und Formate wie die alte Desktop-Ansicht
- * (Home.tsx, eigene lokale Kopie dieser Logik). Was dort gespeichert wurde,
- * steht hier ohne Umzug bereit, und umgekehrt.
+ * Schlüssel und Formate stammen aus der früheren Desktop-Ansicht. Nicht
+ * umbenennen: sonst verlieren deren Leser Notizen und Lesezeichen.
  */
 import { useCallback, useState } from "react";
 
@@ -12,7 +11,7 @@ const COMPLETED = "ebook-completed";
 const BOOKMARKS = "ebook-bookmarks";
 const NOTES = "ebook-notes";
 
-/** Ab diesem Anteil gilt ein Kapitel als gelesen (wie in Home.tsx). */
+/** Ab diesem Anteil gilt ein Kapitel als gelesen. */
 export const READ_THRESHOLD = 0.8;
 /** Nachschlage-Teile werden nicht durchgelesen und nie automatisch markiert. */
 const NEVER_AUTO_READ = new Set(["glossar", "literatur"]);

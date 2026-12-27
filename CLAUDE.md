@@ -443,6 +443,12 @@ geprüft). Weitere Bereiche bekommen `under: "/erkunden"` oder
 `under: "/wachstum"`: sie stehen dann auf der Sammelseite statt im Menü,
 bleiben aber in der Bereichssuche. Im Mobile-Index kommt Status dazu.
 
+**Seit 27.12.2026 gibt es nur noch einen Reader: `/werk`** (`WerkPage.tsx`), auf
+allen Bildschirmgrößen. `Home.tsx` ist die Titelseite; die frühere
+Desktop-Leseansicht darin ist entfernt, `/?chapter=<id>` leitet nach
+`/werk/<id>` um. Die localStorage-Schlüssel `ebook-*` stammen von dort und
+bleiben, sonst verlieren Leser Notizen, Lesezeichen und Gelesen-Marken.
+
 ### 14. „Auto-Curate-Workflow ist grün, der raw-Pool wächst aber weiter"
 
 Der tägliche Workflow `.github/workflows/auto-curate.yml` ruft die

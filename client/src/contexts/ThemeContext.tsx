@@ -42,7 +42,7 @@ export function ThemeProvider({
   useEffect(() => {
     if (!switchable) {
       // Beobachte externe Class-Änderungen (z.B. via toggleGlobalTheme von
-      // PageNav oder Home.tsx) und halte unseren State in Sync.
+      // AppFrame oder WerkPage) und halte unseren State in Sync.
       const observer = new MutationObserver(() => {
         const isDark = document.documentElement.classList.contains("dark");
         setTheme(prev => (prev === (isDark ? "dark" : "light") ? prev : (isDark ? "dark" : "light")));
