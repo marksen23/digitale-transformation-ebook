@@ -105,6 +105,11 @@ function cleanContent(text: string): string {
     .trim();
 }
 
+/** Untertitelzeile einer Band-Titelseite; ebook_structured.json führt sie nicht. */
+export function titlePageDescription(id: string): string | undefined {
+  return sectionDefs.find(def => def.isTitlePage && def.id === id.replace(/-intro$/, '-title'))?.description;
+}
+
 export function parseEbookMarkdown(raw: string): EbookData {
   const lines = raw.split('\n');
 

@@ -16,6 +16,7 @@ import { loadQuestions, questionCounts } from "@/lib/questions";
 import { loadErkenntnisse } from "@/lib/erkenntnisse";
 import ChapterMarks from "@/components/ChapterMarks";
 import { getBookmarks, getCompletedChapters, getNotes } from "@/lib/readingProgress";
+import { bandTitleId } from "@/lib/werkRoute";
 import { navClustersFor, type SiteNavItem } from "@/lib/siteNav";
 
 interface Props {
@@ -27,6 +28,7 @@ interface Props {
 }
 
 interface PartGroup {
+  part: string;
   partTitle: string;
   chapters: Array<{ id: string; title: string; href: string; page: number }>;
 }
@@ -57,7 +59,7 @@ export default function MobileIndexOverlay({ C, tocChapters, navigate, onClose, 
   tocChapters.forEach((ch, i) => {
     let group = partGroups[partGroups.length - 1];
     if (!group || group.partTitle !== ch.partTitle) {
-      group = { partTitle: ch.partTitle, chapters: [] };
+      group = { part: ch.part, partTitle: ch.partTitle, chapters: [] };
       partGroups.push(group);
     }
     group.chapters.push({ id: ch.id, title: ch.title, href: `/werk/${ch.id}`, page: i + 1 });
@@ -133,11 +135,18 @@ export default function MobileIndexOverlay({ C, tocChapters, navigate, onClose, 
           <span style={{ color: C.accent }}>{completed.size} / {tocChapters.length} gelesen</span>
         </div>
         <div style={{ height: 1, background: C.border, marginBottom: 2 }} />
-        {partGroups.map(group => (
+        {partGroups.map(group => {
+          const titleId = bandTitleId(group.part);
+          const label = { fontFamily: MONO, fontSize: 9.5, letterSpacing: "0.16em", textTransform: "uppercase", color: C.accentText } as const;
+          return (
           <div key={group.partTitle}>
-            <div style={{ padding: "14px 0 4px", fontFamily: MONO, fontSize: 9.5, letterSpacing: "0.16em", textTransform: "uppercase", color: C.accentText }}>
-              {group.partTitle}
-            </div>
+            {titleId ? (
+              <button type="button" onClick={() => go(`/werk/${titleId}`)} style={{ ...label, width: "100%", minHeight: 44, padding: "14px 0 4px", background: "none", border: "none", cursor: "pointer", textAlign: "left" }}>
+                {group.partTitle}
+              </button>
+            ) : (
+              <div style={{ ...label, padding: "14px 0 4px" }}>{group.partTitle}</div>
+            )}
             {group.chapters.map(ch => {
               const isRead = completed.has(ch.id);
               return (
@@ -162,7 +171,8 @@ export default function MobileIndexOverlay({ C, tocChapters, navigate, onClose, 
               );
             })}
           </div>
-        ))}
+          );
+        })}
       </div>
 
       {clusters.map((cluster, ci) => (
