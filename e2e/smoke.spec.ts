@@ -109,7 +109,7 @@ test("Lesen auf der Titelseite führt nach /werk, die frühere Ansicht bleibt er
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
   await page.goto("/");
-  await page.getByRole("button", { name: "Frühere Ansicht mit OpenDyslexic und Spracheingabe" }).click();
+  await page.getByRole("button", { name: "Frühere Ansicht" }).click();
   await expect(page).toHaveURL(/\/$/);
   await expect(page.locator("[data-content-protected] h1, [data-content-protected] h2").filter({ hasText: "Vorwort" }).first()).toBeVisible();
 
@@ -123,7 +123,7 @@ test("Lesen auf der Titelseite führt nach /werk, die frühere Ansicht bleibt er
   await page.goto("/");
   // Die Startseite zeigt trotzdem die Titelseite, der Link setzt dort fort.
   await expect(page.getByRole("button", { name: "Lesen", exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Frühere Ansicht mit OpenDyslexic und Spracheingabe" }).click();
+  await page.getByRole("button", { name: "Frühere Ansicht" }).click();
   await page.getByTitle("Menü").click();
   await page.getByRole("button", { name: "Kapitel im Lesemodus öffnen" }).click();
   await expect(page).toHaveURL(/\/werk\/band2-prolog$/);
@@ -246,4 +246,47 @@ test("Kapitel in /werk übersetzen: Abschnitte, Fehler, Zwischenspeicher, Origin
   await page.getByRole("button", { name: "Original zeigen" }).click();
   await expect(text).toHaveCount(0);
   await expect(page.locator("p[data-werk-text]").first()).toBeVisible();
+});
+
+test("OpenDyslexic lädt erst auf Wunsch und vom eigenen Server", async ({ page }) => {
+  const fonts: string[] = [];
+  page.on("request", r => { if (/dyslexic|cdnfonts/i.test(r.url())) fonts.push(r.url()); });
+  await page.goto("/werk/praeambel");
+  await expect(page.locator("p[data-werk-text]").first()).toBeVisible();
+  expect(fonts).toEqual([]);
+
+  await page.getByRole("button", { name: /Aa Lesen/ }).click();
+  await page.getByRole("button", { name: "OpenDyslexic" }).click();
+  await expect.poll(() => page.evaluate(() => [...document.fonts].some(f => /OpenDyslexic/.test(f.family) && f.status === "loaded"))).toBe(true);
+  expect(fonts.length).toBeGreaterThan(0);
+  for (const url of fonts) expect(new URL(url).origin).toBe(new URL(page.url()).origin);
+
+  await page.reload();
+  await expect(page.locator("p[data-werk-text]").first()).toHaveCSS("font-family", /OpenDyslexic/);
+});
+
+test("Frage zum Kapitel sprechen: Text landet im Feld, Fehler werden gesagt", async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as unknown as Record<string, unknown>;
+    let calls = 0;
+    w.SpeechRecognition = w.webkitSpeechRecognition = class {
+      onresult?: (e: unknown) => void; onerror?: (e: unknown) => void; onend?: () => void;
+      start() {
+        const first = calls++ === 0;
+        setTimeout(() => {
+          if (first) this.onresult?.({ results: [[{ transcript: "was ist Resonanz" }]] });
+          else this.onerror?.({ error: "not-allowed" });
+          this.onend?.();
+        }, 50);
+      }
+      stop() {}
+    };
+  });
+  await page.goto("/werk/praeambel");
+  await page.getByRole("button", { name: "Frage zum Kapitel" }).click();
+  await page.getByPlaceholder("Frage stellen …").fill("Kurz:");
+  await page.getByRole("button", { name: "Frage sprechen" }).click();
+  await expect(page.getByPlaceholder("Frage stellen …")).toHaveValue("Kurz: was ist Resonanz");
+  await page.getByRole("button", { name: "Frage sprechen" }).click();
+  await expect(page.getByRole("alert")).toContainText("Mikrofon nicht frei");
 });
