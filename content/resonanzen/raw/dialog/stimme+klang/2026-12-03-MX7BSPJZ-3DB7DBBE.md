@@ -6,8 +6,8 @@ endpoint: dialog
 model: gemini-2.5-flash
 anchor: dialog:stimme+klang
 nodeIds: [ stimme, klang, "öffnung" ]
-status: raw
-content_hash: aa200618137375b5
+status: approved
+content_hash: "aa200618137375b5"
 copyright: "© 2026 Markus Oehring. Alle Rechte vorbehalten."
 license: personal-use-only
 license_url: https://github.com/marksen23/digitale-transformation-ebook/blob/main/LICENSE
@@ -15,7 +15,12 @@ audit_trail:
   - event: created
     ts: 2026-12-03T09:01:45.696Z
     actor: system
-    content_hash: aa200618137375b5
+    content_hash: "aa200618137375b5"
+  - event: status-changed
+    ts: 2026-12-27T10:49:34.484Z
+    actor: auto-curate
+    from: raw
+    to: approved
 context_meta:
   kind: weiterdenken
   streamed: true
