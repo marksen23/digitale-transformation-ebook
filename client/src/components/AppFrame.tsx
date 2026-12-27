@@ -9,8 +9,7 @@
  * Werkzeug-Toolbar (View-Switcher, Filter etc.). So entsteht das
  * konsistente "Main-Frame"-Gefühl: Navigation oben, Inhalt unten.
  *
- * Home (/) hat seine eigene reading-orientierte UI und wird nicht
- * eingerahmt.
+ * Die Titelseite (/) nutzt ihn am Desktop; das Telefon hat dort MobileCover.
  *
  * Mobile-Verhalten (<641px): Inline-Nav wird durch ein Hamburger-Icon
  * ersetzt, das ein Drawer-Panel unter dem Frame öffnet. Die Nav-Items
@@ -79,7 +78,7 @@ export default function AppFrame({ children }: { children: React.ReactNode }) {
   // Reader-first-Kern (Mobile-Design): der Werk-Reader übernimmt auf dem
   // Telefon selbst die volle Fläche (kein Header, eigene schmale Fußzeile
   // mit Inhalt/Suche/Aa) — MobileReader (in WerkPage) ersetzt Header +
-  // Drawer komplett. Andere Reading-Pfade (Home "/", Resonanz-Detail)
+  // Drawer komplett. Andere Reading-Pfade (Resonanz-Detail)
   // behalten ihr bestehendes Mobile-Verhalten.
   const isMobile = useIsMobile();
   const suppressChrome = ALL_VIEWPORTS_FULLSCREEN_PREFIXES.some(p => location.startsWith(p))
@@ -445,7 +444,8 @@ export default function AppFrame({ children }: { children: React.ReactNode }) {
           ["--app-frame-h" as string]: frameBlock,
         }}
       >
-        <OnboardingHint />
+        {/* Die Titelseite stellt die Wege selbst vor. */}
+        {location !== "/" && <OnboardingHint />}
         {children}
       </main>
 

@@ -1,5 +1,5 @@
 /**
- * Chapters-Source — Such-Adapter für ebook.chapters (Home.tsx Reader)
+ * Chapters-Source — Such-Adapter für ebook.chapters (Ziel: /werk)
  * + werk-chunks-basierte semantische Suche.
  *
  * Lex-Pfad: Substring auf Titel + Content der Kapitel.

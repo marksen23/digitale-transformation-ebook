@@ -2,10 +2,7 @@
  * useEbook — Lazy-Loader + Modul-Cache für ebook_content.md.
  *
  * Wird vom GlobalSearchOverlay (AppFrame-mounted) genutzt, damit die
- * globale Cmd-K-Suche auch Werk-Kapitel durchsuchen kann ohne Home.tsx
- * zu mounten.
- *
- * Home.tsx behält seinen eigenen Loader (unverändert wegen Risiko).
+ * globale Cmd-K-Suche auch Werk-Kapitel durchsuchen kann.
  */
 import { useEffect, useState } from "react";
 import { parseEbookMarkdown, type EbookData } from "@/lib/parseEbook";

@@ -31,7 +31,7 @@ export const MEASURE_MIN = 30;
 export const MEASURE_MAX = 46;
 
 const KEY = "resonanzvernunft.reading";
-/** Schriftwahl der früheren Ansicht (Home.tsx). */
+/** Schriftwahl der früheren Desktop-Ansicht. */
 const HOME_FONT_KEY = "ebook-fontfamily";
 
 function clamp(n: number, lo: number, hi: number): number {

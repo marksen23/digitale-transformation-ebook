@@ -23,7 +23,7 @@ export const READER_LANGUAGES: readonly { code: string; label: string }[] = [
   { code: "ar", label: "العربية" },
 ];
 
-/** Derselbe Schlüssel wie in Home.tsx: eine Sprachwahl für beide Ansichten. */
+/** Schlüssel der früheren Desktop-Ansicht, damit deren Sprachwahl weiter gilt. */
 const LANGUAGE_KEY = "ebook-language";
 const CACHE_NAME = "werk-uebersetzung-v1";
 const SECTION_MAX = 8000;

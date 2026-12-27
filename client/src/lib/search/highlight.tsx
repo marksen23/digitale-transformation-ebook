@@ -6,8 +6,6 @@
  *
  * highlightTokens: tokenisiert die Query und liefert React-Nodes mit
  *   <mark>-Wraps für jeden Token-Match.
- *
- * Beide sind aus client/src/pages/Home.tsx Z. 1299 extrahiert + erweitert.
  */
 import { Fragment, type ReactNode } from "react";
 

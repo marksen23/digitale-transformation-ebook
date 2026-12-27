@@ -54,7 +54,7 @@ const WerkstattPage = lazy(() => import("./pages/WerkstattPage"));
 const EnkiduPage = lazy(() => import("./pages/EnkiduPage"));
 
 // Wrapper: Sub-Pages laufen alle unter dem globalen AppFrame.
-// Home (/) bleibt aussen vor — seine eigene Reading-UI bestimmt das Frame.
+// Home (/) setzt ihn selbst, weil das Telefon dort eine eigene Titelseite hat.
 function Framed({ children }: { children: React.ReactNode }) {
   return <AppFrame>{children}</AppFrame>;
 }
@@ -216,13 +216,7 @@ function Router() {
 function App() {
   useEffect(() => {
     import("virtual:pwa-register")
-      .then(({ registerSW }) => {
-        registerSW({
-          onNeedRefresh() {
-            window.dispatchEvent(new Event("pwa-need-refresh"));
-          },
-        });
-      })
+      .then(({ registerSW }) => registerSW()) // autoUpdate: neue Versionen lädt die App selbst
       .catch(() => { /* nur im Build mit Service Worker */ });
   }, []);
   return (

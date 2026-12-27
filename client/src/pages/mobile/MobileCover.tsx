@@ -1,12 +1,10 @@
 /**
  * MobileCover — Reader-first-Kern, Bildschirm "Cover" (Design: "Mobile app
- * design scope", Runde 1). Ersetzt Home.tsx's Desktop-Lese-UI auf dem
- * Telefon; führt direkt in den neuen Chunk-Reader (WerkPage → MobileReader)
- * statt in Home.tsx's eigene Markdown-Lese-Logik.
+ * design scope", Runde 1). Titelseite auf dem Telefon, führt in den Reader
+ * (WerkPage).
  *
  * Inhalt (Titel/Autor/Bände/Datum/Copyright) kommt aus ebook_structured.json
- * — derselben Quelle wie der Reader, nicht aus Home.tsx's separatem
- * Markdown-Parser, damit beide Lese-Einstiege übereinstimmen.
+ * — derselben Quelle wie der Reader.
  */
 import { useEffect, useState } from "react";
 import { useLocation } from "wouter";
@@ -40,7 +38,7 @@ export default function MobileCover() {
   const tocChapters = ebook ? ebook.chapters.filter(c => c.content && c.content.length >= 200) : [];
   const bands = ebook ? ebook.parts.filter(p => p.id !== "einleitung") : [];
 
-  // Dieselben Verlaufsfarben wie Home.tsx's Desktop-Cover — hell: Indigo→Stone,
+  // Dieselben Verlaufsfarben wie die Desktop-Titelseite in Home.tsx — hell: Indigo→Stone,
   // dunkel: Stone→Amber (das Cover ist bewusst immer dunkel-auf-dunkel).
   const coverBg = isDark
     ? "linear-gradient(135deg,#0c0a09 0%,#1c1917 55%,#2d1a0a 100%)"

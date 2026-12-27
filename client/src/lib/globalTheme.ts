@@ -2,7 +2,7 @@
  * globalTheme.ts — gemeinsame Dark-Mode-Kontrolle für alle Seiten.
  *
  * Das ebook nutzt die `dark`-Klasse auf <html> als Wahrheits-Quelle
- * (siehe Home.tsx + useEbookTheme.ts). Diese Helper synchronisieren
+ * (gelesen über useEbookTheme.ts). Diese Helper synchronisieren
  * den Zustand mit localStorage und erlauben jeder Seite das Umschalten.
  *
  * Damit funktioniert der Hell-/Dunkel-Toggle auf /resonanzen,
