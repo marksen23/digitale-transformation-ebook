@@ -110,9 +110,41 @@ test("Titelseite führt in den Lesemodus, alte Kapitel-Links auch", async ({ pag
 
   await page.goto("/?chapter=band2-title");
   await expect(page).toHaveURL(/\/werk\/band2-title$/);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Prolog");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Band II: Der Ausgang");
   await page.goto("/en?chapter=band3-kap3");
   await expect(page).toHaveURL(/\/en\/werk\/band3-kap3$/);
+});
+
+test("Band-Titelseiten stehen zwischen den Bänden, sind aber kein Kapitel", async ({ page }) => {
+  const h1 = page.getByRole("heading", { level: 1 });
+  const nav = page.getByRole("navigation", { name: "Kapitel-Navigation" });
+  await page.goto("/werk/band1-reflexion");
+  await expect(h1).toContainText("Reflexion zu Band I");
+  await nav.getByRole("button", { name: /Weiter/ }).click();
+  await expect(page).toHaveURL(/\/werk\/band2-intro$/);
+  await expect(h1).toHaveText("Band II: Der Ausgang");
+  await expect(page.getByText("Überführung der Aufklärung in das digitale Zeitalter")).toBeVisible();
+
+  // Nichts zu fragen, zu merken oder als gelesen zu markieren.
+  await expect(page.getByRole("button", { name: "Frage zum Kapitel" })).toHaveCount(0);
+  await page.keyboard.press("c");
+  await page.keyboard.press("b");
+  await page.setViewportSize({ width: 390, height: 700 });
+  await expect(nav.getByRole("button", { name: /Weiter/ })).toBeInViewport({ ratio: 1 });
+  await page.evaluate(() => { const el = document.querySelector("[data-scroll]")!; el.scrollTop = el.scrollHeight; });
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => (localStorage.getItem("ebook-completed") ?? "") + (localStorage.getItem("ebook-bookmarks") ?? ""))).not.toContain("band2-intro");
+
+  // Weiterlesen beginnt beim Prolog.
+  await page.goto("/werk");
+  await expect(h1).toContainText("Prolog: Der Ausgang beginnt");
+  await page.keyboard.press("ArrowLeft");
+  await expect(h1).toHaveText("Band II: Der Ausgang");
+
+  // Im Inhalt führt die Bandzeile zur Titelseite.
+  await page.getByRole("button", { name: "Menü" }).click();
+  await page.getByRole("button", { name: "Band III: Die Rückbindung" }).last().click();
+  await expect(h1).toHaveText("Band III: Die Rückbindung");
 });
 
 test("Wer nur die frühere Ansicht kannte, liest in /werk dort weiter", async ({ page }) => {
