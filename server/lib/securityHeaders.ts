@@ -37,7 +37,6 @@ export function buildContentSecurityPolicy(): string {
     "https://generativelanguage.googleapis.com",
     "https://fonts.googleapis.com",
     "https://fonts.gstatic.com",
-    "https://fonts.cdnfonts.com",
   ];
   const imgSrc = ["'self'", "data:", "blob:"];
   if (analytics) {
@@ -48,8 +47,8 @@ export function buildContentSecurityPolicy(): string {
   return [
     "default-src 'self'",
     `script-src ${scriptSrc.join(" ")}`,
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.cdnfonts.com",
-    "font-src 'self' data: https://fonts.gstatic.com https://fonts.cdnfonts.com",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src 'self' data: https://fonts.gstatic.com",
     `img-src ${imgSrc.join(" ")}`,
     `connect-src ${connectSrc.join(" ")}`,
     "media-src 'self' blob:",

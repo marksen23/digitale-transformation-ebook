@@ -13,10 +13,11 @@
  * einen ◇N-Indikator. Klick auf den Indikator klappt eine Mini-Liste
  * der zugehörigen Resonanzen unter dem Absatz aus.
  */
+import { Mic, MicOff } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, Link } from "wouter";
 import { useLocaleRouteParams } from "@/lib/localePath";
-import { SERIF, SERIF_BODY, MONO, DISPLAY, C_DARK, C_LIGHT, PAPER, TRACKED, ORNAMENT, MAX_WIDTH, RADIUS, TRANSITION, type Palette } from "@/lib/theme";
+import { SERIF, SERIF_BODY, MONO, C_DARK, C_LIGHT, PAPER, TRACKED, ORNAMENT, MAX_WIDTH, RADIUS, TRANSITION, type Palette } from "@/lib/theme";
 import { useTheme } from "@/contexts/ThemeContext";
 import SectionLabel from "@/components/SectionLabel";
 import SiteFooter from "@/components/SiteFooter";
@@ -34,7 +35,7 @@ import { track as trackTrajectory } from "@/lib/trajectory";
 import WeiterdenkenThread from "@/components/WeiterdenkenThread";
 import { extractClosingQuestion } from "@/lib/closingQuestion";
 import {
-  useReadingSettings, bodyFont, type ReadingSettings,
+  useReadingSettings, bodyFont, headingFont, type ReadingFont, type ReadingSettings,
   FONT_SCALE_MIN, FONT_SCALE_MAX, MEASURE_MIN, MEASURE_MAX,
 } from "@/lib/readingSettings";
 import {
@@ -47,6 +48,7 @@ import ReaderLanguage from "@/components/ReaderLanguage";
 import ReaderTools from "@/components/ReaderTools";
 import { leadSegments, markFirstTerms, parseGlossaryEntries, separateGlossaryEntries, type TextSegment } from "@/lib/glossary";
 import { useAudioPlayer } from "@/hooks/useAudioPlayer";
+import { useSpeechRecognition } from "@/hooks/useSpeech";
 import { READ_THRESHOLD, isAutoReadable, useReadingMarks } from "@/lib/readingProgress";
 import MobileIndexOverlay from "@/pages/mobile/MobileIndexOverlay";
 import MobileSearchOverlay from "@/pages/mobile/MobileSearchOverlay";
@@ -66,6 +68,7 @@ export default function WerkPage() {
   const isDark = theme === "dark";
   const { settings: reading, update: updateReading, reset: resetReading } = useReadingSettings();
   const readBodyFont = bodyFont(reading);
+  const readHeadingFont = headingFont(reading);
 
   // D2: Reading-Modus bekommt Pergament-warmen Hintergrund + ruhige Tinte.
   // Wird beim Mount auf <html> gesetzt und beim Unmount restauriert, damit
@@ -546,7 +549,7 @@ export default function WerkPage() {
             <div style={{ fontFamily: MONO, fontSize: "0.5rem", letterSpacing: "0.15em", textTransform: "uppercase", color: C.muted, marginBottom: "0.3rem" }}>
               {currentChapter?.partTitle ?? ebook.meta.title}
             </div>
-            <h1 style={{ margin: 0, fontFamily: DISPLAY, fontSize: "1.8rem", color: C.textBright, lineHeight: 1.2 }}>
+            <h1 style={{ margin: 0, fontFamily: readHeadingFont, fontSize: "1.8rem", color: C.textBright, lineHeight: 1.2 }}>
               {currentChapter?.title ?? "Werk"}
             </h1>
             {currentChapter?.subtitle && (
@@ -597,7 +600,7 @@ export default function WerkPage() {
                     return (
                       <Tag key={block.id ?? i} id={id} style={{
                         margin: block.level === 4 ? "1.6rem 0 0.7rem" : "2.4rem 0 0.9rem", scrollMarginTop: 60,
-                        fontFamily: DISPLAY, fontWeight: 600, lineHeight: 1.3, color: C.textBright,
+                        fontFamily: readHeadingFont, fontWeight: 600, lineHeight: 1.3, color: C.textBright,
                         fontSize: `${(block.level === 4 ? 1.12 : 1.35) * reading.fontScale}rem`,
                       }}>{block.text}</Tag>
                     );
@@ -620,7 +623,7 @@ export default function WerkPage() {
                     id={paragraphAnchor(block.id)}
                     style={{
                       margin: block.level === 4 ? "1.6rem 0 0.7rem" : "2.4rem 0 0.9rem",
-                      fontFamily: DISPLAY, fontWeight: 600, lineHeight: 1.3, color: block.id === spokenId ? C.accentText : C.textBright,
+                      fontFamily: readHeadingFont, fontWeight: 600, lineHeight: 1.3, color: block.id === spokenId ? C.accentText : C.textBright,
                       fontSize: `${(block.level === 4 ? 1.12 : 1.35) * reading.fontScale}rem`,
                       scrollMarginTop: 60,
                     }}
@@ -1266,11 +1269,11 @@ function ReadingControls({
             onPlus={() => update({ measure: Math.min(MEASURE_MAX, settings.measure + STEP_M) })} />
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.6rem" }}>
             <span style={{ fontFamily: MONO, fontSize: "0.55rem", letterSpacing: "0.08em", textTransform: "uppercase", color: C.muted }}>Schriftart</span>
-            <div style={{ display: "flex", gap: "0.3rem" }}>
-              {([["serif", true], ["sans", false]] as Array<[string, boolean]>).map(([label, val]) => {
-                const active = settings.serifBody === val;
+            <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "flex-end", gap: "0.3rem" }}>
+              {([["Serif", "serif"], ["Sans", "sans"], ["OpenDyslexic", "dyslexic"]] as Array<[string, ReadingFont]>).map(([label, val]) => {
+                const active = settings.font === val;
                 return (
-                  <button key={label} onClick={() => update({ serifBody: val })} style={{
+                  <button key={label} aria-pressed={active} onClick={() => update({ font: val })} style={{
                     fontFamily: MONO, fontSize: "0.55rem", letterSpacing: "0.06em", textTransform: "uppercase",
                     color: active ? "#080808" : C.muted, background: active ? C.accent : "none",
                     border: `1px solid ${active ? C.accent : C.border}`, borderRadius: RADIUS.micro,
@@ -1370,6 +1373,10 @@ function ChapterChatSheet({
 }) {
   const endRef = useRef<HTMLDivElement>(null);
   useEffect(() => { if (open) endRef.current?.scrollIntoView({ behavior: "smooth" }); }, [history, loading, open]);
+  // Gesprochenes landet im Feld und wird erst mit ➤ abgeschickt.
+  const speech = useSpeechRecognition(text => setQuestion(question ? `${question} ${text}` : text));
+  const { stop: stopSpeech } = speech;
+  useEffect(() => { if (!open) stopSpeech(); }, [open, stopSpeech]);
 
   const T = "0.24s cubic-bezier(0.32,0.72,0,1)";
   return (
@@ -1432,19 +1439,34 @@ function ChapterChatSheet({
           ))}
           <div ref={endRef} />
         </div>
+        {speech.error && (
+          <p role="alert" style={{ margin: 0, padding: "8px 18px 0", fontFamily: SERIF, fontSize: "0.85rem", color: C.textDim }}>{speech.error}</p>
+        )}
         <div style={{ display: "flex", gap: 8, padding: "10px 18px", borderTop: `1px solid ${C.border}`, flexShrink: 0 }}>
           <input
             type="text" value={question} onChange={e => setQuestion(e.target.value)}
             onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); onAsk(); } }}
-            placeholder="Frage stellen …"
+            placeholder={speech.listening ? "Ich höre zu …" : "Frage stellen …"}
             style={{
-              flex: 1, minHeight: 40, padding: "0 12px", borderRadius: 6,
+              flex: 1, minWidth: 0, minHeight: 40, padding: "0 12px", borderRadius: 6,
               border: `1px solid ${C.border}`, background: C.deep, color: C.text,
               fontFamily: SERIF, fontSize: "0.9rem", outline: "none",
             }}
           />
+          {speech.supported && (
+            <button
+              type="button" onClick={speech.toggle} aria-pressed={speech.listening}
+              aria-label={speech.listening ? "Aufnahme stoppen" : "Frage sprechen"}
+              style={{
+                minWidth: 44, minHeight: 40, borderRadius: 6, cursor: "pointer",
+                display: "flex", alignItems: "center", justifyContent: "center",
+                border: `1px solid ${speech.listening ? C.accent : C.border}`,
+                background: speech.listening ? C.accent : "none", color: speech.listening ? "#080808" : C.accentText,
+              }}
+            >{speech.listening ? <MicOff size={16} /> : <Mic size={16} />}</button>
+          )}
           <button
-            type="button" onClick={onAsk} disabled={!question.trim() || loading}
+            type="button" onClick={onAsk} disabled={!question.trim() || loading} aria-label="Frage abschicken"
             style={{
               minWidth: 44, minHeight: 40, borderRadius: 6, border: "none",
               background: C.accent, color: "#080808", fontFamily: MONO, fontSize: 13,
