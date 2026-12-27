@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
+import YAML from "yaml";
 import { EDGES, NODES } from "../../client/src/data/conceptGraph.js";
 import { chaptersFromEbook } from "../../server/lib/askChapter.js";
 import { resolveClusterNodes } from "../../server/lib/clusterNodes.js";
@@ -170,5 +171,26 @@ describe("Leser-Lauf: Workflow", () => {
     const yml = fs.readFileSync(path.join(root, ".github/workflows/leser-lauf.yml"), "utf8");
     expect(yml).toContain("SENDEN: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.senden == true) }}");
     expect(yml.match(/--senden/g)).toHaveLength(1);
+  });
+
+  it("startet danach genau einen Rebuild, unter derselben Bedingung wie das Abschicken", () => {
+    const text = fs.readFileSync(path.join(root, ".github/workflows/leser-lauf.yml"), "utf8");
+    const doc = YAML.parse(text) as {
+      permissions: Record<string, string>;
+      jobs: Record<string, { if?: string; needs?: string; permissions?: Record<string, string>; steps: Array<{ run?: string; env?: Record<string, string> }> }>;
+    };
+    const senden = doc.jobs.lauf.steps.map(s => s.env?.SENDEN).find(Boolean)!.replace(/^\$\{\{ | \}\}$/g, "");
+    expect(doc.jobs.rebuild.if).toBe(`always() && ${senden}`);
+    expect(doc.jobs.rebuild.needs).toBe("lauf");
+    expect(doc.jobs.rebuild.permissions).toEqual({ actions: "write" });
+    expect(doc.permissions).toEqual({ contents: "read" });
+    expect(text.match(/validate-corpus\.yml\/dispatches/g)).toHaveLength(1);
+  });
+
+  it("der Frische-Alarm liest den Branch, auf dem die Einträge entstehen", () => {
+    const lade = (datei: string) => YAML.parse(fs.readFileSync(path.join(root, ".github/workflows", datei), "utf8"));
+    const checkout = lade("corpus-freshness-alert.yml").jobs.alert.steps
+      .find((s: { uses?: string }) => s.uses?.startsWith("actions/checkout"));
+    expect(checkout.with.ref).toBe(lade("validate-corpus.yml").env.DATA_BRANCH);
   });
 });
