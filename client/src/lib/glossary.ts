@@ -1,6 +1,6 @@
 /**
  * glossary — Einträge des Glossar-Kapitels und ihre Markierung im Lesetext
- * von /werk. Home.tsx hat eine eigene inline Implementierung.
+ * von /werk.
  */
 export interface GlossaryEntry { term: string; definition: string }
 

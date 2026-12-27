@@ -12,8 +12,7 @@
  *   - Bereits installiert (display-mode: standalone) → Button versteckt.
  *
  * Wird in AppFrame in der Topbar gerendert, damit er auf jeder Seite
- * erreichbar ist. Der bestehende Lade-Button auf Home.tsx kann diese
- * Komponente wiederverwenden.
+ * erreichbar ist.
  */
 import { useEffect, useMemo, useState } from "react";
 import { useEbookTheme } from "@/hooks/useEbookTheme";

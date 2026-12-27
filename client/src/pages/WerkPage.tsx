@@ -46,6 +46,9 @@ import ChapterMarks from "@/components/ChapterMarks";
 import GlossaryNote from "@/components/GlossaryNote";
 import ReaderLanguage from "@/components/ReaderLanguage";
 import ReaderTools from "@/components/ReaderTools";
+import ShortcutsPanel from "@/components/ShortcutsPanel";
+import { toggleGlobalTheme } from "@/lib/globalTheme";
+import { readerAction, type ReaderAction } from "@/lib/readerShortcuts";
 import { leadSegments, markFirstTerms, parseGlossaryEntries, separateGlossaryEntries, type TextSegment } from "@/lib/glossary";
 import { useAudioPlayer } from "@/hooks/useAudioPlayer";
 import { useSpeechRecognition } from "@/hooks/useSpeech";
@@ -85,6 +88,8 @@ export default function WerkPage() {
   // Desktop-Reader-Chrome unten übernimmt ≡-Menü + Suche als Fluchtweg.
   const [desktopIndexOpen, setDesktopIndexOpen] = useState(false);
   const [desktopSearchOpen, setDesktopSearchOpen] = useState(false);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
+  const closeShortcuts = useCallback(() => setShortcutsOpen(false), []);
 
   const [ebook, setEbook] = useState<EbookFile | null>(null);
   const [chunkState, setChunkState] = useState<{ id: string; chunks: WerkChunk[] } | null>(null);
@@ -157,11 +162,11 @@ export default function WerkPage() {
     }
     // Auto-Resume: zuletzt gelesenes Kapitel wiederherstellen
     try {
-      const last = localStorage.getItem("werk:lastChapter");
-      if (last) {
-        const ch = ebook.chapters.find(c => c.id === last && c.content && c.content.length >= 200);
-        if (ch) return ch;
-      }
+      // Wer nur die frühere Desktop-Ansicht kannte, macht bei deren letztem Kapitel weiter.
+      const last = localStorage.getItem("werk:lastChapter")
+        ?? String(JSON.parse(localStorage.getItem("ebook-chapter") ?? '""'));
+      const ch = last ? resolveWerkChapter(ebook.chapters, last) : null;
+      if (ch?.content && ch.content.length >= 200) return ch;
     } catch {}
     return ebook.chapters.find(c => c.content && c.content.length >= 200) ?? null;
   }, [ebook, params?.chapter]);
@@ -263,17 +268,19 @@ export default function WerkPage() {
     try { localStorage.setItem("werk:lastChapter", currentChapter.id); } catch {}
   }, [currentChapter?.id]);
 
-  // Pfeil-Tasten-Navigation (← / →) zwischen Kapiteln — nur wenn kein Input aktiv.
-  // prevChIdRef/nextChIdRef werden nach dem Early-Return gesetzt (prevCh/nextCh sind erst dann verfügbar).
+  // Tastenkürzel. Was eine Taste tut, steht weiter unten in `runActionRef`,
+  // weil Nachbarkapitel und Lesemarken erst dort feststehen.
+  const runActionRef = useRef<(action: ReaderAction) => void>(() => {});
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
-      if (e.key === "ArrowLeft" && prevChIdRef.current) navigate(`/werk/${prevChIdRef.current}`);
-      if (e.key === "ArrowRight" && nextChIdRef.current) navigate(`/werk/${nextChIdRef.current}`);
+      const action = readerAction(e);
+      if (!action) return;
+      e.preventDefault();
+      runActionRef.current(action);
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [navigate]);
+  }, []);
 
   // Eigener Scroll-Container — die App-weite index.css setzt overflow:hidden
   // auf html/body/#root (Reader-Vollbild-UX, kein Mobile-Overscroll). Reine
@@ -306,8 +313,6 @@ export default function WerkPage() {
   // Beim Kapitelwechsel beginnt das Vorlesen wieder oben.
   useEffect(() => { setSpokenIdx(-1); autoReadRef.current = null; }, [currentChapter?.id]);
   // Refs für Tastaturnavigation (prevCh/nextCh sind nach dem Early-Return — Refs überbrücken das).
-  const prevChIdRef = useRef<string | null>(null);
-  const nextChIdRef = useRef<string | null>(null);
 
   // Standard-eBook-Verhalten: bei Kapitelwechsel an den Seitenanfang scrollen
   // (sonst bleibt man mitten im neuen Kapitel hängen — „läuft nicht rund").
@@ -445,8 +450,26 @@ export default function WerkPage() {
   const tocIdx = tocChapters.findIndex(c => c.id === currentChapter?.id);
   const prevCh = tocIdx > 0 ? tocChapters[tocIdx - 1] : null;
   const nextCh = tocIdx >= 0 && tocIdx < tocChapters.length - 1 ? tocChapters[tocIdx + 1] : null;
-  prevChIdRef.current = prevCh?.id ?? null;
-  nextChIdRef.current = nextCh?.id ?? null;
+  const toggleRead = () => {
+    if (!currentChapter) return;
+    autoReadRef.current = currentChapter.id;
+    markComplete(currentChapter.id, !completed.includes(currentChapter.id));
+  };
+  runActionRef.current = action => {
+    // Unter einem offenen Fenster soll nichts umblättern.
+    if (modalOpen || chatOpen || desktopIndexOpen || desktopSearchOpen || marginOpen || shortcutsOpen) return;
+    switch (action) {
+      case "prev": if (prevCh) navigate(`/werk/${prevCh.id}`); break;
+      case "next": if (nextCh) navigate(`/werk/${nextCh.id}`); break;
+      case "search": setDesktopSearchOpen(true); break;
+      case "bookmark": if (currentChapter) markBookmark(currentChapter.id, !bookmarks.includes(currentChapter.id)); break;
+      case "read": if (currentChapter && isAutoReadable(currentChapter.id)) toggleRead(); break;
+      case "theme": toggleGlobalTheme(); break;
+      case "enkidu": navigate("/enkidu"); break;
+      case "graph": navigate("/begriffsnetz"); break;
+      case "help": setShortcutsOpen(true); break;
+    }
+  };
 
   return (
     <div
@@ -494,12 +517,13 @@ export default function WerkPage() {
           fontFamily: MONO, fontSize: "0.6rem", letterSpacing: TRACKED.classic,
           color: C.accentText, textTransform: "uppercase", textDecoration: "none",
           padding: "0.35rem 0.4rem", borderRadius: RADIUS.button,
+          minWidth: 0, overflow: "hidden", whiteSpace: "nowrap",
         }}
       >
         <span style={{ fontSize: "0.95rem", lineHeight: 1, transform: "translateY(0.04em)", display: "inline-block" }}>{ORNAMENT.leaf}</span>
         <span>Resonanzvernunft</span>
       </Link>
-      <div style={{ display: "flex", gap: "0.4rem" }}>
+      <div style={{ display: "flex", gap: "0.4rem", flexShrink: 0 }}>
         {/* Pause muss beim Scrollen erreichbar bleiben. */}
         {audio.playing && (
           <button
@@ -511,6 +535,15 @@ export default function WerkPage() {
             }}
           >❚❚</button>
         )}
+        <button
+          type="button" onClick={() => toggleGlobalTheme()}
+          aria-label={isDark ? "Hell-Modus" : "Dunkel-Modus"} title={isDark ? "Hell-Modus" : "Dunkel-Modus"}
+          style={{
+            fontFamily: MONO, fontSize: "0.85rem", color: C.accentText, background: "transparent",
+            border: `1px solid ${C.border}`, width: 32, height: 32, cursor: "pointer", padding: 0,
+            borderRadius: RADIUS.button, display: "flex", alignItems: "center", justifyContent: "center",
+          }}
+        >{isDark ? "☉" : "☾"}</button>
         <button
           type="button" onClick={() => setChatOpen(true)} aria-label="Frage zum Kapitel"
           style={{
@@ -580,7 +613,7 @@ export default function WerkPage() {
                 translation={translation}
               />
             )}
-            <WerkzeugeDropdown C={C} isDark={isDark} />
+            <WerkzeugeDropdown C={C} onShortcuts={isMobile ? undefined : () => setShortcutsOpen(true)} />
             <ReadingControls C={C} settings={reading} update={updateReading} reset={resetReading} />
             {isMobile && (
               <button type="button" onClick={() => setMarginOpen(true)} style={{ marginTop: "0.6rem", fontFamily: MONO, fontSize: "0.62rem", letterSpacing: "0.08em", textTransform: "uppercase", color: C.accentText, background: "none", border: `1px solid ${C.border}`, borderRadius: 4, padding: "0.35rem 0.6rem", cursor: "pointer" }}>
@@ -667,10 +700,7 @@ export default function WerkPage() {
             <button
               type="button"
               aria-pressed={completed.includes(currentChapter.id)}
-              onClick={() => {
-                autoReadRef.current = currentChapter.id;
-                markComplete(currentChapter.id, !completed.includes(currentChapter.id));
-              }}
+              onClick={toggleRead}
               style={{
                 marginTop: "1.5rem", minHeight: 40, padding: "0 0.9rem", cursor: "pointer",
                 fontFamily: MONO, fontSize: "0.65rem", letterSpacing: "0.06em",
@@ -789,6 +819,7 @@ export default function WerkPage() {
         onOpenGlossary={() => { closeTerm(); navigate(`/werk/glossar?begriff=${encodeURIComponent(openEntry.term)}`); }}
       />
     )}
+    {shortcutsOpen && <ShortcutsPanel C={C} onClose={closeShortcuts} />}
     <WerkMargin C={C} open={marginOpen} onClose={() => setMarginOpen(false)} rows={marginRows} />
     <ChapterChatSheet
       C={C} chapterTitle={currentChapter?.title ?? ""}
@@ -1318,7 +1349,7 @@ function Stepper({ C, label, value, onMinus, onPlus }: {
 // Subtle Disclosure unter dem Werk-Header. Geschlossen: dezenter Italic-Link
 // „Werkzeuge ▾". Aufgeklappt: PDF-Download + Quer-Links zu Werkzeug-Seiten.
 // Ersetzt die zuvor permanent sichtbaren Sidebar-Links + PDF-Download.
-function WerkzeugeDropdown({ C, isDark: _isDark }: { C: Palette; isDark: boolean }) {
+function WerkzeugeDropdown({ C, onShortcuts }: { C: Palette; onShortcuts?: () => void }) {
   const [open, setOpen] = useState(false);
   return (
     <div style={{ marginTop: "0.6rem" }}>
@@ -1352,6 +1383,11 @@ function WerkzeugeDropdown({ C, isDark: _isDark }: { C: Palette; isDark: boolean
             <Link to="/begriffsnetz" style={{ color: C.textDim, textDecoration: "none" }}>↪ Begriffsnetz öffnen</Link>
             <Link to="/resonanzen" style={{ color: C.textDim, textDecoration: "none" }}>↪ Resonanzen-Korpus</Link>
             <Link to="/mein-werk" style={{ color: C.textDim, textDecoration: "none" }}>↪ Mein Werk (Lese-Trajektorie)</Link>
+            {onShortcuts && (
+              <button type="button" onClick={onShortcuts} style={{ alignSelf: "flex-start", font: "inherit", color: C.textDim, background: "none", border: "none", padding: 0, cursor: "pointer" }}>
+                ? Tastenkürzel anzeigen
+              </button>
+            )}
           </div>
         </div>
       </div>
