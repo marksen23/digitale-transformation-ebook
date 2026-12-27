@@ -23,6 +23,7 @@ import SiteFooter from "@/components/SiteFooter";
 import { loadResonanzenIndexLazy, broadcastIndexStale, type ResonanzEntry } from "@/lib/resonanzenIndex";
 import { loadErkenntnisse, type Erkenntnis } from "@/lib/erkenntnisse";
 import { resolveWerkChapter } from "@/lib/werkRoute";
+import { isTranslatable, useChapterTranslation, useReaderLanguage } from "@/lib/chapterTranslation";
 import {
   citeStelle, erkenntnisseByChunk, fallbackParagraphId, paragraphAnchor, paragraphPermalink, threadsByChunk,
   type MarginErkenntnis, type MarginThread,
@@ -42,6 +43,7 @@ import {
 } from "@/lib/werkChunks";
 import ChapterMarks from "@/components/ChapterMarks";
 import GlossaryNote from "@/components/GlossaryNote";
+import ReaderLanguage from "@/components/ReaderLanguage";
 import ReaderTools from "@/components/ReaderTools";
 import { leadSegments, markFirstTerms, parseGlossaryEntries, separateGlossaryEntries, type TextSegment } from "@/lib/glossary";
 import { useAudioPlayer } from "@/hooks/useAudioPlayer";
@@ -166,7 +168,7 @@ export default function WerkPage() {
     if (!currentChapter) return;
     let cancelled = false;
     loadWerkChapterChunks(currentChapter.id).then(list => {
-      if (!cancelled && list) setChunkState({ id: currentChapter.id, chunks: list });
+      if (!cancelled) setChunkState({ id: currentChapter.id, chunks: list ?? [] });
     });
     return () => { cancelled = true; };
   }, [currentChapter?.id]);
@@ -190,6 +192,21 @@ export default function WerkPage() {
     });
   }, [currentChapter, chapterChunks]);
 
+  // Übersetzung. Sie wartet auf die Chunks, weil erst die den Text in Absätze
+  // teilen: die Bände stehen im Buch als ein Absatz pro Kapitel.
+  const [language, setLanguage] = useReaderLanguage();
+  const [originalOf, setOriginalOf] = useState<string | null>(null);
+  const showOriginal = !!currentChapter && originalOf === currentChapter.id;
+  const translatable = !!currentChapter && isTranslatable(currentChapter.id);
+  const translated = language !== "de" && translatable && !showOriginal;
+  const translation = useChapterTranslation(
+    translated && chunkState?.id === currentChapter?.id ? blocks : null,
+    language, currentChapter?.id ?? "", currentChapter?.title ?? "",
+  );
+  // Solange noch Abschnitte fehlen, ist das Ende der Seite nicht das des Kapitels.
+  const partialRef = useRef(false);
+  partialRef.current = translated && !translation.complete;
+
   // Glossar-Begriffe im Text; im Glossar selbst nur das Stichwort hervorgehoben.
   const glossary = useMemo(
     () => parseGlossaryEntries(ebook?.chapters.find(c => c.id === "glossar")?.content ?? ""),
@@ -208,7 +225,7 @@ export default function WerkPage() {
   const [openTerm, setOpenTerm] = useState<{ term: string; anchor: HTMLElement } | null>(null);
   const closeTerm = useCallback(() => setOpenTerm(null), []);
   const openEntry = openTerm ? glossary.find(e => e.term === openTerm.term) : undefined;
-  useEffect(() => { setOpenTerm(null); }, [currentChapter?.id]);
+  useEffect(() => { setOpenTerm(null); }, [currentChapter?.id, translated]);
 
   // ?chunk= aus älteren Links wird zum Absatz-Permalink. Der Hash bleibt.
   useEffect(() => {
@@ -222,12 +239,19 @@ export default function WerkPage() {
     window.history.replaceState({}, "", window.location.pathname + (qs ? `?${qs}` : "") + hash);
   }, []);
 
+  const jumpedRef = useRef<string | null>(null);
   useEffect(() => {
     if (chapterChunks.length === 0) return;
     const id = window.location.hash.replace(/^#/, "");
     if (!id.startsWith("absatz-")) return;
-    document.getElementById(id)?.scrollIntoView({ block: "start" });
-  }, [chapterChunks.length, currentChapter?.id]);
+    // In der Übersetzung kommt der Absatz später; dann einmal springen, nicht bei jedem Abschnitt.
+    const visit = `${currentChapter?.id}#${id}`;
+    if (translated && jumpedRef.current === visit) return;
+    const target = document.getElementById(id);
+    if (!target) return;
+    jumpedRef.current = visit;
+    target.scrollIntoView({ block: "start" });
+  }, [chapterChunks.length, currentChapter?.id, translated, translation.done]);
 
   // Auto-Resume: letztes gelesenes Kapitel in localStorage merken und beim
   // nächsten Öffnen von /werk (ohne explizite Chapter-ID) wiederherstellen.
@@ -267,7 +291,7 @@ export default function WerkPage() {
   // Vorlesen: ein Absatz nach dem anderen, Reihenfolge wie `blocks`.
   const spokenTexts = useMemo(() => blocks.map(block => block.text), [blocks]);
   const [spokenIdx, setSpokenIdx] = useState(-1);
-  const audio = useAudioPlayer(currentChapter?.id ?? null, "female", {
+  const audio = useAudioPlayer(translated ? null : currentChapter?.id ?? null, "female", {
     plainParagraphs: spokenTexts, onParaChange: setSpokenIdx,
   });
   const spokenId = audio.playing && spokenIdx >= 0 ? blocks[spokenIdx]?.id : undefined;
@@ -319,7 +343,7 @@ export default function WerkPage() {
       // Hier und nicht in einem Effect auf scrollPct: der trüge beim Blättern
       // den alten Stand ins neue Kapitel und markierte es ungelesen als gelesen.
       const id = currentIdRef.current;
-      if (id && pct >= READ_THRESHOLD && autoReadRef.current !== id && isAutoReadable(id)) {
+      if (id && !partialRef.current && pct >= READ_THRESHOLD && autoReadRef.current !== id && isAutoReadable(id)) {
         autoReadRef.current = id;
         markComplete(id, true);
       }
@@ -536,12 +560,21 @@ export default function WerkPage() {
             {currentChapter && (
               <ReaderTools
                 key={currentChapter.id}
-                C={C} audio={audio}
+                C={C} audio={audio} canSpeak={!translated}
                 bookmarked={bookmarks.includes(currentChapter.id)}
                 onBookmark={() => markBookmark(currentChapter.id, !bookmarks.includes(currentChapter.id))}
                 note={notes[currentChapter.id] ?? ""}
                 onNote={text => writeNote(currentChapter.id, text)}
                 saveFailed={saveFailed}
+              />
+            )}
+            {currentChapter && (
+              <ReaderLanguage
+                C={C} language={language}
+                onLanguage={code => { setOriginalOf(null); setLanguage(code); }}
+                translatable={translatable} showOriginal={showOriginal}
+                onShowOriginal={show => setOriginalOf(show ? currentChapter.id : null)}
+                translation={translation}
               />
             )}
             <WerkzeugeDropdown C={C} isDark={isDark} />
@@ -555,7 +588,30 @@ export default function WerkPage() {
 
           {/* Lesebereich */}
           <div style={{ position: "relative" }}>
-            {blocks.map(block => {
+            {translated && (
+              <div lang={language} dir={language === "ar" ? "rtl" : undefined}>
+                {translation.blocks.map((block, i) => {
+                  const id = block.id ? paragraphAnchor(block.id) : undefined;
+                  if (block.kind === "heading") {
+                    const Tag = block.level === 4 ? "h3" : "h2";
+                    return (
+                      <Tag key={block.id ?? i} id={id} style={{
+                        margin: block.level === 4 ? "1.6rem 0 0.7rem" : "2.4rem 0 0.9rem", scrollMarginTop: 60,
+                        fontFamily: DISPLAY, fontWeight: 600, lineHeight: 1.3, color: C.textBright,
+                        fontSize: `${(block.level === 4 ? 1.12 : 1.35) * reading.fontScale}rem`,
+                      }}>{block.text}</Tag>
+                    );
+                  }
+                  return (
+                    <p key={block.id ?? i} id={id} style={{
+                      margin: "0 0 1.6rem", scrollMarginTop: 60, fontFamily: readBodyFont, color: C.text,
+                      fontSize: `${1.05 * reading.fontScale}rem`, lineHeight: 1.75,
+                    }}>{block.text}</p>
+                  );
+                })}
+              </div>
+            )}
+            {!translated && blocks.map(block => {
               if (block.kind === "heading") {
                 const Tag = block.level === 4 ? "h3" : "h2";
                 return (
