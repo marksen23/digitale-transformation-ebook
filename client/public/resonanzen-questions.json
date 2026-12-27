@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T16:11:19.122Z",
+  "generatedAt": "2026-12-27T16:13:34.917Z",
   "count": 605,
   "thresholds": {
     "ANSWER_SIM": 0.72
@@ -10,7 +10,7 @@
     "open": 39,
     "followUp": 49,
     "followUpOpen": 21,
-    "embedded": 16
+    "embedded": 0
   },
   "questions": [
     {
