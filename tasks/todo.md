@@ -26,13 +26,14 @@ unabhängige Belege.
 - [x] Entschieden (Markus): `moment` und `klang ↔ zwischen` bleiben, mit Zitat;
       `stimme ↔ zwischen` entfernt
 - [x] Admin-Bereich kennt entfernte Kanten, mit Grund und Rückweg
-- [ ] Nach dem Merge: Eintrag für `stimme ↔ zwischen` in `removed` nachtragen
+- [x] Nach dem Merge: Eintrag für `stimme ↔ zwischen` in `removed` nachtragen
       (`korpus-live`; entfernt wurde sie, bevor es das Feld gab)
 
 ## 3. Zufluss wiederherstellen
 
-- [ ] Leser-Lauf: letzter Eintrag 20.12.2026 (Issue #188). Gestartet wird er
-      nicht aus diesem Repo; wo, ist hier nicht sichtbar.
+- [x] Leser-Lauf ins Repo geholt (`leser-lauf.yml`). Bis 19.12.2026 startete ihn
+      ein Grok-Bot, danach kam nichts mehr (Issue #188).
+- [ ] Nach dem Merge: ersten Lauf mit Haken starten, Ankunft prüfen, Bot abschalten
 - [ ] Issue #202: kein Rückstand mehr (`missing=0`), kann zu. Der Sonntagslauf
       wird aber wieder rot, sobald ein neuer Kernsatz ohne Übersetzung entsteht.
 
