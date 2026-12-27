@@ -1,8 +1,8 @@
 {
   "date": "2026-12-27",
-  "generatedAt": "2026-12-27T10:51:20.532Z",
-  "commit": "c29a69bf467b38b6d2a017c2dbc8936efe1b35b7",
-  "triggeredBy": "b01df2d783beb8ace94cb473938df4a7040ea4fd",
+  "generatedAt": "2026-12-27T10:53:02.887Z",
+  "commit": "7bf0541476d88e53b48e75705064d07934a2149a",
+  "triggeredBy": "2dda7bd3ed50692c5d3058c4bcbab058c93bf6eb",
   "filesChecked": 723,
   "aggregates": {
     "byEndpoint": {
@@ -17,8 +17,8 @@
     },
     "byStatus": {
       "published": 355,
-      "raw": 227,
-      "approved": 92,
+      "raw": 221,
+      "approved": 98,
       "rejected": 49
     },
     "orphanNodeIds": [

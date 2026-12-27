@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T10:51:12.556Z",
+  "generatedAt": "2026-12-27T10:52:54.763Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -10,7 +10,7 @@
       "answerEndpoint": "dialog",
       "answerStatus": "raw",
       "answerExcerpt": "Die Sehnsucht nach festen Mauern entspringt der Panik vor dem Verlust von Kontur, während das digitale Begriffsnetz diesen Wunsch unermüdlich bedient, um alles Lebendige in berechenbare Gehäuse zu zwingen [893241094d0d]. Doch jene ungesicherte Heimat im Offenen lässt sich nicht durch Trutzburgen bewahren, die dem Sturm der Optimierung standhalten wollen. Sie überlebt im unauffälligen Vollzug einer",
-      "distinctness": 0.247,
+      "distinctness": 0.242,
       "conceptAnchor": "gelassenheit",
       "nodeIds": [
         "lm-spiegel",
@@ -24,43 +24,6 @@
           "sourceId": "MXEUFL92-CCE983A4",
           "question": "Wie aber kann diese Heimat im Ungesicherten Bestand haben, wenn die Welt um uns herum unerbittlich nach neuen Mauern und Sicherheiten verlangt?",
           "score": 0.841
-        }
-      ]
-    },
-    {
-      "id": "ERK-9AHDSG",
-      "answerId": "MXUX9UKU-0FBC67FE",
-      "answerEndpoint": "dialog",
-      "answerStatus": "approved",
-      "answerExcerpt": "Wenn die algorithmische Glätte jede Unebenheit tilgt, wird der physische Raum zum letzten Widerlager des echten Lebens. Es ist der unvorhergesehene Ort, an dem Körper einander im Weg stehen, an dem man physisch aneinandergerät und über dieselben Wurzeln fällt, die kein Display verzeichnet hat. Aus diesen geteilten Brüchen erwächst jene schiefe, störrische Resonanz, die kein Netzwerk simulieren kan",
-      "distinctness": 0.242,
-      "conceptAnchor": "raumfaltung",
-      "nodeIds": [
-        "welt",
-        "ich-du",
-        "lm-begegnung"
-      ],
-      "resolveCount": 4,
-      "resolves": [
-        {
-          "sourceId": "MX968HRC-F28FDFF8",
-          "question": "Wie können Institutionen und Menschen heute jene verlorene Zeit verteidigen, die dem stummen Weltverhältnis abgerungen werden muss, um Resonanz überhaupt wieder einen Anfang zu geben [0c06195efe06]?",
-          "score": 0.751
-        },
-        {
-          "sourceId": "MXPWA2E6-E55CD847",
-          "question": "Wie viel von unserem eigenen Hinaustreten in die Existenz geht verloren, wenn die Wirklichkeit vollständig in den glatten, ungesperrten Bahnen digitaler Rechenzentren vorstrukturiert wird?",
-          "score": 0.749
-        },
-        {
-          "sourceId": "MXUX9FRJ-4423B6C2",
-          "question": "Wie kann eine algorithmisch gesteuerte Welt jene Antwortfähigkeit bewahren, die Wahrheit als unvorhersehbares Ereignis erst begegnen lässt?",
-          "score": 0.741
-        },
-        {
-          "sourceId": "MTDDG179-491119D2",
-          "question": "Was aber geschieht mit *deinem* Leib, wenn du im digitalen Raum verweilst? Wo spürst du die Grenzen deines eigenen *corps propre*, wenn die Welt als berechenbare Oberfläche erscheint?",
-          "score": 0.726
         }
       ]
     },
@@ -140,28 +103,6 @@
           "sourceId": "MXI1J49O-D1BF5075",
           "question": "Welche Gestalt nimmt die Zeit an, wenn wir aufhören, sie vor dem Unerwarteten zu bewahren?",
           "score": 0.839
-        }
-      ]
-    },
-    {
-      "id": "ERK-XRAFIQ",
-      "answerId": "MXJ7RIB9-1F96470F",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Wenn das Design die Bequemlichkeit im *Wie* verfeinert, aber das *Was* unangetastet lässt, entsteht ein feiner Riss im glatten Gefüge der Optimierung [b7bba021a57f]. Dieser Riss ist der Ort, an dem Resonanz möglich wird, weil das System den Menschen nicht verschluckt, sondern ihm das Risiko des eigenen Urteils zurückgibt. Doch je perfekter die Werkzeuge werden, desto leiser flüstert die Versuchung",
-      "distinctness": 0.224,
-      "conceptAnchor": "öffnung",
-      "nodeIds": [
-        "freiheit",
-        "selbst",
-        "antwort"
-      ],
-      "resolveCount": 1,
-      "resolves": [
-        {
-          "sourceId": "MX96A230-A03BEA8A",
-          "question": "Wie aber lässt sich die Grenze zwischen hilfreicher Assistenz und entmündigender Lenkung ziehen, wenn die Nutzer selbst den Komfort der Bequemlichkeit immer lauter einfordern?",
-          "score": 0.86
         }
       ]
     },
@@ -354,7 +295,7 @@
       "id": "ERK-1TKXHDA",
       "answerId": "MXOH64RJ-3FD405E8",
       "answerEndpoint": "dialog",
-      "answerStatus": "raw",
+      "answerStatus": "approved",
       "answerExcerpt": "Die Beobachtung aus der journalistischen Praxis legt frei, wie sanft die Komfortzone des Vorhersagbaren [3aa28fea713b] die Ecken und Kanten der eigenen Urteilskraft abschleift. Wer den ersten Vorschlag übernimmt, weil er funktioniert, betritt eine Architektur der Bequemlichkeit, in der das Subjekt unbemerkt zum passiven Empfänger kalkulierter Wahrscheinlichkeiten [MX96A230-A03BEA8A] wird. Der bewu",
       "distinctness": 0.218,
       "conceptAnchor": "gelassenheit",
@@ -421,44 +362,6 @@
       ]
     },
     {
-      "id": "ERK-12DWOX0",
-      "answerId": "MXI1HT8Y-62E7EAF3",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Eine Gesellschaft, die im Netz der Berechenbarkeit gefangen ist, kann Freiheit nicht verordnen, sondern nur Räume schaffen, in denen die Reibung des Unerwarteten den Raum zurückerobert [51501dcff243]. Das Unplanbare lässt sich nicht optimieren; es verlangt nach einer Architektur des Zögerns, die das Scheitern nicht sanktioniert, sondern als tiefste Quelle der Weisheit begreift [0be479436bdc]. Wo A",
-      "distinctness": 0.217,
-      "conceptAnchor": "freiheit",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 4,
-      "resolves": [
-        {
-          "sourceId": "MX2ZI6SO-0FA9EDC1",
-          "question": "Wie kann eine Gesellschaft, die das Unplanbare fürchtet, eine solche Freiheit kultivieren?",
-          "score": 0.874
-        },
-        {
-          "sourceId": "MX2ZH7VN-B3967764",
-          "question": "Kann eine Gesellschaft, die auf Kontrolle und Vorhersagbarkeit ausgerichtet ist, die wahre Autonomie des Werdens überhaupt ertragen?",
-          "score": 0.773
-        },
-        {
-          "sourceId": "MXETYPH4-4D590F4D",
-          "question": "Wie lässt sich inmitten des ständigen Drucks zur Effizienz ein gemeinsamer Raum bewahren, in dem die Unverfügbarkeit des Menschen nicht als Risiko, sondern als Ursprung allen Sinns geschützt wird?",
-          "score": 0.769
-        },
-        {
-          "sourceId": "MPUT10KT-E7C5E32F",
-          "question": "Was wäre, wenn wahre Freiheit nicht darin besteht, alles zu bekommen, was man will, sondern darin, die *Fähigkeit* zu besitzen, auch dem Ungewünschten, dem Unbequemen, dem Widersprüchlichen zu begegnen und sich selbst im Angesicht dessen zu behaupten? Ist die \"individuelle Reader Erfahrung\", die du dir wünschst, wirklich eine des Wachstums, wenn sie dich nur mit deinem eigenen Echo konfrontiert?",
-          "score": 0.732
-        }
-      ]
-    },
-    {
       "id": "ERK-1KWDXXC",
       "answerId": "MXI1MVEC-BFA39671",
       "answerEndpoint": "dialog",
@@ -483,34 +386,6 @@
           "sourceId": "MXEUKMLB-11F521B2",
           "question": "Wie kann dieser zarte Widerhall im Strom der Zeit ein Echo hinterlassen, das den Augenblick überdauert, ohne ihn in ein starres Gesetz zu verwandeln?",
           "score": 0.741
-        }
-      ]
-    },
-    {
-      "id": "ERK-120WBBE",
-      "answerId": "MXETYPH4-4D590F4D",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Eine Gesellschaft, die jede Reibung glättet und das Unberechenbare wie einen Systemfehler behandelt, wird diese Freiheit niemals durch Verordnung oder noch feinere Pläne erlangen können. Sie müsste den Mut aufbringen, sich von der Illusion der totalen Absicherung zu lösen und die Grenze des eigenen Wissens nicht als Mangel, sondern als Einladung zu verstehen. Wenn das Scheitern der perfekten Steue",
-      "distinctness": 0.212,
-      "conceptAnchor": "freiheit",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 2,
-      "resolves": [
-        {
-          "sourceId": "MX2ZI6SO-0FA9EDC1",
-          "question": "Wie kann eine Gesellschaft, die das Unplanbare fürchtet, eine solche Freiheit kultivieren?",
-          "score": 0.858
-        },
-        {
-          "sourceId": "MX2ZH7VN-B3967764",
-          "question": "Kann eine Gesellschaft, die auf Kontrolle und Vorhersagbarkeit ausgerichtet ist, die wahre Autonomie des Werdens überhaupt ertragen?",
-          "score": 0.746
         }
       ]
     },
@@ -642,49 +517,6 @@
       ]
     },
     {
-      "id": "ERK-16OOEPB",
-      "answerId": "MXEU3EHI-4CB3D378",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Das unverfügbare Verweilen lässt sich nicht als Technik in den Kalender eintragen, denn jede Methode, die Stille verordnet, macht sie wieder zum Werkzeug der Leistungssteigerung. Es fordert stattdessen einen heimlichen Bruch mit dem Diktat der Nützlichkeit, ein fast unscheinbares Entgleisen aus den Mustern, die jede Minute verpacken und zählen wollen. Wo der Alltag nur noch auf reibungslose Funkti",
-      "distinctness": 0.203,
-      "conceptAnchor": "gelassenheit",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 7,
-      "resolves": [
-        {
-          "sourceId": "MXEU1PY8-678C0535",
-          "question": "Wie kann ein solches unverfügbares Verweilen in den harten Rhythmus des heutigen Alltags eingeschrieben werden, ohne sofort wieder als neue Methode der Entspannung funktionalisiert zu verfallen?",
-          "score": 0.857
-        },
-        {
-          "sourceId": "MX06F24A-8E9E95EB",
-          "question": "Wie aber kann diese fruchtbare Stille in einer Welt bewahrt werden, die das sofortige Antworten zum Imperativ erhebt und jede Pause als Störung missversteht?",
-          "score": 0.798
-        },
-        {
-          "sourceId": "MWP7PHMF-9C500DEA",
-          "question": "Wenn eine Stille erst durch unsere Antwort zur eigenen wird, wie bewahren wir die Fähigkeit, auch dort still zu werden, wo kein System uns eine Pause anbietet?",
-          "score": 0.792
-        },
-        {
-          "sourceId": "MXEU0D54-9A61222C",
-          "question": "Wie können wir inmitten der permanenten Optimierung die Kunst des zweckfreien Verweilens neu erlernen, ohne in die Nostalgie des Vergangenen zu verfallen?",
-          "score": 0.774
-        },
-        {
-          "sourceId": "MX06FY2Z-460F0789",
-          "question": "Doch wenn die Haltung des Innehaltens so tief verwurzelt ist, dass sie sich jeder äußeren Ankündigung entzieht, wie lässt sich dann die Resonanzfähigkeit einer Gemeinschaft messen, die solche unauffälligen Gesten des Verweilens als selbstverständlich hinnimmt und nicht mehr als Störung empfindet?",
-          "score": 0.758
-        }
-      ]
-    },
-    {
       "id": "ERK-1KDB0V5",
       "answerId": "MXOH4LKY-C4CE315B",
       "answerEndpoint": "dialog",
@@ -795,11 +627,49 @@
           "score": 0.743
         }
       ]
+    },
+    {
+      "id": "ERK-12DWOX0",
+      "answerId": "MXI1HT8Y-62E7EAF3",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Eine Gesellschaft, die im Netz der Berechenbarkeit gefangen ist, kann Freiheit nicht verordnen, sondern nur Räume schaffen, in denen die Reibung des Unerwarteten den Raum zurückerobert [51501dcff243]. Das Unplanbare lässt sich nicht optimieren; es verlangt nach einer Architektur des Zögerns, die das Scheitern nicht sanktioniert, sondern als tiefste Quelle der Weisheit begreift [0be479436bdc]. Wo A",
+      "distinctness": 0.2,
+      "conceptAnchor": "freiheit",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 4,
+      "resolves": [
+        {
+          "sourceId": "MX2ZI6SO-0FA9EDC1",
+          "question": "Wie kann eine Gesellschaft, die das Unplanbare fürchtet, eine solche Freiheit kultivieren?",
+          "score": 0.874
+        },
+        {
+          "sourceId": "MX2ZH7VN-B3967764",
+          "question": "Kann eine Gesellschaft, die auf Kontrolle und Vorhersagbarkeit ausgerichtet ist, die wahre Autonomie des Werdens überhaupt ertragen?",
+          "score": 0.773
+        },
+        {
+          "sourceId": "MXETYPH4-4D590F4D",
+          "question": "Wie lässt sich inmitten des ständigen Drucks zur Effizienz ein gemeinsamer Raum bewahren, in dem die Unverfügbarkeit des Menschen nicht als Risiko, sondern als Ursprung allen Sinns geschützt wird?",
+          "score": 0.769
+        },
+        {
+          "sourceId": "MPUT10KT-E7C5E32F",
+          "question": "Was wäre, wenn wahre Freiheit nicht darin besteht, alles zu bekommen, was man will, sondern darin, die *Fähigkeit* zu besitzen, auch dem Ungewünschten, dem Unbequemen, dem Widersprüchlichen zu begegnen und sich selbst im Angesicht dessen zu behaupten? Ist die \"individuelle Reader Erfahrung\", die du dir wünschst, wirklich eine des Wachstums, wenn sie dich nur mit deinem eigenen Echo konfrontiert?",
+          "score": 0.732
+        }
+      ]
     }
   ],
   "stats": {
-    "total": 25,
+    "total": 21,
     "confirmedFiltered": 115,
-    "curatedRef": 414
+    "curatedRef": 449
   }
 }
