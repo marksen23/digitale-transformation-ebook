@@ -109,7 +109,7 @@ test("Lesen auf der Titelseite führt nach /werk, die frühere Ansicht bleibt er
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
   await page.goto("/");
-  await page.getByRole("button", { name: "Ansicht mit Übersetzung und Glossar im Text" }).click();
+  await page.getByRole("button", { name: "Frühere Ansicht mit OpenDyslexic und Spracheingabe" }).click();
   await expect(page).toHaveURL(/\/$/);
   await expect(page.locator("[data-content-protected] h1, [data-content-protected] h2").filter({ hasText: "Vorwort" }).first()).toBeVisible();
 
@@ -123,7 +123,7 @@ test("Lesen auf der Titelseite führt nach /werk, die frühere Ansicht bleibt er
   await page.goto("/");
   // Die Startseite zeigt trotzdem die Titelseite, der Link setzt dort fort.
   await expect(page.getByRole("button", { name: "Lesen", exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Ansicht mit Übersetzung und Glossar im Text" }).click();
+  await page.getByRole("button", { name: "Frühere Ansicht mit OpenDyslexic und Spracheingabe" }).click();
   await page.getByTitle("Menü").click();
   await page.getByRole("button", { name: "Kapitel im Lesemodus öffnen" }).click();
   await expect(page).toHaveURL(/\/werk\/band2-prolog$/);
@@ -205,4 +205,45 @@ test("Text in /werk markieren führt zur Resonanz", async ({ page }) => {
     getSelection()!.addRange(range);
   });
   await expect(page.getByRole("button", { name: /Resonanz erzeugen/ })).toBeVisible();
+});
+
+test("Kapitel in /werk übersetzen: Abschnitte, Fehler, Zwischenspeicher, Original", async ({ page }) => {
+  const chunks = JSON.parse(
+    readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), "../client/public/werk-chunks.json"), "utf8")
+  ).chunks as { id: string; chapter: string; position: number; text: string }[];
+  await page.route("**/api/werk/chunks**", route => {
+    const chapter = new URL(route.request().url()).searchParams.get("chapter");
+    return route.fulfill({
+      status: 200, contentType: "application/json",
+      body: JSON.stringify({ chunks: chunks.filter(c => c.chapter === chapter).map(({ id, chapter: ch, position, text }) => ({ id, chapter: ch, position, text })) }),
+    });
+  });
+  let calls = 0;
+  await page.route("**/api/translate", route => {
+    calls++;
+    // Der zweite Abschnitt scheitert einmal.
+    if (calls === 2) return route.fulfill({ status: 502, contentType: "application/json", body: JSON.stringify({ error: "Kurz nicht erreichbar." }) });
+    const { text, targetLang } = route.request().postDataJSON() as { text: string; targetLang: string };
+    const translation = text.split("\n\n").map(p => p.replace(/^(#+ )?/, `$1[${targetLang}] `)).join("\n\n");
+    return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ translation }) });
+  });
+
+  await page.goto("/werk/teil7");
+  await page.getByLabel("Sprache des Kapitels").selectOption("en");
+  const text = page.locator('div[lang="en"]');
+  await expect(page.getByRole("alert")).toContainText("Kurz nicht erreichbar.");
+  await expect(text.locator("p").first()).toContainText("[en]"); // Abschnitt 1 bleibt stehen
+  await page.getByRole("button", { name: "Erneut versuchen" }).click();
+  await expect(page.getByText(/Maschinell übersetzt/)).toBeVisible();
+  await expect(text.locator("h2, h3").first()).toContainText("[en]");
+  await expect(page.getByRole("button", { name: /Vorlesen/ })).toHaveCount(0); // die Stimme liest nur Deutsch
+  const paid = calls;
+
+  await page.reload();
+  await expect(page.getByText(/Maschinell übersetzt/)).toBeVisible();
+  expect(calls).toBe(paid); // aus dem Zwischenspeicher
+
+  await page.getByRole("button", { name: "Original zeigen" }).click();
+  await expect(text).toHaveCount(0);
+  await expect(page.locator("p[data-werk-text]").first()).toBeVisible();
 });

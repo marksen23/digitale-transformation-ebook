@@ -949,8 +949,7 @@ export default function Home() {
               PDF
             </a>
           </div>
-          {/* Übersetzung, Glossar im Text, OpenDyslexic und Spracheingabe
-              gibt es nur hier, nicht in /werk. */}
+          {/* OpenDyslexic und Spracheingabe gibt es nur hier, nicht in /werk. */}
           <button
             onClick={() => navigateTo(ebook.chapters.some(c => c.id === lastChapter) ? lastChapter : 'vorwort')}
             className="text-stone-400 hover:text-amber-400 text-xs font-serif italic underline underline-offset-4 transition-colors"
