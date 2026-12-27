@@ -12,6 +12,7 @@ import type { Express } from "express";
 import { blockHeavyAssets } from "./lib/blockHeavyAssets.js";
 import { compressResponses } from "./lib/compressResponses.js";
 import { createEbookLoader } from "./lib/ebookContent.js";
+import { leserLaufContext } from "./lib/leserLauf.js";
 import { rawAssetMiddleware } from "./lib/rawAssets.js";
 import { canonicalHostRedirect } from "./lib/seo.js";
 import { securityHeaders, staticCacheControl } from "./lib/securityHeaders.js";
@@ -93,6 +94,9 @@ export function createApp(serverDir: string): { app: Express; server: Server } {
       if (cache) res.setHeader("Cache-Control", cache);
     },
   }));
+
+  // Vor den Leser-Routen: kennzeichnet Einträge des automatischen Leser-Laufs.
+  app.use(leserLaufContext);
 
   const ebook = createEbookLoader(staticPath, serverDir);
   app.use(createHealthRouter());

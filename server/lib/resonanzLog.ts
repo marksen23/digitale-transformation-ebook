@@ -16,6 +16,7 @@ import { NODES } from "../../client/src/data/conceptGraph.js";
 import { detectEchoes, getEchoDetectorHealth } from "./echoDetector.js";
 import { appendToIndex, getIndexUpdaterHealth, loadIndex } from "./indexUpdater.js";
 import { prepareCorpusAnchor } from "./dialogAnchor.js";
+import { mitLeserLauf } from "./leserLauf.js";
 import { buildPath, contentHash, isNonFastForwardConflict, resumeAfterConflict, yamlString } from "./resonanz-log-utils.js";
 
 // Bei Server-Start: Set aller validen Konzept-IDs aus dem Begriffsnetz.
@@ -262,7 +263,7 @@ export async function logResonanz(entry: ResonanzEntry): Promise<void> {
     console.warn(`[resonanzLog] skip invalid anchor ${entry.endpoint} ${entry.anchor}`);
     return;
   }
-  entry = { ...entry, anchor: prepared.anchor, nodeIds: prepared.nodeIds };
+  entry = mitLeserLauf({ ...entry, anchor: prepared.anchor, nodeIds: prepared.nodeIds });
 
   // ─── Ingest-Dedup (Ursache der Dubletten-Anlagerung) ─────────────────────
   // Deterministische Wiederholungen (gleicher Endpoint + Anker + Frage) fluten

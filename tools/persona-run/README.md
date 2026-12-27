@@ -1,8 +1,25 @@
 # Persona-Lauf
 
-Hier liegen die Vorlage und die Dichte-Snapshots des täglichen Leser-Laufs.
-Der Lauf selbst bleibt außerhalb dieses Ordners: er spricht die öffentliche
-Seite an und braucht dafür keine Datei mit einem Schlüssel im Repo.
+Der Leser-Lauf läuft seit Ende Dezember 2026 im Repo:
+`.github/workflows/leser-lauf.yml` startet jeden zweiten Tag
+`scripts/leser-lauf.ts` (Auswahl und Prüfung in
+`scripts/lib/leser-lauf-utils.ts`). Davor startete ihn ein Bot von außen; als
+der stehenblieb (letzter Lauf 19.12.2026), war das hier nicht zu sehen.
+
+```bash
+pnpm leser-lauf            # Plan und Lesertexte zeigen, nichts abschicken
+pnpm leser-lauf --senden   # abschicken
+```
+
+- Die Texte schreibt `gemini-2.5-pro`. Die Repo-Variable `LESER_BACKEND=claude`
+  wechselt zu Claude.
+- Jeder Eintrag trägt `context_meta.leser_lauf` mit Datum und Laufnummer. So
+  bleiben erfundene Leserfragen von echten unterscheidbar. Ältere Einträge des
+  Bots haben das Kennzeichen nicht.
+- Der Lauf ist rot, wenn eine Anfrage scheitert oder weniger Einträge auf
+  `korpus-live` ankommen, als beantwortet wurden.
+
+In diesem Ordner liegen nur noch die alte Vorlage und ihre Dichte-Zählung.
 
 ## Was ein Lauf tut
 
@@ -17,7 +34,7 @@ sobald auf Render `GITHUB_TOKEN` gesetzt ist. Danach baut
 |---|---|
 | Begriffspaar, Triade | `POST /api/analyse-cluster` |
 | Pfad | `POST /api/analyse-path` |
-| Dialog, Weiterdenken | `POST /api/dialog/persist`, `POST /api/weiterdenken` |
+| Dialog, Weiterdenken | `POST /api/weiterdenken` |
 | Graph-Chat | `POST /api/graph-chat` |
 | Enkidu | `POST /api/enkidu` |
 | Passage | `POST /api/passage-resonanz` |
@@ -29,6 +46,7 @@ sobald auf Render `GITHUB_TOKEN` gesetzt ist. Danach baut
 
 | Uhrzeit | Lauf |
 |---|---|
+| 01:43, jeden zweiten Tag | Leser-Lauf |
 | 03:00 | History-Snapshot |
 | 04:00 | Auto-Kuratierung, nur mit Repo-Secret `ADMIN_TOKEN` |
 | Sonntag 05:00 | Erkenntnisse neu erzeugen |
