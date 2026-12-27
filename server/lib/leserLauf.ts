@@ -7,7 +7,7 @@
  * logResonanz schreibt sie als `context_meta.leser_lauf`.
  *
  * Der Wert ist kein Schutz: Wer ihn fälscht, macht nur die eigene Eingabe als
- * erfunden kenntlich.
+ * erfunden kenntlich und lässt sie bis zum nächsten Rebuild ohne Embedding.
  */
 import { AsyncLocalStorage } from "node:async_hooks";
 import type { NextFunction, Request, Response } from "express";
@@ -34,4 +34,14 @@ export function currentLeserLauf(): string | undefined {
 export function mitLeserLauf<T extends { contextMeta?: Record<string, unknown> }>(entry: T): T {
   const lauf = currentLeserLauf();
   return lauf ? { ...entry, contextMeta: { ...entry.contextMeta, leser_lauf: lauf } } : entry;
+}
+
+/**
+ * Ein Leser-Lauf schreibt etwa alle 15 Sekunden einen Eintrag. Startete jeder
+ * davon einen Rebuild, überholten sie einander: am 27.12.2026 ein roter und
+ * dreizehn abgebrochene Läufe. Seine Commits starten deshalb keinen; am Ende
+ * löst `.github/workflows/leser-lauf.yml` einen einzigen für alle aus.
+ */
+export function mitRebuildVerzicht(message: string): string {
+  return currentLeserLauf() ? `${message}\n\n[skip ci]` : message;
 }

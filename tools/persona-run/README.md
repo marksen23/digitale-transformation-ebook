@@ -18,6 +18,8 @@ pnpm leser-lauf --senden   # abschicken
   Bots haben das Kennzeichen nicht.
 - Der Lauf ist rot, wenn eine Anfrage scheitert oder weniger Einträge auf
   `korpus-live` ankommen, als beantwortet wurden.
+- Die Commits des Laufs tragen `[skip ci]`. Den Rebuild startet der Lauf am Ende
+  selbst, einmal für alle Einträge und auch dann, wenn er rot ist.
 
 In diesem Ordner liegen nur noch die alte Vorlage und ihre Dichte-Zählung.
 
@@ -25,7 +27,7 @@ In diesem Ordner liegen nur noch die alte Vorlage und ihre Dichte-Zählung.
 
 Ein Lauf geht die öffentlichen Lese-Flächen ab. Jede Antwort schreibt der
 Server als `log(resonanz)` nach `content/resonanzen/raw/{endpoint}/…`,
-sobald auf Render `GITHUB_TOKEN` gesetzt ist. Danach baut
+sobald auf Render `GITHUB_TOKEN` gesetzt ist. Nach dem letzten Eintrag baut
 `validate-corpus` den Index neu.
 
 Übliche Flächen, alle schon rate-limited:
