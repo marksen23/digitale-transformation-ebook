@@ -11,10 +11,12 @@ import type { AudioPlayerAPI } from "@/hooks/useAudioPlayer";
 const RATES = [0.8, 1, 1.25, 1.5];
 
 export default function ReaderTools({
-  C, audio, bookmarked, onBookmark, note, onNote, saveFailed,
+  C, audio, canSpeak, bookmarked, onBookmark, note, onNote, saveFailed,
 }: {
   C: Palette;
   audio: AudioPlayerAPI;
+  /** In der Übersetzung aus: die Stimme liest nur das deutsche Original. */
+  canSpeak: boolean;
   bookmarked: boolean;
   onBookmark: () => void;
   note: string;
@@ -32,12 +34,12 @@ export default function ReaderTools({
   return (
     <div style={{ marginTop: "0.7rem" }}>
       <div style={{ display: "flex", flexWrap: "wrap", gap: "0.45rem" }}>
-        {audio.hasAudio && (
+        {canSpeak && audio.hasAudio && (
           <button type="button" onClick={audio.toggle} style={button(audio.playing)}>
             {audio.playing ? "❚❚ Pause" : "▶ Vorlesen"}
           </button>
         )}
-        {audio.hasAudio && (
+        {canSpeak && audio.hasAudio && (
           <button
             type="button"
             onClick={() => audio.setRate(RATES[(RATES.indexOf(audio.rate) + 1) % RATES.length])}
@@ -55,7 +57,7 @@ export default function ReaderTools({
         </button>
       </div>
 
-      {audio.ttsUnavailable && (
+      {canSpeak && audio.ttsUnavailable && (
         <p role="status" style={{ margin: "0.5rem 0 0", fontFamily: SERIF, fontSize: "0.85rem", color: C.textDim }}>
           Die Sprachausgabe dieses Geräts antwortet nicht. Oft hilft es, die Seite direkt im Browser statt in der installierten App zu öffnen.
         </p>
