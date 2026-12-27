@@ -1,0 +1,71 @@
+name: Leser-Lauf
+
+# Stellt der öffentlichen Seite jeden zweiten Tag rund 16 Leserfragen. Der
+# Server beantwortet sie und schreibt sie als log(resonanz) nach korpus-live,
+# gekennzeichnet mit context_meta.leser_lauf.
+#
+# Abgeschickt wird nur vom Zeitplan oder von Hand mit gesetztem Haken, und nur
+# auf main. Ein Pull Request am Lauf selbst zeigt Plan und Lesertexte und
+# schickt nichts ab.
+
+on:
+  schedule:
+    - cron: "43 1 */2 * *"
+  workflow_dispatch:
+    inputs:
+      senden:
+        description: "Fragen wirklich abschicken (sonst nur Probe)"
+        type: boolean
+        default: false
+  pull_request:
+    paths:
+      - "scripts/leser-lauf.ts"
+      - "scripts/lib/leser-lauf-utils.ts"
+      - ".github/workflows/leser-lauf.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: leser-lauf-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  lauf:
+    # Forks bekommen keine Secrets, eine Probe wäre dort immer rot.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v5
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115  # v6.1.1
+        with:
+          run_install: false
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        with:
+          node-version: "24"
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Leser-Lauf
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_FALLBACK: ${{ secrets.GEMINI_API_KEY_FALLBACK }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          LESER_BACKEND: ${{ vars.LESER_BACKEND }}
+          GITHUB_TOKEN: ${{ github.token }}
+          LAUF_NR: ${{ github.run_number }}
+          SENDEN: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.senden == true) }}
+        run: |
+          if [ "$SENDEN" = "true" ]; then
+            pnpm leser-lauf --senden
+          else
+            pnpm leser-lauf
+          fi
