@@ -23,7 +23,7 @@ import SectionLabel from "@/components/SectionLabel";
 import SiteFooter from "@/components/SiteFooter";
 import { loadResonanzenIndexLazy, broadcastIndexStale, type ResonanzEntry } from "@/lib/resonanzenIndex";
 import { loadErkenntnisse, type Erkenntnis } from "@/lib/erkenntnisse";
-import { resolveWerkChapter } from "@/lib/werkRoute";
+import { isBandTitle, readingOrder, resolveWerkChapter, resolveWerkPage } from "@/lib/werkRoute";
 import { isTranslatable, useChapterTranslation, useReaderLanguage } from "@/lib/chapterTranslation";
 import {
   citeStelle, erkenntnisseByChunk, fallbackParagraphId, paragraphAnchor, paragraphPermalink, threadsByChunk,
@@ -42,6 +42,7 @@ import {
   type EbookFile, type WerkChunk,
   chapterBlocks, loadWerkChapterChunks,
 } from "@/lib/werkChunks";
+import BandTitlePage from "@/components/BandTitlePage";
 import ChapterMarks from "@/components/ChapterMarks";
 import GlossaryNote from "@/components/GlossaryNote";
 import ReaderLanguage from "@/components/ReaderLanguage";
@@ -157,7 +158,7 @@ export default function WerkPage() {
     if (!ebook) return null;
     const wanted = params?.chapter;
     if (wanted) {
-      const ch = resolveWerkChapter(ebook.chapters, wanted);
+      const ch = resolveWerkPage(ebook.chapters, wanted);
       if (ch) return ch;
     }
     // Auto-Resume: zuletzt gelesenes Kapitel wiederherstellen
@@ -171,15 +172,17 @@ export default function WerkPage() {
     return ebook.chapters.find(c => c.content && c.content.length >= 200) ?? null;
   }, [ebook, params?.chapter]);
 
+  const onTitlePage = !!currentChapter && isBandTitle(currentChapter.id);
+
   // Chunks für das aktuelle Kapitel — nur dessen Text, nicht die Embeddings.
   useEffect(() => {
-    if (!currentChapter) return;
+    if (!currentChapter || onTitlePage) return;
     let cancelled = false;
     loadWerkChapterChunks(currentChapter.id).then(list => {
       if (!cancelled) setChunkState({ id: currentChapter.id, chunks: list ?? [] });
     });
     return () => { cancelled = true; };
-  }, [currentChapter?.id]);
+  }, [currentChapter?.id, onTitlePage]);
 
   const chapterChunks = useMemo(() => {
     if (!currentChapter || chunkState?.id !== currentChapter.id) return [];
@@ -264,9 +267,11 @@ export default function WerkPage() {
   // Auto-Resume: letztes gelesenes Kapitel in localStorage merken und beim
   // nächsten Öffnen von /werk (ohne explizite Chapter-ID) wiederherstellen.
   useEffect(() => {
-    if (!currentChapter) return;
-    try { localStorage.setItem("werk:lastChapter", currentChapter.id); } catch {}
-  }, [currentChapter?.id]);
+    // Auf einer Titelseite geht es beim nächsten Mal mit dem Prolog weiter.
+    const readable = ebook && currentChapter ? resolveWerkChapter(ebook.chapters, currentChapter.id) : null;
+    if (!readable) return;
+    try { localStorage.setItem("werk:lastChapter", readable.id); } catch {}
+  }, [ebook, currentChapter?.id]);
 
   // Tastenkürzel. Was eine Taste tut, steht weiter unten in `runActionRef`,
   // weil Nachbarkapitel und Lesemarken erst dort feststehen.
@@ -301,7 +306,7 @@ export default function WerkPage() {
   // Vorlesen: ein Absatz nach dem anderen, Reihenfolge wie `blocks`.
   const spokenTexts = useMemo(() => blocks.map(block => block.text), [blocks]);
   const [spokenIdx, setSpokenIdx] = useState(-1);
-  const audio = useAudioPlayer(translated ? null : currentChapter?.id ?? null, "female", {
+  const audio = useAudioPlayer(translated || onTitlePage ? null : currentChapter?.id ?? null, "female", {
     plainParagraphs: spokenTexts, onParaChange: setSpokenIdx,
   });
   const spokenId = audio.playing && spokenIdx >= 0 ? blocks[spokenIdx]?.id : undefined;
@@ -351,7 +356,7 @@ export default function WerkPage() {
       // Hier und nicht in einem Effect auf scrollPct: der trüge beim Blättern
       // den alten Stand ins neue Kapitel und markierte es ungelesen als gelesen.
       const id = currentIdRef.current;
-      if (id && !partialRef.current && pct >= READ_THRESHOLD && autoReadRef.current !== id && isAutoReadable(id)) {
+      if (id && !partialRef.current && pct >= READ_THRESHOLD && autoReadRef.current !== id && isAutoReadable(id) && !isBandTitle(id)) {
         autoReadRef.current = id;
         markComplete(id, true);
       }
@@ -447,9 +452,10 @@ export default function WerkPage() {
   const tocChapters = ebook.chapters.filter(c => c.content && c.content.length >= 200);
 
   // Lineares Blättern (Standard-eBook): vorheriges / nächstes Kapitel.
-  const tocIdx = tocChapters.findIndex(c => c.id === currentChapter?.id);
-  const prevCh = tocIdx > 0 ? tocChapters[tocIdx - 1] : null;
-  const nextCh = tocIdx >= 0 && tocIdx < tocChapters.length - 1 ? tocChapters[tocIdx + 1] : null;
+  const pages = readingOrder(ebook.chapters);
+  const pageIdx = pages.findIndex(c => c.id === currentChapter?.id);
+  const prevCh = pageIdx > 0 ? pages[pageIdx - 1] : null;
+  const nextCh = pageIdx >= 0 && pageIdx < pages.length - 1 ? pages[pageIdx + 1] : null;
   const toggleRead = () => {
     if (!currentChapter) return;
     autoReadRef.current = currentChapter.id;
@@ -462,8 +468,8 @@ export default function WerkPage() {
       case "prev": if (prevCh) navigate(`/werk/${prevCh.id}`); break;
       case "next": if (nextCh) navigate(`/werk/${nextCh.id}`); break;
       case "search": setDesktopSearchOpen(true); break;
-      case "bookmark": if (currentChapter) markBookmark(currentChapter.id, !bookmarks.includes(currentChapter.id)); break;
-      case "read": if (currentChapter && isAutoReadable(currentChapter.id)) toggleRead(); break;
+      case "bookmark": if (currentChapter && !onTitlePage) markBookmark(currentChapter.id, !bookmarks.includes(currentChapter.id)); break;
+      case "read": if (currentChapter && !onTitlePage && isAutoReadable(currentChapter.id)) toggleRead(); break;
       case "theme": toggleGlobalTheme(); break;
       case "enkidu": navigate("/enkidu"); break;
       case "graph": navigate("/begriffsnetz"); break;
@@ -544,14 +550,14 @@ export default function WerkPage() {
             borderRadius: RADIUS.button, display: "flex", alignItems: "center", justifyContent: "center",
           }}
         >{isDark ? "☉" : "☾"}</button>
-        <button
+        {!onTitlePage && <button
           type="button" onClick={() => setChatOpen(true)} aria-label="Frage zum Kapitel"
           style={{
             fontFamily: MONO, fontSize: "0.85rem", color: C.accentText, background: "transparent",
             border: `1px solid ${C.border}`, width: 32, height: 32, cursor: "pointer", padding: 0,
             borderRadius: RADIUS.button, display: "flex", alignItems: "center", justifyContent: "center",
           }}
-        >?</button>
+        >?</button>}
         <button
           type="button" onClick={() => setDesktopIndexOpen(true)} aria-label="Menü"
           style={{
@@ -577,7 +583,8 @@ export default function WerkPage() {
       `}</style>
       <div className="werk-grid">
         {/* ── Main Reading Column — klassische Buchsatz-Breite 36rem ── */}
-        <article style={{ minWidth: 0, maxWidth: `${reading.measure}rem`, marginLeft: "auto", marginRight: "auto" }}>
+        <article style={{ minWidth: 0, maxWidth: `${reading.measure}rem`, marginLeft: "auto", marginRight: "auto", ...(onTitlePage && { width: "100%" }) }}>
+          {onTitlePage && currentChapter ? <BandTitlePage key={currentChapter.id} C={C} chapter={currentChapter} headingFont={readHeadingFont} /> : <>
           <header style={{ marginBottom: "1.5rem", borderBottom: `1px solid ${C.border}`, paddingBottom: "1rem" }}>
             <div style={{ fontFamily: MONO, fontSize: "0.5rem", letterSpacing: "0.15em", textTransform: "uppercase", color: C.muted, marginBottom: "0.3rem" }}>
               {currentChapter?.partTitle ?? ebook.meta.title}
@@ -695,6 +702,7 @@ export default function WerkPage() {
               <p style={{ fontStyle: "italic", color: C.muted }}>Kein Inhalt für dieses Kapitel verfügbar.</p>
             )}
           </div>
+          </>}
 
           {currentChapter && blocks.length > 0 && (
             <button
@@ -760,16 +768,18 @@ export default function WerkPage() {
         <nav className="werk-toc" style={{ color: C.border }}>
           <SectionLabel c={C} color={C.muted} size="sm" tracking="tight">Inhalt</SectionLabel>
           <ul style={{ listStyle: "none", padding: 0, margin: "0.5rem 0 0", display: "flex", flexDirection: "column", gap: "0.25rem" }}>
-            {tocChapters.map(ch => {
+            {pages.map(ch => {
               const active = currentChapter?.id === ch.id;
+              const band = isBandTitle(ch.id);
               return (
                 <li key={ch.id}>
                   <button
                     onClick={() => navigate(`/werk/${ch.id}`)}
+                    aria-current={active ? "page" : undefined}
                     style={{
-                      width: "100%", textAlign: "left",
-                      fontFamily: SERIF, fontSize: "0.82rem", lineHeight: 1.4,
-                      color: active ? C.textBright : C.textDim,
+                      width: "100%", textAlign: "left", marginTop: band ? "0.8rem" : 0,
+                      fontFamily: SERIF, fontSize: "0.82rem", fontStyle: band ? "italic" : "normal", lineHeight: 1.4,
+                      color: band ? C.accentText : active ? C.textBright : C.textDim,
                       background: active ? `${C.accent}11` : "none",
                       border: "none",
                       borderLeft: `2px solid ${active ? C.accent : "transparent"}`,
