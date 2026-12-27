@@ -1,7 +1,49 @@
 {
   "generatedAt": "2026-12-27T16:04:23.418Z",
-  "count": 715,
+  "count": 716,
   "entries": [
+    {
+      "id": "MY61IU3W-291B2B49",
+      "ts": "2026-12-27T16:06:05.036Z",
+      "endpoint": "analyse",
+      "anchor": "analyse:moment+welt",
+      "nodeIds": [
+        "moment",
+        "welt"
+      ],
+      "status": "raw",
+      "prompt": "Spannungsfeld: Moment ↔ Welt",
+      "response": "Der Moment fungiert im Gefüge des Werks als die unabdingbare Bedingung der Möglichkeit für jede Form von Antwort, da er die einzige Zeit darstellt, in der Resonanz geschehen kann (wie sich bereits in der Betrachtung des Antwortgeschehens zeigt) [MTL5HMEK-8E3F01EF]. Demgegenüber steht die Welt nicht als bloße Umgebung gegenüber, sondern umgibt das Subjekt als immer schon mitgegebener Horizont, in den es sich stets bereits eingewoben findet [77ca3cbafa14]. Die produktive Spannung liegt darin, dass der flüchtige, punktuelle Moment die Gesamtheit des unendlichen, raumzeitlichen Horizonts verdichtet: Das unendliche Geflecht der Welt drängt in die absolute Gegenwart des Jetzt, um überhaupt erst erfahrbar zu werden.\n\nAls transformatives „Drittes“ entsteht in diesem Zusammenklingen die sogenannte Weltfaltung, die Wirklichkeit nicht als starre, gegebene Struktur begreift, sondern als ein dynamisches Entfalten von Möglichkeiten, die ineinander gefaltet sind [53c8fc52afe9, 56e0ccf1e366]. Wenn der Moment auf den Welt-Horizont trifft, zeigt sich Wahrheit nicht als abstrakte Korrespondenz zwischen Aussage und Sachverhalt, sondern als Bewährung in einer konkreten Begegnung, in der das Latente sichtbar wird [56e0ccf1e366]. In diesem gemeinsamen Denken offenbart sich, dass die ineinander gefalteten Möglichkeiten der Welt darauf warten, im singulären Jetzt durch resonante Anschlüsse aktualisiert zu werden [53c8fc52afe9, 56e0ccf1e366].\n\nWird dieser Zusammenhang ernst genommen, wandelt sich das Verständnis der Resonanz grundlegend von einem bloßen emotionalen Zustand zu einer existenziellen Praxis der Weltwerdung. Das Subjekt bleibt in diesem Gefüge eben nicht stumm oder unberührt in einer entfremdeten Umgebung zurück [77ca3cbafa14], sondern erfährt sich durch die dynamische Verschränkung von Moment und Welt als Antwortender im Geschehen selbst.\n\nWie vermag ein im Digitalen verfangener Mensch noch jene Faltung der Welt im Moment zu spüren, die jegliche bloße Vernetzung an Tiefe übertrifft?",
+      "contextMeta": {
+        "cluster_size": 2,
+        "node_labels": [
+          "Moment",
+          "Welt"
+        ],
+        "werk_passages": [
+          {
+            "id": "MTL5HMEK-8E3F01EF",
+            "score": 0.949
+          },
+          {
+            "id": "53c8fc52afe9",
+            "chapter": "teil5",
+            "score": 0.91
+          },
+          {
+            "id": "56e0ccf1e366",
+            "chapter": "glossar",
+            "score": 0.841
+          },
+          {
+            "id": "77ca3cbafa14",
+            "chapter": "teil5",
+            "score": 0.838
+          }
+        ],
+        "leser_lauf": "2026-12-27-2"
+      }
+    },
     {
       "id": "MY61IH83-E17DF633",
       "ts": "2026-12-27T16:05:48.340Z",
