@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T13:54:43.430Z",
+  "generatedAt": "2026-12-27T10:51:10.926Z",
   "thresholds": {
     "distinctQ": 0.25,
     "distinctMin": null,
@@ -15,15 +15,58 @@
     "clusterSim": 0.78,
     "maxFraction": 0.2,
     "nounShareMin": 0.4,
-    "distinctMinApplied": 0.211,
+    "distinctMinApplied": 0.212,
     "distinctFromQuantile": true
   },
   "candidates": [
     {
+      "suggestedLabel": "riss",
+      "belongsTo": null,
+      "labelReason": null,
+      "docFrequency": 0.019,
+      "nounShare": 0.905,
+      "keywords": [
+        {
+          "word": "selbst",
+          "count": 4
+        },
+        {
+          "word": "riss",
+          "count": 3
+        },
+        {
+          "word": "sprache",
+          "count": 3
+        },
+        {
+          "word": "bewahren",
+          "count": 2
+        },
+        {
+          "word": "genau",
+          "count": 2
+        },
+        {
+          "word": "lese",
+          "count": 2
+        }
+      ],
+      "evidence": 3,
+      "distinctness": 0.291,
+      "nearestConcept": "spannung",
+      "nearestSim": 0.709,
+      "sampleEntryIds": [
+        "MXUXEBLY-884E1288",
+        "MXUX91NB-EEEFE669",
+        "MX96A230-A03BEA8A"
+      ],
+      "siblingClusters": 0
+    },
+    {
       "suggestedLabel": "gilgamesch",
       "belongsTo": null,
       "labelReason": null,
-      "docFrequency": 0.035,
+      "docFrequency": 0.034,
       "nounShare": 0.732,
       "keywords": [
         {
@@ -112,95 +155,51 @@
       "suggestedLabel": "frage",
       "belongsTo": null,
       "labelReason": null,
-      "docFrequency": 0.213,
-      "nounShare": 0.84,
+      "docFrequency": 0.216,
+      "nounShare": 0.841,
       "keywords": [
         {
           "word": "frage",
-          "count": 4
-        },
-        {
-          "word": "antwort",
           "count": 3
         },
         {
-          "word": "dich",
+          "word": "bildschirme",
           "count": 2
         },
         {
-          "word": "meine",
+          "word": "neue",
           "count": 2
         },
         {
-          "word": "aktuell",
-          "count": 1
+          "word": "unsichtbar",
+          "count": 2
         },
         {
-          "word": "andere",
-          "count": 1
+          "word": "verbirgt",
+          "count": 2
+        },
+        {
+          "word": "verwundbarkeit",
+          "count": 2
         }
       ],
       "evidence": 3,
-      "distinctness": 0.265,
+      "distinctness": 0.262,
       "nearestConcept": "antwort",
-      "nearestSim": 0.735,
+      "nearestSim": 0.738,
       "sampleEntryIds": [
-        "MOOUGMII-D6D90141",
-        "MOOUF9G2-17673BD9",
-        "MOOU6X9D-4A49EE98"
+        "MWJ1FKY5-9E97D903",
+        "MWJ1EIER-0DB4F1CF",
+        "MQ5XLW2D-D3E90BBC"
       ],
       "siblingClusters": 1
-    },
-    {
-      "suggestedLabel": "stille",
-      "belongsTo": null,
-      "labelReason": null,
-      "docFrequency": 0.055,
-      "nounShare": 0.885,
-      "keywords": [
-        {
-          "word": "stille",
-          "count": 6
-        },
-        {
-          "word": "signal",
-          "count": 5
-        },
-        {
-          "word": "lässt",
-          "count": 4
-        },
-        {
-          "word": "pause",
-          "count": 4
-        },
-        {
-          "word": "digitale",
-          "count": 3
-        },
-        {
-          "word": "erst",
-          "count": 3
-        }
-      ],
-      "evidence": 4,
-      "distinctness": 0.239,
-      "nearestConcept": "schweigen",
-      "nearestSim": 0.761,
-      "sampleEntryIds": [
-        "MXJ7QLOB-3A2EA672",
-        "MXJ7Q059-6355C2AD",
-        "MW566TNX-A16A2897",
-        "MUY7RXCI-E899056E"
-      ],
-      "siblingClusters": 0
     },
     {
       "suggestedLabel": "kants",
       "belongsTo": null,
       "labelReason": null,
-      "docFrequency": 0.025,
-      "nounShare": 0.76,
+      "docFrequency": 0.027,
+      "nounShare": 0.778,
       "keywords": [
         {
           "word": "kants",
@@ -241,10 +240,54 @@
       "siblingClusters": 0
     },
     {
+      "suggestedLabel": "pause",
+      "belongsTo": null,
+      "labelReason": null,
+      "docFrequency": 0.022,
+      "nounShare": 0.956,
+      "keywords": [
+        {
+          "word": "pause",
+          "count": 7
+        },
+        {
+          "word": "stille",
+          "count": 7
+        },
+        {
+          "word": "schweigen",
+          "count": 6
+        },
+        {
+          "word": "erst",
+          "count": 5
+        },
+        {
+          "word": "signal",
+          "count": 5
+        },
+        {
+          "word": "antwort",
+          "count": 4
+        }
+      ],
+      "evidence": 4,
+      "distinctness": 0.227,
+      "nearestConcept": "schweigen",
+      "nearestSim": 0.773,
+      "sampleEntryIds": [
+        "MXUXC5D8-056F0F69",
+        "MXJ7QLOB-3A2EA672",
+        "MXJ7Q059-6355C2AD",
+        "MUY7RXCI-E899056E"
+      ],
+      "siblingClusters": 0
+    },
+    {
       "suggestedLabel": "prinzip",
       "belongsTo": null,
       "labelReason": null,
-      "docFrequency": 0.065,
+      "docFrequency": 0.063,
       "nounShare": 0.479,
       "keywords": [
         {
@@ -290,7 +333,7 @@
       "belongsTo": null,
       "labelReason": null,
       "docFrequency": 0.025,
-      "nounShare": 0.84,
+      "nounShare": 0.846,
       "keywords": [
         {
           "word": "dinge",
@@ -329,49 +372,6 @@
         "MOIXN7OL-B18642AC"
       ],
       "siblingClusters": 0
-    },
-    {
-      "suggestedLabel": "algorithmus",
-      "belongsTo": null,
-      "labelReason": null,
-      "docFrequency": 0.066,
-      "nounShare": 0.971,
-      "keywords": [
-        {
-          "word": "perfekten",
-          "count": 2
-        },
-        {
-          "word": "vorwerfen",
-          "count": 2
-        },
-        {
-          "word": "aggressiven",
-          "count": 1
-        },
-        {
-          "word": "algorithmus",
-          "count": 1
-        },
-        {
-          "word": "aliens",
-          "count": 1
-        },
-        {
-          "word": "alptraum",
-          "count": 1
-        }
-      ],
-      "evidence": 3,
-      "distinctness": 0.212,
-      "nearestConcept": "resonanzvernunft",
-      "nearestSim": 0.788,
-      "sampleEntryIds": [
-        "MOQIQ8WD-D41AC1B6",
-        "MOHDAOFD-2C20D4F5",
-        "MOHCSO2P-2D88785B"
-      ],
-      "siblingClusters": 0
     }
   ],
   "gravitation": [
@@ -379,8 +379,8 @@
       "suggestedLabel": "erkenntnis",
       "belongsTo": "erkenntnis",
       "labelReason": null,
-      "docFrequency": 0.211,
-      "nounShare": 0.85,
+      "docFrequency": 0.207,
+      "nounShare": 0.851,
       "keywords": [
         {
           "word": "erkenntnis",
@@ -420,55 +420,11 @@
       "siblingClusters": 0
     },
     {
-      "suggestedLabel": "resonanz",
-      "belongsTo": "resonanzvernunft",
-      "labelReason": null,
-      "docFrequency": 0.416,
-      "nounShare": 0.784,
-      "keywords": [
-        {
-          "word": "resonanz",
-          "count": 3
-        },
-        {
-          "word": "bewusste",
-          "count": 2
-        },
-        {
-          "word": "digitale",
-          "count": 2
-        },
-        {
-          "word": "einfach",
-          "count": 2
-        },
-        {
-          "word": "entfremdung",
-          "count": 2
-        },
-        {
-          "word": "können",
-          "count": 2
-        }
-      ],
-      "evidence": 4,
-      "distinctness": 0.232,
-      "nearestConcept": "antwort",
-      "nearestSim": 0.768,
-      "sampleEntryIds": [
-        "MX7BXJ2R-DBDB4226",
-        "MWHLW24R-959992F9",
-        "MWCASDSY-E712A809",
-        "MPUFP1VW-298D0A73"
-      ],
-      "siblingClusters": 0
-    },
-    {
       "suggestedLabel": "freiheit",
       "belongsTo": "freiheit",
       "labelReason": null,
-      "docFrequency": 0.062,
-      "nounShare": 0.776,
+      "docFrequency": 0.064,
+      "nounShare": 0.786,
       "keywords": [
         {
           "word": "freiheit",
@@ -505,11 +461,54 @@
         "MQ5X1ZYV-9D7A29CC"
       ],
       "siblingClusters": 0
+    },
+    {
+      "suggestedLabel": "entfremdung",
+      "belongsTo": "entfremdung",
+      "labelReason": null,
+      "docFrequency": 0.072,
+      "nounShare": 0.783,
+      "keywords": [
+        {
+          "word": "können",
+          "count": 3
+        },
+        {
+          "word": "digitale",
+          "count": 2
+        },
+        {
+          "word": "einfach",
+          "count": 2
+        },
+        {
+          "word": "entfremdung",
+          "count": 2
+        },
+        {
+          "word": "menschen",
+          "count": 2
+        },
+        {
+          "word": "resonanz",
+          "count": 2
+        }
+      ],
+      "evidence": 3,
+      "distinctness": 0.253,
+      "nearestConcept": "gelassenheit",
+      "nearestSim": 0.747,
+      "sampleEntryIds": [
+        "MWHLW24R-959992F9",
+        "MWCASDSY-E712A809",
+        "MOHC8GKH-8E301C89"
+      ],
+      "siblingClusters": 0
     }
   ],
   "stats": {
-    "curated": 401,
-    "uncovered": 302,
+    "curated": 414,
+    "uncovered": 309,
     "clusters": 12,
     "candidatesCount": 8,
     "gravitationCount": 3,
@@ -520,10 +519,10 @@
     "maxEvidence": 13,
     "distinctness": {
       "min": 0.119,
-      "p25": 0.211,
+      "p25": 0.212,
       "median": 0.246,
-      "p75": 0.275,
-      "p95": 0.333,
+      "p75": 0.276,
+      "p95": 0.336,
       "max": 0.386
     }
   }

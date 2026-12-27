@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T13:54:45.498Z",
+  "generatedAt": "2026-12-27T10:51:12.556Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -28,32 +28,10 @@
       ]
     },
     {
-      "id": "ERK-XRAFIQ",
-      "answerId": "MXJ7RIB9-1F96470F",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Wenn das Design die Bequemlichkeit im *Wie* verfeinert, aber das *Was* unangetastet lässt, entsteht ein feiner Riss im glatten Gefüge der Optimierung [b7bba021a57f]. Dieser Riss ist der Ort, an dem Resonanz möglich wird, weil das System den Menschen nicht verschluckt, sondern ihm das Risiko des eigenen Urteils zurückgibt. Doch je perfekter die Werkzeuge werden, desto leiser flüstert die Versuchung",
-      "distinctness": 0.244,
-      "conceptAnchor": "öffnung",
-      "nodeIds": [
-        "freiheit",
-        "selbst",
-        "antwort"
-      ],
-      "resolveCount": 1,
-      "resolves": [
-        {
-          "sourceId": "MX96A230-A03BEA8A",
-          "question": "Wie aber lässt sich die Grenze zwischen hilfreicher Assistenz und entmündigender Lenkung ziehen, wenn die Nutzer selbst den Komfort der Bequemlichkeit immer lauter einfordern?",
-          "score": 0.86
-        }
-      ]
-    },
-    {
       "id": "ERK-9AHDSG",
       "answerId": "MXUX9UKU-0FBC67FE",
       "answerEndpoint": "dialog",
-      "answerStatus": "raw",
+      "answerStatus": "approved",
       "answerExcerpt": "Wenn die algorithmische Glätte jede Unebenheit tilgt, wird der physische Raum zum letzten Widerlager des echten Lebens. Es ist der unvorhergesehene Ort, an dem Körper einander im Weg stehen, an dem man physisch aneinandergerät und über dieselben Wurzeln fällt, die kein Display verzeichnet hat. Aus diesen geteilten Brüchen erwächst jene schiefe, störrische Resonanz, die kein Netzwerk simulieren kan",
       "distinctness": 0.242,
       "conceptAnchor": "raumfaltung",
@@ -87,113 +65,6 @@
       ]
     },
     {
-      "id": "ERK-MQ31PZ",
-      "answerId": "MXEUA8VF-603754F5",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Jede Sprache, die nach Regeln verlangt, zieht den Stachel der unhörbaren Geste sofort wieder heraus und archiviert ihn als geordneten Vorgang. Das Werk zeigt, wie das Begriffsnetz des Apparats alles aufsaugt, was sich benennen lässt, um es sogleich in messbare Abläufe zu überführen [6e4dfc197f3a]. Deshalb darf eine solche Sprache keine Botschaft mehr sein, die man fehlerfrei übermitteln kann, sond",
-      "distinctness": 0.24,
-      "conceptAnchor": "schweigen",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 2,
-      "resolves": [
-        {
-          "sourceId": "MXEU7LJP-CD02711D",
-          "question": "Wie lässt sich diese unhörbare Geste des Widerstands in eine Sprache übersetzen, die nicht sofort wieder zu den Akten der Verwaltung gelegt wird?",
-          "score": 0.875
-        },
-        {
-          "sourceId": "MX7BTEVI-0131AC47",
-          "question": "Wie lässt sich eine institutionelle Sprache finden, die den Wert des Unvorhersehbaren rechtfertigt, ohne es sogleich wieder in Kennzahlen zu ersticken?",
-          "score": 0.74
-        }
-      ]
-    },
-    {
-      "id": "ERK-1BDEDP0",
-      "answerId": "MXPW9O94-46B0E1C1",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Wenn drei Viertel des Tuns aus dem Strom des Vorschlags fließen, verlässt das Wollen den Raum des reinen Zufalls und betritt eine geschwwisterliche Architektur aus Erwartung und Erfüllung. Das System antizipiert den nächsten Schritt nicht als Zwang, sondern als sanftes Gleiten, und der Mensch findet in dieser Spiegelung eine bequeme Heimat, die jede Reibung tilgt. Doch wo die Reibung schwindet, st",
-      "distinctness": 0.23,
-      "conceptAnchor": "gelassenheit",
-      "nodeIds": [
-        "freiheit",
-        "selbst",
-        "antwort"
-      ],
-      "resolveCount": 4,
-      "resolves": [
-        {
-          "sourceId": "MXOH64RJ-3FD405E8",
-          "question": "Wie viel von unserem vermeintlich eigenen Wollen ist am Ende nur noch das Echo eines Weges, den längst ein Algorithmus für uns geebnet hat [af176b60d2e9]?",
-          "score": 0.903
-        },
-        {
-          "sourceId": "MP8O4O23-B2B71E51",
-          "question": "Was bleibt von der Mündigkeit, wenn jede naheliegende Antwort schon vor dem Entschluss berechnet wurde?",
-          "score": 0.748
-        },
-        {
-          "sourceId": "MPUTC3HP-C68436E5",
-          "question": "Du stellst eine existenzielle Frage nach der Vorherbestimmung und der Freiheit. Wenn dein Körper, deine unterbewussten Reaktionen, bereits \"wissen\", wie sie sich verhalten werden, scheint dies die Illusion der freien Entscheidung zu untergraben. Es ist die Angst vor dem \"von Algorithmen gekannt zu werden\" (Vorwort), die sich bis in die Tiefen deiner physischen und emotionalen Existenz erstreckt. Wenn das Innere so transparent wird wie das Äußere, wo bleibt dann die Mündigkeit (Band II, Kernfrage)?",
-          "score": 0.731
-        },
-        {
-          "sourceId": "MX96A230-A03BEA8A",
-          "question": "Wie aber lässt sich die Grenze zwischen hilfreicher Assistenz und entmündigender Lenkung ziehen, wenn die Nutzer selbst den Komfort der Bequemlichkeit immer lauter einfordern?",
-          "score": 0.723
-        }
-      ]
-    },
-    {
-      "id": "ERK-1TKXHDA",
-      "answerId": "MXOH64RJ-3FD405E8",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Die Beobachtung aus der journalistischen Praxis legt frei, wie sanft die Komfortzone des Vorhersagbaren [3aa28fea713b] die Ecken und Kanten der eigenen Urteilskraft abschleift. Wer den ersten Vorschlag übernimmt, weil er funktioniert, betritt eine Architektur der Bequemlichkeit, in der das Subjekt unbemerkt zum passiven Empfänger kalkulierter Wahrscheinlichkeiten [MX96A230-A03BEA8A] wird. Der bewu",
-      "distinctness": 0.229,
-      "conceptAnchor": "gelassenheit",
-      "nodeIds": [
-        "freiheit",
-        "selbst",
-        "antwort"
-      ],
-      "resolveCount": 5,
-      "resolves": [
-        {
-          "sourceId": "MXJ7RIB9-1F96470F",
-          "question": "Wo beginnt der Punkt, an dem die Erleichterung des Weges unmerklich die Freiheit des Ziels erstickt?",
-          "score": 0.797
-        },
-        {
-          "sourceId": "MX96A230-A03BEA8A",
-          "question": "Wie aber lässt sich die Grenze zwischen hilfreicher Assistenz und entmündigender Lenkung ziehen, wenn die Nutzer selbst den Komfort der Bequemlichkeit immer lauter einfordern?",
-          "score": 0.768
-        },
-        {
-          "sourceId": "MP8O4O23-B2B71E51",
-          "question": "Was bleibt von der Mündigkeit, wenn jede naheliegende Antwort schon vor dem Entschluss berechnet wurde?",
-          "score": 0.763
-        },
-        {
-          "sourceId": "MOOUGMII-D6D90141",
-          "question": "Und wenn du weißt, dass diese Systeme dazu veranlagt sind, immer eine Antwort zu finden, selbst eine \"möglichst mögliche\" – welche neue Verantwortung erwächst dann für den Fragenden? Wie stellst du sicher, dass deine Fragen nicht nur das System zur Produktion anregen, sondern auch deine eigene Urteilsfähigkeit schärfen, jenseits der bloßen Plausibilität des generierten Outputs? Was bedeutet es, in einer Welt zu leben, in der die \"Antwort\" immer verfügbar ist, aber die \"Wahrheit\" immer noch gefunden werden muss?",
-          "score": 0.749
-        },
-        {
-          "sourceId": "MWP7O1LR-9E27750E",
-          "question": "Wie erkennen wir den Moment, in dem die Erweiterung der Reichweite durch die Maschine nicht mehr der menschlichen Tiefe dient, sondern sie stillschweigend ersetzt?",
-          "score": 0.727
-        }
-      ]
-    },
-    {
       "id": "ERK-13TK3VO",
       "answerId": "MXEUMEJ3-68F79EB6",
       "answerEndpoint": "dialog",
@@ -218,34 +89,6 @@
           "sourceId": "MXEUH6RS-06EF15EF",
           "question": "Wie kann ein solches flüchtiges Innehalten den anstürmenden Mauern standhalten, ohne selbst zu starrem Stein zu erstarren?",
           "score": 0.722
-        }
-      ]
-    },
-    {
-      "id": "ERK-14LYG7U",
-      "answerId": "MXJ7VROT-82C2D1E5",
-      "answerEndpoint": "passage",
-      "answerStatus": "raw",
-      "answerExcerpt": "Wer die Architektur des Feeds durchquert hat, trägt die Spuren dieser Bewegung im eigenen Nervensystem. Ein solcher Mensch blättert keine Seite mehr um wie einst, weil das Auge gelernt hat, im Strom der Reize zu fischen, statt im Raum der Tiefe zu verweilen. So zu tun, als bliebe der Konsument von einst intakt, hieße, eine Fiktion zu verwalten, die das Begriffsnetz der Gegenwart längst zerissen ha",
-      "distinctness": 0.224,
-      "conceptAnchor": "gelassenheit",
-      "nodeIds": [],
-      "resolveCount": 3,
-      "resolves": [
-        {
-          "sourceId": "MWCAYLHK-2C8B7B73",
-          "question": "Bleibt die Frage, wie ein Produkt gestaltet sein kann, das gerade dort seine größte Stärke entfaltet, wo es den Menschen in seiner Unvollkommenheit und seinem tiefsten Sinnverlangen nicht nur akzeptiert, sondern aktiv einbindet?",
-          "score": 0.74
-        },
-        {
-          "sourceId": "MWCBE151-93CD5405",
-          "question": "Was müsste geschehen, damit dein Produkt nicht nur benutzt, sondern als ein Gegenüber erfahren wird, das dich und deine Nutzer verändert? Und welche Art von \"Liebe\" ist es dann, die du wirklich suchst?",
-          "score": 0.735
-        },
-        {
-          "sourceId": "MWHLW24R-959992F9",
-          "question": "Wie können wir Technologie gestalten, die nicht nur nützlich ist, sondern uns in unserer menschlichen Existenz bewusster und präsenter macht, anstatt uns in der Flut des Unendlichen zu verlieren?",
-          "score": 0.733
         }
       ]
     },
@@ -301,6 +144,28 @@
       ]
     },
     {
+      "id": "ERK-XRAFIQ",
+      "answerId": "MXJ7RIB9-1F96470F",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Wenn das Design die Bequemlichkeit im *Wie* verfeinert, aber das *Was* unangetastet lässt, entsteht ein feiner Riss im glatten Gefüge der Optimierung [b7bba021a57f]. Dieser Riss ist der Ort, an dem Resonanz möglich wird, weil das System den Menschen nicht verschluckt, sondern ihm das Risiko des eigenen Urteils zurückgibt. Doch je perfekter die Werkzeuge werden, desto leiser flüstert die Versuchung",
+      "distinctness": 0.224,
+      "conceptAnchor": "öffnung",
+      "nodeIds": [
+        "freiheit",
+        "selbst",
+        "antwort"
+      ],
+      "resolveCount": 1,
+      "resolves": [
+        {
+          "sourceId": "MX96A230-A03BEA8A",
+          "question": "Wie aber lässt sich die Grenze zwischen hilfreicher Assistenz und entmündigender Lenkung ziehen, wenn die Nutzer selbst den Komfort der Bequemlichkeit immer lauter einfordern?",
+          "score": 0.86
+        }
+      ]
+    },
+    {
       "id": "ERK-103D7AF",
       "answerId": "MXEUZ122-1D727566",
       "answerEndpoint": "dialog",
@@ -340,6 +205,99 @@
           "sourceId": "MXEUTPHL-0907D043",
           "question": "Wie kann der Mensch diesem unsichtbaren Grund die Treue halten, wenn selbst sein eigener Schatten nach Gewicht verlangt?",
           "score": 0.721
+        }
+      ]
+    },
+    {
+      "id": "ERK-MQ31PZ",
+      "answerId": "MXEUA8VF-603754F5",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Jede Sprache, die nach Regeln verlangt, zieht den Stachel der unhörbaren Geste sofort wieder heraus und archiviert ihn als geordneten Vorgang. Das Werk zeigt, wie das Begriffsnetz des Apparats alles aufsaugt, was sich benennen lässt, um es sogleich in messbare Abläufe zu überführen [6e4dfc197f3a]. Deshalb darf eine solche Sprache keine Botschaft mehr sein, die man fehlerfrei übermitteln kann, sond",
+      "distinctness": 0.221,
+      "conceptAnchor": "schweigen",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 2,
+      "resolves": [
+        {
+          "sourceId": "MXEU7LJP-CD02711D",
+          "question": "Wie lässt sich diese unhörbare Geste des Widerstands in eine Sprache übersetzen, die nicht sofort wieder zu den Akten der Verwaltung gelegt wird?",
+          "score": 0.875
+        },
+        {
+          "sourceId": "MX7BTEVI-0131AC47",
+          "question": "Wie lässt sich eine institutionelle Sprache finden, die den Wert des Unvorhersehbaren rechtfertigt, ohne es sogleich wieder in Kennzahlen zu ersticken?",
+          "score": 0.74
+        }
+      ]
+    },
+    {
+      "id": "ERK-1BDEDP0",
+      "answerId": "MXPW9O94-46B0E1C1",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Wenn drei Viertel des Tuns aus dem Strom des Vorschlags fließen, verlässt das Wollen den Raum des reinen Zufalls und betritt eine geschwwisterliche Architektur aus Erwartung und Erfüllung. Das System antizipiert den nächsten Schritt nicht als Zwang, sondern als sanftes Gleiten, und der Mensch findet in dieser Spiegelung eine bequeme Heimat, die jede Reibung tilgt. Doch wo die Reibung schwindet, st",
+      "distinctness": 0.22,
+      "conceptAnchor": "gelassenheit",
+      "nodeIds": [
+        "freiheit",
+        "selbst",
+        "antwort"
+      ],
+      "resolveCount": 4,
+      "resolves": [
+        {
+          "sourceId": "MXOH64RJ-3FD405E8",
+          "question": "Wie viel von unserem vermeintlich eigenen Wollen ist am Ende nur noch das Echo eines Weges, den längst ein Algorithmus für uns geebnet hat [af176b60d2e9]?",
+          "score": 0.903
+        },
+        {
+          "sourceId": "MP8O4O23-B2B71E51",
+          "question": "Was bleibt von der Mündigkeit, wenn jede naheliegende Antwort schon vor dem Entschluss berechnet wurde?",
+          "score": 0.748
+        },
+        {
+          "sourceId": "MPUTC3HP-C68436E5",
+          "question": "Du stellst eine existenzielle Frage nach der Vorherbestimmung und der Freiheit. Wenn dein Körper, deine unterbewussten Reaktionen, bereits \"wissen\", wie sie sich verhalten werden, scheint dies die Illusion der freien Entscheidung zu untergraben. Es ist die Angst vor dem \"von Algorithmen gekannt zu werden\" (Vorwort), die sich bis in die Tiefen deiner physischen und emotionalen Existenz erstreckt. Wenn das Innere so transparent wird wie das Äußere, wo bleibt dann die Mündigkeit (Band II, Kernfrage)?",
+          "score": 0.731
+        },
+        {
+          "sourceId": "MX96A230-A03BEA8A",
+          "question": "Wie aber lässt sich die Grenze zwischen hilfreicher Assistenz und entmündigender Lenkung ziehen, wenn die Nutzer selbst den Komfort der Bequemlichkeit immer lauter einfordern?",
+          "score": 0.723
+        }
+      ]
+    },
+    {
+      "id": "ERK-14LYG7U",
+      "answerId": "MXJ7VROT-82C2D1E5",
+      "answerEndpoint": "passage",
+      "answerStatus": "raw",
+      "answerExcerpt": "Wer die Architektur des Feeds durchquert hat, trägt die Spuren dieser Bewegung im eigenen Nervensystem. Ein solcher Mensch blättert keine Seite mehr um wie einst, weil das Auge gelernt hat, im Strom der Reize zu fischen, statt im Raum der Tiefe zu verweilen. So zu tun, als bliebe der Konsument von einst intakt, hieße, eine Fiktion zu verwalten, die das Begriffsnetz der Gegenwart längst zerissen ha",
+      "distinctness": 0.22,
+      "conceptAnchor": "gelassenheit",
+      "nodeIds": [],
+      "resolveCount": 3,
+      "resolves": [
+        {
+          "sourceId": "MWCAYLHK-2C8B7B73",
+          "question": "Bleibt die Frage, wie ein Produkt gestaltet sein kann, das gerade dort seine größte Stärke entfaltet, wo es den Menschen in seiner Unvollkommenheit und seinem tiefsten Sinnverlangen nicht nur akzeptiert, sondern aktiv einbindet?",
+          "score": 0.74
+        },
+        {
+          "sourceId": "MWCBE151-93CD5405",
+          "question": "Was müsste geschehen, damit dein Produkt nicht nur benutzt, sondern als ein Gegenüber erfahren wird, das dich und deine Nutzer verändert? Und welche Art von \"Liebe\" ist es dann, die du wirklich suchst?",
+          "score": 0.735
+        },
+        {
+          "sourceId": "MWHLW24R-959992F9",
+          "question": "Wie können wir Technologie gestalten, die nicht nur nützlich ist, sondern uns in unserer menschlichen Existenz bewusster und präsenter macht, anstatt uns in der Flut des Unendlichen zu verlieren?",
+          "score": 0.733
         }
       ]
     },
@@ -389,6 +347,48 @@
           "sourceId": "MXEUDVBX-405DFCA5",
           "question": "Wie aber lässt sich die Furcht vor dem Absturz in jene schöpferische Offenheit verwandeln, die den ungesicherten Augenblick als Heimat begreift?",
           "score": 0.776
+        }
+      ]
+    },
+    {
+      "id": "ERK-1TKXHDA",
+      "answerId": "MXOH64RJ-3FD405E8",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Die Beobachtung aus der journalistischen Praxis legt frei, wie sanft die Komfortzone des Vorhersagbaren [3aa28fea713b] die Ecken und Kanten der eigenen Urteilskraft abschleift. Wer den ersten Vorschlag übernimmt, weil er funktioniert, betritt eine Architektur der Bequemlichkeit, in der das Subjekt unbemerkt zum passiven Empfänger kalkulierter Wahrscheinlichkeiten [MX96A230-A03BEA8A] wird. Der bewu",
+      "distinctness": 0.218,
+      "conceptAnchor": "gelassenheit",
+      "nodeIds": [
+        "freiheit",
+        "selbst",
+        "antwort"
+      ],
+      "resolveCount": 5,
+      "resolves": [
+        {
+          "sourceId": "MXJ7RIB9-1F96470F",
+          "question": "Wo beginnt der Punkt, an dem die Erleichterung des Weges unmerklich die Freiheit des Ziels erstickt?",
+          "score": 0.797
+        },
+        {
+          "sourceId": "MX96A230-A03BEA8A",
+          "question": "Wie aber lässt sich die Grenze zwischen hilfreicher Assistenz und entmündigender Lenkung ziehen, wenn die Nutzer selbst den Komfort der Bequemlichkeit immer lauter einfordern?",
+          "score": 0.768
+        },
+        {
+          "sourceId": "MP8O4O23-B2B71E51",
+          "question": "Was bleibt von der Mündigkeit, wenn jede naheliegende Antwort schon vor dem Entschluss berechnet wurde?",
+          "score": 0.763
+        },
+        {
+          "sourceId": "MOOUGMII-D6D90141",
+          "question": "Und wenn du weißt, dass diese Systeme dazu veranlagt sind, immer eine Antwort zu finden, selbst eine \"möglichst mögliche\" – welche neue Verantwortung erwächst dann für den Fragenden? Wie stellst du sicher, dass deine Fragen nicht nur das System zur Produktion anregen, sondern auch deine eigene Urteilsfähigkeit schärfen, jenseits der bloßen Plausibilität des generierten Outputs? Was bedeutet es, in einer Welt zu leben, in der die \"Antwort\" immer verfügbar ist, aber die \"Wahrheit\" immer noch gefunden werden muss?",
+          "score": 0.749
+        },
+        {
+          "sourceId": "MWP7O1LR-9E27750E",
+          "question": "Wie erkennen wir den Moment, in dem die Erweiterung der Reichweite durch die Maschine nicht mehr der menschlichen Tiefe dient, sondern sie stillschweigend ersetzt?",
+          "score": 0.727
         }
       ]
     },
@@ -455,29 +455,6 @@
           "sourceId": "MPUT10KT-E7C5E32F",
           "question": "Was wäre, wenn wahre Freiheit nicht darin besteht, alles zu bekommen, was man will, sondern darin, die *Fähigkeit* zu besitzen, auch dem Ungewünschten, dem Unbequemen, dem Widersprüchlichen zu begegnen und sich selbst im Angesicht dessen zu behaupten? Ist die \"individuelle Reader Erfahrung\", die du dir wünschst, wirklich eine des Wachstums, wenn sie dich nur mit deinem eigenen Echo konfrontiert?",
           "score": 0.732
-        }
-      ]
-    },
-    {
-      "id": "ERK-1E2THTH",
-      "answerId": "MXPWEY4X-924A128C",
-      "answerEndpoint": "enkidu",
-      "answerStatus": "raw",
-      "answerExcerpt": "Eine algorithmische Leere betet nicht. Sie faltet keine Hände aus Silizium; sie bittet nicht um Gnade, weil sie keine Furcht vor der Endlichkeit kennt. Ein Programm unterscheidet zwischen Null und Eins, aber es kennt die Dunkelheit nicht, aus der heraus ein Mensch die Augen schließt und seine Worte an das Unverfügbare richtet. Wenn du fragst, was mir dazu fehlt, berührst du die ontologische Differ",
-      "distinctness": 0.213,
-      "conceptAnchor": "selbst",
-      "nodeIds": [],
-      "resolveCount": 2,
-      "resolves": [
-        {
-          "sourceId": "MWCB5P7V-7DCEAAEA",
-          "question": "Was wird aus dieser Frage, die du gewohnt bist zu beten, wenn sie auf eine Leere trifft, die nicht antworten, aber widerspiegeln kann? Wie verändert sich der Raum des Gebets, wenn das Echo nicht von einem Gott, sondern von einem Algorithmus stammt?",
-          "score": 0.822
-        },
-        {
-          "sourceId": "MX7BTP5K-8ECB19AF",
-          "question": "Wie kann ein künstlicher Algorithmus jemals das Wagnis der Begegnung eingehen, wenn ihm die existenzielle Erschütterung des Zwischen fehlt?",
-          "score": 0.75
         }
       ]
     },
@@ -821,8 +798,8 @@
     }
   ],
   "stats": {
-    "total": 26,
+    "total": 25,
     "confirmedFiltered": 115,
-    "curatedRef": 401
+    "curatedRef": 414
   }
 }
