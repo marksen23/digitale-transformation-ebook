@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T21:44:34.603Z",
+  "generatedAt": "2026-12-27T16:11:11.350Z",
   "baseline": {
     "MPF4FISZ-67000E01": {
       "neighbors": [
@@ -720,6 +720,30 @@
         "MUY7RXCI-E899056E"
       ],
       "computedAt": "2026-12-19T21:44:34.387Z"
+    },
+    "MY61KJZT-13FDE911": {
+      "neighbors": [
+        "MY61KW0Z-238A97E8",
+        "MOQIAGXM-397A1F22",
+        "MWP81YZO-24DCE87C"
+      ],
+      "computedAt": "2026-12-27T16:11:11.146Z"
+    },
+    "MY61J6AX-E046E455": {
+      "neighbors": [
+        "MOQIMC7B-B190C937",
+        "MX964NW2-A971F636",
+        "MOOZHCUT-4B86F8AD"
+      ],
+      "computedAt": "2026-12-27T16:11:11.149Z"
+    },
+    "MY61IU3W-291B2B49": {
+      "neighbors": [
+        "MOHM21Y5-A3B5F539",
+        "MP8OB1IU-F6C31DC7",
+        "MXOH81PV-D9BBD73D"
+      ],
+      "computedAt": "2026-12-27T16:11:11.151Z"
     }
   }
 }

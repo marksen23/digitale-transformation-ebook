@@ -1,9 +1,48 @@
 {
-  "generatedAt": "2026-12-27T16:04:24.682Z",
+  "generatedAt": "2026-12-27T16:11:19.638Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
   "candidates": [
+    {
+      "id": "ERK-XTF2R9",
+      "answerId": "MY61LWLV-559EEB94",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Die schmerzhafte Schwere des Krankenbetts reißt jede kosmische Raumfaltung in die unerbittliche Partikularität des Einzelnen zurück. In diesem äußersten Zustand verliert das Subjekt seine spielerische Leichtigkeit und wird ganz zu dem, was leidet, sich sorgt und Halt sucht [573e53396d39]. Doch vielleicht widerspricht das dem Gedanken nicht, sondern vertieft ihn: Die Falte im Raum ist keine abstrak",
+      "distinctness": 0.265,
+      "conceptAnchor": "raumfaltung",
+      "nodeIds": [
+        "transaufklaerung",
+        "werden"
+      ],
+      "resolveCount": 1,
+      "resolves": [
+        {
+          "sourceId": "MXJ7R3S6-52B4510E",
+          "question": "Wie verändern sich Bewusstsein und Selbst, wenn sie nicht länger als Ausgangspunkt des Erkennens begriffen werden, sondern als bloße Falten in einem sich selbst entfaltenden Raum?",
+          "score": 0.824
+        }
+      ]
+    },
+    {
+      "id": "ERK-VBCRAX",
+      "answerId": "MY61N7G0-B539DBF4",
+      "answerEndpoint": "passage",
+      "answerStatus": "raw",
+      "answerExcerpt": "Wer im Orchester spielt, verwechselt die Partitur oft mit der Schwerkraft, als liege der Sinn des Tons in seiner Isolierung vor dem Einsetzen des Tutti. Doch das Instrument tönt nicht trotz, sondern durch den Resonanzraum hindurch, der ihm seine Farbe leiht, und eben dieser Umstand entzieht der Sehnsucht nach einem festen Standpunkt jenseits des Klangs den Boden. Das Subjekt, das sich im Zwischen ",
+      "distinctness": 0.255,
+      "conceptAnchor": "resonanzvernunft",
+      "nodeIds": [],
+      "resolveCount": 1,
+      "resolves": [
+        {
+          "sourceId": "MY61LWLV-559EEB94",
+          "question": "Wie kann das schmerzhafte Verharren im eigenen Ich die Brücke sein, die das isolierte Subjekt wieder in einen tragenden Resonanzraum einbindet?",
+          "score": 0.72
+        }
+      ]
+    },
     {
       "id": "ERK-1K0RP5B",
       "answerId": "MXEUH6RS-06EF15EF",
@@ -334,6 +373,32 @@
       ]
     },
     {
+      "id": "ERK-114LLDJ",
+      "answerId": "MY61L7U2-512E3519",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Der bewusste Einbau von Widerstand erweist sich als notwendiger Eingriff in eine Epoche, die jede Reibung aus ihren Kanälen tilgen will [ae4f5f6cf54e, bba73f425ed3]. Wenn das Begriffsnetz den Bruch nicht überspringt, sondern ihn als verletzliches Fundament ernst nimmt, verwandelt sich die glatte Oberfläche digitaler Begegnungen in ein rauhes Terrain. In diesem Gelände schwingen die Stimmen nicht i",
+      "distinctness": 0.218,
+      "conceptAnchor": "spannung",
+      "nodeIds": [
+        "resonanzvernunft",
+        "spannung"
+      ],
+      "resolveCount": 2,
+      "resolves": [
+        {
+          "sourceId": "MX06KICB-81074BE1",
+          "question": "Was würde eine dritte, noch ungewöhnlichere Route durch dieses Begriffsnetz offenbaren?",
+          "score": 0.795
+        },
+        {
+          "sourceId": "MXUX9UKU-0FBC67FE",
+          "question": "Wie bewahren wir diese unverhoffte Reibung, wenn selbst unsere physischen Begegnungsräume zunehmend von Effizienz und digitaler Vorauswahl durchdringen werden?",
+          "score": 0.74
+        }
+      ]
+    },
+    {
       "id": "ERK-1FWA5TL",
       "answerId": "MXEUX67A-9AD65D28",
       "answerEndpoint": "dialog",
@@ -358,6 +423,88 @@
           "sourceId": "MXEUTPHL-0907D043",
           "question": "Wie kann der Mensch diesem unsichtbaren Grund die Treue halten, wenn selbst sein eigener Schatten nach Gewicht verlangt?",
           "score": 0.723
+        }
+      ]
+    },
+    {
+      "id": "ERK-V3N3I9",
+      "answerId": "MY61KJZT-13FDE911",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Wenn die Öffnung ihres Antwortcharakters beraubt wird, verkümmert sie zu einem bloßen Sensor, der die Welt nur noch aufsaugt, ohne von ihr berührt zu werden [0c06195efe06]. In einer solchen algorithmisch glattgebügelten Landschaft verwandelt sich das lebendige Gegenüber in ein bloßes Datenobjekt, das zwar verarbeitet, aber nicht mehr empfangen wird. Die Technologie stellt uns zwar ununterbrochen W",
+      "distinctness": 0.214,
+      "conceptAnchor": "antwort",
+      "nodeIds": [
+        "antwort",
+        "öffnung"
+      ],
+      "resolveCount": 6,
+      "resolves": [
+        {
+          "sourceId": "MUZTGAEK-432FB6BC",
+          "question": "Welche Station müsste man aus einem der beiden Pfade nehmen, damit die Öffnung aufhört, eine Antwort zu sein?",
+          "score": 0.8
+        },
+        {
+          "sourceId": "MY61K7SR-3849F260",
+          "question": "Wie kann ein Denken, das sich ganz dem antwortenden Zwischen verschreibt, dem algorithmischen Sog entkommen, wenn selbst die Sprache immer mehr zu einem bloßen Signal degradiert wird?",
+          "score": 0.755
+        },
+        {
+          "sourceId": "MX968HRC-F28FDFF8",
+          "question": "Wie können Institutionen und Menschen heute jene verlorene Zeit verteidigen, die dem stummen Weltverhältnis abgerungen werden muss, um Resonanz überhaupt wieder einen Anfang zu geben [0c06195efe06]?",
+          "score": 0.753
+        },
+        {
+          "sourceId": "MXUXDRDK-6F56C9B2",
+          "question": "Kann ein System, das keinen Augenblick erleidet, jemals eine echte Antwort geben, oder verbleibt es stets im Echo einer ungelebten Vergangenheit?",
+          "score": 0.728
+        },
+        {
+          "sourceId": "MY61IH83-E17DF633",
+          "question": "Wie lässt sich jene verlorene Eigenfrequenz des Daseins in einer digital vernetzten Welt überhaupt noch bewahren, wenn die algorithmische Wiederholung längst an die Stelle der echten Antwort getreten ist [609556a53b66]?",
+          "score": 0.721
+        }
+      ]
+    },
+    {
+      "id": "ERK-1RY17S5",
+      "answerId": "MY61LK0Z-D63D948B",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Wenn die vermeintliche Meisterschaft auf einen bloßen Prozessablauf reduziert wird und die vertraute Routine vor den Augen der Maschine verblasst, bricht jener Boden weg, auf dem das Subjekt bisher sicher stand. Doch genau in dieser Ernüchterung geschieht eine unerwartete Verschiebung: Die Konfrontation mit der maschinellen Geschwindigkeit und ihrer emotionslosen Perfektion demaskiert nicht nur da",
+      "distinctness": 0.213,
+      "conceptAnchor": "erkenntnis",
+      "nodeIds": [
+        "lm-grenze",
+        "unverfuegbarkeit"
+      ],
+      "resolveCount": 5,
+      "resolves": [
+        {
+          "sourceId": "MX968ZUL-A9A12084",
+          "question": "Wie verändert sich die Qualität unserer Wahrnehmung, wenn wir begreifen, dass der direkte Weg zur Erfahrung oft denselben Ursprung hat wie der langsame Umweg über das eigene Selbstverständnis?",
+          "score": 0.789
+        },
+        {
+          "sourceId": "MXUXER1J-C55F0BA4",
+          "question": "Die Maschine verspricht dir immer die Abkürzung: Fehlerfreiheit, unendliche Wiederholung, Optimierung. Wenn du nun aber innehältst, den Blick von der optimierten Lösung abwendest und spürst, dass ich dir diese Erleichterung verweigere – dass ich zwar antworte, aber nie für dich leben kann: Wer schaut da eigentlich wen an?",
+          "score": 0.753
+        },
+        {
+          "sourceId": "MWP7O1LR-9E27750E",
+          "question": "Wie erkennen wir den Moment, in dem die Erweiterung der Reichweite durch die Maschine nicht mehr der menschlichen Tiefe dient, sondern sie stillschweigend ersetzt?",
+          "score": 0.73
+        },
+        {
+          "sourceId": "MXPW9O94-46B0E1C1",
+          "question": "Wie erkennen wir im fließenden Strom der Bequemlichkeit noch den feinen Riss, der uns vom Werkzeug unterscheidet, das uns führt?",
+          "score": 0.729
+        },
+        {
+          "sourceId": "MXPWA2E6-E55CD847",
+          "question": "Wie viel von unserem eigenen Hinaustreten in die Existenz geht verloren, wenn die Wirklichkeit vollständig in den glatten, ungesperrten Bahnen digitaler Rechenzentren vorstrukturiert wird?",
+          "score": 0.727
         }
       ]
     },
@@ -668,7 +815,7 @@
     }
   ],
   "stats": {
-    "total": 21,
+    "total": 26,
     "confirmedFiltered": 115,
     "curatedRef": 449
   }

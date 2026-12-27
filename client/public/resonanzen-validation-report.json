@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-27T16:04:05.686Z",
-  "filesChecked": 723,
+  "generatedAt": "2026-12-27T16:10:41.195Z",
+  "filesChecked": 739,
   "errors": 0,
   "warnings": 13,
   "issues": [
@@ -85,18 +85,18 @@
   ],
   "aggregates": {
     "byEndpoint": {
-      "analyse": 181,
-      "chapter": 77,
-      "dialog": 188,
-      "passage": 27,
-      "path-analyse": 95,
-      "enkidu": 77,
-      "graph-chat": 69,
+      "analyse": 185,
+      "chapter": 78,
+      "dialog": 193,
+      "passage": 28,
+      "path-analyse": 97,
+      "enkidu": 78,
+      "graph-chat": 71,
       "translate": 9
     },
     "byStatus": {
       "published": 355,
-      "raw": 221,
+      "raw": 237,
       "approved": 98,
       "rejected": 49
     },

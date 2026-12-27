@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-27T16:04:23.430Z",
+  "generatedAt": "2026-12-27T16:11:11.371Z",
   "perNode": {
     "resonanzvernunft": {
-      "count": 42,
+      "count": 45,
       "endpoints": {
-        "path-analyse": 27,
-        "dialog": 8,
+        "dialog": 9,
+        "path-analyse": 29,
         "analyse": 7
       }
     },
@@ -18,35 +18,35 @@
       }
     },
     "vernunft": {
-      "count": 19,
+      "count": 20,
       "endpoints": {
+        "path-analyse": 5,
         "analyse": 14,
-        "dialog": 1,
-        "path-analyse": 4
+        "dialog": 1
       }
     },
     "zwischen": {
-      "count": 25,
+      "count": 28,
       "endpoints": {
-        "path-analyse": 17,
-        "dialog": 1,
-        "analyse": 7
+        "dialog": 2,
+        "path-analyse": 18,
+        "analyse": 8
       }
     },
     "sprache": {
-      "count": 23,
+      "count": 24,
       "endpoints": {
+        "path-analyse": 7,
         "dialog": 11,
-        "path-analyse": 6,
         "analyse": 6
       }
     },
     "dasein": {
-      "count": 22,
+      "count": 24,
       "endpoints": {
-        "path-analyse": 18,
-        "dialog": 1,
-        "analyse": 3
+        "path-analyse": 19,
+        "analyse": 4,
+        "dialog": 1
       }
     },
     "stimme": {
@@ -58,10 +58,10 @@
       }
     },
     "schweigen": {
-      "count": 33,
+      "count": 34,
       "endpoints": {
+        "path-analyse": 2,
         "dialog": 15,
-        "path-analyse": 1,
         "analyse": 17
       }
     },
@@ -74,10 +74,10 @@
       }
     },
     "klang": {
-      "count": 21,
+      "count": 22,
       "endpoints": {
+        "analyse": 7,
         "dialog": 10,
-        "analyse": 6,
         "path-analyse": 5
       }
     },
@@ -106,18 +106,18 @@
       }
     },
     "bewusstsein": {
-      "count": 16,
+      "count": 17,
       "endpoints": {
+        "path-analyse": 8,
         "dialog": 1,
-        "analyse": 8,
-        "path-analyse": 7
+        "analyse": 8
       }
     },
     "moment": {
-      "count": 17,
+      "count": 18,
       "endpoints": {
+        "analyse": 4,
         "path-analyse": 13,
-        "analyse": 3,
         "dialog": 1
       }
     },
@@ -146,41 +146,41 @@
       }
     },
     "dialog": {
-      "count": 18,
+      "count": 19,
       "endpoints": {
+        "path-analyse": 5,
         "dialog": 9,
-        "analyse": 5,
-        "path-analyse": 4
+        "analyse": 5
       }
     },
     "ich-du": {
-      "count": 18,
+      "count": 19,
       "endpoints": {
+        "path-analyse": 5,
         "dialog": 5,
-        "analyse": 9,
-        "path-analyse": 4
+        "analyse": 9
       }
     },
     "antwort": {
-      "count": 31,
+      "count": 33,
       "endpoints": {
-        "dialog": 16,
+        "dialog": 18,
         "analyse": 8,
         "path-analyse": 7
       }
     },
     "sein": {
-      "count": 42,
+      "count": 43,
       "endpoints": {
+        "analyse": 7,
         "dialog": 29,
-        "path-analyse": 7,
-        "analyse": 6
+        "path-analyse": 7
       }
     },
     "werden": {
-      "count": 47,
+      "count": 48,
       "endpoints": {
-        "dialog": 36,
+        "dialog": 37,
         "analyse": 8,
         "path-analyse": 3
       }
@@ -202,26 +202,26 @@
       }
     },
     "selbst": {
-      "count": 25,
+      "count": 27,
       "endpoints": {
+        "path-analyse": 16,
         "dialog": 3,
-        "path-analyse": 14,
         "analyse": 8
       }
     },
     "andere": {
-      "count": 21,
+      "count": 22,
       "endpoints": {
+        "path-analyse": 5,
         "dialog": 8,
-        "analyse": 9,
-        "path-analyse": 4
+        "analyse": 9
       }
     },
     "welt": {
-      "count": 17,
+      "count": 18,
       "endpoints": {
+        "analyse": 8,
         "dialog": 2,
-        "analyse": 7,
         "path-analyse": 8
       }
     },
@@ -234,17 +234,17 @@
       }
     },
     "öffnung": {
-      "count": 18,
+      "count": 19,
       "endpoints": {
-        "dialog": 8,
+        "dialog": 9,
         "analyse": 4,
         "path-analyse": 6
       }
     },
     "spannung": {
-      "count": 19,
+      "count": 20,
       "endpoints": {
-        "dialog": 4,
+        "dialog": 5,
         "path-analyse": 4,
         "analyse": 11
       }
@@ -258,10 +258,10 @@
       }
     },
     "lm-begegnung": {
-      "count": 18,
+      "count": 19,
       "endpoints": {
+        "analyse": 6,
         "dialog": 4,
-        "analyse": 5,
         "path-analyse": 9
       }
     },
@@ -274,18 +274,19 @@
       }
     },
     "lm-grenze": {
-      "count": 18,
+      "count": 19,
       "endpoints": {
+        "dialog": 1,
         "analyse": 11,
         "path-analyse": 7
       }
     },
     "lm-verwandlung": {
-      "count": 41,
+      "count": 42,
       "endpoints": {
+        "analyse": 10,
         "path-analyse": 11,
-        "dialog": 21,
-        "analyse": 9
+        "dialog": 21
       }
     },
     "dazwischenintelligenz": {
@@ -297,11 +298,11 @@
       }
     },
     "transformatives-drittes": {
-      "count": 16,
+      "count": 17,
       "endpoints": {
+        "path-analyse": 2,
         "analyse": 10,
-        "dialog": 5,
-        "path-analyse": 1
+        "dialog": 5
       }
     },
     "entfremdung": {
@@ -313,27 +314,27 @@
       }
     },
     "echo-kammer": {
-      "count": 27,
+      "count": 28,
       "endpoints": {
-        "analyse": 12,
+        "analyse": 13,
         "dialog": 14,
         "path-analyse": 1
       }
     },
     "gelassenheit": {
-      "count": 19,
+      "count": 20,
       "endpoints": {
+        "analyse": 6,
         "dialog": 11,
-        "analyse": 5,
         "path-analyse": 3
       }
     },
     "transaufklaerung": {
-      "count": 15,
+      "count": 16,
       "endpoints": {
+        "dialog": 4,
         "analyse": 9,
-        "path-analyse": 3,
-        "dialog": 3
+        "path-analyse": 3
       }
     },
     "resonanzimperativ": {
@@ -345,11 +346,11 @@
       }
     },
     "unverfuegbarkeit": {
-      "count": 42,
+      "count": 43,
       "endpoints": {
+        "dialog": 19,
         "analyse": 13,
-        "path-analyse": 11,
-        "dialog": 18
+        "path-analyse": 11
       }
     },
     "weltfaltung": {
@@ -419,7 +420,7 @@
     }
   },
   "stats": {
-    "minCount": 15,
+    "minCount": 16,
     "maxCount": 54,
     "median": 19,
     "totalNodes": 50,

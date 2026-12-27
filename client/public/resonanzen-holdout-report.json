@@ -1,10 +1,52 @@
 {
-  "generatedAt": "2026-12-27T16:04:23.417Z",
-  "checked": 83,
-  "stable": 19,
-  "shifted": 35,
-  "drifted": 29,
+  "generatedAt": "2026-12-27T16:11:11.351Z",
+  "checked": 86,
+  "stable": 22,
+  "shifted": 34,
+  "drifted": 30,
   "details": [
+    {
+      "id": "MY61KJZT-13FDE911",
+      "baseline": [
+        "MY61KW0Z-238A97E8",
+        "MOQIAGXM-397A1F22",
+        "MWP81YZO-24DCE87C"
+      ],
+      "current": [
+        "MY61KW0Z-238A97E8",
+        "MOQIAGXM-397A1F22",
+        "MWP81YZO-24DCE87C"
+      ],
+      "overlap": 3
+    },
+    {
+      "id": "MY61J6AX-E046E455",
+      "baseline": [
+        "MOQIMC7B-B190C937",
+        "MX964NW2-A971F636",
+        "MOOZHCUT-4B86F8AD"
+      ],
+      "current": [
+        "MOQIMC7B-B190C937",
+        "MX964NW2-A971F636",
+        "MOOZHCUT-4B86F8AD"
+      ],
+      "overlap": 3
+    },
+    {
+      "id": "MY61IU3W-291B2B49",
+      "baseline": [
+        "MOHM21Y5-A3B5F539",
+        "MP8OB1IU-F6C31DC7",
+        "MXOH81PV-D9BBD73D"
+      ],
+      "current": [
+        "MOHM21Y5-A3B5F539",
+        "MP8OB1IU-F6C31DC7",
+        "MXOH81PV-D9BBD73D"
+      ],
+      "overlap": 3
+    },
     {
       "id": "MXUXC5D8-056F0F69",
       "baseline": [
@@ -197,9 +239,9 @@
       "current": [
         "MWCAYLHK-2C8B7B73",
         "MASTER-56D4E795",
-        "MWCAN1TI-4CF2326D"
+        "MY61MW5Z-87BE70C1"
       ],
-      "overlap": 2
+      "overlap": 1
     },
     {
       "id": "MASTER-649038AE",
