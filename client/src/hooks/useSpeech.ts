@@ -27,6 +27,13 @@ function getSRConstructor(): AnySRConstructor | null {
   return (w['SpeechRecognition'] ?? w['webkitSpeechRecognition'] ?? null) as AnySRConstructor | null;
 }
 
+function recognitionError(code?: string): string {
+  if (code === 'not-allowed' || code === 'service-not-allowed') return 'Der Browser gibt das Mikrofon nicht frei. Du kannst es in den Seiteneinstellungen erlauben.';
+  if (code === 'no-speech') return 'Es war nichts zu hören.';
+  if (code === 'audio-capture') return 'Kein Mikrofon gefunden.';
+  return 'Die Spracheingabe ist gerade nicht erreichbar.';
+}
+
 // ─── Speech Recognition (STT) ──────────────────────────────────────────────
 
 export function useSpeechRecognition(
@@ -35,6 +42,7 @@ export function useSpeechRecognition(
 ) {
   const [listening, setListening] = useState(false);
   const [supported, setSupported] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const recRef = useRef<any>(null);
   const onResultRef = useRef(onResult);
@@ -57,9 +65,13 @@ export function useSpeechRecognition(
       onResultRef.current(transcript);
       setListening(false);
     };
-    rec.onerror = () => setListening(false);
+    rec.onerror = (e: { error?: string }) => {
+      setListening(false);
+      if (e?.error !== 'aborted') setError(recognitionError(e?.error));
+    };
     rec.onend = () => setListening(false);
     recRef.current = rec;
+    setError(null);
     rec.start();
     setListening(true);
   }, [lang]);
@@ -74,7 +86,7 @@ export function useSpeechRecognition(
     if (listening) stop(); else start();
   }, [listening, start, stop]);
 
-  return { listening, supported, start, stop, toggle };
+  return { listening, supported, error, start, stop, toggle };
 }
 
 // ─── Speech Synthesis (TTS) ────────────────────────────────────────────────

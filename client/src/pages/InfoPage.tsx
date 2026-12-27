@@ -253,14 +253,16 @@ export default function InfoPage({ kind }: { kind: InfoKind }) {
               zur Erzeugung der Antwort an den KI-Dienst übermittelt. Eingabe und Antwort
               können nach Kuratierung in den öffentlichen Korpus aufgenommen werden und sind
               dann unter einer Resonanz-Adresse abrufbar. Gib dort keine personenbezogenen
-              oder vertraulichen Daten ein. Näheres in den{" "}
+              oder vertraulichen Daten ein. Bei der Spracheingabe wandelt dein Browser die
+              Aufnahme in Text um; je nach Browser geschieht das auf den Servern seines
+              Herstellers. Näheres in den{" "}
               <a href="/nutzungsbedingungen" style={a}>Nutzungsbedingungen</a>.
             </p>
 
             <H2>Schriften und optionale Reichweitenmessung</H2>
             <p style={para}>
-              Schriften werden von Google Fonts und cdnfonts geladen; dabei sieht der jeweilige
-              Anbieter die üblichen Verbindungsdaten. Eine Reichweitenmessung (Umami) ist nur
+              Schriften werden von Google Fonts geladen; dabei sieht der Anbieter die üblichen
+              Verbindungsdaten. Eine Reichweitenmessung (Umami) ist nur
               aktiv, wenn der Betreiber sie eingerichtet hat. Dann lädt der Browser ein Skript
               von diesem Host und übermittelt Seitenaufrufe ohne Tracking-Cookie. Ohne diese
               Einrichtung findet kein solcher Abruf statt.

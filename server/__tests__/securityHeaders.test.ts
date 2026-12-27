@@ -16,8 +16,8 @@ describe("security headers", () => {
     const prev = process.env.VITE_ANALYTICS_ENDPOINT;
     delete process.env.VITE_ANALYTICS_ENDPOINT;
     const base = buildContentSecurityPolicy();
-    expect(base).toContain("font-src 'self' data: https://fonts.gstatic.com https://fonts.cdnfonts.com");
-    expect(base).toContain("style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.cdnfonts.com");
+    expect(base).toContain("font-src 'self' data: https://fonts.gstatic.com");
+    expect(base).toContain("style-src 'self' 'unsafe-inline' https://fonts.googleapis.com");
     expect(base).toContain("frame-ancestors 'self'");
     expect(base).toContain("https://generativelanguage.googleapis.com");
     expect(base).not.toContain("analytics.example");
@@ -26,7 +26,7 @@ describe("security headers", () => {
     const withAnalytics = buildContentSecurityPolicy();
     expect(withAnalytics).toContain("script-src 'self' 'unsafe-inline' https://analytics.example");
     expect(withAnalytics).toContain(
-      "connect-src 'self' https://generativelanguage.googleapis.com https://fonts.googleapis.com https://fonts.gstatic.com https://fonts.cdnfonts.com https://analytics.example",
+      "connect-src 'self' https://generativelanguage.googleapis.com https://fonts.googleapis.com https://fonts.gstatic.com https://analytics.example",
     );
 
     if (prev === undefined) delete process.env.VITE_ANALYTICS_ENDPOINT;

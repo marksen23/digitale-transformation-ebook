@@ -1,5 +1,11 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+/* OpenDyslexic liegt im Paket, nicht auf einem fremden Server. Der Browser
+   lädt die Schnitte erst, wenn die Schrift irgendwo benutzt wird. „extra"
+   trägt die Zeichen für Polnisch und Türkisch. */
+@import "@fontsource/opendyslexic/latin.css";
+@import "@fontsource/opendyslexic/extra-400.css";
+@import "@fontsource/opendyslexic/extra-700.css";
 
 @custom-variant dark (&:is(.dark *));
 

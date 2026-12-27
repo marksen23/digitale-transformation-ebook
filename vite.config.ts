@@ -120,10 +120,17 @@ const plugins = [
     },
     workbox: {
       globPatterns: ["**/*.{js,css,html,woff2,svg,png,ico,md}", "ebook_structured.json"],
+      // Nur wer OpenDyslexic wählt, lädt die Schrift; danach liegt sie offline bereit.
+      globIgnores: ["**/node_modules/**/*", "**/opendyslexic-*.woff2"],
       navigateFallback: "/index.html",
       navigateFallbackDenylist: [/^\/api\//],
       cleanupOutdatedCaches: true,
       runtimeCaching: [
+        {
+          urlPattern: /\/assets\/opendyslexic-.*\.woff2$/,
+          handler: "CacheFirst",
+          options: { cacheName: "opendyslexic", expiration: { maxEntries: 8 } },
+        },
         {
           urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
           handler: "CacheFirst",
