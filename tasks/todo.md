@@ -33,7 +33,10 @@ unabhängige Belege.
 
 - [x] Leser-Lauf ins Repo geholt (`leser-lauf.yml`). Bis 19.12.2026 startete ihn
       ein Grok-Bot, danach kam nichts mehr (Issue #188).
-- [ ] Nach dem Merge: ersten Lauf mit Haken starten, Ankunft prüfen, Bot abschalten
+- [x] Erster echter Lauf am 27.12.2026: 16 von 16 Einträgen angekommen, gekennzeichnet
+- [x] Ein Rebuild am Ende statt einer je Eintrag; Frische-Alarm liest `korpus-live`
+- [ ] Grok-Bot abschalten (kann nur Markus)
+- [ ] Nach dem nächsten Leser-Lauf: genau ein Rebuild, Issue #188 geschlossen
 - [ ] Issue #202: kein Rückstand mehr (`missing=0`), kann zu. Der Sonntagslauf
       wird aber wieder rot, sobald ein neuer Kernsatz ohne Übersetzung entsteht.
 

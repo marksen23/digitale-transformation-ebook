@@ -5,7 +5,8 @@ name: Leser-Lauf
 # gekennzeichnet mit context_meta.leser_lauf.
 #
 # Abgeschickt wird nur vom Zeitplan oder von Hand mit gesetztem Haken, und nur
-# auf main. Ein Pull Request am Lauf selbst zeigt Plan und Lesertexte und
+# auf main. Danach startet der Lauf einen Korpus-Rebuild für alle Einträge
+# zusammen: seine Commits tragen [skip ci] und lösen selbst keinen aus. Ein Pull Request am Lauf selbst zeigt Plan und Lesertexte und
 # schickt nichts ab.
 
 on:
@@ -69,3 +70,17 @@ jobs:
           else
             pnpm leser-lauf
           fi
+
+  rebuild:
+    # Auch nach einem roten Lauf: was bis dahin ankam, braucht den Rebuild.
+    needs: lauf
+    if: always() && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.senden == true)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Korpus-Rebuild starten
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/validate-corpus.yml/dispatches" -f ref=main

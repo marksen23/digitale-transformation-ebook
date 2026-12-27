@@ -16,7 +16,7 @@ import { NODES } from "../../client/src/data/conceptGraph.js";
 import { detectEchoes, getEchoDetectorHealth } from "./echoDetector.js";
 import { appendToIndex, getIndexUpdaterHealth, loadIndex } from "./indexUpdater.js";
 import { prepareCorpusAnchor } from "./dialogAnchor.js";
-import { mitLeserLauf } from "./leserLauf.js";
+import { mitLeserLauf, mitRebuildVerzicht } from "./leserLauf.js";
 import { buildPath, contentHash, isNonFastForwardConflict, resumeAfterConflict, yamlString } from "./resonanz-log-utils.js";
 
 // Bei Server-Start: Set aller validen Konzept-IDs aus dem Begriffsnetz.
@@ -328,7 +328,7 @@ export async function logResonanz(entry: ResonanzEntry): Promise<void> {
 
   const url = `${GITHUB_API}/repos/${REPO_OWNER}/${REPO_NAME}/contents/${repoPath}`;
   const body = {
-    message: `log(resonanz): ${entry.endpoint} ${entry.anchor} ${id}`,
+    message: mitRebuildVerzicht(`log(resonanz): ${entry.endpoint} ${entry.anchor} ${id}`),
     content: Buffer.from(md, "utf-8").toString("base64"),
     branch: REPO_BRANCH,
   };
