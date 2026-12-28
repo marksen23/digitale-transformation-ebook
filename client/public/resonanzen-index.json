@@ -150,7 +150,11 @@
       "werkVoiceScore": 0.8407166986271395,
       "corpusVoiceScore": 0.7616886608896368,
       "conceptVoiceScore": 0.7422714575391174,
-      "conceptAnchor": "wesen"
+      "conceptAnchor": "wesen",
+      "ai_score": 3,
+      "ai_score_reason": "Routinierte Paraphrase vorhandener Denkfiguren mit störendem Metakommentar, die das Paradox der Erschöpfung nur benennt, statt einen eigenständigen Gedankenschritt zu vollziehen.",
+      "ai_score_at": "2026-12-28T12:37:23.127Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MY61LWLV-559EEB94",
