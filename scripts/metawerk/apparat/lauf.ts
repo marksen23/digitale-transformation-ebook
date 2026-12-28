@@ -24,6 +24,7 @@ import {
   baueBefund,
   baueDefinition,
   baueThese,
+  baueWerkQuelle,
   befundId,
   befundRel,
   definitionRel,
@@ -35,6 +36,7 @@ import {
   refDerDefinition,
   refDerThese,
   theseRel,
+  werkQuelleId,
   EXTRAKTION_GRENZEN,
   type DefinitionBestand,
   type GepruefteDefinition,
@@ -45,6 +47,7 @@ import {
   renderArgument,
   renderBefund,
   renderDefinition,
+  renderQuelle,
   renderThese,
   type ArgumentRecord,
   type DefinitionRecord,
@@ -70,6 +73,7 @@ export interface LaufOptionen {
   bestandDefinitionen: DefinitionRecord[];
   /** Für `argumente`. Sonst leer. */
   bestandArgumente?: ArgumentRecord[];
+  /** IDs der vorhandenen Quellen. Fehlt eine Werkstelle, legt der Lauf sie an. */
   quellen: Set<string>;
   prinzipienVersion: number;
   prinzipienText: string;
@@ -307,6 +311,7 @@ export async function fuehreExtraktion(opts: LaufOptionen): Promise<LaufErgebnis
 
   const modellDerDateien = modell === "keines" ? null : modell;
   const belegt = new Set(opts.bestandThesen.map(t => t.id));
+  const quellen = new Set(opts.quellen);
   const geschrieben: string[] = [];
   const angenommen: string[] = [];
   const materialOpts = {
@@ -314,7 +319,6 @@ export async function fuehreExtraktion(opts: LaufOptionen): Promise<LaufErgebnis
     modell: modellDerDateien ?? "keines",
     jetzt: opts.jetzt,
     prinzipienVersion: opts.prinzipienVersion,
-    quellen: opts.quellen,
     belegt,
   };
 
@@ -349,6 +353,19 @@ export async function fuehreExtraktion(opts: LaufOptionen): Promise<LaufErgebnis
       if (schreibe(opts.dir, rel, renderThese(rec), verworfen, rec.id)) {
         geschrieben.push(rel);
         angenommen.push(refDerThese(rec));
+        const quelleId = werkQuelleId(k.chunkId);
+        if (quellen.has(quelleId)) continue;
+        const quelle = baueWerkQuelle(k, {
+          fundort: opts.abschnitt.titel,
+          jetzt: opts.jetzt,
+          prinzipienVersion: opts.prinzipienVersion,
+          chunkText: text,
+        });
+        const quelleRel = `quellen/${quelleId}.md`;
+        if (schreibe(opts.dir, quelleRel, renderQuelle(quelle), verworfen, quelleId)) {
+          geschrieben.push(quelleRel);
+          quellen.add(quelleId);
+        }
       }
     }
   }

@@ -20,6 +20,7 @@ import { ganzeZahl, leseBudget } from "../metawerk/apparat/budget";
 import {
   EXTRAKTION_GRENZEN,
   baueThese,
+  baueWerkQuelle,
   filterBegriffe,
   filterThesen,
   type GepruefteThese,
@@ -29,7 +30,7 @@ import {
   type LaufOptionen,
   type ModellRuf,
 } from "../metawerk/apparat/lauf";
-import { renderThese, type TheseRecord } from "../metawerk/apparat/schema";
+import { renderQuelle, renderThese, type TheseRecord } from "../metawerk/apparat/schema";
 import { loadApparatPrinzipien } from "../metawerk/apparat/store";
 import { validateApparat, type ApparatKontext } from "../metawerk/apparat/validate";
 import { parsePromptTemplate } from "../metawerk/lib/spec";
@@ -320,6 +321,49 @@ describe("Lauf", () => {
     expect(ergebnis.protokoll?.angenommen).toHaveLength(1);
   });
 
+  it("legt zu jedem Satz die Werkquelle an, eine je Stelle und unbestätigt", async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "apparat-m2-"));
+    const zwei = JSON.stringify({
+      kandidaten: [ZITAT, ZITAT_STRICH].map((zitat, i) => ({
+        satz: `Der ${i + 1}. Satz liest diese Stelle auf eigene Weise.`,
+        zitat,
+        chunk: CHUNK,
+        art: "these",
+        begriffe: ["resonanz"],
+      })),
+    });
+    const ergebnis = await fuehreExtraktion(
+      optionen(dir, { rufe: async () => ({ text: zwei, model: "gemini-2.5-pro" }) })
+    );
+    const thesen = ergebnis.geschrieben.filter(f => f.startsWith("thesen/"));
+    expect(thesen).toHaveLength(2);
+    for (const t of thesen) {
+      expect(fs.readFileSync(path.join(dir, t), "utf8")).toContain(`quelle: QLL-werk-${CHUNK}`);
+    }
+    expect(ergebnis.geschrieben.filter(f => f.startsWith("quellen/"))).toEqual([
+      `quellen/QLL-werk-${CHUNK}.md`,
+    ]);
+    const quelle = fs.readFileSync(path.join(dir, `quellen/QLL-werk-${CHUNK}.md`), "utf8");
+    expect(quelle).toContain("status: raw");
+    expect(quelle).toContain("bestaetigt_von: null");
+    expect(quelle).toContain("model: keines");
+    expect(regeln(dir).filter(r => r.startsWith("fehler:"))).toEqual([]);
+  });
+
+  it("verwendet eine vorhandene Quelle weiter und legt keine zweite an", async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "apparat-m2-"));
+    const ergebnis = await fuehreExtraktion(
+      optionen(dir, {
+        quellen: new Set([`QLL-werk-${CHUNK}`]),
+        rufe: async () => ({ text: theseJson(), model: "gemini-2.5-pro" }),
+      })
+    );
+    const these = ergebnis.geschrieben.find(f => f.startsWith("thesen/"))!;
+    expect(fs.readFileSync(path.join(dir, these), "utf8")).toContain(`quelle: QLL-werk-${CHUNK}`);
+    expect(ergebnis.geschrieben.filter(f => f.startsWith("quellen/"))).toEqual([]);
+    expect(ergebnis.protokoll?.verworfen).toEqual([]);
+  });
+
   it("verwirft ungültiges JSON, ruft höchstens zweimal, legt keine These an", async () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "apparat-m2-"));
     const mock = zähler(async () => ({ text: "das ist kein json", model: "gemini-2.5-pro" }));
@@ -444,6 +488,14 @@ describe("Grundsatz und Status", () => {
     const rel = `thesen/${rec.id}/v${rec.version}.md`;
     fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true });
     fs.writeFileSync(path.join(dir, rel), renderThese(rec));
+    const quelle = baueWerkQuelle(basis(), {
+      fundort: abschnitt.titel,
+      jetzt: JETZT,
+      prinzipienVersion: prinzipien.version,
+      chunkText: TEXT,
+    });
+    fs.mkdirSync(path.join(dir, "quellen"));
+    fs.writeFileSync(path.join(dir, `quellen/${quelle.id}.md`), renderQuelle(quelle));
     return dir;
   }
   const basis = (): GepruefteThese => ({
@@ -460,7 +512,6 @@ describe("Grundsatz und Status", () => {
       modell: "keines",
       jetzt: JETZT,
       prinzipienVersion: prinzipien.version,
-      quellen: new Set(),
       chunkText: TEXT,
       belegt: new Set(),
     });
@@ -497,7 +548,6 @@ describe("Grundsatz und Status", () => {
       modell: "gemini-2.5-pro",
       jetzt: JETZT,
       prinzipienVersion: prinzipien.version,
-      quellen: new Set(),
       chunkText: TEXT,
       belegt: new Set(),
     });
