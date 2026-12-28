@@ -289,10 +289,14 @@ describe("Workflow Erkenntnisse neu erzeugen", () => {
     expect(build).toContain("GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}");
     expect(build).toContain("GEMINI_API_KEY_FALLBACK: ${{ secrets.GEMINI_API_KEY_FALLBACK }}");
     expect(build).toContain("GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}");
-    expect(build).toMatch(/pnpm tsx scripts\/build-kernsatz-en\.ts\n/);
+    // Meldend, nicht streng: eine fehlende Übersetzung verwarf am 20.12.2026
+    // eine geprüfte Master-Synthese (#202).
+    expect(build).toMatch(/pnpm tsx scripts\/build-kernsatz-en\.ts --report-only\n/);
+    expect(build).toContain("id: en_build");
 
     const testStep = text.slice(text.lastIndexOf("- name:", testAt), commitAt);
     expect(testStep).toContain("always()");
+    expect(testStep).toContain("steps.en_build.outputs.open == '' || steps.en_build.outputs.open == '0'");
     expect(testStep).toContain("steps.regen.outputs.changed == 'true' || steps.en.outputs.run == 'true'");
 
     const commit = text.slice(commitAt, text.indexOf("- name: Issue bei Fehlschlag", commitAt));
@@ -300,6 +304,33 @@ describe("Workflow Erkenntnisse neu erzeugen", () => {
     expect(commit).toContain("client/public/resonanzen-erkenntnisse-en.json");
     expect(commit).toContain('if [ "${{ steps.regen.outputs.changed }}" = "true" ]; then');
     expect(commit).toContain("feat(i18n): englische Kernsätze an den veröffentlichten Kanon angeglichen");
+  });
+
+  it("schließt nach einem grünen Lauf das Issue, das ein roter geöffnet hat", async () => {
+    const doc = YAML.parse(yml()) as {
+      jobs: { regenerate: { steps: Array<{ name?: string; if?: string; with?: { script?: string } }> } };
+    };
+    const step = doc.jobs.regenerate.steps.find(s => s.name === "Issue nach grünem Lauf schließen");
+    expect(step?.if).toBe("success()");
+    const prefix = /const titlePrefix = '([^']+)'/.exec(
+      doc.jobs.regenerate.steps.find(s => s.name === "Issue bei Fehlschlag")?.with?.script ?? "",
+    )?.[1];
+    expect(prefix).toBeTruthy();
+
+    const closed: number[] = [];
+    const github = { rest: { issues: {
+      listForRepo: async () => ({ data: [
+        { number: 202, title: `${prefix} Lauf fehlgeschlagen (b4f68ee)` },
+        { number: 188, title: "Leser-Lauf: seit über 48 Stunden kein neuer Korpus-Eintrag" },
+        { number: 300, title: `${prefix} ein PR`, pull_request: {} },
+      ] }),
+      createComment: async () => {},
+      update: async (a: { issue_number: number; state: string }) => { if (a.state === "closed") closed.push(a.issue_number); },
+    } } };
+    const context = { repo: { owner: "o", repo: "r" }, serverUrl: "https://github.com", runId: 1 };
+    const run = new Function("github", "context", "core", `return (async () => {${step?.with?.script}})()`);
+    await run(github, context, { info: () => {} });
+    expect(closed).toEqual([202]);
   });
 
   it("der Commit-Schritt bleibt gültiges Bash", () => {
