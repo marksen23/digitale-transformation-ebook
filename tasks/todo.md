@@ -69,7 +69,8 @@ unabhängige Belege.
       (`raw`, unbestätigt) und verweist immer auf sie
 - [x] Erster echter Lauf mit der neuen Extraktion: Teil VII, Antwortfähigkeit ohne
       Intentionalität (#283). Sieben Sätze, fünf Quellen, drei Sätze berichtigt
-- [ ] Teil VII: sieben Sätze freigeben, fünf Werkstellen bestätigen (Markus)
+- [x] Teil VII: sieben Sätze freigeben, fünf Werkstellen bestätigen (Markus)
+- [ ] Teil VII: ein Argument, das die sieben Sätze verbindet
 - [ ] Extraktions-Prompt: „sein kann“ darf nicht zu „ist“ werden. Beim Lauf vom 28.12. ging
       in einem von sieben Sätzen die Modalität verloren, kein Prüfer bemerkte es
 - [x] Werkstellen zu Grundsatz 3 und 4 bestätigt und veröffentlicht (Markus, 28.12.2026)
