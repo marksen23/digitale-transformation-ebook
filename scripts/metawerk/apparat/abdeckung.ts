@@ -7,6 +7,7 @@
  */
 import type { SpannungenSpec, SpannungSpec } from "../lib/spec.js";
 import type { BestimmungRecord } from "../lib/schema.js";
+import { geltenderStand } from "./fassungen.js";
 import { versionsRef } from "./schema.js";
 import type {
   ApparatDatei,
@@ -102,23 +103,24 @@ function lueckenFuer(a: Omit<SpannungAbdeckung, "luecken">): string[] {
 }
 
 export function abdeckungsBericht(eingabe: AbdeckungEingabe): AbdeckungsBericht {
-  const thesen = eingabe.dateien.flatMap(d =>
-    d.rec.kind === "these" && d.rec.status !== "verworfen" ? [d.rec] : []
+  const stand = geltenderStand(eingabe.dateien.map(d => d.rec));
+  const thesen = stand.flatMap(r =>
+    r.kind === "these" && r.status !== "verworfen" ? [r] : []
   );
-  const definitionen = eingabe.dateien.flatMap(d =>
-    d.rec.kind === "definition" && d.rec.status !== "verworfen" ? [d.rec] : []
+  const definitionen = stand.flatMap(r =>
+    r.kind === "definition" && r.status !== "verworfen" ? [r] : []
   );
-  const argumente = eingabe.dateien.flatMap(d =>
-    d.rec.kind === "argument" && d.rec.status !== "verworfen" ? [d.rec] : []
+  const argumente = stand.flatMap(r =>
+    r.kind === "argument" && r.status !== "verworfen" ? [r] : []
   );
-  const quellen = eingabe.dateien.flatMap(d =>
-    d.rec.kind === "quelle" && d.rec.status !== "verworfen" ? [d.rec] : []
+  const quellen = stand.flatMap(r =>
+    r.kind === "quelle" && r.status !== "verworfen" ? [r] : []
   );
-  const einwaende = eingabe.dateien.flatMap(d =>
-    d.rec.kind === "einwand" && d.rec.status !== "verworfen" ? [d.rec] : []
+  const einwaende = stand.flatMap(r =>
+    r.kind === "einwand" && r.status !== "verworfen" ? [r] : []
   );
-  const offen = eingabe.dateien.flatMap(d =>
-    d.rec.kind === "offen" && d.rec.status !== "verworfen" ? [d.rec] : []
+  const offen = stand.flatMap(r =>
+    r.kind === "offen" && r.status !== "verworfen" ? [r] : []
   );
   const bestimmungen = latestBestimmungen(eingabe.bestimmungen);
   const defBegriffe = new Set(definitionen.map(d => d.begriff));

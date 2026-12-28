@@ -221,9 +221,9 @@ läuft bei einem Pull Request beides mit `--base HEAD^1`.
 | `nie-vollendet` | Fehler | `vorlaeufig: true` |
 | `zitat-treue` | Fehler | Jedes Werkzitat ist nach gefaltetem Whitespace ein Teilstring des Chunks in `werk-chunks.json`. Bei `werk-zitat` ist der Satz dieses Zitat. |
 | `anker-fingerprint` | Fehler, oder Warnung wenn die ID fehlt und der Text eindeutig woanders steht | Fingerabdruck passt zum Chunk |
-| `zirkelschluss` | Fehler | Kreis im Ableitungsgraphen: Kante von jeder Prämisse zur Folgerung. Versionen sind verschiedene Knoten. |
+| `zirkelschluss` | Fehler | Kreis im Ableitungsgraphen: Kante von jeder Prämisse zur Folgerung. Fassungen mit gleichem Wortlaut sind derselbe Knoten, umformulierte sind verschiedene. |
 | `zirkeldefinition` | Fehler | Kreis im Definitionsgraphen: Kante vom Definiens zu jedem `verwendete_termini`-Eintrag |
-| `unbegruendete-praemisse` | Warnung | Prämisse ist weder `grundsatz` noch Folgerung eines nicht verworfenen Arguments |
+| `unbegruendete-praemisse` | Warnung | Prämisse ist in ihrer geltenden Fassung weder `grundsatz` noch Folgerung eines nicht verworfenen Arguments |
 | `doi` / `isbn` | Fehler | Format bzw. Prüfziffer, sobald das Feld gesetzt ist |
 | `literatur-kennung` | Fehler | `geprueft`/`aufgenommen` ohne gültige DOI oder ISBN, oder ohne `geprueft_von` |
 | `literatur-stelle` | Fehler | `geprueft`/`aufgenommen` ohne bestätigte `stelle` |
@@ -668,8 +668,17 @@ Bei einem Argument setzt die neue Fassung `lesart_bestaetigt_von`. Bei
 einer These mit `formel` (ein Grundsatz, sonst ist die Formel ein
 Schemafehler) setzt sie dasselbe Feld an der Formel. `--grundsatz` nimmt
 die jüngste Fassung, setzt `art: grundsatz` und `herkunft:
-human-redaktion` und streicht `vorschlag`. Eine Maschine bleibt bei
-`vorschlag: ausgangssatz`.
+human-redaktion` und streicht `vorschlag`. `model` bleibt stehen: der
+Wortlaut stammt vom Modell, gesetzt hat ihn ein Mensch. Eine Maschine
+bleibt bei `vorschlag: ausgangssatz`.
+
+Argumente zeigen weiter auf `@vN`, denn auch sie sind unveränderlich.
+Prüfung, Graph, Export, Abdeckung, Z3 und die Läufe lesen deshalb den
+geltenden Stand (`scripts/metawerk/apparat/fassungen.ts`): Eine Fassung wird
+von der jüngsten abgelöst, die denselben Wortlaut hat und nicht verworfen
+ist. Im Export löst nur eine Fassung ab, die selbst `aufgenommen` ist. Ein
+umformulierter Satz löst nichts ab. Er ist ein anderer Satz, und ein
+Argument bekommt ihn nur über eine eigene neue Fassung.
 
 Eine Literaturstelle unter derselben ID umzuschreiben wäre eine
 gefälschte Bestätigung. `--stelle` legt `QLL-<id>-bestaetigt` an, mit

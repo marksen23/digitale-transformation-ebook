@@ -2,6 +2,7 @@
  * Ableitungsgraph (S3): Ordnung, Kreise, Tiefe, unbegründete Prämissen.
  */
 import { describe, expect, it } from "vitest";
+import { geltenderStand } from "../metawerk/apparat/fassungen";
 import {
   baueAbleitungsgraph,
   graphAusDateien,
@@ -147,7 +148,9 @@ describe("Ableitungsgraph", () => {
   it("bildet den Bestand vollständig ab: jede Prämisse eine Kante, kein Kreis", () => {
     const dateien = loadApparat().dateien;
     const g = graphAusDateien(dateien);
-    const argumente = dateien.flatMap(d => (d.rec.kind === "argument" ? [d.rec] : []));
+    // Der geltende Stand: eine abgelöste Fassung ist kein eigener Knoten.
+    const stand = geltenderStand(dateien.map(d => d.rec));
+    const argumente = stand.flatMap(r => (r.kind === "argument" ? [r] : []));
 
     expect(g.zyklen).toEqual([]);
     expect(new Set(g.knoten.filter(k => k.art === "argument").map(k => k.id))).toEqual(
@@ -162,9 +165,7 @@ describe("Ableitungsgraph", () => {
 
     const folgerungen = new Set(argumente.flatMap(a => (a.folgerung ? [a.folgerung] : [])));
     const grundsaetze = new Set(
-      dateien.flatMap(d =>
-        d.rec.kind === "these" && d.rec.art === "grundsatz" ? [`${d.rec.id}@v${d.rec.version}`] : []
-      )
+      stand.flatMap(r => (r.kind === "these" && r.art === "grundsatz" ? [`${r.id}@v${r.version}`] : []))
     );
     expect(new Set(g.unbegruendetePraemissen.map(u => `${u.arg} → ${u.praemisse}`))).toEqual(
       new Set(
