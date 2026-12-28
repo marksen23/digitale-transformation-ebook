@@ -32,6 +32,20 @@ describe("Datenschutztext und Speicherung", () => {
     for (const file of publishing) expect(section, file).toContain(NAMED[file]);
   });
 
+  it("steht als Hinweis an jedem Feld, dessen Text veröffentlicht wird", () => {
+    const fields: Record<string, number> = {
+      "pages/EnkiduPage.tsx": 1,
+      "pages/ConceptGraphPage.tsx": 1,
+      "pages/DuellPage.tsx": 1,
+      "pages/WerkPage.tsx": 2, // Kapitelfrage und Passagen-Resonanz
+      "components/WeiterdenkenThread.tsx": 1,
+    };
+    for (const [file, count] of Object.entries(fields)) {
+      const source = readFileSync(resolve(root, "client/src", file), "utf8");
+      expect(source.match(/<PublicNotice /g)?.length ?? 0, file).toBe(count);
+    }
+  });
+
   it("verspricht keine Prüfung vor der Veröffentlichung", () => {
     expect(section).toContain("sofort veröffentlicht, nicht erst nach einer Prüfung");
     expect(page).not.toMatch(/nach Kuratierung|gegebenenfalls anonymisiert|ggf\. anonymisiert/);
