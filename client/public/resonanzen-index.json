@@ -290,7 +290,11 @@
       "werkVoiceScore": 0.8406056667207714,
       "corpusVoiceScore": 0.7839921346500682,
       "conceptVoiceScore": 0.71680103974036,
-      "conceptAnchor": "dazwischenintelligenz"
+      "conceptAnchor": "dazwischenintelligenz",
+      "ai_score": 3,
+      "ai_score_reason": "Zwar stilistisch nah am Tonfall des Werks, verharrt die Antwort jedoch im bloßen Paraphrasieren bekannter Motive ohne eigenständigen denkerischen Vorstoß.",
+      "ai_score_at": "2026-12-28T12:37:40.738Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MY61KJZT-13FDE911",
