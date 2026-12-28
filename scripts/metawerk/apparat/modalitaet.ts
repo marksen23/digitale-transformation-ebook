@@ -10,6 +10,8 @@
  * den, der den Entwurf liest, und verwirft nichts: Die Einschränkung kann in
  * einem Teil des Zitats stehen, von dem der Satz gar nicht handelt.
  */
+import { normZitat } from "./zitat.js";
+
 const vor = "(?<!\\p{L})";
 const nach = "(?!\\p{L})";
 
@@ -21,6 +23,17 @@ const MOEGLICHKEIT = [
 ] as const;
 
 const MOEGLICHKEIT_RE = new RegExp(`${vor}(?:${MOEGLICHKEIT.join("|")})${nach}`, "iu");
+/**
+ * „kann nicht hergestellt werden“ schließt aus, es hält nichts offen. „kann
+ * nicht nur“ dagegen schon. Im Nebensatz steht die Verneinung vor dem Verb,
+ * ein Komma dazwischen beendet sie („nicht akzidentell, sondern … sein kann“).
+ */
+const KANN = `${vor}(?:kann|können|könne|könnten?)${nach}`;
+const UNMOEGLICH_RE = new RegExp(
+  `${KANN}\\s+(?:\\p{L}+\\s+)?(?:nicht(?!\\s+nur)|kein\\p{L}*)${nach}` +
+    `|${vor}(?:nicht(?!\\s+nur)|kein\\p{L}*)${nach}[^.,;:!?–—]*${KANN}(?=\\s*(?:[.,;:!?–—]|$))`,
+  "giu"
+);
 /** „nicht … sein muss“ und „muss nicht“: verneinte Notwendigkeit, keine Verneinung. */
 const NICHT_NOTWENDIG_RE = new RegExp(
   `${vor}(?:nicht|kein\\p{L}*)${nach}[^.;:!?]*${vor}(?:muss|müssen)${nach}` +
@@ -34,7 +47,10 @@ const GEHALTEN_RE = new RegExp(
 );
 
 /** Die Einschränkung aus dem Zitat, die im Satz fehlt; sonst null. */
-export function verloreneEinschraenkung(satz: string, zitat: string): string | null {
+export function verloreneEinschraenkung(satzRoh: string, zitatRoh: string): string | null {
+  const ohneUnmoegliches = (t: string) => normZitat(t).replace(UNMOEGLICH_RE, " ");
+  const satz = ohneUnmoegliches(satzRoh);
+  const zitat = ohneUnmoegliches(zitatRoh);
   const treffer = zitat.match(MOEGLICHKEIT_RE)?.[0] ?? (NICHT_NOTWENDIG_RE.test(zitat) ? "muss nicht" : null);
   if (!treffer) return null;
   const gehalten = [MOEGLICHKEIT_RE, NICHT_NOTWENDIG_RE, GEHALTEN_RE].some(re => re.test(satz));

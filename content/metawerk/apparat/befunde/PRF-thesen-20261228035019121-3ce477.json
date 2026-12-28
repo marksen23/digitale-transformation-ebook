@@ -1,0 +1,49 @@
+{
+  "id": "PRF-thesen-20261228035019121-3ce477",
+  "pruefart": "extraktion",
+  "ergebnis": "offen",
+  "werkzeug": "apparat-thesen",
+  "werkzeug_version": "3",
+  "eingabe_hash": "3ce4773da4d241d3",
+  "ziel": "THS-die-relationale-konstitution-zwischen-mensch-und@v1",
+  "reproduzierbar": false,
+  "vorlaeufig": true,
+  "ts": "2026-12-28T03:50:19.121Z",
+  "herkunft": "meta-rekonstruktion",
+  "model": "gemini-2.5-pro",
+  "status": "raw",
+  "apparatprinzipien_version": 1,
+  "content_hash": "48675e09211af832",
+  "audit_trail": [
+    {
+      "event": "created",
+      "ts": "2026-12-28T03:50:19.121Z",
+      "actor": "metawerk-pipeline",
+      "content_hash": "48675e09211af832",
+      "notiz": "M2 Extraktion, Vorschlag, ungeprüft"
+    }
+  ],
+  "protokoll": {
+    "dienst": "thesen",
+    "prompt_version": 3,
+    "modell": "gemini-2.5-pro",
+    "tokens_eingabe": 9193,
+    "tokens_ausgabe": 840,
+    "tokens_quelle": "schaetzung",
+    "aufrufe": 1,
+    "angenommen": [
+      "THS-die-relationale-konstitution-zwischen-mensch-und@v1",
+      "THS-mensch-und-maschine-sind-zwar-beide-relational-k@v1",
+      "THS-mensch-und-maschine-konstituieren-sich-in-der-be@v1",
+      "THS-die-asymmetrie-zwischen-dem-erleben-des-menschen@v1",
+      "THS-das-transformative-dritte-ist-wesentlich-unverfu@v1",
+      "THS-die-relationale-ontologie-fasst-die-maschine-wed@v1",
+      "THS-das-zwischen-ist-der-ort-an-dem-sich-die-relata@v1",
+      "THS-ein-large-language-model-besitzt-keine-gedanken@v1"
+    ],
+    "verworfen": [],
+    "budget_max_aufrufe": 2,
+    "budget_max_tokens": 12000,
+    "budget_erreicht": false
+  }
+}

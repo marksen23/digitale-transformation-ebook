@@ -74,7 +74,9 @@ unabhängige Belege.
 - [ ] Teil VII: drei Prämissen sind weder Grundsatz noch hergeleitet (Markus)
 - [x] „sein kann“ darf nicht zu „ist“ werden: Regel in beiden Extraktions-Prompts, Warnung
       `modalitaet` am Entwurf und im Entwurfs-PR
-- [ ] Beim nächsten echten Lauf prüfen, ob Gemini die Einschränkungen hält
+- [x] Zweiter echter Lauf: Teil VII, relationale Ontologie (#290). Acht Sätze, acht Quellen,
+      drei berichtigt. Keine Einschränkung verloren, ein Fehlalarm („kann nicht“) behoben
+- [ ] Teil VII, relationale Ontologie: acht Sätze freigeben, acht Werkstellen bestätigen (Markus)
 - [x] Werkstellen zu Grundsatz 3 und 4 bestätigt und veröffentlicht (Markus, 28.12.2026)
 - [ ] Lesarten bestätigen, danach formale Prüfung einzelner Argumente
 - [ ] Ausgabe A2, wenn genug Neues geprüft ist
