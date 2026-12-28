@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T12:40:29.077Z",
+  "generatedAt": "2026-12-28T12:42:27.514Z",
   "thresholds": {
     "distinctQ": 0.25,
     "distinctMin": null,
@@ -23,8 +23,8 @@
       "suggestedLabel": "enkidu",
       "belongsTo": null,
       "labelReason": null,
-      "docFrequency": 0.036,
-      "nounShare": 0.66,
+      "docFrequency": 0.037,
+      "nounShare": 0.686,
       "keywords": [
         {
           "word": "enkidu",
@@ -153,8 +153,8 @@
       "suggestedLabel": "gilgamesch",
       "belongsTo": null,
       "labelReason": null,
-      "docFrequency": 0.032,
-      "nounShare": 0.75,
+      "docFrequency": 0.033,
+      "nounShare": 0.756,
       "keywords": [
         {
           "word": "gilgamesch",
@@ -198,7 +198,7 @@
       "suggestedLabel": "frage",
       "belongsTo": null,
       "labelReason": null,
-      "docFrequency": 0.208,
+      "docFrequency": 0.206,
       "nounShare": 0.842,
       "keywords": [
         {
@@ -326,10 +326,53 @@
       "siblingClusters": 0
     },
     {
+      "suggestedLabel": "dinge",
+      "belongsTo": null,
+      "labelReason": null,
+      "docFrequency": 0.025,
+      "nounShare": 0.862,
+      "keywords": [
+        {
+          "word": "dinge",
+          "count": 4
+        },
+        {
+          "word": "welt",
+          "count": 4
+        },
+        {
+          "word": "existiert",
+          "count": 3
+        },
+        {
+          "word": "gibt",
+          "count": 3
+        },
+        {
+          "word": "anderen",
+          "count": 2
+        },
+        {
+          "word": "bedeutet",
+          "count": 2
+        }
+      ],
+      "evidence": 3,
+      "distinctness": 0.225,
+      "nearestConcept": "resonanzvernunft",
+      "nearestSim": 0.775,
+      "sampleEntryIds": [
+        "MUAD2ZEF-BF1C7E18",
+        "MUACZ4LA-ACB5F9D0",
+        "MON6GME8-A2CB2CF7"
+      ],
+      "siblingClusters": 0
+    },
+    {
       "suggestedLabel": "varianten",
       "belongsTo": null,
       "labelReason": null,
-      "docFrequency": 0.065,
+      "docFrequency": 0.064,
       "nounShare": 1,
       "keywords": [
         {
@@ -421,7 +464,7 @@
       "suggestedLabel": "wahrheit",
       "belongsTo": "wahrheit",
       "labelReason": null,
-      "docFrequency": 0.124,
+      "docFrequency": 0.123,
       "nounShare": 0.742,
       "keywords": [
         {
@@ -445,14 +488,14 @@
           "count": 6
         },
         {
-          "word": "aletheia",
-          "count": 4
+          "word": "mich",
+          "count": 6
         }
       ],
-      "evidence": 14,
-      "distinctness": 0.224,
+      "evidence": 15,
+      "distinctness": 0.222,
       "nearestConcept": "antwort",
-      "nearestSim": 0.776,
+      "nearestSim": 0.778,
       "sampleEntryIds": [
         "MXUXER1J-C55F0BA4",
         "MXUXDCKR-4132BAE9",
@@ -466,8 +509,8 @@
       "suggestedLabel": "erkenntnis",
       "belongsTo": "erkenntnis",
       "labelReason": null,
-      "docFrequency": 0.194,
-      "nounShare": 0.859,
+      "docFrequency": 0.193,
+      "nounShare": 0.86,
       "keywords": [
         {
           "word": "erkenntnis",
@@ -510,8 +553,8 @@
       "suggestedLabel": "antwort",
       "belongsTo": "antwort",
       "labelReason": null,
-      "docFrequency": 0.236,
-      "nounShare": 0.697,
+      "docFrequency": 0.235,
+      "nounShare": 0.696,
       "keywords": [
         {
           "word": "antwort",
@@ -554,7 +597,7 @@
       "suggestedLabel": "scheitern",
       "belongsTo": "lm-scheitern",
       "labelReason": null,
-      "docFrequency": 0.089,
+      "docFrequency": 0.088,
       "nounShare": 0.795,
       "keywords": [
         {
@@ -640,8 +683,8 @@
       "suggestedLabel": "freiheit",
       "belongsTo": "freiheit",
       "labelReason": null,
-      "docFrequency": 0.068,
-      "nounShare": 0.783,
+      "docFrequency": 0.071,
+      "nounShare": 0.77,
       "keywords": [
         {
           "word": "freiheit",
@@ -683,7 +726,7 @@
       "suggestedLabel": "verwandlung",
       "belongsTo": "lm-verwandlung",
       "labelReason": null,
-      "docFrequency": 0.122,
+      "docFrequency": 0.121,
       "nounShare": 0.735,
       "keywords": [
         {
@@ -724,10 +767,10 @@
     }
   ],
   "stats": {
-    "curated": 472,
-    "uncovered": 354,
-    "clusters": 17,
-    "candidatesCount": 9,
+    "curated": 476,
+    "uncovered": 358,
+    "clusters": 18,
+    "candidatesCount": 10,
     "gravitationCount": 7,
     "ohneLabel": 0,
     "keinNomen": 0,
