@@ -223,6 +223,7 @@ läuft bei einem Pull Request beides mit `--base HEAD^1`.
 | `anker-fingerprint` | Fehler, oder Warnung wenn die ID fehlt und der Text eindeutig woanders steht | Fingerabdruck passt zum Chunk |
 | `zirkelschluss` | Fehler | Kreis im Ableitungsgraphen: Kante von jeder Prämisse zur Folgerung. Fassungen mit gleichem Wortlaut sind derselbe Knoten, umformulierte sind verschiedene. |
 | `zirkeldefinition` | Fehler | Kreis im Definitionsgraphen: Kante vom Definiens zu jedem `verwendete_termini`-Eintrag |
+| `modalitaet` | Warnung | Nur bei `raw`: Das Zitat hält eine Aussage offen („kann“, „muss nicht“, „scheint“), der Satz nicht. Verwirft nichts, steht aber im Entwurfs-PR. Wortliste in `modalitaet.ts` |
 | `unbegruendete-praemisse` | Warnung | Prämisse ist in ihrer geltenden Fassung weder `grundsatz` noch Folgerung eines nicht verworfenen Arguments |
 | `doi` / `isbn` | Fehler | Format bzw. Prüfziffer, sobald das Feld gesetzt ist |
 | `literatur-kennung` | Fehler | `geprueft`/`aufgenommen` ohne gültige DOI oder ISBN, oder ohne `geprueft_von` |

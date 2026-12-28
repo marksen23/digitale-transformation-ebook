@@ -1,8 +1,8 @@
 ---
 kind: metawerk-prompt
 dienst: apparat-begriffe
-version: 2
-stand: 2026-12-26
+version: 3
+stand: 2026-12-28
 benutzt: [apparatprinzipien.md]
 ---
 
@@ -86,7 +86,11 @@ Schlusswort. Höchstens {{MAX_DEFINITIONEN}} Definitionen und höchstens
 `gebrauch`. `verwendete_termini` enthält Begriffs-IDs, keine `DEF-…`-Kennungen.
 `zitat` und `chunk` lässt du weg, wenn du kein wörtliches Zitat hast. Ein
 leerer String und der Platzhalter aus dem Gerüst sind kein Zitat.
-Ausgangssätze haben immer `satz`, `zitat` und `chunk`. Sie haben kein Feld
+Ausgangssätze haben immer `satz`, `zitat` und `chunk`.
+Hält das Zitat eine Aussage offen, hält der Satz sie auch offen. „kann“,
+„muss nicht“, „möglicherweise“, „scheint“ gehören zum Gedanken: Aus „kann
+eine Eigenschaft sein“ wird nicht „ist eine Eigenschaft“.
+Sie haben kein Feld
 `art`: die Pipeline schreibt `art: these` und kennzeichnet sie als
 Vorschlag. `grundsatz` schreibst du nicht.
 
@@ -104,7 +108,7 @@ Vorschlag:
   ],
   "ausgangssaetze": [
     {
-      "satz": "ein Satz, den Markus als Grundsatz prüfen könnte",
+      "satz": "ein Satz, den Markus als Grundsatz prüfen könnte und der nicht mehr behauptet als das Zitat",
       "zitat": "wörtlich aus genau einem Chunk",
       "chunk": "die Chunk-ID aus der eckigen Klammer",
       "begriffe": ["id-aus-der-liste"]

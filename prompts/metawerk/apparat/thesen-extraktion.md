@@ -1,8 +1,8 @@
 ---
 kind: metawerk-prompt
 dienst: apparat-thesen
-version: 2
-stand: 2026-12-26
+version: 3
+stand: 2026-12-28
 benutzt: [apparatprinzipien.md]
 ---
 
@@ -67,7 +67,11 @@ ihm nicht.
 
 AUSGABE. Genau ein JSON-Objekt, ohne Markdown, ohne Vorwort, ohne
 Schlusswort. Höchstens {{MAX_THESEN}} Kandidaten. Mehr wird verworfen.
-Jeder Kandidat ist ein Satz, kein Absatz. `art` ist genau eines von
+Jeder Kandidat ist ein Satz, kein Absatz.
+Hält das Zitat eine Aussage offen, hält der Satz sie auch offen. „kann“,
+„muss nicht“, „möglicherweise“, „scheint“ gehören zum Gedanken: Aus „kann
+eine Eigenschaft sein“ wird nicht „ist eine Eigenschaft“.
+`art` ist genau eines von
 `these`, `abgrenzung`, `folgerung` — nie `grundsatz`. `zitat` ist ein
 wörtlicher Ausschnitt aus genau dem Chunk, dessen ID in `chunk` steht,
 mindestens ein Halbsatz. `begriffe` nennt nur IDs aus der Liste oben und
@@ -79,7 +83,7 @@ These:
 {
   "kandidaten": [
     {
-      "satz": "ein Satz",
+      "satz": "ein Satz, der nicht mehr behauptet als das Zitat",
       "zitat": "wörtlich aus genau einem Chunk",
       "chunk": "die Chunk-ID aus der eckigen Klammer",
       "art": "these",

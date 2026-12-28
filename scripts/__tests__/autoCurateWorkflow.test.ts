@@ -91,6 +91,6 @@ describe("auto-curate: ein Abbruch des Skripts färbt den Step rot", () => {
         expect(pipefailAt, name).toBeLessThan(teeAt);
       }
     }
-    expect(teeSteps).toBe(1);
+    expect(teeSteps, "ohne tee-Schritt prüfte der Test nichts").toBeGreaterThan(0);
   });
 });

@@ -15,6 +15,7 @@
  */
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
@@ -44,7 +45,9 @@ function bodySkript(): string {
   return `set -euo pipefail\n${blok}\ncat "$BODY"\n`;
 }
 
-function baueBody(dienst: string): string {
+function baueBody(dienst: string, pruefung = ""): string {
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), "pr-body-"));
+  fs.writeFileSync(path.join(temp, "pruefung.txt"), pruefung);
   const r = spawnSync("bash", ["-s"], {
     input: bodySkript(),
     encoding: "utf8",
@@ -55,6 +58,7 @@ function baueBody(dienst: string): string {
       GITHUB_SHA: "0123456789abcdef0123456789abcdef01234567",
       GITHUB_ACTOR: "jemand",
       IN_HINWEIS: "",
+      RUNNER_TEMP: temp,
     },
   });
   expect(r.stderr?.trim() ?? "", `bash beim Bauen des Bodys (${dienst})`).toBe("");
@@ -87,6 +91,23 @@ describe("Metawerk-Entwurf: der erzeugte PR-Body trägt den Steckbrief", () => {
       const ziel = body.split("## Ziel")[1]?.split("##")[0] ?? "";
       expect((ziel.match(/- \[x\]/g) ?? []).length, `Ziel-Haken in ${d}`).toBe(1);
     }
+  });
+
+  it("nennt im Entwurf den Satz, dem eine Einschränkung des Zitats fehlt", () => {
+    const pruefung = [
+      "  ! ARG-x@v1 unbegruendete-praemisse: Prämisse THS-y@v1 …",
+      "  ! THS-z@v1 modalitaet: das Zitat sagt „kann“, der Satz nicht.",
+      "✓ Metawerk: 0 Fehler",
+    ].join("\n");
+    const body = baueBody("apparat-thesen", pruefung);
+    expect(body).toContain("- THS-z@v1: das Zitat sagt „kann“, der Satz nicht.");
+    expect(body).not.toContain("unbegruendete-praemisse");
+    expect(fehler(body)).toEqual([]);
+    expect(baueBody("apparat-thesen")).not.toContain("Bitte genau lesen");
+    // Der Prüfschritt muss die Datei schreiben, die der PR-Schritt liest, und
+    // trotz `tee` rot werden, wenn die Prüfung rot ist.
+    const schritt = fs.readFileSync(WORKFLOW, "utf8").split("- name: Schutzwälle")[1]?.split("- name:")[0] ?? "";
+    expect(schritt).toMatch(/set -o pipefail\n\s+pnpm metawerk validate .*tee "\$RUNNER_TEMP\/pruefung\.txt"/);
   });
 
   it("die Zweitstimme wird nicht gemergt, die Entwürfe schon", () => {
