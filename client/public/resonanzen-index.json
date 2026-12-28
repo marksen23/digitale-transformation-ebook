@@ -120,7 +120,11 @@
       "werkVoiceScore": 0.8387189921818118,
       "corpusVoiceScore": 0.7547868451540748,
       "conceptVoiceScore": 0.7708057374666262,
-      "conceptAnchor": "öffnung"
+      "conceptAnchor": "öffnung",
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort paraphrasiert das Denken des Werks kompetent, leitet jedoch keinen eigenständigen Gedanken her und entlarvt sich durch die Schlussfrage als KI-Duktus.",
+      "ai_score_at": "2026-12-28T12:37:18.163Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MY61M8Y7-7A1F539B",
