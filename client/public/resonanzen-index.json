@@ -90,7 +90,11 @@
       "werkVoiceScore": 0.7682622473915216,
       "corpusVoiceScore": 0.8157626695746684,
       "conceptVoiceScore": 0.6776705924681519,
-      "conceptAnchor": "lm-scheitern"
+      "conceptAnchor": "lm-scheitern",
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort variiert das Motiv der Endlichkeit routiniert, behauptet Schuld und Urteilskraft jedoch nur additiv, ohne die werktypische Begriffspräzision wirklich denkend zu entfalten.",
+      "ai_score_at": "2026-12-28T12:37:13.810Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MY61MLDJ-231F5499",
