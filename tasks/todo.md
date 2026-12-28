@@ -52,10 +52,12 @@ unabhängige Belege.
 
 - [x] Ein gesetzter Grundsatz `@v2` erreicht die Argumente, die auf `@v1` zeigen (#270)
 - [x] Grundsätze 1 und 2 gesetzt und veröffentlicht (Markus, 28.12.2026): 11 → 9 Warnungen
-- [ ] Grundsätze 3 (Imperativ im Wortlaut) und 4 (drei formale Bedingungen): erst als
-      eigene Thesen aufnehmen. Siehe `tasks/grundsatz-kandidaten.md`
-- [ ] Neue Fassung von `ARG-vierfache-abgrenzung-rosa`: Die Karte sagt, keine Prämisse
-      sei ein Grundsatz. Seit Grundsatz 1 stimmt das nicht mehr
+- [x] Grundsätze 3 (Imperativ im Wortlaut) und 4 (drei formale Bedingungen) gesetzt und
+      veröffentlicht (Markus, 28.12.2026), dazu die berichtigte Rosa-Karte `@v2`
+- [ ] Aus den Grundsätzen herleiten: resonantes Handeln, Friktionslosigkeit und
+      Quantifizierung aus 4, den Transformationssatz aus 3. Erst das senkt die 9 Warnungen
+- [ ] Werkstellen `QLL-werk-2a59cd36a1a6` und `QLL-werk-8cdc339bbc16` bestätigen (`--stelle`),
+      sonst stehen Grundsatz 3 und 4 ohne Beleg auf der Seite
 - [ ] Lesarten bestätigen, danach formale Prüfung einzelner Argumente
 - [ ] Ausgabe A2, wenn genug Neues geprüft ist
 
