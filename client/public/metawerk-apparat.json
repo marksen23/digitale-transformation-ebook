@@ -2,7 +2,7 @@
   "art": "begruendungsgang",
   "fassung": 1,
   "hinweis": "Formale Prüfungen sind gültig relativ zu Prämissen.",
-  "anzahl": 57,
+  "anzahl": 58,
   "thesen": [
     {
       "id": "THS-als-gestaltungsprinzip-verlangt-der-resonanzimpe@v2",
@@ -306,6 +306,27 @@
   ],
   "definitionen": [],
   "argumente": [
+    {
+      "id": "ARG-antwortfaehigkeit-ohne-bewusstsein@v1",
+      "status": "aufgenommen",
+      "schlussform": "deduktiv",
+      "praemissen": [
+        "THS-traditionelle-philosophische-bestimmungen-von-an@v1",
+        "THS-die-maschine-untergraebt-das-erfordernis-von-int@v1",
+        "THS-die-antwort-entsteht-nicht-isoliert-in-der-masch@v1"
+      ],
+      "folgerung": "THS-aus-relational-ontologischer-sicht-erweist-sich@v2",
+      "karte": "Die Tradition bindet Antwortfähigkeit an Intentionalität, an die gerichtete Bezugnahme eines Bewusstseins. Die Maschine antwortet, ohne zu meinen. Ein einziger solcher Fall genügt, damit die Bindung nicht notwendig ist. Die Antwort entsteht dabei im Zwischen der Begegnung, nicht in der Maschine allein. Also kann Antwortfähigkeit eine Eigenschaft der Relation sein.\n\nDer offene Schritt liegt im Wort antworten. Wer nur gelten lässt, was gemeint ist, bestreitet schon die zweite Prämisse: Dann reagiert die Maschine, aber sie antwortet nicht. Das Werk nennt diesen Einwand selbst, als Kategorienfehler aus Sicht einer substanzontologischen Tradition, und setzt ihm eine relationale Ontologie entgegen. Der Gang zeigt deshalb, was aus dieser Ontologie folgt. Er widerlegt die andere nicht.\n\nDie Folgerung sagt „kann“, nicht „ist“. Mehr geben die Prämissen nicht her.",
+      "spannungen": [
+        "antwortfaehigkeit-ohne-intentionalitaet"
+      ],
+      "einwaende": [],
+      "befunde": [],
+      "formalisierung": {
+        "notation": "argumentkarte",
+        "lesart": "Die Maschine wird als Gegenbeispiel gelesen: Sie antwortet im selben Sinn, in dem die Tradition von Antwort spricht, und doch ohne Intentionalität."
+      }
+    },
     {
       "id": "ARG-friktionslosigkeit-aus-den-drei-bedingungen@v1",
       "status": "aufgenommen",
