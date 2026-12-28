@@ -1,0 +1,53 @@
+/**
+ * Wächter zu Issue #294: Komponenten, die einmal an `theme.ts` vorbei eigene
+ * Schriften oder Paletten führten, tun es nicht wieder.
+ *
+ * `ThemenBalance` trug eine feste Dunkel-Palette und stand im hellen Theme
+ * mit 1,77:1 auf der weißen Karte; `AnalyticsScreen` hatte eine eigene
+ * C_DARK/C_LIGHT; `NewsletterSignup`, `DailyInsight` und `SpeakButton`
+ * setzten Georgia und `ui-monospace` als Literale. Ein Satz darüber in
+ * CLAUDE.md wäre nur ein Kommentar – dieser Test hält ihn.
+ */
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+
+const ROOT = resolve(__dirname, "../..");
+const read = (p: string) => readFileSync(resolve(ROOT, p), "utf8");
+
+const FONT_FILES = [
+  "components/NewsletterSignup.tsx",
+  "components/DailyInsight.tsx",
+  "components/SpeakButton.tsx",
+  "components/enkidu/ThemenBalance.tsx",
+  "components/enkidu/AnalyticsScreen.tsx",
+];
+
+const PALETTE_FILES = [
+  "components/enkidu/ThemenBalance.tsx",
+  "components/enkidu/AnalyticsScreen.tsx",
+];
+
+describe("theme.ts bleibt die einzige Quelle für Schrift und Palette (#294)", () => {
+  it.each(FONT_FILES)("%s setzt keine Schrift-Literale", file => {
+    const src = read(file);
+    expect(src).not.toMatch(/["'`]Georgia,\s*serif["'`]/);
+    expect(src).not.toMatch(/["'`]ui-monospace,\s*monospace["'`]/);
+    expect(src).toMatch(/from "@\/lib\/theme"/);
+  });
+
+  it.each(PALETTE_FILES)("%s definiert keine eigene Palette", file => {
+    const src = read(file);
+    // Eine lokale Palette erkennt man an einem Objekt mit `surface:` und `border:`
+    // als Hex-Literalen – genau die Form, die vorher dort stand.
+    expect(src).not.toMatch(/surface:\s*["']#[0-9a-f]{3,6}["']/i);
+    expect(src).not.toMatch(/border:\s*["']#[0-9a-f]{3,6}["']/i);
+    expect(src).toMatch(/Palette/);
+  });
+
+  it("ThemenBalance nimmt die Palette als Prop, wie die übrigen Komponenten", () => {
+    const src = read("components/enkidu/ThemenBalance.tsx");
+    expect(src).toMatch(/c:\s*Palette/);
+    expect(read("components/enkidu/AnalyticsScreen.tsx")).toMatch(/<ThemenBalance[^>]*c=\{C\}/);
+  });
+});
