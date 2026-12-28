@@ -19,6 +19,7 @@ import {
 } from "../lib/schema.js";
 import { loadSpec } from "../lib/spec.js";
 import { ROOT, loadKontext, loadRecords } from "../lib/store.js";
+import { geltenderStand } from "./fassungen.js";
 import { checkDoi, checkIsbn } from "./kennung.js";
 import {
   cycleText,
@@ -1381,16 +1382,22 @@ function referenzen(out: Problem[], dateien: ApparatDatei[]): void {
         prob(out, id, "referenz", `These ${t} existiert nicht`);
   }
 
-  const zyklusAbleitung = findCycle(
-    derivationEdges(
-      [...args.entries()].map(([ref, r]) => ({
-        ref,
-        status: r.status,
-        praemissen: r.praemissen,
-        folgerung: r.folgerung,
-      }))
-    )
+  // Begründung und Kreis hängen am Satz, nicht an der Fassungsnummer: ein
+  // Kreis über @v1 und @v2 desselben Satzes ist einer.
+  const stand = geltenderStand([...these.values(), ...args.values()]);
+  const ableitungen = stand.flatMap(r =>
+    r.kind === "argument"
+      ? [
+          {
+            ref: versionsRef(r.id, r.version),
+            status: r.status,
+            praemissen: r.praemissen,
+            folgerung: r.folgerung,
+          },
+        ]
+      : []
   );
+  const zyklusAbleitung = findCycle(derivationEdges(ableitungen));
   if (zyklusAbleitung)
     prob(
       out,
@@ -1417,12 +1424,7 @@ function referenzen(out: Problem[], dateien: ApparatDatei[]): void {
     );
 
   for (const u of unbegruendetePraemissen(
-    [...args.entries()].map(([ref, r]) => ({
-      ref,
-      status: r.status,
-      praemissen: r.praemissen,
-      folgerung: r.folgerung,
-    })),
+    ableitungen,
     new Map(
       [...these.entries()].map(([ref, r]) => [
         ref,

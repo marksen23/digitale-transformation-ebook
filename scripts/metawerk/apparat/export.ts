@@ -27,6 +27,7 @@ import type {
   TheseRecord,
   Z3Anhang,
 } from "./schema.js";
+import { geltenderStand } from "./fassungen.js";
 import { bestaetigteQuelle, bestaetigungsId } from "./schema.js";
 
 export const EXPORT_FASSUNG = 1;
@@ -271,6 +272,10 @@ function sonstDarfRaus(status: string): boolean {
   return aufgenommen(status);
 }
 
+function fassungDarfRaus(r: TheseRecord | ArgumentRecord): boolean {
+  return r.kind === "these" ? theseDarfRaus(r) : sonstDarfRaus(r.status);
+}
+
 function nachId<T extends { id: string }>(xs: T[]): T[] {
   return [...xs].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 }
@@ -346,8 +351,9 @@ export function oeffentlicherExport(dateien: readonly ApparatDatei[]): ExportErg
   const befunde: BefundRecord[] = [];
   const offen: OffenRecord[] = [];
 
-  for (const d of dateien) {
-    const r = d.rec;
+  // Abgelöst wird nur durch eine Fassung, die selbst öffentlich ist. Ein Satz
+  // steht damit genau einmal im Gang, und die Schwelle bleibt, wo sie ist.
+  for (const r of geltenderStand(dateien.map(d => d.rec), fassungDarfRaus)) {
     if (r.kind === "these" && theseDarfRaus(r)) thesen.push(r);
     else if (r.kind === "definition" && sonstDarfRaus(r.status)) definitionen.push(r);
     else if (r.kind === "argument" && sonstDarfRaus(r.status)) argumente.push(r);
@@ -695,6 +701,14 @@ export function zieheArtefaktNach(
 export function findeLeaks(json: string, dateien: readonly ApparatDatei[]): string[] {
   const { dokument } = oeffentlicherExport(dateien);
   const legitim = legitimeIds(dokument);
+  // Eine abgelöste Fassung steht nicht mehr im Gang, ein Mensch hat sie aber
+  // aufgenommen. Eine Argumentkarte darf sie weiter nennen: die Karte ist
+  // unveränderlich und wurde mit dieser ID geschrieben.
+  for (const { rec } of dateien) {
+    if ((rec.kind === "these" || rec.kind === "argument") && fassungDarfRaus(rec)) {
+      legitim.add(refVon(rec));
+    }
+  }
   const legitimTexte = new Set<string>();
   const legitimStrings: string[] = [];
   alleStrings(dokument, legitimStrings);

@@ -18,6 +18,7 @@
  * trotzdem in `z3.rechnung`.
  */
 import { init, killThreads } from "z3-solver/build/node.js";
+import { geltenderStand } from "./fassungen.js";
 import { EXTRAKTION_ACTOR } from "./extraktion.js";
 import {
   atome,
@@ -537,7 +538,11 @@ export async function pruefeAuftrag(opts: PruefAuftrag): Promise<PruefErgebnis> 
   const fehler: string[] = [];
   const hinweise: string[] = [];
   const befunde: BefundRecord[] = [];
-  const argumente = [...opts.argumente].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : a.version - b.version));
+  // Nur die geltende Fassung rechnet: ein Grundsatz, dessen Lesart bestätigt
+  // wurde, stünde sonst neben seiner unbestätigten Vorfassung.
+  const stand = geltenderStand([...opts.thesen, ...opts.argumente]);
+  const thesen = stand.flatMap(r => (r.kind === "these" ? [r] : []));
+  const argumente = stand.flatMap(r => (r.kind === "argument" ? [r] : [])).sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : a.version - b.version));
 
   for (const arg of argumente) {
     if (arg.status === "verworfen") continue;
@@ -593,7 +598,7 @@ export async function pruefeAuftrag(opts: PruefAuftrag): Promise<PruefErgebnis> 
   }
 
   const zeilen: KonsistenzZeile[] = [];
-  for (const t of opts.thesen) {
+  for (const t of thesen) {
     if (t.art !== "grundsatz" || t.status === "verworfen" || !t.formel) continue;
     const ref = versionsRef(t.id, t.version);
     const notation = t.formel.notation;
