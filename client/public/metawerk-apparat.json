@@ -2,7 +2,7 @@
   "art": "begruendungsgang",
   "fassung": 1,
   "hinweis": "Formale Prüfungen sind gültig relativ zu Prämissen.",
-  "anzahl": 26,
+  "anzahl": 28,
   "thesen": [
     {
       "id": "THS-als-gestaltungsprinzip-verlangt-der-resonanzimpe@v1",
@@ -84,7 +84,8 @@
       "spannungen": [
         "epistemologische-wendung-rosa",
         "resonanzimperativ-kritik"
-      ]
+      ],
+      "quelle": "QLL-werk-8cdc339bbc16-bestaetigt"
     },
     {
       "id": "THS-neue-resonanzachsen@v1",
@@ -136,7 +137,8 @@
       "zitat": "Handle so, dass dein Handeln die Bedingungen der Möglichkeit von Resonanz bewahrt.",
       "spannungen": [
         "resonanzimperativ-kritik"
-      ]
+      ],
+      "quelle": "QLL-werk-2a59cd36a1a6-bestaetigt"
     },
     {
       "id": "THS-rosa-ausgangspunkt-nicht-horizont@v1",
@@ -278,6 +280,17 @@
   ],
   "quellen": [
     {
+      "id": "QLL-werk-2a59cd36a1a6-bestaetigt",
+      "status": "aufgenommen",
+      "typ": "werk",
+      "stelle": {
+        "angabe": "Teil VI, Praktische Resonanzvernunft, Chunk 2a59cd36a1a6",
+        "bestaetigt_von": "Markus"
+      },
+      "nachweis": "Werkstelle Teil VI, Praktische Resonanzvernunft, Chunk 2a59cd36a1a6. Das Zitat steht wörtlich in diesem Chunk. Die Stelle ist mechanisch geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil VI, Praktische Resonanzvernunft, Chunk 2a59cd36a1a6, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
+      "werk_anker": "werk:2a59cd36a1a6"
+    },
+    {
       "id": "QLL-werk-4a9c00c7f2bf-bestaetigt",
       "status": "aufgenommen",
       "typ": "werk",
@@ -320,6 +333,17 @@
       },
       "nachweis": "Werkstelle Teil V, Resonanzvernunft, Chunk 7639b78b292d. Das Zitat dieser Quelle ist wörtlich derselbe Chunk. Weitere Sätze aus derselben Stelle tragen die Thesen, die hierher zeigen. Die Stelle ist mechanisch am Chunk geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil V, Resonanzvernunft, Chunk 7639b78b292d, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
       "werk_anker": "werk:7639b78b292d"
+    },
+    {
+      "id": "QLL-werk-8cdc339bbc16-bestaetigt",
+      "status": "aufgenommen",
+      "typ": "werk",
+      "stelle": {
+        "angabe": "Teil V, Resonanzvernunft, Chunk 8cdc339bbc16",
+        "bestaetigt_von": "Markus"
+      },
+      "nachweis": "Werkstelle Teil V, Resonanzvernunft, Chunk 8cdc339bbc16. Das Zitat steht wörtlich in diesem Chunk. Die Stelle ist mechanisch geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil V, Resonanzvernunft, Chunk 8cdc339bbc16, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
+      "werk_anker": "werk:8cdc339bbc16"
     },
     {
       "id": "QLL-werk-9445a26ea0db-bestaetigt",

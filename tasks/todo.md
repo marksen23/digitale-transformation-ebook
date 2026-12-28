@@ -56,8 +56,7 @@ unabhängige Belege.
       veröffentlicht (Markus, 28.12.2026), dazu die berichtigte Rosa-Karte `@v2`
 - [ ] Aus den Grundsätzen herleiten: resonantes Handeln, Friktionslosigkeit und
       Quantifizierung aus 4, den Transformationssatz aus 3. Erst das senkt die 9 Warnungen
-- [ ] Werkstellen `QLL-werk-2a59cd36a1a6` und `QLL-werk-8cdc339bbc16` bestätigen (`--stelle`),
-      sonst stehen Grundsatz 3 und 4 ohne Beleg auf der Seite
+- [x] Werkstellen zu Grundsatz 3 und 4 bestätigt und veröffentlicht (Markus, 28.12.2026)
 - [ ] Lesarten bestätigen, danach formale Prüfung einzelner Argumente
 - [ ] Ausgabe A2, wenn genug Neues geprüft ist
 
