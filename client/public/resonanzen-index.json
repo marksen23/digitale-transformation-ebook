@@ -255,7 +255,11 @@
       "werkVoiceScore": 0.8223545051555082,
       "corpusVoiceScore": 0.7629545587831288,
       "conceptVoiceScore": 0.689085811808074,
-      "conceptAnchor": "spannung"
+      "conceptAnchor": "spannung",
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort paraphrasiert den Impuls kompetent im Tonfall des Werks, bleibt gedanklich jedoch eine reine Behauptung ohne neuen philosophischen Ertrag.",
+      "ai_score_at": "2026-12-28T12:37:36.345Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MY61KW0Z-238A97E8",
