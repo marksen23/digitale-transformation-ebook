@@ -1,0 +1,48 @@
+{
+  "id": "PRF-thesen-20261228025458756-dd8c0d",
+  "pruefart": "extraktion",
+  "ergebnis": "offen",
+  "werkzeug": "apparat-thesen",
+  "werkzeug_version": "2",
+  "eingabe_hash": "dd8c0df91bd14cdf",
+  "ziel": "THS-antwortfaehigkeit-ohne-intentionalitaet-bezeichn@v1",
+  "reproduzierbar": false,
+  "vorlaeufig": true,
+  "ts": "2026-12-28T02:54:58.756Z",
+  "herkunft": "meta-rekonstruktion",
+  "model": "gemini-2.5-pro",
+  "status": "raw",
+  "apparatprinzipien_version": 1,
+  "content_hash": "af88554228c528a4",
+  "audit_trail": [
+    {
+      "event": "created",
+      "ts": "2026-12-28T02:54:58.756Z",
+      "actor": "metawerk-pipeline",
+      "content_hash": "af88554228c528a4",
+      "notiz": "M2 Extraktion, Vorschlag, ungeprüft"
+    }
+  ],
+  "protokoll": {
+    "dienst": "thesen",
+    "prompt_version": 2,
+    "modell": "gemini-2.5-pro",
+    "tokens_eingabe": 3499,
+    "tokens_ausgabe": 795,
+    "tokens_quelle": "schaetzung",
+    "aufrufe": 1,
+    "angenommen": [
+      "THS-antwortfaehigkeit-ohne-intentionalitaet-bezeichn@v1",
+      "THS-traditionelle-philosophische-bestimmungen-von-an@v1",
+      "THS-die-maschine-untergraebt-das-erfordernis-von-int@v1",
+      "THS-maschinelles-antworten-reagiert-und-erzeugt-sinn@v1",
+      "THS-aus-relational-ontologischer-sicht-erweist-sich@v1",
+      "THS-waehrend-eine-substanzontologische-tradition-ant@v1",
+      "THS-die-antwort-entsteht-nicht-isoliert-in-der-masch@v1"
+    ],
+    "verworfen": [],
+    "budget_max_aufrufe": 2,
+    "budget_max_tokens": 8000,
+    "budget_erreicht": false
+  }
+}
