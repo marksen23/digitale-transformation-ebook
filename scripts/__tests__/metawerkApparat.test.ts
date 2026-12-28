@@ -255,9 +255,10 @@ describe("Pilot: Spannung 2, Teil V 1.3", () => {
       if ("model" in d.rec && (d.rec.herkunft === "werk-zitat" || d.rec.herkunft === "human-redaktion")) {
         // Setzt ein Mensch den Satz eines Modells als Grundsatz, bleibt das
         // Modell genannt: der Wortlaut stammt von ihm. Dann aber nur das der
-        // Vorfassung, kein neues.
+        // Vorfassung, kein neues. Ein Werkzitat nennt nie ein Modell, auch wenn
+        // es den Satz eines Modells ablöst: sein Wortlaut stammt aus dem Werk.
         const vorfassung =
-          d.rec.kind === "these" && d.rec.vorgaenger
+          d.rec.kind === "these" && d.rec.herkunft === "human-redaktion" && d.rec.vorgaenger
             ? bestand.dateien.find(
                 v => v.rec.kind === "these" && `${v.rec.id}@v${v.rec.version}` === (d.rec as TheseRecord).vorgaenger
               )?.rec
