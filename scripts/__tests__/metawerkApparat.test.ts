@@ -7,6 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { stringify } from "yaml";
 import { describe, expect, it } from "vitest";
+import { geltenderStand } from "../metawerk/apparat/fassungen";
 import { changeStatus } from "../metawerk/lib/store";
 import { splitFrontmatter } from "../metawerk/lib/spec";
 import {
@@ -203,13 +204,13 @@ describe("Pilot: Spannung 2, Teil V 1.3", () => {
   // (9 statt 5), obwohl nichts kaputt war. Geprüft wird jetzt die REGEL: eine Prämisse
   // ohne Grundsatz-Rang und ohne tragendes Argument wird gewarnt, eine getragene nicht.
   it("warnt bei jeder Prämisse, die weder Grundsatz noch Folgerung eines Arguments ist", () => {
-    expect(new Set(probs.map(p => p.regel))).toEqual(new Set(["unbegruendete-praemisse"]));
+    expect(probs.filter(p => p.regel !== "unbegruendete-praemisse")).toEqual([]);
 
-    const argumente = bestand.dateien.flatMap(d => (d.rec.kind === "argument" ? [d.rec] : []));
+    // Der geltende Stand: ein Grundsatz `@v2` löst die Prämisse `@v1` ab.
+    const stand = geltenderStand(bestand.dateien.map(d => d.rec));
+    const argumente = stand.flatMap(r => (r.kind === "argument" ? [r] : []));
     const grundsaetze = new Set(
-      bestand.dateien.flatMap(d =>
-        d.rec.kind === "these" && d.rec.art === "grundsatz" ? [`${d.rec.id}@v${d.rec.version}`] : []
-      )
+      stand.flatMap(r => (r.kind === "these" && r.art === "grundsatz" ? [`${r.id}@v${r.version}`] : []))
     );
     const folgerungen = new Set(argumente.flatMap(a => (a.folgerung ? [a.folgerung] : [])));
     const erwartet = new Set(
@@ -226,7 +227,8 @@ describe("Pilot: Spannung 2, Teil V 1.3", () => {
     for (const ref of folgerungen) {
       if (!erwartet.has(ref)) expect(probs.some(p => p.detail.includes(ref))).toBe(false);
     }
-    expect(erwartet.size, "ohne unbegründete Prämisse wäre der Test leer").toBeGreaterThan(0);
+    // Nicht `erwartet.size > 0`: null unbegründete Prämissen sind das Ziel.
+    expect(argumente.length, "ohne Argument prüfte der Test nichts").toBeGreaterThan(0);
   });
   // Hier stand bis zum 25.12.2026 `status === "raw"` und `model === "keines"`
   // über JEDE Apparat-Datei — und `loadApparat()` lädt den ganzen Apparat, nicht
@@ -251,7 +253,17 @@ describe("Pilot: Spannung 2, Teil V 1.3", () => {
       // vom 18.12.2026 von Hand rekonstruiert wurde. Eine Herkunft sagt also
       // nicht, dass ein Modell im Spiel war; das wäre hier erfunden.
       if ("model" in d.rec && (d.rec.herkunft === "werk-zitat" || d.rec.herkunft === "human-redaktion")) {
-        expect(d.rec.model, `${d.rec.id} kommt von Hand`).toBe("keines");
+        // Setzt ein Mensch den Satz eines Modells als Grundsatz, bleibt das
+        // Modell genannt: der Wortlaut stammt von ihm. Dann aber nur das der
+        // Vorfassung, kein neues.
+        const vorfassung =
+          d.rec.kind === "these" && d.rec.vorgaenger
+            ? bestand.dateien.find(
+                v => v.rec.kind === "these" && `${v.rec.id}@v${v.rec.version}` === (d.rec as TheseRecord).vorgaenger
+              )?.rec
+            : undefined;
+        const erlaubt = vorfassung?.model ?? "keines";
+        expect(d.rec.model, `${d.rec.id} kommt von Hand`).toBe(erlaubt);
       }
     }
     const arg = bestand.dateien.find(d => d.rec.kind === "argument");

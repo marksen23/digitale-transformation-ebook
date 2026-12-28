@@ -19,6 +19,7 @@ import {
 } from "./argumente.js";
 import type { BegriffEintrag } from "./begriffe.js";
 import { darfRufen, schaetzeTokens, type BudgetGrenzen } from "./budget.js";
+import { geltenderStand } from "./fassungen.js";
 import {
   baueBefund,
   baueDefinition,
@@ -95,9 +96,9 @@ export interface LaufErgebnis {
 
 const MAX_VERSUCHE = 2;
 
-function thesenFuerArgumente(opts: LaufOptionen): TheseRecord[] {
+function thesenFuerArgumente(opts: LaufOptionen, thesen: TheseRecord[]): TheseRecord[] {
   const chunks = new Set(opts.chunks.map(c => c.id));
-  return opts.bestandThesen.filter(t => {
+  return thesen.filter(t => {
     if (t.status === "verworfen") return false;
     if (t.spannungen.includes(opts.spannung)) return true;
     const id = t.werk_anker?.startsWith("werk:") ? t.werk_anker.slice("werk:".length) : "";
@@ -106,8 +107,12 @@ function thesenFuerArgumente(opts: LaufOptionen): TheseRecord[] {
 }
 
 export async function fuehreExtraktion(opts: LaufOptionen): Promise<LaufErgebnis> {
-  const sichtbareThesen = opts.dienst === "argumente" ? thesenFuerArgumente(opts) : opts.bestandThesen;
-  const bestandArgumente = opts.bestandArgumente ?? [];
+  // Das Modell sieht jeden Satz einmal, in der geltenden Fassung. Sonst baute es
+  // dasselbe Argument über @v1 und @v2 zweimal, und die Dublettenprüfung sähe zwei.
+  const geltend = geltenderStand([...opts.bestandThesen, ...(opts.bestandArgumente ?? [])]);
+  const geltendeThesen = geltend.flatMap(r => (r.kind === "these" ? [r] : []));
+  const bestandArgumente = geltend.flatMap(r => (r.kind === "argument" ? [r] : []));
+  const sichtbareThesen = opts.dienst === "argumente" ? thesenFuerArgumente(opts, geltendeThesen) : geltendeThesen;
   const montage = montierePrompt({
     abschnittId: opts.abschnitt.id,
     abschnittTitel: opts.abschnitt.titel,

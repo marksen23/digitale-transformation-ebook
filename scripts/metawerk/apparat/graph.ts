@@ -12,6 +12,7 @@
  * Die öffentliche Seite liest das nicht. Der Graph enthält auch `raw`.
  * M5 schreibt nur `aufgenommen` nach `client/public/metawerk-apparat.json`.
  */
+import { geltenderStand } from "./fassungen.js";
 import type {
   ApparatDatei,
   ArgumentRecord,
@@ -632,7 +633,10 @@ function versionsRefVon(id: string, version: number): string {
   return `${id}@v${version}`;
 }
 
-/** Liest den Bestand in die Eingabe des Graphen. Erwiderungen sind keine Knoten. */
+/**
+ * Liest den geltenden Stand in die Eingabe des Graphen: eine abgelöste Fassung
+ * ist kein eigener Knoten. Erwiderungen sind keine Knoten.
+ */
 export function graphEingabeAusDateien(dateien: readonly ApparatDatei[]): GraphEingabe {
   const thesen: GraphThese[] = [];
   const definitionen: GraphDefinition[] = [];
@@ -640,8 +644,7 @@ export function graphEingabeAusDateien(dateien: readonly ApparatDatei[]): GraphE
   const quellen: GraphBlatt[] = [];
   const einwaende: GraphEinwand[] = [];
   const offen: GraphOffen[] = [];
-  for (const d of dateien) {
-    const r = d.rec;
+  for (const r of geltenderStand(dateien.map(d => d.rec))) {
     if (r.kind === "these") {
       const t = r as TheseRecord;
       thesen.push({
