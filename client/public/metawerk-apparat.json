@@ -2,7 +2,7 @@
   "art": "begruendungsgang",
   "fassung": 1,
   "hinweis": "Formale Prüfungen sind gültig relativ zu Prämissen.",
-  "anzahl": 28,
+  "anzahl": 36,
   "thesen": [
     {
       "id": "THS-als-gestaltungsprinzip-verlangt-der-resonanzimpe@v1",
@@ -88,6 +88,37 @@
       "quelle": "QLL-werk-8cdc339bbc16-bestaetigt"
     },
     {
+      "id": "THS-echo-kammer-erfuellt-keine-bedingung@v1",
+      "status": "aufgenommen",
+      "art": "these",
+      "satz": "Die Echo-Kammer erfüllt keine der drei Bedingungen.",
+      "zitat": "Die Echo-Kammer erfüllt keine der drei Bedingungen.",
+      "spannungen": [
+        "resonanzimperativ-kritik"
+      ]
+    },
+    {
+      "id": "THS-echo-kammer-normalfall-der-quantifizierung@v1",
+      "status": "aufgenommen",
+      "art": "these",
+      "satz": "Die Echo-Kammer ist der Normalfall einer Architektur, die auf Quantifizierung optimiert.",
+      "zitat": "ist kein Randphänomen, sondern der Normalfall einer Architektur, die auf Quantifizierung optimiert.",
+      "spannungen": [
+        "resonanzimperativ-kritik"
+      ]
+    },
+    {
+      "id": "THS-kants-imperativ-wird-transformiert@v1",
+      "status": "aufgenommen",
+      "art": "these",
+      "satz": "Die praktische Resonanzvernunft übersetzt Kants kategorischen Imperativ nicht, sondern transformiert ihn.",
+      "zitat": "Die praktische Resonanzvernunft übersetzt diesen Imperativ nicht, sondern transformiert ihn",
+      "spannungen": [
+        "resonanzimperativ-kritik"
+      ],
+      "quelle": "QLL-werk-2a59cd36a1a6-bestaetigt"
+    },
+    {
       "id": "THS-neue-resonanzachsen@v1",
       "status": "aufgenommen",
       "art": "abgrenzung",
@@ -163,6 +194,17 @@
       "quelle": "QLL-werk-567ba07a0bfc-bestaetigt"
     },
     {
+      "id": "THS-verbindung-der-drei-bedingungen@v2",
+      "status": "aufgenommen",
+      "art": "grundsatz",
+      "satz": "Erst die Verbindung von Widerständigkeit, Irritierbarkeit und Offenheit konstituiert den Unterschied zwischen Echo und Antwort, zwischen Filterblase und Erkenntnis, zwischen Konsum und Resonanz.",
+      "zitat": "Erst die Verbindung von Widerständigkeit, Irritierbarkeit und Offenheit konstituiert den Unterschied zwischen Echo und Antwort, zwischen Filterblase und Erkenntnis, zwischen Konsum und Resonanz.",
+      "spannungen": [
+        "epistemologische-wendung-rosa",
+        "resonanzimperativ-kritik"
+      ]
+    },
+    {
       "id": "THS-verschiebung-zur-antwortfrage@v1",
       "status": "aufgenommen",
       "art": "abgrenzung",
@@ -176,6 +218,26 @@
   ],
   "definitionen": [],
   "argumente": [
+    {
+      "id": "ARG-friktionslosigkeit-aus-den-drei-bedingungen@v1",
+      "status": "aufgenommen",
+      "schlussform": "deduktiv",
+      "praemissen": [
+        "THS-drei-formale-bedingungen@v2",
+        "THS-verbindung-der-drei-bedingungen@v2"
+      ],
+      "folgerung": "THS-die-eliminierung-von-widerstand-durch-friktionsl@v1",
+      "karte": "Drei Bedingungen sind für Resonanz notwendig, und Widerständigkeit ist eine von ihnen. Fällt eine notwendige Bedingung weg, fällt mit ihr die Möglichkeit der Resonanz. Ein Interface, das jeden Widerstand beseitigt, nimmt der Resonanz also eine Bedingung.\n\nDer offene Schritt liegt im Wort Widerstand. Die Prämissen sprechen von der Widerständigkeit des Gegenübers, die Folgerung vom Widerstand in der Bedienung. Der Schluss trägt nur, wenn mit der Reibung der Bedienung auch das Fremde des Gegenübers verschwindet.",
+      "spannungen": [
+        "resonanzimperativ-kritik"
+      ],
+      "einwaende": [],
+      "befunde": [],
+      "formalisierung": {
+        "notation": "argumentkarte",
+        "lesart": "Der Widerstand, den ein Interface beseitigt, wird als die Widerständigkeit gelesen, die Resonanz verlangt."
+      }
+    },
     {
       "id": "ARG-friktionslosigkeit-untergraebt-resonantes-handeln@v1",
       "status": "aufgenommen",
@@ -216,6 +278,47 @@
       }
     },
     {
+      "id": "ARG-imperativ-als-transformation-kants@v1",
+      "status": "aufgenommen",
+      "schlussform": "deduktiv",
+      "praemissen": [
+        "THS-resonanzimperativ@v2",
+        "THS-kants-imperativ-wird-transformiert@v1"
+      ],
+      "folgerung": "THS-der-resonanzimperativ-transformiert-kants-handlu@v1",
+      "karte": "Der Grundsatz sagt, was geboten ist: die Bedingungen der Möglichkeit von Resonanz zu bewahren. Die zweite Prämisse sagt, wie sich dieses Gebot zu Kant verhält: Es übersetzt den kategorischen Imperativ nicht, es transformiert ihn. Beides zusammen ergibt die Folgerung.\n\nDer Schritt ist kurz, denn Folgerung und Grundsatz berufen sich auf dieselbe Werkzeile. Er ordnet das Gebot ein und begründet es nicht. Ob die Transformation Kant gerecht wird, ist hier nicht geprüft.",
+      "spannungen": [
+        "resonanzimperativ-kritik"
+      ],
+      "einwaende": [],
+      "befunde": [],
+      "formalisierung": {
+        "notation": "argumentkarte",
+        "lesart": "Der Grundsatz gibt den Inhalt des Gebots, die zweite Prämisse sein Verhältnis zu Kant."
+      }
+    },
+    {
+      "id": "ARG-quantifizierung-aus-den-drei-bedingungen@v1",
+      "status": "aufgenommen",
+      "schlussform": "abduktiv",
+      "praemissen": [
+        "THS-drei-formale-bedingungen@v2",
+        "THS-echo-kammer-erfuellt-keine-bedingung@v1",
+        "THS-echo-kammer-normalfall-der-quantifizierung@v1"
+      ],
+      "folgerung": "THS-auf-quantifizierung-optimierte-digitale-architek@v1",
+      "karte": "Ohne die drei Bedingungen gibt es keine Resonanz, und die Echo-Kammer erfüllt keine von ihnen. Sie ist zugleich der Normalfall einer Architektur, die auf Quantifizierung optimiert. Im Normalfall bringt eine solche Architektur also Echo hervor und keine Resonanz.\n\nDass sie beides verwechselt, folgt daraus nicht zwingend. Es ist die Deutung, die erklärt, warum die Messwerte das Echo als Erfolg verbuchen. Deshalb heißt die Schlussform abduktiv.",
+      "spannungen": [
+        "resonanzimperativ-kritik"
+      ],
+      "einwaende": [],
+      "befunde": [],
+      "formalisierung": {
+        "notation": "argumentkarte",
+        "lesart": "Dass die Echo-Kammer der Normalfall ist, wird als Zeichen einer Verwechslung gelesen, nicht als deren Beweis."
+      }
+    },
+    {
       "id": "ARG-quantifizierung-untergraebt-resonanzbedingungen@v1",
       "status": "aufgenommen",
       "schlussform": "abduktiv",
@@ -233,6 +336,27 @@
       "formalisierung": {
         "notation": "argumentkarte",
         "lesart": "Die Reduktion auf quantifizierbare Schwingung (Echo) fungiert als konkrete Ausprägung der systematischen Untergrabung resonanter Bedingungen im Überwachungskapitalismus."
+      }
+    },
+    {
+      "id": "ARG-resonantes-handeln-aus-den-drei-bedingungen@v1",
+      "status": "aufgenommen",
+      "schlussform": "deduktiv",
+      "praemissen": [
+        "THS-drei-formale-bedingungen@v2",
+        "THS-verbindung-der-drei-bedingungen@v2",
+        "THS-praktische-resonanzvernunft-begreift-handeln-nic@v2"
+      ],
+      "folgerung": "THS-resonantes-handeln-im-digitalen-kontext-erforder@v1",
+      "karte": "Der erste Satz nennt drei notwendige Bedingungen resonanter Erkenntnis, der zweite nennt sie beim Namen und macht an ihrer Verbindung den Unterschied zwischen Echo und Antwort fest. Der dritte Satz begreift Handeln als Antwort. Ein Handeln, das Antwort ist und nicht Echo, braucht deshalb alle drei: Offenheit, Irritierbarkeit und Widerständigkeit.\n\nDer offene Schritt ist der Übergang vom Erkennen zum Handeln. Er hängt daran, dass „Antwort“ in beiden Sätzen dasselbe meint.",
+      "spannungen": [
+        "resonanzimperativ-kritik"
+      ],
+      "einwaende": [],
+      "befunde": [],
+      "formalisierung": {
+        "notation": "argumentkarte",
+        "lesart": "Die drei Bedingungen der Erkenntniskritik gelten auch für das Handeln, weil das Handeln selbst als Antwort bestimmt ist."
       }
     },
     {
