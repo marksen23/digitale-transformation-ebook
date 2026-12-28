@@ -577,7 +577,11 @@
       "werkVoiceScore": 0.9017366083903788,
       "corpusVoiceScore": 0.8444521304549368,
       "conceptVoiceScore": 0.7896230081203518,
-      "conceptAnchor": "echo-kammer"
+      "conceptAnchor": "echo-kammer",
+      "ai_score": 3,
+      "ai_score_reason": "Sprachlich nah am Werk, paraphrasiert der Text jedoch bloß vertraute Motive und reiht Behauptungen aneinander, ohne einen originären Denkschritt zu vollziehen.",
+      "ai_score_at": "2026-12-28T12:38:12.806Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MASTER-1299A89D",
