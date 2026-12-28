@@ -50,7 +50,10 @@ unabhängige Belege.
 
 ## 5. Metawerk
 
-- [ ] Grundsätze benennen: kein Satz im Apparat ist einer, daher 9 Warnungen
+- [ ] Grundsätze benennen: kein Satz im Apparat ist einer, daher 11 Warnungen.
+      Kandidaten mit Textstellen: `tasks/grundsatz-kandidaten.md` (Markus entscheidet)
+- [ ] Vorher: ein gesetzter Grundsatz `@v2` erreicht die Argumente nicht, die auf
+      `@v1` zeigen. Prüfer und Export müssen der Nachfolge folgen.
 - [ ] Lesarten bestätigen, danach formale Prüfung einzelner Argumente
 - [ ] Ausgabe A2, wenn genug Neues geprüft ist
 
