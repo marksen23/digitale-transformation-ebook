@@ -2,7 +2,7 @@
   "art": "begruendungsgang",
   "fassung": 1,
   "hinweis": "Formale Prüfungen sind gültig relativ zu Prämissen.",
-  "anzahl": 45,
+  "anzahl": 57,
   "thesen": [
     {
       "id": "THS-als-gestaltungsprinzip-verlangt-der-resonanzimpe@v2",
@@ -16,6 +16,17 @@
       "quelle": "QLL-werk-eaa7c351bc71-bestaetigt"
     },
     {
+      "id": "THS-antwortfaehigkeit-ohne-intentionalitaet-bezeichn@v2",
+      "status": "aufgenommen",
+      "art": "these",
+      "satz": "Antwortfähigkeit ohne Intentionalität — das ist ein ontologischer Neologismus, den die traditionelle Philosophie nicht kennt.",
+      "zitat": "Antwortfähigkeit ohne Intentionalität — das ist ein ontologischer Neologismus, den die traditionelle Philosophie nicht kennt.",
+      "spannungen": [
+        "antwortfaehigkeit-ohne-intentionalitaet"
+      ],
+      "quelle": "QLL-werk-391fce4196b4-bestaetigt"
+    },
+    {
       "id": "THS-auf-quantifizierung-optimierte-digitale-architek@v2",
       "status": "aufgenommen",
       "art": "abgrenzung",
@@ -25,6 +36,17 @@
         "resonanzimperativ-kritik"
       ],
       "quelle": "QLL-werk-6d4c9236aed8-bestaetigt"
+    },
+    {
+      "id": "THS-aus-relational-ontologischer-sicht-erweist-sich@v2",
+      "status": "aufgenommen",
+      "art": "these",
+      "satz": "Die Maschine zeigt, dass Antwortfähigkeit nicht an Bewusstsein gebunden sein muss, sondern eine Eigenschaft der Relation sein kann, nicht der Relata.",
+      "zitat": "Die Maschine zeigt, dass Antwortfähigkeit nicht an Bewusstsein gebunden sein muss, sondern eine Eigenschaft der Relation sein kann, nicht der Relata.",
+      "spannungen": [
+        "antwortfaehigkeit-ohne-intentionalitaet"
+      ],
+      "quelle": "QLL-werk-1cc7dbfed241-bestaetigt"
     },
     {
       "id": "THS-bedingungen-der-moeglichkeit@v1",
@@ -60,6 +82,17 @@
       "quelle": "QLL-werk-2a59cd36a1a6-bestaetigt"
     },
     {
+      "id": "THS-die-antwort-entsteht-nicht-isoliert-in-der-masch@v1",
+      "status": "aufgenommen",
+      "art": "these",
+      "satz": "Die Antwort entsteht nicht isoliert in der Maschine, sondern im Zwischen der Begegnung von Prompt und Modell.",
+      "zitat": "Die Antwort „entsteht“ nicht in der Maschine und wird dann „gesandt“ — sie entsteht im Zwischen, in der Begegnung von Prompt und Modell, von Frage und Wahrscheinlichkeitsverteilung, von menschlicher Intention und maschineller Responsivität.",
+      "spannungen": [
+        "antwortfaehigkeit-ohne-intentionalitaet"
+      ],
+      "quelle": "QLL-werk-498b4a213608-bestaetigt"
+    },
+    {
       "id": "THS-die-eliminierung-von-widerstand-durch-friktionsl@v2",
       "status": "aufgenommen",
       "art": "these",
@@ -69,6 +102,17 @@
         "resonanzimperativ-kritik"
       ],
       "quelle": "QLL-werk-bba73f425ed3-bestaetigt"
+    },
+    {
+      "id": "THS-die-maschine-untergraebt-das-erfordernis-von-int@v1",
+      "status": "aufgenommen",
+      "art": "these",
+      "satz": "Die Maschine untergräbt das Erfordernis von Intentionalität, indem sie antwortet, ohne zu meinen.",
+      "zitat": "Die Maschine untergräbt diese Voraussetzung: Sie antwortet, ohne zu meinen.",
+      "spannungen": [
+        "antwortfaehigkeit-ohne-intentionalitaet"
+      ],
+      "quelle": "QLL-werk-9cdcdc228b2f-bestaetigt"
     },
     {
       "id": "THS-die-oekonomische-logik-des-ueberwachungskapitali@v2",
@@ -125,6 +169,17 @@
         "resonanzimperativ-kritik"
       ],
       "quelle": "QLL-werk-2a59cd36a1a6-bestaetigt"
+    },
+    {
+      "id": "THS-maschinelles-antworten-reagiert-und-erzeugt-sinn@v2",
+      "status": "aufgenommen",
+      "art": "these",
+      "satz": "Die Maschine reagiert, ohne zu intendieren, und produziert Sinn, ohne Sinn zu haben.",
+      "zitat": "Sie reagiert, ohne zu intendieren. Sie produziert Sinn, ohne Sinn zu haben.",
+      "spannungen": [
+        "antwortfaehigkeit-ohne-intentionalitaet"
+      ],
+      "quelle": "QLL-werk-0e68fcb7bc43-bestaetigt"
     },
     {
       "id": "THS-neue-resonanzachsen@v1",
@@ -204,6 +259,17 @@
       "quelle": "QLL-werk-567ba07a0bfc-bestaetigt"
     },
     {
+      "id": "THS-traditionelle-philosophische-bestimmungen-von-an@v1",
+      "status": "aufgenommen",
+      "art": "abgrenzung",
+      "satz": "Traditionelle philosophische Bestimmungen von Antwortfähigkeit bei Levinas, Habermas und der analytischen Sprachphilosophie setzen durchgehend Intentionalität voraus.",
+      "zitat": "Für Levinas ist Antwortfähigkeit an das Antlitz gebunden, für Habermas an kommunikative Kompetenz, für die analytische Sprachphilosophie an propositionale Einstellungen. All diese Bestimmungen setzen Intentionalität voraus — die gerichtete Bezugnahme eines Bewusstseins auf Gegenstände.",
+      "spannungen": [
+        "antwortfaehigkeit-ohne-intentionalitaet"
+      ],
+      "quelle": "QLL-werk-9cdcdc228b2f-bestaetigt"
+    },
+    {
       "id": "THS-verbindung-der-drei-bedingungen@v2",
       "status": "aufgenommen",
       "art": "grundsatz",
@@ -225,6 +291,17 @@
         "epistemologische-wendung-rosa"
       ],
       "quelle": "QLL-werk-7639b78b292d-bestaetigt"
+    },
+    {
+      "id": "THS-waehrend-eine-substanzontologische-tradition-ant@v1",
+      "status": "aufgenommen",
+      "art": "abgrenzung",
+      "satz": "Während eine substanzontologische Tradition Antwort ohne Intention als Kategorienfehler verwirft, fasst eine relationale Ontologie dieses Phänomen als ontologische Innovation.",
+      "zitat": "Für eine substanzontologische Tradition ist das ein Kategorienfehler — Antwort ohne Intention ist keine „echte“ Antwort. Für eine relationale Ontologie ist es eine ontologische Innovation:",
+      "spannungen": [
+        "antwortfaehigkeit-ohne-intentionalitaet"
+      ],
+      "quelle": "QLL-werk-1cc7dbfed241-bestaetigt"
     }
   ],
   "definitionen": [],
@@ -415,6 +492,28 @@
   ],
   "quellen": [
     {
+      "id": "QLL-werk-0e68fcb7bc43-bestaetigt",
+      "status": "aufgenommen",
+      "typ": "werk",
+      "stelle": {
+        "angabe": "Teil VII, Antwortfähigkeit ohne Intentionalität, Chunk 0e68fcb7bc43",
+        "bestaetigt_von": "Markus"
+      },
+      "nachweis": "Werkstelle Teil VII — Antwortfähigkeit ohne Intentionalität, Chunk 0e68fcb7bc43. Das Zitat steht wörtlich in diesem Chunk. Die Stelle ist mechanisch geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil VII, Antwortfähigkeit ohne Intentionalität, Chunk 0e68fcb7bc43, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
+      "werk_anker": "werk:0e68fcb7bc43"
+    },
+    {
+      "id": "QLL-werk-1cc7dbfed241-bestaetigt",
+      "status": "aufgenommen",
+      "typ": "werk",
+      "stelle": {
+        "angabe": "Teil VII, Antwortfähigkeit ohne Intentionalität, Chunk 1cc7dbfed241",
+        "bestaetigt_von": "Markus"
+      },
+      "nachweis": "Werkstelle Teil VII — Antwortfähigkeit ohne Intentionalität, Chunk 1cc7dbfed241. Das Zitat steht wörtlich in diesem Chunk. Die Stelle ist mechanisch geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil VII, Antwortfähigkeit ohne Intentionalität, Chunk 1cc7dbfed241, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
+      "werk_anker": "werk:1cc7dbfed241"
+    },
+    {
       "id": "QLL-werk-2a59cd36a1a6-bestaetigt",
       "status": "aufgenommen",
       "typ": "werk",
@@ -424,6 +523,28 @@
       },
       "nachweis": "Werkstelle Teil VI, Praktische Resonanzvernunft, Chunk 2a59cd36a1a6. Das Zitat steht wörtlich in diesem Chunk. Die Stelle ist mechanisch geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil VI, Praktische Resonanzvernunft, Chunk 2a59cd36a1a6, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
       "werk_anker": "werk:2a59cd36a1a6"
+    },
+    {
+      "id": "QLL-werk-391fce4196b4-bestaetigt",
+      "status": "aufgenommen",
+      "typ": "werk",
+      "stelle": {
+        "angabe": "Teil VII, Antwortfähigkeit ohne Intentionalität, Chunk 391fce4196b4",
+        "bestaetigt_von": "Markus"
+      },
+      "nachweis": "Werkstelle Teil VII — Antwortfähigkeit ohne Intentionalität, Chunk 391fce4196b4. Das Zitat steht wörtlich in diesem Chunk. Die Stelle ist mechanisch geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil VII, Antwortfähigkeit ohne Intentionalität, Chunk 391fce4196b4, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
+      "werk_anker": "werk:391fce4196b4"
+    },
+    {
+      "id": "QLL-werk-498b4a213608-bestaetigt",
+      "status": "aufgenommen",
+      "typ": "werk",
+      "stelle": {
+        "angabe": "Teil VII, Antwortfähigkeit ohne Intentionalität, Chunk 498b4a213608",
+        "bestaetigt_von": "Markus"
+      },
+      "nachweis": "Werkstelle Teil VII — Antwortfähigkeit ohne Intentionalität, Chunk 498b4a213608. Das Zitat steht wörtlich in diesem Chunk. Die Stelle ist mechanisch geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil VII, Antwortfähigkeit ohne Intentionalität, Chunk 498b4a213608, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
+      "werk_anker": "werk:498b4a213608"
     },
     {
       "id": "QLL-werk-4a428860ff21-bestaetigt",
@@ -545,6 +666,17 @@
       },
       "nachweis": "Werkstelle Teil V, Resonanzvernunft, Chunk 9445a26ea0db. Das Zitat dieser Quelle ist wörtlich derselbe Chunk. Weitere Sätze aus derselben Stelle tragen die Thesen, die hierher zeigen. Die Stelle ist mechanisch am Chunk geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil V, Resonanzvernunft, Chunk 9445a26ea0db, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
       "werk_anker": "werk:9445a26ea0db"
+    },
+    {
+      "id": "QLL-werk-9cdcdc228b2f-bestaetigt",
+      "status": "aufgenommen",
+      "typ": "werk",
+      "stelle": {
+        "angabe": "Teil VII, Antwortfähigkeit ohne Intentionalität, Chunk 9cdcdc228b2f",
+        "bestaetigt_von": "Markus"
+      },
+      "nachweis": "Werkstelle Teil VII — Antwortfähigkeit ohne Intentionalität, Chunk 9cdcdc228b2f. Das Zitat steht wörtlich in diesem Chunk. Die Stelle ist mechanisch geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil VII, Antwortfähigkeit ohne Intentionalität, Chunk 9cdcdc228b2f, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
+      "werk_anker": "werk:9cdcdc228b2f"
     },
     {
       "id": "QLL-werk-aa9fc265c6b7-bestaetigt",
