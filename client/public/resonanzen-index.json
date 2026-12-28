@@ -543,7 +543,11 @@
       "werkVoiceScore": 0.8578160627634102,
       "corpusVoiceScore": 0.7900110490922589,
       "conceptVoiceScore": 0.7916033044852607,
-      "conceptAnchor": "welt"
+      "conceptAnchor": "welt",
+      "ai_score": 3,
+      "ai_score_reason": "Sprachlich kompetent und thematisch nah, paraphrasiert der Text jedoch lediglich Bekanntes und erfüllt als synthetische Montage glatt den Standard-KI-Score.",
+      "ai_score_at": "2026-12-28T12:38:07.944Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MY61IH83-E17DF633",
