@@ -470,7 +470,11 @@
       "werkVoiceScore": 0.8853805290992908,
       "corpusVoiceScore": 0.8356596109702418,
       "conceptVoiceScore": 0.7809252099028255,
-      "conceptAnchor": "sein"
+      "conceptAnchor": "sein",
+      "ai_score": 3,
+      "ai_score_reason": "Trotz gelungener Begriffsanklänge paraphrasiert der Text lediglich bestehende Motive des Werks, statt die Triade durch eine eigene gedankliche Bewegung genuin weiterzuentwickeln.",
+      "ai_score_at": "2026-12-28T12:37:58.196Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MY61J6AX-E046E455",
