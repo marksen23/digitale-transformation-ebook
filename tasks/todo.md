@@ -54,8 +54,12 @@ unabhängige Belege.
 - [x] Grundsätze 1 und 2 gesetzt und veröffentlicht (Markus, 28.12.2026): 11 → 9 Warnungen
 - [x] Grundsätze 3 (Imperativ im Wortlaut) und 4 (drei formale Bedingungen) gesetzt und
       veröffentlicht (Markus, 28.12.2026), dazu die berichtigte Rosa-Karte `@v2`
-- [ ] Aus den Grundsätzen herleiten: resonantes Handeln, Friktionslosigkeit und
-      Quantifizierung aus 4, den Transformationssatz aus 3. Erst das senkt die 9 Warnungen
+- [x] Vier Herleitungen aus den Grundsätzen entworfen (`raw`): resonantes Handeln,
+      Friktionslosigkeit, Quantifizierung, Transformationssatz. Es bleiben 9 Warnungen:
+      5 alte sind weg, 5 neue hängen an vier Zwischenschritten
+- [ ] Herleitungen prüfen und freigeben (Markus)
+- [ ] Entscheiden, ob `THS-verbindung-der-drei-bedingungen` ein Grundsatz wird. Sie trägt
+      zwei der vier Herleitungen
 - [x] Werkstellen zu Grundsatz 3 und 4 bestätigt und veröffentlicht (Markus, 28.12.2026)
 - [ ] Lesarten bestätigen, danach formale Prüfung einzelner Argumente
 - [ ] Ausgabe A2, wenn genug Neues geprüft ist
