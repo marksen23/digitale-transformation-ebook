@@ -7,8 +7,11 @@
  * folgenlos (gemessen am 28.12.2026: dieselben 11 Warnungen, der Satz doppelt im
  * Export). Prüfung, Graph, Export und Läufe lesen den Stand deshalb hier.
  *
- * Abgelöst wird nur bei gleichem Wortlaut. Ein umformulierter Satz ist ein
- * anderer Satz, und ein Argument wechselt seine Prämisse nicht von selbst.
+ * Ein Satz wird nur bei gleichem Wortlaut abgelöst. Ein umformulierter Satz ist
+ * ein anderer Satz, und ein Argument wechselt seine Prämisse nicht von selbst.
+ * Ein Argument ist derselbe Schluss, solange Prämissen, Schlussform und
+ * Folgerung dieselben Sätze sind. Die Karte beschreibt ihn nur: eine
+ * berichtigte Karte löst die alte ab, statt neben ihr zu stehen.
  *
  * Reine Funktionen, die Dateien bleiben unberührt.
  */
@@ -23,12 +26,19 @@ function istFassung(r: ApparatRecord): r is Fassung {
 const refVon = (r: Fassung): string => versionsRef(r.id, r.version);
 
 /** Der Inhalt ohne Gewicht: weder Satzart noch Status noch bestätigte Lesart. */
-function inhalt(r: Fassung): string {
-  return JSON.stringify(
+function inhaltVon(recs: readonly Fassung[]): (r: Fassung) => string {
+  const saetze = new Map<string, string>();
+  for (const r of recs) {
+    if (r.kind === "these") {
+      saetze.set(refVon(r), JSON.stringify([r.id, r.satz.trim(), r.zitat.trim()]));
+    }
+  }
+  // Ein Argument darf seine Prämisse als @v1 oder als @v2 nennen: es zählt der Satz.
+  const satz = (ref: string): string => saetze.get(ref) ?? ref;
+  return r =>
     r.kind === "these"
-      ? [r.satz.trim(), r.zitat.trim()]
-      : [r.karte.trim(), r.schlussform, r.praemissen, r.folgerung]
-  );
+      ? satz(refVon(r))
+      : JSON.stringify([r.schlussform, r.praemissen.map(satz), satz(r.folgerung)]);
 }
 
 /** Eine verworfene Fassung löst nichts ab. */
@@ -37,15 +47,16 @@ export function nichtVerworfen(r: { status: string }): boolean {
 }
 
 /**
- * Ref → Ref der jüngsten geltenden Fassung mit gleichem Wortlaut. Gibt es keine
+ * Ref → Ref der jüngsten geltenden Fassung mit gleichem Inhalt. Gibt es keine
  * jüngere, steht der Ref für sich selbst. Eine nicht geltende Fassung dazwischen
- * unterbricht die Kette nicht, ein geänderter Wortlaut schon.
+ * unterbricht die Kette nicht, ein geänderter Inhalt schon.
  */
 export function vertretungen(
   recs: readonly ApparatRecord[],
   gilt: (r: Fassung) => boolean = nichtVerworfen
 ): Map<string, string> {
   const fassungen = recs.filter(istFassung);
+  const inhalt = inhaltVon(fassungen);
   const nachfolger = new Map<string, Fassung>();
   for (const r of fassungen) if (r.vorgaenger) nachfolger.set(r.vorgaenger, r);
 

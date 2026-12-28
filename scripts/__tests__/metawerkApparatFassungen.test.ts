@@ -106,6 +106,17 @@ describe("Dieselbe Regel für Argumente (--lesart)", () => {
     expect(args.map(k => k.id)).toEqual([`${arg.id}@v${arg.version + 1}`]);
   });
 
+  it("löst eine Karte durch ihre Berichtigung ab, auch wenn sie den Grundsatz direkt nennt", () => {
+    const p = thesen(dateien).find(t => ref(t) === arg.praemissen[0])!;
+    const g = neueFassung(p, { art: "grundsatz", status: "raw" });
+    const neu = neueFassung(arg, {
+      karte: "Eine berichtigte Karte.",
+      praemissen: [ref(g), ...arg.praemissen.slice(1)],
+    });
+    const recs = [...dateien.map(d => d.rec).filter(r => r.kind === "these" && r.id !== p.id), p, g, arg, neu];
+    expect(vertretungen(recs).get(ref(arg))).toBe(ref(neu));
+  });
+
   it("trennt Argumente mit anderen Prämissen, auch bei gleicher Karte", () => {
     const anders = neueFassung(arg, { praemissen: arg.praemissen.slice(1) });
     expect(vertretungen([arg, anders]).get(ref(arg))).toBe(ref(arg));
