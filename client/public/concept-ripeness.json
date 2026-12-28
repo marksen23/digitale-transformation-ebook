@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T16:13:33.672Z",
+  "generatedAt": "2026-12-28T00:29:08.502Z",
   "basis": "curated",
   "counting": "occasions",
   "thresholds": {
@@ -19,10 +19,10 @@
       "degree": 3,
       "spread": 1,
       "endpointSpread": 0.918,
-      "persistence": 13,
-      "runs": 13,
+      "persistence": 14,
+      "runs": 14,
       "firstSeen": "2026-12-14",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 7.29,
       "topNeighbours": [
         {
@@ -49,10 +49,10 @@
       "degree": 4,
       "spread": 1,
       "endpointSpread": 0,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 9.56,
       "topNeighbours": [
         {
@@ -85,10 +85,10 @@
       "degree": 4,
       "spread": 1,
       "endpointSpread": 0,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 4.25,
       "topNeighbours": [
         {
@@ -122,10 +122,10 @@
       "degree": 3,
       "spread": 1,
       "endpointSpread": 1,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 3.92,
       "topNeighbours": [
         {
@@ -154,10 +154,10 @@
       "degree": 2,
       "spread": 1,
       "endpointSpread": 0,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 8.5,
       "topNeighbours": [
         {
@@ -184,10 +184,10 @@
       "degree": 2,
       "spread": 1,
       "endpointSpread": 0,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 5.56,
       "topNeighbours": [
         {
@@ -214,10 +214,10 @@
       "degree": 2,
       "spread": 1,
       "endpointSpread": 0,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 4.78,
       "topNeighbours": [
         {
@@ -244,10 +244,10 @@
       "degree": 2,
       "spread": 1,
       "endpointSpread": 1,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 7.29,
       "topNeighbours": [
         {
@@ -273,10 +273,10 @@
       "degree": 2,
       "spread": 1,
       "endpointSpread": 1,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 3.48,
       "topNeighbours": [
         {
@@ -302,10 +302,10 @@
       "degree": 2,
       "spread": 1,
       "endpointSpread": 0,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 7.56,
       "topNeighbours": [
         {
@@ -332,10 +332,10 @@
       "degree": 2,
       "spread": 1,
       "endpointSpread": 0,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 1.68,
       "topNeighbours": [
         {
@@ -362,10 +362,10 @@
       "degree": 2,
       "spread": 1,
       "endpointSpread": 0,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 15.3,
       "topNeighbours": [
         {
@@ -392,10 +392,10 @@
       "degree": 2,
       "spread": 1,
       "endpointSpread": 0,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 8.74,
       "topNeighbours": [
         {
@@ -422,10 +422,10 @@
       "degree": 2,
       "spread": 1,
       "endpointSpread": 0,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 4.86,
       "topNeighbours": [
         {
@@ -452,10 +452,10 @@
       "degree": 2,
       "spread": 1,
       "endpointSpread": 0,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 4.86,
       "topNeighbours": [
         {
@@ -482,10 +482,10 @@
       "degree": 2,
       "spread": 1,
       "endpointSpread": 0,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 12.75,
       "topNeighbours": [
         {
@@ -512,10 +512,10 @@
       "degree": 2,
       "spread": 1,
       "endpointSpread": 0,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 6.8,
       "topNeighbours": [
         {
@@ -542,10 +542,10 @@
       "degree": 1,
       "spread": 0,
       "endpointSpread": 0.971,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 9.27,
       "topNeighbours": [
         {
@@ -567,10 +567,10 @@
       "degree": 1,
       "spread": 0,
       "endpointSpread": 0.918,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 7.71,
       "topNeighbours": [
         {
@@ -592,10 +592,10 @@
       "degree": 1,
       "spread": 0,
       "endpointSpread": 0.918,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 4.91,
       "topNeighbours": [
         {
@@ -617,10 +617,10 @@
       "degree": 1,
       "spread": 0,
       "endpointSpread": 0.918,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 11.92,
       "topNeighbours": [
         {
@@ -642,10 +642,10 @@
       "degree": 1,
       "spread": 0,
       "endpointSpread": 0,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 6.18,
       "topNeighbours": [
         {
@@ -669,10 +669,10 @@
       "degree": 1,
       "spread": 0,
       "endpointSpread": 0,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 6.18,
       "topNeighbours": [
         {
@@ -696,10 +696,10 @@
       "degree": 1,
       "spread": 0,
       "endpointSpread": 1,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 9.71,
       "topNeighbours": [
         {
@@ -722,10 +722,10 @@
       "degree": 1,
       "spread": 0,
       "endpointSpread": 0,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 3.71,
       "topNeighbours": [
         {
@@ -749,10 +749,10 @@
       "degree": 1,
       "spread": 0,
       "endpointSpread": 1,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 9.56,
       "topNeighbours": [
         {
@@ -775,10 +775,10 @@
       "degree": 1,
       "spread": 0,
       "endpointSpread": 1,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 9.56,
       "topNeighbours": [
         {
@@ -801,10 +801,10 @@
       "degree": 1,
       "spread": 0,
       "endpointSpread": 0,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 3.64,
       "topNeighbours": [
         {
@@ -828,10 +828,10 @@
       "degree": 1,
       "spread": 0,
       "endpointSpread": 0,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 5.46,
       "topNeighbours": [
         {
@@ -855,10 +855,10 @@
       "degree": 1,
       "spread": 0,
       "endpointSpread": 0,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 2.55,
       "topNeighbours": [
         {
@@ -882,10 +882,10 @@
       "degree": 1,
       "spread": 0,
       "endpointSpread": 0,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 3.09,
       "topNeighbours": [
         {
@@ -909,10 +909,10 @@
       "degree": 0,
       "spread": 0,
       "endpointSpread": 1,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 6.12,
       "topNeighbours": [],
       "ripe": false,
@@ -929,10 +929,10 @@
       "degree": 0,
       "spread": 0,
       "endpointSpread": 0,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 4.64,
       "topNeighbours": [],
       "ripe": false,
@@ -951,10 +951,10 @@
       "degree": 0,
       "spread": 0,
       "endpointSpread": 0,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 2.77,
       "topNeighbours": [],
       "ripe": false,
@@ -973,10 +973,10 @@
       "degree": 0,
       "spread": 0,
       "endpointSpread": 0,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 4.28,
       "topNeighbours": [],
       "ripe": false,
@@ -995,10 +995,10 @@
       "degree": 0,
       "spread": 0,
       "endpointSpread": 1,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 5.83,
       "topNeighbours": [],
       "ripe": false,
@@ -1016,10 +1016,10 @@
       "degree": 0,
       "spread": 0,
       "endpointSpread": 0,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 5.88,
       "topNeighbours": [],
       "ripe": false,
@@ -1038,10 +1038,10 @@
       "degree": 0,
       "spread": 0,
       "endpointSpread": 0,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 3.71,
       "topNeighbours": [],
       "ripe": false,
@@ -1060,10 +1060,10 @@
       "degree": 0,
       "spread": 0,
       "endpointSpread": 0,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 1.7,
       "topNeighbours": [],
       "ripe": false,
@@ -1082,10 +1082,10 @@
       "degree": 0,
       "spread": 0,
       "endpointSpread": 0,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 1.7,
       "topNeighbours": [],
       "ripe": false,
@@ -1104,10 +1104,10 @@
       "degree": 0,
       "spread": 0,
       "endpointSpread": 0,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 3.48,
       "topNeighbours": [],
       "ripe": false,
@@ -1126,10 +1126,10 @@
       "degree": 0,
       "spread": 0,
       "endpointSpread": 0,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 2.39,
       "topNeighbours": [],
       "ripe": false,
@@ -1148,10 +1148,10 @@
       "degree": 0,
       "spread": 0,
       "endpointSpread": 0,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 1.7,
       "topNeighbours": [],
       "ripe": false,
@@ -1170,10 +1170,10 @@
       "degree": 0,
       "spread": 0,
       "endpointSpread": 0,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 0,
       "topNeighbours": [],
       "ripe": false,
@@ -1193,10 +1193,10 @@
       "degree": 0,
       "spread": 0,
       "endpointSpread": 0,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 0,
       "topNeighbours": [],
       "ripe": false,
@@ -1216,10 +1216,10 @@
       "degree": 0,
       "spread": 0,
       "endpointSpread": 0,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 0,
       "topNeighbours": [],
       "ripe": false,
@@ -1239,10 +1239,10 @@
       "degree": 0,
       "spread": 0,
       "endpointSpread": 0,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 0,
       "topNeighbours": [],
       "ripe": false,
@@ -1262,10 +1262,10 @@
       "degree": 0,
       "spread": 0,
       "endpointSpread": 0,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 0,
       "topNeighbours": [],
       "ripe": false,
@@ -1285,10 +1285,10 @@
       "degree": 0,
       "spread": 0,
       "endpointSpread": 0,
-      "persistence": 15,
-      "runs": 15,
+      "persistence": 16,
+      "runs": 16,
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 0,
       "topNeighbours": [],
       "ripe": false,
@@ -1308,10 +1308,10 @@
       "degree": 2,
       "spread": 1,
       "endpointSpread": 0,
-      "persistence": 13,
-      "runs": 13,
+      "persistence": 14,
+      "runs": 14,
       "firstSeen": "2026-12-14",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 4.25,
       "topNeighbours": [
         {
@@ -1338,10 +1338,10 @@
       "degree": 1,
       "spread": 0,
       "endpointSpread": 0,
-      "persistence": 13,
-      "runs": 13,
+      "persistence": 14,
+      "runs": 14,
       "firstSeen": "2026-12-14",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 6.8,
       "topNeighbours": [
         {
@@ -1365,10 +1365,10 @@
       "degree": 0,
       "spread": 0,
       "endpointSpread": 0,
-      "persistence": 13,
-      "runs": 13,
+      "persistence": 14,
+      "runs": 14,
       "firstSeen": "2026-12-14",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 2.83,
       "topNeighbours": [],
       "ripe": false,
@@ -1387,10 +1387,10 @@
       "degree": 2,
       "spread": 1,
       "endpointSpread": 0.918,
-      "persistence": 8,
-      "runs": 8,
+      "persistence": 9,
+      "runs": 9,
       "firstSeen": "2026-12-20",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 8.83,
       "topNeighbours": [
         {
@@ -1415,10 +1415,10 @@
       "degree": 2,
       "spread": 1,
       "endpointSpread": 0,
-      "persistence": 8,
-      "runs": 8,
+      "persistence": 9,
+      "runs": 9,
       "firstSeen": "2026-12-20",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 4.86,
       "topNeighbours": [
         {
@@ -1445,10 +1445,10 @@
       "degree": 3,
       "spread": 1,
       "endpointSpread": 0.918,
-      "persistence": 1,
-      "runs": 1,
+      "persistence": 2,
+      "runs": 2,
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 5.04,
       "topNeighbours": [
         {
@@ -1466,7 +1466,7 @@
       ],
       "ripe": false,
       "missing": [
-        "persistence 1 < 3"
+        "persistence 2 < 3"
       ]
     },
     {
@@ -1477,10 +1477,10 @@
       "degree": 2,
       "spread": 0.918,
       "endpointSpread": 0,
-      "persistence": 1,
-      "runs": 1,
+      "persistence": 2,
+      "runs": 2,
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 7.65,
       "topNeighbours": [
         {
@@ -1496,7 +1496,7 @@
       "missing": [
         "degree 2 < 3",
         "endpointSpread 0.00 < 0.5",
-        "persistence 1 < 3"
+        "persistence 2 < 3"
       ]
     },
     {
@@ -1507,10 +1507,10 @@
       "degree": 2,
       "spread": 1,
       "endpointSpread": 0.918,
-      "persistence": 1,
-      "runs": 1,
+      "persistence": 2,
+      "runs": 2,
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 8.83,
       "topNeighbours": [
         {
@@ -1525,7 +1525,7 @@
       "ripe": false,
       "missing": [
         "degree 2 < 3",
-        "persistence 1 < 3"
+        "persistence 2 < 3"
       ]
     },
     {
@@ -1536,10 +1536,10 @@
       "degree": 2,
       "spread": 1,
       "endpointSpread": 1,
-      "persistence": 1,
-      "runs": 1,
+      "persistence": 2,
+      "runs": 2,
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 4.64,
       "topNeighbours": [
         {
@@ -1554,7 +1554,7 @@
       "ripe": false,
       "missing": [
         "degree 2 < 3",
-        "persistence 1 < 3",
+        "persistence 2 < 3",
         "evidence 2 < 3"
       ]
     },
@@ -1566,10 +1566,10 @@
       "degree": 2,
       "spread": 1,
       "endpointSpread": 1,
-      "persistence": 1,
-      "runs": 1,
+      "persistence": 2,
+      "runs": 2,
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 4.28,
       "topNeighbours": [
         {
@@ -1584,7 +1584,7 @@
       "ripe": false,
       "missing": [
         "degree 2 < 3",
-        "persistence 1 < 3",
+        "persistence 2 < 3",
         "evidence 2 < 3"
       ]
     },
@@ -1596,10 +1596,10 @@
       "degree": 2,
       "spread": 1,
       "endpointSpread": 1,
-      "persistence": 1,
-      "runs": 1,
+      "persistence": 2,
+      "runs": 2,
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 5.1,
       "topNeighbours": [
         {
@@ -1614,7 +1614,7 @@
       "ripe": false,
       "missing": [
         "degree 2 < 3",
-        "persistence 1 < 3",
+        "persistence 2 < 3",
         "evidence 2 < 3"
       ]
     },
@@ -1626,10 +1626,10 @@
       "degree": 2,
       "spread": 1,
       "endpointSpread": 1,
-      "persistence": 1,
-      "runs": 1,
+      "persistence": 2,
+      "runs": 2,
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 6.18,
       "topNeighbours": [
         {
@@ -1644,7 +1644,7 @@
       "ripe": false,
       "missing": [
         "degree 2 < 3",
-        "persistence 1 < 3",
+        "persistence 2 < 3",
         "evidence 2 < 3"
       ]
     },
@@ -1656,10 +1656,10 @@
       "degree": 1,
       "spread": 0,
       "endpointSpread": 0.918,
-      "persistence": 1,
-      "runs": 1,
+      "persistence": 2,
+      "runs": 2,
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 3.4,
       "topNeighbours": [
         {
@@ -1671,7 +1671,7 @@
       "missing": [
         "degree 1 < 3",
         "spread 0.00 < 0.5",
-        "persistence 1 < 3"
+        "persistence 2 < 3"
       ]
     },
     {
@@ -1682,10 +1682,10 @@
       "degree": 1,
       "spread": 0,
       "endpointSpread": 0,
-      "persistence": 1,
-      "runs": 1,
+      "persistence": 2,
+      "runs": 2,
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 6.38,
       "topNeighbours": [
         {
@@ -1698,7 +1698,7 @@
         "degree 1 < 3",
         "spread 0.00 < 0.5",
         "endpointSpread 0.00 < 0.5",
-        "persistence 1 < 3",
+        "persistence 2 < 3",
         "evidence 2 < 3"
       ]
     },
@@ -1710,10 +1710,10 @@
       "degree": 1,
       "spread": 0,
       "endpointSpread": 1,
-      "persistence": 1,
-      "runs": 1,
+      "persistence": 2,
+      "runs": 2,
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 4.64,
       "topNeighbours": [
         {
@@ -1725,7 +1725,7 @@
       "missing": [
         "degree 1 < 3",
         "spread 0.00 < 0.5",
-        "persistence 1 < 3",
+        "persistence 2 < 3",
         "evidence 2 < 3"
       ]
     },
@@ -1737,10 +1737,10 @@
       "degree": 1,
       "spread": 0,
       "endpointSpread": 0,
-      "persistence": 1,
-      "runs": 1,
+      "persistence": 2,
+      "runs": 2,
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 4.28,
       "topNeighbours": [
         {
@@ -1753,7 +1753,7 @@
         "degree 1 < 3",
         "spread 0.00 < 0.5",
         "endpointSpread 0.00 < 0.5",
-        "persistence 1 < 3",
+        "persistence 2 < 3",
         "evidence 2 < 3"
       ]
     },
@@ -1765,10 +1765,10 @@
       "degree": 1,
       "spread": 0,
       "endpointSpread": 1,
-      "persistence": 1,
-      "runs": 1,
+      "persistence": 2,
+      "runs": 2,
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 3.97,
       "topNeighbours": [
         {
@@ -1780,7 +1780,7 @@
       "missing": [
         "degree 1 < 3",
         "spread 0.00 < 0.5",
-        "persistence 1 < 3",
+        "persistence 2 < 3",
         "evidence 2 < 3"
       ]
     },
@@ -1792,10 +1792,10 @@
       "degree": 1,
       "spread": 0,
       "endpointSpread": 1,
-      "persistence": 1,
-      "runs": 1,
+      "persistence": 2,
+      "runs": 2,
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 4.71,
       "topNeighbours": [
         {
@@ -1807,7 +1807,7 @@
       "missing": [
         "degree 1 < 3",
         "spread 0.00 < 0.5",
-        "persistence 1 < 3",
+        "persistence 2 < 3",
         "evidence 2 < 3"
       ]
     },
@@ -1819,10 +1819,10 @@
       "degree": 1,
       "spread": 0,
       "endpointSpread": 1,
-      "persistence": 1,
-      "runs": 1,
+      "persistence": 2,
+      "runs": 2,
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 2.72,
       "topNeighbours": [
         {
@@ -1834,7 +1834,7 @@
       "missing": [
         "degree 1 < 3",
         "spread 0.00 < 0.5",
-        "persistence 1 < 3",
+        "persistence 2 < 3",
         "evidence 2 < 3"
       ]
     },
@@ -1846,10 +1846,10 @@
       "degree": 1,
       "spread": 0,
       "endpointSpread": 1,
-      "persistence": 1,
-      "runs": 1,
+      "persistence": 2,
+      "runs": 2,
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 3.4,
       "topNeighbours": [
         {
@@ -1861,7 +1861,7 @@
       "missing": [
         "degree 1 < 3",
         "spread 0.00 < 0.5",
-        "persistence 1 < 3",
+        "persistence 2 < 3",
         "evidence 2 < 3"
       ]
     },
@@ -1873,10 +1873,10 @@
       "degree": 1,
       "spread": 0,
       "endpointSpread": 0,
-      "persistence": 1,
-      "runs": 1,
+      "persistence": 2,
+      "runs": 2,
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 2.32,
       "topNeighbours": [
         {
@@ -1889,7 +1889,7 @@
         "degree 1 < 3",
         "spread 0.00 < 0.5",
         "endpointSpread 0.00 < 0.5",
-        "persistence 1 < 3",
+        "persistence 2 < 3",
         "evidence 1 < 3"
       ]
     },
@@ -1901,17 +1901,17 @@
       "degree": 0,
       "spread": 0,
       "endpointSpread": 1,
-      "persistence": 1,
-      "runs": 1,
+      "persistence": 2,
+      "runs": 2,
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 8.5,
       "topNeighbours": [],
       "ripe": false,
       "missing": [
         "degree 0 < 3",
         "spread 0.00 < 0.5",
-        "persistence 1 < 3",
+        "persistence 2 < 3",
         "evidence 2 < 3"
       ]
     },
@@ -1923,10 +1923,10 @@
       "degree": 0,
       "spread": 0,
       "endpointSpread": 0,
-      "persistence": 1,
-      "runs": 1,
+      "persistence": 2,
+      "runs": 2,
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "lift": 0,
       "topNeighbours": [],
       "ripe": false,
@@ -1934,7 +1934,7 @@
         "degree 0 < 3",
         "spread 0.00 < 0.5",
         "endpointSpread 0.00 < 0.5",
-        "persistence 1 < 3",
+        "persistence 2 < 3",
         "evidence 0 < 3",
         "lift 0.00 < 1.5"
       ]
@@ -1943,10 +1943,10 @@
   "stats": {
     "curated": 449,
     "occasions": 306,
-    "points": 15,
+    "points": 16,
     "pairs": 72,
     "ripe": 1,
-    "maxPersistence": 15,
+    "maxPersistence": 16,
     "maxDegree": 4,
     "medianDegree": 1,
     "medianSpread": 0,
