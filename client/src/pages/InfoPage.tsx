@@ -130,9 +130,9 @@ export default function InfoPage({ kind }: { kind: InfoKind }) {
               </a>.
             </p>
             <p style={{ ...para, color: c.muted, fontSize: "0.9rem" }}>
-              Hinweis: Über die Reader-Funktionen (Kapitel-Frage, Begriffsnetz-Dialog, Enkidu)
-              erzeugte Eingaben können — ggf. anonymisiert — in den öffentlichen Korpus aufgenommen
-              werden. Details in der <a href="/lizenz" style={a}>Lizenz</a>, den{" "}
+              Hinweis: In den Reader-Funktionen (etwa Kapitel-Frage, Begriffsnetz-Dialog, Enkidu)
+              werden Eingaben und Antworten sofort öffentlich gespeichert, nicht erst nach einer
+              Prüfung. Gib dort nichts Persönliches ein. Details in der <a href="/lizenz" style={a}>Lizenz</a>, den{" "}
               <a href="/nutzungsbedingungen" style={a}>Nutzungsbedingungen</a> und der{" "}
               <a href="/datenschutz" style={a}>Datenschutzerklärung</a>.
             </p>
@@ -178,11 +178,15 @@ export default function InfoPage({ kind }: { kind: InfoKind }) {
 
             <H2>4. Nutzerbeiträge und Korpus</H2>
             <p style={para}>
-              Über die Reader-Funktionen erzeugte Eingaben und die daraus entstehenden KI-Antworten
-              können — gegebenenfalls anonymisiert und nach Kuratierung durch den Autor — in den
-              öffentlichen Korpus (<code>content/resonanzen/</code>) aufgenommen werden. Mit der
+              Eingaben in die KI-Funktionen, die daraus entstehenden Antworten und Begründungen
+              in den Duellen werden sofort und unverändert im öffentlichen Korpus gespeichert
+              (<code>content/resonanzen/</code> im <a href={REPO} target="_blank" rel="noopener noreferrer" style={a}>Repository ↗</a>),
+              zunächst als „ungeprüft". Was Teil des Werks wird, entscheiden
+              danach eine automatische Prüfung und der Autor. Mit der
               Nutzung räumst du das hierfür erforderliche, einfache Nutzungsrecht ein. Gib keine
-              personenbezogenen oder vertraulichen Daten in die Eingabefelder ein.
+              personenbezogenen oder vertraulichen Daten in die Eingabefelder ein. Was im
+              Einzelnen gespeichert wird, steht in der{" "}
+              <a href="/datenschutz" style={a}>Datenschutzerklärung</a>.
             </p>
 
             <H2>5. Unzulässige Nutzung</H2>
@@ -247,16 +251,54 @@ export default function InfoPage({ kind }: { kind: InfoKind }) {
               setzt dafür keine Cookies. Zurücksetzen und Export gibt es auf „Mein Werk".
             </p>
 
-            <H2>KI-Funktionen und öffentlicher Korpus</H2>
+            <H2>KI-Funktionen</H2>
             <p style={para}>
-              Was du in Kapitel-Frage, Übersetzung, Begriffsnetz oder Enkidu eingibst, wird
-              zur Erzeugung der Antwort an den KI-Dienst übermittelt. Eingabe und Antwort
-              können nach Kuratierung in den öffentlichen Korpus aufgenommen werden und sind
-              dann unter einer Resonanz-Adresse abrufbar. Gib dort keine personenbezogenen
-              oder vertraulichen Daten ein. Bei der Spracheingabe wandelt dein Browser die
-              Aufnahme in Text um; je nach Browser geschieht das auf den Servern seines
-              Herstellers. Näheres in den{" "}
-              <a href="/nutzungsbedingungen" style={a}>Nutzungsbedingungen</a>.
+              Was du in Kapitel-Frage, Resonanz zu einer markierten Passage, Begriffsnetz-Dialog,
+              Weiterdenken oder Enkidu eingibst, geht zur Erzeugung der Antwort an den KI-Dienst
+              Google Gemini, bei einem Gespräch samt seinem bisherigen Verlauf. Dasselbe gilt für
+              den Text, den du übersetzen lässt, und für die Begriffe, die du analysieren lässt.
+              Ist das Kontingent dort aufgebraucht, übernimmt bei Kapitel-Frage, Begriffsnetz,
+              Weiterdenken und Enkidu der Dienst Claude von Anthropic. Auch Suchanfragen gehen an
+              Google, um inhaltlich verwandte Stellen zu finden. Auf dem
+              Server gespeichert werden sie nicht. Beide Dienste gehören zu Unternehmen mit
+              Sitz in den USA.
+            </p>
+            <p style={para}>
+              Bei der Spracheingabe wandelt dein Browser die Aufnahme in Text um; je nach
+              Browser geschieht das auf den Servern seines Herstellers.
+            </p>
+
+            <H2>Was sofort öffentlich wird</H2>
+            <p style={para}>
+              <strong style={{ color: c.text }}>Eingaben in die KI-Funktionen und die Antworten
+              darauf werden sofort veröffentlicht, nicht erst nach einer Prüfung.</strong> Sie
+              stehen im öffentlichen <a href={REPO} target="_blank" rel="noopener noreferrer" style={a}>Repository
+              auf GitHub ↗</a> und als „ungeprüft" im <a href="/resonanzen" style={a}>Korpus</a>,
+              mit Zeitpunkt und eigener Adresse. Die Kuratierung ändert später nur diesen Status.
+              Der Wortlaut wird nicht anonymisiert.
+            </p>
+            <ul style={{ ...para, paddingLeft: "1.2rem", listStyle: "disc" }}>
+              <li>Kapitel-Frage, Begriffsnetz-Dialog und Enkidu: deine letzte Eingabe und die Antwort.</li>
+              <li>Weiterdenken und gespeicherte Dialoge: zusätzlich der bisherige Gesprächsverlauf, bei gespeicherten Dialogen auch eine zufällige Kennung deines Browsers. Sie bleibt gleich, deshalb sind deine gespeicherten Dialoge einander zuzuordnen.</li>
+              <li>Resonanz zu einer Passage: die markierte Stelle, dein Impuls und die Antwort.</li>
+              <li>Analyse von Begriffen und Wegen: die gewählten Begriffe und die Antwort.</li>
+              <li>Übersetzung: Kapitel, Sprache und übersetzter Text, nur im Repository.</li>
+              <li>Duelle: deine Wahl, die Begründung und der Name, falls du einen angibst.</li>
+            </ul>
+            <p style={para}>
+              Deine IP-Adresse steht nicht in diesen Einträgen. Was du selbst hineinschreibst,
+              ist aber für alle lesbar. Gib deshalb keine personenbezogenen
+              oder vertraulichen Daten ein. Wird ein Eintrag später entfernt, kann er in der
+              Versionsgeschichte des Repositorys und in Kopien Dritter erhalten bleiben.
+            </p>
+
+            <H2>Werkstatt und Vorschläge</H2>
+            <p style={para}>
+              Beiträge in einer Werkstatt liegen auf dem Server des Angebots. Lesen kann sie
+              jeder, der den Code der Werkstatt kennt. Vorschläge für Begriffe und Verbindungen
+              sieht zunächst nur der Betreiber, samt dem Namen, falls du einen angibst. Nimmt er
+              einen Vorschlag an, werden Begriff und Beschreibung oder die Begründung der
+              Verbindung öffentlich, dein Name nicht.
             </p>
 
             <H2>Schriften und optionale Reichweitenmessung</H2>
