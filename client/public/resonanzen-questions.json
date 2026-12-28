@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T03:08:16.669Z",
+  "generatedAt": "2026-12-28T12:40:30.091Z",
   "count": 605,
   "thresholds": {
     "ANSWER_SIM": 0.72
@@ -158,16 +158,7 @@
       "question": "Wie kann ein Denken, das sich ganz dem antwortenden Zwischen verschreibt, dem algorithmischen Sog entkommen, wenn selbst die Sprache immer mehr zu einem bloßen Signal degradiert wird?",
       "endpoint": "path-analyse",
       "anchor": "path-analyse:schweigen+selbst",
-      "nodeIds": [
-        "dasein",
-        "dialog",
-        "ich-du",
-        "resonanzvernunft",
-        "schweigen",
-        "selbst",
-        "sprache",
-        "zwischen"
-      ],
+      "nodeIds": [],
       "ts": "2026-12-27T16:07:09.435Z",
       "dupCount": 0,
       "answeredBy": [
@@ -192,14 +183,7 @@
       "question": "Kann eine von Algorithmen mitgestaltete Vernunft jemals die radikale Passivität des Hörens auf das Andere bewahren, oder droht sie im unendlichen Feedbackloop des eigenen Echos zu verstummen?",
       "endpoint": "path-analyse",
       "anchor": "path-analyse:bewusstsein+transformatives-drittes",
-      "nodeIds": [
-        "andere",
-        "bewusstsein",
-        "resonanzvernunft",
-        "selbst",
-        "transformatives-drittes",
-        "vernunft"
-      ],
+      "nodeIds": [],
       "ts": "2026-12-27T16:06:52.746Z",
       "dupCount": 0,
       "answeredBy": [

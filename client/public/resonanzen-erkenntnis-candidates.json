@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T03:08:17.058Z",
+  "generatedAt": "2026-12-28T12:40:30.426Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -8,7 +8,7 @@
       "id": "ERK-XTF2R9",
       "answerId": "MY61LWLV-559EEB94",
       "answerEndpoint": "dialog",
-      "answerStatus": "raw",
+      "answerStatus": "approved",
       "answerExcerpt": "Die schmerzhafte Schwere des Krankenbetts reißt jede kosmische Raumfaltung in die unerbittliche Partikularität des Einzelnen zurück. In diesem äußersten Zustand verliert das Subjekt seine spielerische Leichtigkeit und wird ganz zu dem, was leidet, sich sorgt und Halt sucht [573e53396d39]. Doch vielleicht widerspricht das dem Gedanken nicht, sondern vertieft ihn: Die Falte im Raum ist keine abstrak",
       "distinctness": 0.265,
       "conceptAnchor": "raumfaltung",
@@ -29,7 +29,7 @@
       "id": "ERK-VBCRAX",
       "answerId": "MY61N7G0-B539DBF4",
       "answerEndpoint": "passage",
-      "answerStatus": "raw",
+      "answerStatus": "approved",
       "answerExcerpt": "Wer im Orchester spielt, verwechselt die Partitur oft mit der Schwerkraft, als liege der Sinn des Tons in seiner Isolierung vor dem Einsetzen des Tutti. Doch das Instrument tönt nicht trotz, sondern durch den Resonanzraum hindurch, der ihm seine Farbe leiht, und eben dieser Umstand entzieht der Sehnsucht nach einem festen Standpunkt jenseits des Klangs den Boden. Das Subjekt, das sich im Zwischen ",
       "distinctness": 0.255,
       "conceptAnchor": "resonanzvernunft",
@@ -376,7 +376,7 @@
       "id": "ERK-114LLDJ",
       "answerId": "MY61L7U2-512E3519",
       "answerEndpoint": "dialog",
-      "answerStatus": "raw",
+      "answerStatus": "approved",
       "answerExcerpt": "Der bewusste Einbau von Widerstand erweist sich als notwendiger Eingriff in eine Epoche, die jede Reibung aus ihren Kanälen tilgen will [ae4f5f6cf54e, bba73f425ed3]. Wenn das Begriffsnetz den Bruch nicht überspringt, sondern ihn als verletzliches Fundament ernst nimmt, verwandelt sich die glatte Oberfläche digitaler Begegnungen in ein rauhes Terrain. In diesem Gelände schwingen die Stimmen nicht i",
       "distinctness": 0.218,
       "conceptAnchor": "spannung",
@@ -427,51 +427,10 @@
       ]
     },
     {
-      "id": "ERK-V3N3I9",
-      "answerId": "MY61KJZT-13FDE911",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Wenn die Öffnung ihres Antwortcharakters beraubt wird, verkümmert sie zu einem bloßen Sensor, der die Welt nur noch aufsaugt, ohne von ihr berührt zu werden [0c06195efe06]. In einer solchen algorithmisch glattgebügelten Landschaft verwandelt sich das lebendige Gegenüber in ein bloßes Datenobjekt, das zwar verarbeitet, aber nicht mehr empfangen wird. Die Technologie stellt uns zwar ununterbrochen W",
-      "distinctness": 0.214,
-      "conceptAnchor": "antwort",
-      "nodeIds": [
-        "antwort",
-        "öffnung"
-      ],
-      "resolveCount": 6,
-      "resolves": [
-        {
-          "sourceId": "MUZTGAEK-432FB6BC",
-          "question": "Welche Station müsste man aus einem der beiden Pfade nehmen, damit die Öffnung aufhört, eine Antwort zu sein?",
-          "score": 0.8
-        },
-        {
-          "sourceId": "MY61K7SR-3849F260",
-          "question": "Wie kann ein Denken, das sich ganz dem antwortenden Zwischen verschreibt, dem algorithmischen Sog entkommen, wenn selbst die Sprache immer mehr zu einem bloßen Signal degradiert wird?",
-          "score": 0.755
-        },
-        {
-          "sourceId": "MX968HRC-F28FDFF8",
-          "question": "Wie können Institutionen und Menschen heute jene verlorene Zeit verteidigen, die dem stummen Weltverhältnis abgerungen werden muss, um Resonanz überhaupt wieder einen Anfang zu geben [0c06195efe06]?",
-          "score": 0.753
-        },
-        {
-          "sourceId": "MXUXDRDK-6F56C9B2",
-          "question": "Kann ein System, das keinen Augenblick erleidet, jemals eine echte Antwort geben, oder verbleibt es stets im Echo einer ungelebten Vergangenheit?",
-          "score": 0.728
-        },
-        {
-          "sourceId": "MY61IH83-E17DF633",
-          "question": "Wie lässt sich jene verlorene Eigenfrequenz des Daseins in einer digital vernetzten Welt überhaupt noch bewahren, wenn die algorithmische Wiederholung längst an die Stelle der echten Antwort getreten ist [609556a53b66]?",
-          "score": 0.721
-        }
-      ]
-    },
-    {
       "id": "ERK-1RY17S5",
       "answerId": "MY61LK0Z-D63D948B",
       "answerEndpoint": "dialog",
-      "answerStatus": "raw",
+      "answerStatus": "approved",
       "answerExcerpt": "Wenn die vermeintliche Meisterschaft auf einen bloßen Prozessablauf reduziert wird und die vertraute Routine vor den Augen der Maschine verblasst, bricht jener Boden weg, auf dem das Subjekt bisher sicher stand. Doch genau in dieser Ernüchterung geschieht eine unerwartete Verschiebung: Die Konfrontation mit der maschinellen Geschwindigkeit und ihrer emotionslosen Perfektion demaskiert nicht nur da",
       "distinctness": 0.213,
       "conceptAnchor": "erkenntnis",
@@ -617,6 +576,47 @@
           "sourceId": "MXEU7LJP-CD02711D",
           "question": "Wie lässt sich diese unhörbare Geste des Widerstands in eine Sprache übersetzen, die nicht sofort wieder zu den Akten der Verwaltung gelegt wird?",
           "score": 0.722
+        }
+      ]
+    },
+    {
+      "id": "ERK-V3N3I9",
+      "answerId": "MY61KJZT-13FDE911",
+      "answerEndpoint": "dialog",
+      "answerStatus": "approved",
+      "answerExcerpt": "Wenn die Öffnung ihres Antwortcharakters beraubt wird, verkümmert sie zu einem bloßen Sensor, der die Welt nur noch aufsaugt, ohne von ihr berührt zu werden [0c06195efe06]. In einer solchen algorithmisch glattgebügelten Landschaft verwandelt sich das lebendige Gegenüber in ein bloßes Datenobjekt, das zwar verarbeitet, aber nicht mehr empfangen wird. Die Technologie stellt uns zwar ununterbrochen W",
+      "distinctness": 0.207,
+      "conceptAnchor": "antwort",
+      "nodeIds": [
+        "antwort",
+        "öffnung"
+      ],
+      "resolveCount": 6,
+      "resolves": [
+        {
+          "sourceId": "MUZTGAEK-432FB6BC",
+          "question": "Welche Station müsste man aus einem der beiden Pfade nehmen, damit die Öffnung aufhört, eine Antwort zu sein?",
+          "score": 0.8
+        },
+        {
+          "sourceId": "MY61K7SR-3849F260",
+          "question": "Wie kann ein Denken, das sich ganz dem antwortenden Zwischen verschreibt, dem algorithmischen Sog entkommen, wenn selbst die Sprache immer mehr zu einem bloßen Signal degradiert wird?",
+          "score": 0.755
+        },
+        {
+          "sourceId": "MX968HRC-F28FDFF8",
+          "question": "Wie können Institutionen und Menschen heute jene verlorene Zeit verteidigen, die dem stummen Weltverhältnis abgerungen werden muss, um Resonanz überhaupt wieder einen Anfang zu geben [0c06195efe06]?",
+          "score": 0.753
+        },
+        {
+          "sourceId": "MXUXDRDK-6F56C9B2",
+          "question": "Kann ein System, das keinen Augenblick erleidet, jemals eine echte Antwort geben, oder verbleibt es stets im Echo einer ungelebten Vergangenheit?",
+          "score": 0.728
+        },
+        {
+          "sourceId": "MY61IH83-E17DF633",
+          "question": "Wie lässt sich jene verlorene Eigenfrequenz des Daseins in einer digital vernetzten Welt überhaupt noch bewahren, wenn die algorithmische Wiederholung längst an die Stelle der echten Antwort getreten ist [609556a53b66]?",
+          "score": 0.721
         }
       ]
     },
@@ -817,6 +817,6 @@
   "stats": {
     "total": 26,
     "confirmedFiltered": 115,
-    "curatedRef": 449
+    "curatedRef": 472
   }
 }

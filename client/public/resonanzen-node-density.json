@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-28T03:08:15.398Z",
+  "generatedAt": "2026-12-28T12:40:28.950Z",
   "perNode": {
     "resonanzvernunft": {
-      "count": 45,
+      "count": 43,
       "endpoints": {
         "dialog": 9,
-        "path-analyse": 29,
+        "path-analyse": 27,
         "analyse": 7
       }
     },
@@ -18,34 +18,34 @@
       }
     },
     "vernunft": {
-      "count": 20,
+      "count": 19,
       "endpoints": {
-        "path-analyse": 5,
         "analyse": 14,
-        "dialog": 1
+        "dialog": 1,
+        "path-analyse": 4
       }
     },
     "zwischen": {
-      "count": 28,
+      "count": 27,
       "endpoints": {
         "dialog": 2,
-        "path-analyse": 18,
-        "analyse": 8
+        "analyse": 8,
+        "path-analyse": 17
       }
     },
     "sprache": {
-      "count": 24,
+      "count": 23,
       "endpoints": {
-        "path-analyse": 7,
         "dialog": 11,
+        "path-analyse": 6,
         "analyse": 6
       }
     },
     "dasein": {
-      "count": 24,
+      "count": 23,
       "endpoints": {
-        "path-analyse": 19,
         "analyse": 4,
+        "path-analyse": 18,
         "dialog": 1
       }
     },
@@ -58,10 +58,10 @@
       }
     },
     "schweigen": {
-      "count": 34,
+      "count": 33,
       "endpoints": {
-        "path-analyse": 2,
         "dialog": 15,
+        "path-analyse": 1,
         "analyse": 17
       }
     },
@@ -106,11 +106,11 @@
       }
     },
     "bewusstsein": {
-      "count": 17,
+      "count": 16,
       "endpoints": {
-        "path-analyse": 8,
         "dialog": 1,
-        "analyse": 8
+        "analyse": 8,
+        "path-analyse": 7
       }
     },
     "moment": {
@@ -146,19 +146,19 @@
       }
     },
     "dialog": {
-      "count": 19,
+      "count": 18,
       "endpoints": {
-        "path-analyse": 5,
         "dialog": 9,
-        "analyse": 5
+        "analyse": 5,
+        "path-analyse": 4
       }
     },
     "ich-du": {
-      "count": 19,
+      "count": 18,
       "endpoints": {
-        "path-analyse": 5,
         "dialog": 5,
-        "analyse": 9
+        "analyse": 9,
+        "path-analyse": 4
       }
     },
     "antwort": {
@@ -202,19 +202,19 @@
       }
     },
     "selbst": {
-      "count": 27,
+      "count": 25,
       "endpoints": {
-        "path-analyse": 16,
         "dialog": 3,
+        "path-analyse": 14,
         "analyse": 8
       }
     },
     "andere": {
-      "count": 22,
+      "count": 21,
       "endpoints": {
-        "path-analyse": 5,
         "dialog": 8,
-        "analyse": 9
+        "analyse": 9,
+        "path-analyse": 4
       }
     },
     "welt": {
@@ -298,11 +298,11 @@
       }
     },
     "transformatives-drittes": {
-      "count": 17,
+      "count": 16,
       "endpoints": {
-        "path-analyse": 2,
         "analyse": 10,
-        "dialog": 5
+        "dialog": 5,
+        "path-analyse": 1
       }
     },
     "entfremdung": {
