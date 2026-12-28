@@ -55,7 +55,11 @@
       "werkVoiceScore": 0.7924111115039555,
       "corpusVoiceScore": 0.7253180731788581,
       "conceptVoiceScore": 0.7122168255495263,
-      "conceptAnchor": "resonanzvernunft"
+      "conceptAnchor": "resonanzvernunft",
+      "ai_score": 3,
+      "ai_score_reason": "Die Prosa imitiert den Tonfall gekonnt, verharrt jedoch im bloßen Paraphrasieren bekannter Motive ohne eigenen, zwingend hergeleiteten Denkschritt zur Leitfrage.",
+      "ai_score_at": "2026-12-28T12:37:09.004Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MY61MW5Z-87BE70C1",
