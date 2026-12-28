@@ -220,7 +220,11 @@
       "werkVoiceScore": 0.808563812146497,
       "corpusVoiceScore": 0.7370904650273655,
       "conceptVoiceScore": 0.6810914824341671,
-      "conceptAnchor": "erkenntnis"
+      "conceptAnchor": "erkenntnis",
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort paraphrasiert gekonnt das werktypische Motiv des Entzugs, bleibt gedanklich jedoch eine bloße Umdeutung des Verlusts in existenzielle Wachheit.",
+      "ai_score_at": "2026-12-28T12:37:32.402Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MY61L7U2-512E3519",
