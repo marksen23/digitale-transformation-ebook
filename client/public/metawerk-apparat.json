@@ -2,27 +2,29 @@
   "art": "begruendungsgang",
   "fassung": 1,
   "hinweis": "Formale Prüfungen sind gültig relativ zu Prämissen.",
-  "anzahl": 39,
+  "anzahl": 45,
   "thesen": [
     {
-      "id": "THS-als-gestaltungsprinzip-verlangt-der-resonanzimpe@v1",
+      "id": "THS-als-gestaltungsprinzip-verlangt-der-resonanzimpe@v2",
       "status": "aufgenommen",
       "art": "folgerung",
       "satz": "Als Gestaltungsprinzip verlangt der Resonanzimperativ die Veränderung von Systemstrukturen statt bloßer individueller Haltungen.",
       "zitat": "Er verlangt eine Veränderung der Strukturen, nicht nur der Haltungen.",
       "spannungen": [
         "resonanzimperativ-kritik"
-      ]
+      ],
+      "quelle": "QLL-werk-eaa7c351bc71-bestaetigt"
     },
     {
-      "id": "THS-auf-quantifizierung-optimierte-digitale-architek@v1",
+      "id": "THS-auf-quantifizierung-optimierte-digitale-architek@v2",
       "status": "aufgenommen",
       "art": "abgrenzung",
       "satz": "Auf Quantifizierung optimierte digitale Architekturen verwechseln reines Echo mit echter Resonanz.",
       "zitat": "Diese Metriken messen Schwingung ohne Transformation und verwechseln Echo mit Resonanz.",
       "spannungen": [
         "resonanzimperativ-kritik"
-      ]
+      ],
+      "quelle": "QLL-werk-6d4c9236aed8-bestaetigt"
     },
     {
       "id": "THS-bedingungen-der-moeglichkeit@v1",
@@ -36,44 +38,48 @@
       "quelle": "QLL-werk-68bec796a2be-bestaetigt"
     },
     {
-      "id": "THS-das-handlungsprinzip-der-praktischen-resonanzver@v1",
+      "id": "THS-das-handlungsprinzip-der-praktischen-resonanzver@v2",
       "status": "aufgenommen",
       "art": "these",
       "satz": "Das Handlungsprinzip der praktischen Resonanzvernunft besteht im Entfalten von Möglichkeiten, die durch die Begegnung aktualisiert werden.",
       "zitat": "Handeln ist das Entfalten von Möglichkeiten, die durch die Begegnung aktualisiert werden.",
       "spannungen": [
         "resonanzimperativ-kritik"
-      ]
+      ],
+      "quelle": "QLL-werk-bdedb9900f35-bestaetigt"
     },
     {
-      "id": "THS-der-resonanzimperativ-transformiert-kants-handlu@v1",
+      "id": "THS-der-resonanzimperativ-transformiert-kants-handlu@v2",
       "status": "aufgenommen",
       "art": "these",
       "satz": "Der Resonanzimperativ transformiert Kants Handlungsmaxime in das Gebot zur Bewahrung der Resonanzbedingungen.",
       "zitat": "Handle so, dass dein Handeln die Bedingungen der Möglichkeit von Resonanz bewahrt.",
       "spannungen": [
         "resonanzimperativ-kritik"
-      ]
+      ],
+      "quelle": "QLL-werk-2a59cd36a1a6-bestaetigt"
     },
     {
-      "id": "THS-die-eliminierung-von-widerstand-durch-friktionsl@v1",
+      "id": "THS-die-eliminierung-von-widerstand-durch-friktionsl@v2",
       "status": "aufgenommen",
       "art": "these",
       "satz": "Die Eliminierung von Widerstand durch friktionsloses Interface-Design zerstört die Ermöglichungsbedingung von Resonanz.",
       "zitat": "Ein Interface, das jeden Widerstand eliminiert, eliminiert damit auch die Bedingung der Möglichkeit von Resonanz.",
       "spannungen": [
         "resonanzimperativ-kritik"
-      ]
+      ],
+      "quelle": "QLL-werk-bba73f425ed3-bestaetigt"
     },
     {
-      "id": "THS-die-oekonomische-logik-des-ueberwachungskapitali@v1",
+      "id": "THS-die-oekonomische-logik-des-ueberwachungskapitali@v2",
       "status": "aufgenommen",
       "art": "abgrenzung",
       "satz": "Die ökonomische Logik des Überwachungskapitalismus untergräbt systematisch die formalen Bedingungen resonanter Erkenntnis.",
       "zitat": "Für die Resonanzvernunft ist diese Diagnose von fundamentaler Bedeutung, weil sie zeigt, dass die drei formalen Bedingungen resonanter Erkenntnis systematisch untergraben werden.",
       "spannungen": [
         "resonanzimperativ-kritik"
-      ]
+      ],
+      "quelle": "QLL-werk-aa9fc265c6b7-bestaetigt"
     },
     {
       "id": "THS-drei-formale-bedingungen@v2",
@@ -132,24 +138,26 @@
       "quelle": "QLL-werk-4a9c00c7f2bf-bestaetigt"
     },
     {
-      "id": "THS-praktische-resonanzvernunft-begreift-handeln-nic@v2",
+      "id": "THS-praktische-resonanzvernunft-begreift-handeln-nic@v3",
       "status": "aufgenommen",
       "art": "grundsatz",
       "satz": "Praktische Resonanzvernunft begreift Handeln nicht als zweckrationalen Eingriff eines isolierten Subjekts, sondern als Antwort.",
       "zitat": "Sie versteht Handeln nicht als Eingriff, sondern als Antwort.",
       "spannungen": [
         "resonanzimperativ-kritik"
-      ]
+      ],
+      "quelle": "QLL-werk-8ccdd09eeb91-bestaetigt"
     },
     {
-      "id": "THS-resonantes-handeln-im-digitalen-kontext-erforder@v1",
+      "id": "THS-resonantes-handeln-im-digitalen-kontext-erforder@v2",
       "status": "aufgenommen",
       "art": "these",
       "satz": "Resonantes Handeln im digitalen Kontext erfordert Offenheit, Irritierbarkeit und die Erfahrung von Widerständigkeit gegenüber der Technologie.",
       "zitat": "Resonantes Handeln erfüllt alle drei Bedingungen: Der Handelnde begegnet dem technologischen Anderen mit Offenheit (er weiß nicht im Voraus, was die Begegnung hervorbringen wird), lässt sich irritieren (er ist bereit, seine Absichten im Licht der maschinellen Antwort zu revidieren) und erfährt Widerständigkeit (die Maschine ist nicht bloß Werkzeug, sondern Gegenüber, das Eigenes einbringt).",
       "spannungen": [
         "resonanzimperativ-kritik"
-      ]
+      ],
+      "quelle": "QLL-werk-5ede1b8073a0-bestaetigt"
     },
     {
       "id": "THS-resonanz-ist-beziehungsgeschehen@v2",
@@ -229,7 +237,7 @@
         "THS-drei-formale-bedingungen@v2",
         "THS-verbindung-der-drei-bedingungen@v2"
       ],
-      "folgerung": "THS-die-eliminierung-von-widerstand-durch-friktionsl@v1",
+      "folgerung": "THS-die-eliminierung-von-widerstand-durch-friktionsl@v2",
       "karte": "Drei Bedingungen sind für Resonanz notwendig, und Widerständigkeit ist eine von ihnen. Fällt eine notwendige Bedingung weg, fällt mit ihr die Möglichkeit der Resonanz. Ein Interface, das jeden Widerstand beseitigt, nimmt der Resonanz also eine Bedingung.\n\nDer offene Schritt liegt im Wort Widerstand. Die Prämissen sprechen von der Widerständigkeit des Gegenübers, die Folgerung vom Widerstand in der Bedienung. Der Schluss trägt nur, wenn mit der Reibung der Bedienung auch das Fremde des Gegenübers verschwindet.",
       "spannungen": [
         "resonanzimperativ-kritik"
@@ -246,10 +254,10 @@
       "status": "aufgenommen",
       "schlussform": "abduktiv",
       "praemissen": [
-        "THS-die-eliminierung-von-widerstand-durch-friktionsl@v1",
-        "THS-resonantes-handeln-im-digitalen-kontext-erforder@v1"
+        "THS-die-eliminierung-von-widerstand-durch-friktionsl@v2",
+        "THS-resonantes-handeln-im-digitalen-kontext-erforder@v2"
       ],
-      "folgerung": "THS-die-oekonomische-logik-des-ueberwachungskapitali@v1",
+      "folgerung": "THS-die-oekonomische-logik-des-ueberwachungskapitali@v2",
       "karte": "Resonantes Handeln setzt die Konfrontation mit Widerständigkeit voraus. Wenn technische Architekturen systematisch auf Friktionslosigkeit ausgelegt sind und Widerstände tilgen, werden damit die Bedingungen für ein solches Handeln untergraben. Diese Zerstörung der Ermöglichungsbedingungen deckt sich mit der ökonomischen Logik des Überwachungskapitalismus, der auf reibungslose Verhaltensvorhersage statt auf störende Resonanzmomente setzt.",
       "spannungen": [
         "resonanzimperativ-kritik"
@@ -266,9 +274,9 @@
       "status": "aufgenommen",
       "schlussform": "deduktiv",
       "praemissen": [
-        "THS-praktische-resonanzvernunft-begreift-handeln-nic@v2"
+        "THS-praktische-resonanzvernunft-begreift-handeln-nic@v3"
       ],
-      "folgerung": "THS-das-handlungsprinzip-der-praktischen-resonanzver@v1",
+      "folgerung": "THS-das-handlungsprinzip-der-praktischen-resonanzver@v2",
       "karte": "Versteht man Handeln nicht mehr als isolierten Eingriff eines Subjekts in eine objektive Außenwelt, sondern als antwortenden Bezug, transformiert sich das Handlungsprinzip. Das Agieren erweist sich dann als Vollzug und Entfaltung latenter Möglichkeiten, die erst im Beziehungsgeschehen der Begegnung freigesetzt werden.",
       "spannungen": [
         "resonanzimperativ-kritik"
@@ -288,7 +296,7 @@
         "THS-resonanzimperativ@v2",
         "THS-kants-imperativ-wird-transformiert@v1"
       ],
-      "folgerung": "THS-der-resonanzimperativ-transformiert-kants-handlu@v1",
+      "folgerung": "THS-der-resonanzimperativ-transformiert-kants-handlu@v2",
       "karte": "Der Grundsatz sagt, was geboten ist: die Bedingungen der Möglichkeit von Resonanz zu bewahren. Die zweite Prämisse sagt, wie sich dieses Gebot zu Kant verhält: Es übersetzt den kategorischen Imperativ nicht, es transformiert ihn. Beides zusammen ergibt die Folgerung.\n\nDer Schritt ist kurz, denn Folgerung und Grundsatz berufen sich auf dieselbe Werkzeile. Er ordnet das Gebot ein und begründet es nicht. Ob die Transformation Kant gerecht wird, ist hier nicht geprüft.",
       "spannungen": [
         "resonanzimperativ-kritik"
@@ -309,7 +317,7 @@
         "THS-echo-kammer-erfuellt-keine-bedingung@v1",
         "THS-echo-kammer-normalfall-der-quantifizierung@v1"
       ],
-      "folgerung": "THS-auf-quantifizierung-optimierte-digitale-architek@v1",
+      "folgerung": "THS-auf-quantifizierung-optimierte-digitale-architek@v2",
       "karte": "Ohne die drei Bedingungen gibt es keine Resonanz, und die Echo-Kammer erfüllt keine von ihnen. Sie ist zugleich der Normalfall einer Architektur, die auf Quantifizierung optimiert. Im Normalfall bringt eine solche Architektur also Echo hervor und keine Resonanz.\n\nDass sie beides verwechselt, folgt daraus nicht zwingend. Es ist die Deutung, die erklärt, warum die Messwerte das Echo als Erfolg verbuchen. Deshalb heißt die Schlussform abduktiv.",
       "spannungen": [
         "resonanzimperativ-kritik"
@@ -326,10 +334,10 @@
       "status": "aufgenommen",
       "schlussform": "abduktiv",
       "praemissen": [
-        "THS-auf-quantifizierung-optimierte-digitale-architek@v1",
-        "THS-resonantes-handeln-im-digitalen-kontext-erforder@v1"
+        "THS-auf-quantifizierung-optimierte-digitale-architek@v2",
+        "THS-resonantes-handeln-im-digitalen-kontext-erforder@v2"
       ],
-      "folgerung": "THS-die-oekonomische-logik-des-ueberwachungskapitali@v1",
+      "folgerung": "THS-die-oekonomische-logik-des-ueberwachungskapitali@v2",
       "karte": "Digitale Architekturen, die auf reine Quantifizierung ausgerichtet sind, erzeugen bloßes Echo statt transformativer Resonanz. Da resonantes Handeln jedoch Offenheit, Irritierbarkeit und erfahrbaren Widerstand voraussetzt, stützt der Befund der Quantifizierung die übergeordnete Diagnose, wonach die ökonomische Logik des Überwachungskapitalismus die formalen Bedingungen resonanter Erkenntnis systematisch untergräbt.",
       "spannungen": [
         "resonanzimperativ-kritik"
@@ -348,9 +356,9 @@
       "praemissen": [
         "THS-drei-formale-bedingungen@v2",
         "THS-verbindung-der-drei-bedingungen@v2",
-        "THS-praktische-resonanzvernunft-begreift-handeln-nic@v2"
+        "THS-praktische-resonanzvernunft-begreift-handeln-nic@v3"
       ],
-      "folgerung": "THS-resonantes-handeln-im-digitalen-kontext-erforder@v1",
+      "folgerung": "THS-resonantes-handeln-im-digitalen-kontext-erforder@v2",
       "karte": "Der erste Satz nennt drei notwendige Bedingungen resonanter Erkenntnis, der zweite nennt sie beim Namen und macht an ihrer Verbindung den Unterschied zwischen Echo und Antwort fest. Der dritte Satz begreift Handeln als Antwort. Ein Handeln, das Antwort ist und nicht Echo, braucht deshalb alle drei: Offenheit, Irritierbarkeit und Widerständigkeit.\n\nDer offene Schritt ist der Übergang vom Erkennen zum Handeln. Er hängt daran, dass „Antwort“ in beiden Sätzen dasselbe meint.",
       "spannungen": [
         "resonanzimperativ-kritik"
@@ -367,9 +375,9 @@
       "status": "aufgenommen",
       "schlussform": "transzendental",
       "praemissen": [
-        "THS-der-resonanzimperativ-transformiert-kants-handlu@v1"
+        "THS-der-resonanzimperativ-transformiert-kants-handlu@v2"
       ],
-      "folgerung": "THS-als-gestaltungsprinzip-verlangt-der-resonanzimpe@v1",
+      "folgerung": "THS-als-gestaltungsprinzip-verlangt-der-resonanzimpe@v2",
       "karte": "Wird der kategorische Imperativ dahingehend transformiert, dass das Handeln die Bedingungen der Möglichkeit von Resonanz bewahren muss, zielt das Gebot nicht bloß auf eine innere Haltung des Subjekts. Da Resonanzbedingungen in materiellen und soziotechnischen Kontexten verankert sind, erfordert ihre Ermöglichung und Bewahrung die aktive Gestaltung und Veränderung der institutionellen und technischen Strukturen selbst.",
       "spannungen": [
         "resonanzimperativ-kritik"
@@ -451,6 +459,17 @@
       "werk_anker": "werk:567ba07a0bfc"
     },
     {
+      "id": "QLL-werk-5ede1b8073a0-bestaetigt",
+      "status": "aufgenommen",
+      "typ": "werk",
+      "stelle": {
+        "angabe": "Teil VI, Praktische Resonanzvernunft, Chunk 5ede1b8073a0",
+        "bestaetigt_von": "Markus"
+      },
+      "nachweis": "Werkstelle Teil VI, Praktische Resonanzvernunft, Chunk 5ede1b8073a0. Das Zitat steht wörtlich in diesem Chunk. Die Stelle ist mechanisch geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil VI, Praktische Resonanzvernunft, Chunk 5ede1b8073a0, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
+      "werk_anker": "werk:5ede1b8073a0"
+    },
+    {
       "id": "QLL-werk-68bec796a2be-bestaetigt",
       "status": "aufgenommen",
       "typ": "werk",
@@ -495,6 +514,17 @@
       "werk_anker": "werk:7639b78b292d"
     },
     {
+      "id": "QLL-werk-8ccdd09eeb91-bestaetigt",
+      "status": "aufgenommen",
+      "typ": "werk",
+      "stelle": {
+        "angabe": "Teil VI, Praktische Resonanzvernunft, Chunk 8ccdd09eeb91",
+        "bestaetigt_von": "Markus"
+      },
+      "nachweis": "Werkstelle Teil VI, Praktische Resonanzvernunft, Chunk 8ccdd09eeb91. Das Zitat steht wörtlich in diesem Chunk. Die Stelle ist mechanisch geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil VI, Praktische Resonanzvernunft, Chunk 8ccdd09eeb91, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
+      "werk_anker": "werk:8ccdd09eeb91"
+    },
+    {
       "id": "QLL-werk-8cdc339bbc16-bestaetigt",
       "status": "aufgenommen",
       "typ": "werk",
@@ -515,6 +545,50 @@
       },
       "nachweis": "Werkstelle Teil V, Resonanzvernunft, Chunk 9445a26ea0db. Das Zitat dieser Quelle ist wörtlich derselbe Chunk. Weitere Sätze aus derselben Stelle tragen die Thesen, die hierher zeigen. Die Stelle ist mechanisch am Chunk geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil V, Resonanzvernunft, Chunk 9445a26ea0db, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
       "werk_anker": "werk:9445a26ea0db"
+    },
+    {
+      "id": "QLL-werk-aa9fc265c6b7-bestaetigt",
+      "status": "aufgenommen",
+      "typ": "werk",
+      "stelle": {
+        "angabe": "Teil VI, Praktische Resonanzvernunft, Chunk aa9fc265c6b7",
+        "bestaetigt_von": "Markus"
+      },
+      "nachweis": "Werkstelle Teil VI, Praktische Resonanzvernunft, Chunk aa9fc265c6b7. Das Zitat steht wörtlich in diesem Chunk. Die Stelle ist mechanisch geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil VI, Praktische Resonanzvernunft, Chunk aa9fc265c6b7, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
+      "werk_anker": "werk:aa9fc265c6b7"
+    },
+    {
+      "id": "QLL-werk-bba73f425ed3-bestaetigt",
+      "status": "aufgenommen",
+      "typ": "werk",
+      "stelle": {
+        "angabe": "Teil VI, Praktische Resonanzvernunft, Chunk bba73f425ed3",
+        "bestaetigt_von": "Markus"
+      },
+      "nachweis": "Werkstelle Teil VI, Praktische Resonanzvernunft, Chunk bba73f425ed3. Das Zitat steht wörtlich in diesem Chunk. Die Stelle ist mechanisch geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil VI, Praktische Resonanzvernunft, Chunk bba73f425ed3, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
+      "werk_anker": "werk:bba73f425ed3"
+    },
+    {
+      "id": "QLL-werk-bdedb9900f35-bestaetigt",
+      "status": "aufgenommen",
+      "typ": "werk",
+      "stelle": {
+        "angabe": "Teil VI, Praktische Resonanzvernunft, Chunk bdedb9900f35",
+        "bestaetigt_von": "Markus"
+      },
+      "nachweis": "Werkstelle Teil VI, Praktische Resonanzvernunft, Chunk bdedb9900f35. Das Zitat steht wörtlich in diesem Chunk. Die Stelle ist mechanisch geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil VI, Praktische Resonanzvernunft, Chunk bdedb9900f35, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
+      "werk_anker": "werk:bdedb9900f35"
+    },
+    {
+      "id": "QLL-werk-eaa7c351bc71-bestaetigt",
+      "status": "aufgenommen",
+      "typ": "werk",
+      "stelle": {
+        "angabe": "Teil VI, Praktische Resonanzvernunft, Chunk eaa7c351bc71",
+        "bestaetigt_von": "Markus"
+      },
+      "nachweis": "Werkstelle Teil VI, Praktische Resonanzvernunft, Chunk eaa7c351bc71. Das Zitat steht wörtlich in diesem Chunk. Die Stelle ist mechanisch geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil VI, Praktische Resonanzvernunft, Chunk eaa7c351bc71, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
+      "werk_anker": "werk:eaa7c351bc71"
     }
   ],
   "einwaende": [],
