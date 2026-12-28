@@ -59,8 +59,8 @@ unabhängige Belege.
       5 alte sind weg, 5 neue hängen an vier Zwischenschritten
 - [x] Herleitungen freigegeben, `THS-verbindung-der-drei-bedingungen@v2` als fünfter
       Grundsatz gesetzt (Markus, 28.12.2026). Es bleiben 7 Warnungen
-- [ ] Werkstellen `QLL-werk-6eb36a53fcdb`, `QLL-werk-4a428860ff21` und
-      `QLL-werk-6d4c9236aed8` bestätigen (`--stelle`), sonst fehlt der Beleg auf der Seite
+- [x] Werkstellen zum fünften Grundsatz und zu den beiden Sätzen über die Echo-Kammer
+      bestätigt und veröffentlicht (Markus, 28.12.2026)
 - [x] Werkstellen zu Grundsatz 3 und 4 bestätigt und veröffentlicht (Markus, 28.12.2026)
 - [ ] Lesarten bestätigen, danach formale Prüfung einzelner Argumente
 - [ ] Ausgabe A2, wenn genug Neues geprüft ist
