@@ -16,6 +16,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import {
   CONFIG_FIELDS,
   resolveAutoCurateConfig,
+  resolveAutoPromoteConfig,
   resolveConceptNewConfig,
 } from "../lib/adminConfig";
 
@@ -42,11 +43,20 @@ describe("adminConfig · Defaults", () => {
     expect(neu.distinctMin).toBe(feld("CONCEPT_NEW_DISTINCT_MIN"));
     expect(neu.evidenceSim).toBe(feld("CONCEPT_NEW_EVIDENCE_SIM"));
     expect(neu.evidenceMin).toBe(feld("CONCEPT_NEW_EVIDENCE_MIN"));
+
+    expect((await resolveAutoPromoteConfig()).max).toBe(feld("AUTO_PROMOTE_EDGE_MAX"));
   });
 
   it("lässt die Env-Variable vor dem Default gelten", async () => {
     process.env.AUTO_CURATE_AI_MIN = "4.5";
     expect((await resolveAutoCurateConfig()).aiMin).toBe(4.5);
+  });
+
+  it("lässt den Automaten aus, wenn die Env-Variable keine Zahl ist", async () => {
+    process.env.AUTO_PROMOTE_EDGE_MAX = "an";
+    expect((await resolveAutoPromoteConfig()).max).toBe(0);
+    process.env.AUTO_PROMOTE_EDGE_MAX = "2.9";
+    expect((await resolveAutoPromoteConfig()).max).toBe(2);
   });
 
   it("hält jeden Default in seinen eigenen Grenzen", () => {

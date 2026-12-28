@@ -101,6 +101,8 @@ function main(): void {
       dynamicNodes: dynamic.length,
       staticEdges: EDGES.length + LEITMOTIV_EDGES.length,
       promotedEdges: promoted.length,
+      // Vom Automaten erhoben (Phase D), nicht von Hand.
+      autoPromotedEdges: promoted.filter(e => e.actor === "auto").length,
     },
   };
 

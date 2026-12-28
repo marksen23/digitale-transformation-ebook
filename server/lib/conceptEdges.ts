@@ -90,6 +90,16 @@ async function fetchEdges(token: string): Promise<{ file: EdgesFile; sha: string
   return { file: JSON.parse(content), sha: data.sha };
 }
 
+/**
+ * Der Stand der Schicht, wie ihn der nächste Schreibvorgang sähe: über die
+ * Contents-API, nicht über Raw (das hinkt Minuten nach).
+ */
+export async function readEdgeLayer(): Promise<EdgeLayer> {
+  const token = process.env.GITHUB_TOKEN;
+  if (!token) throw new Error("GITHUB_TOKEN fehlt — erhobene Kanten nicht lesbar");
+  return layerOf((await fetchEdges(token)).file);
+}
+
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 
 const MAX_ATTEMPTS = 8;

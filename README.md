@@ -102,7 +102,7 @@ Nichts davon ins Repo. Leer oder nicht gesetzt heißt der Default in der letzten
 | `GEMINI_API_KEYS` | optional | Komma-Liste weiterer Gemini-Keys | Nur die beiden oben |
 | `ANTHROPIC_API_KEY` | Render, Actions Secret | Claude-Notnagel und `*_BACKEND=claude` | Notnagel und Claude-Kuratierung aus |
 | `GITHUB_TOKEN` | Render (PAT, Scope `repo`) | Korpus-Schreiben, Live-Append | Antworten bleiben flüchtig. In Actions ist das der eingebaute Token |
-| `ADMIN_TOKEN` | Render **und** GitHub Actions Secret, derselbe Wert | `/admin`. Auto-Curate (`.github/workflows/auto-curate.yml`) bricht ohne das Secret rot ab | Kein Admin, keine tägliche Kuratierung |
+| `ADMIN_TOKEN` | Render **und** GitHub Actions Secret, derselbe Wert | `/admin`. Auto-Curate (`.github/workflows/auto-curate.yml`) und der Lauf „Reife Kanten erheben" (`auto-promote-edges.yml`) brechen ohne das Secret rot ab | Kein Admin, keine tägliche Kuratierung |
 
 ### Kosten, Speicher, Messung
 
