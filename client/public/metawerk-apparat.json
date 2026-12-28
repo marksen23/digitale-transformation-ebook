@@ -2,7 +2,7 @@
   "art": "begruendungsgang",
   "fassung": 1,
   "hinweis": "Formale Prüfungen sind gültig relativ zu Prämissen.",
-  "anzahl": 36,
+  "anzahl": 39,
   "thesen": [
     {
       "id": "THS-als-gestaltungsprinzip-verlangt-der-resonanzimpe@v1",
@@ -95,7 +95,8 @@
       "zitat": "Die Echo-Kammer erfüllt keine der drei Bedingungen.",
       "spannungen": [
         "resonanzimperativ-kritik"
-      ]
+      ],
+      "quelle": "QLL-werk-4a428860ff21-bestaetigt"
     },
     {
       "id": "THS-echo-kammer-normalfall-der-quantifizierung@v1",
@@ -105,7 +106,8 @@
       "zitat": "ist kein Randphänomen, sondern der Normalfall einer Architektur, die auf Quantifizierung optimiert.",
       "spannungen": [
         "resonanzimperativ-kritik"
-      ]
+      ],
+      "quelle": "QLL-werk-6d4c9236aed8-bestaetigt"
     },
     {
       "id": "THS-kants-imperativ-wird-transformiert@v1",
@@ -202,7 +204,8 @@
       "spannungen": [
         "epistemologische-wendung-rosa",
         "resonanzimperativ-kritik"
-      ]
+      ],
+      "quelle": "QLL-werk-6eb36a53fcdb-bestaetigt"
     },
     {
       "id": "THS-verschiebung-zur-antwortfrage@v1",
@@ -415,6 +418,17 @@
       "werk_anker": "werk:2a59cd36a1a6"
     },
     {
+      "id": "QLL-werk-4a428860ff21-bestaetigt",
+      "status": "aufgenommen",
+      "typ": "werk",
+      "stelle": {
+        "angabe": "Teil V, Resonanzvernunft, Chunk 4a428860ff21",
+        "bestaetigt_von": "Markus"
+      },
+      "nachweis": "Werkstelle Teil V, Resonanzvernunft, Chunk 4a428860ff21. Das Zitat steht wörtlich in diesem Chunk. Die Stelle ist mechanisch geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil V, Resonanzvernunft, Chunk 4a428860ff21, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
+      "werk_anker": "werk:4a428860ff21"
+    },
+    {
       "id": "QLL-werk-4a9c00c7f2bf-bestaetigt",
       "status": "aufgenommen",
       "typ": "werk",
@@ -446,6 +460,28 @@
       },
       "nachweis": "Werkstelle Teil V, Resonanzvernunft, Chunk 68bec796a2be. Das Zitat dieser Quelle ist wörtlich derselbe Chunk. Weitere Sätze aus derselben Stelle tragen die Thesen, die hierher zeigen. Die Stelle ist mechanisch am Chunk geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil V, Resonanzvernunft, Chunk 68bec796a2be, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
       "werk_anker": "werk:68bec796a2be"
+    },
+    {
+      "id": "QLL-werk-6d4c9236aed8-bestaetigt",
+      "status": "aufgenommen",
+      "typ": "werk",
+      "stelle": {
+        "angabe": "Teil VI, Praktische Resonanzvernunft, Chunk 6d4c9236aed8",
+        "bestaetigt_von": "Markus"
+      },
+      "nachweis": "Werkstelle Teil VI, Praktische Resonanzvernunft, Chunk 6d4c9236aed8. Das Zitat steht wörtlich in diesem Chunk. Die Stelle ist mechanisch geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil VI, Praktische Resonanzvernunft, Chunk 6d4c9236aed8, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
+      "werk_anker": "werk:6d4c9236aed8"
+    },
+    {
+      "id": "QLL-werk-6eb36a53fcdb-bestaetigt",
+      "status": "aufgenommen",
+      "typ": "werk",
+      "stelle": {
+        "angabe": "Teil V, Resonanzvernunft, Chunk 6eb36a53fcdb",
+        "bestaetigt_von": "Markus"
+      },
+      "nachweis": "Werkstelle Teil V, Resonanzvernunft, Chunk 6eb36a53fcdb. Das Zitat steht wörtlich in diesem Chunk. Die Stelle ist mechanisch geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil V, Resonanzvernunft, Chunk 6eb36a53fcdb, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
+      "werk_anker": "werk:6eb36a53fcdb"
     },
     {
       "id": "QLL-werk-7639b78b292d-bestaetigt",
