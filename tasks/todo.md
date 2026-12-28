@@ -76,7 +76,7 @@ unabhängige Belege.
       `modalitaet` am Entwurf und im Entwurfs-PR
 - [x] Zweiter echter Lauf: Teil VII, relationale Ontologie (#290). Acht Sätze, acht Quellen,
       drei berichtigt. Keine Einschränkung verloren, ein Fehlalarm („kann nicht“) behoben
-- [ ] Teil VII, relationale Ontologie: acht Sätze freigeben, acht Werkstellen bestätigen (Markus)
+- [x] Teil VII, relationale Ontologie: acht Sätze freigegeben, acht Werkstellen bestätigt (Markus)
 - [x] Werkstellen zu Grundsatz 3 und 4 bestätigt und veröffentlicht (Markus, 28.12.2026)
 - [ ] Lesarten bestätigen, danach formale Prüfung einzelner Argumente
 - [ ] Ausgabe A2, wenn genug Neues geprüft ist
