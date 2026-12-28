@@ -158,6 +158,51 @@ describe("needsKernsatzEnBuild", () => {
   });
 });
 
+describe("Bau mit einer fehlenden Übersetzung", () => {
+  /** Das echte Script in einem Verzeichnis mit einem übersetzten und einem offenen Kernsatz. */
+  function baue(...args: string[]) {
+    const root = path.resolve(__dirname, "../..");
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kernsatz-en-"));
+    const schreibe = (rel: string, inhalt: string) => {
+      fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true });
+      fs.writeFileSync(path.join(dir, rel), inhalt);
+    };
+    for (const rel of ["scripts/build-kernsatz-en.ts", "scripts/lib/kernsatz-en-utils.ts"]) {
+      schreibe(rel, fs.readFileSync(path.join(root, rel), "utf8"));
+    }
+    schreibe("package.json", JSON.stringify({ type: "module" }));
+    schreibe("client/public/resonanzen-erkenntnisse.json", JSON.stringify({ erkenntnisse: [de("A"), de("B")] }));
+    schreibe("content/i18n/kernsaetze.en.json", JSON.stringify({ items: [en("A")] }));
+    const output = path.join(dir, "output.txt");
+    const env = { ...process.env, GITHUB_OUTPUT: output };
+    delete env.GITHUB_STEP_SUMMARY;
+    const result = spawnSync("pnpm", ["exec", "tsx", path.join(dir, "scripts/build-kernsatz-en.ts"), ...args], {
+      cwd: root, encoding: "utf8", env,
+    });
+    const datei = path.join(dir, "client/public/resonanzen-erkenntnisse-en.json");
+    const ids = fs.existsSync(datei)
+      ? (JSON.parse(fs.readFileSync(datei, "utf8")) as { items: Array<{ id: string }> }).items.map(i => i.id)
+      : null;
+    const outputs = fs.readFileSync(output, "utf8");
+    fs.rmSync(dir, { recursive: true });
+    return { status: result.status, stderr: result.stderr, ids, outputs };
+  }
+
+  it("meldend: schreibt die vorhandenen, nennt die offene und bricht nicht ab", () => {
+    const r = baue("--report-only");
+    expect(r.status, r.stderr).toBe(0);
+    expect(r.ids).toEqual(["A"]);
+    expect(r.outputs).toContain("open=1\n");
+    expect(r.stderr).toContain("DE: DE B");
+  });
+
+  it("streng: bricht ab und schreibt nichts", () => {
+    const r = baue();
+    expect(r.status).toBe(1);
+    expect(r.ids).toBeNull();
+  });
+});
+
 describe("sameExceptTimestamp", () => {
   const payload = (ts: string, n: number) =>
     JSON.stringify({ generatedAt: ts, kind: "translation", items: Array(n).fill({ id: "A" }) });

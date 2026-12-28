@@ -37,8 +37,11 @@ unabhängige Belege.
 - [x] Ein Rebuild am Ende statt einer je Eintrag; Frische-Alarm liest `korpus-live`
 - [ ] Grok-Bot abschalten (kann nur Markus)
 - [ ] Nach dem nächsten Leser-Lauf: genau ein Rebuild, Issue #188 geschlossen
-- [ ] Issue #202: kein Rückstand mehr (`missing=0`), kann zu. Der Sonntagslauf
-      wird aber wieder rot, sobald ein neuer Kernsatz ohne Übersetzung entsteht.
+- [x] Issue #202: kein Rückstand mehr. Eine fehlende Übersetzung wird jetzt
+      gemeldet, statt den Sonntagslauf zu verwerfen; ein grüner Lauf schließt
+      sein Issue selbst. Sichtbar bleibt sie am roten Sync-PR nach `main`.
+- [ ] `freiheit ↔ selbst`: Master am 20.12. verloren (#202), am 27.12. an der
+      Textprüfung gescheitert. Nächster Versuch Sonntag, 03.01.2027.
 
 ## 4. Kanten automatisch erheben (Phase D)
 

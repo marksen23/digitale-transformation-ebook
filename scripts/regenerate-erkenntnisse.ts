@@ -499,7 +499,7 @@ async function main(): Promise<void> {
     ? synthesized.filter(s => !masterGate.failures.some(f => f.id === s.id))
     : [];
   if (synthesized.length > 0 && !masterGate.pass) {
-    console.log(`[regenerate-erkenntnisse] Master nicht veröffentlicht, Score ${masterGate.score.toFixed(2)}`);
+    console.log(`[regenerate-erkenntnisse] Master nicht veröffentlicht, Score ${masterGate.score.toFixed(2)}: ${masterGate.failures.map(f => `${f.id} (${f.checks.join(", ")})`).join("; ")}`);
   }
   for (const s of mastersOut) {
     const md = renderMasterMarkdown({

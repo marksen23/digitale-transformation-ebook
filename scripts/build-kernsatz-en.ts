@@ -9,7 +9,7 @@
  *                   geschrieben. Für lokale Läufe und harte Gates.
  *   --report-only   meldend — schreibt, was vorhanden ist, listet die fehlenden
  *                   mit deutschem Kernsatz auf und endet mit 0. Für
- *                   validate-corpus.yml: ein frisch veröffentlichter Kernsatz
+ *                   validate-corpus.yml und regenerate-erkenntnisse.yml: ein frisch veröffentlichter Kernsatz
  *                   ohne Übersetzung darf die Korpus-Automatik (Tages-Snapshot,
  *                   Live-Append-Rebuild) nicht blockieren — sichtbar werden
  *                   muss er trotzdem, und genau das war bis 2026-12-02 nicht
@@ -89,6 +89,7 @@ if (PLAN) {
 const german = JSON.parse(fs.readFileSync(germanPath, "utf8")) as GermanFile;
 const source = JSON.parse(fs.readFileSync(sourcePath, "utf8")) as SourceFile;
 const { items, missing } = matchTranslations(german.erkenntnisse ?? [], source.items ?? []);
+writeOutput("open", String(missing.length));
 
 if (missing.length) {
   // Direkt verwertbar: ID + deutscher Kernsatz, damit die Übersetzung ohne
