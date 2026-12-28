@@ -3690,7 +3690,9 @@ export default function ConceptGraphPage({ onClose }: ConceptGraphPageProps) {
             top: calc(48px + 5rem) !important;
             left: 0 !important;
             right: auto !important;
-            bottom: 0 !important;
+            /* Wie auf Mobile: sonst liegt das Eingabefeld des Dialogs unter
+               der Footer-Leiste. */
+            bottom: ${FOOTER_CLEARANCE} !important;
             width: clamp(240px, 28vw, 320px) !important;
             max-width: none !important;
             min-width: 0 !important;

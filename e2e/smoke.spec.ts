@@ -345,3 +345,24 @@ test("Frage zum Kapitel sprechen: Text landet im Feld, Fehler werden gesagt", as
   await page.getByRole("button", { name: "Frage sprechen" }).click();
   await expect(page.getByRole("alert")).toContainText("Mikrofon nicht frei");
 });
+
+test("Begriffsnetz: die Fußleiste verdeckt kein Werkzeugfenster", async ({ page }) => {
+  for (const [width, height] of [[1280, 850], [1024, 620], [375, 740]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/begriffsnetz");
+    const panel = page.locator(".concept-workfunc-panel");
+    for (const tool of ["◎", "⚡", "◈"]) {
+      const button = page.locator(".concept-workfunc-group button", { hasText: tool });
+      await button.click();
+      await expect(panel).toBeVisible();
+      // Das Fenster gleitet beim Öffnen hinein, deshalb auf die Endlage warten.
+      await expect.poll(async () => {
+        const [box, footer] = [await panel.boundingBox(), await page.getByRole("contentinfo").boundingBox()];
+        return box!.y + box!.height - footer!.y;
+      }, { message: `${tool} bei ${width}px` }).toBeLessThanOrEqual(1);
+      if (tool === "◎") await expect(page.getByPlaceholder(/Frage eingeben/)).toBeInViewport({ ratio: 1 });
+      await page.locator(".concept-workfunc-group button", { hasText: "✕" }).click();
+      await expect(panel).toHaveCount(0);
+    }
+  }
+});
