@@ -321,7 +321,11 @@
       "werkVoiceScore": 0.8194523303253889,
       "corpusVoiceScore": 0.7470033314338048,
       "conceptVoiceScore": 0.7189395338516891,
-      "conceptAnchor": "antwort"
+      "conceptAnchor": "antwort",
+      "ai_score": 3,
+      "ai_score_reason": "Sprachlich stimmig, doch inhaltlich bloß paraphrasierend statt analytisch herleitend; die eigentliche Frage nach der spezifischen Station bleibt gänzlich unbeantwortet.",
+      "ai_score_at": "2026-12-28T12:37:45.288Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MY61K7SR-3849F260",
