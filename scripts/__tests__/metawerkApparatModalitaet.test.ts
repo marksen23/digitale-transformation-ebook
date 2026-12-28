@@ -38,6 +38,17 @@ describe("verlorene Einschränkung", () => {
     expect(verloreneEinschraenkung("Absicht ist nicht notwendig.", "Absicht muss nicht vorliegen.")).toBeNull();
   });
 
+  it("liest „kann nicht“ als Verneinung, nicht als offene Aussage", () => {
+    // Der Fehlalarm aus dem ersten Lauf mit dieser Prüfung (#290).
+    expect(verloreneEinschraenkung("Das Dritte entzieht sich der Herstellung.", "Es kann nicht hergestellt werden.")).toBeNull();
+    expect(verloreneEinschraenkung("Es bleibt unverfügbar.", "weil es sich nicht erzwingen lassen kann.")).toBeNull();
+    // Offen bleibt offen, auch wenn ein „nicht“ in der Nähe steht.
+    expect(verloreneEinschraenkung("Sie wirkt.", "Sie kann nicht nur stören, sondern öffnen.")).toBe("kann");
+    expect(verloreneEinschraenkung("Sie ist konstitutiv.", "dass sie nicht akzidentell, sondern konstitutiv sein kann.")).toBe("kann");
+    // Und aus einer Möglichkeit darf auch keine Unmöglichkeit werden.
+    expect(verloreneEinschraenkung("Sie kann nicht antworten.", "Sie kann antworten.")).toBe("kann");
+  });
+
   it("hält Wortteile nicht für Einschränkungen", () => {
     expect(verloreneEinschraenkung("Das ist bekannt.", "Das ist bekannt und unmöglich zu leugnen.")).toBeNull();
   });

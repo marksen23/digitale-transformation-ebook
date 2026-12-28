@@ -204,7 +204,10 @@ describe("Pilot: Spannung 2, Teil V 1.3", () => {
   // (9 statt 5), obwohl nichts kaputt war. Geprüft wird jetzt die REGEL: eine Prämisse
   // ohne Grundsatz-Rang und ohne tragendes Argument wird gewarnt, eine getragene nicht.
   it("warnt bei jeder Prämisse, die weder Grundsatz noch Folgerung eines Arguments ist", () => {
-    expect(probs.filter(p => p.regel !== "unbegruendete-praemisse")).toEqual([]);
+    // Nur Fehler sperren. Eine andere Warnung ist ein Hinweis an den Leser: hier
+    // stand „keine außer dieser“, und der erste Hinweis `modalitaet` an einem
+    // Entwurf machte dessen CI rot (#290).
+    expect(probs.filter(p => p.schwere === "fehler")).toEqual([]);
 
     // Der geltende Stand: ein Grundsatz `@v2` löst die Prämisse `@v1` ab.
     const stand = geltenderStand(bestand.dateien.map(d => d.rec));
