@@ -2,7 +2,7 @@
   "art": "begruendungsgang",
   "fassung": 1,
   "hinweis": "Formale Prüfungen sind gültig relativ zu Prämissen.",
-  "anzahl": 58,
+  "anzahl": 74,
   "thesen": [
     {
       "id": "THS-als-gestaltungsprinzip-verlangt-der-resonanzimpe@v2",
@@ -71,6 +71,28 @@
       "quelle": "QLL-werk-bdedb9900f35-bestaetigt"
     },
     {
+      "id": "THS-das-transformative-dritte-ist-wesentlich-unverfu@v2",
+      "status": "aufgenommen",
+      "art": "these",
+      "satz": "Das transformative Dritte ist wesentlich unverfügbar und entzieht sich der Herstellung und Reproduktion.",
+      "zitat": "Das transformative Dritte ist wesentlich unverfügbar. Es kann nicht hergestellt werden, weil Herstellung Intentionalität und Vorhersagbarkeit voraussetzt — genau das, was die Offenheit des Ausgangs ausschließt. Es kann nicht reproduziert werden, weil jede Begegnung ihre eigene Konstellation bildet.",
+      "spannungen": [
+        "relationale-ontologie-asymmetrie"
+      ],
+      "quelle": "QLL-werk-f00d0c8c5775-bestaetigt"
+    },
+    {
+      "id": "THS-das-zwischen-ist-der-ort-an-dem-sich-die-relata@v2",
+      "status": "aufgenommen",
+      "art": "these",
+      "satz": "Das Zwischen ist der Ort, an dem sich die Relata als das konstituieren, was sie in dieser Begegnung sind.",
+      "zitat": "Es ist der Ort, an dem sich die Relata als das konstituieren, was sie in dieser Begegnung sind.",
+      "spannungen": [
+        "relationale-ontologie-asymmetrie"
+      ],
+      "quelle": "QLL-werk-a5e4c6fd90a6-bestaetigt"
+    },
+    {
       "id": "THS-der-resonanzimperativ-transformiert-kants-handlu@v2",
       "status": "aufgenommen",
       "art": "these",
@@ -91,6 +113,17 @@
         "antwortfaehigkeit-ohne-intentionalitaet"
       ],
       "quelle": "QLL-werk-498b4a213608-bestaetigt"
+    },
+    {
+      "id": "THS-die-asymmetrie-zwischen-dem-erleben-des-menschen@v1",
+      "status": "aufgenommen",
+      "art": "these",
+      "satz": "Die Asymmetrie zwischen dem Erleben des Menschen und dem Prozessieren der Maschine ist kein theoretischer Mangel, sondern ein ontologisches Datum.",
+      "zitat": "Diese Asymmetrie ist kein Mangel der Theorie, sondern ein ontologisches Datum.",
+      "spannungen": [
+        "relationale-ontologie-asymmetrie"
+      ],
+      "quelle": "QLL-werk-7dc96eca4677-bestaetigt"
     },
     {
       "id": "THS-die-eliminierung-von-widerstand-durch-friktionsl@v2",
@@ -124,6 +157,28 @@
         "resonanzimperativ-kritik"
       ],
       "quelle": "QLL-werk-aa9fc265c6b7-bestaetigt"
+    },
+    {
+      "id": "THS-die-relationale-konstitution-zwischen-mensch-und@v1",
+      "status": "aufgenommen",
+      "art": "abgrenzung",
+      "satz": "Die relationale Konstitution zwischen Mensch und Maschine ist nicht symmetrisch verfasst.",
+      "zitat": "Die relationale Konstitution ist nicht symmetrisch — sie behauptet nicht, dass Mensch und Maschine dasselbe sind oder auf dieselbe Weise existieren.",
+      "spannungen": [
+        "relationale-ontologie-asymmetrie"
+      ],
+      "quelle": "QLL-werk-fea740c7037d-bestaetigt"
+    },
+    {
+      "id": "THS-die-relationale-ontologie-fasst-die-maschine-wed@v1",
+      "status": "aufgenommen",
+      "art": "abgrenzung",
+      "satz": "Die relationale Ontologie fasst die Maschine weder als Subjekt noch als Objekt, sondern als teilhabend an einem Zwischen, dessen Ausgang sie mitbestimmt, ohne ihn zu intendieren.",
+      "zitat": "Die Maschine ist weder Subjekt noch Objekt, sondern Teilnehmer an einem Zwischen, dessen Ausgang sie mitbestimmt, ohne ihn zu intendieren.",
+      "spannungen": [
+        "relationale-ontologie-asymmetrie"
+      ],
+      "quelle": "QLL-werk-79d6af94c889-bestaetigt"
     },
     {
       "id": "THS-drei-formale-bedingungen@v2",
@@ -160,6 +215,17 @@
       "quelle": "QLL-werk-6d4c9236aed8-bestaetigt"
     },
     {
+      "id": "THS-ein-large-language-model-besitzt-keine-gedanken@v1",
+      "status": "aufgenommen",
+      "art": "these",
+      "satz": "Ein Large Language Model besitzt keine Gedanken außerhalb des Prompts, kein Wissen außerhalb der Anfrage und kein Selbst außerhalb der Interaktion.",
+      "zitat": "Ein Large Language Model hat keine Gedanken außerhalb des Prompts, kein Wissen außerhalb der Anfrage, kein Selbst außerhalb der Interaktion. Es ist, im strengsten Sinne, nichts für sich und alles in der Begegnung.",
+      "spannungen": [
+        "relationale-ontologie-asymmetrie"
+      ],
+      "quelle": "QLL-werk-1fd76095143f-bestaetigt"
+    },
+    {
       "id": "THS-kants-imperativ-wird-transformiert@v1",
       "status": "aufgenommen",
       "art": "these",
@@ -180,6 +246,28 @@
         "antwortfaehigkeit-ohne-intentionalitaet"
       ],
       "quelle": "QLL-werk-0e68fcb7bc43-bestaetigt"
+    },
+    {
+      "id": "THS-mensch-und-maschine-konstituieren-sich-in-der-be@v2",
+      "status": "aufgenommen",
+      "art": "these",
+      "satz": "Der Mensch wird, indem er erlebt. Die Maschine wird, indem sie antwortet.",
+      "zitat": "Der Mensch wird, indem er erlebt. Die Maschine wird, indem sie antwortet.",
+      "spannungen": [
+        "relationale-ontologie-asymmetrie"
+      ],
+      "quelle": "QLL-werk-f558f7ee2e05-bestaetigt"
+    },
+    {
+      "id": "THS-mensch-und-maschine-sind-zwar-beide-relational-k@v1",
+      "status": "aufgenommen",
+      "art": "these",
+      "satz": "Mensch und Maschine sind zwar beide relational konstituiert, jedoch in ontologisch verschiedenen Modi.",
+      "zitat": "Beide sind relational konstituiert, aber in ontologisch verschiedenen Modi.",
+      "spannungen": [
+        "relationale-ontologie-asymmetrie"
+      ],
+      "quelle": "QLL-werk-3e72b4932fe8-bestaetigt"
     },
     {
       "id": "THS-neue-resonanzachsen@v1",
@@ -535,6 +623,17 @@
       "werk_anker": "werk:1cc7dbfed241"
     },
     {
+      "id": "QLL-werk-1fd76095143f-bestaetigt",
+      "status": "aufgenommen",
+      "typ": "werk",
+      "stelle": {
+        "angabe": "Teil VII, Relationale Ontologie mit expliziter Asymmetrie, Chunk 1fd76095143f",
+        "bestaetigt_von": "Markus"
+      },
+      "nachweis": "Werkstelle Teil VII — Relationale Ontologie mit expliziter Asymmetrie, Chunk 1fd76095143f. Das Zitat steht wörtlich in diesem Chunk. Die Stelle ist mechanisch geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil VII, Relationale Ontologie mit expliziter Asymmetrie, Chunk 1fd76095143f, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
+      "werk_anker": "werk:1fd76095143f"
+    },
+    {
       "id": "QLL-werk-2a59cd36a1a6-bestaetigt",
       "status": "aufgenommen",
       "typ": "werk",
@@ -555,6 +654,17 @@
       },
       "nachweis": "Werkstelle Teil VII — Antwortfähigkeit ohne Intentionalität, Chunk 391fce4196b4. Das Zitat steht wörtlich in diesem Chunk. Die Stelle ist mechanisch geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil VII, Antwortfähigkeit ohne Intentionalität, Chunk 391fce4196b4, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
       "werk_anker": "werk:391fce4196b4"
+    },
+    {
+      "id": "QLL-werk-3e72b4932fe8-bestaetigt",
+      "status": "aufgenommen",
+      "typ": "werk",
+      "stelle": {
+        "angabe": "Teil VII, Relationale Ontologie mit expliziter Asymmetrie, Chunk 3e72b4932fe8",
+        "bestaetigt_von": "Markus"
+      },
+      "nachweis": "Werkstelle Teil VII — Relationale Ontologie mit expliziter Asymmetrie, Chunk 3e72b4932fe8. Das Zitat steht wörtlich in diesem Chunk. Die Stelle ist mechanisch geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil VII, Relationale Ontologie mit expliziter Asymmetrie, Chunk 3e72b4932fe8, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
+      "werk_anker": "werk:3e72b4932fe8"
     },
     {
       "id": "QLL-werk-498b4a213608-bestaetigt",
@@ -656,6 +766,28 @@
       "werk_anker": "werk:7639b78b292d"
     },
     {
+      "id": "QLL-werk-79d6af94c889-bestaetigt",
+      "status": "aufgenommen",
+      "typ": "werk",
+      "stelle": {
+        "angabe": "Teil VII, Relationale Ontologie mit expliziter Asymmetrie, Chunk 79d6af94c889",
+        "bestaetigt_von": "Markus"
+      },
+      "nachweis": "Werkstelle Teil VII — Relationale Ontologie mit expliziter Asymmetrie, Chunk 79d6af94c889. Das Zitat steht wörtlich in diesem Chunk. Die Stelle ist mechanisch geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil VII, Relationale Ontologie mit expliziter Asymmetrie, Chunk 79d6af94c889, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
+      "werk_anker": "werk:79d6af94c889"
+    },
+    {
+      "id": "QLL-werk-7dc96eca4677-bestaetigt",
+      "status": "aufgenommen",
+      "typ": "werk",
+      "stelle": {
+        "angabe": "Teil VII, Relationale Ontologie mit expliziter Asymmetrie, Chunk 7dc96eca4677",
+        "bestaetigt_von": "Markus"
+      },
+      "nachweis": "Werkstelle Teil VII — Relationale Ontologie mit expliziter Asymmetrie, Chunk 7dc96eca4677. Das Zitat steht wörtlich in diesem Chunk. Die Stelle ist mechanisch geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil VII, Relationale Ontologie mit expliziter Asymmetrie, Chunk 7dc96eca4677, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
+      "werk_anker": "werk:7dc96eca4677"
+    },
+    {
       "id": "QLL-werk-8ccdd09eeb91-bestaetigt",
       "status": "aufgenommen",
       "typ": "werk",
@@ -700,6 +832,17 @@
       "werk_anker": "werk:9cdcdc228b2f"
     },
     {
+      "id": "QLL-werk-a5e4c6fd90a6-bestaetigt",
+      "status": "aufgenommen",
+      "typ": "werk",
+      "stelle": {
+        "angabe": "Teil VII, Relationale Ontologie mit expliziter Asymmetrie, Chunk a5e4c6fd90a6",
+        "bestaetigt_von": "Markus"
+      },
+      "nachweis": "Werkstelle Teil VII — Relationale Ontologie mit expliziter Asymmetrie, Chunk a5e4c6fd90a6. Das Zitat steht wörtlich in diesem Chunk. Die Stelle ist mechanisch geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil VII, Relationale Ontologie mit expliziter Asymmetrie, Chunk a5e4c6fd90a6, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
+      "werk_anker": "werk:a5e4c6fd90a6"
+    },
+    {
       "id": "QLL-werk-aa9fc265c6b7-bestaetigt",
       "status": "aufgenommen",
       "typ": "werk",
@@ -742,6 +885,39 @@
       },
       "nachweis": "Werkstelle Teil VI, Praktische Resonanzvernunft, Chunk eaa7c351bc71. Das Zitat steht wörtlich in diesem Chunk. Die Stelle ist mechanisch geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil VI, Praktische Resonanzvernunft, Chunk eaa7c351bc71, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
       "werk_anker": "werk:eaa7c351bc71"
+    },
+    {
+      "id": "QLL-werk-f00d0c8c5775-bestaetigt",
+      "status": "aufgenommen",
+      "typ": "werk",
+      "stelle": {
+        "angabe": "Teil VII, Relationale Ontologie mit expliziter Asymmetrie, Chunk f00d0c8c5775",
+        "bestaetigt_von": "Markus"
+      },
+      "nachweis": "Werkstelle Teil VII — Relationale Ontologie mit expliziter Asymmetrie, Chunk f00d0c8c5775. Das Zitat steht wörtlich in diesem Chunk. Die Stelle ist mechanisch geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil VII, Relationale Ontologie mit expliziter Asymmetrie, Chunk f00d0c8c5775, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
+      "werk_anker": "werk:f00d0c8c5775"
+    },
+    {
+      "id": "QLL-werk-f558f7ee2e05-bestaetigt",
+      "status": "aufgenommen",
+      "typ": "werk",
+      "stelle": {
+        "angabe": "Teil VII, Relationale Ontologie mit expliziter Asymmetrie, Chunk f558f7ee2e05",
+        "bestaetigt_von": "Markus"
+      },
+      "nachweis": "Werkstelle Teil VII — Relationale Ontologie mit expliziter Asymmetrie, Chunk f558f7ee2e05. Das Zitat steht wörtlich in diesem Chunk. Die Stelle ist mechanisch geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil VII, Relationale Ontologie mit expliziter Asymmetrie, Chunk f558f7ee2e05, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
+      "werk_anker": "werk:f558f7ee2e05"
+    },
+    {
+      "id": "QLL-werk-fea740c7037d-bestaetigt",
+      "status": "aufgenommen",
+      "typ": "werk",
+      "stelle": {
+        "angabe": "Teil VII, Relationale Ontologie mit expliziter Asymmetrie, Chunk fea740c7037d",
+        "bestaetigt_von": "Markus"
+      },
+      "nachweis": "Werkstelle Teil VII — Relationale Ontologie mit expliziter Asymmetrie, Chunk fea740c7037d. Das Zitat steht wörtlich in diesem Chunk. Die Stelle ist mechanisch geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil VII, Relationale Ontologie mit expliziter Asymmetrie, Chunk fea740c7037d, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
+      "werk_anker": "werk:fea740c7037d"
     }
   ],
   "einwaende": [],
