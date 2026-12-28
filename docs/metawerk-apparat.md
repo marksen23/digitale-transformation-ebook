@@ -678,7 +678,9 @@ geltenden Stand (`scripts/metawerk/apparat/fassungen.ts`): Eine Fassung wird
 von der jüngsten abgelöst, die denselben Wortlaut hat und nicht verworfen
 ist. Im Export löst nur eine Fassung ab, die selbst `aufgenommen` ist. Ein
 umformulierter Satz löst nichts ab. Er ist ein anderer Satz, und ein
-Argument bekommt ihn nur über eine eigene neue Fassung.
+Argument bekommt ihn nur über eine eigene neue Fassung. Bei Argumenten zählt
+der Schluss: Prämissen, Schlussform und Folgerung. Eine berichtigte Karte
+löst die alte also ab.
 
 Eine Literaturstelle unter derselben ID umzuschreiben wäre eine
 gefälschte Bestätigung. `--stelle` legt `QLL-<id>-bestaetigt` an, mit
