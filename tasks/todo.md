@@ -50,10 +50,12 @@ unabhängige Belege.
 
 ## 5. Metawerk
 
-- [ ] Grundsätze benennen: kein Satz im Apparat ist einer, daher 11 Warnungen.
-      Kandidaten mit Textstellen: `tasks/grundsatz-kandidaten.md` (Markus entscheidet)
-- [ ] Vorher: ein gesetzter Grundsatz `@v2` erreicht die Argumente nicht, die auf
-      `@v1` zeigen. Prüfer und Export müssen der Nachfolge folgen.
+- [x] Ein gesetzter Grundsatz `@v2` erreicht die Argumente, die auf `@v1` zeigen (#270)
+- [x] Grundsätze 1 und 2 gesetzt und veröffentlicht (Markus, 28.12.2026): 11 → 9 Warnungen
+- [ ] Grundsätze 3 (Imperativ im Wortlaut) und 4 (drei formale Bedingungen): erst als
+      eigene Thesen aufnehmen. Siehe `tasks/grundsatz-kandidaten.md`
+- [ ] Neue Fassung von `ARG-vierfache-abgrenzung-rosa`: Die Karte sagt, keine Prämisse
+      sei ein Grundsatz. Seit Grundsatz 1 stimmt das nicht mehr
 - [ ] Lesarten bestätigen, danach formale Prüfung einzelner Argumente
 - [ ] Ausgabe A2, wenn genug Neues geprüft ist
 

@@ -87,9 +87,9 @@
       "quelle": "QLL-werk-4a9c00c7f2bf-bestaetigt"
     },
     {
-      "id": "THS-praktische-resonanzvernunft-begreift-handeln-nic@v1",
+      "id": "THS-praktische-resonanzvernunft-begreift-handeln-nic@v2",
       "status": "aufgenommen",
-      "art": "these",
+      "art": "grundsatz",
       "satz": "Praktische Resonanzvernunft begreift Handeln nicht als zweckrationalen Eingriff eines isolierten Subjekts, sondern als Antwort.",
       "zitat": "Sie versteht Handeln nicht als Eingriff, sondern als Antwort.",
       "spannungen": [
@@ -107,9 +107,9 @@
       ]
     },
     {
-      "id": "THS-resonanz-ist-beziehungsgeschehen@v1",
+      "id": "THS-resonanz-ist-beziehungsgeschehen@v2",
       "status": "aufgenommen",
-      "art": "abgrenzung",
+      "art": "grundsatz",
       "satz": "Resonanz ist nicht Eigenschaft einer Beziehung, sondern das Beziehungsgeschehen selbst – vor jeder Subjekt-Objekt-Trennung.",
       "zitat": "Resonanz ist nicht Eigenschaft einer Beziehung, sondern das Beziehungsgeschehen selbst – vor jeder Subjekt-Objekt-Trennung.",
       "spannungen": [
@@ -178,7 +178,7 @@
       "status": "aufgenommen",
       "schlussform": "deduktiv",
       "praemissen": [
-        "THS-praktische-resonanzvernunft-begreift-handeln-nic@v1"
+        "THS-praktische-resonanzvernunft-begreift-handeln-nic@v2"
       ],
       "folgerung": "THS-das-handlungsprinzip-der-praktischen-resonanzver@v1",
       "karte": "Versteht man Handeln nicht mehr als isolierten Eingriff eines Subjekts in eine objektive Außenwelt, sondern als antwortenden Bezug, transformiert sich das Handlungsprinzip. Das Agieren erweist sich dann als Vollzug und Entfaltung latenter Möglichkeiten, die erst im Beziehungsgeschehen der Begegnung freigesetzt werden.",
@@ -237,7 +237,7 @@
       "schlussform": "deduktiv",
       "praemissen": [
         "THS-rosa-qualitaet-einer-beziehung@v1",
-        "THS-resonanz-ist-beziehungsgeschehen@v1",
+        "THS-resonanz-ist-beziehungsgeschehen@v2",
         "THS-neue-resonanzachsen@v1",
         "THS-bedingungen-der-moeglichkeit@v1",
         "THS-verschiebung-zur-antwortfrage@v1"

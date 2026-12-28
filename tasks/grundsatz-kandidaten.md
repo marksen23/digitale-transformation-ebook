@@ -10,6 +10,8 @@ Einordnung ist meine Lesart. **Welcher Satz Grundsatz ist, entscheidet Markus.**
 Maßstab: Ein Grundsatz ist ein Satz, den das Werk setzt und von dem es ausgeht.
 Leitet es ihn her, gehört er als Folgerung in ein eigenes Argument.
 
+**Entschieden am 28.12.2026:** Markus hat 1 und 2 gesetzt und veröffentlicht.
+
 ## Vorschlag: als Grundsatz setzen
 
 ### 1. Resonanz ist das Beziehungsgeschehen selbst
@@ -118,7 +120,7 @@ Die Sache selbst steht in 4.1: „Anerkennung der fundamentalen Dialogizität al
 Erkenntnis“ (Teil V, `bd50d7bef991`). **Dieser** Satz wäre ein fünfter Kandidat,
 wenn er als eigene These aufgenommen wird.
 
-## Vorher zu beheben: Setzen wirkt heute nicht
+## Behoben mit #270: Setzen wirkte nicht
 
 In einer Wegwerfkopie durchgespielt: Satz 1 gesetzt und bis `aufgenommen`
 gebracht. Danach standen **weiter 11 Warnungen** da, und der Export enthielt den
@@ -139,7 +141,7 @@ Rechnerisch, wenn der Fehler behoben ist:
 
 | Schritt | Warnungen danach |
 |---|---|
-| heute | 11 |
+| vor dem 28.12.2026 | 11 |
 | 1, 2 und 3 gesetzt | 8 |
 | 4 gesetzt, Anwendung daraus gefolgert | 6 |
 | 5 bis 8 als Folgerungen hergeleitet | 2 |
