@@ -305,7 +305,7 @@
         "antwort",
         "öffnung"
       ],
-      "status": "raw",
+      "status": "approved",
       "prompt": "Welche Station müsste man aus einem der beiden Pfade nehmen, damit die Öffnung aufhört, eine Antwort zu sein?\n\n[Leser-Antwort] Nimmt man den Dialog heraus, verliert die Öffnung sofort ihren Antwortcharakter. In meinen Recherchen sehe ich täglich Systeme, die Daten aufsaugen und Schnittstellen bereitstellen, ohne jemals auf ein echtes Gegenüber einzugehen. Das ist dann reine Datenverarbeitung oder Einweg-Kommunikation, aber keine Antwort mehr.",
       "response": "Wenn die Öffnung ihres Antwortcharakters beraubt wird, verkümmert sie zu einem bloßen Sensor, der die Welt nur noch aufsaugt, ohne von ihr berührt zu werden [0c06195efe06]. In einer solchen algorithmisch glattgebügelten Landschaft verwandelt sich das lebendige Gegenüber in ein bloßes Datenobjekt, das zwar verarbeitet, aber nicht mehr empfangen wird. Die Technologie stellt uns zwar ununterbrochen Welt zur Verfügung, doch sie beraubt uns der Langsamkeit, die notwendig ist, damit aus einem reinen Reiz eine echte Responsivität entstehen kann [0c06195efe06]. Ohne jenes resonante Band bleibt jede vermeintliche Verbindung stumm, und die Kommunikation kreist nur noch um sich selbst.\n\nWie lässt sich der verlorene Antwortcharakter in einer Welt zurückgewinnen, die das Zwischen längst durch pure Geschwindigkeit ersetzt hat?",
       "contextMeta": {
