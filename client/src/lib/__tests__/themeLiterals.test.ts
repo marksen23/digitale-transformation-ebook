@@ -7,6 +7,10 @@
  * C_DARK/C_LIGHT; `NewsletterSignup`, `DailyInsight` und `SpeakButton`
  * setzten Georgia und `ui-monospace` als Literale. Ein Satz darüber in
  * CLAUDE.md wäre nur ein Kommentar – dieser Test hält ihn.
+ *
+ * Georgia bleibt auf der dunklen Titelseite (Entscheidung Markus 28.12.2026),
+ * aber als `COVER_SERIF` in theme.ts: DailyInsight nutzt ihn immer, der
+ * Newsletter nur im Ton `cover`.
  */
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -49,5 +53,12 @@ describe("theme.ts bleibt die einzige Quelle für Schrift und Palette (#294)", (
     const src = read("components/enkidu/ThemenBalance.tsx");
     expect(src).toMatch(/c:\s*Palette/);
     expect(read("components/enkidu/AnalyticsScreen.tsx")).toMatch(/<ThemenBalance[^>]*c=\{C\}/);
+  });
+
+  it("Georgia lebt als COVER_SERIF in theme.ts und wird nur auf dem Cover benutzt", () => {
+    expect(read("lib/theme.ts")).toMatch(/export const COVER_SERIF\s*=\s*"Georgia, serif"/);
+    expect(read("components/DailyInsight.tsx")).toMatch(/COVER_SERIF/);
+    const news = read("components/NewsletterSignup.tsx");
+    expect(news).toMatch(/cover \? COVER_SERIF : SERIF_BODY/);
   });
 });

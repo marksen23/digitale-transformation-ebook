@@ -1,4 +1,4 @@
-import { MONO, SERIF_BODY } from "@/lib/theme";
+import { COVER_SERIF, MONO } from "@/lib/theme";
 import { fetchCorpus } from "@/lib/corpusFetch";
 /**
  * Erkenntnis des Tages auf der Startseite. Dieselbe Auswahl wie der Atom-Feed.
@@ -62,7 +62,7 @@ export default function DailyInsight({ compact = false }: { compact?: boolean })
         )}
       </div>
       <p style={{
-        fontFamily: SERIF_BODY,
+        fontFamily: COVER_SERIF,
         fontStyle: "italic",
         fontSize: compact ? 13 : 15,
         lineHeight: 1.45,

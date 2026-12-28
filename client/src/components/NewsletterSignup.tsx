@@ -4,7 +4,7 @@
  * Adresse pending und das Formular sagt das.
  */
 import { useEffect, useState } from "react";
-import { MONO, SERIF_BODY, type Palette } from "@/lib/theme";
+import { COVER_SERIF, MONO, SERIF_BODY, type Palette } from "@/lib/theme";
 import { useT } from "@/i18n";
 import { trackNewsletterSignup } from "@/lib/track";
 
@@ -45,6 +45,7 @@ export default function NewsletterSignup({
   const accent = cover ? "#f59e0b" : C?.accentText ?? "#b45309";
   const border = cover ? "rgba(245,158,11,0.35)" : C?.border ?? "#d6d3d1";
   const fieldBg = cover ? "rgba(0,0,0,0.25)" : "transparent";
+  const serif = cover ? COVER_SERIF : SERIF_BODY;
 
   const submit = async () => {
     setBusy(true);
@@ -85,10 +86,10 @@ export default function NewsletterSignup({
       <div style={{ fontFamily: MONO, fontSize: compact ? 9 : 11, letterSpacing: "0.16em", textTransform: "uppercase", color: accent }}>
         {tr("news.title")}
       </div>
-      <p style={{ margin: 0, fontFamily: SERIF_BODY, fontStyle: "italic", fontSize: compact ? 12 : 14, lineHeight: 1.45, color: dim }}>
+      <p style={{ margin: 0, fontFamily: serif, fontStyle: "italic", fontSize: compact ? 12 : 14, lineHeight: 1.45, color: dim }}>
         {cadence === "daily" ? tr("news.leadDaily") : tr("news.leadWeekly")}
       </p>
-      {note && <p style={{ margin: 0, fontFamily: SERIF_BODY, fontSize: compact ? 12 : 13, color: dim }}>{note}</p>}
+      {note && <p style={{ margin: 0, fontFamily: serif, fontSize: compact ? 12 : 13, color: dim }}>{note}</p>}
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
         <label style={{ flex: "1 1 12rem", display: "grid", gap: 4 }}>
           <span style={{ fontFamily: MONO, fontSize: 10, letterSpacing: "0.08em", textTransform: "uppercase", color: dim }}>{tr("news.email")}</span>
@@ -99,7 +100,7 @@ export default function NewsletterSignup({
             value={email}
             onChange={ev => setEmail(ev.target.value)}
             placeholder="deine@adresse.de"
-            style={{ fontFamily: SERIF_BODY, fontSize: compact ? 14 : 15, color: text, background: fieldBg, border: `1px solid ${border}`, borderRadius: 6, padding: "0.45rem 0.6rem" }}
+            style={{ fontFamily: serif, fontSize: compact ? 14 : 15, color: text, background: fieldBg, border: `1px solid ${border}`, borderRadius: 6, padding: "0.45rem 0.6rem" }}
           />
         </label>
         <label style={{ display: "grid", gap: 4 }}>
@@ -107,14 +108,14 @@ export default function NewsletterSignup({
           <select
             value={cadence}
             onChange={ev => setCadence(ev.target.value === "daily" ? "daily" : "weekly")}
-            style={{ fontFamily: SERIF_BODY, fontSize: compact ? 14 : 15, color: text, background: fieldBg, border: `1px solid ${border}`, borderRadius: 6, padding: "0.45rem 0.6rem", minHeight: 36 }}
+            style={{ fontFamily: serif, fontSize: compact ? 14 : 15, color: text, background: fieldBg, border: `1px solid ${border}`, borderRadius: 6, padding: "0.45rem 0.6rem", minHeight: 36 }}
           >
             <option value="weekly">{tr("news.weekly")}</option>
             <option value="daily">{tr("news.daily")}</option>
           </select>
         </label>
       </div>
-      <label style={{ display: "flex", gap: 8, alignItems: "flex-start", color: dim, fontFamily: SERIF_BODY, fontSize: compact ? 12 : 13, lineHeight: 1.4 }}>
+      <label style={{ display: "flex", gap: 8, alignItems: "flex-start", color: dim, fontFamily: serif, fontSize: compact ? 12 : 13, lineHeight: 1.4 }}>
         <input type="checkbox" checked={consent} onChange={ev => setConsent(ev.target.checked)} style={{ marginTop: 3 }} />
         <span>
           {tr("news.consent")}{" "}
@@ -132,8 +133,8 @@ export default function NewsletterSignup({
           {busy ? "…" : tr("news.submit")}
         </button>
       </div>
-      {message && <p style={{ margin: 0, fontFamily: SERIF_BODY, fontSize: 14, color: text }}>{message}</p>}
-      {error && <p style={{ margin: 0, fontFamily: SERIF_BODY, fontSize: 14, color: "#b91c1c" }}>{error}</p>}
+      {message && <p style={{ margin: 0, fontFamily: serif, fontSize: 14, color: text }}>{message}</p>}
+      {error && <p style={{ margin: 0, fontFamily: serif, fontSize: 14, color: "#b91c1c" }}>{error}</p>}
     </form>
   );
 }
