@@ -137,7 +137,7 @@ describe("Abdeckungsbericht", () => {
     expect(bericht.spannungen.map(s => s.nummer)).toEqual([1, 2, 3, 4, 5]);
     const rosa = bericht.spannungen.find(s => s.id === "epistemologische-wendung-rosa")!;
     expect(rosa.thesen.some(r => r.startsWith("THS-rosa-qualitaet-einer-beziehung@"))).toBe(true);
-    expect(rosa.argumente).toContain("ARG-vierfache-abgrenzung-rosa@v1");
+    expect(rosa.argumente.some(r => r.startsWith("ARG-vierfache-abgrenzung-rosa@"))).toBe(true);
     expect(rosa.literatur).toContain("QLL-rosa-resonanz-2016");
     expect(rosa.offen).toContain("OPP-gestaltung-und-unverfuegbarkeit");
     const leer = bericht.spannungen.find(s => s.id === "antwortfaehigkeit-ohne-intentionalitaet")!;
