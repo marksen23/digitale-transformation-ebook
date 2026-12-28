@@ -12,6 +12,8 @@ Leitet es ihn her, gehört er als Folgerung in ein eigenes Argument.
 
 **Entschieden am 28.12.2026:** Markus hat 1 bis 4 gesetzt und veröffentlicht, 3 und 4 als
 eigene, wörtliche Thesen (`THS-resonanzimperativ`, `THS-drei-formale-bedingungen`).
+Dazu kam ein fünfter, der hier nicht auf der Liste stand:
+`THS-verbindung-der-drei-bedingungen`. Er nennt die drei Bedingungen beim Namen.
 
 ## Vorschlag: als Grundsatz setzen
 
