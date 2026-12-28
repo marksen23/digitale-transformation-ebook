@@ -185,7 +185,11 @@
       "werkVoiceScore": 0.7671988986727123,
       "corpusVoiceScore": 0.6886982780301282,
       "conceptVoiceScore": 0.7263752302710281,
-      "conceptAnchor": "raumfaltung"
+      "conceptAnchor": "raumfaltung",
+      "ai_score": 3,
+      "ai_score_reason": "Die Replik fängt den Einwand atmosphärisch dicht auf, bleibt aber im Modus der Paraphrase ohne einen genuin neuen, eigenständig getragenen Denkschritt.",
+      "ai_score_at": "2026-12-28T12:37:28.134Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MY61LK0Z-D63D948B",
