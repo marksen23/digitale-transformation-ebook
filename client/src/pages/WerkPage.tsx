@@ -45,6 +45,7 @@ import {
 import BandTitlePage from "@/components/BandTitlePage";
 import ChapterMarks from "@/components/ChapterMarks";
 import GlossaryNote from "@/components/GlossaryNote";
+import PublicNotice from "@/components/PublicNotice";
 import ReaderLanguage from "@/components/ReaderLanguage";
 import ReaderTools from "@/components/ReaderTools";
 import ShortcutsPanel from "@/components/ShortcutsPanel";
@@ -1211,6 +1212,7 @@ export function PassageResonanzModal({
               </div>
             )}
 
+            <PublicNotice C={C} text="Stelle, Impuls und Antwort sind sofort öffentlich." style={{ marginBottom: "0.8rem" }} />
             <div style={{ display: "flex", justifyContent: "flex-end", gap: "0.5rem" }}>
               <button
                 onClick={onClose}
@@ -1488,7 +1490,8 @@ function ChapterChatSheet({
         {speech.error && (
           <p role="alert" style={{ margin: 0, padding: "8px 18px 0", fontFamily: SERIF, fontSize: "0.85rem", color: C.textDim }}>{speech.error}</p>
         )}
-        <div style={{ display: "flex", gap: 8, padding: "10px 18px", borderTop: `1px solid ${C.border}`, flexShrink: 0 }}>
+        <PublicNotice C={C} style={{ padding: "8px 18px 0", borderTop: `1px solid ${C.border}`, flexShrink: 0 }} />
+        <div style={{ display: "flex", gap: 8, padding: "10px 18px", flexShrink: 0 }}>
           <input
             type="text" value={question} onChange={e => setQuestion(e.target.value)}
             onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); onAsk(); } }}

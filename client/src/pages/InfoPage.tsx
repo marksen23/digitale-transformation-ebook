@@ -279,7 +279,7 @@ export default function InfoPage({ kind }: { kind: InfoKind }) {
             </p>
             <ul style={{ ...para, paddingLeft: "1.2rem", listStyle: "disc" }}>
               <li>Kapitel-Frage, Begriffsnetz-Dialog und Enkidu: deine letzte Eingabe und die Antwort.</li>
-              <li>Weiterdenken und gespeicherte Dialoge: zusätzlich der bisherige Gesprächsverlauf, bei gespeicherten Dialogen auch eine zufällige Kennung deines Browsers. Sie bleibt gleich, deshalb sind deine gespeicherten Dialoge einander zuzuordnen.</li>
+              <li>Weiterdenken und gespeicherte Dialoge: zusätzlich der bisherige Gesprächsverlauf.</li>
               <li>Resonanz zu einer Passage: die markierte Stelle, dein Impuls und die Antwort.</li>
               <li>Analyse von Begriffen und Wegen: die gewählten Begriffe und die Antwort.</li>
               <li>Übersetzung: Kapitel, Sprache und übersetzter Text, nur im Repository.</li>

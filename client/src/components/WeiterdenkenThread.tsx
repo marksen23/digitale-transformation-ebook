@@ -14,6 +14,7 @@
  * Persönlich (kein Konto): Engagement wird via trajectory.ts getrackt.
  * Die KI-Fortsetzung läuft über /api/weiterdenken (Werk-RAG + Korpus-Append).
  */
+import PublicNotice from "@/components/PublicNotice";
 import { useMemo, useState } from "react";
 import type { Palette } from "@/lib/theme";
 import { MONO, SERIF, RADIUS } from "@/lib/theme";
@@ -263,6 +264,7 @@ export default function WeiterdenkenThread({ c, initialQuestion, focus, focusedN
                 borderRadius: 4, padding: "0.5rem 0.6rem", outline: "none", resize: "vertical",
               }}
             />
+            <PublicNotice C={c} text="Sobald die KI weiterdenkt, ist der ganze Faden öffentlich." style={{ marginTop: "0.3rem" }} />
             <div style={{ display: "flex", gap: "0.4rem", marginTop: "0.4rem", flexWrap: "wrap" }}>
               <button
                 onClick={selbstDenken}

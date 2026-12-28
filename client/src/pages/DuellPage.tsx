@@ -1,6 +1,7 @@
 /**
  * Begriffs-Duelle (/duelle). Stimme, Begründung, Stand.
  */
+import PublicNotice from "@/components/PublicNotice";
 import { useEffect, useState, type CSSProperties } from "react";
 import { useTheme } from "@/contexts/ThemeContext";
 import { C_DARK, C_LIGHT, DISPLAY, MONO, SERIF, type Palette } from "@/lib/theme";
@@ -103,6 +104,7 @@ function DuelCard({ C, duel, onVoted, onError }: { C: Palette; duel: DuelView; o
       <form onSubmit={ev => { ev.preventDefault(); void submit(); }} style={{ display: "grid", gap: "0.45rem", marginTop: "0.7rem" }}>
         <input value={author} onChange={ev => setAuthor(ev.target.value)} placeholder="Name, wenn du willst" maxLength={40} style={field(C)} />
         <textarea value={reason} onChange={ev => setReason(ev.target.value)} required minLength={10} maxLength={600} rows={3} placeholder="Warum diese Seite?" style={field(C)} />
+        <PublicNotice C={C} text="Begründung und Name sind sofort öffentlich." />
         <button type="submit" disabled={busy} style={{ fontFamily: MONO, fontSize: "0.6rem", letterSpacing: "0.08em", textTransform: "uppercase", color: C.accentText, background: "none", border: `1px solid ${C.border}`, borderRadius: 4, minHeight: 36, cursor: "pointer" }}>
           {busy ? "…" : "Stimme abgeben"}
         </button>
