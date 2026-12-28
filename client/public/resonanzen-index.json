@@ -432,7 +432,11 @@
       "werkVoiceScore": 0.8846329233171245,
       "corpusVoiceScore": 0.8457486367593443,
       "conceptVoiceScore": 0.7610795747462542,
-      "conceptAnchor": "resonanzvernunft"
+      "conceptAnchor": "resonanzvernunft",
+      "ai_score": 3,
+      "ai_score_reason": "Die Analyse bleibt trotz treffender Zitate referierend; sie behauptet die Verschränkung von Ethik und Erkenntnistheorie bloß, anstatt sie denkend neu zu begründen.",
+      "ai_score_at": "2026-12-28T12:37:53.934Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MY61JHKE-CB7C53CC",
