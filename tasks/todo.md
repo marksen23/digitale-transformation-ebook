@@ -77,6 +77,7 @@ unabhängige Belege.
 - [x] Zweiter echter Lauf: Teil VII, relationale Ontologie (#290). Acht Sätze, acht Quellen,
       drei berichtigt. Keine Einschränkung verloren, ein Fehlalarm („kann nicht“) behoben
 - [x] Teil VII, relationale Ontologie: acht Sätze freigegeben, acht Werkstellen bestätigt (Markus)
+- [ ] Teil VII: `ARG-konstitution-ohne-symmetrie` freigeben (Entwurf, verbindet drei der acht Sätze; Markus)
 - [x] Werkstellen zu Grundsatz 3 und 4 bestätigt und veröffentlicht (Markus, 28.12.2026)
 - [ ] Lesarten bestätigen, danach formale Prüfung einzelner Argumente
 - [ ] Ausgabe A2, wenn genug Neues geprüft ist
