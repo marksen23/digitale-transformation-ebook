@@ -24,6 +24,7 @@ import {
   type DefinitionRecord,
   type Definitionsart,
   type ExtraktionsProtokoll,
+  type QuelleRecord,
   type TheseRecord,
   type BefundRecord,
 } from "./schema.js";
@@ -385,6 +386,54 @@ export function theseIdentitaet(satz: string, belegt: Set<string>): { id: string
   return { id, slug };
 }
 
+/** Eine Werkstelle hat genau eine Quelle, gleich wie viele Sätze sie trägt. */
+export function werkQuelleId(chunkId: string): string {
+  return `QLL-werk-${chunkId}`;
+}
+
+/**
+ * Die Werkquelle zu einem Zitat, unbestätigt. Bis zum 28.12.2026 legte der
+ * Lauf keine an: acht veröffentlichte Sätze standen ohne Beleg da, und es gab
+ * nichts, was ein Mensch hätte bestätigen können.
+ */
+export function baueWerkQuelle(
+  k: { chunkId: string; zitat: string },
+  opts: { fundort: string; jetzt: string; prinzipienVersion: number; chunkText: string }
+): QuelleRecord {
+  const werkAnker = `werk:${k.chunkId}`;
+  const angabe = `${opts.fundort}, Chunk ${k.chunkId}`;
+  const nachweis =
+    `Werkstelle ${angabe}. Das Zitat steht wörtlich in diesem Chunk. ` +
+    "Die Stelle ist mechanisch geprüft und menschlich noch nicht bestätigt.";
+  const content_hash = hashText(nachweis);
+  return {
+    kind: "quelle",
+    id: werkQuelleId(k.chunkId),
+    vorlaeufig: true,
+    ts: opts.jetzt,
+    herkunft: "werk-zitat",
+    model: "keines",
+    status: "raw",
+    apparatprinzipien_version: opts.prinzipienVersion,
+    content_hash,
+    audit_trail: [{
+      event: "created",
+      ts: opts.jetzt,
+      actor: EXTRAKTION_ACTOR,
+      content_hash,
+      notiz: "Beleg zu einem extrahierten Satz, wörtlich aus dem Werk",
+    }],
+    anker: [werkAnker],
+    werk_anker: werkAnker,
+    anker_fingerprints: { [werkAnker]: fingerprintFor(opts.chunkText) },
+    zitat: k.zitat,
+    typ: "werk",
+    stelle: { angabe, bestaetigt_von: null },
+    geprueft_von: null,
+    nachweis,
+  };
+}
+
 export function baueThese(
   k: GepruefteThese,
   opts: {
@@ -392,7 +441,6 @@ export function baueThese(
     modell: string;
     jetzt: string;
     prinzipienVersion: number;
-    quellen: Set<string>;
     chunkText: string;
     belegt: Set<string>;
   }
@@ -400,7 +448,6 @@ export function baueThese(
   const { id, slug } = theseIdentitaet(k.satz, opts.belegt);
   const werkAnker = `werk:${k.chunkId}`;
   const content_hash = hashThese(k.satz, k.zitat);
-  const quelleId = `QLL-werk-${k.chunkId}`;
   const rec: TheseRecord = {
     kind: "these",
     id,
@@ -418,7 +465,7 @@ export function baueThese(
     anker: [werkAnker, ...k.begriffe.map(b => `begriff:${b}`)],
     werk_anker: werkAnker,
     anker_fingerprints: { [werkAnker]: fingerprintFor(opts.chunkText) },
-    ...(opts.quellen.has(quelleId) ? { quelle: quelleId } : {}),
+    quelle: werkQuelleId(k.chunkId),
     apparatprinzipien_version: opts.prinzipienVersion,
     content_hash,
     audit_trail: [{

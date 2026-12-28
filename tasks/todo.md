@@ -65,8 +65,8 @@ unabhängige Belege.
       Fassungen mit gleichem Wortlaut
 - [x] Die sechs Werkstellen bestätigt, die acht Fassungen freigegeben (Markus, 28.12.2026).
       Jeder öffentliche Satz hat jetzt einen bestätigten Beleg
-- [ ] Ursache: `scripts/metawerk/apparat/extraktion.ts` verweist nur auf eine Quelle, die es
-      schon gibt, und legt keine an. Neue Thesen kommen also weiter ohne Beleg an
+- [x] Ursache behoben: Die Extraktion legt zu jeder neuen Werkstelle die Quelle an
+      (`raw`, unbestätigt) und verweist immer auf sie
 - [x] Werkstellen zu Grundsatz 3 und 4 bestätigt und veröffentlicht (Markus, 28.12.2026)
 - [ ] Lesarten bestätigen, danach formale Prüfung einzelner Argumente
 - [ ] Ausgabe A2, wenn genug Neues geprüft ist
