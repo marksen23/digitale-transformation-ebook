@@ -505,7 +505,11 @@
       "werkVoiceScore": 0.8841728336691587,
       "corpusVoiceScore": 0.8231577879999171,
       "conceptVoiceScore": 0.7566638943326031,
-      "conceptAnchor": "spannung"
+      "conceptAnchor": "spannung",
+      "ai_score": 3,
+      "ai_score_reason": "Sprachlich nah am Duktus des Werkes, verharrt die Antwort im Paraphrasieren bekannter Topoi ohne einen eigenständig hergeleiteten denkerischen Schritt.",
+      "ai_score_at": "2026-12-28T12:38:02.460Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MY61IU3W-291B2B49",
