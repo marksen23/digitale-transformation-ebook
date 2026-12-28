@@ -72,8 +72,9 @@ unabhängige Belege.
 - [x] Teil VII: sieben Sätze freigeben, fünf Werkstellen bestätigen (Markus)
 - [x] Teil VII: `ARG-antwortfaehigkeit-ohne-bewusstsein` freigegeben, verbindet vier der sieben Sätze
 - [ ] Teil VII: drei Prämissen sind weder Grundsatz noch hergeleitet (Markus)
-- [ ] Extraktions-Prompt: „sein kann“ darf nicht zu „ist“ werden. Beim Lauf vom 28.12. ging
-      in einem von sieben Sätzen die Modalität verloren, kein Prüfer bemerkte es
+- [x] „sein kann“ darf nicht zu „ist“ werden: Regel in beiden Extraktions-Prompts, Warnung
+      `modalitaet` am Entwurf und im Entwurfs-PR
+- [ ] Beim nächsten echten Lauf prüfen, ob Gemini die Einschränkungen hält
 - [x] Werkstellen zu Grundsatz 3 und 4 bestätigt und veröffentlicht (Markus, 28.12.2026)
 - [ ] Lesarten bestätigen, danach formale Prüfung einzelner Argumente
 - [ ] Ausgabe A2, wenn genug Neues geprüft ist

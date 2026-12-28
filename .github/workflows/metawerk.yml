@@ -199,7 +199,9 @@ jobs:
           if-no-files-found: ignore
 
       - name: Schutzwälle (gesamter Bereich, gegen main)
-        run: pnpm metawerk validate --base origin/main
+        run: |
+          set -o pipefail
+          pnpm metawerk validate --base origin/main 2>&1 | tee "$RUNNER_TEMP/pruefung.txt"
 
       - name: Entwurf als Artefakt (Prüf-Lauf, nicht main)
         if: github.ref != 'refs/heads/main'
@@ -283,6 +285,13 @@ jobs:
               echo
               echo "Prüfen mit \`pnpm metawerk apparat validate\`. Freigeben mit \`pnpm metawerk apparat review <ID> --status geprueft|verworfen --actor <Name>\`. Das Laufprotokoll \`PRF-…\` nennt Modell, geschätzte Tokens und verworfene Kandidaten."
               echo
+              # Was nur im Lauf-Log steht, liest niemand: der Hinweis gehört an den Entwurf.
+              if grep -q " modalitaet: " "$RUNNER_TEMP/pruefung.txt" 2>/dev/null; then
+                echo "**Bitte genau lesen.** Hier fehlt im Satz eine Einschränkung, die das Zitat macht:"
+                echo
+                grep " modalitaet: " "$RUNNER_TEMP/pruefung.txt" | sed -E 's/^ *! /- /; s/ modalitaet: /: /'
+                echo
+              fi
               echo "Lauf: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
             } > "$PROSA"
           else

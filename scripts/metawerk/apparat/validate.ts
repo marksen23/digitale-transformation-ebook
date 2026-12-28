@@ -29,6 +29,7 @@ import {
   unbegruendetePraemissen,
 } from "./graph.js";
 import { parseFormel, type LogikNotation } from "./logik.js";
+import { verloreneEinschraenkung } from "./modalitaet.js";
 import { normZitat, zitatInChunk } from "./zitat.js";
 import {
   ARG_REF_RE,
@@ -661,6 +662,17 @@ function pruefeThese(
     ctx.werkTexte,
     r.satz
   );
+  // Nur am Entwurf: Ist der Satz geprüft, hat ein Mensch darüber entschieden.
+  const verloren = r.status === "raw" ? verloreneEinschraenkung(r.satz ?? "", r.zitat ?? "") : null;
+  if (verloren) {
+    prob(
+      out,
+      id,
+      "modalitaet",
+      `das Zitat sagt „${verloren}“, der Satz nicht. Bitte prüfen, ob er mehr behauptet als das Werk`,
+      "warnung"
+    );
+  }
   fingerabdruck(
     out,
     id,
