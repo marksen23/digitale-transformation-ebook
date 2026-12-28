@@ -135,7 +135,7 @@ export function createDialogRouter(): Router {
   router.post("/api/dialog/persist", rateLimiter('dialog-persist', 30, 60 * 60_000), async (req, res) => {
     const prepared = prepareDialogPersist(req.body);
     if (!prepared.ok) return res.status(400).json({ error: prepared.error });
-    const { anchor, nodeIds, prompt, response, sessionId, focus, turns } = prepared.value;
+    const { anchor, nodeIds, prompt, response, focus, turns } = prepared.value;
     // Spam, Länge und Anker sind geprüft. Dedup läuft in logResonanz,
     // derselbe Pfad wie bei den anderen Endpunkten.
     void logResonanz({
@@ -146,7 +146,6 @@ export function createDialogRouter(): Router {
       response,
       model: "gemini-2.5-flash",
       contextMeta: {
-        session_id: sessionId,
         turn_count: turns.length,
         dialog_history: turns.map(t => ({ role: t.role, text: t.text.slice(0, 800) })),
         focus,

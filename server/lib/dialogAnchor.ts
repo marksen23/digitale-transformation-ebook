@@ -192,7 +192,6 @@ export interface PreparedDialogPersist {
   nodeIds: string[];
   prompt: string;
   response: string;
-  sessionId: string | null;
   focus: string | null;
   turns: Array<{ role: "user" | "model"; text: string }>;
 }
@@ -240,9 +239,6 @@ export function prepareDialogPersist(body: unknown):
   const resolved = resolveDialogAnchor(rec.focus, rec.focusedNodeIds, "freier");
   if (!resolved) return { ok: false, error: "focus ergibt keinen gültigen Anker" };
 
-  const sessionId = typeof rec.sessionId === "string" && rec.sessionId.trim()
-    ? rec.sessionId.trim().replace(/\s+/g, " ").slice(0, 80)
-    : null;
   const focus = typeof rec.focus === "string" && rec.focus.trim()
     ? rec.focus.trim().replace(/\s+/g, " ").slice(0, 200)
     : null;
@@ -254,7 +250,6 @@ export function prepareDialogPersist(body: unknown):
       nodeIds: resolved.nodeIds,
       prompt: lastUser.text,
       response,
-      sessionId,
       focus,
       turns,
     },

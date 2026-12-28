@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
+import PublicNotice from "@/components/PublicNotice";
 import { useLocation } from "wouter";
 import { useSpeechRecognition, useSpeechSynthesis } from "@/hooks/useSpeech";
 import AnalyticsScreen from "@/components/enkidu/AnalyticsScreen";
@@ -621,6 +622,7 @@ export default function EnkiduPage({ onClose }: EnkiduPageProps) {
           <span style={{ fontFamily: C.mono, fontSize: "0.65rem", color: C.accentDim, letterSpacing: "0.15em", userSelect: "none" }}>›</span>
           <BlinkCursor style={{ width: "0.5em", height: "0.75em", opacity: 0.7 }} />
         </div>
+        <PublicNotice C={C} style={{ maxWidth: MAX_WIDTH.content, margin: "0 auto 0.5rem" }} />
         <div className="enkidu-input-inner" style={{ maxWidth: MAX_WIDTH.content, margin: "0 auto", display: "flex", alignItems: "flex-end" }}>
           <textarea
             ref={textareaRef}

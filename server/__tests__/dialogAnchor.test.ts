@@ -81,7 +81,6 @@ describe("prepareDialogPersist", () => {
     const prepared = prepareDialogPersist(persistBody({
       focus: "Freiheit, Gelassenheit, Werden",
       focusedNodeIds: ["freiheit", "gelassenheit", "werden"],
-      sessionId: "s1",
     }));
     expect(prepared.ok).toBe(true);
     if (!prepared.ok) return;
@@ -89,6 +88,12 @@ describe("prepareDialogPersist", () => {
     expect(prepared.value.nodeIds).toEqual(["freiheit", "gelassenheit", "werden"]);
     expect(prepared.value.prompt).toBe("Was folgt aus dieser Triade?");
     expect(prepared.value.response).toBe(ANSWER);
+  });
+
+  it("nimmt keine Kennung an, auch nicht von älteren Clients", () => {
+    const prepared = prepareDialogPersist(persistBody({ sessionId: "s1" }));
+    expect(prepared.ok).toBe(true);
+    expect(JSON.stringify(prepared)).not.toMatch(/session|"s1"/i);
   });
 
   it("fällt ohne focus auf dialog:freier", () => {

@@ -15,6 +15,7 @@ import { UnifiedSearch } from "@/components/search/UnifiedSearch";
 import { conceptsSource, philosophersSource } from "@/lib/search/sources";
 import type { SearchHit } from "@/lib/search/types";
 import { useLocation as useWouterLocation } from "wouter";
+import PublicNotice from "@/components/PublicNotice";
 import WeiterdenkenThread from "@/components/WeiterdenkenThread";
 import { extractClosingQuestion } from "@/lib/closingQuestion";
 import ResonanzenBlock from "@/components/ResonanzenBlock";
@@ -544,17 +545,13 @@ export default function ConceptGraphPage({ onClose }: ConceptGraphPageProps) {
       const turns = chatHistory.slice(0, turnIndex + 1);
       const focusedNodeIds = selectedId ? [selectedId] : [];
       const focus = focusedNodeIds.length > 0 ? focusedNodeIds.join("+") : undefined;
-      const sessionId = typeof window !== "undefined"
-        ? (localStorage.getItem("dialog-session-id") ?? (() => {
-            const id = `s${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
-            localStorage.setItem("dialog-session-id", id);
-            return id;
-          })())
-        : undefined;
+      // Bis 28.12.2026 ging hier eine feste Browser-Kennung mit und wurde
+      // veröffentlicht. Sie wird nicht mehr gebraucht; den alten Rest löschen.
+      try { localStorage.removeItem("dialog-session-id"); } catch {}
       const r = await fetch("/api/dialog/persist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ sessionId, focus, focusedNodeIds, turns }),
+        body: JSON.stringify({ focus, focusedNodeIds, turns }),
       });
       if (r.ok) {
         setPersistedTurns(prev => new Set(prev).add(turnIndex));
@@ -3470,7 +3467,8 @@ export default function ConceptGraphPage({ onClose }: ConceptGraphPageProps) {
           </div>
 
           {/* Input */}
-          <div style={{ borderTop: `1px solid ${C.border}`, padding: "0.55rem 0.7rem", flexShrink: 0, display: "flex", gap: "0.5rem", alignItems: "flex-end" }}>
+          <PublicNotice C={C} style={{ borderTop: `1px solid ${C.border}`, padding: "0.5rem 0.7rem 0", flexShrink: 0 }} />
+          <div style={{ padding: "0.55rem 0.7rem", flexShrink: 0, display: "flex", gap: "0.5rem", alignItems: "flex-end" }}>
             <textarea
               value={chatInput}
               onChange={e => setChatInput(e.target.value)}
