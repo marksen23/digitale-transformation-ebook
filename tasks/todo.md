@@ -61,6 +61,11 @@ unabhängige Belege.
       Grundsatz gesetzt (Markus, 28.12.2026). Es bleiben 7 Warnungen
 - [x] Werkstellen zum fünften Grundsatz und zu den beiden Sätzen über die Echo-Kammer
       bestätigt und veröffentlicht (Markus, 28.12.2026)
+- [x] Acht öffentlichen Sätzen ohne Quelle eine gegeben: sechs neue Quellen, acht neue
+      Fassungen mit gleichem Wortlaut (`raw`)
+- [ ] Die sechs Werkstellen bestätigen und die acht Fassungen freigeben (Markus)
+- [ ] Ursache: `scripts/metawerk/apparat/extraktion.ts` verweist nur auf eine Quelle, die es
+      schon gibt, und legt keine an. Neue Thesen kommen also weiter ohne Beleg an
 - [x] Werkstellen zu Grundsatz 3 und 4 bestätigt und veröffentlicht (Markus, 28.12.2026)
 - [ ] Lesarten bestätigen, danach formale Prüfung einzelner Argumente
 - [ ] Ausgabe A2, wenn genug Neues geprüft ist
