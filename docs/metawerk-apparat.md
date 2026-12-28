@@ -69,7 +69,7 @@ Der Satz, über den der Gang spricht.
 | `satz` | der Satz, im Abschnitt `## Satz` |
 | `zitat` | wörtlicher Ausschnitt, im Abschnitt `## Zitat`; bei `werk-zitat` identisch mit dem Satz |
 | `werk_anker` | `werk:<chunkId>` |
-| `quelle` | `QLL-…`, optional |
+| `quelle` | `QLL-…`. Die Extraktion legt zu jeder neuen Werkstelle `QLL-werk-<chunkId>` an, `raw` und unbestätigt; eine vorhandene verwendet sie weiter. Bei Sätzen von Hand optional, ohne sie zeigt die Seite keinen Beleg. |
 | `spannungen` | mindestens eine ID aus `spannungen.json` |
 | `anker` | `werk:` und `begriff:` wie im Metawerk |
 
