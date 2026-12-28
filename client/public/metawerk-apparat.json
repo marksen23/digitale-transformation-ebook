@@ -2,7 +2,7 @@
   "art": "begruendungsgang",
   "fassung": 1,
   "hinweis": "Formale Prüfungen sind gültig relativ zu Prämissen.",
-  "anzahl": 24,
+  "anzahl": 26,
   "thesen": [
     {
       "id": "THS-als-gestaltungsprinzip-verlangt-der-resonanzimpe@v1",
@@ -76,6 +76,17 @@
       ]
     },
     {
+      "id": "THS-drei-formale-bedingungen@v2",
+      "status": "aufgenommen",
+      "art": "grundsatz",
+      "satz": "Drei formale Bedingungen konstituieren resonante Erkenntnis; sie sind notwendig, nicht hinreichend – ihr gleichzeitiges Vorliegen macht Resonanz möglich, garantiert sie aber nicht (Unverfügbarkeit im Sinne Rosas).",
+      "zitat": "Drei formale Bedingungen konstituieren resonante Erkenntnis; sie sind notwendig, nicht hinreichend – ihr gleichzeitiges Vorliegen macht Resonanz möglich, garantiert sie aber nicht (Unverfügbarkeit im Sinne Rosas).",
+      "spannungen": [
+        "epistemologische-wendung-rosa",
+        "resonanzimperativ-kritik"
+      ]
+    },
+    {
       "id": "THS-neue-resonanzachsen@v1",
       "status": "aufgenommen",
       "art": "abgrenzung",
@@ -116,6 +127,16 @@
         "epistemologische-wendung-rosa"
       ],
       "quelle": "QLL-werk-567ba07a0bfc-bestaetigt"
+    },
+    {
+      "id": "THS-resonanzimperativ@v2",
+      "status": "aufgenommen",
+      "art": "grundsatz",
+      "satz": "Handle so, dass dein Handeln die Bedingungen der Möglichkeit von Resonanz bewahrt.",
+      "zitat": "Handle so, dass dein Handeln die Bedingungen der Möglichkeit von Resonanz bewahrt.",
+      "spannungen": [
+        "resonanzimperativ-kritik"
+      ]
     },
     {
       "id": "THS-rosa-ausgangspunkt-nicht-horizont@v1",
@@ -232,7 +253,7 @@
       }
     },
     {
-      "id": "ARG-vierfache-abgrenzung-rosa@v1",
+      "id": "ARG-vierfache-abgrenzung-rosa@v2",
       "status": "aufgenommen",
       "schlussform": "deduktiv",
       "praemissen": [
@@ -243,7 +264,7 @@
         "THS-verschiebung-zur-antwortfrage@v1"
       ],
       "folgerung": "THS-rosa-ausgangspunkt-nicht-horizont@v1",
-      "karte": "Der Gang liest Teil V, Abschnitt 1.3, als Ableitung. Fünf Thesen tragen ihn, jede ein wörtliches Werkzitat, keine ein Grundsatz. Die Folgerung ist die Schlusszeile des Abschnitts, ebenfalls wörtlich.\n\nDie Schlussform deduktiv nennt das Muster dieser Lesart. Sie ist nicht bestätigt: lesart_bestaetigt_von bleibt null. Es gibt keinen Befund. Ob der Gang trägt, ist offen, solange die Prämissen keine Grundsätze sind und kein anderes Argument sie als Folgerung ausweist.\n\nPrämissen: THS-rosa-qualitaet-einer-beziehung@v1, THS-resonanz-ist-beziehungsgeschehen@v1, THS-neue-resonanzachsen@v1, THS-bedingungen-der-moeglichkeit@v1, THS-verschiebung-zur-antwortfrage@v1.\n\nFolgerung: THS-rosa-ausgangspunkt-nicht-horizont@v1.",
+      "karte": "Der Gang liest Teil V, Abschnitt 1.3, als Ableitung. Fünf Thesen tragen ihn, jede ein wörtliches Werkzitat. Die Folgerung ist die Schlusszeile des Abschnitts, ebenfalls wörtlich.\n\nDie Schlussform deduktiv nennt das Muster dieser Lesart, nicht das Ergebnis einer Prüfung. Ob der Gang trägt, hängt an seinen Prämissen: Begründet ist er erst, wenn jede von ihnen ein Grundsatz ist oder die Folgerung eines anderen Arguments. Welche schon Grundsatz ist, steht am Satz selbst.",
       "spannungen": [
         "epistemologische-wendung-rosa"
       ],

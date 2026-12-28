@@ -10,7 +10,8 @@ Einordnung ist meine Lesart. **Welcher Satz Grundsatz ist, entscheidet Markus.**
 Maßstab: Ein Grundsatz ist ein Satz, den das Werk setzt und von dem es ausgeht.
 Leitet es ihn her, gehört er als Folgerung in ein eigenes Argument.
 
-**Entschieden am 28.12.2026:** Markus hat 1 und 2 gesetzt und veröffentlicht.
+**Entschieden am 28.12.2026:** Markus hat 1 bis 4 gesetzt und veröffentlicht, 3 und 4 als
+eigene, wörtliche Thesen (`THS-resonanzimperativ`, `THS-drei-formale-bedingungen`).
 
 ## Vorschlag: als Grundsatz setzen
 
