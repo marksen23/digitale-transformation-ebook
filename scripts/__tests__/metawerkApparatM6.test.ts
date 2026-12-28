@@ -140,9 +140,13 @@ describe("Abdeckungsbericht", () => {
     expect(rosa.argumente.some(r => r.startsWith("ARG-vierfache-abgrenzung-rosa@"))).toBe(true);
     expect(rosa.literatur).toContain("QLL-rosa-resonanz-2016");
     expect(rosa.offen).toContain("OPP-gestaltung-und-unverfuegbarkeit");
-    const leer = bericht.spannungen.find(s => s.id === "antwortfaehigkeit-ohne-intentionalitaet")!;
-    expect(leer.thesen).toEqual([]);
-    expect(leer.luecken.some(l => l.includes("keine These"))).toBe(true);
+    // Die Regel, nicht der Stand: Teil VII war hier als leer festgeschrieben und
+    // machte den ersten Lauf rot, der dort Sätze fand.
+    for (const s of bericht.spannungen) {
+      expect(s.luecken.includes("keine These"), s.id).toBe(s.thesen.length === 0);
+    }
+    const ohneApparat = abdeckungsBericht({ spannungen: spec.spannungen, bestimmungen: [], dateien: [] });
+    expect(ohneApparat.spannungen.every(s => s.luecken.includes("keine These"))).toBe(true);
     expect(bericht.spannungen.find(s => s.id === "relationale-ontologie-asymmetrie")!.bestimmungen.length).toBeGreaterThan(0);
   });
 });
