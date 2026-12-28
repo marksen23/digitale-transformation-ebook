@@ -25,7 +25,11 @@
       "werkVoiceScore": 0.7841993002395858,
       "corpusVoiceScore": 0.7812415909109303,
       "conceptVoiceScore": 0.6459623250624842,
-      "conceptAnchor": "öffnung"
+      "conceptAnchor": "öffnung",
+      "ai_score": 3,
+      "ai_score_reason": "Sprachlich atmosphärisch geglückt, doch der Gedanke bleibt reine Behauptung gängiger Resonanzkritik, ohne einen eigenständigen, hergeleiteten Schritt über das Werk hinaus zu wagen.",
+      "ai_score_at": "2026-12-28T12:37:05.188Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MY61N7G0-B539DBF4",
