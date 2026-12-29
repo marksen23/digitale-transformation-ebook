@@ -247,7 +247,11 @@
       "werkVoiceScore": 0.7953569879234809,
       "corpusVoiceScore": 0.7349354438628294,
       "conceptVoiceScore": 0.7102043203981946,
-      "conceptAnchor": "freiheit"
+      "conceptAnchor": "freiheit",
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort bebildert den Konflikt zwar werknah, leitet jedoch keinen eigenständigen Gedanken her und verbleibt in der bloßen Bestätigung der Klage.",
+      "ai_score_at": "2026-12-29T11:48:39.448Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MY8GXW2Q-CCC4FD58",
