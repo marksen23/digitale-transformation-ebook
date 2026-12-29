@@ -518,7 +518,11 @@
       "werkVoiceScore": 0.8990248931716089,
       "corpusVoiceScore": 0.839282909181133,
       "conceptVoiceScore": 0.8212491793196777,
-      "conceptAnchor": "antwort"
+      "conceptAnchor": "antwort",
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort paraphrasiert das Begriffsnetz formelhaft und gliedernd, ohne den behaupteten Widerspruch zwischen Kontinuität und Flüchtigkeit denkerisch über das Werk hinaus weiterzuführen.",
+      "ai_score_at": "2026-12-29T11:49:11.403Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MY8GVG1G-6E1B8F26",
