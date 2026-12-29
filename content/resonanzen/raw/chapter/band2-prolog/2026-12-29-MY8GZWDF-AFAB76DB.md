@@ -6,7 +6,7 @@ endpoint: chapter
 model: gemini-2.5-flash
 anchor: chapter:band2-prolog
 nodeIds: []
-status: raw
+status: approved
 content_hash: "15a5815aaa9a253e"
 copyright: "© 2026 Markus Oehring. Alle Rechte vorbehalten."
 license: personal-use-only
@@ -16,14 +16,20 @@ audit_trail:
     ts: 2026-12-29T08:54:47.715Z
     actor: system
     content_hash: "15a5815aaa9a253e"
+  - event: status-changed
+    ts: 2026-12-29T11:49:24.782Z
+    actor: auto-curate
+    from: raw
+    to: approved
 context_meta:
   chapterId: band2-prolog
   chapterTitle: "Prolog: Der Ausgang beginnt"
   chapterSource: server
   leser_lauf: 2026-12-29-4
 ai_score: 3
-ai_score_reason: Wegen des distanzierten Referatstils und bloß behaupteter Werkbegriffe fehlt
-  dem Entwurf der originäre denkerische Schritt zur höheren Wertung.
+ai_score_reason: Wegen des distanzierten Referatstils und bloß behaupteter
+  Werkbegriffe fehlt dem Entwurf der originäre denkerische Schritt zur höheren
+  Wertung.
 ai_score_at: 2026-12-29T11:48:18.414Z
 ai_score_model: gemini-2.5-pro
 ---
