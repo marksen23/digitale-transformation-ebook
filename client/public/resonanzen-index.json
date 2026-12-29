@@ -90,7 +90,11 @@
       "werkVoiceScore": 0.8372274220151602,
       "corpusVoiceScore": 0.8223663769023121,
       "conceptVoiceScore": 0.7187565625947845,
-      "conceptAnchor": "vernunft"
+      "conceptAnchor": "vernunft",
+      "ai_score": 3,
+      "ai_score_reason": "Wegen des distanzierten Referatstils und bloß behaupteter Werkbegriffe fehlt dem Entwurf der originäre denkerische Schritt zur höheren Wertung.",
+      "ai_score_at": "2026-12-29T11:48:18.414Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MY8GZLKG-BBA18A8F",
