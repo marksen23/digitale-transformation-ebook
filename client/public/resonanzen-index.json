@@ -120,7 +120,11 @@
       "werkVoiceScore": 0.811228630820485,
       "corpusVoiceScore": 0.744878892143187,
       "conceptVoiceScore": 0.7184473110747187,
-      "conceptAnchor": "denken"
+      "conceptAnchor": "denken",
+      "ai_score": 3,
+      "ai_score_reason": "Sprachlich nah am Werkduktus, erschöpft sich die Antwort jedoch im bloßen Behaupten vertrauter Motive ohne eigenständigen, tragenden Gedankenschritt.",
+      "ai_score_at": "2026-12-29T11:48:23.086Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MY8GZ8M5-3A4F38CD",
