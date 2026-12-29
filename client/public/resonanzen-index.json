@@ -282,7 +282,11 @@
       "werkVoiceScore": 0.8104409734290353,
       "corpusVoiceScore": 0.7496648005006271,
       "conceptVoiceScore": 0.6932145712384706,
-      "conceptAnchor": "schatten"
+      "conceptAnchor": "schatten",
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort paraphrasiert den Leserbeitrag im vertrauten Duktus, bleibt jedoch im bloßen Behaupten der Übertragung stecken, statt den Gedanken radikal weiterzudenken.",
+      "ai_score_at": "2026-12-29T11:48:43.935Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MY8GXKNM-F2DA0766",
