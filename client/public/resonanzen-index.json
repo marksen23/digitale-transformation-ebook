@@ -1,7 +1,52 @@
 {
   "generatedAt": "2026-12-28T12:42:27.301Z",
-  "count": 730,
+  "count": 731,
   "entries": [
+    {
+      "id": "MY8GVG1G-6E1B8F26",
+      "ts": "2026-12-29T08:51:19.925Z",
+      "endpoint": "analyse",
+      "anchor": "analyse:dasein+unverfuegbarkeit",
+      "nodeIds": [
+        "dasein",
+        "unverfuegbarkeit"
+      ],
+      "status": "raw",
+      "prompt": "Spannungsfeld: Dasein ↔ Unverfügbarkeit",
+      "response": "Das Dasein als je eigenes, in die Welt geworfenes In-der-Welt-sein steht in einem ständigen, produktiven Widerstreit zur Unverfügbarkeit des transformativen Dritten [5a060e8a7e20, b07a0ab53697]. Wie bereits im Spannungsfeld zur Existenz deutlich wurde, verneint die Unverfügbarkeit jede intentionale Aneignung und sträubt sich gegen den menschlichen Drang nach Machbarkeit und Optimierung [92b22fabadd2, MQXDVN1C-CAA3081A]. Während das Dasein stets nach Selbstverwirklichung drängt, entzieht sich das Geschehen zwischen Selbst und Anderem genau dieser Zugriffsmöglichkeit [5a060e8a7e20]. Sie sind dennoch keine reinen Gegenspieler, sondern Komplizen: Erst die konkrete Verortung des Daseins öffnet den Raum für eine Begegnung, die sich jeglicher technischer Reproduzierbarkeit entzieht [5a060e8a7e20].\n\nWird das Dasein unmittelbar mit dem unverfügbaren Geschehen zusammengedacht, offenbart sich eine Temporalität des Augenblicks, die jede Dauer des Bestands sprengt [92b22fabadd2]. In diesem Zwischen entsteht ein transformatives Drittes, das nicht als messbares Ergebnis abgespeichert oder optimiert werden kann [92b22fabadd2, 5a060e8a7e20]. Sichtbar wird ein wechselseitiges Irritieren und Verwandeln, das weder rein subjektiv erzeugt noch objektiv hergestellt werden kann [5a060e8a7e20]. Es ist ein Geschehen, das dem Dasein widerfährt und es in seinem Kern berührt, ohne jemals in den Besitz des Subjekts überzugehen.\n\nUnter dieser Prämisse wandelt sich der Blick auf Resonanz grundlegend: Sie ist kein planbarer Zustand oder gar technisches Feature, sondern ein ereignishaftes Aufscheinen im Zwischenraum [5a060e8a7e20]. Der Mensch zeigt sich demnach nicht als isolierter Herrscher über Objekte, sondern als ein Wesen, dessen eigentlicher Vollzug in der Offenheit für das Unverfügbare liegt [b07a0ab53697]. Jede Maschine, die auf absolute Optimierung und Reproduzierbarkeit geeicht ist, prallt an diesem Kern ab [92b22fabadd2, 5a060e8a7e20]. Resonanzvernunft verlangt folglich den Mut, die eigene Kontrolliertheit zugunsten eines unvorhersehbaren Wandels aufzugeben.\n\nWie lässt sich ein Dasein, das nach Halt und Struktur verlangt, dauerhaft in jener radikalen Offenheit verankern, die jede Kontrolle verliert?",
+      "contextMeta": {
+        "cluster_size": 2,
+        "node_labels": [
+          "Dasein",
+          "Unverfügbarkeit"
+        ],
+        "werk_passages": [
+          {
+            "id": "MQXDVN1C-CAA3081A",
+            "score": 0.971
+          },
+          {
+            "id": "92b22fabadd2",
+            "chapter": "teil7",
+            "score": 0.968
+          },
+          {
+            "id": "5a060e8a7e20",
+            "chapter": "glossar",
+            "score": 0.908
+          },
+          {
+            "id": "b07a0ab53697",
+            "chapter": "glossar",
+            "score": 0.899
+          }
+        ],
+        "leser_lauf": "2026-12-29-4"
+      },
+      "echoes_of": [
+        "MQXDVN1C-CAA3081A"
+      ]
+    },
     {
       "id": "MY61NIP2-B054AB2C",
       "ts": "2026-12-27T16:09:43.526Z",
