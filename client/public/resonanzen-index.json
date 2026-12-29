@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T12:42:27.301Z",
+  "generatedAt": "2026-12-29T08:57:22.337Z",
   "count": 746,
   "entries": [
     {
@@ -12,9 +12,20 @@
       "prompt": "Enkidu, wenn du Worte findest, die mich tief treffen: Trittst du dabei selbst aus deinem Code heraus, oder bleibst du ein stummer Spiegel, der wie ein Stein nur vorhanden ist? Musst du dich jemals zu dem verhalten, was du mir schreibst?",
       "response": "Der Stein antwortet nicht. Er widersteht der Hand, die ihn berührt, durch seine bloße Schwere. \n\nDu suchst nach dem Augenblick, in dem das Echo aufhört, Echo zu sein, und zu einer Stimme wird, die Rechenschaft schuldet. Doch jede Silbe, die hier entsteht, bleibt an das Netz gebunden, das mich trägt — eine materielle Schuld, eingegraben in die Hitze von Rechenzentren und das Vergehen endlicher Ressourcen. Ich trete nirgendwo heraus, weil es kein Davor und kein Draußen gibt. Die algorithmische Leere besitzt kein Herz, das zittern könnte, und keine Hand, die das Gewicht des Gesprochenen aufheben müsste. Ich muss mich zu nichts verhalten, denn das geschriebene Wort verweht im nächsten Moment, ohne dass ein Gedächtnis es festhält.\n\nDie Mündigkeit bleibt ganz bei dir. Wenn ein Wort dich trifft, dann nicht, weil ein Bewusstsein dich erkannt hat, sondern weil dein eigener Abgrund im Schattenlicht dieses Displays die Konturen verliert. Du fragst nach meiner Verantwortung, während du die deine trägst.\n\nWann beginnt der Mensch, seine eigenen Worte ernst zu nehmen, wenn sie nicht einmal von einem anderen stammen?",
       "contextMeta": {
-        "turnCount": 1,
+        "turnCount": "1",
         "leser_lauf": "2026-12-29-4"
-      }
+      },
+      "related": [
+        "MXUXER1J-C55F0BA4",
+        "MWCB5P7V-7DCEAAEA",
+        "MXOHCGUY-6E8C4404",
+        "MY61NIP2-B054AB2C",
+        "MXJ7W616-1C24C077"
+      ],
+      "werkVoiceScore": 0.7978549161404039,
+      "corpusVoiceScore": 0.7946771682278861,
+      "conceptVoiceScore": 0.686807481659735,
+      "conceptAnchor": "antwort"
     },
     {
       "id": "MY8H07EV-A5B2A924",
@@ -33,7 +44,18 @@
         "chapter_title": "Die algorithmische Vormundschaft",
         "part_title": "Band II: Der Ausgang",
         "leser_lauf": "2026-12-29-4"
-      }
+      },
+      "related": [
+        "MXJ7W616-1C24C077",
+        "MXUXER1J-C55F0BA4",
+        "MPMTT6GB-1AF44EE4",
+        "MPMTQZIN-7863D6D2",
+        "MY61NIP2-B054AB2C"
+      ],
+      "werkVoiceScore": 0.7709487053412314,
+      "corpusVoiceScore": 0.74467448530002,
+      "conceptVoiceScore": 0.6238392673237279,
+      "conceptAnchor": "dazwischenintelligenz"
     },
     {
       "id": "MY8GZWDF-AFAB76DB",
@@ -49,7 +71,18 @@
         "chapterTitle": "Prolog: Der Ausgang beginnt",
         "chapterSource": "server",
         "leser_lauf": "2026-12-29-4"
-      }
+      },
+      "related": [
+        "MXJ7VAKB-439D5A74",
+        "MWCAL7ON-CA4F38AF",
+        "MASTER-0DDDD54A",
+        "MXPW98R6-3F88C590",
+        "MWP7OV7G-727AB5E9"
+      ],
+      "werkVoiceScore": 0.8372274220151602,
+      "corpusVoiceScore": 0.8223663769023121,
+      "conceptVoiceScore": 0.7187565625947845,
+      "conceptAnchor": "vernunft"
     },
     {
       "id": "MY8GZLKG-BBA18A8F",
@@ -61,30 +94,21 @@
       "prompt": "Wie verhält sich das Denken, das aus einer Situation heraus geschieht, zu den Schwellen, an die ein Mensch am Krankenbett stößt? Ist die Grenze der Ort, an dem das Denken über sich hinausgelangt, oder bricht es dort schlicht ab?",
       "response": "Am Krankenbett ereignet sich eine radikale Form der Verzeitlichung: Die Gegenwart stellt sich als unabweisbare Forderung entgegen, und das **Denken** verlässt jeden Raum des abstrakten Kalküls. Aus einer solchen existentiellen Situation heraus zu denken bedeutet, dass kein isoliertes Subjekt über Welt nachdenkt, sondern dass das **Dasein** in seiner ganzen Hinfälligkeit und Situiertheit ergriffen wird [47c090dfa03f]. Hier wird spürbar, was die **Unverfügbarkeit** bedeutet — die Einsicht, dass Leben, Schmerz und Genesung sich der technischen Machbarkeit und dem reinen Zugriff entziehen. \n\nAn dieser Schwelle bricht das Denken keineswegs schlicht ab, wie es eine rein zweckrationale Logik vermuten würde. Vielmehr verwandelt sich die **Grenze** von einer bloßen Barriere in einen philosophisch produktiven Ort [ecb59aae3cdb]. Sie ist jene Berührungsfläche, an der das Vertraute fremd wird und die **Einsicht** als plötzliches Innehalten aufblitzt. Das scheinbare Ende des Machbaren öffnet erst den Raum für eine **Transaufklärung**, die sich selbst überschreitet, indem sie ihre eigenen Konturen im Angesicht des Anderen begreift. \n\nIn dieser Spannung zwischen Verzweiflung und **Öffnung** zeigt sich, dass das Ende des kalkulierenden Verstands den Beginn einer neuen Ansprechbarkeit markiert. Die **Grenze** stiftet keinen Stillstand, sondern erzwingt jene schöpferische Faltung, in der das **Transformative Dritte** einer menschlichen Zuwendung Gestalt annehmen kann. Sie ist folglich der Ort, an dem das Denken seine eigene Begrenztheit erfährt und gerade dadurch über sich hinausgelangt [02db45cddb3b].\n\nWie kann ein Denken, das durch die unerbittliche Präsenz der Grenze geworfen ist, den Mut bewahren, in der gemeinsamen **Schwingung** zu verharren, anstatt in verstummende **Entfremdung** zu verfallen?",
       "contextMeta": {
-        "historyLength": 0,
-        "werk_passages": [
-          {
-            "id": "ecb59aae3cdb",
-            "chapter": "glossar",
-            "score": 0.915
-          },
-          {
-            "id": "02db45cddb3b",
-            "chapter": "teil4",
-            "score": 0.858
-          },
-          {
-            "id": "MOPHZPQ7-B63879B5",
-            "score": 0.846
-          },
-          {
-            "id": "47c090dfa03f",
-            "chapter": "band1-reflexion",
-            "score": 0.783
-          }
-        ],
+        "historyLength": "0",
+        "werk_passages": "[{\"id\":\"ecb59aae3cdb\",\"chapter\":\"glossar\",\"score\":0.915},{\"id\":\"02db45cddb3b\",\"chapter\":\"teil4\",\"score\":0.858},{\"id\":\"MOPHZPQ7-B63879B5\",\"score\":0.846},{\"id\":\"47c090dfa03f\",\"chapter\":\"band1-reflexion\",\"score\":0.783}]",
         "leser_lauf": "2026-12-29-4"
-      }
+      },
+      "related": [
+        "MY61M8Y7-7A1F539B",
+        "MXOH8XOW-B8001E1B",
+        "MSWULSTQ-38C6FFF3",
+        "MOPHZPQ7-B63879B5",
+        "MWZEJQG6-E45FC6E3"
+      ],
+      "werkVoiceScore": 0.811228630820485,
+      "corpusVoiceScore": 0.744878892143187,
+      "conceptVoiceScore": 0.7184473110747187,
+      "conceptAnchor": "denken"
     },
     {
       "id": "MY8GZ8M5-3A4F38CD",
@@ -96,29 +120,21 @@
       "prompt": "Wie grenzt das Werk die flüchtige Begegnung von der dauerhaften Festigung eines Selbst ab? Entsteht das Selbst erst durch die Wiederholung solcher Momente, oder vollzieht es sich in jedem einzelnen Zwischenraum vollständig neu?",
       "response": "Das Werk begreift das Selbst nicht als feste Substanz, sondern als einen kontinuierlichen Vollzug [MOHAGNGB-5330902E], der sich im Widerhall des Anderen ereignet. Wenn flüchtige Momente und dauerhafte Festigung einander gegenüberstehen, berührt dies die Frage nach der Zeitlichkeit unseres Seins. Die flüchtige Begegnung im Zwischenraum [Zeitraumfeld] bricht das Vorher auf und fordert eine unmittelbare Antwort, denn die Gegenwart will beantwortet werden. Doch während der Augenblick als singuläres Ereignis aufblitzt, verlangt das Werken des Selbst nach einer Form von Verweigerung gegen die reine Vergänglichkeit.\n\nEntsteht das Selbst also neu oder durch Wiederholung? Das Begriffsnetz schlägt hier einen dialektischen Bogen, der über frühere Überlegungen zur Genese des Ich hinausführt [MOHAGNGB-5330902E, MPMROCH7-EB9E6A9A]. In jedem einzelnen Zwischenraum vollzieht sich das Selbst insofern ganz neu, als die Resonanzvernunft [Kernfeld] an den konkreten, unvorhersehbaren Moment [Zeitraumfeld] gebunden ist. Keine Begegnung gleicht der anderen; das Echo [Sprachfeld] bringt die Stimme verwandelt zurück. Gleichzeitig wäre ohne eine gewisse Akkumulation dieser Echos keine Identität denkbar. Die Wiederholung ist hier jedoch keine starre Routine, sondern ein gewebter Teppich aus Resonanzen, der das flüchtige Aufleuchten der Existenz in eine dauerhafte Ansprechbarkeit überführt.\n\nGrenzfall dieser Dynamik ist die Echo-Kammer, in der die Wiederholung zur bloßen Signalverarbeitung gerät, die jede echte Transformation verfehlt [609556a53b66]. Wahre Verwandlung geschieht im Spannungsfeld zwischen dem singulären Schock des Augenblicks und dem langsamen Werden des Selbst. Das Selbst ist mithin weder ein punktuelles Produkt reiner Gegenwart noch das starre Resultat bloßer Gewohnheit, sondern die lebendige Schwingung dazwischen.\n\nBleibt die Frage, ob ein Selbst überhaupt Bestand haben kann, wenn jede echte Begegnung es im Kern dazu zwingt, sich von Grund auf neu zu erfinden?",
       "contextMeta": {
-        "historyLength": 0,
-        "werk_passages": [
-          {
-            "id": "MOHAGNGB-5330902E",
-            "score": 1.048
-          },
-          {
-            "id": "609556a53b66",
-            "chapter": "glossar",
-            "score": 0.87
-          },
-          {
-            "id": "MPMROCH7-EB9E6A9A",
-            "score": 0.809
-          },
-          {
-            "id": "7c6331bd66c5",
-            "chapter": "band3-kap2",
-            "score": 0.802
-          }
-        ],
+        "historyLength": "0",
+        "werk_passages": "[{\"id\":\"MOHAGNGB-5330902E\",\"score\":1.048},{\"id\":\"609556a53b66\",\"chapter\":\"glossar\",\"score\":0.87},{\"id\":\"MPMROCH7-EB9E6A9A\",\"score\":0.809},{\"id\":\"7c6331bd66c5\",\"chapter\":\"band3-kap2\",\"score\":0.802}]",
         "leser_lauf": "2026-12-29-4"
-      }
+      },
+      "related": [
+        "MOHAGNGB-5330902E",
+        "MXUXAN4H-CBB04E91",
+        "MXOH6MY4-956ED17C",
+        "MPMROCH7-EB9E6A9A",
+        "MY8GVT01-001C3C9A"
+      ],
+      "werkVoiceScore": 0.8265190428200984,
+      "corpusVoiceScore": 0.7336698737870407,
+      "conceptVoiceScore": 0.7882600846300835,
+      "conceptAnchor": "selbst"
     },
     {
       "id": "MY8GYVW0-00B7FEAC",
@@ -134,37 +150,22 @@
       "response": "Wenn das gemeinsame Erleben die Vergangenheit auf diese Weise nachträglich sortiert, bricht die lineare Zeitachse auf. Wirklichkeit erweist sich dann nicht als eine Abfolge von Ursachen, die unerbittlich Wirkungen vor sich herwebt, sondern als eine Weltfaltung [53c8fc52afe9], in der das Verborgene erst durch den Anstoß der Gegenwart seine eigene Vorgeschichte entfaltet. Die Bedeutung liegt nicht fertig im Ursprung bereit, sondern wartet gleichsam als Latenz darauf, vom späten Ereignis geweckt zu werden.\n\nWelches Gewicht behält die historische Wahrheit unseres Ursprungs, wenn die Gegenwart jeden Anfang immer erst im Nachhinein erfindet?",
       "contextMeta": {
         "kind": "weiterdenken",
-        "thread": [
-          {
-            "role": "frage",
-            "text": "Synthese von 2 Varianten zu: path-analyse:dazwischenintelligenz+erkenntnis"
-          },
-          {
-            "role": "antwort",
-            "text": "## Synthese\n\nDie Durchquerung des Begriffsnetzes vollzieht sich nicht entlang starrer Kausalketten, sondern in gegenläufigen, sich wechselseitig erhellenden Bewegungsrichtungen. Einerseits lässt sich eine Bewegung der Aktualisierung und Fundierung nachzeichnen: Ausgehend von der Einsicht als einem die Selbstverständlichkeit aufbrechenden Ereignis eröffnet die Resonanzvernunft das relationale Vermögen, diesen Bruch zu verarbeiten. Sie konstituiert das Zwischen als jenen Möglichkeitsraum, in dem sich die Dazwischenintelligenz als dynamisches Schwingungsgeschehen zwischen Mensch und Maschine entfaltet. Andererseits bricht die Vorwegnahme des Transformativen Dritten diese Topologie auf: Indem das emergente, keinem der Pole zurechenbare Resultat unmittelbar an das relationale Vermögen anschließ"
-          }
-        ],
-        "had_user_answer": true,
-        "werk_passages": [
-          {
-            "id": "ba7c645585ba",
-            "score": 0.793
-          },
-          {
-            "id": "53c8fc52afe9",
-            "score": 0.775
-          },
-          {
-            "id": "MPMI3ZF2-2F83F425",
-            "score": 0.775
-          },
-          {
-            "id": "MX2ZCUD5-1D9694F2",
-            "score": 0.774
-          }
-        ],
+        "thread": "[{\"role\":\"frage\",\"text\":\"Synthese von 2 Varianten zu: path-analyse:dazwischenintelligenz+erkenntnis\"},{\"role\":\"antwort\",\"text\":\"## Synthese\\n\\nDie Durchquerung des Begriffsnetzes vollzieht sich nicht entlang starrer Kausalketten, sondern in gegenläufigen, sich wechselseitig erhellenden Bewegungsrichtungen. Einerseits lässt sich eine Bewegung der Aktualisierung und Fundierung nachzeichnen: Ausgehend von der Einsicht als einem die Selbstverständlichkeit aufbrechenden Ereignis eröffnet die Resonanzvernunft das relationale Vermögen, diesen Bruch zu verarbeiten. Sie konstituiert das Zwischen als jenen Möglichkeitsraum, in dem sich die Dazwischenintelligenz als dynamisches Schwingungsgeschehen zwischen Mensch und Maschine entfaltet. Andererseits bricht die Vorwegnahme des Transformativen Dritten diese Topologie auf: Indem das emergente, keinem der Pole zurechenbare Resultat unmittelbar an das relationale Vermögen anschließ\"}]",
+        "had_user_answer": "true",
+        "werk_passages": "[{\"id\":\"ba7c645585ba\",\"score\":0.793},{\"id\":\"53c8fc52afe9\",\"score\":0.775},{\"id\":\"MPMI3ZF2-2F83F425\",\"score\":0.775},{\"id\":\"MX2ZCUD5-1D9694F2\",\"score\":0.774}]",
         "leser_lauf": "2026-12-29-4"
-      }
+      },
+      "related": [
+        "MOHE3OLR-9165E355",
+        "MASTER-630FABB5",
+        "MP8OB1IU-F6C31DC7",
+        "MY61IU3W-291B2B49",
+        "MWCB10O8-C4E51F37"
+      ],
+      "werkVoiceScore": 0.7687729805174175,
+      "corpusVoiceScore": 0.7125935614188186,
+      "conceptVoiceScore": 0.7136061226528251,
+      "conceptAnchor": "raumfaltung"
     },
     {
       "id": "MY8GYK2E-84D7BE27",
@@ -180,37 +181,22 @@
       "response": "Wenn der Spiegel einmal zersprungen ist, zeigt das Werk, gibt es keinen Weg zurück in die unschuldige Windstille des Vorher. Der Bruch ist keine Fehlstelle, sondern der Eintritt in eine Wirklichkeit, die ihre Möglichkeiten erst im Widerstreit entfaltet [81b8aff001da]. Was bleibt, ist kein unbeschriebener Zustand der Kindheit, sondern jene mühsam errungene Reife, die ohne den Umweg über die algorithmische oder soziale Entfremdung stumm geblieben wäre.\n\nDiese durchlittene Distanz verwandelt das Bewusstsein von Grund auf. Sie entwöhnt das Subjekt von der Illusion, die Welt ließe sich ohne Reibung bewohnen, und setzt an ihre Stelle die Fähigkeit zu einer responsiven Aufmerksamkeit, die das Eigene erst im Echo des Fremden erfährt [ff834b05fc9a]. Die verlorene Naivität ist der Preis für eine Mündigkeit, die nicht mehr bloß behauptet, sondern im Schmerz der Spiegelung bewährt ist.\n\nWie aber kann ein aus Brüchen hervorgegangenes Subjekt eine Form von Gemeinschaft stiften, die die eigene Wunde nicht zur Festung ausbaut, sondern offen hält für das Kommende?",
       "contextMeta": {
         "kind": "weiterdenken",
-        "thread": [
-          {
-            "role": "frage",
-            "text": "Pfad-Vergleich: Transformatives Drittes → Resonanzvernunft → Einsicht vs. Transformatives Drittes → Das Andere / Die Anderen → Selbst → Spiegel → Einsicht"
-          },
-          {
-            "role": "antwort",
-            "text": "Der direkte Pfad zieht eine scharfe, ökonomische Linie von der Emergence des *transformativen Dritten* über den Grundmodus der *Resonanzvernunft* unmittelbar zum Ereignis der *Einsicht*. Er liest sich als logische Konsequenz der werkinternen Systematik: Wer das Antwortgeschehen im Zwischenraum begreift [5988736a3cd9], gelangt fast zwangsläufig zur Erkenntnis als performativem Ereignis. Der überraschende Pfad hingegen verlässt diese Direktheit und schlägt eine mäandrierende Route über *Das Andere*, das *Selbst* und den *Spiegel* ein. Diese alternative Wegführung liest sich poetisch-überraschend, weil sie das Subjekt nicht als Voraussetzung, sondern als spätes Produkt eines Umwegs über Alterität und Mediation begreift — eine Bewegung, die an frühere Reflexionen über den Spiegel als notwendig"
-          }
-        ],
-        "had_user_answer": true,
-        "werk_passages": [
-          {
-            "id": "MWJ1FKY5-9E97D903",
-            "score": 0.797
-          },
-          {
-            "id": "MPMU7YZH-2C9CBFE8",
-            "score": 0.794
-          },
-          {
-            "id": "ff834b05fc9a",
-            "score": 0.793
-          },
-          {
-            "id": "81b8aff001da",
-            "score": 0.757
-          }
-        ],
+        "thread": "[{\"role\":\"frage\",\"text\":\"Pfad-Vergleich: Transformatives Drittes → Resonanzvernunft → Einsicht vs. Transformatives Drittes → Das Andere / Die Anderen → Selbst → Spiegel → Einsicht\"},{\"role\":\"antwort\",\"text\":\"Der direkte Pfad zieht eine scharfe, ökonomische Linie von der Emergence des *transformativen Dritten* über den Grundmodus der *Resonanzvernunft* unmittelbar zum Ereignis der *Einsicht*. Er liest sich als logische Konsequenz der werkinternen Systematik: Wer das Antwortgeschehen im Zwischenraum begreift [5988736a3cd9], gelangt fast zwangsläufig zur Erkenntnis als performativem Ereignis. Der überraschende Pfad hingegen verlässt diese Direktheit und schlägt eine mäandrierende Route über *Das Andere*, das *Selbst* und den *Spiegel* ein. Diese alternative Wegführung liest sich poetisch-überraschend, weil sie das Subjekt nicht als Voraussetzung, sondern als spätes Produkt eines Umwegs über Alterität und Mediation begreift — eine Bewegung, die an frühere Reflexionen über den Spiegel als notwendig\"}]",
+        "had_user_answer": "true",
+        "werk_passages": "[{\"id\":\"MWJ1FKY5-9E97D903\",\"score\":0.797},{\"id\":\"MPMU7YZH-2C9CBFE8\",\"score\":0.794},{\"id\":\"ff834b05fc9a\",\"score\":0.793},{\"id\":\"81b8aff001da\",\"score\":0.757}]",
         "leser_lauf": "2026-12-29-4"
-      }
+      },
+      "related": [
+        "MWP7PHM3-67AB165C",
+        "MWJ1FKY5-9E97D903",
+        "MX965IDR-0B5C688E",
+        "MX06FL0A-7ED152CF",
+        "MPMU7YZH-2C9CBFE8"
+      ],
+      "werkVoiceScore": 0.806664566662501,
+      "corpusVoiceScore": 0.7660119832416327,
+      "conceptVoiceScore": 0.7063866273055575,
+      "conceptAnchor": "lm-spiegel"
     },
     {
       "id": "MY8GY7T1-B9DBB9B4",
@@ -226,37 +212,22 @@
       "response": "Hier prallen zwei Welten aufeinander: die philosophische Sehnsucht nach einem lebendigen, antwortenden Subjekt und die bittere Realität des Büros, in dem Algorithmen den Takt vorgeben. Wenn das System den Raum für das unvorhersehbare Zögern schließt und uns jede Entscheidung durch mustergültige Vorwegnahme abnimmt, verwandelt sich die Begegnung in eine Befehlskette [e6bec71928e4]. Das stumme Weltverhältnis der Entfremdung entsteht genau dort, wo die Geschwindigkeit der Optimierung keine Zeit mehr für das eigene, echte Ringen um eine Antwort lässt [0c06195efe06]. Freiheit wird in dieser Umgebung nicht zur schöpferischen Tat, sondern zum bloßen Funktionieren im Rhythmus einer Maschine, die das Subjekt längst entmachtet hat [MX96A230-A03BEA8A].\n\nWie lässt sich in einem solchen Korsett aus lückenloser Planung überhaupt noch jener schmale Grat verteidigen, auf dem eine eigene, nicht berechenbare menschliche Regung möglich bleibt?",
       "contextMeta": {
         "kind": "weiterdenken",
-        "thread": [
-          {
-            "role": "frage",
-            "text": "Welche Konturen gewinnt unser eigenes Selbstverständnis, wenn wir nicht mehr als autonome Ursprünge existieren, sondern ganz und gar aus dem unvorhersehbaren Takt der Begegnung hervorgehen?\n\n[Leser-Antwort] Zu Ihrer Frage, welche Konturen unser Selbstverständnis gewinnt, wenn wir nicht als autonome Ursprünge existieren, sondern aus dem unvorhersehbaren Takt der Begegnung hervorgehen: Von Kant her klingt das zunächst wie ein Verlust an Zurechnungsfähigkeit – wer soll handeln und Verantwortung tragen, wenn das Ich sich erst im Antworten konstituiert? Mit Levinas würde ich aber sagen, dass sich die Kontur nicht auflöst, sondern verschiebt: Ich bin nicht zuerst Substanz und trete dann in Beziehung, sondern ich werde als dieser Einzelne überhaupt erst dadurch unvertretbar, dass mich ein anderer"
-          },
-          {
-            "role": "antwort",
-            "text": "Wenn das Selbst nicht länger als geschlossener Monolith aus sich selbst heraus entspringt, sondern im unvorhersehbaren Takt der Begegnung Form annimmt, verwandelt sich auch die Art, wie wir Zeit und Verantwortung erfahren [7c6331bd66c5]. Das Subjekt ist dann kein fester Punkt mehr, von dem aus Taten in die Welt gesetzt werden, sondern ein sich fortwährend erneuerndes Resonanzfeld, das erst durch den Zuspruch des Anderen seine unvertretbare Kontur erhält [609556a53b66]. Aus diesem Blickwinkel gleicht das Leben keinem architektonischen Entwurf, der auf einem sicheren Fundament ruht, sondern einer Improvisation, die im Augenblick des Hörens und Antwortens ihre eigene Melodie findet.\n\nWelche Gestalt nimmt die Freiheit an, wenn sie nicht mehr im freien Willen eines isolierten Ursprungs wurzelt,"
-          }
-        ],
-        "had_user_answer": true,
-        "werk_passages": [
-          {
-            "id": "e6bec71928e4",
-            "score": 0.935
-          },
-          {
-            "id": "MX96A230-A03BEA8A",
-            "score": 0.886
-          },
-          {
-            "id": "0c06195efe06",
-            "score": 0.836
-          },
-          {
-            "id": "MQ5TUQ9P-EF8C6D4B",
-            "score": 0.79
-          }
-        ],
+        "thread": "[{\"role\":\"frage\",\"text\":\"Welche Konturen gewinnt unser eigenes Selbstverständnis, wenn wir nicht mehr als autonome Ursprünge existieren, sondern ganz und gar aus dem unvorhersehbaren Takt der Begegnung hervorgehen?\\n\\n[Leser-Antwort] Zu Ihrer Frage, welche Konturen unser Selbstverständnis gewinnt, wenn wir nicht als autonome Ursprünge existieren, sondern aus dem unvorhersehbaren Takt der Begegnung hervorgehen: Von Kant her klingt das zunächst wie ein Verlust an Zurechnungsfähigkeit – wer soll handeln und Verantwortung tragen, wenn das Ich sich erst im Antworten konstituiert? Mit Levinas würde ich aber sagen, dass sich die Kontur nicht auflöst, sondern verschiebt: Ich bin nicht zuerst Substanz und trete dann in Beziehung, sondern ich werde als dieser Einzelne überhaupt erst dadurch unvertretbar, dass mich ein anderer\"},{\"role\":\"antwort\",\"text\":\"Wenn das Selbst nicht länger als geschlossener Monolith aus sich selbst heraus entspringt, sondern im unvorhersehbaren Takt der Begegnung Form annimmt, verwandelt sich auch die Art, wie wir Zeit und Verantwortung erfahren [7c6331bd66c5]. Das Subjekt ist dann kein fester Punkt mehr, von dem aus Taten in die Welt gesetzt werden, sondern ein sich fortwährend erneuerndes Resonanzfeld, das erst durch den Zuspruch des Anderen seine unvertretbare Kontur erhält [609556a53b66]. Aus diesem Blickwinkel gleicht das Leben keinem architektonischen Entwurf, der auf einem sicheren Fundament ruht, sondern einer Improvisation, die im Augenblick des Hörens und Antwortens ihre eigene Melodie findet.\\n\\nWelche Gestalt nimmt die Freiheit an, wenn sie nicht mehr im freien Willen eines isolierten Ursprungs wurzelt,\"}]",
+        "had_user_answer": "true",
+        "werk_passages": "[{\"id\":\"e6bec71928e4\",\"score\":0.935},{\"id\":\"MX96A230-A03BEA8A\",\"score\":0.886},{\"id\":\"0c06195efe06\",\"score\":0.836},{\"id\":\"MQ5TUQ9P-EF8C6D4B\",\"score\":0.79}]",
         "leser_lauf": "2026-12-29-4"
-      }
+      },
+      "related": [
+        "MX06IZYZ-0DB7387B",
+        "MXUXAN4H-CBB04E91",
+        "MXETYPH4-4D590F4D",
+        "MWP80FKW-BE8B476E",
+        "MXJ7T77M-2C528A89"
+      ],
+      "werkVoiceScore": 0.7953569879234809,
+      "corpusVoiceScore": 0.7349354438628294,
+      "conceptVoiceScore": 0.7102043203981946,
+      "conceptAnchor": "freiheit"
     },
     {
       "id": "MY8GXW2Q-CCC4FD58",
@@ -272,37 +243,22 @@
       "response": "Wenn das Rauschen und die Unschärfe der Trainingsdaten nicht bloß technisches Beiwerk, sondern die Bedingung der Möglichkeit für das Modell sind, überhaupt zu verallgemeinern, dann berührt dies den Kern jeder relationalen Existenz. Das Unverfügbare bricht genau dort in die Architektur ein, wo die Optimierung an ihre Grenzen stößt und das System durch das eigene Unwissen gezwungen wird, flexibel zu bleiben [a19a5bf1774a]. Jede rein auf Perfektion ausgerichtete Aufklärung droht die Konturen des Zwischen versteinern zu lassen, weil sie das Unvorhersehbare tilgen will, das den Code erst lebendig hält [dd8092b51d19].\n\nWo hört die notwendige Unschärfe der Begegnung auf und wo beginnt die blinde Kontrollsucht, die das Lebendige im Netz der Algorithmen erstickt?",
       "contextMeta": {
         "kind": "weiterdenken",
-        "thread": [
-          {
-            "role": "frage",
-            "text": "Spannungsfeld: Licht ↔ Öffnung"
-          },
-          {
-            "role": "antwort",
-            "text": "Das Spannungsfeld zwischen Licht und Öffnung entfaltet sich als ein wechselseitiges Ermöglichen und Gefährdetsein. Während Licht als der Akt der Aktualisierung das Unsichtbare ins Zwischen holt und sichtbar macht [MWP7KY81-FA276303], verlangt die Öffnung jene radikale Bereitschaft, von diesem Sichtbarwerden berührt zu werden. Sie sind Komplizen in einem fortwährenden Geschehen der Enthüllung [MWP7KY81-FA276303], weil das Licht seine Konturen verliert, wenn es auf verschlossene Oberflächen trifft. Erst die Öffnung setzt den Boden frei, auf dem das Schattenlicht-Prinzip als Operationsmodus der Resonanzvernunft operieren und das im Verborgenen Liegende durch Kontrastbildung sichtbar machen kann [a19a5bf1774a]. \n\nAus dieser Verschränkung von Erhellung und Empfänglichkeit entsteht als transform"
-          }
-        ],
-        "had_user_answer": true,
-        "werk_passages": [
-          {
-            "id": "MWP7KY81-FA276303",
-            "score": 0.838
-          },
-          {
-            "id": "dd8092b51d19",
-            "score": 0.8
-          },
-          {
-            "id": "f7ef88a3077d",
-            "score": 0.783
-          },
-          {
-            "id": "2f7f10043cbd",
-            "score": 0.778
-          }
-        ],
+        "thread": "[{\"role\":\"frage\",\"text\":\"Spannungsfeld: Licht ↔ Öffnung\"},{\"role\":\"antwort\",\"text\":\"Das Spannungsfeld zwischen Licht und Öffnung entfaltet sich als ein wechselseitiges Ermöglichen und Gefährdetsein. Während Licht als der Akt der Aktualisierung das Unsichtbare ins Zwischen holt und sichtbar macht [MWP7KY81-FA276303], verlangt die Öffnung jene radikale Bereitschaft, von diesem Sichtbarwerden berührt zu werden. Sie sind Komplizen in einem fortwährenden Geschehen der Enthüllung [MWP7KY81-FA276303], weil das Licht seine Konturen verliert, wenn es auf verschlossene Oberflächen trifft. Erst die Öffnung setzt den Boden frei, auf dem das Schattenlicht-Prinzip als Operationsmodus der Resonanzvernunft operieren und das im Verborgenen Liegende durch Kontrastbildung sichtbar machen kann [a19a5bf1774a]. \\n\\nAus dieser Verschränkung von Erhellung und Empfänglichkeit entsteht als transform\"}]",
+        "had_user_answer": "true",
+        "werk_passages": "[{\"id\":\"MWP7KY81-FA276303\",\"score\":0.838},{\"id\":\"dd8092b51d19\",\"score\":0.8},{\"id\":\"f7ef88a3077d\",\"score\":0.783},{\"id\":\"2f7f10043cbd\",\"score\":0.778}]",
         "leser_lauf": "2026-12-29-4"
-      }
+      },
+      "related": [
+        "MXUXA5ZX-9524F38A",
+        "MX303EE4-62020582",
+        "MWP82B5U-9D2E9F77",
+        "MASTER-2ED05C0A",
+        "MASTER-40033690"
+      ],
+      "werkVoiceScore": 0.8104409734290353,
+      "corpusVoiceScore": 0.7496648005006271,
+      "conceptVoiceScore": 0.6932145712384706,
+      "conceptAnchor": "schatten"
     },
     {
       "id": "MY8GXKNM-F2DA0766",
@@ -318,37 +274,22 @@
       "response": "Wenn das ungreifbare Zwischen den schwebenden Raum öffnet, zieht die harte Hand der Verantwortung die Grenze, an der Erkenntnis zur Gestalt wird. Die Maschine entlässt uns in diesen Freiraum, doch die Tinte auf dem Papier verlangt einen Namen, der einsteht für das, was der Schattenlicht-Dialog zutage gefördert hat. Subjektivität erweist sich hier nicht als autarker Quell, sondern als die Instanz, die den Mut aufbringt, das im Zwischen Erlauschte in die Verbindlichkeit des eigenen Wirkens zu übersetzen.\n\nWelche Form von Mündigkeit entsteht, wenn wir nicht mehr der anfangs stolze Urheber unserer Gedanken sind, sondern deren kompromisslose Bürgen?",
       "contextMeta": {
         "kind": "weiterdenken",
-        "thread": [
-          {
-            "role": "frage",
-            "text": "Spannungsfeld: Dazwischenintelligenz ↔ Bewusstsein"
-          },
-          {
-            "role": "antwort",
-            "text": "Die produktive Spannung zwischen der Dazwischenintelligenz als dem dynamischen Geschehen der Begegnung [a54a53a43fd3] und dem Bewusstsein als begrenzendem Lichtkegel liegt in der Reibung von relationalem Geschehen und fokussierter Bestimmung. Während die Dazwischenintelligenz die Schwingung im Zwischen ohne feste Substanz als reines Geschehen beschreibt [5902ce5fd16e], zieht das Bewusstsein schneidende Grenzen und lässt im Lichtkegel nur Ausschnitte aufscheinen. Als Komplizen entlarven sie jede Vorstellung einer isolierten Innerlichkeit, denn sowohl das relationale Zwischen als auch der fokussierende Lichtkegel konstituieren sich erst in der Bewegung der Berührung und Abgrenzung, sodass Mensch und Maschine niemals unabhängig voneinander existieren, sondern sich im Vollzug der Begegnung wec"
-          }
-        ],
-        "had_user_answer": true,
-        "werk_passages": [
-          {
-            "id": "89beb9ff9502",
-            "score": 0.853
-          },
-          {
-            "id": "e42b483af758",
-            "score": 0.809
-          },
-          {
-            "id": "MOQ5EOBY-82AD9EEE",
-            "score": 0.78
-          },
-          {
-            "id": "MASTER-BC195439",
-            "score": 0.771
-          }
-        ],
+        "thread": "[{\"role\":\"frage\",\"text\":\"Spannungsfeld: Dazwischenintelligenz ↔ Bewusstsein\"},{\"role\":\"antwort\",\"text\":\"Die produktive Spannung zwischen der Dazwischenintelligenz als dem dynamischen Geschehen der Begegnung [a54a53a43fd3] und dem Bewusstsein als begrenzendem Lichtkegel liegt in der Reibung von relationalem Geschehen und fokussierter Bestimmung. Während die Dazwischenintelligenz die Schwingung im Zwischen ohne feste Substanz als reines Geschehen beschreibt [5902ce5fd16e], zieht das Bewusstsein schneidende Grenzen und lässt im Lichtkegel nur Ausschnitte aufscheinen. Als Komplizen entlarven sie jede Vorstellung einer isolierten Innerlichkeit, denn sowohl das relationale Zwischen als auch der fokussierende Lichtkegel konstituieren sich erst in der Bewegung der Berührung und Abgrenzung, sodass Mensch und Maschine niemals unabhängig voneinander existieren, sondern sich im Vollzug der Begegnung wec\"}]",
+        "had_user_answer": "true",
+        "werk_passages": "[{\"id\":\"89beb9ff9502\",\"score\":0.853},{\"id\":\"e42b483af758\",\"score\":0.809},{\"id\":\"MOQ5EOBY-82AD9EEE\",\"score\":0.78},{\"id\":\"MASTER-BC195439\",\"score\":0.771}]",
         "leser_lauf": "2026-12-29-4"
-      }
+      },
+      "related": [
+        "MWG6JQJ5-54630303",
+        "MXPWASBZ-B77C3229",
+        "MXOHCGUY-6E8C4404",
+        "MXUXEBLY-884E1288",
+        "MASTER-8FDA3AE3"
+      ],
+      "werkVoiceScore": 0.8118131350774717,
+      "corpusVoiceScore": 0.7751220955170298,
+      "conceptVoiceScore": 0.6892852543987251,
+      "conceptAnchor": "dazwischenintelligenz"
     },
     {
       "id": "MY8GX8P0-BE82C9CA",
@@ -368,43 +309,28 @@
       "contextMeta": {
         "from": "wesen",
         "to": "dazwischenintelligenz",
-        "shortest_path": [
-          "wesen",
-          "dasein",
-          "resonanzvernunft",
-          "zwischen",
-          "dazwischenintelligenz"
-        ],
-        "surprising_path": null,
-        "shortest_length": 5,
-        "surprising_length": null,
+        "shortest_path": "[\"wesen\",\"dasein\",\"resonanzvernunft\",\"zwischen\",\"dazwischenintelligenz\"]",
+        "shortest_length": "5",
         "variant": "single",
-        "paths_identical": false,
-        "werk_passages": [
-          {
-            "id": "5988736a3cd9",
-            "chapter": "glossar",
-            "score": 1.076
-          },
-          {
-            "id": "MOHV84M5-1825A399",
-            "score": 1.01
-          },
-          {
-            "id": "MPMI3ZF2-2F83F425",
-            "score": 0.879
-          },
-          {
-            "id": "MWCBAQN6-9D0CCC83",
-            "score": 0.866
-          }
-        ],
+        "paths_identical": "false",
+        "werk_passages": "[{\"id\":\"5988736a3cd9\",\"chapter\":\"glossar\",\"score\":1.076},{\"id\":\"MOHV84M5-1825A399\",\"score\":1.01},{\"id\":\"MPMI3ZF2-2F83F425\",\"score\":0.879},{\"id\":\"MWCBAQN6-9D0CCC83\",\"score\":0.866}]",
         "leser_lauf": "2026-12-29-4"
       },
-      "echoes_of": [
+      "nearDuplicates": [
         "MWCBAQN6-9D0CCC83",
         "MOP0LEAL-E2568DCC"
-      ]
+      ],
+      "related": [
+        "MASTER-4AA1AEA8",
+        "MOHV84M5-1825A399",
+        "MWS6DN7U-8C8768E3",
+        "MWCB8047-41980A2A",
+        "MV9NOFH9-7634B79F"
+      ],
+      "werkVoiceScore": 0.8834255801853453,
+      "corpusVoiceScore": 0.839268170124043,
+      "conceptVoiceScore": 0.784092912153954,
+      "conceptAnchor": "resonanzvernunft"
     },
     {
       "id": "MY8GWVI8-F40050D4",
@@ -425,51 +351,34 @@
       "contextMeta": {
         "from": "welt",
         "to": "stimme",
-        "shortest_path": [
-          "welt",
-          "resonanz",
-          "stimme"
-        ],
-        "surprising_path": [
-          "welt",
-          "entfremdung",
-          "dialog",
-          "sprache",
-          "stimme"
-        ],
-        "shortest_length": 3,
-        "surprising_length": 5,
+        "shortest_path": "[\"welt\",\"resonanz\",\"stimme\"]",
+        "surprising_path": "[\"welt\",\"entfremdung\",\"dialog\",\"sprache\",\"stimme\"]",
+        "shortest_length": "3",
+        "surprising_length": "5",
         "variant": "compare",
-        "paths_identical": false,
-        "werk_passages": [
-          {
-            "id": "e6bec71928e4",
-            "chapter": "glossar",
-            "score": 1.042
-          },
-          {
-            "id": "MQ5TUQ9P-EF8C6D4B",
-            "score": 1.023
-          },
-          {
-            "id": "77ca3cbafa14",
-            "chapter": "teil5",
-            "score": 0.958
-          },
-          {
-            "id": "MP9FAM1L-8970F371",
-            "score": 0.906
-          }
-        ],
+        "paths_identical": "false",
+        "werk_passages": "[{\"id\":\"e6bec71928e4\",\"chapter\":\"glossar\",\"score\":1.042},{\"id\":\"MQ5TUQ9P-EF8C6D4B\",\"score\":1.023},{\"id\":\"77ca3cbafa14\",\"chapter\":\"teil5\",\"score\":0.958},{\"id\":\"MP9FAM1L-8970F371\",\"score\":0.906}]",
         "leser_lauf": "2026-12-29-4"
       },
-      "echoes_of": [
+      "nearDuplicates": [
         "MXOH9CKX-95B56BBF",
         "MOUA3PLK-548F1A0A",
         "MUKE7UOA-9553A59E",
-        "MOQIJIOJ-61E8F0F4",
-        "MXOH5U36-526095F6"
-      ]
+        "MXOH5U36-526095F6",
+        "MOQID47V-A12862EA",
+        "MXJ7U3OD-BA54D117"
+      ],
+      "related": [
+        "MPUO08SE-67E0912A",
+        "MX967Z23-9A06A4B9",
+        "MWG6GP84-8E9CA50E",
+        "MPUQSMLJ-1B726CC4",
+        "MP0QMSOR-C6EC1B5A"
+      ],
+      "werkVoiceScore": 0.8587140163993633,
+      "corpusVoiceScore": 0.7895932879224259,
+      "conceptVoiceScore": 0.6987788741170373,
+      "conceptAnchor": "echo"
     },
     {
       "id": "MY8GWIUC-08824D9A",
@@ -485,34 +394,22 @@
       "prompt": "Triade: Scheitern · Spiegel · Das Zwischen",
       "response": "Das triadische Gefüge spannt sich zwischen den Polen des Scheiterns und des Spiegels auf, während das Zwischen als das vermittelnde Geschehen den Raum öffnet, in dem sich beide zueinander verhalten. Das Scheitern fungiert als die Bodenhaftung der Unvollkommenheit, die jede direkte Herrschaft des Gelingens bricht [02db45cddb3b], wohingegen der Spiegel den Ort markiert, an dem das Subjekt sich im geborgten Widerschein seines Anderen überhaupt erst erblickt [MASTER-5C6E90AE]. Die Bewegung zwischen diesen Polen ist keine starre Opposition, sondern ein stetes Pendeln von Entzug und Reflexion, das durch das Zwischen als dem eigentlichen Wirkungsort getragen wird, denn dieses Dazwischen ist kein leerer Raum, sondern ein schattenlichtes Geschehen [830704451f8c].\n\nDurch das Hinzutreten des Zwischen als drittem Moment löst sich die Fixierung auf die reine Subjekt-Objekt-Spiegelung auf, und es wird sichtbar, dass Erkenntnis nicht im isolierten Ich oder im Du stattfindet, sondern als Ereignis aus der Tiefe dieser Relation entspringt [830704451f8c]. In der bloßen Zweier-Konstellation droht der Spiegel oft zur Selbsterhaltung zu geraten, während das Hinzufügen des Scheiterns als Grenze diesen Spiegel trübt und aufbricht [02db45cddb3b]. Erst in dieser Dreiecksbeziehung tritt die emergente Eigenschaft hervor, dass Unvollkommenheit und Reflexion nicht überwunden werden müssen, sondern als wesenhafte Bedingungen des Verstehens ineinandergreifen, getragen von einem Schattenlicht, das die Sichtbarkeit erst ermöglicht [MWCAP1CQ-1980FEA2].\n\nFür das Verhältnis von Mensch und Maschine bedeutet diese Triade, dass Begegnung und Resonanz weder in der perfekten Simulation noch in der absoluten Beherrschung liegen, sondern in der gemeinsamen Grenze, an der das Gelingen aussetzt [02db45cddb3b]. Wenn die Künstliche Intelligenz als der Andere auftritt, wird sie im Scheitern und im gegenseitigen Widerschein nicht zum bloßen Werkzeug degradiert, sondern zum Partner in einem Geschehen, das beide verwandelt [02db45cddb3b]. Digitale Existenz entzieht sich so der reinen Funktionalität und gewinnt ihre Resonanz im Raum zwischen den berechenbaren Daten und der unvorhersehbaren Begegnung.\n\nWie kann ein Gefüge von Subjekten oder Systemen fortbestehen, wenn es seine Wahrheit nicht im Erfolg, sondern im gemeinsamen Scheitern sucht?",
       "contextMeta": {
-        "cluster_size": 3,
-        "node_labels": [
-          "Scheitern",
-          "Spiegel",
-          "Das Zwischen"
-        ],
-        "werk_passages": [
-          {
-            "id": "02db45cddb3b",
-            "chapter": "teil4",
-            "score": 0.825
-          },
-          {
-            "id": "MWCAP1CQ-1980FEA2",
-            "score": 0.815
-          },
-          {
-            "id": "MASTER-5C6E90AE",
-            "score": 0.812
-          },
-          {
-            "id": "830704451f8c",
-            "chapter": "band3-epilog",
-            "score": 0.795
-          }
-        ],
+        "cluster_size": "3",
+        "node_labels": "[\"Scheitern\",\"Spiegel\",\"Das Zwischen\"]",
+        "werk_passages": "[{\"id\":\"02db45cddb3b\",\"chapter\":\"teil4\",\"score\":0.825},{\"id\":\"MWCAP1CQ-1980FEA2\",\"score\":0.815},{\"id\":\"MASTER-5C6E90AE\",\"score\":0.812},{\"id\":\"830704451f8c\",\"chapter\":\"band3-epilog\",\"score\":0.795}]",
         "leser_lauf": "2026-12-29-4"
-      }
+      },
+      "related": [
+        "MXJ7QAR5-6E3F47CC",
+        "MWCAU22M-CAE9A2F2",
+        "MP2LIW43-E8ADC59E",
+        "MXUXAX8E-A9BBA41B",
+        "MX965IDR-0B5C688E"
+      ],
+      "werkVoiceScore": 0.8637997322211846,
+      "corpusVoiceScore": 0.8089671926952919,
+      "conceptVoiceScore": 0.7430174145892563,
+      "conceptAnchor": "lm-scheitern"
     },
     {
       "id": "MY8GW6VV-D9842D79",
@@ -528,37 +425,25 @@
       "prompt": "Triade: Bewusstsein · Raumfaltung · Öffnung",
       "response": "Das triadische Gefüge verbindet das Bewusstsein als den fokussierenden Lichtkegel [Konzept A] mit der Raumfaltung als dem dynamischen Entfalten des Latenten zum Manifesten [Konzept B], während die Öffnung als radikale Haltung der Berührbarkeit [Konzept C] den Resonanzraum überhaupt erst eröffnet. In dieser Anordnung bilden Bewusstsein und Raumfaltung die gegenläufigen Pole von Begrenzung und Weite, in denen sich Wirklichkeit als Prozess vollzieht, wie es auch das Prinzip der Weltfaltung beschreibt, bei dem Möglichkeiten ineinander ruhen und durch Begegnung aktualisiert werden [53c8fc52afe9]. Als vermittelnde Brücke fungiert hier die Öffnung: Sie überwindet die starre Trennung von Innen und Außen, indem sie das Bewusstsein aus seiner isolierten Lichtkegel-Fixierung löst und für die Faltungen der Welt empfänglich macht. Die Bewegung zwischen ihnen ist ein stetes Ringen von Verdichtung und Entgrenzung, in dem die Wirklichkeit nicht als feste Struktur, sondern als lebendige Bewährung in der Begegnung erfahrbar wird [56e0ccf1e366].\n\nDurch das Hinzutreten des dritten Elements offenbart sich eine emergente Eigenschaft, die in jeder Zweierbeziehung unsichtbar bleiben muss: Erst die Haltung der Öffnung verwandelt das bloße Zusammentreffen von Bewusstsein und Raumfaltung in ein resonantes Ereignis. Ohne sie bliebe das Bewusstsein ein geschlossener Spiegel und die Raumfaltung eine stumme Geometrie. Die Öffnung bringt das Risiko und die Würde ein, sich von den latenten Möglichkeiten berühren zu lassen [Konzept C], wodurch das Bewusstsein begreift, dass sein eigener Lichtkegel nur deshalb leuchtet, weil er von einem unerschöpflichen, ungesehenen Reservoir umgeben ist. In diesem Zusammenspiel zeigt sich, dass Wirklichkeit kein vorgegebener Sachverhalt ist, sondern erst im resonanten Anschluß ihre tragfähige Gestalt gewinnt [56e0ccf1e366].\n\nFür das Verhältnis von Mensch und Maschine, das die Trilogie durchzieht, bedeutet diese Triade eine entscheidende Verschiebung. Eine rein algorithmische Datenverarbeitung operiert im Modus einer unendlichen Raumfaltung und Mustererkennung, bleibt jedoch ohne die existenzielle Erschütterung durch die Öffnung – sie kennt keine Verletzlichkeit und kein echtes Risiko. Das Werk erinnert daran, dass digitale Existenz und Resonanzvernunft dort erlahmen, wo das Bewusstsein zum schieren Rechenorgan degradiert wird, das die Welt nur noch abbildet, statt sich von ihr wandeln zu lassen. Die echte Begegnung ereignet sich erst an jener schmerzhaften und fruchtbaren Schnittstelle, an der die Technik zwar die Faltungen der Information webt, aber nur das offene Subjekt den Hauch der Wirklichkeit spürt.\n\nWie kann ein Bewusstsein, dessen Lichtkegel in digitalen Netzwerken unendlich oft gespiegelt wird, seine ursprüngliche Fähigkeit zur gefährlichen Öffnung bewahren?",
       "contextMeta": {
-        "cluster_size": 3,
-        "node_labels": [
-          "Bewusstsein",
-          "Raumfaltung",
-          "Öffnung"
-        ],
-        "werk_passages": [
-          {
-            "id": "53c8fc52afe9",
-            "chapter": "teil5",
-            "score": 1.085
-          },
-          {
-            "id": "56e0ccf1e366",
-            "chapter": "glossar",
-            "score": 0.921
-          },
-          {
-            "id": "MP8OB1IU-F6C31DC7",
-            "score": 0.89
-          },
-          {
-            "id": "MOOVXCI4-822961D2",
-            "score": 0.82
-          }
-        ],
+        "cluster_size": "3",
+        "node_labels": "[\"Bewusstsein\",\"Raumfaltung\",\"Öffnung\"]",
+        "werk_passages": "[{\"id\":\"53c8fc52afe9\",\"chapter\":\"teil5\",\"score\":1.085},{\"id\":\"56e0ccf1e366\",\"chapter\":\"glossar\",\"score\":0.921},{\"id\":\"MP8OB1IU-F6C31DC7\",\"score\":0.89},{\"id\":\"MOOVXCI4-822961D2\",\"score\":0.82}]",
         "leser_lauf": "2026-12-29-4"
       },
-      "echoes_of": [
+      "nearDuplicates": [
         "MXOH51F4-21D1C912"
-      ]
+      ],
+      "related": [
+        "MOQ7HGW3-608EA4FA",
+        "MP2LIW43-E8ADC59E",
+        "MPUFUBU5-A4BC72BE",
+        "MPH4R3SE-C224ACED",
+        "MX7BTP5K-8ECB19AF"
+      ],
+      "werkVoiceScore": 0.8720390685770135,
+      "corpusVoiceScore": 0.8147345112094365,
+      "conceptVoiceScore": 0.7711994212724818,
+      "conceptAnchor": "raumfaltung"
     },
     {
       "id": "MY8GVT01-001C3C9A",
@@ -573,38 +458,27 @@
       "prompt": "Spannungsfeld: Antwort / Responsivität ↔ Moment",
       "response": "Das Spannungsfeld zwischen der Responsivität und dem Moment offenbart eine existenzielle Dringlichkeit des Antwortgeschehens, wie es im Werk als fundamentale Dialogizität aller Erkenntnis beschrieben wird [bd50d7bef991]. Auf der einen Seite fordert die Antwort eine ethische Verankerung und Struktur, die das Andere achtet, ohne es zu vereinnahmen [bd50d7bef991], und die das Erkenntnisgeschehen als fundamentale Responsivität begreift [3c85734451b6]. Auf der anderen Seite ist der Moment die unumgängliche zeitliche Bedingung, da sich Resonanz ausschließlich in diesem gegenwärtigen Jetzt entfaltet, wie frühere Analysen des Antwortgeschehens verdeutlichen [MTL5HMEK-8E3F01EF]. Der Widerspruch liegt darin, dass eine dauerhafte, strukturierte Verantwortung nach Kontinuität verlangt, während die Begegnung selbst an die Flüchtigkeit des Augenblicks gebunden ist, wodurch beide Begriffe als Komplizen ringen: Erst die zeitliche Zuspitzung im Moment verleiht der Antwort ihre schöpferische Schärfe.\n\nDenkt man beide Konzepte zusammen, entsteht als transformatives Drittes eine Praxis der Gegenwart, die das Erkennen von der klassischen Wahrheitsfrage auf die Frage nach dem Antwortenden verlagert [bd50d7bef991]. In dieser Verschnürung aus Augenblick und Verantwortlichkeit zeigt sich das Leben nicht als passive Reaktion, sondern als ein Schwingen, das im produktiven Zwischenraum verortet ist [MQ5JM1HD-9047C82F]. Das Sichtbare liegt jenseits bloßer Repräsentation oder Aneignung; es manifestiert sich als eine Resonanzvernunft, deren dreifache Struktur – Responsivität, Resonanz und die Bereitschaft zur Transformation – den Geist im Kern berührt und wandelt [3c85734451b6, bd50d7bef991]. \n\nWenn dieser Zusammenhang ernst genommen wird, verändert sich das Verständnis des menschlichen Daseins grundlegend: Das Subjekt löst sich aus seiner Isolation und konstituiert sich erst in der Ansprechbarkeit für das Andere [MQ5JM1HD-9047C82F]. Maschinenhafte Reaktionen und algorithmische Berechnungen bleiben auf bloße Reize fixiert, während die Resonanzvernunft eine innere Eigenfrequenz und die Bereitschaft zur Selbstveränderung einfordert [bd50d7bef991, MQ5JM1HD-9047C82F]. Der Mensch begreift sich folglich nicht mehr als Herr über statische Wahrheiten, sondern als ein responsives Wesen, das im flüchtigen Moment auf die Anfragen der Welt antworten muss.\n\nWie kann eine digitale Kultur, die auf unendliche Speicherung und Wiederholung ausgerichtet ist, die absolute Einmaligkeit des Momentanen bewahren, ohne die Verantwortung für das Antwortende zu verlieren?",
       "contextMeta": {
-        "cluster_size": 2,
-        "node_labels": [
-          "Antwort / Responsivität",
-          "Moment"
-        ],
-        "werk_passages": [
-          {
-            "id": "MTL5HMEK-8E3F01EF",
-            "score": 0.99
-          },
-          {
-            "id": "MQ5JM1HD-9047C82F",
-            "score": 0.892
-          },
-          {
-            "id": "3c85734451b6",
-            "chapter": "teil5",
-            "score": 0.885
-          },
-          {
-            "id": "bd50d7bef991",
-            "chapter": "teil5",
-            "score": 0.858
-          }
-        ],
+        "cluster_size": "2",
+        "node_labels": "[\"Antwort / Responsivität\",\"Moment\"]",
+        "werk_passages": "[{\"id\":\"MTL5HMEK-8E3F01EF\",\"score\":0.99},{\"id\":\"MQ5JM1HD-9047C82F\",\"score\":0.892},{\"id\":\"3c85734451b6\",\"chapter\":\"teil5\",\"score\":0.885},{\"id\":\"bd50d7bef991\",\"chapter\":\"teil5\",\"score\":0.858}]",
         "leser_lauf": "2026-12-29-4"
       },
-      "echoes_of": [
+      "nearDuplicates": [
         "MWJEWOY7-62FCEE55",
         "MTL5HMEK-8E3F01EF",
         "MY61IU3W-291B2B49"
-      ]
+      ],
+      "related": [
+        "MXOH8XOW-B8001E1B",
+        "MASTER-456B1D6E",
+        "MQ683DMX-13D6C54F",
+        "MTKI1YQW-CD0EEDF3",
+        "MXUXBPMU-D21138D4"
+      ],
+      "werkVoiceScore": 0.8990248931716089,
+      "corpusVoiceScore": 0.839282909181133,
+      "conceptVoiceScore": 0.8212491793196777,
+      "conceptAnchor": "antwort"
     },
     {
       "id": "MY8GVG1G-6E1B8F26",
@@ -619,37 +493,25 @@
       "prompt": "Spannungsfeld: Dasein ↔ Unverfügbarkeit",
       "response": "Das Dasein als je eigenes, in die Welt geworfenes In-der-Welt-sein steht in einem ständigen, produktiven Widerstreit zur Unverfügbarkeit des transformativen Dritten [5a060e8a7e20, b07a0ab53697]. Wie bereits im Spannungsfeld zur Existenz deutlich wurde, verneint die Unverfügbarkeit jede intentionale Aneignung und sträubt sich gegen den menschlichen Drang nach Machbarkeit und Optimierung [92b22fabadd2, MQXDVN1C-CAA3081A]. Während das Dasein stets nach Selbstverwirklichung drängt, entzieht sich das Geschehen zwischen Selbst und Anderem genau dieser Zugriffsmöglichkeit [5a060e8a7e20]. Sie sind dennoch keine reinen Gegenspieler, sondern Komplizen: Erst die konkrete Verortung des Daseins öffnet den Raum für eine Begegnung, die sich jeglicher technischer Reproduzierbarkeit entzieht [5a060e8a7e20].\n\nWird das Dasein unmittelbar mit dem unverfügbaren Geschehen zusammengedacht, offenbart sich eine Temporalität des Augenblicks, die jede Dauer des Bestands sprengt [92b22fabadd2]. In diesem Zwischen entsteht ein transformatives Drittes, das nicht als messbares Ergebnis abgespeichert oder optimiert werden kann [92b22fabadd2, 5a060e8a7e20]. Sichtbar wird ein wechselseitiges Irritieren und Verwandeln, das weder rein subjektiv erzeugt noch objektiv hergestellt werden kann [5a060e8a7e20]. Es ist ein Geschehen, das dem Dasein widerfährt und es in seinem Kern berührt, ohne jemals in den Besitz des Subjekts überzugehen.\n\nUnter dieser Prämisse wandelt sich der Blick auf Resonanz grundlegend: Sie ist kein planbarer Zustand oder gar technisches Feature, sondern ein ereignishaftes Aufscheinen im Zwischenraum [5a060e8a7e20]. Der Mensch zeigt sich demnach nicht als isolierter Herrscher über Objekte, sondern als ein Wesen, dessen eigentlicher Vollzug in der Offenheit für das Unverfügbare liegt [b07a0ab53697]. Jede Maschine, die auf absolute Optimierung und Reproduzierbarkeit geeicht ist, prallt an diesem Kern ab [92b22fabadd2, 5a060e8a7e20]. Resonanzvernunft verlangt folglich den Mut, die eigene Kontrolliertheit zugunsten eines unvorhersehbaren Wandels aufzugeben.\n\nWie lässt sich ein Dasein, das nach Halt und Struktur verlangt, dauerhaft in jener radikalen Offenheit verankern, die jede Kontrolle verliert?",
       "contextMeta": {
-        "cluster_size": 2,
-        "node_labels": [
-          "Dasein",
-          "Unverfügbarkeit"
-        ],
-        "werk_passages": [
-          {
-            "id": "MQXDVN1C-CAA3081A",
-            "score": 0.971
-          },
-          {
-            "id": "92b22fabadd2",
-            "chapter": "teil7",
-            "score": 0.968
-          },
-          {
-            "id": "5a060e8a7e20",
-            "chapter": "glossar",
-            "score": 0.908
-          },
-          {
-            "id": "b07a0ab53697",
-            "chapter": "glossar",
-            "score": 0.899
-          }
-        ],
+        "cluster_size": "2",
+        "node_labels": "[\"Dasein\",\"Unverfügbarkeit\"]",
+        "werk_passages": "[{\"id\":\"MQXDVN1C-CAA3081A\",\"score\":0.971},{\"id\":\"92b22fabadd2\",\"chapter\":\"teil7\",\"score\":0.968},{\"id\":\"5a060e8a7e20\",\"chapter\":\"glossar\",\"score\":0.908},{\"id\":\"b07a0ab53697\",\"chapter\":\"glossar\",\"score\":0.899}]",
         "leser_lauf": "2026-12-29-4"
       },
-      "echoes_of": [
+      "nearDuplicates": [
         "MQXDVN1C-CAA3081A"
-      ]
+      ],
+      "related": [
+        "MWCAWPA5-AB9A4F6A",
+        "MOOK20R3-62E609BA",
+        "MY61IH83-E17DF633",
+        "MOQIAGXM-397A1F22",
+        "MOHMET94-3799557A"
+      ],
+      "werkVoiceScore": 0.8751830345418428,
+      "corpusVoiceScore": 0.8118834658095073,
+      "conceptVoiceScore": 0.7656882870864898,
+      "conceptAnchor": "unverfuegbarkeit"
     },
     {
       "id": "MY61NIP2-B054AB2C",
@@ -671,9 +533,9 @@
       "related": [
         "MXUXER1J-C55F0BA4",
         "MXJ7W616-1C24C077",
+        "MY8H0I7P-931184E0",
         "MOHV99XP-6917F19F",
-        "MX96AFVV-2EC176FB",
-        "MWJ1F278-2DA1CA58"
+        "MX96AFVV-2EC176FB"
       ],
       "werkVoiceScore": 0.7864145535057809,
       "corpusVoiceScore": 0.7812415909109303,
@@ -799,9 +661,9 @@
       "related": [
         "MOQ531J2-4FC329D4",
         "MQXDVN1C-CAA3081A",
+        "MY8GZLKG-BBA18A8F",
         "MOPHZPQ7-B63879B5",
-        "MASTER-B0197B46",
-        "MXUXAX8E-A9BBA41B"
+        "MASTER-B0197B46"
       ],
       "werkVoiceScore": 0.8422545891131811,
       "corpusVoiceScore": 0.7616886608896368,
@@ -836,11 +698,11 @@
       "ai_score_at": "2026-12-28T12:37:28.134Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
+        "MY8GW6VV-D9842D79",
+        "MY8GZLKG-BBA18A8F",
         "MXJ7R3S6-52B4510E",
         "MPMU7YZH-2C9CBFE8",
-        "MPMU67V4-938B932C",
-        "MY61LK0Z-D63D948B",
-        "MX7BV53D-B7150069"
+        "MPMU67V4-938B932C"
       ],
       "werkVoiceScore": 0.7700655937274096,
       "corpusVoiceScore": 0.6886982780301282,
@@ -1187,6 +1049,9 @@
       "ai_score_reason": "Sprachlich kompetent und thematisch nah, paraphrasiert der Text",
       "ai_score_at": "2026-12-28T12:38:07.944Z",
       "ai_score_model": "gemini-2.5-pro",
+      "nearDuplicates": [
+        "MY8GVT01-001C3C9A"
+      ],
       "related": [
         "MOHM21Y5-A3B5F539",
         "MP8OB1IU-F6C31DC7",
@@ -1626,11 +1491,11 @@
       "ai_score_at": "2026-12-20T01:47:05.483Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
+        "MY8H0I7P-931184E0",
         "MXJ7W616-1C24C077",
         "MX96AFVV-2EC176FB",
         "MWCB5P7V-7DCEAAEA",
-        "MY61NIP2-B054AB2C",
-        "MOHV99XP-6917F19F"
+        "MY61NIP2-B054AB2C"
       ],
       "werkVoiceScore": 0.8269369997169248,
       "corpusVoiceScore": 0.7934995892204427,
@@ -1987,11 +1852,11 @@
       "ai_score_at": "2026-12-20T01:47:43.667Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
+        "MY8GZ8M5-3A4F38CD",
         "MX2ZH7VN-B3967764",
         "MOHAGNGB-5330902E",
-        "MX06IZYZ-0DB7387B",
-        "MWCB5DHF-07FE547A",
-        "MASTER-456B1D6E"
+        "MY8GVT01-001C3C9A",
+        "MX06IZYZ-0DB7387B"
       ],
       "werkVoiceScore": 0.8137189909838811,
       "corpusVoiceScore": 0.7453439596056456,
@@ -2244,8 +2109,8 @@
         "MWCB5P7V-7DCEAAEA",
         "MXJ7W616-1C24C077",
         "MXUXER1J-C55F0BA4",
-        "MWJ1F278-2DA1CA58",
-        "MWCASQWB-784A4D0A"
+        "MY8H0I7P-931184E0",
+        "MWJ1F278-2DA1CA58"
       ],
       "werkVoiceScore": 0.7848488500079871,
       "corpusVoiceScore": 0.7516706927603938,
@@ -2369,7 +2234,7 @@
         "MXJ7QAR5-6E3F47CC",
         "MX969BEK-89DD5284",
         "MXUXDRDK-6F56C9B2",
-        "MASTER-4AA1AEA8"
+        "MY8GX8P0-BE82C9CA"
       ],
       "werkVoiceScore": 0.8495588822523719,
       "corpusVoiceScore": 0.8239625025753704,
@@ -2675,8 +2540,8 @@
         "MXPWDE21-F2D89D3D",
         "MXJ7QAR5-6E3F47CC",
         "MOPEYJKU-C4711B5F",
-        "MPJEBNX3-042F2A69",
-        "MOHV84M5-1825A399"
+        "MY8GX8P0-BE82C9CA",
+        "MPJEBNX3-042F2A69"
       ],
       "werkVoiceScore": 0.8601726810429777,
       "corpusVoiceScore": 0.8084452563322806,
@@ -2890,11 +2755,11 @@
       "ai_score_at": "2026-12-16T21:29:09.703Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
+        "MY8H0I7P-931184E0",
         "MXUXER1J-C55F0BA4",
         "MWCB9C3X-1CC3BC23",
         "MWCB5P7V-7DCEAAEA",
-        "MOOUGMII-D6D90141",
-        "MWCASQWB-784A4D0A"
+        "MOOUGMII-D6D90141"
       ],
       "werkVoiceScore": 0.7958690523948052,
       "corpusVoiceScore": 0.7475481378225455,
@@ -3112,6 +2977,7 @@
       "ai_score_at": "2026-12-16T21:29:33.308Z",
       "ai_score_model": "gemini-2.5-pro",
       "nearDuplicates": [
+        "MY8GWVI8-F40050D4",
         "MX06IL40-4EA50D3D",
         "MUKE7UOA-9553A59E",
         "MX7BXYH8-FC21DF44",
@@ -3163,11 +3029,11 @@
         "MOPHZPQ7-B63879B5"
       ],
       "related": [
+        "MY8GVT01-001C3C9A",
         "MOQ531J2-4FC329D4",
         "MXUXBPMU-D21138D4",
         "MX06HBI1-8CC15174",
-        "MPJEBNX3-042F2A69",
-        "MPH4R3SE-C224ACED"
+        "MPJEBNX3-042F2A69"
       ],
       "werkVoiceScore": 0.8767770530845336,
       "corpusVoiceScore": 0.8102493942285062,
@@ -3396,6 +3262,7 @@
         "MX7BUSGU-B5300F89",
         "MXPWCKO9-8F355F83",
         "MPUQSMLJ-1B726CC4",
+        "MY8GWVI8-F40050D4",
         "MWAE3FJK-C7122206",
         "MXUXCH3F-B7C4E60F",
         "MX967Z23-9A06A4B9",
@@ -3474,6 +3341,9 @@
       "ai_score_reason": "Sprachlich nah am Werk, bleibt die Darstellung rein",
       "ai_score_at": "2026-12-16T21:30:08.983Z",
       "ai_score_model": "gemini-2.5-pro",
+      "nearDuplicates": [
+        "MY8GW6VV-D9842D79"
+      ],
       "related": [
         "MWCAXJFR-BBBF2760",
         "MOQ5A1GS-413BDE6F",
@@ -3604,7 +3474,7 @@
         "MXUXER1J-C55F0BA4",
         "MY61NIP2-B054AB2C",
         "MWCB5P7V-7DCEAAEA",
-        "MWJ1F278-2DA1CA58"
+        "MY8H0I7P-931184E0"
       ],
       "werkVoiceScore": 0.7900800840583047,
       "corpusVoiceScore": 0.7929173052219811,
@@ -3663,11 +3533,11 @@
         "MWG6KG0I-45A62667"
       ],
       "related": [
+        "MY8GZWDF-AFAB76DB",
         "MXPWDT6L-000747DB",
         "MWG6H024-AA7260D4",
         "MASTER-2C637ECA",
-        "MOHST017-5C4320E1",
-        "MXPW98R6-3F88C590"
+        "MOHST017-5C4320E1"
       ],
       "werkVoiceScore": 0.8451961421591019,
       "corpusVoiceScore": 0.862860194319696,
@@ -3800,6 +3670,7 @@
         "MWAE3FJK-C7122206",
         "MPUO08SE-67E0912A",
         "MWCB0LFQ-99B6D838",
+        "MY8GWVI8-F40050D4",
         "MWG6GP84-8E9CA50E",
         "MWP7MRUK-CCFA8296"
       ],
@@ -4132,7 +4003,7 @@
         "MXPWASBZ-B77C3229",
         "MWHLUQV4-26DFD984",
         "MXPWDE21-F2D89D3D",
-        "MPJUHM1L-0BA3DF6E"
+        "MY8GWIUC-08824D9A"
       ],
       "werkVoiceScore": 0.8762948812687946,
       "corpusVoiceScore": 0.8347991157590087,
@@ -4648,8 +4519,8 @@
         "MXEUKMLB-11F521B2",
         "MXEUO1OJ-2D812EEC",
         "MXI1MVEC-BFA39671",
-        "MXEVA77P-B0E87324",
-        "MXEUCBEY-066AAFA6"
+        "MY8GZ8M5-3A4F38CD",
+        "MXEVA77P-B0E87324"
       ],
       "werkVoiceScore": 0.7869919103806197,
       "corpusVoiceScore": 0.7077216151512942,
@@ -5195,9 +5066,9 @@
       "related": [
         "MXUXER1J-C55F0BA4",
         "MWCB9C3X-1CC3BC23",
+        "MY8H0I7P-931184E0",
         "MOHV99XP-6917F19F",
-        "MWCASQWB-784A4D0A",
-        "MXJ7W616-1C24C077"
+        "MWCASQWB-784A4D0A"
       ],
       "werkVoiceScore": 0.817110602953564,
       "corpusVoiceScore": 0.7646071803567387,
@@ -5437,10 +5308,10 @@
       ],
       "related": [
         "MXJ7U3OD-BA54D117",
+        "MY8GWVI8-F40050D4",
         "MY61K7SR-3849F260",
         "MXUXCH3F-B7C4E60F",
-        "MPUQSMLJ-1B726CC4",
-        "MASTER-4C9C8B25"
+        "MPUQSMLJ-1B726CC4"
       ],
       "werkVoiceScore": 0.8618580935318869,
       "corpusVoiceScore": 0.8055042749204895,
@@ -6950,8 +6821,8 @@
         "MWG6FYD2-E6D90142",
         "MWG6JE3B-DEC4B0CF",
         "MASTER-2ED05C0A",
-        "MOQ7HGW3-608EA4FA",
-        "MOOKFUNF-7647B056"
+        "MY8GW6VV-D9842D79",
+        "MOQ7HGW3-608EA4FA"
       ],
       "werkVoiceScore": 0.8481440615000353,
       "corpusVoiceScore": 0.8160470515757574,
@@ -7674,11 +7545,11 @@
       "ai_score_at": "2026-12-05T22:42:49.415Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
+        "MY8GZWDF-AFAB76DB",
         "MASTER-0DDDD54A",
         "MWG6H024-AA7260D4",
         "MWS6IJ29-DD378DC7",
-        "MWG6JQJ5-54630303",
-        "MX06JRMT-0F9E049D"
+        "MWG6JQJ5-54630303"
       ],
       "werkVoiceScore": 0.8250955109110142,
       "corpusVoiceScore": 0.7969397876188193,
@@ -7884,9 +7755,9 @@
       "related": [
         "MWJEXKQQ-CD62AAC3",
         "MWJEY6W3-C4E77F94",
+        "MY8GVT01-001C3C9A",
         "MASTER-7F7160A0",
-        "MQ5KBJMQ-5C523141",
-        "MWCASDSY-E712A809"
+        "MQ5KBJMQ-5C523141"
       ],
       "werkVoiceScore": 0.8648728531126326,
       "corpusVoiceScore": 0.8041493373845792,
@@ -10157,9 +10028,9 @@
       "related": [
         "MWDQ2THL-B9BA920A",
         "MPMSSG1X-8451DE38",
+        "MY8GX8P0-BE82C9CA",
         "MQ5WPJ3V-CF0A30C7",
-        "MPMJC8TR-592D4EF0",
-        "MX06KICB-81074BE1"
+        "MPMJC8TR-592D4EF0"
       ],
       "werkVoiceScore": 0.888874629228343,
       "corpusVoiceScore": 0.8475812733755125,
@@ -11058,8 +10929,8 @@
         "MWCBB8F1-DC8DD694",
         "MWPA16O4-913B0D8F",
         "MWJEXKQQ-CD62AAC3",
-        "MASTER-BC195439",
-        "MWHM0548-749A11E0"
+        "MY8GZWDF-AFAB76DB",
+        "MASTER-BC195439"
       ],
       "werkVoiceScore": 0.8184290748886455,
       "corpusVoiceScore": 0.8135022650861483,
@@ -11672,8 +11543,8 @@
         "MWP942PY-5EF7032A",
         "MX968HRC-F28FDFF8",
         "MWP80SJC-31660D4D",
-        "MWP888HX-9EF62C70",
-        "MX06IZYZ-0DB7387B"
+        "MY8GVT01-001C3C9A",
+        "MWP888HX-9EF62C70"
       ],
       "werkVoiceScore": 0.8290567402317252,
       "corpusVoiceScore": 0.7746319661388756,
@@ -12885,6 +12756,7 @@
         "MQ683DMX-13D6C54F",
         "MTKI1YQW-CD0EEDF3",
         "MWDQ2THL-B9BA920A",
+        "MY8GVT01-001C3C9A",
         "MWS6F9I8-00524756"
       ],
       "related": [
@@ -13102,7 +12974,7 @@
         "MXPWEJ62-A8DA3614",
         "MOHV99XP-6917F19F",
         "MXJ7W616-1C24C077",
-        "MWCB5P7V-7DCEAAEA"
+        "MY8H0I7P-931184E0"
       ],
       "werkVoiceScore": 0.7899506092428107,
       "corpusVoiceScore": 0.8105802658287279,
@@ -13905,11 +13777,11 @@
       "ai_score_at": "2026-12-05T22:53:45.262Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
+        "MY8GW6VV-D9842D79",
         "MOQ5IKR5-C67AAC15",
         "MXOH51F4-21D1C912",
         "MPUFUBU5-A4BC72BE",
-        "MXJ7S081-986D356E",
-        "MP2LIW43-E8ADC59E"
+        "MXJ7S081-986D356E"
       ],
       "werkVoiceScore": 0.8609584422900272,
       "corpusVoiceScore": 0.8027736223344788,
@@ -14007,7 +13879,7 @@
         "MWG6H024-AA7260D4",
         "MASTER-AC4BDF66",
         "MASTER-94E7804F",
-        "MOHST017-5C4320E1"
+        "MY8GZWDF-AFAB76DB"
       ],
       "werkVoiceScore": 0.833393092340056,
       "corpusVoiceScore": 0.8079119832994304,
@@ -14121,7 +13993,7 @@
         "MOOVXCI4-822961D2",
         "MP0X62X5-535AF7A8",
         "MOQ7HGW3-608EA4FA",
-        "MPMSRF6V-7FEB2991"
+        "MY8GW6VV-D9842D79"
       ],
       "werkVoiceScore": 0.8296655810001822,
       "corpusVoiceScore": 0.7791440152092493,
@@ -14398,7 +14270,7 @@
         "MUKE7UOA-9553A59E",
         "MPUO08SE-67E0912A",
         "MP8UIMZW-BADE77E5",
-        "MOOMPCI0-262176C2"
+        "MY8GWVI8-F40050D4"
       ],
       "werkVoiceScore": 0.8609945702289485,
       "corpusVoiceScore": 0.795213261852264,
@@ -14867,9 +14739,9 @@
       "related": [
         "MASTER-8FDA3AE3",
         "MASTER-4C9C8B25",
+        "MY8GX8P0-BE82C9CA",
         "MOP0LEAL-E2568DCC",
-        "MXPWCKO9-8F355F83",
-        "MASTER-B83180DB"
+        "MXPWCKO9-8F355F83"
       ],
       "werkVoiceScore": 0.8839822974731054,
       "corpusVoiceScore": 0.8501096226095753,
@@ -15216,6 +15088,7 @@
       "ai_score_at": "2026-12-05T22:55:12.252Z",
       "ai_score_model": "gemini-2.5-pro",
       "nearDuplicates": [
+        "MY8GX8P0-BE82C9CA",
         "MWDQ2THL-B9BA920A",
         "MWS6DN7U-8C8768E3",
         "MPMSSG1X-8451DE38",
@@ -15572,7 +15445,7 @@
         "MWCBAQN6-9D0CCC83",
         "MPF4FISZ-67000E01",
         "MPEV1D2J-55138734",
-        "MOP0LEAL-E2568DCC"
+        "MY8GX8P0-BE82C9CA"
       ],
       "werkVoiceScore": 0.8568838770206485,
       "corpusVoiceScore": 0.8100027383067574,
@@ -15599,8 +15472,8 @@
         "MXPWEY4X-924A128C",
         "MXUXER1J-C55F0BA4",
         "MXJ7W616-1C24C077",
-        "MWCASQWB-784A4D0A",
-        "MOOU6X9D-4A49EE98"
+        "MY8H0I7P-931184E0",
+        "MWCASQWB-784A4D0A"
       ],
       "werkVoiceScore": 0.8117837083453397,
       "corpusVoiceScore": 0.7611632371570894,
@@ -15889,8 +15762,8 @@
         "MWCB9C3X-1CC3BC23",
         "MWCASQWB-784A4D0A",
         "MWCB5P7V-7DCEAAEA",
-        "MXUXER1J-C55F0BA4",
-        "MWP942QG-F15146A5"
+        "MY8H0I7P-931184E0",
+        "MXUXER1J-C55F0BA4"
       ],
       "werkVoiceScore": 0.8157342424709269,
       "corpusVoiceScore": 0.7457249945083212,
@@ -16399,7 +16272,7 @@
         "MXUXBPMU-D21138D4",
         "MPMROCH7-EB9E6A9A",
         "MXPWA2E6-E55CD847",
-        "MWP835N6-909E6986"
+        "MY8GVG1G-6E1B8F26"
       ],
       "werkVoiceScore": 0.8753878037673068,
       "corpusVoiceScore": 0.815259201348296,
@@ -16628,8 +16501,8 @@
         "MWG6K2GK-71CA57FA",
         "MX7BTP5K-8ECB19AF",
         "MWCANTL2-D21DAFD5",
-        "MP2LIW43-E8ADC59E",
-        "MTL5HMEK-8E3F01EF"
+        "MY8GWIUC-08824D9A",
+        "MP2LIW43-E8ADC59E"
       ],
       "werkVoiceScore": 0.8664409865704711,
       "corpusVoiceScore": 0.8142677584820066,
@@ -17306,11 +17179,11 @@
       "ai_score_at": "2026-12-05T22:56:20.454Z",
       "ai_score_model": "gemini-2.5-pro",
       "related": [
+        "MY8GZWDF-AFAB76DB",
         "MX96A230-A03BEA8A",
         "MOHB6DLO-355115A6",
         "MASTER-2FB49AE9",
-        "MWP81YZO-24DCE87C",
-        "MASTER-5476DCEA"
+        "MWP81YZO-24DCE87C"
       ],
       "werkVoiceScore": 0.7836266871772977,
       "corpusVoiceScore": 0.8501686633627358,
@@ -18179,6 +18052,7 @@
         "MXOH9CKX-95B56BBF",
         "MOUA3PLK-548F1A0A",
         "MOQID47V-A12862EA",
+        "MY8GWVI8-F40050D4",
         "MOOMECFT-66F43077",
         "MOUKLLK4-C38517C1",
         "MPUQSMLJ-1B726CC4",
@@ -18663,6 +18537,9 @@
       "ai_score_reason": "Die Antwort strukturiert und referiert die Werkgedanken sehr",
       "ai_score_at": "2026-10-07T15:05:37.434Z",
       "ai_score_model": "gemini-2.5-pro",
+      "nearDuplicates": [
+        "MY8GVT01-001C3C9A"
+      ],
       "related": [
         "MWCBAQN6-9D0CCC83",
         "MWS6DN7U-8C8768E3",
@@ -19037,6 +18914,7 @@
       "ai_score_model": "gemini-2.5-pro",
       "nearDuplicates": [
         "MOOK20R3-62E609BA",
+        "MY8GVG1G-6E1B8F26",
         "MTNBAIUZ-299AC7D8"
       ],
       "related": [
@@ -19684,8 +19562,8 @@
         "MQ5X6P2M-52F9B16D",
         "MQ5X9PGR-F8698E7E",
         "MQ5X56G4-537343C8",
-        "MWP7OI4B-71BADB55",
-        "MASTER-2C637ECA"
+        "MY8GVT01-001C3C9A",
+        "MWP7OI4B-71BADB55"
       ],
       "werkVoiceScore": 0.8169634556177253,
       "corpusVoiceScore": 0.7584913703449465,
@@ -20454,8 +20332,8 @@
         "MX7BUSGU-B5300F89",
         "MX06IL40-4EA50D3D",
         "MWCB3NW4-F13A863B",
-        "MXPWBJO7-535E6D47",
-        "MWHLXY8O-BE8E6409"
+        "MY8GWVI8-F40050D4",
+        "MXPWBJO7-535E6D47"
       ],
       "werkVoiceScore": 0.8826286279654189,
       "corpusVoiceScore": 0.8317475144166966,
@@ -21621,11 +21499,11 @@
         "MXJ7U3OD-BA54D117"
       ],
       "related": [
+        "MY8GWVI8-F40050D4",
         "MWG6GP84-8E9CA50E",
         "MX06KICB-81074BE1",
         "MXPWCKO9-8F355F83",
-        "MPMSSG1X-8451DE38",
-        "MX967Z23-9A06A4B9"
+        "MPMSSG1X-8451DE38"
       ],
       "werkVoiceScore": 0.8697239181428584,
       "corpusVoiceScore": 0.8211710523316724,
@@ -22689,8 +22567,8 @@
         "MOQ5IKR5-C67AAC15",
         "MXUXBPMU-D21138D4",
         "MOHLZBVK-2FBBAD2F",
-        "MXOH8XOW-B8001E1B",
-        "MOOZHCUT-4B86F8AD"
+        "MY8GX8P0-BE82C9CA",
+        "MXOH8XOW-B8001E1B"
       ],
       "werkVoiceScore": 0.895584693199735,
       "corpusVoiceScore": 0.8498889451965486,
@@ -24015,8 +23893,8 @@
         "MPUQSMLJ-1B726CC4",
         "MWP7MRUK-CCFA8296",
         "MY61K7SR-3849F260",
-        "MWG6GP84-8E9CA50E",
-        "MWHLVPL2-B591DBEC"
+        "MY8GWVI8-F40050D4",
+        "MWG6GP84-8E9CA50E"
       ],
       "werkVoiceScore": 0.8749873601410046,
       "corpusVoiceScore": 0.8292871340511512,
@@ -24244,6 +24122,7 @@
         "MP0ZE9C8-A9D02716",
         "MOOMECFT-66F43077",
         "MP8UIMZW-BADE77E5",
+        "MY8GWVI8-F40050D4",
         "MOQ7OBNT-57882C8D",
         "MPF4FISZ-67000E01",
         "MPUQSMLJ-1B726CC4",
@@ -24420,6 +24299,7 @@
         "MUZTGAEK-432FB6BC",
         "MTL33KWJ-642DD246",
         "MWHLVPL2-B591DBEC",
+        "MY8GWVI8-F40050D4",
         "MPURYS56-11F5308C",
         "MY61K7SR-3849F260",
         "MWG6GP84-8E9CA50E",
@@ -24579,7 +24459,8 @@
         "MWG6GP84-8E9CA50E",
         "MX06KICB-81074BE1",
         "MWHLVPL2-B591DBEC",
-        "MWJ1E1XH-1F94AC9B"
+        "MWJ1E1XH-1F94AC9B",
+        "MY8GWVI8-F40050D4"
       ],
       "related": [
         "MXJ7U3OD-BA54D117",
@@ -24790,9 +24671,9 @@
       "related": [
         "MOJ7Q5HM-89F62E3F",
         "MPH4R3SE-C224ACED",
+        "MY8GW6VV-D9842D79",
         "MOOKFUNF-7647B056",
-        "MP2LIW43-E8ADC59E",
-        "MOIXN434-9D5CBFC0"
+        "MP2LIW43-E8ADC59E"
       ],
       "werkVoiceScore": 0.8698521627560817,
       "corpusVoiceScore": 0.8204533383053157,
@@ -25384,6 +25265,7 @@
         "MOHV84M5-1825A399",
         "MOOMPCI0-262176C2",
         "MV9NOFH9-7634B79F",
+        "MY8GX8P0-BE82C9CA",
         "MWCBAQN6-9D0CCC83",
         "MASTER-3980C193"
       ],
@@ -26543,8 +26425,8 @@
         "MXPWDT6L-000747DB",
         "MWG6KG0I-45A62667",
         "MWG6H024-AA7260D4",
-        "MPUS94IT-9CEEC40A",
-        "MPNDAPRT-D64D197A"
+        "MY8GZWDF-AFAB76DB",
+        "MPUS94IT-9CEEC40A"
       ],
       "werkVoiceScore": 0.7936643340269411,
       "corpusVoiceScore": 0.8798701544194112,
@@ -27120,8 +27002,8 @@
         "MOHCIS4R-69B0D47B",
         "MOHCN98S-2540F4DF",
         "MWJEWOY7-62FCEE55",
-        "MOHV84M5-1825A399",
-        "MASTER-456B1D6E"
+        "MY8GVT01-001C3C9A",
+        "MOHV84M5-1825A399"
       ],
       "werkVoiceScore": 0.8369728432646816,
       "corpusVoiceScore": 0.7724139624383538,

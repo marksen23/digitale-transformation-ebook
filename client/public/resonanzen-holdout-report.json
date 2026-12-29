@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-28T12:42:27.300Z",
+  "generatedAt": "2026-12-29T08:57:22.337Z",
   "checked": 86,
-  "stable": 22,
-  "shifted": 34,
+  "stable": 21,
+  "shifted": 35,
   "drifted": 30,
   "details": [
     {
@@ -41,11 +41,11 @@
         "MXOH81PV-D9BBD73D"
       ],
       "current": [
+        "MY8GVT01-001C3C9A",
         "MOHM21Y5-A3B5F539",
-        "MP8OB1IU-F6C31DC7",
-        "MXOH81PV-D9BBD73D"
+        "MP8OB1IU-F6C31DC7"
       ],
-      "overlap": 3
+      "overlap": 2
     },
     {
       "id": "MXUXC5D8-056F0F69",

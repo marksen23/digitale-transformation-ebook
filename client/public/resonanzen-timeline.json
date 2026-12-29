@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T12:42:29.874Z",
+  "generatedAt": "2026-12-29T08:57:31.470Z",
   "buckets": [
     {
       "date": "2026-05-03",
@@ -1243,33 +1243,54 @@
     },
     {
       "date": "2026-12-28",
-      "totalEntries": 730,
+      "totalEntries": 740,
       "byStatus": {
-        "raw": 205,
+        "published": 355,
+        "raw": 211,
+        "approved": 125,
+        "rejected": 49
+      },
+      "byEndpoint": {
+        "analyse": 185,
+        "chapter": 78,
+        "dialog": 193,
+        "passage": 28,
+        "path-analyse": 97,
+        "enkidu": 78,
+        "graph-chat": 71,
+        "translate": 10
+      },
+      "publishedRatio": 0.4797297297297297
+    },
+    {
+      "date": "2026-12-29",
+      "totalEntries": 746,
+      "byStatus": {
+        "raw": 221,
         "approved": 124,
         "published": 352,
         "rejected": 49
       },
       "byEndpoint": {
-        "enkidu": 78,
-        "passage": 28,
-        "chapter": 78,
-        "graph-chat": 71,
-        "dialog": 193,
-        "path-analyse": 97,
-        "analyse": 185
+        "enkidu": 79,
+        "passage": 29,
+        "chapter": 79,
+        "graph-chat": 73,
+        "dialog": 198,
+        "path-analyse": 99,
+        "analyse": 189
       },
-      "publishedRatio": 0.4821917808219178,
-      "medianWerkVoice": 0.8454484847058219,
-      "medianCorpusVoice": 0.8056129521618027,
-      "echoRatio": 0.4246575342465753,
-      "noveltyRatio": 0.0013698630136986301
+      "publishedRatio": 0.4718498659517426,
+      "medianWerkVoice": 0.8452246973283459,
+      "medianCorpusVoice": 0.8054509410271835,
+      "echoRatio": 0.4262734584450402,
+      "noveltyRatio": 0.0013404825737265416
     }
   ],
   "stats": {
-    "totalSnapshots": 63,
-    "avgGrowthPerDay": 2.67,
-    "latestEchoRatio": 0.4246575342465753,
-    "latestNoveltyRatio": 0.0013698630136986301
+    "totalSnapshots": 64,
+    "avgGrowthPerDay": 2.73,
+    "latestEchoRatio": 0.4262734584450402,
+    "latestNoveltyRatio": 0.0013404825737265416
   }
 }

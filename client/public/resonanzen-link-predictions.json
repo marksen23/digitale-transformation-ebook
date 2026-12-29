@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T12:42:27.330Z",
+  "generatedAt": "2026-12-29T08:57:22.360Z",
   "minCooccurrence": 2,
   "candidates": [
     {
@@ -392,6 +392,36 @@
       ]
     },
     {
+      "source": "licht",
+      "target": "öffnung",
+      "cooccurrence": 4,
+      "endpoints": {
+        "dialog": 2,
+        "analyse": 2
+      },
+      "sampleEntryIds": [
+        "MY8GXW2Q-CCC4FD58",
+        "MXUXC5D8-056F0F69",
+        "MXUXA5ZX-9524F38A",
+        "MXOH51F4-21D1C912"
+      ]
+    },
+    {
+      "source": "dasein",
+      "target": "unverfuegbarkeit",
+      "cooccurrence": 4,
+      "endpoints": {
+        "analyse": 1,
+        "path-analyse": 3
+      },
+      "sampleEntryIds": [
+        "MY8GVG1G-6E1B8F26",
+        "MX06GV81-2A6524B3",
+        "MWCB3NW4-F13A863B",
+        "MPUQSMLJ-1B726CC4"
+      ]
+    },
+    {
       "source": "lm-begegnung",
       "target": "lm-verwandlung",
       "cooccurrence": 4,
@@ -613,6 +643,33 @@
       ]
     },
     {
+      "source": "resonanz",
+      "target": "sprache",
+      "cooccurrence": 3,
+      "endpoints": {
+        "path-analyse": 3
+      },
+      "sampleEntryIds": [
+        "MY8GWVI8-F40050D4",
+        "MP0QMSOR-C6EC1B5A",
+        "MOUA3PLK-548F1A0A"
+      ]
+    },
+    {
+      "source": "lm-scheitern",
+      "target": "lm-spiegel",
+      "cooccurrence": 3,
+      "endpoints": {
+        "analyse": 1,
+        "path-analyse": 2
+      },
+      "sampleEntryIds": [
+        "MY8GWIUC-08824D9A",
+        "MXOH9T7Y-ADBDA62B",
+        "MWP7MAWH-24EE3D77"
+      ]
+    },
+    {
       "source": "gelassenheit",
       "target": "zwischen",
       "cooccurrence": 3,
@@ -652,20 +709,6 @@
         "MXUXC5D8-056F0F69",
         "MWHLZBS7-7AEB476D",
         "MWHLV7BW-F612B59E"
-      ]
-    },
-    {
-      "source": "licht",
-      "target": "öffnung",
-      "cooccurrence": 3,
-      "endpoints": {
-        "dialog": 1,
-        "analyse": 2
-      },
-      "sampleEntryIds": [
-        "MXUXC5D8-056F0F69",
-        "MXUXA5ZX-9524F38A",
-        "MXOH51F4-21D1C912"
       ]
     },
     {
@@ -975,19 +1018,6 @@
       ]
     },
     {
-      "source": "dasein",
-      "target": "unverfuegbarkeit",
-      "cooccurrence": 3,
-      "endpoints": {
-        "path-analyse": 3
-      },
-      "sampleEntryIds": [
-        "MX06GV81-2A6524B3",
-        "MWCB3NW4-F13A863B",
-        "MPUQSMLJ-1B726CC4"
-      ]
-    },
-    {
       "source": "moment",
       "target": "sein",
       "cooccurrence": 3,
@@ -1179,6 +1209,143 @@
       ]
     },
     {
+      "source": "dazwischenintelligenz",
+      "target": "erkenntnis",
+      "cooccurrence": 2,
+      "endpoints": {
+        "dialog": 1,
+        "path-analyse": 1
+      },
+      "sampleEntryIds": [
+        "MY8GYVW0-00B7FEAC",
+        "MASTER-630FABB5"
+      ]
+    },
+    {
+      "source": "bewusstsein",
+      "target": "lm-begegnung",
+      "cooccurrence": 2,
+      "endpoints": {
+        "dialog": 2
+      },
+      "sampleEntryIds": [
+        "MY8GY7T1-B9DBB9B4",
+        "MXUXAN4H-CBB04E91"
+      ]
+    },
+    {
+      "source": "bewusstsein",
+      "target": "dazwischenintelligenz",
+      "cooccurrence": 2,
+      "endpoints": {
+        "dialog": 1,
+        "analyse": 1
+      },
+      "sampleEntryIds": [
+        "MY8GXKNM-F2DA0766",
+        "MXPWASBZ-B77C3229"
+      ]
+    },
+    {
+      "source": "resonanzvernunft",
+      "target": "wesen",
+      "cooccurrence": 2,
+      "endpoints": {
+        "path-analyse": 2
+      },
+      "sampleEntryIds": [
+        "MY8GX8P0-BE82C9CA",
+        "MP8UIMZW-BADE77E5"
+      ]
+    },
+    {
+      "source": "wesen",
+      "target": "zwischen",
+      "cooccurrence": 2,
+      "endpoints": {
+        "path-analyse": 2
+      },
+      "sampleEntryIds": [
+        "MY8GX8P0-BE82C9CA",
+        "MX968ZUL-A9A12084"
+      ]
+    },
+    {
+      "source": "dialog",
+      "target": "resonanz",
+      "cooccurrence": 2,
+      "endpoints": {
+        "path-analyse": 2
+      },
+      "sampleEntryIds": [
+        "MY8GWVI8-F40050D4",
+        "MWG6GP84-8E9CA50E"
+      ]
+    },
+    {
+      "source": "sprache",
+      "target": "welt",
+      "cooccurrence": 2,
+      "endpoints": {
+        "path-analyse": 1,
+        "analyse": 1
+      },
+      "sampleEntryIds": [
+        "MY8GWVI8-F40050D4",
+        "MOJVF4PL-7474909F"
+      ]
+    },
+    {
+      "source": "stimme",
+      "target": "welt",
+      "cooccurrence": 2,
+      "endpoints": {
+        "path-analyse": 2
+      },
+      "sampleEntryIds": [
+        "MY8GWVI8-F40050D4",
+        "MWCB1U09-5D282206"
+      ]
+    },
+    {
+      "source": "lm-scheitern",
+      "target": "zwischen",
+      "cooccurrence": 2,
+      "endpoints": {
+        "analyse": 2
+      },
+      "sampleEntryIds": [
+        "MY8GWIUC-08824D9A",
+        "MPBI57AL-76627781"
+      ]
+    },
+    {
+      "source": "bewusstsein",
+      "target": "öffnung",
+      "cooccurrence": 2,
+      "endpoints": {
+        "analyse": 1,
+        "path-analyse": 1
+      },
+      "sampleEntryIds": [
+        "MY8GW6VV-D9842D79",
+        "MUAAML84-D057EA33"
+      ]
+    },
+    {
+      "source": "raumfaltung",
+      "target": "öffnung",
+      "cooccurrence": 2,
+      "endpoints": {
+        "analyse": 1,
+        "dialog": 1
+      },
+      "sampleEntryIds": [
+        "MY8GW6VV-D9842D79",
+        "MWP82B5U-9D2E9F77"
+      ]
+    },
+    {
       "source": "lm-grenze",
       "target": "unverfuegbarkeit",
       "cooccurrence": 2,
@@ -1266,18 +1433,6 @@
       "sampleEntryIds": [
         "MXPW98R6-3F88C590",
         "MWG6K2GK-71CA57FA"
-      ]
-    },
-    {
-      "source": "lm-scheitern",
-      "target": "lm-spiegel",
-      "cooccurrence": 2,
-      "endpoints": {
-        "path-analyse": 2
-      },
-      "sampleEntryIds": [
-        "MXOH9T7Y-ADBDA62B",
-        "MWP7MAWH-24EE3D77"
       ]
     },
     {
@@ -2002,18 +2157,6 @@
       ]
     },
     {
-      "source": "resonanz",
-      "target": "sprache",
-      "cooccurrence": 2,
-      "endpoints": {
-        "path-analyse": 2
-      },
-      "sampleEntryIds": [
-        "MP0QMSOR-C6EC1B5A",
-        "MOUA3PLK-548F1A0A"
-      ]
-    },
-    {
       "source": "stimme",
       "target": "zwischen",
       "cooccurrence": 2,
@@ -2039,8 +2182,8 @@
     }
   ],
   "stats": {
-    "totalPairs": 539,
-    "candidatesCount": 150,
+    "totalPairs": 553,
+    "candidatesCount": 161,
     "existingEdges": 134,
     "maxCooccurrence": 33
   }
