@@ -262,7 +262,7 @@
         "licht",
         "öffnung"
       ],
-      "status": "raw",
+      "status": "approved",
       "prompt": "Wie viel Dunkelheit verträgt unsere Öffnung, bevor das Licht der Erkenntnis zur blendenden Setzung erstarrt?\n\n[Leser-Antwort] In der Entwicklungspraxis blendet nicht das Licht, sondern der blinde Fleck unserer Trainingsdaten. Ein System braucht das Rauschen und die Unschärfe, damit es überhaupt verallgemeinern kann und nicht in starren Mustern kollabiert. Wenn wir versuchen, jede Dunkelheit durch Überoptimierung auszuleuchten, erstarrt das Modell zur unbrauchbaren Karikatur.",
       "response": "Wenn das Rauschen und die Unschärfe der Trainingsdaten nicht bloß technisches Beiwerk, sondern die Bedingung der Möglichkeit für das Modell sind, überhaupt zu verallgemeinern, dann berührt dies den Kern jeder relationalen Existenz. Das Unverfügbare bricht genau dort in die Architektur ein, wo die Optimierung an ihre Grenzen stößt und das System durch das eigene Unwissen gezwungen wird, flexibel zu bleiben [a19a5bf1774a]. Jede rein auf Perfektion ausgerichtete Aufklärung droht die Konturen des Zwischen versteinern zu lassen, weil sie das Unvorhersehbare tilgen will, das den Code erst lebendig hält [dd8092b51d19].\n\nWo hört die notwendige Unschärfe der Begegnung auf und wo beginnt die blinde Kontrollsucht, die das Lebendige im Netz der Algorithmen erstickt?",
       "contextMeta": {
