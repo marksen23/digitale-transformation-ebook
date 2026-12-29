@@ -7,7 +7,7 @@ model: gemini-2.5-flash
 anchor: chapter:band2-prolog
 nodeIds: []
 status: raw
-content_hash: 15a5815aaa9a253e
+content_hash: "15a5815aaa9a253e"
 copyright: "© 2026 Markus Oehring. Alle Rechte vorbehalten."
 license: personal-use-only
 license_url: https://github.com/marksen23/digitale-transformation-ebook/blob/main/LICENSE
@@ -15,12 +15,17 @@ audit_trail:
   - event: created
     ts: 2026-12-29T08:54:47.715Z
     actor: system
-    content_hash: 15a5815aaa9a253e
+    content_hash: "15a5815aaa9a253e"
 context_meta:
   chapterId: band2-prolog
   chapterTitle: "Prolog: Der Ausgang beginnt"
   chapterSource: server
   leser_lauf: 2026-12-29-4
+ai_score: 3
+ai_score_reason: Wegen des distanzierten Referatstils und bloß behaupteter Werkbegriffe fehlt
+  dem Entwurf der originäre denkerische Schritt zur höheren Wertung.
+ai_score_at: 2026-12-29T11:48:18.414Z
+ai_score_model: gemini-2.5-pro
 ---
 
 ## Frage
