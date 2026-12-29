@@ -25,7 +25,11 @@
       "werkVoiceScore": 0.7978549161404039,
       "corpusVoiceScore": 0.7946771682278861,
       "conceptVoiceScore": 0.686807481659735,
-      "conceptAnchor": "antwort"
+      "conceptAnchor": "antwort",
+      "ai_score": 3,
+      "ai_score_reason": "Zwar klanglich dicht, paraphrasiert die Replik jedoch nur bekannte technikphilosophische Motive, ohne einen echten, hergeleiteten Denkschritt über den Werkbestand hinaus zu wagen.",
+      "ai_score_at": "2026-12-29T11:48:08.984Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MY8H07EV-A5B2A924",
