@@ -479,7 +479,11 @@
       "werkVoiceScore": 0.8720390685770135,
       "corpusVoiceScore": 0.8147345112094365,
       "conceptVoiceScore": 0.7711994212724818,
-      "conceptAnchor": "raumfaltung"
+      "conceptAnchor": "raumfaltung",
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort arrangiert das Begriffsnetz zwar werknah, erschöpft sich aber im bloßen Behaupten der Synthese und verfehlt so den Rang eigenständiger Philosophie.",
+      "ai_score_at": "2026-12-29T11:49:06.969Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MY8GVT01-001C3C9A",
