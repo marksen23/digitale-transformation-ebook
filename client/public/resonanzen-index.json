@@ -317,7 +317,11 @@
       "werkVoiceScore": 0.8118131350774717,
       "corpusVoiceScore": 0.7751220955170298,
       "conceptVoiceScore": 0.6892852543987251,
-      "conceptAnchor": "dazwischenintelligenz"
+      "conceptAnchor": "dazwischenintelligenz",
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort paraphrasiert den Leserimpuls geschickt durch Werkbegriffe, vollzieht jedoch keinen eigenen, tragenden Denkschritt jenseits der bloßen Behauptung dieser Vermittlung.",
+      "ai_score_at": "2026-12-29T11:48:48.986Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MY8GX8P0-BE82C9CA",
