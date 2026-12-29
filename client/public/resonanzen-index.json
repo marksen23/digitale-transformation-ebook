@@ -555,7 +555,11 @@
       "werkVoiceScore": 0.8751830345418428,
       "corpusVoiceScore": 0.8118834658095073,
       "conceptVoiceScore": 0.7656882870864898,
-      "conceptAnchor": "unverfuegbarkeit"
+      "conceptAnchor": "unverfuegbarkeit",
+      "ai_score": 3,
+      "ai_score_reason": "Sprachlich nah am Werkstil, doch inhaltlich erschöpft sich der Text im redundanten Behaupten bekannter Topoi ohne neuen, tragenden Gedanken.",
+      "ai_score_at": "2026-12-29T11:49:15.231Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MY61NIP2-B054AB2C",
