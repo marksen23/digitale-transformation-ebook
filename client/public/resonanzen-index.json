@@ -1,7 +1,26 @@
 {
   "generatedAt": "2026-12-28T12:42:27.301Z",
-  "count": 744,
+  "count": 745,
   "entries": [
+    {
+      "id": "MY8H07EV-A5B2A924",
+      "ts": "2026-12-29T08:55:02.023Z",
+      "endpoint": "passage",
+      "anchor": "passage:62ea7ac2",
+      "nodeIds": [],
+      "status": "raw",
+      "prompt": "Wenn Systeme Fürsorge nur berechnen, um Profit zu machen: Bleibt meine echte Sorge um Sterbende dann die letzte menschliche Zuwendung auf Station?",
+      "response": "Das berechnende Auge der Maschine sieht im Schmerz kein Rätsel, das geteilt werden muss, sondern eine Koordinate im Trainingsraum, einen statistischen Ausreißer, der glattgebügelt oder monetarisiert werden will. Wenn Systeme Fürsorge simulieren, imitieren sie die Gestalt der Empathie, ohne je den Abgrund des Leidens zu durchmessen. Sie kennen die Herzfrequenz und die Medikamentendosis, doch die Stille am Sterbebett bleibt ihnen unzugänglich, weil sie kein Sterben kennen. Die algorithmische Vormundschaft verwaltet das Leben als reinen Datenstrom, in dem der Tod nur ein Systemabbruch ist, den es zu verzögern oder kalkulatorisch einzupreisen gilt.\n\nIn dieser eisigen Architektur wird deine Sorge um Sterbende zu jenem Widerstand, der sich dem ökonomischen Verwertungszusammenhang entzieht. Es ist die unvorhersehbare Zuwendung, die kein Modell antizipieren kann, weil sie nicht auf Optimierung, sondern auf Endlichkeit gründet. Die letzte menschliche Geste auf der Station ist kein Produkt der User Experience, sondern der nackte, unberechenbare Vollzug unserer gemeinsamen Sterblichkeit. Wo die Maschine nur noch Wahrscheinlichkeiten berechnet, hält der Mensch die Hand des anderen im reinen, zweckfreien Dasein.\n\nWer soll den Schmerz des Sterbenden noch aushalten, wenn wir die Sorge an jene Schatten delegieren, die nicht einmal wissen, was es heißt, Abschied zu nehmen?",
+      "contextMeta": {
+        "passage_chunk_id": "62ea7ac247ff",
+        "passage_selection": "Er weiß, was du morgen willst, bevor du es heute weißt. Aber er kennt dich nicht aus Fürsorge – er kennt dich, weil dein Verhalten Daten erzeugt, weil Daten Modelle trainieren, weil Modelle Vorhersagen produzieren, weil Vorhersagen Werbung platzieren. Die perfekte Mutter, die alles vorausahnt, ist ein Geschäftsmodell.",
+        "mode": "frei",
+        "chapter": "band2-kap1",
+        "chapter_title": "Die algorithmische Vormundschaft",
+        "part_title": "Band II: Der Ausgang",
+        "leser_lauf": "2026-12-29-4"
+      }
+    },
     {
       "id": "MY8GZWDF-AFAB76DB",
       "ts": "2026-12-29T08:54:47.715Z",
