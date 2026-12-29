@@ -410,7 +410,11 @@
       "werkVoiceScore": 0.8587140163993633,
       "corpusVoiceScore": 0.7895932879224259,
       "conceptVoiceScore": 0.6987788741170373,
-      "conceptAnchor": "echo"
+      "conceptAnchor": "echo",
+      "ai_score": 3,
+      "ai_score_reason": "Sprachlich nah am Tonfall, paraphrasiert der Text jedoch bloß die Begriffe und flieht in generische Beobachtungen über rhizomatische Strukturen und Linearität.",
+      "ai_score_at": "2026-12-29T11:48:58.044Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MY8GWIUC-08824D9A",
