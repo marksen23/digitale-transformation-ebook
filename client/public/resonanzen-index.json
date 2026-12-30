@@ -221,7 +221,11 @@
       "werkVoiceScore": 0.8068293143691556,
       "corpusVoiceScore": 0.7660119832416327,
       "conceptVoiceScore": 0.7063866273055575,
-      "conceptAnchor": "lm-spiegel"
+      "conceptAnchor": "lm-spiegel",
+      "ai_score": 3,
+      "ai_score_reason": "Sprachlich werknah, doch der Gedanke erschöpft sich im Referieren bekannter Motive, statt das Problem der Unmittelbarkeit philosophisch neu herzuleiten.",
+      "ai_score_at": "2026-12-30T11:24:33.852Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MY8GY7T1-B9DBB9B4",
