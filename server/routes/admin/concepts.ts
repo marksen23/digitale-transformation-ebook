@@ -4,8 +4,10 @@
 import { type Router } from "express";
 import { CANVAS_H, CANVAS_W } from "../../../client/src/data/conceptGraph.js";
 import { recordAdminAction } from "../../lib/adminActionLog.js";
-import { resolveConceptNewConfig } from "../../lib/adminConfig.js";
+import { resolveAutoPromoteConfig, resolveConceptNewConfig } from "../../lib/adminConfig.js";
 import { canonicalEdgeKeys, nodeSrv } from "../../lib/graphContext.js";
+import { rawBasisFuer } from "../../lib/rawAssets.js";
+import { rateLimiter } from "../../middleware/rateLimit.js";
 import { checkAdminToken } from "./helpers.js";
 export function mountConcepts(router: Router): void {
 // ─── Begriffsnetz-Wachstum (Phase 5b) ─────────────────────────────────────
@@ -56,6 +58,43 @@ router.post("/api/admin/demote-edge", async (req, res) => {
   });
   if (!r.ok) return res.status(r.status ?? 502).json({ error: r.error });
   return res.json({ ok: true, already: r.already ?? false, source, target, layer: r.layer });
+});
+
+// Phase D: der Automat. Erhebt, was der Rebuild reif nennt — höchstens
+// AUTO_PROMOTE_EDGE_MAX je Lauf, 0 = aus. `preview` zeigt, was er täte, auch
+// ausgeschaltet. Geschrieben wird über dasselbe `promoteEdge` wie von Hand:
+// bewusst Entferntes bleibt entfernt, Zurückholen bleibt dem Menschen.
+router.post("/api/admin/auto-promote-edges", rateLimiter("admin-auto-promote", 30, 60 * 60_000), async (req, res) => {
+  if (!checkAdminToken(req)) return res.status(401).json({ error: "Nicht autorisiert" });
+  const mode = (req.body as { mode?: string } | undefined)?.mode === "apply" ? "apply" : "preview";
+  const { promoteEdge, readEdgeLayer } = await import("../../lib/conceptEdges.js");
+  const { loadDynamicNodeIds } = await import("../../lib/conceptNodes.js");
+  const { planAutoPromotions, autoPromoteNote } = await import("../../lib/autoPromoteEdges.js");
+
+  const { max } = await resolveAutoPromoteConfig();
+  let layer;
+  try { layer = await readEdgeLayer(); }
+  catch (err) { return res.status(502).json({ error: err instanceof Error ? err.message : String(err) }); }
+  // Kein Rückfall auf die eingebackene Kopie: sie wäre der Stand des letzten Deploys.
+  const ripeness: unknown = await fetch(`${rawBasisFuer("concept-ripeness.json")}/concept-ripeness.json`, { signal: AbortSignal.timeout(15_000) })
+    .then(r => (r.ok ? r.json() : null)).catch(() => null);
+  const dynIds = await loadDynamicNodeIds().catch(() => new Set<string>());
+  const validIds = new Set<string>([...Array.from(nodeSrv.keys()), ...Array.from(dynIds)]);
+  const plan = planAutoPromotions({ ripeness, layer, canonicalKeys: canonicalEdgeKeys, validIds, max, now: new Date() });
+
+  const applied: Array<{ a: string; b: string; ok: boolean; already?: boolean; error?: string }> = [];
+  if (mode === "apply") {
+    for (const c of plan.selected) {
+      const note = autoPromoteNote(c);
+      const r = await promoteEdge({ source: c.a, target: c.b, note, evidence: c.evidence, actor: "auto", validIds, canonicalKeys: canonicalEdgeKeys });
+      recordAdminAction({
+        type: "promote-edge", actor: "auto", targetId: `${c.a}→${c.b}`, ok: r.ok,
+        reason: r.ok ? undefined : r.error, payload: { source: c.a, target: c.b, note, evidence: c.evidence },
+      });
+      applied.push({ a: c.a, b: c.b, ok: r.ok, ...(r.ok ? { already: r.already ?? false } : { error: r.error }) });
+    }
+  }
+  return res.json({ ok: true, mode, enabled: max > 0, max, ...plan, ...(mode === "apply" ? { applied } : {}) });
 });
 
 // ─── Begriffsnetz-Wachstum: neue Begriffe / Wortschöpfungen (Phase 5c) ────
