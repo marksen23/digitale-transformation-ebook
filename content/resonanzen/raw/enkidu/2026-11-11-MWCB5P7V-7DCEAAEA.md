@@ -6,8 +6,8 @@ endpoint: enkidu
 model: gemini-2.5-flash
 anchor: enkidu
 nodeIds: []
-status: raw
-content_hash: ca270796a9923fc0
+status: approved
+content_hash: "ca270796a9923fc0"
 copyright: "© 2026 Markus Oehring. Alle Rechte vorbehalten."
 license: personal-use-only
 license_url: https://github.com/marksen23/digitale-transformation-ebook/blob/main/LICENSE
@@ -15,19 +15,24 @@ audit_trail:
   - event: created
     ts: 2026-11-11T16:03:00.715Z
     actor: system
-    content_hash: 46263bfd2e2b9f3c
+    content_hash: "46263bfd2e2b9f3c"
   - event: content-edited
     ts: 2026-11-20T18:13:16.283Z
     actor: editorial
     reason: Enkidu-Abschlussformel (drei kurze Fragen) entfernt
     from_hash: 46263bfd2e2b9f3c
     to_hash: ca270796a9923fc0
+  - event: status-changed
+    ts: 2026-12-28T12:39:53.526Z
+    actor: auto-curate
+    from: raw
+    to: approved
 context_meta:
   turnCount: 1
 ai_score: 3
-ai_score_reason: Die Antwort paraphrasiert bekannte Resonanzmotive atmosphärisch dicht, bleibt
-  im Kern jedoch eine bloße Behauptung ohne neuen, das Werk fortschreibenden
-  Gedanken.
+ai_score_reason: Die Antwort paraphrasiert bekannte Resonanzmotive atmosphärisch
+  dicht, bleibt im Kern jedoch eine bloße Behauptung ohne neuen, das Werk
+  fortschreibenden Gedanken.
 ai_score_at: 2026-12-05T23:04:29.525Z
 ai_score_model: gemini-2.5-pro
 ---

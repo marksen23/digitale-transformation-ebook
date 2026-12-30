@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T10:52:54.765Z",
+  "generatedAt": "2026-12-30T11:28:10.943Z",
   "clusters": [
     {
       "anchor": "dialog:lm-spiegel+zeit+sein+werden",
@@ -400,6 +400,18 @@
       "masterStale": false
     },
     {
+      "anchor": "dialog:lm-begegnung+bewusstsein",
+      "endpoint": "dialog",
+      "variantIds": [
+        "MY8GY7T1-B9DBB9B4",
+        "MXUXAN4H-CBB04E91"
+      ],
+      "lastVariantTs": "2026-12-29T08:53:29.221Z",
+      "masterId": null,
+      "masterTs": null,
+      "masterStale": false
+    },
+    {
       "anchor": "chapter:band1-kap4",
       "endpoint": "chapter",
       "variantIds": [
@@ -797,8 +809,8 @@
     }
   ],
   "stats": {
-    "totalAnchors": 355,
-    "withMultipleVariants": 58,
+    "totalAnchors": 380,
+    "withMultipleVariants": 59,
     "withMaster": 57,
     "staleMasters": 0
   }

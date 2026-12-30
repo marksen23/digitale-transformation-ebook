@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T10:52:55.215Z",
+  "generatedAt": "2026-12-30T11:28:11.410Z",
   "buckets": [
     {
       "date": "2026-05-03",
@@ -1222,33 +1222,96 @@
     },
     {
       "date": "2026-12-27",
-      "totalEntries": 714,
+      "totalEntries": 739,
       "byStatus": {
-        "published": 352,
-        "approved": 97,
-        "raw": 216,
+        "published": 355,
+        "raw": 237,
+        "approved": 98,
         "rejected": 49
       },
       "byEndpoint": {
-        "chapter": 77,
-        "dialog": 188,
-        "passage": 27,
-        "path-analyse": 95,
-        "enkidu": 77,
-        "graph-chat": 69,
-        "analyse": 181
+        "analyse": 185,
+        "chapter": 78,
+        "dialog": 193,
+        "passage": 28,
+        "path-analyse": 97,
+        "enkidu": 78,
+        "graph-chat": 71,
+        "translate": 9
       },
-      "publishedRatio": 0.49299719887955185,
-      "medianWerkVoice": 0.8453477519312358,
-      "medianCorpusVoice": 0.8057714781197434,
-      "echoRatio": 0.42857142857142855,
-      "noveltyRatio": 0.0014005602240896359
+      "publishedRatio": 0.4803788903924222
+    },
+    {
+      "date": "2026-12-28",
+      "totalEntries": 740,
+      "byStatus": {
+        "published": 355,
+        "raw": 211,
+        "approved": 125,
+        "rejected": 49
+      },
+      "byEndpoint": {
+        "analyse": 185,
+        "chapter": 78,
+        "dialog": 193,
+        "passage": 28,
+        "path-analyse": 97,
+        "enkidu": 78,
+        "graph-chat": 71,
+        "translate": 10
+      },
+      "publishedRatio": 0.4797297297297297
+    },
+    {
+      "date": "2026-12-29",
+      "totalEntries": 756,
+      "byStatus": {
+        "published": 355,
+        "approved": 139,
+        "raw": 213,
+        "rejected": 49
+      },
+      "byEndpoint": {
+        "analyse": 189,
+        "chapter": 79,
+        "dialog": 198,
+        "passage": 29,
+        "path-analyse": 99,
+        "enkidu": 79,
+        "graph-chat": 73,
+        "translate": 10
+      },
+      "publishedRatio": 0.4695767195767196
+    },
+    {
+      "date": "2026-12-30",
+      "totalEntries": 746,
+      "byStatus": {
+        "approved": 141,
+        "raw": 204,
+        "published": 352,
+        "rejected": 49
+      },
+      "byEndpoint": {
+        "enkidu": 79,
+        "passage": 29,
+        "chapter": 79,
+        "graph-chat": 73,
+        "dialog": 198,
+        "path-analyse": 99,
+        "analyse": 189
+      },
+      "publishedRatio": 0.4718498659517426,
+      "medianWerkVoice": 0.8452265834699122,
+      "medianCorpusVoice": 0.8054509410271835,
+      "echoRatio": 0.4262734584450402,
+      "noveltyRatio": 0.0013404825737265416
     }
   ],
   "stats": {
-    "totalSnapshots": 62,
-    "avgGrowthPerDay": 2.61,
-    "latestEchoRatio": 0.42857142857142855,
-    "latestNoveltyRatio": 0.0014005602240896359
+    "totalSnapshots": 65,
+    "avgGrowthPerDay": 2.71,
+    "latestEchoRatio": 0.4262734584450402,
+    "latestNoveltyRatio": 0.0013404825737265416
   }
 }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T10:52:52.922Z",
+  "generatedAt": "2026-12-30T11:28:08.931Z",
   "minCooccurrence": 2,
   "candidates": [
     {
@@ -218,6 +218,22 @@
       ]
     },
     {
+      "source": "antwort",
+      "target": "zwischen",
+      "cooccurrence": 6,
+      "endpoints": {
+        "dialog": 1,
+        "path-analyse": 5
+      },
+      "sampleEntryIds": [
+        "MY61KW0Z-238A97E8",
+        "MASTER-4AA1AEA8",
+        "MV9NOFH9-7634B79F",
+        "MUZTGAEK-432FB6BC",
+        "MTL33KWJ-642DD246"
+      ]
+    },
+    {
       "source": "gelassenheit",
       "target": "schweigen",
       "cooccurrence": 6,
@@ -231,6 +247,22 @@
         "MXOH4LKY-C4CE315B",
         "MXJ7Q059-6355C2AD",
         "MX966KKB-340AFE7D"
+      ]
+    },
+    {
+      "source": "resonanzvernunft",
+      "target": "spannung",
+      "cooccurrence": 5,
+      "endpoints": {
+        "dialog": 1,
+        "path-analyse": 4
+      },
+      "sampleEntryIds": [
+        "MY61L7U2-512E3519",
+        "MASTER-3980C193",
+        "MX06KICB-81074BE1",
+        "MP8UIMZW-BADE77E5",
+        "MOPFJTND-AAE76B2B"
       ]
     },
     {
@@ -360,18 +392,63 @@
       ]
     },
     {
-      "source": "antwort",
-      "target": "zwischen",
-      "cooccurrence": 5,
+      "source": "licht",
+      "target": "öffnung",
+      "cooccurrence": 4,
       "endpoints": {
-        "path-analyse": 5
+        "dialog": 2,
+        "analyse": 2
       },
       "sampleEntryIds": [
-        "MASTER-4AA1AEA8",
-        "MV9NOFH9-7634B79F",
-        "MUZTGAEK-432FB6BC",
-        "MTL33KWJ-642DD246",
-        "MP0QMSOR-C6EC1B5A"
+        "MY8GXW2Q-CCC4FD58",
+        "MXUXC5D8-056F0F69",
+        "MXUXA5ZX-9524F38A",
+        "MXOH51F4-21D1C912"
+      ]
+    },
+    {
+      "source": "dasein",
+      "target": "unverfuegbarkeit",
+      "cooccurrence": 4,
+      "endpoints": {
+        "analyse": 1,
+        "path-analyse": 3
+      },
+      "sampleEntryIds": [
+        "MY8GVG1G-6E1B8F26",
+        "MX06GV81-2A6524B3",
+        "MWCB3NW4-F13A863B",
+        "MPUQSMLJ-1B726CC4"
+      ]
+    },
+    {
+      "source": "lm-begegnung",
+      "target": "lm-verwandlung",
+      "cooccurrence": 4,
+      "endpoints": {
+        "analyse": 1,
+        "path-analyse": 3
+      },
+      "sampleEntryIds": [
+        "MY61JHKE-CB7C53CC",
+        "MASTER-5D8D2D31",
+        "MX7BVXP5-0DD79817",
+        "MPMSSG1X-8451DE38"
+      ]
+    },
+    {
+      "source": "moment",
+      "target": "welt",
+      "cooccurrence": 4,
+      "endpoints": {
+        "analyse": 2,
+        "path-analyse": 2
+      },
+      "sampleEntryIds": [
+        "MY61IU3W-291B2B49",
+        "MWP84DL5-F07ACB7E",
+        "MWHLVPL2-B591DBEC",
+        "MPCV5LR8-9AD1527C"
       ]
     },
     {
@@ -460,20 +537,6 @@
         "MWZHKZA0-612499CC",
         "MW566TOD-84C09B94",
         "MPF4WM18-FF4843F1"
-      ]
-    },
-    {
-      "source": "resonanzvernunft",
-      "target": "spannung",
-      "cooccurrence": 4,
-      "endpoints": {
-        "path-analyse": 4
-      },
-      "sampleEntryIds": [
-        "MASTER-3980C193",
-        "MX06KICB-81074BE1",
-        "MP8UIMZW-BADE77E5",
-        "MOPFJTND-AAE76B2B"
       ]
     },
     {
@@ -580,6 +643,61 @@
       ]
     },
     {
+      "source": "resonanz",
+      "target": "sprache",
+      "cooccurrence": 3,
+      "endpoints": {
+        "path-analyse": 3
+      },
+      "sampleEntryIds": [
+        "MY8GWVI8-F40050D4",
+        "MP0QMSOR-C6EC1B5A",
+        "MOUA3PLK-548F1A0A"
+      ]
+    },
+    {
+      "source": "lm-scheitern",
+      "target": "lm-spiegel",
+      "cooccurrence": 3,
+      "endpoints": {
+        "analyse": 1,
+        "path-analyse": 2
+      },
+      "sampleEntryIds": [
+        "MY8GWIUC-08824D9A",
+        "MXOH9T7Y-ADBDA62B",
+        "MWP7MAWH-24EE3D77"
+      ]
+    },
+    {
+      "source": "gelassenheit",
+      "target": "zwischen",
+      "cooccurrence": 3,
+      "endpoints": {
+        "analyse": 2,
+        "path-analyse": 1
+      },
+      "sampleEntryIds": [
+        "MY61J6AX-E046E455",
+        "MWP83WJ0-89C4CB03",
+        "MOQIMC7B-B190C937"
+      ]
+    },
+    {
+      "source": "klang",
+      "target": "zwischen",
+      "cooccurrence": 3,
+      "endpoints": {
+        "analyse": 1,
+        "path-analyse": 2
+      },
+      "sampleEntryIds": [
+        "MY61J6AX-E046E455",
+        "MQ5B6CTT-AB0A3D97",
+        "MPURYS56-11F5308C"
+      ]
+    },
+    {
       "source": "gegenwart",
       "target": "öffnung",
       "cooccurrence": 3,
@@ -591,20 +709,6 @@
         "MXUXC5D8-056F0F69",
         "MWHLZBS7-7AEB476D",
         "MWHLV7BW-F612B59E"
-      ]
-    },
-    {
-      "source": "licht",
-      "target": "öffnung",
-      "cooccurrence": 3,
-      "endpoints": {
-        "dialog": 1,
-        "analyse": 2
-      },
-      "sampleEntryIds": [
-        "MXUXC5D8-056F0F69",
-        "MXUXA5ZX-9524F38A",
-        "MXOH51F4-21D1C912"
       ]
     },
     {
@@ -780,19 +884,6 @@
     },
     {
       "source": "lm-begegnung",
-      "target": "lm-verwandlung",
-      "cooccurrence": 3,
-      "endpoints": {
-        "path-analyse": 3
-      },
-      "sampleEntryIds": [
-        "MASTER-5D8D2D31",
-        "MX7BVXP5-0DD79817",
-        "MPMSSG1X-8451DE38"
-      ]
-    },
-    {
-      "source": "lm-begegnung",
       "target": "selbst",
       "cooccurrence": 3,
       "endpoints": {
@@ -927,19 +1018,6 @@
       ]
     },
     {
-      "source": "dasein",
-      "target": "unverfuegbarkeit",
-      "cooccurrence": 3,
-      "endpoints": {
-        "path-analyse": 3
-      },
-      "sampleEntryIds": [
-        "MX06GV81-2A6524B3",
-        "MWCB3NW4-F13A863B",
-        "MPUQSMLJ-1B726CC4"
-      ]
-    },
-    {
       "source": "moment",
       "target": "sein",
       "cooccurrence": 3,
@@ -964,20 +1042,6 @@
         "MX06FY2Z-460F0789",
         "MWCB2NN3-B5D0CDE0",
         "MWCAOLYV-9286BC9F"
-      ]
-    },
-    {
-      "source": "moment",
-      "target": "welt",
-      "cooccurrence": 3,
-      "endpoints": {
-        "path-analyse": 2,
-        "analyse": 1
-      },
-      "sampleEntryIds": [
-        "MWP84DL5-F07ACB7E",
-        "MWHLVPL2-B591DBEC",
-        "MPCV5LR8-9AD1527C"
       ]
     },
     {
@@ -1145,6 +1209,169 @@
       ]
     },
     {
+      "source": "dazwischenintelligenz",
+      "target": "erkenntnis",
+      "cooccurrence": 2,
+      "endpoints": {
+        "dialog": 1,
+        "path-analyse": 1
+      },
+      "sampleEntryIds": [
+        "MY8GYVW0-00B7FEAC",
+        "MASTER-630FABB5"
+      ]
+    },
+    {
+      "source": "bewusstsein",
+      "target": "lm-begegnung",
+      "cooccurrence": 2,
+      "endpoints": {
+        "dialog": 2
+      },
+      "sampleEntryIds": [
+        "MY8GY7T1-B9DBB9B4",
+        "MXUXAN4H-CBB04E91"
+      ]
+    },
+    {
+      "source": "bewusstsein",
+      "target": "dazwischenintelligenz",
+      "cooccurrence": 2,
+      "endpoints": {
+        "dialog": 1,
+        "analyse": 1
+      },
+      "sampleEntryIds": [
+        "MY8GXKNM-F2DA0766",
+        "MXPWASBZ-B77C3229"
+      ]
+    },
+    {
+      "source": "resonanzvernunft",
+      "target": "wesen",
+      "cooccurrence": 2,
+      "endpoints": {
+        "path-analyse": 2
+      },
+      "sampleEntryIds": [
+        "MY8GX8P0-BE82C9CA",
+        "MP8UIMZW-BADE77E5"
+      ]
+    },
+    {
+      "source": "wesen",
+      "target": "zwischen",
+      "cooccurrence": 2,
+      "endpoints": {
+        "path-analyse": 2
+      },
+      "sampleEntryIds": [
+        "MY8GX8P0-BE82C9CA",
+        "MX968ZUL-A9A12084"
+      ]
+    },
+    {
+      "source": "dialog",
+      "target": "resonanz",
+      "cooccurrence": 2,
+      "endpoints": {
+        "path-analyse": 2
+      },
+      "sampleEntryIds": [
+        "MY8GWVI8-F40050D4",
+        "MWG6GP84-8E9CA50E"
+      ]
+    },
+    {
+      "source": "sprache",
+      "target": "welt",
+      "cooccurrence": 2,
+      "endpoints": {
+        "path-analyse": 1,
+        "analyse": 1
+      },
+      "sampleEntryIds": [
+        "MY8GWVI8-F40050D4",
+        "MOJVF4PL-7474909F"
+      ]
+    },
+    {
+      "source": "stimme",
+      "target": "welt",
+      "cooccurrence": 2,
+      "endpoints": {
+        "path-analyse": 2
+      },
+      "sampleEntryIds": [
+        "MY8GWVI8-F40050D4",
+        "MWCB1U09-5D282206"
+      ]
+    },
+    {
+      "source": "lm-scheitern",
+      "target": "zwischen",
+      "cooccurrence": 2,
+      "endpoints": {
+        "analyse": 2
+      },
+      "sampleEntryIds": [
+        "MY8GWIUC-08824D9A",
+        "MPBI57AL-76627781"
+      ]
+    },
+    {
+      "source": "bewusstsein",
+      "target": "öffnung",
+      "cooccurrence": 2,
+      "endpoints": {
+        "analyse": 1,
+        "path-analyse": 1
+      },
+      "sampleEntryIds": [
+        "MY8GW6VV-D9842D79",
+        "MUAAML84-D057EA33"
+      ]
+    },
+    {
+      "source": "raumfaltung",
+      "target": "öffnung",
+      "cooccurrence": 2,
+      "endpoints": {
+        "analyse": 1,
+        "dialog": 1
+      },
+      "sampleEntryIds": [
+        "MY8GW6VV-D9842D79",
+        "MWP82B5U-9D2E9F77"
+      ]
+    },
+    {
+      "source": "lm-grenze",
+      "target": "unverfuegbarkeit",
+      "cooccurrence": 2,
+      "endpoints": {
+        "dialog": 1,
+        "path-analyse": 1
+      },
+      "sampleEntryIds": [
+        "MY61LK0Z-D63D948B",
+        "MX968ZUL-A9A12084"
+      ]
+    },
+    {
+      "source": "antwort",
+      "target": "öffnung",
+      "cooccurrence": 2,
+      "endpoints": {
+        "dialog": 1,
+        "path-analyse": 1
+      },
+      "sampleEntryIds": [
+        "MY61KJZT-13FDE911",
+        "MUZTGAEK-432FB6BC"
+      ]
+    },
+    {
       "source": "existenz",
       "target": "gegenwart",
       "cooccurrence": 2,
@@ -1206,18 +1433,6 @@
       "sampleEntryIds": [
         "MXPW98R6-3F88C590",
         "MWG6K2GK-71CA57FA"
-      ]
-    },
-    {
-      "source": "lm-scheitern",
-      "target": "lm-spiegel",
-      "cooccurrence": 2,
-      "endpoints": {
-        "path-analyse": 2
-      },
-      "sampleEntryIds": [
-        "MXOH9T7Y-ADBDA62B",
-        "MWP7MAWH-24EE3D77"
       ]
     },
     {
@@ -1634,19 +1849,6 @@
       ]
     },
     {
-      "source": "gelassenheit",
-      "target": "zwischen",
-      "cooccurrence": 2,
-      "endpoints": {
-        "path-analyse": 1,
-        "analyse": 1
-      },
-      "sampleEntryIds": [
-        "MWP83WJ0-89C4CB03",
-        "MOQIMC7B-B190C937"
-      ]
-    },
-    {
       "source": "lm-scheitern",
       "target": "resonanzimperativ",
       "cooccurrence": 2,
@@ -1843,18 +2045,6 @@
       ]
     },
     {
-      "source": "klang",
-      "target": "zwischen",
-      "cooccurrence": 2,
-      "endpoints": {
-        "path-analyse": 2
-      },
-      "sampleEntryIds": [
-        "MQ5B6CTT-AB0A3D97",
-        "MPURYS56-11F5308C"
-      ]
-    },
-    {
       "source": "resonanzvernunft",
       "target": "unverfuegbarkeit",
       "cooccurrence": 2,
@@ -1967,18 +2157,6 @@
       ]
     },
     {
-      "source": "resonanz",
-      "target": "sprache",
-      "cooccurrence": 2,
-      "endpoints": {
-        "path-analyse": 2
-      },
-      "sampleEntryIds": [
-        "MP0QMSOR-C6EC1B5A",
-        "MOUA3PLK-548F1A0A"
-      ]
-    },
-    {
       "source": "stimme",
       "target": "zwischen",
       "cooccurrence": 2,
@@ -2004,8 +2182,8 @@
     }
   ],
   "stats": {
-    "totalPairs": 534,
-    "candidatesCount": 148,
+    "totalPairs": 553,
+    "candidatesCount": 161,
     "existingEdges": 134,
     "maxCooccurrence": 33
   }
