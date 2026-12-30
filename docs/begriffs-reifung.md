@@ -701,3 +701,66 @@ Maß:
 Null heißt: kein Leser hat die beiden gewählt, nur Pfade führten vorbei. Es
 heißt **nicht**, dass die Kante falsch ist — das entscheidet der Begriff, nicht
 die Zahl.
+
+---
+
+## 11. Phase D — der Automat für Kanten (28.12.2026)
+
+Abschnitt D oben nennt die Bedingung: `promoteEdge` konnte `actor: "auto"`
+längst, es fehlte der Aufrufer. Seit Phase B gibt es das Signal, seit dem
+26.12.2026 zählt es Gelegenheiten statt Einträge, und der Admin-Bereich kennt
+entfernte Kanten. Damit ist der Aufrufer vertretbar.
+
+### Was gebaut ist
+
+| Teil | Ort | Aufgabe |
+|---|---|---|
+| Regel | `server/lib/autoPromoteEdges.ts` (`planAutoPromotions`) | welche reifen Paare, in welcher Reihenfolge, wie viele |
+| Route | `POST /api/admin/auto-promote-edges` (`preview` \| `apply`) | liest Reifegrade und Schicht, ruft `promoteEdge` |
+| Schalter | `AUTO_PROMOTE_EDGE_MAX` in `/admin/settings` | Kanten je Lauf, **0 = aus** |
+| Aufrufer | `scripts/auto-promote-edges.ts`, `.github/workflows/auto-promote-edges.yml` | täglich, 05:37 UTC |
+| Anzeige | `/admin/health` → „Erhobene Kanten" | „automatisch erhoben" statt „erhoben" |
+
+### Vier Entscheidungen, die begründet gehören
+
+1. **Keine zweite Reife-Schwelle.** Der Automat erhebt, was `ripe: true` trägt,
+   und rechnet nichts nach. Eine strengere Schwelle nur für ihn wären zwei
+   Definitionen von „reif" an zwei Orten. Wer ihn vorsichtiger will, hebt
+   `RIPENESS_*` — dann sieht auch der Mensch am Knopf dasselbe.
+2. **Der Server schreibt, nicht der Rebuild.** Der Rebuild hätte die Kante
+   direkt in `concept-edges.json` setzen können. Dann gäbe es eine zweite
+   Stelle, die `removed` mitführen muss, und eine, die es vergessen kann.
+3. **Ausgeliefert aus.** Ein Merge ändert am Netz nichts. Eingeschaltet wird
+   im Admin-Bereich, deploy-frei, und genauso wieder aus. Solange der Schalter
+   auf 0 steht, meldet der Lauf per `::notice::`, was wartet.
+4. **Was er über das Paar hinaus verlangt, betrifft die Datei.** Zählung nach
+   Gelegenheiten (`counting: "occasions"`) und höchstens 7 Tage alt. Ein Mensch
+   am Knopf sieht eine alte Datei, ein Automat nicht. Eingeschaltet und
+   gesperrt ist ein **roter** Lauf: grün ohne Wirkung wäre der Zustand aus
+   CLAUDE.md #14.
+
+### Was er nicht tut
+
+- **Keine Knoten.** Ein Begriff wird gesetzt, nicht extrahiert (Abschnitt C).
+- **Kein Zurückholen.** Bewusst Entferntes weist `promoteEdge` ab; `restore`
+  kennt der Automat nicht.
+- **Kein Zurücknehmen.** Fällt eine automatisch erhobene Kante später unter die
+  Schwelle, bleibt sie stehen. Zurücknehmen ist eine Entscheidung mit Grund.
+
+### Stand am 28.12.2026
+
+Eine von 72 Verbindungen ist reif: `gelassenheit ↔ schweigen` (3 Gelegenheiten
+aus 4 Einträgen, Lift 7,29, 14 Tagespunkte in Folge). Mit Schalter 1 erhöbe der
+erste Lauf genau diese. 3 Gelegenheiten sind die Schwelle, nicht mehr.
+
+### Dass es hält
+
+`server/__tests__/autoPromoteEdges.test.ts` prüft die Regel und den Weg durch
+die Route bis zum Schreiben, `scripts/__tests__/autoPromote.test.ts` den Lauf.
+Drei Gegenproben am Code, jede mit zwei roten Tests: ohne die Regel für
+Entferntes, mit wirkungsloser Datei-Sperre, mit einer Route, die den Schalter
+übergeht.
+
+### Offen
+
+Nicht am Live-Server gelaufen. Der erste echte Lauf ist der Beleg.

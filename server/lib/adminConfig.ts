@@ -64,6 +64,9 @@ export const CONFIG_FIELDS: ConfigFieldDef[] = [
   { key: "CONCEPT_NEW_DISTINCT_MIN", label: "Distinktheit min.", group: "Neue Begriffe", type: "number", min: 0, max: 1, step: 0.01, default: 0.10 },
   { key: "CONCEPT_NEW_EVIDENCE_SIM", label: "Evidenz-Ähnlichkeit min.", group: "Neue Begriffe", type: "number", min: 0, max: 1, step: 0.01, default: 0.70 },
   { key: "CONCEPT_NEW_EVIDENCE_MIN", label: "Evidenz-Belege min.", group: "Neue Begriffe", type: "number", min: 0, max: 10, step: 1, default: 1 },
+  // 0 = aus. Der Automat erhebt nur, was der Rebuild reif nennt; die Zahl
+  // begrenzt, wie viel ein einzelner Lauf am Netz ändern kann.
+  { key: "AUTO_PROMOTE_EDGE_MAX", label: "Reife Kanten automatisch erheben, je Lauf (0 = aus)", group: "Begriffsnetz", type: "number", min: 0, max: 5, step: 1, default: 0 },
   { key: "PRESCORE_BACKEND", label: "Pre-Score-Backend", group: "KI-Backends", type: "enum", options: ["gemini", "claude"], default: "gemini" },
   { key: "PRESCORE_MODEL", label: "Pre-Score-Modell (Gemini)", group: "KI-Backends", type: "enum", options: ["gemini-2.5-pro", "gemini-2.5-flash"], default: "gemini-2.5-pro" },
   { key: "SYNTHESIS_BACKEND", label: "Synthese-Backend", group: "KI-Backends", type: "enum", options: ["gemini", "claude"], default: "gemini" },
@@ -154,6 +157,14 @@ export async function resolveConceptNewConfig(): Promise<ConceptNewThresholds> {
     evidenceSim: numOverride(o, "CONCEPT_NEW_EVIDENCE_SIM"),
     evidenceMin: numOverride(o, "CONCEPT_NEW_EVIDENCE_MIN"),
   };
+}
+
+export interface AutoPromoteConfig { max: number }
+export async function resolveAutoPromoteConfig(): Promise<AutoPromoteConfig> {
+  const o = await getConfigOverrides();
+  const max = numOverride(o, "AUTO_PROMOTE_EDGE_MAX");
+  // Eine kaputte Env-Variable (NaN) darf den Automaten nicht einschalten.
+  return { max: Number.isFinite(max) && max > 0 ? Math.floor(max) : 0 };
 }
 
 export interface LlmBackendConfig { backend: string; model: string }

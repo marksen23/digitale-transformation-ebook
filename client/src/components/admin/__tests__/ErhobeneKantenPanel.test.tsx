@@ -43,6 +43,13 @@ describe("ErhobeneKantenPanel", () => {
     expect(screen.queryByText(/inzwischen reif/)).toBeNull();
   });
 
+  it("sagt, welche Kante der Automat erhoben hat", () => {
+    const auto = { ...kante, source: "gelassenheit", target: "schweigen", actor: "auto" };
+    render(<ErhobeneKantenPanel C={C_LIGHT} layer={{ edges: [kante, auto], removed: [] }} ripeness={null} onLayer={vi.fn()} />);
+    expect(screen.getAllByText(/^automatisch erhoben /)).toHaveLength(1);
+    expect(screen.getAllByText(/^erhoben /)).toHaveLength(1);
+  });
+
   it("entfernt erst mit Grund und übernimmt den Stand des Servers", async () => {
     const neu = { edges: [], removed: [entfernt, { ...entfernt, ...kante, reason: "doch nicht" }] };
     antwort = () => new Response(JSON.stringify({ ok: true, layer: neu }), { status: 200 });

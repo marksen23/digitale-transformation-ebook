@@ -73,7 +73,7 @@ export default function ErhobeneKantenPanel({ C, layer, ripeness, onLayer }: {
             <div key={key} style={row}>
               <div style={head}>
                 <span style={pair}>{name}</span>
-                <span style={quiet}>erhoben {tag(e.createdAt)}</span>
+                <span style={quiet}>{e.actor === "auto" ? "automatisch erhoben" : "erhoben"} {tag(e.createdAt)}</span>
                 {asking !== key && (
                   <button type="button" disabled={busy} style={btn} aria-label={`${name} entfernen`}
                     onClick={() => { setAsking(key); setReason(""); setMsg(null); }}>

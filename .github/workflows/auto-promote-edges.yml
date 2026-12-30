@@ -1,0 +1,76 @@
+name: Reife Kanten erheben
+
+# Phase D (docs/begriffs-reifung.md → 11). Fragt täglich die Live-Admin-API,
+# welche werdenden Verbindungen der Rebuild reif nennt, und lässt den Server
+# höchstens AUTO_PROMOTE_EDGE_MAX davon erheben. Der Schalter steht unter
+# /admin/settings und ist im Auslieferungszustand 0: dann meldet der Lauf nur,
+# was wartet, und ändert nichts.
+#
+# Eigener Lauf statt Schritt im Rebuild: geschrieben wird über `promoteEdge`
+# im Server, damit es EINE Stelle gibt, die `removed` kennt. Der Rebuild liefert
+# nur das Signal (concept-ripeness.json).
+#
+# Braucht das Repo-Secret ADMIN_TOKEN, gleicher Wert wie im Render-Service.
+
+on:
+  schedule:
+    - cron: '37 5 * * *'   # täglich, nach Auto-Curate (04:00 UTC) und dessen Rebuild
+  workflow_dispatch:
+
+permissions:
+  contents: read   # schreibt nichts selbst, der Server schreibt über seine eigene Berechtigung
+
+concurrency:
+  group: auto-promote-edges
+  cancel-in-progress: false
+
+jobs:
+  auto-promote:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Require ADMIN_TOKEN secret
+        env:
+          TOKEN_CHECK: ${{ secrets.ADMIN_TOKEN }}
+        run: |
+          if [ -z "$TOKEN_CHECK" ]; then
+            echo "::error::ADMIN_TOKEN fehlt in den GitHub-Actions-Secrets. Unter Settings → Secrets and variables → Actions denselben Wert setzen wie die ADMIN_TOKEN-Umgebungsvariable im Render-Service."
+            exit 1
+          fi
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v5
+        with:
+          fetch-depth: 1
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115  # v6.1.1
+        with:
+          run_install: false
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        with:
+          node-version: '24'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # pipefail vor tee: sonst verschluckt tee den Exit-Code des Skripts
+      # (so geschehen bei Auto-Curate am 17. und 18.12.2026).
+      - name: Reife Kanten erheben
+        env:
+          ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
+        run: |
+          set +e
+          set -o pipefail
+          pnpm tsx scripts/auto-promote-edges.ts --apply 2>&1 | tee auto-promote-output.txt
+          code=$?
+          set -e
+          {
+            echo "### Reife Kanten — $(date -u +%Y-%m-%d)"
+            echo '```'
+            cat auto-promote-output.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"

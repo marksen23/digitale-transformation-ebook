@@ -45,8 +45,14 @@ unabhängige Belege.
 
 ## 4. Kanten automatisch erheben (Phase D)
 
-- [ ] Erst nach 1 und 2: `promoteEdge` mit `actor: "auto"`, Knoten nie.
-      Bewusst entfernte Kanten weist es bereits ab; `restore` bleibt dem Menschen.
+- [x] `promoteEdge` mit `actor: "auto"`, Knoten nie. Bewusst entfernte Kanten
+      weist es ab; `restore` bleibt dem Menschen. Gebaut als Route
+      `/api/admin/auto-promote-edges` plus täglichem Lauf, **ausgeliefert aus**
+      (`AUTO_PROMOTE_EDGE_MAX` 0)
+- [ ] Automaten einschalten: `/admin/settings` → „Begriffsnetz" auf 1 (Markus).
+      Am 28.12.2026 wartet eine reife Verbindung: `gelassenheit ↔ schweigen`
+- [ ] Nach dem ersten Lauf mit Schalter 1: Kante steht als „automatisch erhoben"
+      unter `/admin/health`, der Rebuild danach bleibt grün
 
 ## 5. Metawerk
 
