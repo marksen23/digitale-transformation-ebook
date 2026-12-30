@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T11:25:30.524Z",
+  "generatedAt": "2026-12-30T11:28:09.104Z",
   "thresholds": {
     "distinctQ": 0.25,
     "distinctMin": null,
@@ -63,10 +63,53 @@
       "siblingClusters": 1
     },
     {
+      "suggestedLabel": "fähigkeit",
+      "belongsTo": null,
+      "labelReason": null,
+      "docFrequency": 0.135,
+      "nounShare": 0.983,
+      "keywords": [
+        {
+          "word": "fähigkeit",
+          "count": 2
+        },
+        {
+          "word": "urteilskraft",
+          "count": 2
+        },
+        {
+          "word": "weder",
+          "count": 2
+        },
+        {
+          "word": "ausleuchtung",
+          "count": 1
+        },
+        {
+          "word": "beschrieben",
+          "count": 1
+        },
+        {
+          "word": "bestimmender",
+          "count": 1
+        }
+      ],
+      "evidence": 3,
+      "distinctness": 0.294,
+      "nearestConcept": "vernunft",
+      "nearestSim": 0.706,
+      "sampleEntryIds": [
+        "MWP942Q4-D22CF61C",
+        "MWP942Q1-AC6D25E4",
+        "MWCAYXUQ-F0F3D68C"
+      ],
+      "siblingClusters": 0
+    },
+    {
       "suggestedLabel": "gilgamesch",
       "belongsTo": null,
       "labelReason": null,
-      "docFrequency": 0.034,
+      "docFrequency": 0.033,
       "nounShare": 0.766,
       "keywords": [
         {
@@ -108,49 +151,6 @@
       "siblingClusters": 0
     },
     {
-      "suggestedLabel": "mechanismus",
-      "belongsTo": null,
-      "labelReason": null,
-      "docFrequency": 0.013,
-      "nounShare": 1,
-      "keywords": [
-        {
-          "word": "artikuliert",
-          "count": 2
-        },
-        {
-          "word": "mechanismus",
-          "count": 2
-        },
-        {
-          "word": "anerkennung",
-          "count": 1
-        },
-        {
-          "word": "begründen",
-          "count": 1
-        },
-        {
-          "word": "bekannten",
-          "count": 1
-        },
-        {
-          "word": "bewusstsein",
-          "count": 1
-        }
-      ],
-      "evidence": 3,
-      "distinctness": 0.272,
-      "nearestConcept": "resonanzvernunft",
-      "nearestSim": 0.728,
-      "sampleEntryIds": [
-        "MQ5XK9H2-8A6837CC",
-        "MQ5XJ3VO-378AA1AB",
-        "MQ5XH5A8-5FDB52C7"
-      ],
-      "siblingClusters": 0
-    },
-    {
       "suggestedLabel": "frage",
       "belongsTo": null,
       "labelReason": null,
@@ -162,58 +162,56 @@
           "count": 3
         },
         {
-          "word": "bildschirme",
+          "word": "soll",
+          "count": 3
+        },
+        {
+          "word": "meine",
           "count": 2
         },
         {
-          "word": "neue",
+          "word": "mögen",
           "count": 2
         },
         {
-          "word": "unsichtbar",
+          "word": "somit",
           "count": 2
         },
         {
-          "word": "verbirgt",
-          "count": 2
-        },
-        {
-          "word": "verwundbarkeit",
-          "count": 2
+          "word": "algorthmisch",
+          "count": 1
         }
       ],
-      "evidence": 3,
-      "distinctness": 0.262,
-      "nearestConcept": "antwort",
-      "nearestSim": 0.738,
+      "evidence": 6,
+      "distinctness": 0.259,
+      "nearestConcept": "dazwischenintelligenz",
+      "nearestSim": 0.741,
       "sampleEntryIds": [
-        "MWJ1FKY5-9E97D903",
-        "MWJ1EIER-0DB4F1CF",
-        "MQ5XLW2D-D3E90BBC"
+        "MPUU5523-0E325028",
+        "MPUU3ASH-7093F1A3",
+        "MPUTP1ZT-5D9ECB8B",
+        "MPUTFPG6-02308248",
+        "MPUT5G5K-075966B7"
       ],
       "siblingClusters": 0
     },
     {
-      "suggestedLabel": "alchemie",
+      "suggestedLabel": "abgrund",
       "belongsTo": null,
       "labelReason": null,
-      "docFrequency": 0.005,
-      "nounShare": 0.714,
+      "docFrequency": 0.01,
+      "nounShare": 1,
       "keywords": [
         {
-          "word": "eigene",
-          "count": 4
-        },
-        {
-          "word": "alchemie",
+          "word": "abgrund",
           "count": 2
         },
         {
-          "word": "anders",
+          "word": "algorithmus",
           "count": 2
         },
         {
-          "word": "auge",
+          "word": "anderen",
           "count": 2
         },
         {
@@ -221,62 +219,66 @@
           "count": 2
         },
         {
-          "word": "bruchs",
+          "word": "berechnet",
+          "count": 2
+        },
+        {
+          "word": "bloße",
           "count": 2
         }
       ],
-      "evidence": 3,
-      "distinctness": 0.247,
-      "nearestConcept": "lm-scheitern",
-      "nearestSim": 0.753,
+      "evidence": 4,
+      "distinctness": 0.227,
+      "nearestConcept": "öffnung",
+      "nearestSim": 0.773,
       "sampleEntryIds": [
-        "MY61LK0Z-D63D948B",
-        "MPMU7YZH-2C9CBFE8",
-        "MPMU67V4-938B932C"
+        "MY61MLDJ-231F5499",
+        "MPMTT6GB-1AF44EE4",
+        "MPMTQZIN-7863D6D2",
+        "MOQ531J2-4FC329D4"
       ],
       "siblingClusters": 0
     },
     {
-      "suggestedLabel": "antworten",
+      "suggestedLabel": "dinge",
       "belongsTo": null,
       "labelReason": null,
-      "docFrequency": 0.065,
-      "nounShare": 0.589,
+      "docFrequency": 0.024,
+      "nounShare": 0.862,
       "keywords": [
         {
-          "word": "antworten",
-          "count": 2
+          "word": "dinge",
+          "count": 4
         },
         {
-          "word": "maschine",
-          "count": 2
+          "word": "welt",
+          "count": 4
         },
         {
-          "word": "angst",
-          "count": 1
+          "word": "existiert",
+          "count": 3
+        },
+        {
+          "word": "gibt",
+          "count": 3
+        },
+        {
+          "word": "anderen",
+          "count": 2
         },
         {
           "word": "bedeutet",
-          "count": 1
-        },
-        {
-          "word": "beginnt",
-          "count": 1
-        },
-        {
-          "word": "bleibt",
-          "count": 1
+          "count": 2
         }
       ],
-      "evidence": 4,
-      "distinctness": 0.236,
-      "nearestConcept": "antwort",
-      "nearestSim": 0.764,
+      "evidence": 3,
+      "distinctness": 0.225,
+      "nearestConcept": "resonanzvernunft",
+      "nearestSim": 0.775,
       "sampleEntryIds": [
-        "MQ67R74M-A1AA4B53",
-        "MQ5XCH3V-67EF85C8",
-        "MQ5C1KZ4-D6D52E94",
-        "MOHAN4AO-7A201C56"
+        "MUAD2ZEF-BF1C7E18",
+        "MUACZ4LA-ACB5F9D0",
+        "MON6GME8-A2CB2CF7"
       ],
       "siblingClusters": 0
     },
@@ -376,8 +378,8 @@
       "suggestedLabel": "erkenntnis",
       "belongsTo": "erkenntnis",
       "labelReason": null,
-      "docFrequency": 0.197,
-      "nounShare": 0.864,
+      "docFrequency": 0.198,
+      "nounShare": 0.865,
       "keywords": [
         {
           "word": "erkenntnis",
@@ -418,11 +420,55 @@
       "siblingClusters": 0
     },
     {
+      "suggestedLabel": "antwort",
+      "belongsTo": "antwort",
+      "labelReason": null,
+      "docFrequency": 0.235,
+      "nounShare": 0.688,
+      "keywords": [
+        {
+          "word": "antwort",
+          "count": 6
+        },
+        {
+          "word": "lässt",
+          "count": 4
+        },
+        {
+          "word": "leser",
+          "count": 4
+        },
+        {
+          "word": "bestätigung",
+          "count": 3
+        },
+        {
+          "word": "können",
+          "count": 3
+        },
+        {
+          "word": "welt",
+          "count": 3
+        }
+      ],
+      "evidence": 4,
+      "distinctness": 0.238,
+      "nearestConcept": "antwort",
+      "nearestSim": 0.762,
+      "sampleEntryIds": [
+        "MX9653FQ-19DDB788",
+        "MX06I5D0-9E6FDB2F",
+        "MWHLYYWS-7B7C3E63",
+        "MWCASDSY-E712A809"
+      ],
+      "siblingClusters": 2
+    },
+    {
       "suggestedLabel": "scheitern",
       "belongsTo": "lm-scheitern",
       "labelReason": null,
-      "docFrequency": 0.091,
-      "nounShare": 0.801,
+      "docFrequency": 0.093,
+      "nounShare": 0.8,
       "keywords": [
         {
           "word": "analyse",
@@ -504,57 +550,57 @@
       "siblingClusters": 1
     },
     {
-      "suggestedLabel": "antwort",
-      "belongsTo": "antwort",
+      "suggestedLabel": "denken",
+      "belongsTo": "denken",
       "labelReason": null,
-      "docFrequency": 0.236,
-      "nounShare": 0.688,
+      "docFrequency": 0.147,
+      "nounShare": 0.803,
       "keywords": [
         {
-          "word": "antwort",
-          "count": 5
+          "word": "denken",
+          "count": 1
         },
         {
-          "word": "lässt",
-          "count": 4
+          "word": "dynamic",
+          "count": 1
         },
         {
-          "word": "bestätigung",
-          "count": 3
+          "word": "endlichkeit",
+          "count": 1
         },
         {
-          "word": "leser",
-          "count": 3
+          "word": "logos",
+          "count": 1
         },
         {
-          "word": "welt",
-          "count": 3
+          "word": "machine",
+          "count": 1
         },
         {
-          "word": "antwortet",
-          "count": 2
+          "word": "menschen",
+          "count": 1
         }
       ],
       "evidence": 3,
-      "distinctness": 0.245,
-      "nearestConcept": "antwort",
-      "nearestSim": 0.755,
+      "distinctness": 0.237,
+      "nearestConcept": "resonanzvernunft",
+      "nearestSim": 0.763,
       "sampleEntryIds": [
-        "MX9653FQ-19DDB788",
-        "MX06I5D0-9E6FDB2F",
-        "MWCASDSY-E712A809"
+        "MPVCLR8S-F523777E",
+        "MOJVF4PL-7474909F",
+        "MOHAN4AO-7A201C56"
       ],
-      "siblingClusters": 2
+      "siblingClusters": 0
     }
   ],
   "stats": {
-    "curated": 492,
-    "uncovered": 372,
+    "curated": 493,
+    "uncovered": 373,
     "clusters": 17,
     "candidatesCount": 8,
-    "gravitationCount": 4,
-    "ohneLabel": 1,
-    "keinNomen": 1,
+    "gravitationCount": 5,
+    "ohneLabel": 0,
+    "keinNomen": 0,
     "keineKeywords": 0,
     "concepts": 50,
     "maxEvidence": 8,
