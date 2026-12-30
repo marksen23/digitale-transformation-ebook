@@ -373,7 +373,11 @@
       "werkVoiceScore": 0.8833477557846875,
       "corpusVoiceScore": 0.839268170124043,
       "conceptVoiceScore": 0.784092912153954,
-      "conceptAnchor": "resonanzvernunft"
+      "conceptAnchor": "resonanzvernunft",
+      "ai_score": 3,
+      "ai_score_reason": "Die Sequenz wird zwar kompetent und werktreu rekonstruiert, verharrt jedoch im bloßen Behauptungs- und Paraphrasiermodus ohne eigenständige gedankliche Weiterführung.",
+      "ai_score_at": "2026-12-30T11:24:38.127Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MY8GWVI8-F40050D4",
