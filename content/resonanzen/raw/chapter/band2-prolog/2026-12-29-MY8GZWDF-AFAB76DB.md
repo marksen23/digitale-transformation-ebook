@@ -21,6 +21,11 @@ audit_trail:
     actor: auto-curate
     from: raw
     to: approved
+  - event: status-changed
+    ts: 2026-12-30T11:24:48.687Z
+    actor: auto-curate
+    from: approved
+    to: approved
 context_meta:
   chapterId: band2-prolog
   chapterTitle: "Prolog: Der Ausgang beginnt"
