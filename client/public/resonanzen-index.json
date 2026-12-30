@@ -461,7 +461,11 @@
       "werkVoiceScore": 0.8638060154789771,
       "corpusVoiceScore": 0.8089671926952919,
       "conceptVoiceScore": 0.7430174145892563,
-      "conceptAnchor": "lm-scheitern"
+      "conceptAnchor": "lm-scheitern",
+      "ai_score": 3,
+      "ai_score_reason": "Zwar stilistisch nah am Begriffsnetz des Werks, verharrt der Text jedoch in illustrierender Paraphrase ohne genuinen, selbsttragenden Denkschritt.",
+      "ai_score_at": "2026-12-30T11:24:42.604Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MY8GW6VV-D9842D79",
