@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T10:51:00.360Z",
+  "generatedAt": "2026-12-30T12:30:37.090Z",
   "status": "ok",
   "totals": {
     "nodes": 50,
@@ -20,6 +20,7 @@
     "staticNodes": 50,
     "dynamicNodes": 0,
     "staticEdges": 132,
-    "promotedEdges": 6
+    "promotedEdges": 6,
+    "autoPromotedEdges": 0
   }
 }
