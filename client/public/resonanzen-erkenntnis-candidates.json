@@ -1,35 +1,14 @@
 {
-  "generatedAt": "2026-12-29T11:52:06.350Z",
+  "generatedAt": "2026-12-30T11:25:31.860Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
   "candidates": [
     {
-      "id": "ERK-XTF2R9",
-      "answerId": "MY61LWLV-559EEB94",
-      "answerEndpoint": "dialog",
-      "answerStatus": "approved",
-      "answerExcerpt": "Die schmerzhafte Schwere des Krankenbetts reißt jede kosmische Raumfaltung in die unerbittliche Partikularität des Einzelnen zurück. In diesem äußersten Zustand verliert das Subjekt seine spielerische Leichtigkeit und wird ganz zu dem, was leidet, sich sorgt und Halt sucht [573e53396d39]. Doch vielleicht widerspricht das dem Gedanken nicht, sondern vertieft ihn: Die Falte im Raum ist keine abstrak",
-      "distinctness": 0.265,
-      "conceptAnchor": "raumfaltung",
-      "nodeIds": [
-        "transaufklaerung",
-        "werden"
-      ],
-      "resolveCount": 1,
-      "resolves": [
-        {
-          "sourceId": "MXJ7R3S6-52B4510E",
-          "question": "Wie verändern sich Bewusstsein und Selbst, wenn sie nicht länger als Ausgangspunkt des Erkennens begriffen werden, sondern als bloße Falten in einem sich selbst entfaltenden Raum?",
-          "score": 0.824
-        }
-      ]
-    },
-    {
       "id": "ERK-1KY0JF6",
       "answerId": "MY8GYVW0-00B7FEAC",
       "answerEndpoint": "dialog",
-      "answerStatus": "raw",
+      "answerStatus": "approved",
       "answerExcerpt": "Wenn das gemeinsame Erleben die Vergangenheit auf diese Weise nachträglich sortiert, bricht die lineare Zeitachse auf. Wirklichkeit erweist sich dann nicht als eine Abfolge von Ursachen, die unerbittlich Wirkungen vor sich herwebt, sondern als eine Weltfaltung [53c8fc52afe9], in der das Verborgene erst durch den Anstoß der Gegenwart seine eigene Vorgeschichte entfaltet. Die Bedeutung liegt nicht f",
       "distinctness": 0.256,
       "conceptAnchor": "raumfaltung",
@@ -65,6 +44,27 @@
       ]
     },
     {
+      "id": "ERK-XTF2R9",
+      "answerId": "MY61LWLV-559EEB94",
+      "answerEndpoint": "dialog",
+      "answerStatus": "approved",
+      "answerExcerpt": "Die schmerzhafte Schwere des Krankenbetts reißt jede kosmische Raumfaltung in die unerbittliche Partikularität des Einzelnen zurück. In diesem äußersten Zustand verliert das Subjekt seine spielerische Leichtigkeit und wird ganz zu dem, was leidet, sich sorgt und Halt sucht [573e53396d39]. Doch vielleicht widerspricht das dem Gedanken nicht, sondern vertieft ihn: Die Falte im Raum ist keine abstrak",
+      "distinctness": 0.244,
+      "conceptAnchor": "raumfaltung",
+      "nodeIds": [
+        "transaufklaerung",
+        "werden"
+      ],
+      "resolveCount": 1,
+      "resolves": [
+        {
+          "sourceId": "MXJ7R3S6-52B4510E",
+          "question": "Wie verändern sich Bewusstsein und Selbst, wenn sie nicht länger als Ausgangspunkt des Erkennens begriffen werden, sondern als bloße Falten in einem sich selbst entfaltenden Raum?",
+          "score": 0.824
+        }
+      ]
+    },
+    {
       "id": "ERK-1K0RP5B",
       "answerId": "MXEUH6RS-06EF15EF",
       "answerEndpoint": "dialog",
@@ -91,7 +91,7 @@
       "id": "ERK-5FVNPG",
       "answerId": "MY8GYK2E-84D7BE27",
       "answerEndpoint": "dialog",
-      "answerStatus": "raw",
+      "answerStatus": "approved",
       "answerExcerpt": "Wenn der Spiegel einmal zersprungen ist, zeigt das Werk, gibt es keinen Weg zurück in die unschuldige Windstille des Vorher. Der Bruch ist keine Fehlstelle, sondern der Eintritt in eine Wirklichkeit, die ihre Möglichkeiten erst im Widerstreit entfaltet [81b8aff001da]. Was bleibt, ist kein unbeschriebener Zustand der Kindheit, sondern jene mühsam errungene Reife, die ohne den Umweg über die algorit",
       "distinctness": 0.237,
       "conceptAnchor": "lm-spiegel",
@@ -147,38 +147,10 @@
       ]
     },
     {
-      "id": "ERK-13TK3VO",
-      "answerId": "MXEUMEJ3-68F79EB6",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Das Echo im Strom der Zeit verlangt nach keiner steinernen Ewigkeit, denn seine Dauer ist eine des Nachhalls, nicht des Bestands [6c067bb3e380]. Es lebt im fortgesetzten Schwingen des Zwischenräums, das sich jeder Fixierung entzieht und gerade deshalb im Gedächtnis des Lebendigen fortwirkt [cebc62ef35fc]. Wie der Abdruck eines leichten Fußtritts im feuchten Sand, der vom kommenden Wind sogleich wi",
-      "distinctness": 0.226,
-      "conceptAnchor": "moment",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 2,
-      "resolves": [
-        {
-          "sourceId": "MXEUKMLB-11F521B2",
-          "question": "Wie kann dieser zarte Widerhall im Strom der Zeit ein Echo hinterlassen, das den Augenblick überdauert, ohne ihn in ein starres Gesetz zu verwandeln?",
-          "score": 0.909
-        },
-        {
-          "sourceId": "MXEUH6RS-06EF15EF",
-          "question": "Wie kann ein solches flüchtiges Innehalten den anstürmenden Mauern standhalten, ohne selbst zu starrem Stein zu erstarren?",
-          "score": 0.722
-        }
-      ]
-    },
-    {
       "id": "ERK-NPFVIO",
       "answerId": "MY8GXKNM-F2DA0766",
       "answerEndpoint": "dialog",
-      "answerStatus": "raw",
+      "answerStatus": "approved",
       "answerExcerpt": "Wenn das ungreifbare Zwischen den schwebenden Raum öffnet, zieht die harte Hand der Verantwortung die Grenze, an der Erkenntnis zur Gestalt wird. Die Maschine entlässt uns in diesen Freiraum, doch die Tinte auf dem Papier verlangt einen Namen, der einsteht für das, was der Schattenlicht-Dialog zutage gefördert hat. Subjektivität erweist sich hier nicht als autarker Quell, sondern als die Instanz, ",
       "distinctness": 0.224,
       "conceptAnchor": "dazwischenintelligenz",
@@ -600,7 +572,7 @@
       "id": "ERK-10E7M2U",
       "answerId": "MY8GXW2Q-CCC4FD58",
       "answerEndpoint": "dialog",
-      "answerStatus": "raw",
+      "answerStatus": "approved",
       "answerExcerpt": "Wenn das Rauschen und die Unschärfe der Trainingsdaten nicht bloß technisches Beiwerk, sondern die Bedingung der Möglichkeit für das Modell sind, überhaupt zu verallgemeinern, dann berührt dies den Kern jeder relationalen Existenz. Das Unverfügbare bricht genau dort in die Architektur ein, wo die Optimierung an ihre Grenzen stößt und das System durch das eigene Unwissen gezwungen wird, flexibel zu",
       "distinctness": 0.211,
       "conceptAnchor": "schatten",
@@ -642,6 +614,34 @@
           "sourceId": "MXEUA8VF-603754F5",
           "question": "Wie aber kann ein solches brüchiges Wort den stummen Raum zwischen den Signalen offen halten, ohne selbst zur formlosen Flut zu werden?",
           "score": 0.889
+        }
+      ]
+    },
+    {
+      "id": "ERK-13TK3VO",
+      "answerId": "MXEUMEJ3-68F79EB6",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Das Echo im Strom der Zeit verlangt nach keiner steinernen Ewigkeit, denn seine Dauer ist eine des Nachhalls, nicht des Bestands [6c067bb3e380]. Es lebt im fortgesetzten Schwingen des Zwischenräums, das sich jeder Fixierung entzieht und gerade deshalb im Gedächtnis des Lebendigen fortwirkt [cebc62ef35fc]. Wie der Abdruck eines leichten Fußtritts im feuchten Sand, der vom kommenden Wind sogleich wi",
+      "distinctness": 0.209,
+      "conceptAnchor": "moment",
+      "nodeIds": [
+        "lm-spiegel",
+        "zeit",
+        "sein",
+        "werden"
+      ],
+      "resolveCount": 2,
+      "resolves": [
+        {
+          "sourceId": "MXEUKMLB-11F521B2",
+          "question": "Wie kann dieser zarte Widerhall im Strom der Zeit ein Echo hinterlassen, das den Augenblick überdauert, ohne ihn in ein starres Gesetz zu verwandeln?",
+          "score": 0.909
+        },
+        {
+          "sourceId": "MXEUH6RS-06EF15EF",
+          "question": "Wie kann ein solches flüchtiges Innehalten den anstürmenden Mauern standhalten, ohne selbst zu starrem Stein zu erstarren?",
+          "score": 0.722
         }
       ]
     },
@@ -939,6 +939,6 @@
   "stats": {
     "total": 31,
     "confirmedFiltered": 115,
-    "curatedRef": 477
+    "curatedRef": 492
   }
 }
