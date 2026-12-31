@@ -493,7 +493,13 @@ Index-Build im selben Lauf rechnete mit 477 kuratierten Einträgen — der Zahl 
 Laufs zwei Minuten davor. Seitdem löst der Build den Branch erst auf einen Commit
 auf und liest Baum und Dateien an dessen SHA (`scripts/lib/corpus-remote.ts`,
 Wächter `scripts/__tests__/corpusRemote.test.ts`); die Logzeile `Source:` nennt
-den Commit.
+den Commit. Dasselbe gilt für den Ausweichpfad von `validate-resonanzen.ts` und für
+`sync-corpus.ts`. Die Validierung zählt dabei stets etwas mehr Kuratierte als der
+Index-Build (am 31.12.2026 vier): das sind die kuratierten `translate`-Einträge,
+die der Index bewusst ausschließt, kein veralteter Stand. Der Push-Schritt des
+Rebuilds versucht es seit 31.12.2026 achtmal statt fünfmal: während der
+Auto-Kuratierung landet alle paar Sekunden ein Commit, und Lauf `52958417215`
+verlor fünf Versuche in Folge (der nächste Lauf holte es nach).
 
 **Auto-Curate entscheidet nicht über redaktionelle und Leser-Texte.** Redaktionelle Antworten
 (`context_meta.origin: editorial`) und Leser-Beiträge aus Duellen landen immer

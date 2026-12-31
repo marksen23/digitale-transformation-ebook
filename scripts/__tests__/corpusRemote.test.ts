@@ -3,7 +3,7 @@
  * fünf Minuten zwischenspeichert. Zwei Läufe kurz nacheinander: der zweite
  * rechnete mit dem Stand des ersten (29.12.2026, 13 Einträge wieder `raw`).
  */
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { loadRemoteCorpus, resolveCommit } from "../lib/corpus-remote.js";
@@ -74,10 +74,27 @@ describe("loadRemoteCorpus", () => {
   });
 });
 
-describe("build-resonanzen-index", () => {
-  it("baut keine Raw-Adresse mit Branch-Namen mehr", () => {
-    const source = readFileSync(resolve(__dirname, "../build-resonanzen-index.ts"), "utf8");
+describe("Skripte, die Korpus-Markdown von GitHub lesen", () => {
+  const read = (name: string) => readFileSync(resolve(__dirname, "..", name), "utf8");
+
+  it("build-resonanzen-index baut keine Raw-Adresse mehr selbst", () => {
+    const source = read("build-resonanzen-index.ts");
     expect(source).toContain("loadRemoteCorpus(");
     expect(source).not.toMatch(/raw\.githubusercontent\.com/);
+  });
+
+  it("validate-resonanzen liest seinen Ausweichpfad über denselben Lader", () => {
+    const source = read("validate-resonanzen.ts");
+    expect(source).toContain("loadRemoteCorpus(");
+    expect(source).not.toMatch(/raw\.githubusercontent\.com/);
+  });
+
+  it("kein Skript hängt einen Dateipfad an eine Raw-Adresse mit Zweignamen", () => {
+    // Erlaubt bleibt die Index-Adresse mit ?cb= (curation-worklist, dedup-corpus):
+    // eine Datei, mit Cache-Bust. Verboten ist das Muster <branch>/${pfad}.
+    const offenders = readdirSync(resolve(__dirname, ".."))
+      .filter(f => /\.(ts|mjs)$/.test(f))
+      .filter(f => /raw\.githubusercontent\.com[^`"']*\$\{REPO_BRANCH\}\/\$\{/.test(read(f)));
+    expect(offenders).toEqual([]);
   });
 });
