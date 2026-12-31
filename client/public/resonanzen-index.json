@@ -366,7 +366,11 @@
       "werkVoiceScore": 0.8791295476793671,
       "corpusVoiceScore": 0.8255921514676806,
       "conceptVoiceScore": 0.777645391231719,
-      "conceptAnchor": "resonanzvernunft"
+      "conceptAnchor": "resonanzvernunft",
+      "ai_score": 3,
+      "ai_score_reason": "Sprachlich nah am Werk, bleibt die Ausführung jedoch eine reine Rekonstruktion mit akademisch-dozierendem Tonfall und ohne originären gedanklichen Fortgang.",
+      "ai_score_at": "2026-12-31T11:44:15.474Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MYBB8GP2-C582A183",
