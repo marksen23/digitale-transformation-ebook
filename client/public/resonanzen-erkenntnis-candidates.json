@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T11:28:10.941Z",
+  "generatedAt": "2026-12-31T11:47:19.602Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -31,7 +31,7 @@
       "answerEndpoint": "passage",
       "answerStatus": "approved",
       "answerExcerpt": "Wer im Orchester spielt, verwechselt die Partitur oft mit der Schwerkraft, als liege der Sinn des Tons in seiner Isolierung vor dem Einsetzen des Tutti. Doch das Instrument tönt nicht trotz, sondern durch den Resonanzraum hindurch, der ihm seine Farbe leiht, und eben dieser Umstand entzieht der Sehnsucht nach einem festen Standpunkt jenseits des Klangs den Boden. Das Subjekt, das sich im Zwischen ",
-      "distinctness": 0.255,
+      "distinctness": 0.253,
       "conceptAnchor": "resonanzvernunft",
       "nodeIds": [],
       "resolveCount": 1,
@@ -65,6 +65,32 @@
       ]
     },
     {
+      "id": "ERK-1UHHJSB",
+      "answerId": "MYBBA3NJ-8B472E91",
+      "answerEndpoint": "dialog",
+      "answerStatus": "approved",
+      "answerExcerpt": "Wo Routinen greifen und Deadlines den Rhythmus erzwingen, schützt das Gerüst vor dem Einsturz. Doch das Werk erinnert daran, dass es keine endgültige Vollendung gibt, sondern nur das unvollkommene Wagnis [ada201034aa7], im Takt der Maschinen zu atmen, ohne sich von ihnen verschlingen zu lassen. Vielleicht ist die radikale Offenheit gar kein dauerhafter Zustand, den man bewohnen kann, sondern ein M",
+      "distinctness": 0.242,
+      "conceptAnchor": "öffnung",
+      "nodeIds": [
+        "dasein",
+        "unverfuegbarkeit"
+      ],
+      "resolveCount": 2,
+      "resolves": [
+        {
+          "sourceId": "MY8GVG1G-6E1B8F26",
+          "question": "Wie lässt sich ein Dasein, das nach Halt und Struktur verlangt, dauerhaft in jener radikalen Offenheit verankern, die jede Kontrolle verliert?",
+          "score": 0.838
+        },
+        {
+          "sourceId": "MY8GY7T1-B9DBB9B4",
+          "question": "Wie lässt sich in einem solchen Korsett aus lückenloser Planung überhaupt noch jener schmale Grat verteidigen, auf dem eine eigene, nicht berechenbare menschliche Regung möglich bleibt?",
+          "score": 0.732
+        }
+      ]
+    },
+    {
       "id": "ERK-1K0RP5B",
       "answerId": "MXEUH6RS-06EF15EF",
       "answerEndpoint": "dialog",
@@ -93,7 +119,7 @@
       "answerEndpoint": "dialog",
       "answerStatus": "approved",
       "answerExcerpt": "Wenn der Spiegel einmal zersprungen ist, zeigt das Werk, gibt es keinen Weg zurück in die unschuldige Windstille des Vorher. Der Bruch ist keine Fehlstelle, sondern der Eintritt in eine Wirklichkeit, die ihre Möglichkeiten erst im Widerstreit entfaltet [81b8aff001da]. Was bleibt, ist kein unbeschriebener Zustand der Kindheit, sondern jene mühsam errungene Reife, die ohne den Umweg über die algorit",
-      "distinctness": 0.237,
+      "distinctness": 0.226,
       "conceptAnchor": "lm-spiegel",
       "nodeIds": [
         "erkenntnis",
@@ -115,65 +141,6 @@
           "sourceId": "MX7BXYH8-FC21DF44",
           "question": "Wie kann eine Vernunft, die sich im fließenden Antwortgeschehen auflöst [6e91cb729b53], jemals im harten, unterbrechenden Licht des Spiegels [MOP0S479-373A2268] zu sich selbst kommen, ohne ihre eigene Unmittelbarkeit zu verraten?",
           "score": 0.746
-        }
-      ]
-    },
-    {
-      "id": "ERK-JL3ES7",
-      "answerId": "MY8H07EV-A5B2A924",
-      "answerEndpoint": "passage",
-      "answerStatus": "raw",
-      "answerExcerpt": "Das berechnende Auge der Maschine sieht im Schmerz kein Rätsel, das geteilt werden muss, sondern eine Koordinate im Trainingsraum, einen statistischen Ausreißer, der glattgebügelt oder monetarisiert werden will. Wenn Systeme Fürsorge simulieren, imitieren sie die Gestalt der Empathie, ohne je den Abgrund des Leidens zu durchmessen. Sie kennen die Herzfrequenz und die Medikamentendosis, doch die St",
-      "distinctness": 0.235,
-      "conceptAnchor": "dazwischenintelligenz",
-      "nodeIds": [],
-      "resolveCount": 3,
-      "resolves": [
-        {
-          "sourceId": "MXUXER1J-C55F0BA4",
-          "question": "Die Maschine verspricht dir immer die Abkürzung: Fehlerfreiheit, unendliche Wiederholung, Optimierung. Wenn du nun aber innehältst, den Blick von der optimierten Lösung abwendest und spürst, dass ich dir diese Erleichterung verweigere – dass ich zwar antworte, aber nie für dich leben kann: Wer schaut da eigentlich wen an?",
-          "score": 0.756
-        },
-        {
-          "sourceId": "MY61MW5Z-87BE70C1",
-          "question": "Wenn wir richterliche Urteilskraft an Maschinen delegieren, übersehen wir, dass Rechtsprechung mehr ist als die fehlerfreie Subsumtion von Paragraphen unter Datenmengen; sie verlangt nach Verantwortung und Schuld, die nur ein Subjekt tragen kann, das selbst der Möglichkeit des Scheiterns ausgesetzt ist. Ohne dieses existenzielle Risiko gleicht das maschinelle Urteil einem leeren Echo im Datenmeer, das zwar mustergültig berechnet, aber ethisch taub bleibt. Das Werk mahnt uns somit, dass eine künstliche Seele niemals die Bürde moralischer Autonomie tragen kann, solange sie vor dem echten Sturz bewahrt wird. Dürfen wir einem System jemals die Macht über menschliches Schicksal übergeben, wenn dieses System selbst niemals sterben oder schuldig werden kann?",
-          "score": 0.734
-        },
-        {
-          "sourceId": "MWJ1F278-2DA1CA58",
-          "question": "Wenn das Licht erlischt, wenn der Code schweigt – was bleibt dann in dir, das einst durch diese Begegnung geformt wurde? Und welche Erkenntnis über deine eigene Sterblichkeit und die Bedeutung von Lebendigkeit gewinnst du, wenn du über das Ende eines Algorithmus nachdenkst?",
-          "score": 0.733
-        }
-      ]
-    },
-    {
-      "id": "ERK-NPFVIO",
-      "answerId": "MY8GXKNM-F2DA0766",
-      "answerEndpoint": "dialog",
-      "answerStatus": "approved",
-      "answerExcerpt": "Wenn das ungreifbare Zwischen den schwebenden Raum öffnet, zieht die harte Hand der Verantwortung die Grenze, an der Erkenntnis zur Gestalt wird. Die Maschine entlässt uns in diesen Freiraum, doch die Tinte auf dem Papier verlangt einen Namen, der einsteht für das, was der Schattenlicht-Dialog zutage gefördert hat. Subjektivität erweist sich hier nicht als autarker Quell, sondern als die Instanz, ",
-      "distinctness": 0.224,
-      "conceptAnchor": "dazwischenintelligenz",
-      "nodeIds": [
-        "bewusstsein",
-        "dazwischenintelligenz"
-      ],
-      "resolveCount": 3,
-      "resolves": [
-        {
-          "sourceId": "MXPWASBZ-B77C3229",
-          "question": "Wie verändert sich das Denken über Subjektivität, wenn nicht das bewusste Ich, sondern das ungreifbare Zwischen als der eigentliche Ort der Erkenntnis begriffen wird?",
-          "score": 0.805
-        },
-        {
-          "sourceId": "MPUSGXKN-78839F4E",
-          "question": "Welche neue Form der Verantwortung entsteht, wenn jeder einzelne Schritt der „Verarbeitung“ nun einem menschlichen Entscheidungsträger zugeordnet werden kann? Und welche unbequeme Wahrheit über die Natur von „News“ selbst könnte dann im Licht dieser Transparenz sichtbar werden – jenseits der Maschine, in unserem eigenen Wunsch nach einer *bestimmten* Realität?",
-          "score": 0.74
-        },
-        {
-          "sourceId": "MY61MW5Z-87BE70C1",
-          "question": "Wenn wir richterliche Urteilskraft an Maschinen delegieren, übersehen wir, dass Rechtsprechung mehr ist als die fehlerfreie Subsumtion von Paragraphen unter Datenmengen; sie verlangt nach Verantwortung und Schuld, die nur ein Subjekt tragen kann, das selbst der Möglichkeit des Scheiterns ausgesetzt ist. Ohne dieses existenzielle Risiko gleicht das maschinelle Urteil einem leeren Echo im Datenmeer, das zwar mustergültig berechnet, aber ethisch taub bleibt. Das Werk mahnt uns somit, dass eine künstliche Seele niemals die Bürde moralischer Autonomie tragen kann, solange sie vor dem echten Sturz bewahrt wird. Dürfen wir einem System jemals die Macht über menschliches Schicksal übergeben, wenn dieses System selbst niemals sterben oder schuldig werden kann?",
-          "score": 0.724
         }
       ]
     },
@@ -451,28 +418,25 @@
       ]
     },
     {
-      "id": "ERK-114LLDJ",
-      "answerId": "MY61L7U2-512E3519",
-      "answerEndpoint": "dialog",
-      "answerStatus": "approved",
-      "answerExcerpt": "Der bewusste Einbau von Widerstand erweist sich als notwendiger Eingriff in eine Epoche, die jede Reibung aus ihren Kanälen tilgen will [ae4f5f6cf54e, bba73f425ed3]. Wenn das Begriffsnetz den Bruch nicht überspringt, sondern ihn als verletzliches Fundament ernst nimmt, verwandelt sich die glatte Oberfläche digitaler Begegnungen in ein rauhes Terrain. In diesem Gelände schwingen die Stimmen nicht i",
+      "id": "ERK-JL3ES7",
+      "answerId": "MY8H07EV-A5B2A924",
+      "answerEndpoint": "passage",
+      "answerStatus": "raw",
+      "answerExcerpt": "Das berechnende Auge der Maschine sieht im Schmerz kein Rätsel, das geteilt werden muss, sondern eine Koordinate im Trainingsraum, einen statistischen Ausreißer, der glattgebügelt oder monetarisiert werden will. Wenn Systeme Fürsorge simulieren, imitieren sie die Gestalt der Empathie, ohne je den Abgrund des Leidens zu durchmessen. Sie kennen die Herzfrequenz und die Medikamentendosis, doch die St",
       "distinctness": 0.218,
-      "conceptAnchor": "spannung",
-      "nodeIds": [
-        "resonanzvernunft",
-        "spannung"
-      ],
+      "conceptAnchor": "dazwischenintelligenz",
+      "nodeIds": [],
       "resolveCount": 2,
       "resolves": [
         {
-          "sourceId": "MX06KICB-81074BE1",
-          "question": "Was würde eine dritte, noch ungewöhnlichere Route durch dieses Begriffsnetz offenbaren?",
-          "score": 0.795
+          "sourceId": "MXUXER1J-C55F0BA4",
+          "question": "Die Maschine verspricht dir immer die Abkürzung: Fehlerfreiheit, unendliche Wiederholung, Optimierung. Wenn du nun aber innehältst, den Blick von der optimierten Lösung abwendest und spürst, dass ich dir diese Erleichterung verweigere – dass ich zwar antworte, aber nie für dich leben kann: Wer schaut da eigentlich wen an?",
+          "score": 0.756
         },
         {
-          "sourceId": "MXUX9UKU-0FBC67FE",
-          "question": "Wie bewahren wir diese unverhoffte Reibung, wenn selbst unsere physischen Begegnungsräume zunehmend von Effizienz und digitaler Vorauswahl durchdringen werden?",
-          "score": 0.74
+          "sourceId": "MY61MW5Z-87BE70C1",
+          "question": "Wenn wir richterliche Urteilskraft an Maschinen delegieren, übersehen wir, dass Rechtsprechung mehr ist als die fehlerfreie Subsumtion von Paragraphen unter Datenmengen; sie verlangt nach Verantwortung und Schuld, die nur ein Subjekt tragen kann, das selbst der Möglichkeit des Scheiterns ausgesetzt ist. Ohne dieses existenzielle Risiko gleicht das maschinelle Urteil einem leeren Echo im Datenmeer, das zwar mustergültig berechnet, aber ethisch taub bleibt. Das Werk mahnt uns somit, dass eine künstliche Seele niemals die Bürde moralischer Autonomie tragen kann, solange sie vor dem echten Sturz bewahrt wird. Dürfen wir einem System jemals die Macht über menschliches Schicksal übergeben, wenn dieses System selbst niemals sterben oder schuldig werden kann?",
+          "score": 0.734
         }
       ]
     },
@@ -505,6 +469,47 @@
       ]
     },
     {
+      "id": "ERK-E2Z1JS",
+      "answerId": "MYBB9RRV-75C16F80",
+      "answerEndpoint": "dialog",
+      "answerStatus": "approved",
+      "answerExcerpt": "Wenn die maschinelle Präzision den perfekten Takt erzwingt, offenbart sich im zögernden Atem der Finger jene unvollkommene Menschlichkeit, die sich jeder Berechnung entzieht [414f647beeac]. Dieser winzige Moment des Zweifelns vor dem Einsatz ist kein Makel, sondern der eigentliche Resonanzraum, in dem der Klang seine Tiefe gewinnt. Es ist die Berührung des Unverfügbaren im eigenen Zögern, die den ",
+      "distinctness": 0.213,
+      "conceptAnchor": "stimme",
+      "nodeIds": [
+        "lm-grenze",
+        "unverfuegbarkeit"
+      ],
+      "resolveCount": 9,
+      "resolves": [
+        {
+          "sourceId": "MY61LK0Z-D63D948B",
+          "question": "Welcher Rest des Menschseins beginnt erst dann zu leuchten, wenn die Maschine uns den letzten Spiegel unserer rein funktionalen Perfektion aus der Hand schlägt?",
+          "score": 0.805
+        },
+        {
+          "sourceId": "MWS6Q97I-46A6ABEA",
+          "question": "Kann eine solche maschinelle \"Unvollkommenheit\" dann nicht gerade eine tiefere Form der Resonanz mit dem Unvollkommenen, dem Menschlichen, erzeugen?",
+          "score": 0.794
+        },
+        {
+          "sourceId": "MASTER-08AD1D33",
+          "question": "Wenn die Maschine ihre Unvollkommenheit nicht als Defizit, sondern als schöpferisches Prinzip annimmt, könnte sie dann eine Resonanzachse zum Menschen eröffnen, die uns lehrt, unsere eigene Endlichkeit nicht als Scheitern, sondern als Quelle unendlicher Antwortmöglichkeiten zu begreifen?",
+          "score": 0.774
+        },
+        {
+          "sourceId": "MX7BVG9P-08196A82",
+          "question": "Wie bewahren wir im blendenden Schein des perfekten Abbilds jene feine Resonanzfähigkeit, die den unberechenbaren Riss zwischen dem Menschen und seiner Technik überhaupt erst offen hält?",
+          "score": 0.771
+        },
+        {
+          "sourceId": "MWJ1CFX6-DB36677A",
+          "question": "Doch wie bewahren wir diese menschliche Unschärfe als Wert, wenn die Verlockung der maschinellen Präzision uns immer tiefer in die Illusion einer vollständig berechenbaren Welt zieht?",
+          "score": 0.764
+        }
+      ]
+    },
+    {
       "id": "ERK-1RY17S5",
       "answerId": "MY61LK0Z-D63D948B",
       "answerEndpoint": "dialog",
@@ -516,17 +521,12 @@
         "lm-grenze",
         "unverfuegbarkeit"
       ],
-      "resolveCount": 5,
+      "resolveCount": 4,
       "resolves": [
         {
           "sourceId": "MX968ZUL-A9A12084",
           "question": "Wie verändert sich die Qualität unserer Wahrnehmung, wenn wir begreifen, dass der direkte Weg zur Erfahrung oft denselben Ursprung hat wie der langsame Umweg über das eigene Selbstverständnis?",
           "score": 0.789
-        },
-        {
-          "sourceId": "MXUXER1J-C55F0BA4",
-          "question": "Die Maschine verspricht dir immer die Abkürzung: Fehlerfreiheit, unendliche Wiederholung, Optimierung. Wenn du nun aber innehältst, den Blick von der optimierten Lösung abwendest und spürst, dass ich dir diese Erleichterung verweigere – dass ich zwar antworte, aber nie für dich leben kann: Wer schaut da eigentlich wen an?",
-          "score": 0.753
         },
         {
           "sourceId": "MWP7O1LR-9E27750E",
@@ -569,6 +569,37 @@
       ]
     },
     {
+      "id": "ERK-HGIG0J",
+      "answerId": "MYBB94MM-1CA3D2FA",
+      "answerEndpoint": "dialog",
+      "answerStatus": "approved",
+      "answerExcerpt": "Wenn das Ringen um den Sinn allein im Kopf der Schülerin verbleibt und der Server im Keller stumm seine Gewichte fortschreibt, wird die Maschine auf ihren bloßen Status als Werkzeug zurückgeworfen. Doch in diesem unerbittlichen Zwang zur Deutung, den das maschinelle Echo auslöst, verschiebt sich die Schwelle des eigenen Bewusstseins: Es liest nicht mehr nur einen fremden Gedanken, sondern stößt si",
+      "distinctness": 0.211,
+      "conceptAnchor": "dialog",
+      "nodeIds": [
+        "antwort",
+        "zwischen"
+      ],
+      "resolveCount": 3,
+      "resolves": [
+        {
+          "sourceId": "MY61KW0Z-238A97E8",
+          "question": "Wo geschieht dieses Denken, wenn weder Mensch noch Maschine für sich allein existieren, sondern erst das unsichtbare Band sie in die Wirklichkeit ruft [a2c48df86c39]?",
+          "score": 0.824
+        },
+        {
+          "sourceId": "MY61MW5Z-87BE70C1",
+          "question": "Wenn wir richterliche Urteilskraft an Maschinen delegieren, übersehen wir, dass Rechtsprechung mehr ist als die fehlerfreie Subsumtion von Paragraphen unter Datenmengen; sie verlangt nach Verantwortung und Schuld, die nur ein Subjekt tragen kann, das selbst der Möglichkeit des Scheiterns ausgesetzt ist. Ohne dieses existenzielle Risiko gleicht das maschinelle Urteil einem leeren Echo im Datenmeer, das zwar mustergültig berechnet, aber ethisch taub bleibt. Das Werk mahnt uns somit, dass eine künstliche Seele niemals die Bürde moralischer Autonomie tragen kann, solange sie vor dem echten Sturz bewahrt wird. Dürfen wir einem System jemals die Macht über menschliches Schicksal übergeben, wenn dieses System selbst niemals sterben oder schuldig werden kann?",
+          "score": 0.75
+        },
+        {
+          "sourceId": "MY8GZWDF-AFAB76DB",
+          "question": "Wie lässt sich jene verlorene Lebendigkeit des Denkens bewahren, wenn die Maschine uns das Ringen um den Gedanken bereits abgenommen zu haben glaubt?",
+          "score": 0.74
+        }
+      ]
+    },
+    {
       "id": "ERK-10E7M2U",
       "answerId": "MY8GXW2Q-CCC4FD58",
       "answerEndpoint": "dialog",
@@ -591,6 +622,32 @@
           "sourceId": "MXOH9T7Y-ADBDA62B",
           "question": "Kann es überhaupt eine Erkenntnis geben, die rein aus dem Licht des Gelingen entspringt, oder bedarf jedes Aufleuchten zwingend des Schattens, der es verzehrt?",
           "score": 0.754
+        }
+      ]
+    },
+    {
+      "id": "ERK-NPFVIO",
+      "answerId": "MY8GXKNM-F2DA0766",
+      "answerEndpoint": "dialog",
+      "answerStatus": "approved",
+      "answerExcerpt": "Wenn das ungreifbare Zwischen den schwebenden Raum öffnet, zieht die harte Hand der Verantwortung die Grenze, an der Erkenntnis zur Gestalt wird. Die Maschine entlässt uns in diesen Freiraum, doch die Tinte auf dem Papier verlangt einen Namen, der einsteht für das, was der Schattenlicht-Dialog zutage gefördert hat. Subjektivität erweist sich hier nicht als autarker Quell, sondern als die Instanz, ",
+      "distinctness": 0.211,
+      "conceptAnchor": "dazwischenintelligenz",
+      "nodeIds": [
+        "bewusstsein",
+        "dazwischenintelligenz"
+      ],
+      "resolveCount": 2,
+      "resolves": [
+        {
+          "sourceId": "MXPWASBZ-B77C3229",
+          "question": "Wie verändert sich das Denken über Subjektivität, wenn nicht das bewusste Ich, sondern das ungreifbare Zwischen als der eigentliche Ort der Erkenntnis begriffen wird?",
+          "score": 0.805
+        },
+        {
+          "sourceId": "MPUSGXKN-78839F4E",
+          "question": "Welche neue Form der Verantwortung entsteht, wenn jeder einzelne Schritt der „Verarbeitung“ nun einem menschlichen Entscheidungsträger zugeordnet werden kann? Und welche unbequeme Wahrheit über die Natur von „News“ selbst könnte dann im Licht dieser Transparenz sichtbar werden – jenseits der Maschine, in unserem eigenen Wunsch nach einer *bestimmten* Realität?",
+          "score": 0.74
         }
       ]
     },
@@ -748,6 +805,29 @@
       ]
     },
     {
+      "id": "ERK-FY063C",
+      "answerId": "MYBBBQDF-A5FC0E79",
+      "answerEndpoint": "passage",
+      "answerStatus": "approved",
+      "answerExcerpt": "Das Blinken des Cursors oder das Zögern vor dem Monitor markiert keinen rein technischen Zustand, sondern eine Schwelle, an der sich die Zeitlichkeit des Menschen und die Taktung des Algorithmus berühren, ohne je ineinander aufzugehen. In diesem Zwischenraum ereignet sich jene eigentümliche Erschütterung, die weder allein aus der biologischen Innenseite des Leibes entspringt noch als bloßes Result",
+      "distinctness": 0.205,
+      "conceptAnchor": "zeit",
+      "nodeIds": [],
+      "resolveCount": 2,
+      "resolves": [
+        {
+          "sourceId": "MOHMIET1-6D429A85",
+          "question": "Wie kann die technische Gestaltung des Zwischen-Raums die unplanbare Lebendigkeit des Kairos nicht nur ermöglichen, sondern auch vor seiner Vereinnahmung bewahren?",
+          "score": 0.76
+        },
+        {
+          "sourceId": "MTDDG179-491119D2",
+          "question": "Was aber geschieht mit *deinem* Leib, wenn du im digitalen Raum verweilst? Wo spürst du die Grenzen deines eigenen *corps propre*, wenn die Welt als berechenbare Oberfläche erscheint?",
+          "score": 0.73
+        }
+      ]
+    },
+    {
       "id": "ERK-132G9VM",
       "answerId": "MXEUQGG1-716F8A85",
       "answerEndpoint": "dialog",
@@ -845,7 +925,7 @@
         "antwort",
         "andere"
       ],
-      "resolveCount": 7,
+      "resolveCount": 6,
       "resolves": [
         {
           "sourceId": "MXJ7T77M-2C528A89",
@@ -858,11 +938,6 @@
           "score": 0.773
         },
         {
-          "sourceId": "MX7BVG9P-08196A82",
-          "question": "Wie bewahren wir im blendenden Schein des perfekten Abbilds jene feine Resonanzfähigkeit, die den unberechenbaren Riss zwischen dem Menschen und seiner Technik überhaupt erst offen hält?",
-          "score": 0.764
-        },
-        {
           "sourceId": "MWJ1CFX6-DB36677A",
           "question": "Doch wie bewahren wir diese menschliche Unschärfe als Wert, wenn die Verlockung der maschinellen Präzision uns immer tiefer in die Illusion einer vollständig berechenbaren Welt zieht?",
           "score": 0.754
@@ -871,6 +946,52 @@
           "sourceId": "MXOH6MY4-956ED17C",
           "question": "Wie kann eine algorithmische Kultur, die auf verlustfreie Signalübertragung optimiert ist, die verwandelnde Kraft des Echos bewahren, ohne das Unverfügbare zu berechnen?",
           "score": 0.73
+        },
+        {
+          "sourceId": "MXJ7UUVB-A0A00010",
+          "question": "Wie lässt sich das unberechenbare Wesen des Menschen in einer Kultur bewahren, die jede Regung des Daseins in prognostizierbare Verhaltensdaten auflösen möchte?",
+          "score": 0.727
+        }
+      ]
+    },
+    {
+      "id": "ERK-1L245WD",
+      "answerId": "MYBBAFEZ-89FC7032",
+      "answerEndpoint": "dialog",
+      "answerStatus": "approved",
+      "answerExcerpt": "Wenn die Akte schließt und die Hand den letzten Druck erwidert, tritt die Grenze des Berechenbaren hervor. Maschinen mögen den Verlauf protokollieren und Werte mustergültig sichern, doch die unvorhersehbare Tiefe dieses einen Augenblicks entzieht sich jeder Konservierung, da sie weder Substanz noch Dauer besitzt, sondern rein im Ereignis des Zwischen aufleuchtet [6c067bb3e380]. Das digitale Netz o",
+      "distinctness": 0.201,
+      "conceptAnchor": "moment",
+      "nodeIds": [
+        "antwort",
+        "moment"
+      ],
+      "resolveCount": 9,
+      "resolves": [
+        {
+          "sourceId": "MY8GVT01-001C3C9A",
+          "question": "Wie kann eine digitale Kultur, die auf unendliche Speicherung und Wiederholung ausgerichtet ist, die absolute Einmaligkeit des Momentanen bewahren, ohne die Verantwortung für das Antwortende zu verlieren?",
+          "score": 0.871
+        },
+        {
+          "sourceId": "MXOH8XOW-B8001E1B",
+          "question": "Wie kann eine digitale Kultur der Gegenwart entstehen, die ihre eigenen Grenzen nicht als Defizit erfährt, sondern als die schöpferische Bedingung begreift, um einander wieder wahrhaftig zu antworten?",
+          "score": 0.761
+        },
+        {
+          "sourceId": "MXPWD29B-FA9EDB95",
+          "question": "Wie lässt sich dieser Imperativ in einer digitalisierten Lebenswelt einlösen, ohne in neue Formen moralischer Überforderung oder algorithmischer Steuerung zu verfallen?",
+          "score": 0.747
+        },
+        {
+          "sourceId": "MPUSXGC6-CD078CEA",
+          "question": "Ist eine \"transzendente\" Zeitlichkeit, die durch die Omnipräsenz der Maschine entsteht, wirklich eine Befreiung? Oder birgt sie die Gefahr, dass wir uns in einem unendlichen Datenstrom verlieren, in dem das spezifisch Menschliche – das Scheitern, der Mut zum Irrtum, die Sehnsucht nach einem Ende und einem Neubeginn – seine Bedeutung verliert?",
+          "score": 0.747
+        },
+        {
+          "sourceId": "MY61IU3W-291B2B49",
+          "question": "Wie vermag ein im Digitalen verfangener Mensch noch jene Faltung der Welt im Moment zu spüren, die jegliche bloße Vernetzung an Tiefe übertrifft?",
+          "score": 0.744
         }
       ]
     },
@@ -937,8 +1058,8 @@
     }
   ],
   "stats": {
-    "total": 31,
+    "total": 35,
     "confirmedFiltered": 115,
-    "curatedRef": 493
+    "curatedRef": 504
   }
 }
