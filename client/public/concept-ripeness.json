@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T15:40:45.848Z",
+  "generatedAt": "2026-12-31T16:20:17.581Z",
   "basis": "curated",
   "counting": "occasions",
   "thresholds": {
@@ -11,36 +11,6 @@
     "liftMin": 1.5
   },
   "edges": [
-    {
-      "a": "gelassenheit",
-      "b": "schweigen",
-      "evidence": 3,
-      "entries": 4,
-      "degree": 3,
-      "spread": 1,
-      "endpointSpread": 0.918,
-      "persistence": 17,
-      "runs": 17,
-      "firstSeen": "2026-12-14",
-      "lastSeen": "2026-12-31",
-      "lift": 7.41,
-      "topNeighbours": [
-        {
-          "id": "resonanz",
-          "count": 1
-        },
-        {
-          "id": "resonanzimperativ",
-          "count": 1
-        },
-        {
-          "id": "zeit",
-          "count": 1
-        }
-      ],
-      "ripe": true,
-      "missing": []
-    },
     {
       "a": "wahrheit",
       "b": "öffnung",
@@ -2246,8 +2216,8 @@
     "curated": 504,
     "occasions": 346,
     "points": 19,
-    "pairs": 85,
-    "ripe": 2,
+    "pairs": 84,
+    "ripe": 1,
     "maxPersistence": 19,
     "maxDegree": 4,
     "medianDegree": 1,
