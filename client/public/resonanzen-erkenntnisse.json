@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T17:10:26.500Z",
+  "generatedAt": "2026-12-31T17:10:46.860Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1421,6 +1421,17 @@
       "masterAnchor": null,
       "distinctness": 0.209,
       "createdAt": "2026-12-31T17:10:26.238Z",
+      "actor": "admin"
+    },
+    {
+      "id": "ERK-1BVTTTT",
+      "kernsatz": "Indem der Sturz als lauschende Resonanz erfahren wird, verwandelt das ungesicherte Schweben die Zeit in Heimat und entbindet die Bewegung von der Notwendigkeit einer festen Ankunft.",
+      "questionSourceId": "MXEUZ122-1D727566",
+      "answerId": "MXEVA77P-B0E87324",
+      "conceptAnchor": "klang",
+      "masterAnchor": null,
+      "distinctness": 0.209,
+      "createdAt": "2026-12-31T17:10:46.550Z",
       "actor": "admin"
     }
   ]
