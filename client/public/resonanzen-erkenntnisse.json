@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T16:59:28.555Z",
+  "generatedAt": "2026-12-31T16:59:42.706Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1300,6 +1300,17 @@
       "masterAnchor": null,
       "distinctness": 0.253,
       "createdAt": "2026-12-31T16:59:28.350Z",
+      "actor": "admin"
+    },
+    {
+      "id": "ERK-1KY0JF6",
+      "kernsatz": "Der Ursprung birgt keine fertige Wahrheit, sondern eine bloße Latenz, deren historische Gültigkeit sich erst durch die nachträgliche Faltung der Gegenwart vollendet.",
+      "questionSourceId": "MASTER-630FABB5",
+      "answerId": "MY8GYVW0-00B7FEAC",
+      "conceptAnchor": "raumfaltung",
+      "masterAnchor": null,
+      "distinctness": 0.256,
+      "createdAt": "2026-12-31T16:59:42.478Z",
       "actor": "admin"
     }
   ]
