@@ -255,7 +255,11 @@
       "werkVoiceScore": 0.8182269240286051,
       "corpusVoiceScore": 0.7523381927956181,
       "conceptVoiceScore": 0.6830047773889218,
-      "conceptAnchor": "stimme"
+      "conceptAnchor": "stimme",
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort paraphrasiert die Lesereingabe kompetent im geforderten Tonfall, erschöpft sich aber in bloßen Behauptungen und einer generischen rhetorischen Schlussfrage.",
+      "ai_score_at": "2026-12-31T11:43:51.214Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MYBB9GNK-9DB8964E",
