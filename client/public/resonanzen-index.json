@@ -25,7 +25,11 @@
       "werkVoiceScore": 0.7886320096639928,
       "corpusVoiceScore": 0.7830576743549172,
       "conceptVoiceScore": 0.6483038798018238,
-      "conceptAnchor": "bewusstsein"
+      "conceptAnchor": "bewusstsein",
+      "ai_score": 3,
+      "ai_score_reason": "Trotz gelungener Bildsprache bleibt die Antwort auf der Ebene bekannter Entfremdungsmotive stehen und schließt mit einer rhetorisch formelhaften Schlussfrage ab.",
+      "ai_score_at": "2026-12-31T11:43:00.487Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MYBBBQDF-A5FC0E79",
