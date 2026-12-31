@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T11:28:11.410Z",
+  "generatedAt": "2026-12-31T11:47:20.063Z",
   "buckets": [
     {
       "date": "2026-05-03",
@@ -1285,33 +1285,54 @@
     },
     {
       "date": "2026-12-30",
-      "totalEntries": 746,
+      "totalEntries": 756,
       "byStatus": {
-        "approved": 141,
-        "raw": 204,
+        "published": 355,
+        "approved": 142,
+        "raw": 210,
+        "rejected": 49
+      },
+      "byEndpoint": {
+        "analyse": 189,
+        "chapter": 79,
+        "dialog": 198,
+        "passage": 29,
+        "path-analyse": 99,
+        "enkidu": 79,
+        "graph-chat": 73,
+        "translate": 10
+      },
+      "publishedRatio": 0.4695767195767196
+    },
+    {
+      "date": "2026-12-31",
+      "totalEntries": 762,
+      "byStatus": {
+        "raw": 209,
+        "approved": 152,
         "published": 352,
         "rejected": 49
       },
       "byEndpoint": {
-        "enkidu": 79,
-        "passage": 29,
-        "chapter": 79,
-        "graph-chat": 73,
-        "dialog": 198,
-        "path-analyse": 99,
-        "analyse": 189
+        "enkidu": 80,
+        "passage": 30,
+        "chapter": 80,
+        "graph-chat": 75,
+        "dialog": 203,
+        "path-analyse": 101,
+        "analyse": 193
       },
-      "publishedRatio": 0.4718498659517426,
-      "medianWerkVoice": 0.8452265834699122,
-      "medianCorpusVoice": 0.8054509410271835,
-      "echoRatio": 0.4262734584450402,
-      "noveltyRatio": 0.0013404825737265416
+      "publishedRatio": 0.46194225721784776,
+      "medianWerkVoice": 0.8451528382104418,
+      "medianCorpusVoice": 0.8048947764723441,
+      "echoRatio": 0.4238845144356955,
+      "noveltyRatio": 0.0013123359580052493
     }
   ],
   "stats": {
-    "totalSnapshots": 65,
-    "avgGrowthPerDay": 2.71,
-    "latestEchoRatio": 0.4262734584450402,
-    "latestNoveltyRatio": 0.0013404825737265416
+    "totalSnapshots": 66,
+    "avgGrowthPerDay": 2.77,
+    "latestEchoRatio": 0.4238845144356955,
+    "latestNoveltyRatio": 0.0013123359580052493
   }
 }

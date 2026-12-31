@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T11:28:10.943Z",
+  "generatedAt": "2026-12-31T11:47:19.604Z",
   "clusters": [
     {
       "anchor": "dialog:lm-spiegel+zeit+sein+werden",
@@ -397,6 +397,42 @@
       "lastVariantTs": "2026-04-27T15:14:21.282Z",
       "masterId": "MASTER-556F1581",
       "masterTs": "2026-11-11T16:41:48.453Z",
+      "masterStale": false
+    },
+    {
+      "anchor": "dialog:lm-grenze+unverfuegbarkeit",
+      "endpoint": "dialog",
+      "variantIds": [
+        "MYBB9RRV-75C16F80",
+        "MY61LK0Z-D63D948B"
+      ],
+      "lastVariantTs": "2026-12-31T08:37:49.147Z",
+      "masterId": null,
+      "masterTs": null,
+      "masterStale": false
+    },
+    {
+      "anchor": "dialog:resonanzvernunft+spannung",
+      "endpoint": "dialog",
+      "variantIds": [
+        "MYBB9GNK-9DB8964E",
+        "MY61L7U2-512E3519"
+      ],
+      "lastVariantTs": "2026-12-31T08:37:34.736Z",
+      "masterId": null,
+      "masterTs": null,
+      "masterStale": false
+    },
+    {
+      "anchor": "dialog:antwort+zwischen",
+      "endpoint": "dialog",
+      "variantIds": [
+        "MYBB94MM-1CA3D2FA",
+        "MY61KW0Z-238A97E8"
+      ],
+      "lastVariantTs": "2026-12-31T08:37:19.150Z",
+      "masterId": null,
+      "masterTs": null,
       "masterStale": false
     },
     {
@@ -809,8 +845,8 @@
     }
   ],
   "stats": {
-    "totalAnchors": 380,
-    "withMultipleVariants": 59,
+    "totalAnchors": 390,
+    "withMultipleVariants": 62,
     "withMaster": 57,
     "staleMasters": 0
   }
