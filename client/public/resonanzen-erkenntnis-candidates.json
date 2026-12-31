@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T16:20:19.380Z",
+  "generatedAt": "2026-12-31T16:57:28.909Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -169,100 +169,6 @@
           "sourceId": "MXEUH6RS-06EF15EF",
           "question": "Wie kann ein solches flüchtiges Innehalten den anstürmenden Mauern standhalten, ohne selbst zu starrem Stein zu erstarren?",
           "score": 0.738
-        }
-      ]
-    },
-    {
-      "id": "ERK-QF3WTC",
-      "answerId": "MXI1L50W-C92E95C4",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Wenn die Furcht vor dem ungesicherten Augenblick schwindet, verwandelt sich die Zeit von einem starren Ablauf, der lückenlos verwaltet und optimiert werden muss, in ein atmendes Feld. Die Chronologie der bloßen Effizienz bricht auf, und es öffnet sich jene andere Zeitlichkeit des Zwischen, in der das Zögern und der Augenblick der Möglichkeit ihren eigenen Wert erhalten [cebc62ef35fc]. Das Unerwart",
-      "distinctness": 0.224,
-      "conceptAnchor": "zeit",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 1,
-      "resolves": [
-        {
-          "sourceId": "MXI1J49O-D1BF5075",
-          "question": "Welche Gestalt nimmt die Zeit an, wenn wir aufhören, sie vor dem Unerwarteten zu bewahren?",
-          "score": 0.839
-        }
-      ]
-    },
-    {
-      "id": "ERK-103D7AF",
-      "answerId": "MXEUZ122-1D727566",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Die Heimat im Schatten ist niemals ein geschlossener Raum des Verweilens, sondern das sedimentierte Wissen um die eigene Tiefe, aus dem der Sprung erst seine Richtung empfängt [MOHMET94-3799557A]. Wer im Dunkeln wurzelt, bedarf keiner Sicherheiten mehr auf der Oberfläche, weil das Gewicht der Erfahrung sich in reine Schwingungsfähigkeit auflöst [6c067bb3e380]. So wird das Geworfensein in das Ungew",
-      "distinctness": 0.222,
-      "conceptAnchor": "lm-verwandlung",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 5,
-      "resolves": [
-        {
-          "sourceId": "MXEUX67A-9AD65D28",
-          "question": "Wie aber kann diese versöhnte Schwere noch den Mut finden, sich ins Ungewisse zu werfen, wenn sie im eigenen Schatten endlich eine Heimat gefunden hat?",
-          "score": 0.88
-        },
-        {
-          "sourceId": "MXEUDVBX-405DFCA5",
-          "question": "Wie aber lässt sich die Furcht vor dem Absturz in jene schöpferische Offenheit verwandeln, die den ungesicherten Augenblick als Heimat begreift?",
-          "score": 0.757
-        },
-        {
-          "sourceId": "MXEUV7UZ-55667DAB",
-          "question": "Wie kann diese zarte Durchlässigkeit dem eigenen Schatten ein Zuhause geben, ohne von dessen Gewicht erdrückt zu werden?",
-          "score": 0.752
-        },
-        {
-          "sourceId": "MXEUFL92-CCE983A4",
-          "question": "Wie aber kann diese Heimat im Ungesicherten Bestand haben, wenn die Welt um uns herum unerbittlich nach neuen Mauern und Sicherheiten verlangt?",
-          "score": 0.73
-        },
-        {
-          "sourceId": "MXEUTPHL-0907D043",
-          "question": "Wie kann der Mensch diesem unsichtbaren Grund die Treue halten, wenn selbst sein eigener Schatten nach Gewicht verlangt?",
-          "score": 0.721
-        }
-      ]
-    },
-    {
-      "id": "ERK-MQ31PZ",
-      "answerId": "MXEUA8VF-603754F5",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Jede Sprache, die nach Regeln verlangt, zieht den Stachel der unhörbaren Geste sofort wieder heraus und archiviert ihn als geordneten Vorgang. Das Werk zeigt, wie das Begriffsnetz des Apparats alles aufsaugt, was sich benennen lässt, um es sogleich in messbare Abläufe zu überführen [6e4dfc197f3a]. Deshalb darf eine solche Sprache keine Botschaft mehr sein, die man fehlerfrei übermitteln kann, sond",
-      "distinctness": 0.221,
-      "conceptAnchor": "schweigen",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 2,
-      "resolves": [
-        {
-          "sourceId": "MXEU7LJP-CD02711D",
-          "question": "Wie lässt sich diese unhörbare Geste des Widerstands in eine Sprache übersetzen, die nicht sofort wieder zu den Akten der Verwaltung gelegt wird?",
-          "score": 0.875
-        },
-        {
-          "sourceId": "MX7BTEVI-0131AC47",
-          "question": "Wie lässt sich eine institutionelle Sprache finden, die den Wert des Unvorhersehbaren rechtfertigt, ohne es sogleich wieder in Kennzahlen zu ersticken?",
-          "score": 0.74
         }
       ]
     },
@@ -1058,8 +964,8 @@
     }
   ],
   "stats": {
-    "total": 35,
-    "confirmedFiltered": 115,
+    "total": 32,
+    "confirmedFiltered": 118,
     "curatedRef": 504
   }
 }
