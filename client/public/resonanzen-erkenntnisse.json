@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T16:59:08.761Z",
+  "generatedAt": "2026-12-31T16:59:28.555Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1289,6 +1289,17 @@
       "masterAnchor": null,
       "distinctness": 0.244,
       "createdAt": "2026-12-31T16:59:08.351Z",
+      "actor": "admin"
+    },
+    {
+      "id": "ERK-VBCRAX",
+      "kernsatz": "Kritische Distanz erwächst nicht aus einem weltabgewandten Außen, sondern aus der narrativen Eigenspannung des relationalen Geflechts, die im Mitspielen das Innehalten vor dem bloßen Funktionieren ermöglicht.",
+      "questionSourceId": "MY61LWLV-559EEB94",
+      "answerId": "MY61N7G0-B539DBF4",
+      "conceptAnchor": "resonanzvernunft",
+      "masterAnchor": null,
+      "distinctness": 0.253,
+      "createdAt": "2026-12-31T16:59:28.350Z",
       "actor": "admin"
     }
   ]
