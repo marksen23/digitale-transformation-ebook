@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T17:44:03.503Z",
+  "generatedAt": "2026-12-31T17:44:19.446Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1564,6 +1564,17 @@
       "masterAnchor": null,
       "distinctness": 0.22,
       "createdAt": "2026-12-31T17:44:03.267Z",
+      "actor": "admin"
+    },
+    {
+      "id": "ERK-1KIJ8MM",
+      "kernsatz": "Wahre Gelassenheit erwächst erst aus dem radikalen Verzicht auf den imperialen Zugriff totaler Verfügbarkeit, indem sie das Beherrschenwollen durch das Wagnis unverfügbarer Resonanz ersetzt.",
+      "questionSourceId": "MWCB7L4B-A3A5FE6F",
+      "answerId": "MX2ZVNQG-179E1E62",
+      "conceptAnchor": "gelassenheit",
+      "masterAnchor": null,
+      "distinctness": 0.22,
+      "createdAt": "2026-12-31T17:44:18.927Z",
       "actor": "admin"
     }
   ]
