@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T16:58:05.765Z",
+  "generatedAt": "2026-12-31T16:58:36.803Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1256,6 +1256,17 @@
       "masterAnchor": null,
       "distinctness": 0.226,
       "createdAt": "2026-12-31T16:58:05.390Z",
+      "actor": "admin"
+    },
+    {
+      "id": "ERK-1K0RP5B",
+      "kernsatz": "Wahre Behausung gründet nicht in panisch errichteten Trutzburgen gegen die Beschleunigung, sondern im gelassenen Vollzug einer Biegsamkeit, die dem Unsteuerbaren seinen Raum lässt, ohne selbst zu versteinern.",
+      "questionSourceId": "MXEUFL92-CCE983A4",
+      "answerId": "MXEUH6RS-06EF15EF",
+      "conceptAnchor": "gelassenheit",
+      "masterAnchor": null,
+      "distinctness": 0.242,
+      "createdAt": "2026-12-31T16:58:36.565Z",
       "actor": "admin"
     }
   ]
