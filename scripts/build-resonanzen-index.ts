@@ -14,6 +14,7 @@
  *                       für Tree-Call, raw URLs sind ungelimitiert)
  */
 import fs from "node:fs";
+import { loadRemoteCorpus } from "./lib/corpus-remote.js";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import crypto from "node:crypto";
@@ -173,32 +174,8 @@ interface ResonanzEntry {
   ai_score_model?: string;
 }
 
-interface TreeEntry { path: string; type: "blob" | "tree"; }
-
 // parseFrontmatter/stripQuotes/extractFrageAntwort: siehe ../shared/frontmatter.ts
 // (geteilt mit validate-resonanzen.ts, CRLF-robust).
-
-async function fetchTree(): Promise<TreeEntry[]> {
-  const url = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/git/trees/${REPO_BRANCH}?recursive=1`;
-  const headers: Record<string, string> = { "Accept": "application/vnd.github+json", "User-Agent": "dt-resonanzen-index" };
-  if (GITHUB_TOKEN) headers["Authorization"] = `Bearer ${GITHUB_TOKEN}`;
-  const res = await fetch(url, { headers });
-  if (!res.ok) {
-    throw new Error(`Tree API ${res.status} ${res.statusText}: ${(await res.text()).slice(0, 200)}`);
-  }
-  const data = await res.json();
-  return data.tree ?? [];
-}
-
-async function fetchRaw(filePath: string): Promise<string> {
-  // raw.githubusercontent.com — kein Rate-Limit, schnell
-  const url = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${REPO_BRANCH}/${filePath}`;
-  const res = await fetch(url);
-  if (!res.ok) {
-    throw new Error(`Raw fetch ${res.status} ${res.statusText} for ${filePath}`);
-  }
-  return res.text();
-}
 
 /** CORPUS_SOURCE=local liest content/resonanzen aus dem Working Tree.
  *  Default bleibt GitHub-Raw, damit der CI-Rebuild Live-Appends sieht,
@@ -229,40 +206,24 @@ async function loadCorpusMarkdown(): Promise<Array<{ path: string; md: string }>
     return files;
   }
 
-  console.log(`[build-resonanzen-index] Source: ${REPO_OWNER}/${REPO_NAME}@${REPO_BRANCH}`);
-  let tree: TreeEntry[];
+  // Gelesen wird über GitHub und nicht aus dem Working Tree, damit der Rebuild
+  // Live-Appends sieht, die nach dem Checkout gelandet sind. Festgemacht an
+  // einem Commit: siehe scripts/lib/corpus-remote.ts.
   try {
-    tree = await fetchTree();
-    console.log(`[build-resonanzen-index] Tree: ${tree.length} entries total`);
+    const remote = await loadRemoteCorpus({
+      owner: REPO_OWNER, repo: REPO_NAME, branch: REPO_BRANCH, token: GITHUB_TOKEN,
+      warn: m => console.warn(`[build-resonanzen-index] ${m}`),
+    });
+    console.log(`[build-resonanzen-index] Source: ${REPO_OWNER}/${REPO_NAME}@${REPO_BRANCH} (commit ${remote.commit})`);
+    console.log(`[build-resonanzen-index] Tree: ${remote.treeSize} entries total`);
+    console.log(`[build-resonanzen-index] Found ${remote.files.length} resonance markdown files`);
+    return remote.files;
   } catch (err) {
     console.error(`[build-resonanzen-index] Tree fetch failed: ${err instanceof Error ? err.message : err}`);
     fs.mkdirSync(path.dirname(OUTPUT), { recursive: true });
     fs.writeFileSync(OUTPUT, JSON.stringify({ generatedAt: new Date().toISOString(), count: 0, entries: [], error: String(err) }, null, 2));
     return [];
   }
-  const mdPaths = tree
-    .filter(e => e.type === "blob")
-    .map(e => e.path)
-    .filter(p => p.startsWith("content/resonanzen/") && p.endsWith(".md") && !p.endsWith("README.md"));
-  console.log(`[build-resonanzen-index] Found ${mdPaths.length} resonance markdown files`);
-
-  const files: Array<{ path: string; md: string }> = [];
-  const BATCH = 10;
-  for (let i = 0; i < mdPaths.length; i += BATCH) {
-    const batch = mdPaths.slice(i, i + BATCH);
-    const results = await Promise.allSettled(batch.map(async p => {
-      const md = await fetchRaw(p);
-      return { path: p, md };
-    }));
-    for (const result of results) {
-      if (result.status !== "fulfilled") {
-        console.warn(`[build-resonanzen-index] skip: ${result.reason}`);
-        continue;
-      }
-      files.push(result.value);
-    }
-  }
-  return files;
 }
 
 async function main() {
