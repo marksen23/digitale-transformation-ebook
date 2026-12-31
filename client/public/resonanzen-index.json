@@ -1,7 +1,72 @@
 {
   "generatedAt": "2026-12-31T11:47:17.556Z",
-  "count": 762,
+  "count": 763,
   "entries": [
+    {
+      "id": "MYBLTOV0-D9F1D187",
+      "ts": "2026-12-31T13:33:14.653Z",
+      "endpoint": "path-analyse",
+      "anchor": "path-analyse:raumfaltung+resonanz",
+      "nodeIds": [
+        "lm-begegnung",
+        "moment",
+        "raum",
+        "raumfaltung",
+        "resonanz",
+        "resonanzvernunft"
+      ],
+      "status": "raw",
+      "prompt": "Pfad-Vergleich: Resonanz → Resonanzvernunft → Begegnung → Raumfaltung vs. Resonanz → Moment → Spielraum → Raumfaltung",
+      "response": "Der direkte Pfad erzählt eine ontologische Aufwärtsbewegung: Aus der Eigenfrequenz der Resonanz erwächst unmittelbar jenes Antwortgeschehen, das als Resonanzvernunft das isolierte Subjekt überwindet [MASTER-5D8D2D31]. Diese Vernunft entbindet sich im ereignishaften Zwischen der Begegnung, in der sich die Wirklichkeit als Weltfaltung offenbart [53c8fc52afe9, MP2LIW43-E8ADC59E]. Der überraschende Pfad hingegen wählt eine zeiträumliche Choreographie: Von der Resonanz führt er über den Moment – jene schmale Gegenwart, in der Vergangenheit und Zukunft ineinandergreifen – in den Spielraum des Zwischen-Raums, bevor auch er in der Raumfaltung mündet. Während der erste Weg sich als stringente logische Konsequenz der relationalen Seinsverfassung liest, entfaltet der zweite eine poetisch-atmosphärische Topographie, die das Geschehen über die Kategorien von Zeitlichkeit und Raumbildung verortet.\n\nDer Vergleich macht sichtbar, dass die Raumfaltung am Ende keinen linearen Endpunkt darstellt, sondern einen Knotenpunkt, der aus unterschiedlichen Richtungen betreten werden kann. Die Bewegungen sind keineswegs konträr, sondern ergänzen sich chiral: Sie treffen sich nicht in einem starren Mittelpunkt, sondern spannen ein oszillierendes Gefüge auf, in dem der Übergang vom Möglichen zum Manifesten [53c8fc52afe9] sowohl über die Vernunft als auch über die Dimensionen von Moment und Spielraum begreifbar wird. Die Logik des Begriffsnetzes erweist sich hier als elastisch; sie zeigt, dass dieselbe ontologische Wahrheit – das Entfalten von Latenzen in der Begegnung [56e0ccf1e366] – auf verschiedenen Gleisen zwingend dieselbe Wirkkraft entfalten kann.\n\nDies verrät über das Begriffsnetz der Trilogie, dass es nicht als starre Hierarchie konstruiert ist, sondern als rhizomatisches Antwortgeschehen, das in sich selbst rückbezüglich und vielstimmig vibriert. Die Existenz beider Wege bezeugt, dass Wirklichkeit selbst in ihrer Beschreibung nicht glatt verläuft, sondern gefaltet ist: Verschiedene Zugänge führen durch dieselben Latenzen, weil die Grundbegriffe ineinander verschlungen liegen wie die Möglichkeiten der Weltfaltung selbst [53c8fc52afe9]. \n\nWelche verborgene Eigenfrequenz muss ein Raum besitzen, damit die Zeit des Moments überhaupt zur Faltung von Wirklichkeit taugt?",
+      "contextMeta": {
+        "from": "resonanz",
+        "to": "raumfaltung",
+        "shortest_path": [
+          "resonanz",
+          "resonanzvernunft",
+          "lm-begegnung",
+          "raumfaltung"
+        ],
+        "surprising_path": [
+          "resonanz",
+          "moment",
+          "raum",
+          "raumfaltung"
+        ],
+        "shortest_length": 4,
+        "surprising_length": 4,
+        "variant": "compare",
+        "paths_identical": false,
+        "streamed": true,
+        "werk_passages": [
+          {
+            "id": "MP2LIW43-E8ADC59E",
+            "score": 0.929
+          },
+          {
+            "id": "53c8fc52afe9",
+            "chapter": "teil5",
+            "score": 0.887
+          },
+          {
+            "id": "56e0ccf1e366",
+            "chapter": "glossar",
+            "score": 0.876
+          },
+          {
+            "id": "MASTER-5D8D2D31",
+            "score": 0.844
+          }
+        ]
+      },
+      "echoes_of": [
+        "MXPWC8ZF-B98EB05A",
+        "MWP84DL5-F07ACB7E",
+        "MX7BVXP5-0DD79817",
+        "MX06KICB-81074BE1",
+        "MWHLVPL2-B591DBEC"
+      ]
+    },
     {
       "id": "MYBBC192-5B3E9786",
       "ts": "2026-12-31T08:39:34.742Z",
