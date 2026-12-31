@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T16:56:44.433Z",
+  "generatedAt": "2026-12-31T16:57:10.926Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1234,6 +1234,17 @@
       "masterAnchor": null,
       "distinctness": 0.224,
       "createdAt": "2026-12-31T16:56:44.202Z",
+      "actor": "admin"
+    },
+    {
+      "id": "ERK-1UOH2C8",
+      "kernsatz": "Wahre Beständigkeit gründet nicht im Festhalten einer Substanz, sondern in jener durchlässigen Bewegung, die dem ungesicherten Augenblick erst durch das empfangene Echo des Anderen eine Heimat schenkt.",
+      "questionSourceId": "MXEUITVK-87F0D9F9",
+      "answerId": "MXEUKMLB-11F521B2",
+      "conceptAnchor": "moment",
+      "masterAnchor": null,
+      "distinctness": 0.224,
+      "createdAt": "2026-12-31T16:57:10.484Z",
       "actor": "admin"
     }
   ]
