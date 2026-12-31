@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T17:46:34.089Z",
+  "generatedAt": "2026-12-31T17:48:55.160Z",
   "filesChecked": 773,
   "errors": 0,
   "warnings": 13,
@@ -95,9 +95,9 @@
       "translate": 10
     },
     "byStatus": {
-      "published": 384,
+      "published": 404,
       "approved": 153,
-      "raw": 187,
+      "raw": 167,
       "rejected": 49
     },
     "orphanNodeIds": [

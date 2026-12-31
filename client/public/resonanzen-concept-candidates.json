@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T17:46:58.678Z",
+  "generatedAt": "2026-12-31T17:49:16.572Z",
   "thresholds": {
     "distinctQ": 0.25,
     "distinctMin": null,
@@ -15,7 +15,7 @@
     "clusterSim": 0.78,
     "maxFraction": 0.2,
     "nounShareMin": 0.4,
-    "distinctMinApplied": 0.216,
+    "distinctMinApplied": 0.217,
     "distinctFromQuantile": true
   },
   "candidates": [
@@ -23,8 +23,8 @@
       "suggestedLabel": "enkidu",
       "belongsTo": null,
       "labelReason": null,
-      "docFrequency": 0.036,
-      "nounShare": 0.685,
+      "docFrequency": 0.037,
+      "nounShare": 0.684,
       "keywords": [
         {
           "word": "enkidu",
@@ -66,8 +66,8 @@
       "suggestedLabel": "fähigkeit",
       "belongsTo": null,
       "labelReason": null,
-      "docFrequency": 0.134,
-      "nounShare": 0.984,
+      "docFrequency": 0.133,
+      "nounShare": 0.985,
       "keywords": [
         {
           "word": "fähigkeit",
@@ -111,7 +111,7 @@
       "belongsTo": null,
       "labelReason": null,
       "docFrequency": 0.031,
-      "nounShare": 0.766,
+      "nounShare": 0.771,
       "keywords": [
         {
           "word": "gilgamesch",
@@ -155,8 +155,8 @@
       "suggestedLabel": "frage",
       "belongsTo": null,
       "labelReason": null,
-      "docFrequency": 0.195,
-      "nounShare": 0.83,
+      "docFrequency": 0.196,
+      "nounShare": 0.833,
       "keywords": [
         {
           "word": "frage",
@@ -197,11 +197,54 @@
       "siblingClusters": 0
     },
     {
+      "suggestedLabel": "leib",
+      "belongsTo": null,
+      "labelReason": null,
+      "docFrequency": 0.007,
+      "nounShare": 0.938,
+      "keywords": [
+        {
+          "word": "leib",
+          "count": 7
+        },
+        {
+          "word": "oberfläche",
+          "count": 5
+        },
+        {
+          "word": "bleibt",
+          "count": 4
+        },
+        {
+          "word": "corps",
+          "count": 4
+        },
+        {
+          "word": "digitalen",
+          "count": 4
+        },
+        {
+          "word": "eigenen",
+          "count": 4
+        }
+      ],
+      "evidence": 3,
+      "distinctness": 0.252,
+      "nearestConcept": "antwort",
+      "nearestSim": 0.748,
+      "sampleEntryIds": [
+        "MWJ1FKY5-9E97D903",
+        "MTDDMUMA-CCA9033A",
+        "MQ5XLW2D-D3E90BBC"
+      ],
+      "siblingClusters": 0
+    },
+    {
       "suggestedLabel": "verantwortung",
       "belongsTo": null,
       "labelReason": null,
-      "docFrequency": 0.075,
-      "nounShare": 0.904,
+      "docFrequency": 0.076,
+      "nounShare": 0.9,
       "keywords": [
         {
           "word": "verantwortung",
@@ -238,14 +281,57 @@
         "MWJ1EIER-0DB4F1CF",
         "MOHAREIB-E15E7BF8"
       ],
+      "siblingClusters": 1
+    },
+    {
+      "suggestedLabel": "dank",
+      "belongsTo": null,
+      "labelReason": null,
+      "docFrequency": 0.002,
+      "nounShare": 0.5,
+      "keywords": [
+        {
+          "word": "ausdrücken",
+          "count": 1
+        },
+        {
+          "word": "beantworten",
+          "count": 1
+        },
+        {
+          "word": "besser",
+          "count": 1
+        },
+        {
+          "word": "dank",
+          "count": 1
+        },
+        {
+          "word": "frage",
+          "count": 1
+        },
+        {
+          "word": "hätte",
+          "count": 1
+        }
+      ],
+      "evidence": 3,
+      "distinctness": 0.243,
+      "nearestConcept": "antwort",
+      "nearestSim": 0.757,
+      "sampleEntryIds": [
+        "MP74VXSM-5DEA06F3",
+        "MOHC8GKH-8E301C89",
+        "MOHC5VWC-1EB0E6AA"
+      ],
       "siblingClusters": 0
     },
     {
       "suggestedLabel": "zwischenraum",
       "belongsTo": null,
       "labelReason": null,
-      "docFrequency": 0.046,
-      "nounShare": 0.944,
+      "docFrequency": 0.047,
+      "nounShare": 0.947,
       "keywords": [
         {
           "word": "zwischenraum",
@@ -287,7 +373,7 @@
       "suggestedLabel": "dinge",
       "belongsTo": null,
       "labelReason": null,
-      "docFrequency": 0.026,
+      "docFrequency": 0.025,
       "nounShare": 0.882,
       "keywords": [
         {
@@ -331,7 +417,7 @@
       "belongsTo": null,
       "labelReason": null,
       "docFrequency": 0.042,
-      "nounShare": 0.982,
+      "nounShare": 0.983,
       "keywords": [
         {
           "word": "kapitel",
@@ -375,7 +461,7 @@
       "suggestedLabel": "varianten",
       "belongsTo": null,
       "labelReason": null,
-      "docFrequency": 0.057,
+      "docFrequency": 0.055,
       "nounShare": 1,
       "keywords": [
         {
@@ -399,13 +485,13 @@
           "count": 2
         },
         {
-          "word": "pausen",
+          "word": "können",
           "count": 2
         }
       ],
-      "evidence": 7,
+      "evidence": 8,
       "distinctness": 0.222,
-      "nearestConcept": "antwort",
+      "nearestConcept": "schweigen",
       "nearestSim": 0.778,
       "sampleEntryIds": [
         "MASTER-DB098542",
@@ -422,8 +508,8 @@
       "suggestedLabel": "erkenntnis",
       "belongsTo": "erkenntnis",
       "labelReason": null,
-      "docFrequency": 0.193,
-      "nounShare": 0.868,
+      "docFrequency": 0.19,
+      "nounShare": 0.87,
       "keywords": [
         {
           "word": "erkenntnis",
@@ -467,8 +553,8 @@
       "suggestedLabel": "scheitern",
       "belongsTo": "lm-scheitern",
       "labelReason": null,
-      "docFrequency": 0.092,
-      "nounShare": 0.807,
+      "docFrequency": 0.09,
+      "nounShare": 0.803,
       "keywords": [
         {
           "word": "analyse",
@@ -507,54 +593,11 @@
       "siblingClusters": 0
     },
     {
-      "suggestedLabel": "freiheit",
-      "belongsTo": "freiheit",
-      "labelReason": null,
-      "docFrequency": 0.07,
-      "nounShare": 0.786,
-      "keywords": [
-        {
-          "word": "jede",
-          "count": 4
-        },
-        {
-          "word": "freiheit",
-          "count": 3
-        },
-        {
-          "word": "raum",
-          "count": 3
-        },
-        {
-          "word": "verantwortung",
-          "count": 3
-        },
-        {
-          "word": "antwort",
-          "count": 2
-        },
-        {
-          "word": "bedeutet",
-          "count": 2
-        }
-      ],
-      "evidence": 3,
-      "distinctness": 0.246,
-      "nearestConcept": "antwort",
-      "nearestSim": 0.754,
-      "sampleEntryIds": [
-        "MWP80SJC-31660D4D",
-        "MWP80FKW-BE8B476E",
-        "MQ5X6P2M-52F9B16D"
-      ],
-      "siblingClusters": 1
-    },
-    {
       "suggestedLabel": "antwort",
       "belongsTo": "antwort",
       "labelReason": null,
-      "docFrequency": 0.236,
-      "nounShare": 0.684,
+      "docFrequency": 0.234,
+      "nounShare": 0.687,
       "keywords": [
         {
           "word": "antwort",
@@ -593,54 +636,97 @@
       "siblingClusters": 6
     },
     {
-      "suggestedLabel": "bewusstsein",
-      "belongsTo": "bewusstsein",
+      "suggestedLabel": "freiheit",
+      "belongsTo": "freiheit",
       "labelReason": null,
-      "docFrequency": 0.073,
-      "nounShare": 0.806,
+      "docFrequency": 0.07,
+      "nounShare": 0.79,
       "keywords": [
         {
-          "word": "bewusstsein",
-          "count": 5
-        },
-        {
-          "word": "denken",
-          "count": 5
-        },
-        {
-          "word": "werk",
-          "count": 4
-        },
-        {
-          "word": "dazwischenintelligenz",
+          "word": "freiheit",
           "count": 2
         },
         {
-          "word": "fehlt",
-          "count": 2
+          "word": "akzeptanz",
+          "count": 1
         },
         {
-          "word": "ihnen",
-          "count": 2
+          "word": "droht",
+          "count": 1
+        },
+        {
+          "word": "entsteht",
+          "count": 1
+        },
+        {
+          "word": "entwicklung",
+          "count": 1
+        },
+        {
+          "word": "form",
+          "count": 1
         }
       ],
       "evidence": 3,
-      "distinctness": 0.221,
-      "nearestConcept": "resonanzvernunft",
-      "nearestSim": 0.779,
+      "distinctness": 0.238,
+      "nearestConcept": "werden",
+      "nearestSim": 0.762,
       "sampleEntryIds": [
-        "MXUXDRDK-6F56C9B2",
-        "MXPWDE21-F2D89D3D",
-        "MX7BV53D-B7150069"
+        "MQ5X3C75-D543C13F",
+        "MQ5X1ZYV-9D7A29CC",
+        "MQ5WZZPN-8051E5FF"
+      ],
+      "siblingClusters": 0
+    },
+    {
+      "suggestedLabel": "stimme",
+      "belongsTo": "stimme",
+      "labelReason": null,
+      "docFrequency": 0.057,
+      "nounShare": 0.75,
+      "keywords": [
+        {
+          "word": "stimme",
+          "count": 3
+        },
+        {
+          "word": "analyse",
+          "count": 2
+        },
+        {
+          "word": "verwandlung",
+          "count": 2
+        },
+        {
+          "word": "andere",
+          "count": 1
+        },
+        {
+          "word": "anderen",
+          "count": 1
+        },
+        {
+          "word": "bleibt",
+          "count": 1
+        }
+      ],
+      "evidence": 3,
+      "distinctness": 0.225,
+      "nearestConcept": "resonanzimperativ",
+      "nearestSim": 0.775,
+      "sampleEntryIds": [
+        "MASTER-03286683",
+        "MWCB1U09-5D282206",
+        "MUY7RXCI-D36BB4D6"
       ],
       "siblingClusters": 0
     }
   ],
   "stats": {
-    "curated": 533,
-    "uncovered": 399,
-    "clusters": 22,
-    "candidatesCount": 9,
+    "curated": 553,
+    "uncovered": 413,
+    "clusters": 24,
+    "candidatesCount": 11,
     "gravitationCount": 5,
     "ohneLabel": 0,
     "keinNomen": 0,
@@ -649,10 +735,10 @@
     "maxEvidence": 14,
     "distinctness": {
       "min": 0.119,
-      "p25": 0.216,
-      "median": 0.251,
+      "p25": 0.217,
+      "median": 0.252,
       "p75": 0.286,
-      "p95": 0.337,
+      "p95": 0.338,
       "max": 0.386
     }
   }
