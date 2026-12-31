@@ -48,7 +48,8 @@ export default function ConceptCandidatesPanel({
       anchorId: cand.nearestConcept ?? undefined,
       nonce: Date.now() + key.length,
     });
-    // Sanftes Hochscrollen zum Formular passiert im Parent-Layout (Panel direkt darüber/​darunter).
+    // Den Sprung zum Formular und den Fokus setzt das ProposeConceptPanel,
+    // wenn die Vorbefüllung ankommt. Es liegt unter dieser Liste.
   };
 
   const candidates = file?.candidates ?? [];

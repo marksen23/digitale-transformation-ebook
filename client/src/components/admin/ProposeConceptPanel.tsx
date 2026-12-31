@@ -5,7 +5,7 @@
  * (mode=preview, zeigt das Schutzwall-Verdikt: Distinktheit + Korpus-Evidenz)
  * → „In den Kanon aufnehmen" (mode=accept). Reuse callAdminAction.
  */
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { NODES, CAT_LABEL, type NodeCategory } from "@/data/conceptGraph";
 import { callAdminAction } from "@/lib/adminAuth";
 import { invalidateDynamicNodes } from "@/lib/dynamicNodes";
@@ -44,6 +44,9 @@ export default function ProposeConceptPanel({ C, prefill }: { C: Palette; prefil
   const [verdict, setVerdict] = useState<Verdict | null>(null);
   const [loading, setLoading] = useState<"preview" | "accept" | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
+  const [takenFrom, setTakenFrom] = useState<string | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const definitionRef = useRef<HTMLTextAreaElement>(null);
 
   // Kandidat-Übernahme: setzt die mechanischen Felder (id/Label/Anker/Kategorie);
   // die Definition bleibt bewusst leer — der Mensch formuliert sie selbst
@@ -57,6 +60,13 @@ export default function ProposeConceptPanel({ C, prefill }: { C: Palette; prefil
     if (prefill.anchorId) setAnchorId(prefill.anchorId);
     setVerdict(null);
     setMsg(null);
+    setTakenFrom(prefill.fullLabel);
+    // Das Formular liegt unter der Kandidatenliste, gemessen drei Bildschirmhöhen
+    // tiefer. Ohne Sprung und Fokus füllte der Klick es unsichtbar, und es sah
+    // aus, als löse der Knopf nichts aus.
+    const reduce = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    sectionRef.current?.scrollIntoView?.({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    definitionRef.current?.focus({ preventScroll: true });
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [prefill?.nonce]);
 
@@ -96,7 +106,7 @@ export default function ProposeConceptPanel({ C, prefill }: { C: Palette; prefil
         // Die Erhebung schreibt auch eine Kante — ohne das zeigte die
         // Landkarte den neuen Begriff weiter unverbunden.
         invalidatePromotedEdges();
-        setId(""); setFullLabel(""); setDescription(""); setAnchorId(""); setVerdict(null);
+        setId(""); setFullLabel(""); setDescription(""); setAnchorId(""); setVerdict(null); setTakenFrom(null);
       }
     } else {
       setMsg(`Fehler: ${r.error ?? "unbekannt"}`);
@@ -114,12 +124,18 @@ export default function ProposeConceptPanel({ C, prefill }: { C: Palette; prefil
   };
 
   return (
-    <section style={{ marginBottom: "1.5rem", border: `1px solid ${C.border}`, borderRadius: 6, padding: "1rem 1.1rem", background: C.surface }}>
+    <section ref={sectionRef} style={{ marginBottom: "1.5rem", border: `1px solid ${C.border}`, borderRadius: 6, padding: "1rem 1.1rem", background: C.surface, scrollMarginTop: "5rem" }}>
       <SectionLabel c={C} size="sm" tracking="open" variant="arbeit">Neuer Begriff (Wortschöpfung)</SectionLabel>
       <p style={{ marginTop: "0.3rem", fontFamily: SERIF, fontStyle: "italic", fontSize: "0.82rem", color: C.textDim, lineHeight: 1.5 }}>
         Lagert einen neuen Begriff ans Netz an (statische Begriffe bleiben unberührt). Schutzwall:
         muss distinkt zu bestehenden Begriffen + vom kuratierten Korpus getragen sein.
       </p>
+
+      {takenFrom && (
+        <div role="status" style={{ marginTop: "0.7rem", padding: "0.5rem 0.75rem", borderLeft: `3px solid ${C.accent}`, background: C.deep, fontFamily: SERIF, fontSize: "0.82rem", color: C.text, lineHeight: 1.5 }}>
+          Aus dem Kandidaten „{takenFrom}" übernommen: id, Begriff und Anker. Die Definition schreibst du selbst.
+        </div>
+      )}
 
       <div style={{ display: "grid", gap: "0.6rem", marginTop: "0.8rem" }}>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.6rem" }}>
@@ -127,7 +143,7 @@ export default function ProposeConceptPanel({ C, prefill }: { C: Palette; prefil
           <label><span style={labelStyle}>Voller Begriff</span><input value={fullLabel} onChange={e => setFullLabel(e.target.value)} placeholder="z.B. Zwischenklang" style={inputStyle} /></label>
         </div>
         <label><span style={labelStyle}>Definition</span>
-          <textarea value={description} onChange={e => setDescription(e.target.value)} rows={3} placeholder="Was meint dieser Begriff im Geist des Werks?" style={{ ...inputStyle, resize: "vertical", fontStyle: "italic" }} />
+          <textarea ref={definitionRef} value={description} onChange={e => setDescription(e.target.value)} rows={3} placeholder="Was meint dieser Begriff im Geist des Werks?" style={{ ...inputStyle, resize: "vertical", fontStyle: "italic" }} />
         </label>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.6rem" }}>
           <label><span style={labelStyle}>Kategorie</span>
