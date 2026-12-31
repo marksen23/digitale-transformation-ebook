@@ -5,6 +5,7 @@
  * GET/POST /api/admin/config. Desktop-only (siehe AdminLayout.tsx) —
  * Schwellenwert-Tuning ist kein glanceable mobiler Anwendungsfall.
  */
+import { SEMANTIC } from "@/lib/theme";
 import { useEffect, useState } from "react";
 import { Section, useAdminTheme, MONO, SERIF } from "./adminShared";
 import { callAdminAction, callAdminGet } from "@/lib/adminAuth";
@@ -46,7 +47,7 @@ export default function AdminSettingsPage() {
   useEffect(load, []);
 
   if (error) {
-    return <p style={{ fontStyle: "italic", color: "#c48282" }}>{error}</p>;
+    return <p style={{ fontStyle: "italic", color: SEMANTIC.warnung }}>{error}</p>;
   }
   if (!fields) {
     return <p style={{ fontStyle: "italic", color: C.textDim }}>lädt …</p>;
@@ -150,8 +151,8 @@ export default function AdminSettingsPage() {
           style={{
             fontFamily: MONO, fontSize: "0.6rem", letterSpacing: "0.1em", textTransform: "uppercase",
             color: dirtyKeys.length === 0 ? C.muted : C.void,
-            background: dirtyKeys.length === 0 ? "none" : "#7ab898",
-            border: `1px solid ${dirtyKeys.length === 0 ? C.border : "#7ab898"}`,
+            background: dirtyKeys.length === 0 ? "none" : SEMANTIC.wachstum,
+            border: `1px solid ${dirtyKeys.length === 0 ? C.border : SEMANTIC.wachstum}`,
             padding: "0.6rem 1rem", minHeight: 36,
             cursor: dirtyKeys.length === 0 || saving ? "default" : "pointer",
             opacity: saving ? 0.6 : 1,
@@ -172,7 +173,7 @@ export default function AdminSettingsPage() {
           </button>
         )}
         {saveMsg && (
-          <span style={{ fontFamily: MONO, fontSize: "0.55rem", color: saveMsg.startsWith("Fehler") ? "#c48282" : "#7ab898" }}>
+          <span style={{ fontFamily: MONO, fontSize: "0.55rem", color: saveMsg.startsWith("Fehler") ? SEMANTIC.warnung : SEMANTIC.wachstum }}>
             {saveMsg}
           </span>
         )}

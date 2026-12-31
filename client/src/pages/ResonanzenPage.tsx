@@ -25,7 +25,7 @@ import { useAdminAuth, callAdminAction } from "@/lib/adminAuth";
 import DeleteConfirm from "@/components/admin/DeleteConfirm";
 import { PHILOSOPHERS } from "@/data/philosophyMap";
 import PageNav from "@/components/PageNav";
-import { MAX_WIDTH, SERIF, SERIF_BODY, MONO, C_DARK, C_LIGHT, RADIUS, SHADOW, TRANSITION, TRACKED, ORNAMENT, type Palette } from "@/lib/theme";
+import { SEMANTIC, MAX_WIDTH, SERIF, SERIF_BODY, MONO, C_DARK, C_LIGHT, RADIUS, SHADOW, TRANSITION, TRACKED, ORNAMENT, type Palette } from "@/lib/theme";
 import SiteFooter from "@/components/SiteFooter";
 import Ornament, { DropCap } from "@/components/Ornament";
 import SectionLabel from "@/components/SectionLabel";
@@ -812,7 +812,7 @@ export default function ResonanzenPage() {
                   <span style={{ fontFamily: MONO, fontSize: "0.5rem", letterSpacing: TRACKED.open, textTransform: "uppercase", color: ENDPOINT_COLOR[entry.endpoint] }}>
                     {ENDPOINT_LABEL[entry.endpoint]}
                     {entry.is_master && (
-                      <span title={`Master-Synthese aus ${entry.variant_count ?? entry.master_of?.length ?? 0} Varianten`} style={{ color: "#7ab898", marginLeft: "0.5rem", fontWeight: 600 }}>
+                      <span title={`Master-Synthese aus ${entry.variant_count ?? entry.master_of?.length ?? 0} Varianten`} style={{ color: SEMANTIC.wachstum, marginLeft: "0.5rem", fontWeight: 600 }}>
                         {ORNAMENT.middot} ◆ MASTER · {entry.variant_count ?? entry.master_of?.length ?? 0} Varianten
                       </span>
                     )}
@@ -849,7 +849,7 @@ export default function ResonanzenPage() {
                         aria-label="Eintrag löschen"
                         style={{
                           fontFamily: MONO, fontSize: "0.6rem",
-                          color: "#c48282", background: "none",
+                          color: SEMANTIC.warnung, background: "none",
                           border: `1px solid ${C.border}`,
                           padding: "0.2rem 0.4rem", cursor: "pointer",
                           minWidth: 28, minHeight: 28, lineHeight: 1,
@@ -1176,8 +1176,8 @@ export default function ResonanzenPage() {
           className="mobile-fade-in"
           style={{
             position: "fixed", bottom: "1rem", left: "50%", transform: "translateX(-50%)",
-            zIndex: 600, background: C.deep, border: "1px solid #c48282",
-            padding: "0.6rem 1rem", fontFamily: MONO, fontSize: "0.6rem", color: "#c48282",
+            zIndex: 600, background: C.deep, border: `1px solid ${SEMANTIC.warnung}`,
+            padding: "0.6rem 1rem", fontFamily: MONO, fontSize: "0.6rem", color: SEMANTIC.warnung,
           }}
         >
           ✕ {deleteError}

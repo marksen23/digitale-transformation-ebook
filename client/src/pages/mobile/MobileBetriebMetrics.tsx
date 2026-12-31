@@ -9,14 +9,14 @@
 import { useState } from "react";
 import { ENDPOINT_LABEL, ENDPOINT_COLOR, type ResonanzIndex } from "@/lib/resonanzenIndex";
 import { Section, Stat, MiniTagCloud, TimeSeries, computeStats, MONO, SERIF, type Palette } from "@/pages/admin/adminShared";
-import { RADIUS } from "@/lib/theme";
+import { SEMANTIC, RADIUS } from "@/lib/theme";
 
 const STATUS_META: Array<[string, string, string]> = [
-  ["published", "veröffentlicht", "#7ab898"],
+  ["published", "veröffentlicht", SEMANTIC.wachstum],
   ["approved", "freigegeben", "#5aacb8"],
   ["pending", "ausstehend", ""], // Akzentfarbe der Palette
   ["raw", "roh", ""], // muted
-  ["rejected", "abgelehnt", "#c48282"],
+  ["rejected", "abgelehnt", SEMANTIC.warnung],
 ];
 
 export default function MobileBetriebMetrics({ C, index }: { C: Palette; index: ResonanzIndex | null }) {

@@ -13,7 +13,7 @@ import { loadErkenntnisCandidates, invalidateErkenntnisCandidates, type Erkenntn
 import { loadErkenntnisse, invalidateErkenntnisse, type Erkenntnis } from "@/lib/erkenntnisse";
 import { invalidateResonanzenIndexCache, loadResonanzenIndexLazy, type ResonanzEntry } from "@/lib/resonanzenIndex";
 import { callAdminAction } from "@/lib/adminAuth";
-import { MONO, SERIF, type Palette } from "@/lib/theme";
+import { SEMANTIC, MONO, SERIF, type Palette } from "@/lib/theme";
 import SectionLabel from "@/components/SectionLabel";
 
 const SITE_RESONANZ = (id: string) => `/resonanz/${encodeURIComponent(id)}`;
@@ -90,7 +90,7 @@ function ErkenntnisRow({ C, cand, onConfirmed }: {
           placeholder={'Kernsatz destillieren (Button) oder selbst formulieren — der eine neue Gedanke in einem Satz.'} style={{ ...input, resize: "vertical" }} />
       </div>
 
-      {msg && <div style={{ marginTop: "0.4rem", fontFamily: MONO, fontSize: "0.55rem", color: "#c48282" }}>{msg}</div>}
+      {msg && <div style={{ marginTop: "0.4rem", fontFamily: MONO, fontSize: "0.55rem", color: SEMANTIC.warnung }}>{msg}</div>}
 
       <div style={{ display: "flex", gap: "0.5rem", marginTop: "0.6rem", flexWrap: "wrap" }}>
         <button onClick={distill} disabled={busy !== null} style={btn(false)}>
@@ -162,7 +162,7 @@ function AutoPublishedSection({ C }: { C: Palette }) {
         <span style={{ fontFamily: MONO, fontSize: "0.72rem" }}>/api/admin/withdraw-erkenntnis</span> und{" "}
         <span style={{ fontFamily: MONO, fontSize: "0.72rem" }}>/api/admin/restore-erkenntnis</span>.
       </p>
-      {msg && <div style={{ marginTop: "0.4rem", fontFamily: MONO, fontSize: "0.55rem", color: "#c48282" }}>{msg}</div>}
+      {msg && <div style={{ marginTop: "0.4rem", fontFamily: MONO, fontSize: "0.55rem", color: SEMANTIC.warnung }}>{msg}</div>}
       {kern === null || masters === null ? (
         <div style={{ marginTop: "0.6rem", fontFamily: MONO, fontSize: "0.6rem", color: C.muted }}>lädt …</div>
       ) : rows.length === 0 ? (

@@ -5,6 +5,7 @@
  * Top-Konzepten, Top-Ankern und durchschnittlicher Antwortlänge.
  * Daten kommen aus /resonanzen-index.json.
  */
+import { SEMANTIC } from "@/lib/theme";
 import { useEffect, useMemo, useState } from "react";
 import {
   loadResonanzenIndex,
@@ -76,7 +77,7 @@ export default function AdminMetricsPage() {
       <Section title="Status-Verteilung (Kuration)" c={C}>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: "0.8rem" }}>
           {(["raw", "pending", "approved", "published", "rejected"] as const).map(s => (
-            <Stat key={s} label={s} value={stats.byStatus[s] ?? 0} color={s === "published" ? "#7ab898" : s === "approved" ? "#5aacb8" : s === "pending" ? C.accent : s === "rejected" ? "#c48282" : C.muted} c={C} />
+            <Stat key={s} label={s} value={stats.byStatus[s] ?? 0} color={s === "published" ? SEMANTIC.wachstum : s === "approved" ? "#5aacb8" : s === "pending" ? C.accent : s === "rejected" ? SEMANTIC.warnung : C.muted} c={C} />
           ))}
         </div>
       </Section>
@@ -229,7 +230,7 @@ function FeedList({ index, c }: { index: ResonanzIndex | null; c: ReturnType<typ
                 {entry.prompt.slice(0, 140)}{entry.prompt.length > 140 ? "…" : ""}
               </div>
               {entry.status !== "raw" && (
-                <span style={{ fontFamily: MONO, fontSize: "0.5rem", color: entry.status === "published" ? "#7ab898" : c.accent, marginTop: "0.2rem", display: "inline-block" }}>
+                <span style={{ fontFamily: MONO, fontSize: "0.5rem", color: entry.status === "published" ? SEMANTIC.wachstum : c.accent, marginTop: "0.2rem", display: "inline-block" }}>
                   ✓ {entry.status}
                 </span>
               )}
