@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T21:48:53.904Z",
+  "generatedAt": "2026-12-27T11:31:23.484Z",
   "drafts": [
     {
       "id": "ERK-103D7AF",
@@ -236,12 +236,12 @@
       "id": "ERK-19GMT87",
       "answerId": "MXOH7PHP-C12971BB",
       "questionSourceId": "MXJ7T77M-2C528A89",
-      "kernsatz": "Erst die bewusste Weigerung, das Unbekannte sofort wegzuparametrisieren, entreißt die Maschine dem Zwang reiner Willensprojektion und verwandelt den Fehler vom Ineffizienzmakel in den rettenden Einspruch des Fremden.",
+      "kernsatz": "Die beharrliche Instandhaltung des Nichtwissens rettet die Reibung des Systems und verwandelt den maschinellen Fehler aus einem zu tilgenden Defekt in die heilsame Unterbrechung totaler Selbstprojektion.",
       "conceptAnchor": "spannung",
-      "distinctness": 0.224,
-      "distilledAt": "2026-12-15T09:14:29.460Z",
+      "distinctness": 0.202,
+      "distilledAt": "2026-12-27T11:31:16.338Z",
       "distilledModel": "gemini-2.5-pro",
-      "sourceHash": "80a7c2ba7fdd274b"
+      "sourceHash": "a99e89a45fd83c23"
     },
     {
       "id": "ERK-1A84TXA",
@@ -269,12 +269,12 @@
       "id": "ERK-1BDEDP0",
       "answerId": "MXPW9O94-46B0E1C1",
       "questionSourceId": "MXOH64RJ-3FD405E8",
-      "kernsatz": "Erst der Abbruch des antizipierten Stroms erzwingt jene Reibung, in der das Subjekt an den Kanten des eigenen Entschlusses die Grenze zur bloßen Werkzeugführung erkennt.",
+      "kernsatz": "Erst das plötzliche Ausbleiben der reibungslosen algorithmischen Empfehlung zwingt das entmündigte Subjekt an die Widerstände des eigenen Denkens zurück, wo sich autonome Urteilskraft von bloßer Verhaltensspiegelung scheidet.",
       "conceptAnchor": "gelassenheit",
-      "distinctness": 0.23,
-      "distilledAt": "2026-12-16T09:03:06.129Z",
+      "distinctness": 0.22,
+      "distilledAt": "2026-12-27T11:31:03.454Z",
       "distilledModel": "gemini-2.5-pro",
-      "sourceHash": "495788131ea25312"
+      "sourceHash": "f28b67bb20370d03"
     },
     {
       "id": "ERK-1BL9FKL",
@@ -489,12 +489,23 @@
       "id": "ERK-1KDB0V5",
       "answerId": "MXOH4LKY-C4CE315B",
       "questionSourceId": "MXJ7Q059-6355C2AD",
-      "kernsatz": "Bedingungsloses Innehalten entzieht die Unterbrechung jeder Verwertung und stiftet mitten im Getriebe der Optimierung eine zweckfreie Zone der Unberechenbarkeit.",
+      "kernsatz": "Das bedingungslose, der Verwertung entzogene Innehalten verwandelt die flüchtige Unterbrechung der Effizienzlogik in das widerständige Fundament einer gemeinsamen, unberechenbaren Lebensform jenseits algorithmischer Zurichtung.",
       "conceptAnchor": "resonanzimperativ",
-      "distinctness": 0.267,
-      "distilledAt": "2026-12-15T09:14:21.282Z",
+      "distinctness": 0.203,
+      "distilledAt": "2026-12-27T11:31:09.767Z",
       "distilledModel": "gemini-2.5-pro",
-      "sourceHash": "c26461b1ed475499"
+      "sourceHash": "45063a302d0b90c0"
+    },
+    {
+      "id": "ERK-1KIJ8MM",
+      "answerId": "MX2ZVNQG-179E1E62",
+      "questionSourceId": "MWCB7L4B-A3A5FE6F",
+      "kernsatz": "Wahre Gelassenheit erwächst erst aus dem radikalen Bruch mit dem Beherrschungsimpuls, wodurch das Loslassen des totalen Verfügbarkeitsdrangs den Weg für ein unverfügbares, resonantes Weltverhältnis freigibt.",
+      "conceptAnchor": "gelassenheit",
+      "distinctness": 0.22,
+      "distilledAt": "2026-12-27T11:31:05.728Z",
+      "distilledModel": "gemini-2.5-pro",
+      "sourceHash": "80f656685513f16b"
     },
     {
       "id": "ERK-1KVSIXE",
@@ -566,12 +577,12 @@
       "id": "ERK-1TKXHDA",
       "answerId": "MXOH64RJ-3FD405E8",
       "questionSourceId": "MXJ7RIB9-1F96470F",
-      "kernsatz": "Der bewusste Umweg gegen die reibungslose Bequemlichkeit kalkulierter Vorschläge behauptet die eigene Urteilskraft als widerständigen Raum unprogrammierbarer Resonanz.",
+      "kernsatz": "Der bewusste, unberechenbare Umweg gegen das Reibungslose der algorithmischen Vorschlagsarchitektur rettet die eigene Urteilskraft als widerständigen Vollzug lebendiger Resonanz vor der schleichenden Selbstaufgabe des Subjekts.",
       "conceptAnchor": "gelassenheit",
-      "distinctness": 0.229,
-      "distilledAt": "2026-12-15T09:14:23.248Z",
+      "distinctness": 0.218,
+      "distilledAt": "2026-12-27T11:31:07.698Z",
       "distilledModel": "gemini-2.5-pro",
-      "sourceHash": "8e6a896bfdb83a06"
+      "sourceHash": "2663b6ba23f3aa13"
     },
     {
       "id": "ERK-1UAT90N",
