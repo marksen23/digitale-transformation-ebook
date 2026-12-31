@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T17:08:58.909Z",
+  "generatedAt": "2026-12-31T17:09:14.691Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1377,6 +1377,17 @@
       "masterAnchor": null,
       "distinctness": 0.212,
       "createdAt": "2026-12-31T17:08:58.693Z",
+      "actor": "admin"
+    },
+    {
+      "id": "ERK-HGIG0J",
+      "kernsatz": "Indem die indifferente Glätte des maschinellen Echos dem Bewusstsein den Widerspruch verweigert, zwingt sie die Urteilskraft zur Selbstbegegnung an der Reibungsfläche eigener, ins Fremde gespiegelter Unschärfe.",
+      "questionSourceId": "MY61KW0Z-238A97E8",
+      "answerId": "MYBB94MM-1CA3D2FA",
+      "conceptAnchor": "dialog",
+      "masterAnchor": null,
+      "distinctness": 0.211,
+      "createdAt": "2026-12-31T17:09:14.367Z",
       "actor": "admin"
     }
   ]
