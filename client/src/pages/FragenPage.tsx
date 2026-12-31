@@ -13,7 +13,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import { useTheme } from "@/contexts/ThemeContext";
-import { C_DARK, C_LIGHT, MAX_WIDTH, MONO, RADIUS, SERIF, DISPLAY, type Palette } from "@/lib/theme";
+import { SEMANTIC, C_DARK, C_LIGHT, MAX_WIDTH, MONO, RADIUS, SERIF, DISPLAY, type Palette } from "@/lib/theme";
 import { loadResonanzenIndexLazy, ENDPOINT_LABEL, ENDPOINT_COLOR, type ResonanzEntry } from "@/lib/resonanzenIndex";
 import {
   formatAnswerScore, loadQuestions, questionCounts, questionStatus, matchesQuestionFilter,
@@ -97,7 +97,7 @@ export default function FragenPage() {
 
         {questions && (
           <div style={{ fontFamily: MONO, fontSize: "0.6rem", letterSpacing: "0.06em", color: c.muted, marginBottom: "1rem" }}>
-            {counts.total} Fragen · <span style={{ color: "#7ab898" }}>{counts.answered} beantwortet</span> · <span style={{ color: c.accentText }}>{counts.open} offen</span>
+            {counts.total} Fragen · <span style={{ color: SEMANTIC.wachstum }}>{counts.answered} beantwortet</span> · <span style={{ color: c.accentText }}>{counts.open} offen</span>
             {counts.followUp > 0 && <> · <span style={{ color: c.textDim }}>{counts.followUp} Anschlussfragen</span></>}
           </div>
         )}
@@ -139,7 +139,7 @@ export default function FragenPage() {
                   <span style={{ fontFamily: MONO, fontSize: "0.52rem", letterSpacing: "0.12em", textTransform: "uppercase", color: epColor(q.endpoint, c.muted) }}>
                     {epLabel(q.endpoint)}
                   </span>
-                  <span style={{ fontFamily: MONO, fontSize: "0.5rem", letterSpacing: "0.08em", textTransform: "uppercase", color: q.answered ? "#7ab898" : c.muted, flexShrink: 0 }}>
+                  <span style={{ fontFamily: MONO, fontSize: "0.5rem", letterSpacing: "0.08em", textTransform: "uppercase", color: q.answered ? SEMANTIC.wachstum : c.muted, flexShrink: 0 }}>
                     {QUESTION_STATUS_LABEL[questionStatus(q)]}{q.answered && q.followUp ? " · Anschlussfrage" : ""}
                   </span>
                 </div>

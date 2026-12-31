@@ -14,8 +14,14 @@
  *
  * `OfflineNotice` kam am 31.12.2026 dazu: fester Grund `#1c1917`, Text `#fafaf9`
  * und Georgia in beiden Themes; jetzt Palette des eigenen Themes wie InstallBanner.
+ *
+ * Die Status-Farben `SEMANTIC.wachstum` (#7ab898) und `SEMANTIC.warnung` (#c48282)
+ * standen am 31.12.2026 an 207 Stellen in 23 Dateien als Hex, und nur
+ * `SectionLabel` las das Token. Seitdem gilt im ganzen Client: das Token oder
+ * nichts. Einzige Ausnahme `data/philosophyMap.ts`: dort ist #c48282 der Farbton
+ * einer philosophischen Tradition, kein Status; gleicher Wert, andere Bedeutung.
  */
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -72,5 +78,25 @@ describe("theme.ts bleibt die einzige Quelle für Schrift und Palette (#294)", (
     expect(code).not.toMatch(/#[0-9a-f]{3,6}\b/i);
     expect(code).toMatch(/useEbookTheme\(\)/);
     expect(code).toMatch(/isDark \? C_DARK : C_LIGHT/);
+  });
+
+  describe("Status-Farben kommen aus SEMANTIC", () => {
+    const STATUS_HEX = /#(7ab898|c48282)\b/i;
+    const ALLOWED = new Set(["lib/theme.ts", "data/philosophyMap.ts"]);
+    const files = readdirSync(ROOT, { recursive: true })
+      .map(String)
+      .filter((f) => /\.tsx?$/.test(f) && !f.includes("__tests__"));
+
+    it("kein Client-File außer theme.ts und philosophyMap.ts schreibt den Hex-Wert", () => {
+      const offenders = files.filter((f) => !ALLOWED.has(f) && STATUS_HEX.test(read(f)));
+      expect(offenders).toEqual([]);
+    });
+
+    it("das Token steht nie als Text in einer Zeichenkette (`\"${SEMANTIC.x}\"`)", () => {
+      // Die Ersetzung vom 31.12.2026 erzeugte genau das an 12 Stellen: in einer
+      // Bedingung innerhalb eines Template-Literals interpoliert `"${…}"` nichts.
+      const offenders = files.filter((f) => /["']\$\{SEMANTIC\.\w+\}["']/.test(read(f)));
+      expect(offenders).toEqual([]);
+    });
   });
 });

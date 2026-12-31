@@ -10,7 +10,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useLocation } from "wouter";
 import { NODES } from "@/data/conceptGraph";
 import { useTheme } from "@/contexts/ThemeContext";
-import { MAX_WIDTH, SERIF, MONO, C_DARK, C_LIGHT, RADIUS, type Palette } from "@/lib/theme";
+import { SEMANTIC, MAX_WIDTH, SERIF, MONO, C_DARK, C_LIGHT, RADIUS, type Palette } from "@/lib/theme";
 import SectionLabel from "@/components/SectionLabel";
 import SiteFooter from "@/components/SiteFooter";
 import WeiterdenkenThread from "@/components/WeiterdenkenThread";
@@ -195,7 +195,7 @@ export default function MeinWerkPage() {
                           <button onClick={() => setExpandedThread(isOpen ? null : thread.id)} style={miniBtn(C, C.accent)}>
                             {isOpen ? "schließen" : "fortsetzen"}
                           </button>
-                          <button onClick={() => handleDeleteThread(thread.id)} style={miniBtn(C, "#c48282")} title="Faden löschen">⌫</button>
+                          <button onClick={() => handleDeleteThread(thread.id)} style={miniBtn(C, SEMANTIC.warnung)} title="Faden löschen">⌫</button>
                         </div>
                       </div>
                       <div inert={!isOpen} style={{ display: "grid", gridTemplateRows: isOpen ? "1fr" : "0fr", transition: "grid-template-rows 0.24s ease" }}>
@@ -347,7 +347,7 @@ export default function MeinWerkPage() {
             {!confirmReset ? (
               <button
                 onClick={() => setConfirmReset(true)}
-                style={{ fontFamily: MONO, fontSize: "0.55rem", color: "#c48282", background: "none", border: "1px solid #c48282", padding: "0.4rem 0.7rem", cursor: "pointer", minHeight: 36 }}
+                style={{ fontFamily: MONO, fontSize: "0.55rem", color: SEMANTIC.warnung, background: "none", border: `1px solid ${SEMANTIC.warnung}`, padding: "0.4rem 0.7rem", cursor: "pointer", minHeight: 36 }}
               >
                 ⌫ zurücksetzen
               </button>
@@ -355,7 +355,7 @@ export default function MeinWerkPage() {
               <>
                 <button
                   onClick={handleReset}
-                  style={{ fontFamily: MONO, fontSize: "0.55rem", color: "#fff", background: "#c48282", border: "1px solid #c48282", padding: "0.4rem 0.7rem", cursor: "pointer", minHeight: 36 }}
+                  style={{ fontFamily: MONO, fontSize: "0.55rem", color: "#fff", background: SEMANTIC.warnung, border: `1px solid ${SEMANTIC.warnung}`, padding: "0.4rem 0.7rem", cursor: "pointer", minHeight: 36 }}
                 >
                   Wirklich löschen?
                 </button>

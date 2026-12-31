@@ -27,7 +27,7 @@ import {
   yearToY, pointOnCubicBezier, seededRng,
   type Palette,
 } from "./shared";
-import { DISPLAY, SERIF_BODY, TRACKED, ORNAMENT, PAPER } from "@/lib/theme";
+import { SEMANTIC, DISPLAY, SERIF_BODY, TRACKED, ORNAMENT, PAPER } from "@/lib/theme";
 import { useInteractiveCanvas } from "@/hooks/useInteractiveCanvas";
 import Ornament, { DropCap } from "@/components/Ornament";
 import FocusOverlay from "@/components/FocusOverlay";
@@ -207,7 +207,7 @@ export function Timeline({ philosophers, allPhilosophers, selectedId, onSelect, 
               key={i}
               d={d}
               fill="none"
-              stroke={isReceives ? tradColor : "#c48282"}
+              stroke={isReceives ? tradColor : SEMANTIC.warnung}
               strokeWidth="0.8"
               strokeDasharray={isReceives ? undefined : "1.5,1"}
               opacity="0.7"
@@ -374,7 +374,7 @@ export function NetworkView({ philosophers, allPhilosophers, selectedId, onSelec
             </marker>
           ))}
           <marker id="arrow-critique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="#c48282" />
+            <path d="M 0 0 L 10 5 L 0 10 z" fill={SEMANTIC.warnung} />
           </marker>
         </defs>
 
@@ -435,7 +435,7 @@ export function NetworkView({ philosophers, allPhilosophers, selectedId, onSelec
           const d = `M ${from.x} ${from.y} Q ${cx} ${cy} ${to.x} ${to.y}`;
 
           const tradColor = getTradition(getPhilosopher(edge.toId)?.tradition ?? "wissenschaft")?.color ?? c.accent;
-          const stroke = edge.type === "receives" ? tradColor : "#c48282";
+          const stroke = edge.type === "receives" ? tradColor : SEMANTIC.warnung;
           const opacity = isHighlighted ? 0.65 : 0.12;
           const markerEnd = edge.type === "receives"
             ? `url(#arrow-${getPhilosopher(edge.toId)?.tradition ?? "wissenschaft"})`
@@ -985,7 +985,7 @@ export function ConstellationView({ philosophers, allPhilosophers, selectedId, o
               key={i}
               x1={fromPos.x} y1={fromPos.y}
               x2={toPos.x} y2={toPos.y}
-              stroke={link.type === "receives" ? "#f59e0b" : "#c48282"}
+              stroke={link.type === "receives" ? "#f59e0b" : SEMANTIC.warnung}
               strokeWidth="0.7"
               strokeDasharray={link.type === "receives" ? undefined : "3,2"}
               opacity={0.5}
@@ -2012,7 +2012,7 @@ export function RootsView({ philosophers, allPhilosophers, selectedId, onSelect,
             <path
               key={i}
               d={d}
-              stroke={link.type === "receives" ? "#f59e0b" : "#c48282"}
+              stroke={link.type === "receives" ? "#f59e0b" : SEMANTIC.warnung}
               strokeWidth="1"
               strokeDasharray={link.type === "receives" ? "4,2" : "2,2"}
               fill="none"

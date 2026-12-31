@@ -17,7 +17,7 @@
 import PublicNotice from "@/components/PublicNotice";
 import { useMemo, useState } from "react";
 import type { Palette } from "@/lib/theme";
-import { MONO, SERIF, RADIUS } from "@/lib/theme";
+import { SEMANTIC, MONO, SERIF, RADIUS } from "@/lib/theme";
 import { track } from "@/lib/trajectory";
 import CitedSourcesFooter, { type CitedSource } from "@/components/CitedSourcesFooter";
 import { saveThread, type ThreadStep } from "@/lib/threadStore";
@@ -225,7 +225,7 @@ export default function WeiterdenkenThread({ c, initialQuestion, focus, focusedN
           const isLeser = e.kind === "leser";
           return (
             <div key={i} className="panel-appear" style={{ paddingLeft: "0.6rem" }}>
-              <div style={{ fontFamily: MONO, fontSize: "0.46rem", letterSpacing: "0.12em", textTransform: "uppercase", color: isLeser ? "#7ab898" : c.muted, marginBottom: "0.2rem" }}>
+              <div style={{ fontFamily: MONO, fontSize: "0.46rem", letterSpacing: "0.12em", textTransform: "uppercase", color: isLeser ? SEMANTIC.wachstum : c.muted, marginBottom: "0.2rem" }}>
                 {isLeser ? "◇ Du" : "◈ Weitergedacht"}
               </div>
               {e.text.split(/\n\n+/).map((para, pi) => (
@@ -242,7 +242,7 @@ export default function WeiterdenkenThread({ c, initialQuestion, focus, focusedN
       </div>
 
       {error && (
-        <div style={{ marginTop: "0.5rem", fontFamily: MONO, fontSize: "0.55rem", color: "#c48282" }}>{error}</div>
+        <div style={{ marginTop: "0.5rem", fontFamily: MONO, fontSize: "0.55rem", color: SEMANTIC.warnung }}>{error}</div>
       )}
 
       {/* Aktionsbereich — abhängig vom letzten Eintrag */}
@@ -269,7 +269,7 @@ export default function WeiterdenkenThread({ c, initialQuestion, focus, focusedN
               <button
                 onClick={selbstDenken}
                 disabled={!draft.trim()}
-                style={actionBtn(c, draft.trim() ? "#7ab898" : c.muted, false)}
+                style={actionBtn(c, draft.trim() ? SEMANTIC.wachstum : c.muted, false)}
               >
                 ◇ Selbst denken
               </button>
@@ -297,8 +297,8 @@ export default function WeiterdenkenThread({ c, initialQuestion, focus, focusedN
             onClick={handleSave}
             style={{
               fontFamily: MONO, fontSize: "0.55rem", letterSpacing: "0.1em", textTransform: "uppercase",
-              color: justSaved ? "#7ab898" : c.textDim,
-              background: "none", border: `1px solid ${justSaved ? "#7ab898" : c.border}`,
+              color: justSaved ? SEMANTIC.wachstum : c.textDim,
+              background: "none", border: `1px solid ${justSaved ? SEMANTIC.wachstum : c.border}`,
               padding: "0.35rem 0.65rem", cursor: "pointer", minHeight: 30, borderRadius: RADIUS.micro,
             }}
             title={savedId ? "Gespeicherten Faden aktualisieren" : "Faden in Mein Werk sichern"}

@@ -17,7 +17,7 @@ import { Mic, MicOff } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, Link } from "wouter";
 import { useLocaleRouteParams } from "@/lib/localePath";
-import { SERIF, SERIF_BODY, MONO, C_DARK, C_LIGHT, PAPER, TRACKED, ORNAMENT, MAX_WIDTH, RADIUS, TRANSITION, type Palette } from "@/lib/theme";
+import { SEMANTIC, SERIF, SERIF_BODY, MONO, C_DARK, C_LIGHT, PAPER, TRACKED, ORNAMENT, MAX_WIDTH, RADIUS, TRANSITION, type Palette } from "@/lib/theme";
 import { useTheme } from "@/contexts/ThemeContext";
 import SectionLabel from "@/components/SectionLabel";
 import SiteFooter from "@/components/SiteFooter";
@@ -1207,7 +1207,7 @@ export function PassageResonanzModal({
             )}
 
             {error && (
-              <div style={{ fontFamily: MONO, fontSize: "0.55rem", color: "#c48282", marginBottom: "0.6rem" }}>
+              <div style={{ fontFamily: MONO, fontSize: "0.55rem", color: SEMANTIC.warnung, marginBottom: "0.6rem" }}>
                 ✕ {error}
               </div>
             )}
@@ -1237,7 +1237,7 @@ export function PassageResonanzModal({
 
         {result && (
           <>
-            <div style={{ fontFamily: MONO, fontSize: "0.5rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "#7ab898", marginBottom: "0.5rem" }}>
+            <div style={{ fontFamily: MONO, fontSize: "0.5rem", letterSpacing: "0.1em", textTransform: "uppercase", color: SEMANTIC.wachstum, marginBottom: "0.5rem" }}>
               ✓ Resonanz erzeugt · ID {result.entryId}
             </div>
             <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: "0.95rem", color: C.text, lineHeight: 1.6, whiteSpace: "pre-wrap", marginBottom: "1rem" }}>

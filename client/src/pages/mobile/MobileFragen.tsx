@@ -8,7 +8,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useLocation } from "wouter";
 import { useTheme } from "@/contexts/ThemeContext";
-import { C_DARK, C_LIGHT, DISPLAY, MONO, SERIF, RADIUS } from "@/lib/theme";
+import { SEMANTIC, C_DARK, C_LIGHT, DISPLAY, MONO, SERIF, RADIUS } from "@/lib/theme";
 import {
   loadResonanzenIndexLazy, ENDPOINT_LABEL, ENDPOINT_COLOR,
   type ResonanzEntry,
@@ -65,7 +65,7 @@ export default function MobileFragen() {
 
       {questions && (
         <div style={{ fontFamily: MONO, fontSize: 9.5, letterSpacing: "0.06em", color: C.muted, marginBottom: 12 }}>
-          {counts.total} Fragen · <span style={{ color: "#7ab898" }}>{counts.answered} beantwortet</span> · <span style={{ color: C.accentText }}>{counts.open} offen</span>
+          {counts.total} Fragen · <span style={{ color: SEMANTIC.wachstum }}>{counts.answered} beantwortet</span> · <span style={{ color: C.accentText }}>{counts.open} offen</span>
           {counts.followUp > 0 && <> · <span style={{ color: C.textDim }}>{counts.followUp} Anschlussfragen</span></>}
         </div>
       )}
@@ -101,7 +101,7 @@ export default function MobileFragen() {
               >
                 {epLabel(q.endpoint)}{q.anchor?.includes(":") ? ` · ${q.anchor.split(":").slice(1).join(":")}` : ""}
               </button>
-              <span style={{ fontFamily: MONO, fontSize: 8.5, letterSpacing: "0.08em", textTransform: "uppercase", color: q.answered ? "#7ab898" : C.muted, flexShrink: 0 }}>
+              <span style={{ fontFamily: MONO, fontSize: 8.5, letterSpacing: "0.08em", textTransform: "uppercase", color: q.answered ? SEMANTIC.wachstum : C.muted, flexShrink: 0 }}>
                 {QUESTION_STATUS_LABEL[questionStatus(q)]}{q.answered && q.followUp ? " · Anschluss" : ""}
               </span>
             </div>

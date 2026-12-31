@@ -7,6 +7,7 @@
  *   /resonanzen-drift-report.json      (Vergleich gegen letzten Snapshot)
  *   /api/admin/check                   (Heartbeat als Auth-Probe)
  */
+import { SEMANTIC } from "@/lib/theme";
 import { useEffect, useState } from "react";
 import {
   loadResonanzenIndex,
@@ -412,13 +413,13 @@ export default function AdminHealthPage() {
             <Stat
               label="Status"
               value={heartbeat.ok ? "✓ online" : "✕ offline"}
-              color={heartbeat.ok ? "#7ab898" : "#c48282"}
+              color={heartbeat.ok ? SEMANTIC.wachstum : SEMANTIC.warnung}
               c={C}
             />
             <Stat
               label="Latenz"
               value={heartbeat.latencyMs >= 0 ? `${heartbeat.latencyMs} ms` : "—"}
-              color={heartbeat.latencyMs < 0 ? "#c48282" : heartbeat.latencyMs > 800 ? C.accentText : "#7ab898"}
+              color={heartbeat.latencyMs < 0 ? SEMANTIC.warnung : heartbeat.latencyMs > 800 ? C.accentText : SEMANTIC.wachstum}
               c={C}
             />
             <Stat
@@ -445,7 +446,7 @@ export default function AdminHealthPage() {
             : e === "not_configured" ? "— kein Key gesetzt"
             : e === "unreachable" ? "✕ nicht erreichbar"
             : "lädt …";
-          const color = e === "ok" ? "#7ab898" : e === "quota_exhausted" ? C.accentText : e === undefined ? C.muted : "#c48282";
+          const color = e === "ok" ? SEMANTIC.wachstum : e === "quota_exhausted" ? C.accentText : e === undefined ? C.muted : SEMANTIC.warnung;
           const ki = embedHealth?.working_key_index;
           const keyLabel = ki == null ? "—" : ki < 0 ? "alle tot" : ki === 0 ? "primär" : `Fallback #${ki}`;
           return (
@@ -453,7 +454,7 @@ export default function AdminHealthPage() {
               <Stat label="Embedding-API" value={label} color={color} c={C} />
               <Stat label="Keys verfügbar" value={String(embedHealth?.keys_available ?? "—")} color={C.muted} c={C} />
               <Stat label="Aktiver Key" value={keyLabel} color={ki && ki > 0 ? C.accentText : C.muted} c={C} />
-              <Stat label="Vektor-Dim" value={embedHealth?.embedding_dim ? String(embedHealth.embedding_dim) : "—"} color={embedHealth?.embedding_dim === 3072 ? "#7ab898" : C.muted} c={C} />
+              <Stat label="Vektor-Dim" value={embedHealth?.embedding_dim ? String(embedHealth.embedding_dim) : "—"} color={embedHealth?.embedding_dim === 3072 ? SEMANTIC.wachstum : C.muted} c={C} />
             </div>
           );
         })()}
@@ -468,11 +469,11 @@ export default function AdminHealthPage() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "0.6rem" }}>
             {embedFiles.map(f => (
               <div key={f.path} style={{
-                border: `1px solid ${f.exists ? C.border : "#c48282"}`,
+                border: `1px solid ${f.exists ? C.border : SEMANTIC.warnung}`,
                 padding: "0.6rem 0.7rem",
                 background: f.exists ? "transparent" : "rgba(196,130,130,0.06)",
               }}>
-                <div style={{ fontFamily: MONO, fontSize: "0.62rem", letterSpacing: "0.08em", textTransform: "uppercase", color: f.exists ? C.text : "#c48282", marginBottom: "0.3rem" }}>
+                <div style={{ fontFamily: MONO, fontSize: "0.62rem", letterSpacing: "0.08em", textTransform: "uppercase", color: f.exists ? C.text : SEMANTIC.warnung, marginBottom: "0.3rem" }}>
                   {f.exists ? "◆" : "○"} {f.name}
                 </div>
                 <div style={{ fontFamily: MONO, fontSize: "0.7rem", color: C.muted }}>
@@ -510,7 +511,7 @@ export default function AdminHealthPage() {
               <Stat
                 label="Errors"
                 value={validationReport.errors}
-                color={validationReport.errors > 0 ? "#c48282" : "#7ab898"}
+                color={validationReport.errors > 0 ? SEMANTIC.warnung : SEMANTIC.wachstum}
                 c={C}
               />
               <Stat
@@ -540,9 +541,9 @@ export default function AdminHealthPage() {
           <>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(120px, 1fr))", gap: "0.8rem", marginBottom: "0.6rem" }}>
               <Stat label="Geprüft" value={holdoutReport.checked} color={C.accentText} c={C} />
-              <Stat label="Stabil" value={holdoutReport.stable} color="#7ab898" c={C} />
+              <Stat label="Stabil" value={holdoutReport.stable} color={SEMANTIC.wachstum} c={C} />
               <Stat label="Verschoben" value={holdoutReport.shifted} color={C.accentText} c={C} />
-              <Stat label="Drift" value={holdoutReport.drifted} color={holdoutReport.drifted > 0 ? "#c48282" : C.muted} c={C} />
+              <Stat label="Drift" value={holdoutReport.drifted} color={holdoutReport.drifted > 0 ? SEMANTIC.warnung : C.muted} c={C} />
             </div>
             <p style={{ fontFamily: MONO, fontSize: "0.55rem", color: C.muted, margin: "0 0 0.5rem 0" }}>
               Letzter Check: {new Date(holdoutReport.generatedAt).toLocaleString("de-DE")}
@@ -561,7 +562,7 @@ export default function AdminHealthPage() {
                   <div key={d.id} style={{ background: C.surface, border: `1px solid ${C.border}`, padding: "0.6rem 0.8rem", fontFamily: MONO, fontSize: "0.55rem" }}>
                     <div style={{ color: C.text, marginBottom: "0.3rem" }}>
                       <a href={`/resonanzen?id=${d.id}`} target="_blank" rel="noreferrer" style={{ color: C.accentText, textDecoration: "none" }}>{d.id}</a>
-                      <span style={{ marginLeft: "0.5rem", color: "#c48282" }}>overlap = {d.overlap}/3</span>
+                      <span style={{ marginLeft: "0.5rem", color: SEMANTIC.warnung }}>overlap = {d.overlap}/3</span>
                     </div>
                     <div style={{ color: C.muted, lineHeight: 1.5 }}>
                       <div>baseline: {d.baseline.join(", ") || "—"}</div>
@@ -596,7 +597,7 @@ export default function AdminHealthPage() {
           const ENDPOINT_COLOR_LOCAL: Record<string, string> = {
             "analyse": "#5aacb8",
             "path-analyse": "#5aacb8",
-            "graph-chat": "#7ab898",
+            "graph-chat": SEMANTIC.wachstum,
             "chapter": "#c8a87a",
             "enkidu": "#f59e0b",
             "translate": "#9a88b8",
@@ -611,7 +612,7 @@ export default function AdminHealthPage() {
             <>
               <p style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: "0.85rem", color: C.textDim, lineHeight: 1.5, marginTop: 0, marginBottom: "0.9rem" }}>
                 {corpusMap.stats.total} Einträge projiziert via {corpusMap.method} ({corpusMap.params.nNeighbors} Nachbarn) ·{" "}
-                <strong style={{ color: "#c48282" }}>{corpusMap.stats.outliers} Außenseiter</strong> (Distanz vom Centroid &gt;2σ).
+                <strong style={{ color: SEMANTIC.warnung }}>{corpusMap.stats.outliers} Außenseiter</strong> (Distanz vom Centroid &gt;2σ).
                 Nähe in der Karte = semantische Nähe im 3072-dim Embedding-Raum.
                 Klick auf einen Punkt öffnet den Eintrag.
               </p>
@@ -625,7 +626,7 @@ export default function AdminHealthPage() {
                   </span>
                 ))}
                 <span style={{ display: "flex", alignItems: "center", gap: "0.3rem", color: C.muted, marginLeft: "auto" }}>
-                  <span style={{ width: 9, height: 9, borderRadius: "50%", background: "transparent", border: "1.5px solid #c48282" }} />
+                  <span style={{ width: 9, height: 9, borderRadius: "50%", background: "transparent", border: `1.5px solid ${SEMANTIC.warnung}` }} />
                   Außenseiter
                 </span>
               </div>
@@ -658,7 +659,7 @@ export default function AdminHealthPage() {
                           cx={tx(p.x)} cy={ty(p.y)}
                           r={isHover ? r + 2 : r}
                           fill={p.isOutlier ? "transparent" : color}
-                          stroke={p.isOutlier ? "#c48282" : p.isMaster ? "#7ab898" : color}
+                          stroke={p.isOutlier ? SEMANTIC.warnung : p.isMaster ? SEMANTIC.wachstum : color}
                           strokeWidth={p.isOutlier || p.isMaster ? 1.5 : 0.5}
                           opacity={isHover ? 1 : 0.75}
                           onMouseEnter={() => setMapHoverPoint(p)}
@@ -681,8 +682,8 @@ export default function AdminHealthPage() {
                   }}>
                     <div style={{ color: ENDPOINT_COLOR_LOCAL[mapHoverPoint.endpoint] ?? C.accentText, marginBottom: "0.3rem" }}>
                       {mapHoverPoint.endpoint}
-                      {mapHoverPoint.isMaster && <span style={{ color: "#7ab898" }}> · ◆ MASTER</span>}
-                      {mapHoverPoint.isOutlier && <span style={{ color: "#c48282" }}> · Außenseiter</span>}
+                      {mapHoverPoint.isMaster && <span style={{ color: SEMANTIC.wachstum }}> · ◆ MASTER</span>}
+                      {mapHoverPoint.isOutlier && <span style={{ color: SEMANTIC.warnung }}> · Außenseiter</span>}
                     </div>
                     <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: "0.78rem", color: C.text, lineHeight: 1.4 }}>
                       {mapHoverPoint.promptPreview}
@@ -745,7 +746,7 @@ export default function AdminHealthPage() {
               <Stat
                 label="Spannungen"
                 value={tensions.tensionsFound}
-                color={tensions.tensionsFound === 0 ? "#7ab898" : "#c48282"}
+                color={tensions.tensionsFound === 0 ? SEMANTIC.wachstum : SEMANTIC.warnung}
                 c={C}
               />
               <Stat
@@ -756,7 +757,7 @@ export default function AdminHealthPage() {
               />
             </div>
             {tensions.tensionsFound === 0 ? (
-              <p style={{ fontFamily: MONO, fontSize: "0.6rem", color: "#7ab898" }}>
+              <p style={{ fontFamily: MONO, fontSize: "0.6rem", color: SEMANTIC.wachstum }}>
                 ✓ keine Spannungen unter Schwelle (cos &lt; 0.55)
               </p>
             ) : (
@@ -775,7 +776,7 @@ export default function AdminHealthPage() {
                           <span style={{ fontFamily: MONO, fontSize: "0.55rem", letterSpacing: "0.1em", textTransform: "uppercase", color: ENDPOINT_COLOR[t.endpoint] }}>
                             {ENDPOINT_LABEL[t.endpoint]} · {t.anchor}
                           </span>
-                          <span style={{ fontFamily: MONO, fontSize: "0.55rem", color: t.similarity < 0.4 ? "#c48282" : C.accentText }}>
+                          <span style={{ fontFamily: MONO, fontSize: "0.55rem", color: t.similarity < 0.4 ? SEMANTIC.warnung : C.accentText }}>
                             cos = {t.similarity.toFixed(3)}
                           </span>
                         </div>
@@ -887,7 +888,7 @@ export default function AdminHealthPage() {
                             title={`Belege ${r.evidence} · Umfeld ${r.degree} · Streuung ${r.spread} · Herkunft ${r.endpointSpread} · Dauer ${r.persistence}/${r.runs} Punkte · Dichte ${r.lift}× · getragen seit ${r.firstSeen}`}
                             style={{
                               fontFamily: MONO, fontSize: "0.5rem", letterSpacing: "0.08em",
-                              textTransform: "uppercase", color: "#7ab898",
+                              textTransform: "uppercase", color: SEMANTIC.wachstum,
                               border: "1px solid rgba(122,184,152,0.4)", padding: "0.15rem 0.4rem",
                             }}
                           >
@@ -925,7 +926,7 @@ export default function AdminHealthPage() {
                         disabled={promoting === pairKey(c.source, c.target)}
                         style={{
                           fontFamily: MONO, fontSize: "0.5rem", letterSpacing: "0.08em",
-                          textTransform: "uppercase", color: "#7ab898",
+                          textTransform: "uppercase", color: SEMANTIC.wachstum,
                           background: "none", textDecoration: "none",
                           padding: "0.3rem 0.5rem",
                           border: "1px solid rgba(122,184,152,0.4)",
@@ -940,7 +941,7 @@ export default function AdminHealthPage() {
                 })}
               </div>
               {promoteMsg && (
-                <p style={{ fontFamily: MONO, fontSize: "0.55rem", color: promoteMsg.startsWith("Fehler") ? "#c48282" : "#7ab898", marginTop: "0.6rem" }}>
+                <p style={{ fontFamily: MONO, fontSize: "0.55rem", color: promoteMsg.startsWith("Fehler") ? SEMANTIC.warnung : SEMANTIC.wachstum, marginTop: "0.6rem" }}>
                   {promoteMsg}
                 </p>
               )}
@@ -996,7 +997,7 @@ export default function AdminHealthPage() {
             <div style={{ marginBottom: "0.6rem" }}>
               <span style={{
                 fontFamily: MONO, fontSize: "0.65rem", letterSpacing: "0.1em", textTransform: "uppercase",
-                color: driftReport.status === "stable" ? "#7ab898" : driftReport.status === "drift-alarm" ? "#c48282" : C.accentText,
+                color: driftReport.status === "stable" ? SEMANTIC.wachstum : driftReport.status === "drift-alarm" ? SEMANTIC.warnung : C.accentText,
               }}>
                 {driftReport.status === "stable" && "✓ stable"}
                 {driftReport.status === "drift-warning" && "⚠ warning"}
@@ -1012,7 +1013,7 @@ export default function AdminHealthPage() {
             {driftReport.issues && driftReport.issues.length > 0 && (
               <ul style={{ fontFamily: MONO, fontSize: "0.62rem", color: C.text, paddingLeft: "1.2rem", lineHeight: 1.6, margin: "0.4rem 0" }}>
                 {driftReport.issues.map((i, idx) => (
-                  <li key={idx} style={{ color: i.level === "alarm" ? "#c48282" : C.accentText }}>
+                  <li key={idx} style={{ color: i.level === "alarm" ? SEMANTIC.warnung : C.accentText }}>
                     [{i.rule}] {i.detail}
                   </li>
                 ))}
@@ -1091,14 +1092,14 @@ function CoherencePanel({ report, entries, expanded, onToggleExpanded, c }: {
   return (
     <>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: "0.8rem", marginBottom: "0.8rem" }}>
-        <Stat label="Echo-Cluster" value={report.clusters.length} color={report.clusters.length > 0 ? "#e8c870" : "#7ab898"} c={c} />
+        <Stat label="Echo-Cluster" value={report.clusters.length} color={report.clusters.length > 0 ? "#e8c870" : SEMANTIC.wachstum} c={c} />
         <Stat label="Einträge mit Echos" value={report.entriesWithEchoes} color={c.accentText} c={c} />
-        <Stat label="Werk-Drift-Verdacht" value={report.driftCandidates} color={report.driftCandidates > 0 ? "#c48282" : "#7ab898"} c={c} />
+        <Stat label="Werk-Drift-Verdacht" value={report.driftCandidates} color={report.driftCandidates > 0 ? SEMANTIC.warnung : SEMANTIC.wachstum} c={c} />
         {report.voiceStats && (
           <Stat
             label="Werk-Median"
             value={(report.voiceStats.median * 100).toFixed(0) + "%"}
-            color={report.voiceStats.median > 0.65 ? "#7ab898" : report.voiceStats.median > 0.55 ? c.accentText : "#c48282"}
+            color={report.voiceStats.median > 0.65 ? SEMANTIC.wachstum : report.voiceStats.median > 0.55 ? c.accentText : SEMANTIC.warnung}
             c={c}
           />
         )}
@@ -1106,7 +1107,7 @@ function CoherencePanel({ report, entries, expanded, onToggleExpanded, c }: {
           <Stat
             label="Buch-Median"
             value={(report.corpusVoiceStats.median * 100).toFixed(0) + "%"}
-            color={report.corpusVoiceStats.median > 0.6 ? "#7ab898" : report.corpusVoiceStats.median > 0.45 ? c.accentText : "#c48282"}
+            color={report.corpusVoiceStats.median > 0.6 ? SEMANTIC.wachstum : report.corpusVoiceStats.median > 0.45 ? c.accentText : SEMANTIC.warnung}
             c={c}
           />
         )}
@@ -1198,18 +1199,18 @@ function CoherencePanel({ report, entries, expanded, onToggleExpanded, c }: {
                     href={`/resonanzen?id=${e.id}`}
                     style={{
                       display: "block",
-                      background: c.surface, border: `1px solid #c48282`, borderRadius: 6,
+                      background: c.surface, border: `1px solid ${SEMANTIC.warnung}`, borderRadius: 6,
                       padding: "0.5rem 0.7rem", textDecoration: "none",
                     }}
                   >
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "0.4rem", marginBottom: "0.25rem" }}>
-                      <span style={{ fontFamily: MONO, fontSize: "0.55rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "#c48282" }}>
+                      <span style={{ fontFamily: MONO, fontSize: "0.55rem", letterSpacing: "0.1em", textTransform: "uppercase", color: SEMANTIC.warnung }}>
                         {e.endpoint} · {e.anchor}
                       </span>
-                      <span style={{ fontFamily: MONO, fontSize: "0.6rem", color: "#c48282", display: "inline-flex", gap: "0.5rem", alignItems: "baseline" }}>
+                      <span style={{ fontFamily: MONO, fontSize: "0.6rem", color: SEMANTIC.warnung, display: "inline-flex", gap: "0.5rem", alignItems: "baseline" }}>
                         <span title="Werkstreue-Score: Distanz zum Centroid kuratierter Einträge">werk {((e.werkVoiceScore ?? 0) * 100).toFixed(0)}%</span>
                         {typeof e.corpusVoiceScore === "number" && (
-                          <span title="Buchstreue-Score: max Cosine zu Kapitel-Embeddings" style={{ color: e.corpusVoiceScore < 0.4 ? "#c48282" : c.muted }}>
+                          <span title="Buchstreue-Score: max Cosine zu Kapitel-Embeddings" style={{ color: e.corpusVoiceScore < 0.4 ? SEMANTIC.warnung : c.muted }}>
                             · buch {((e.corpusVoiceScore) * 100).toFixed(0)}%
                           </span>
                         )}
@@ -1243,7 +1244,7 @@ function IngestPanel({ result, c }: { result: AsyncResult<ResonanzHealth>; c: Re
   const hasActivity = h.successCount > 0 || h.failureCount > 0;
   // Status-Diagnose: kaputt, wenn Token fehlt, oder wenn nur Fehler/Skips
   const broken = !tokenOk || (hasActivity && h.successCount === 0);
-  const statusColor = broken ? "#c48282" : !hasActivity ? c.muted : "#7ab898";
+  const statusColor = broken ? SEMANTIC.warnung : !hasActivity ? c.muted : SEMANTIC.wachstum;
   const statusLabel = !tokenOk
     ? "✗ Token fehlt"
     : !hasActivity
@@ -1256,9 +1257,9 @@ function IngestPanel({ result, c }: { result: AsyncResult<ResonanzHealth>; c: Re
     <>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: "0.8rem", marginBottom: "0.8rem" }}>
         <Stat label="Pipeline-Status" value={statusLabel} color={statusColor} c={c} />
-        <Stat label="Erfolgreich gelogged" value={h.successCount} color="#7ab898" c={c} />
-        <Stat label="Fehlgeschlagen" value={h.failureCount} color={h.failureCount > 0 ? "#c48282" : c.muted} c={c} />
-        <Stat label="Übersprungen (kein Token)" value={h.skippedNoToken} color={h.skippedNoToken > 0 ? "#c48282" : c.muted} c={c} />
+        <Stat label="Erfolgreich gelogged" value={h.successCount} color={SEMANTIC.wachstum} c={c} />
+        <Stat label="Fehlgeschlagen" value={h.failureCount} color={h.failureCount > 0 ? SEMANTIC.warnung : c.muted} c={c} />
+        <Stat label="Übersprungen (kein Token)" value={h.skippedNoToken} color={h.skippedNoToken > 0 ? SEMANTIC.warnung : c.muted} c={c} />
         <Stat label="Übersprungen (Spam)" value={h.skippedSpamFilter} color={c.muted} c={c} />
       </div>
       <div style={{ fontFamily: MONO, fontSize: "0.55rem", color: c.muted, letterSpacing: "0.05em", marginBottom: "0.4rem" }}>
@@ -1273,11 +1274,11 @@ function IngestPanel({ result, c }: { result: AsyncResult<ResonanzHealth>; c: Re
       )}
       {h.indexUpdater && (
         <div style={{ fontFamily: MONO, fontSize: "0.55rem", color: c.muted, letterSpacing: "0.05em", marginBottom: "0.5rem" }}>
-          Index-Append: <span style={{ color: "#7ab898" }}>{h.indexUpdater.appendSuccessCount} ✓</span>
-          {h.indexUpdater.appendFailureCount > 0 && <> · <span style={{ color: "#c48282" }}>{h.indexUpdater.appendFailureCount} ✗</span></>}
+          Index-Append: <span style={{ color: SEMANTIC.wachstum }}>{h.indexUpdater.appendSuccessCount} ✓</span>
+          {h.indexUpdater.appendFailureCount > 0 && <> · <span style={{ color: SEMANTIC.warnung }}>{h.indexUpdater.appendFailureCount} ✗</span></>}
           {h.indexUpdater.lastAppend && <> · letzter: <span style={{ color: c.text }}>{h.indexUpdater.lastAppend.id}</span></>}
           {h.indexUpdater.lastAppendError && (
-            <div style={{ color: "#c48282", fontStyle: "italic", marginTop: "0.2rem" }}>
+            <div style={{ color: SEMANTIC.warnung, fontStyle: "italic", marginTop: "0.2rem" }}>
               ⚠ {h.indexUpdater.lastAppendError.reason}
             </div>
           )}
@@ -1285,7 +1286,7 @@ function IngestPanel({ result, c }: { result: AsyncResult<ResonanzHealth>; c: Re
       )}
       {h.lastSuccess && (
         <div style={{ background: c.surface, border: `1px solid ${c.border}`, padding: "0.5rem 0.7rem", marginBottom: "0.4rem" }}>
-          <SectionLabel c={c} color="#7ab898" size="sm" tracking="tight" marginBottom="0.25rem">
+          <SectionLabel c={c} color={SEMANTIC.wachstum} size="sm" tracking="tight" marginBottom="0.25rem">
             Letzter Erfolg
           </SectionLabel>
           <div style={{ fontFamily: MONO, fontSize: "0.6rem", color: c.text }}>
@@ -1294,8 +1295,8 @@ function IngestPanel({ result, c }: { result: AsyncResult<ResonanzHealth>; c: Re
         </div>
       )}
       {h.lastFailure && (
-        <div style={{ background: c.surface, border: `1px solid #c48282`, padding: "0.5rem 0.7rem" }}>
-          <SectionLabel c={c} color="#c48282" size="sm" tracking="tight" marginBottom="0.25rem">
+        <div style={{ background: c.surface, border: `1px solid ${SEMANTIC.warnung}`, padding: "0.5rem 0.7rem" }}>
+          <SectionLabel c={c} color={SEMANTIC.warnung} size="sm" tracking="tight" marginBottom="0.25rem">
             Letzter Fehler
           </SectionLabel>
           <div style={{ fontFamily: MONO, fontSize: "0.6rem", color: c.text, marginBottom: "0.25rem" }}>
@@ -1409,9 +1410,9 @@ function WorkflowRuns({ c, refreshKey }: { c: ReturnType<typeof useAdminTheme>; 
           const color = r.status === "in_progress" || r.status === "queued"
             ? "#e8c870"
             : r.conclusion === "success"
-              ? "#7ab898"
+              ? SEMANTIC.wachstum
               : r.conclusion === "failure"
-                ? "#c48282"
+                ? SEMANTIC.warnung
                 : c.muted;
           const label = r.status !== "completed"
             ? `⟳ ${r.status}`
@@ -1512,7 +1513,7 @@ function TriggerRebuild({ c, onTriggered }: { c: ReturnType<typeof useAdminTheme
         </span>
       </div>
       {state === "ok" && (
-        <div style={{ marginTop: "0.4rem", fontFamily: MONO, fontSize: "0.6rem", color: "#7ab898" }}>
+        <div style={{ marginTop: "0.4rem", fontFamily: MONO, fontSize: "0.6rem", color: SEMANTIC.wachstum }}>
           ✓ {message}
           {actionsUrl && (
             <> · <a href={actionsUrl} target="_blank" rel="noreferrer" style={{ color: c.accentText }}>Workflow-Run öffnen ↗</a></>
@@ -1520,7 +1521,7 @@ function TriggerRebuild({ c, onTriggered }: { c: ReturnType<typeof useAdminTheme
         </div>
       )}
       {state === "error" && (
-        <div style={{ marginTop: "0.4rem", fontFamily: MONO, fontSize: "0.6rem", color: "#c48282" }}>
+        <div style={{ marginTop: "0.4rem", fontFamily: MONO, fontSize: "0.6rem", color: SEMANTIC.warnung }}>
           ✗ {message}
         </div>
       )}
@@ -1552,7 +1553,7 @@ function NetlifyPanel({ result, c }: { result: AsyncResult<NetlifyStatus>; c: Re
         <Stat
           label="Site-Status"
           value={site.state === "current" ? "✓ live" : site.state}
-          color={site.state === "current" ? "#7ab898" : "#c48282"}
+          color={site.state === "current" ? SEMANTIC.wachstum : SEMANTIC.warnung}
           c={c}
         />
         <Stat
@@ -1591,7 +1592,7 @@ function NetlifyPanel({ result, c }: { result: AsyncResult<NetlifyStatus>; c: Re
               </div>
             )}
             {d.error_message && (
-              <div style={{ fontFamily: MONO, fontSize: "0.55rem", color: "#c48282", marginTop: "0.3rem" }}>
+              <div style={{ fontFamily: MONO, fontSize: "0.55rem", color: SEMANTIC.warnung, marginTop: "0.3rem" }}>
                 ⚠ {d.error_message.slice(0, 200)}
               </div>
             )}
@@ -1632,7 +1633,7 @@ function RenderPanel({ result, c }: { result: AsyncResult<RenderStatus>; c: Retu
         <Stat
           label="Service"
           value={isSuspended ? "✕ pausiert" : "✓ live"}
-          color={isSuspended ? "#c48282" : "#7ab898"}
+          color={isSuspended ? SEMANTIC.warnung : SEMANTIC.wachstum}
           c={c}
         />
         <Stat
@@ -1689,8 +1690,8 @@ function RenderPanel({ result, c }: { result: AsyncResult<RenderStatus>; c: Retu
 // ─── Helpers ────────────────────────────────────────────────────────────
 
 function deployStateColor(state: string, c: ReturnType<typeof useAdminTheme>): string {
-  if (state === "ready" || state === "live") return "#7ab898";
-  if (state === "error" || state === "build_failed" || state === "canceled") return "#c48282";
+  if (state === "ready" || state === "live") return SEMANTIC.wachstum;
+  if (state === "error" || state === "build_failed" || state === "canceled") return SEMANTIC.warnung;
   if (state === "building" || state === "uploading" || state === "preparing" || state === "in_progress" || state === "queued") return c.accentText;
   return c.muted;
 }
@@ -1746,7 +1747,7 @@ function TimelineChart({ timeline, c }: { timeline: TimelineFile; c: ReturnType<
         <Legend color={c.accent} label='total Einträge' />
         <Legend color='#5aacb8' label='median werkVoice' />
         <Legend color='#f59e0b' label='echo-Anteil' />
-        <Legend color='#7ab898' label='novelty-Anteil' />
+        <Legend color={SEMANTIC.wachstum} label='novelty-Anteil' />
       </div>
       <svg viewBox={'0 0 ' + W + ' ' + H} width='100%' style={{ maxWidth: W, background: c.surface, border: '1px solid ' + c.border }}>
         {/* Y-axis Total (left) */}
@@ -1774,7 +1775,7 @@ function TimelineChart({ timeline, c }: { timeline: TimelineFile; c: ReturnType<
         {polyTotal && <polyline points={polyTotal} fill='none' stroke={c.accent} strokeWidth={1.5} />}
         {polyWerk  && <polyline points={polyWerk}  fill='none' stroke='#5aacb8' strokeWidth={1.5} />}
         {polyEcho  && <polyline points={polyEcho}  fill='none' stroke='#f59e0b' strokeWidth={1.5} />}
-        {polyNov   && <polyline points={polyNov}   fill='none' stroke='#7ab898' strokeWidth={1.5} />}
+        {polyNov   && <polyline points={polyNov}   fill='none' stroke={SEMANTIC.wachstum} strokeWidth={1.5} />}
         {/* Hover-Markers */}
         {buckets.map((_b, i) => (
           <rect key={'h' + i} x={tx(i) - 12} y={PAD_T} width={24} height={innerH}
@@ -1882,7 +1883,7 @@ function CitationStatsPanel({ state, c }: { state: AsyncResult<CitationStats>; c
     return <p style={{ fontStyle: "italic", color: c.textDim, fontSize: "0.85rem" }}>lädt Citation-Daten …</p>;
   }
   if (state.state === "error") {
-    return <p style={{ fontStyle: "italic", color: "#c48282", fontSize: "0.85rem" }}>Fehler: {state.error}</p>;
+    return <p style={{ fontStyle: "italic", color: SEMANTIC.warnung, fontSize: "0.85rem" }}>Fehler: {state.error}</p>;
   }
   const s = state.data;
   if (s.totalAnswers === 0) {
@@ -1894,7 +1895,7 @@ function CitationStatsPanel({ state, c }: { state: AsyncResult<CitationStats>; c
     );
   }
   const ratePct = (s.citationRate * 100).toFixed(0);
-  const rateColor = s.citationRate >= 0.6 ? "#7ab898" : s.citationRate >= 0.3 ? "#d4af6f" : "#c48282";
+  const rateColor = s.citationRate >= 0.6 ? SEMANTIC.wachstum : s.citationRate >= 0.3 ? "#d4af6f" : SEMANTIC.warnung;
   return (
     <div>
       <p style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: "0.85rem", color: c.textDim, lineHeight: 1.5, marginTop: 0, marginBottom: "0.9rem" }}>
@@ -1931,7 +1932,7 @@ function CitationStatsPanel({ state, c }: { state: AsyncResult<CitationStats>; c
 
         {/* Retrieved-but-Cold */}
         <div>
-          <div style={{ fontFamily: MONO, fontSize: "0.5rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "#c48282", marginBottom: "0.4rem" }}>
+          <div style={{ fontFamily: MONO, fontSize: "0.5rem", letterSpacing: "0.12em", textTransform: "uppercase", color: SEMANTIC.warnung, marginBottom: "0.4rem" }}>
             Verschlafene Quellen
             <span style={{ marginLeft: "0.4rem", color: c.muted, fontSize: "0.45rem", textTransform: "none" }}>(≥3× retrieved, nie zitiert)</span>
           </div>
@@ -1945,13 +1946,13 @@ function CitationStatsPanel({ state, c }: { state: AsyncResult<CitationStats>; c
                 <div key={`${item.source}:${item.id}`} style={{
                   display: "flex", justifyContent: "space-between", alignItems: "baseline",
                   background: c.surface, padding: "0.3rem 0.5rem",
-                  border: "1px dashed #c48282",
+                  border: `1px dashed ${SEMANTIC.warnung}`,
                   fontFamily: MONO, fontSize: "0.55rem",
                 }}>
                   <span style={{ color: c.muted, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                     {item.source === "werk" ? "WERK" : "RESO"} {item.id.slice(0, 12)}
                   </span>
-                  <span style={{ color: "#c48282" }}>{item.retrieved}× retrieved</span>
+                  <span style={{ color: SEMANTIC.warnung }}>{item.retrieved}× retrieved</span>
                 </div>
               ))}
             </div>

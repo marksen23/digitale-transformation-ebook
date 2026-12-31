@@ -14,7 +14,7 @@
  *   - „Log leeren" — bewusster Reset
  */
 import { useEffect, useState } from "react";
-import { MONO, SERIF, type Palette } from "@/lib/theme";
+import { SEMANTIC, MONO, SERIF, type Palette } from "@/lib/theme";
 import SectionLabel from "@/components/SectionLabel";
 import { callAdminGet } from "@/lib/adminAuth";
 import {
@@ -72,9 +72,9 @@ export default function ActionLogPanel({ c }: { c: Palette }) {
   return (
     <section style={{
       marginBottom: "1.5rem",
-      background: hasFailures ? `${"#c48282"}06` : c.surface,
-      border: `1px solid ${hasFailures ? "#c48282" : c.border}`,
-      borderLeft: `3px solid ${hasFailures ? "#c48282" : c.muted}`,
+      background: hasFailures ? `${SEMANTIC.warnung}06` : c.surface,
+      border: `1px solid ${hasFailures ? SEMANTIC.warnung : c.border}`,
+      borderLeft: `3px solid ${hasFailures ? SEMANTIC.warnung : c.muted}`,
       padding: "0.9rem 1rem",
     }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: "0.6rem", flexWrap: "wrap", gap: "0.5rem" }}>
@@ -120,7 +120,7 @@ export default function ActionLogPanel({ c }: { c: Palette }) {
           Lädt…
         </p>
       ) : source === "server" && serverError ? (
-        <p style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: "0.85rem", color: "#c48282", margin: 0 }}>
+        <p style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: "0.85rem", color: SEMANTIC.warnung, margin: 0 }}>
           {serverError}
         </p>
       ) : stats.total === 0 ? (
@@ -166,7 +166,7 @@ export default function ActionLogPanel({ c }: { c: Palette }) {
                 onClick={() => { clearActionLog(); setConfirmClear(false); }}
                 style={{
                   fontFamily: MONO, fontSize: "0.5rem", letterSpacing: "0.08em", textTransform: "uppercase",
-                  color: "#fff", background: "#c48282", border: "1px solid #c48282",
+                  color: "#fff", background: SEMANTIC.warnung, border: `1px solid ${SEMANTIC.warnung}`,
                   padding: "0.3rem 0.55rem", cursor: "pointer", minHeight: 28, borderRadius: 3,
                 }}
               >
@@ -203,8 +203,8 @@ export default function ActionLogPanel({ c }: { c: Palette }) {
 
 function LogRow({ entry, c, expanded, onToggle }: { entry: ActionLogEntry; c: Palette; expanded: boolean; onToggle: () => void }) {
   const tsShort = new Date(entry.ts).toLocaleString("de-DE", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
-  const okColor = "#7ab898";
-  const failColor = "#c48282";
+  const okColor = SEMANTIC.wachstum;
+  const failColor = SEMANTIC.warnung;
   const label = ACTION_LABEL[entry.type] ?? entry.type;
   const target = entry.targetId ?? (entry.targetCount ? `${entry.targetCount} Einträge` : "—");
   return (

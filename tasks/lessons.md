@@ -509,3 +509,18 @@ beim Gegenprüfen auf, nicht beim Schreiben.
 Regel: **Jede Zahl, die in einer Dokumentation steht, kommt aus einer Messung im
 selben Arbeitsgang, und jede Aufzählung aus der Datei, die sie beschreibt.** Eine
 Zahl, die „ungefähr stimmt", ist in einem Design-System eine falsche Zahl.
+
+## 31.12.2026 — Eine Regex-Ersetzung erzeugte Text, der wie Code aussieht
+
+Beim Umstellen von 207 Hex-Stellen auf `SEMANTIC.wachstum`/`SEMANTIC.warnung`
+lief ein Durchgang über Template-Literale und ersetzte den Hex auch in einer
+Bedingung darin: aus `` `1px solid ${ok ? "#7ab898" : c.border}` `` wurde
+`"${SEMANTIC.wachstum}"` in Anführungszeichen, eine Zeichenkette, die nichts
+interpoliert und als Text in die CSS-Eigenschaft geschrieben worden wäre.
+`pnpm check` war grün, 12 Stellen waren falsch. Aufgefallen ist es nur, weil
+ich die ungewöhnlichen Diff-Kontexte gezielt angesehen habe.
+
+Regel: **Nach einer maschinellen Ersetzung den Diff nach dem Muster absuchen,
+das die Ersetzung selbst erzeugt, nicht nur nach dem, das sie entfernen
+sollte.** Und: ein Fehler, den der Typcheck nicht sieht, bekommt einen eigenen
+Wächter (`themeLiterals.test.ts` prüft jetzt auf `"${SEMANTIC.…}"` in Quoten).
