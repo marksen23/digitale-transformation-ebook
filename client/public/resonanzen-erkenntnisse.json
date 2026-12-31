@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T17:07:12.284Z",
+  "generatedAt": "2026-12-31T17:07:28.980Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1322,6 +1322,17 @@
       "masterAnchor": null,
       "distinctness": 0.218,
       "createdAt": "2026-12-31T17:07:12.041Z",
+      "actor": "admin"
+    },
+    {
+      "id": "ERK-JL3ES7",
+      "kernsatz": "Gegen die algorithmische Verwaltung des Leidens behauptet sich menschliche Fürsorge als unberechenbarer Widerstand, der sich nicht optimieren lässt, weil er im zweckfreien Aushalten geteilter Sterblichkeit gründet.",
+      "questionSourceId": "MXUXER1J-C55F0BA4",
+      "answerId": "MY8H07EV-A5B2A924",
+      "conceptAnchor": "dazwischenintelligenz",
+      "masterAnchor": null,
+      "distinctness": 0.218,
+      "createdAt": "2026-12-31T17:07:28.498Z",
       "actor": "admin"
     }
   ]
