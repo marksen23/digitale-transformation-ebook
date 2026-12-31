@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T17:08:14.097Z",
+  "generatedAt": "2026-12-31T17:08:31.932Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1355,6 +1355,17 @@
       "masterAnchor": null,
       "distinctness": 0.213,
       "createdAt": "2026-12-31T17:08:13.756Z",
+      "actor": "admin"
+    },
+    {
+      "id": "ERK-1RY17S5",
+      "kernsatz": "Indem die gefühllose Perfektion der Maschine funktionale Effizienz als Illusion entlarvt, befreit sie das Subjekt zur eigentlichen Resonanz im unverfügbaren, widerständigen Erleben des bewussten Scheiterns.",
+      "questionSourceId": "MX968ZUL-A9A12084",
+      "answerId": "MY61LK0Z-D63D948B",
+      "conceptAnchor": "erkenntnis",
+      "masterAnchor": null,
+      "distinctness": 0.213,
+      "createdAt": "2026-12-31T17:08:31.697Z",
       "actor": "admin"
     }
   ]
