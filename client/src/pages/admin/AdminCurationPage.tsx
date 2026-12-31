@@ -11,6 +11,7 @@
  *   - callAdminAction() für die API-Calls (jetzt auch parallelisiert mit Throttle)
  *   - DeleteConfirm-Modal für Lösch-Bestätigung
  */
+import { SEMANTIC } from "@/lib/theme";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   loadResonanzenIndex,
@@ -115,8 +116,8 @@ const AI_SCORE_FILTER_LABEL: Record<AiScoreFilter, string> = {
  *  Hue in die Numerik. */
 function aiScoreColor(s: number | undefined): string {
   if (s === undefined) return "#888";
-  if (s >= 4) return "#7ab898";  // WACHSTUM
-  if (s <= 2) return "#c48282";  // WARNUNG
+  if (s >= 4) return SEMANTIC.wachstum;  // WACHSTUM
+  if (s <= 2) return SEMANTIC.warnung;  // WARNUNG
   return "#888";                  // neutral für 3
 }
 
@@ -680,7 +681,7 @@ export default function AdminCurationPage() {
               key={s}
               label={s}
               value={stats.byStatus[s] ?? 0}
-              color={s === "published" ? "#7ab898" : s === "approved" ? "#5aacb8" : s === "pending" ? C.accentText : s === "rejected" ? "#c48282" : C.muted}
+              color={s === "published" ? SEMANTIC.wachstum : s === "approved" ? "#5aacb8" : s === "pending" ? C.accentText : s === "rejected" ? SEMANTIC.warnung : C.muted}
               c={C}
             />
           ))}
@@ -724,8 +725,8 @@ export default function AdminCurationPage() {
       {/* Auto-Kuratierung — kontrollierte Selbst-Erweiterung */}
       <Section title="Auto-Kuratierung — Korpus sicher selbst erweitern" c={C}>
         <div style={{ fontFamily: SERIF, fontSize: "0.85rem", fontStyle: "italic", color: C.textDim, lineHeight: 1.5, marginBottom: "0.8rem" }}>
-          Klassifiziert raw/pending-Einträge in <strong style={{ color: "#7ab898" }}>freigeben</strong> ·{" "}
-          <strong style={{ color: "#c48282" }}>ablehnen</strong> · <strong style={{ color: C.accentText }}>zur Prüfung</strong>.
+          Klassifiziert raw/pending-Einträge in <strong style={{ color: SEMANTIC.wachstum }}>freigeben</strong> ·{" "}
+          <strong style={{ color: SEMANTIC.warnung }}>ablehnen</strong> · <strong style={{ color: C.accentText }}>zur Prüfung</strong>.
           Gate: ai_score + corpusVoiceScore (Buchtext-Anker) + kein Echo, keine novelty. Nur klar-Gutes wird auto-freigegeben.
         </div>
         <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginBottom: "0.8rem" }}>
@@ -740,29 +741,29 @@ export default function AdminCurationPage() {
             <button
               onClick={() => runAutoCurate("apply")}
               disabled={autoCurateLoading !== null}
-              style={{ fontFamily: MONO, fontSize: "0.6rem", letterSpacing: "0.08em", textTransform: "uppercase", color: "#080808", background: "#7ab898", border: "1px solid #7ab898", padding: "0.5rem 0.8rem", cursor: autoCurateLoading ? "wait" : "pointer", minHeight: 36, opacity: autoCurateLoading ? 0.5 : 1 }}
+              style={{ fontFamily: MONO, fontSize: "0.6rem", letterSpacing: "0.08em", textTransform: "uppercase", color: "#080808", background: SEMANTIC.wachstum, border: `1px solid ${SEMANTIC.wachstum}`, padding: "0.5rem 0.8rem", cursor: autoCurateLoading ? "wait" : "pointer", minHeight: 36, opacity: autoCurateLoading ? 0.5 : 1 }}
             >
               {autoCurateLoading === "apply" ? "… übernehme (bewertet nach)" : `Vorschlag übernehmen (${autoCurate.counts.approve}↑ ${autoCurate.counts.reject}↓)`}
             </button>
           )}
         </div>
-        {autoCurateError && <div style={{ fontFamily: MONO, fontSize: "0.6rem", color: "#c48282", marginBottom: "0.6rem" }}>{autoCurateError}</div>}
+        {autoCurateError && <div style={{ fontFamily: MONO, fontSize: "0.6rem", color: SEMANTIC.warnung, marginBottom: "0.6rem" }}>{autoCurateError}</div>}
         {autoCurate && (
           <div>
             <div style={{ display: "flex", gap: "1.2rem", flexWrap: "wrap", fontFamily: MONO, fontSize: "0.62rem", marginBottom: "0.7rem" }}>
-              <span style={{ color: "#7ab898" }}>↑ {autoCurate.counts.approve} freigeben</span>
-              <span style={{ color: "#c48282" }}>↓ {autoCurate.counts.reject} ablehnen</span>
+              <span style={{ color: SEMANTIC.wachstum }}>↑ {autoCurate.counts.approve} freigeben</span>
+              <span style={{ color: SEMANTIC.warnung }}>↓ {autoCurate.counts.reject} ablehnen</span>
               <span style={{ color: C.accentText }}>? {autoCurate.counts.review} zur Prüfung</span>
               {autoCurate.unscored > 0 && autoCurate.mode === "preview" && (
                 <span style={{ color: C.muted }}>· {autoCurate.unscored} nicht bewertet (Apply bewertet nach)</span>
               )}
-              {autoCurate.mode === "apply" && <span style={{ color: "#7ab898" }}>✓ übernommen{autoCurate.scored > 0 ? ` (${autoCurate.scored} frisch bewertet)` : ""}</span>}
+              {autoCurate.mode === "apply" && <span style={{ color: SEMANTIC.wachstum }}>✓ übernommen{autoCurate.scored > 0 ? ` (${autoCurate.scored} frisch bewertet)` : ""}</span>}
             </div>
             {/* Begründungen pro Kategorie — kompakt, scroll-bar */}
             {(["approve", "reject", "review"] as const).map(cat => {
               const items = autoCurate[cat];
               if (items.length === 0) return null;
-              const col = cat === "approve" ? "#7ab898" : cat === "reject" ? "#c48282" : C.accentText;
+              const col = cat === "approve" ? SEMANTIC.wachstum : cat === "reject" ? SEMANTIC.warnung : C.accentText;
               const label = cat === "approve" ? "FREIGEBEN" : cat === "reject" ? "ABLEHNEN" : "ZUR PRÜFUNG";
               return (
                 <details key={cat} style={{ marginBottom: "0.4rem" }}>
@@ -794,7 +795,7 @@ export default function AdminCurationPage() {
             {anchorClusters.stats.withMultipleVariants} Anker mit ≥2 Varianten ·{" "}
             {anchorClusters.stats.withMaster} mit Master
             {anchorClusters.stats.staleMasters > 0 && (
-              <span style={{ color: "#c48282" }}> · {anchorClusters.stats.staleMasters} stale</span>
+              <span style={{ color: SEMANTIC.warnung }}> · {anchorClusters.stats.staleMasters} stale</span>
             )}
             . Klick „⚡ Master synthetisieren" konsolidiert die Varianten
             via Claude zu einem Master-Dokument, in dem jede Information
@@ -809,8 +810,8 @@ export default function AdminCurationPage() {
               return (
                 <div key={c.anchor} style={{
                   background: c.masterStale ? "rgba(196,130,130,0.06)" : C.surface,
-                  border: `1px solid ${c.masterStale ? "#c48282" : C.border}`,
-                  borderLeft: `3px solid ${c.masterStale ? "#c48282" : hasMaster ? "#7ab898" : "#5aacb8"}`,
+                  border: `1px solid ${c.masterStale ? SEMANTIC.warnung : C.border}`,
+                  borderLeft: `3px solid ${c.masterStale ? SEMANTIC.warnung : hasMaster ? SEMANTIC.wachstum : "#5aacb8"}`,
                   padding: "0.6rem 0.8rem",
                   display: "flex", alignItems: "center", gap: "0.7rem", flexWrap: "wrap",
                 }}>
@@ -824,9 +825,9 @@ export default function AdminCurationPage() {
                         <>
                           {" · "}
                           {c.masterStale ? (
-                            <span style={{ color: "#c48282" }}>Master STALE (vor {ageDays} Tag{ageDays === 1 ? "" : "en"})</span>
+                            <span style={{ color: SEMANTIC.warnung }}>Master STALE (vor {ageDays} Tag{ageDays === 1 ? "" : "en"})</span>
                           ) : (
-                            <span style={{ color: "#7ab898" }}>✓ Master vor {ageDays} Tag{ageDays === 1 ? "" : "en"}</span>
+                            <span style={{ color: SEMANTIC.wachstum }}>✓ Master vor {ageDays} Tag{ageDays === 1 ? "" : "en"}</span>
                           )}
                         </>
                       )}
@@ -841,7 +842,7 @@ export default function AdminCurationPage() {
                     style={{
                       fontFamily: MONO, fontSize: "0.55rem", letterSpacing: "0.08em",
                       textTransform: "uppercase",
-                      color: isLoading ? C.muted : hasMaster ? "#c48282" : "#5aacb8",
+                      color: isLoading ? C.muted : hasMaster ? SEMANTIC.warnung : "#5aacb8",
                       background: hasMaster ? "rgba(196,130,130,0.06)" : "rgba(126,184,200,0.08)",
                       border: `1px solid ${hasMaster ? "rgba(196,130,130,0.4)" : "rgba(126,184,200,0.5)"}`,
                       padding: "0.5rem 0.8rem",
@@ -862,10 +863,10 @@ export default function AdminCurationPage() {
               marginTop: "1rem", padding: "0.9rem 1.1rem",
               background: "rgba(122,184,152,0.06)",
               border: "1px solid rgba(122,184,152,0.4)",
-              borderLeft: "3px solid #7ab898",
+              borderLeft: `3px solid ${SEMANTIC.wachstum}`,
             }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "0.5rem", marginBottom: "0.5rem", flexWrap: "wrap" }}>
-                <div style={{ fontFamily: MONO, fontSize: "0.6rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "#7ab898" }}>
+                <div style={{ fontFamily: MONO, fontSize: "0.6rem", letterSpacing: "0.1em", textTransform: "uppercase", color: SEMANTIC.wachstum }}>
                   ◆ Master-Preview · {synthPreview.anchor}
                 </div>
                 <button
@@ -919,7 +920,7 @@ export default function AdminCurationPage() {
               title="Alle raw-Einträge mit AI-Score ≥4 als Bulk-Approve-Selektion vorbereiten"
               style={{
                 fontFamily: MONO, fontSize: "0.55rem", letterSpacing: "0.08em",
-                textTransform: "uppercase", color: "#7ab898",
+                textTransform: "uppercase", color: SEMANTIC.wachstum,
                 background: "rgba(122,184,152,0.08)",
                 border: "1px solid rgba(122,184,152,0.5)",
                 padding: "0.55rem 0.85rem", cursor: "pointer", minHeight: 36,
@@ -1053,7 +1054,7 @@ export default function AdminCurationPage() {
                           <span style={{ fontFamily: MONO, fontSize: "0.5rem", letterSpacing: "0.1em", textTransform: "uppercase", color: ENDPOINT_COLOR[entry.endpoint] }}>
                             {ENDPOINT_LABEL[entry.endpoint]}
                           </span>
-                          <span style={{ fontFamily: MONO, fontSize: "0.5rem", color: entry.status === "published" ? "#7ab898" : entry.status === "rejected" ? "#c48282" : C.muted }}>
+                          <span style={{ fontFamily: MONO, fontSize: "0.5rem", color: entry.status === "published" ? SEMANTIC.wachstum : entry.status === "rejected" ? SEMANTIC.warnung : C.muted }}>
                             · {entry.status}
                           </span>
                         </div>
@@ -1071,7 +1072,7 @@ export default function AdminCurationPage() {
                             </span>
                           )}
                           {typeof entry.corpusVoiceScore === "number" && (
-                            <span style={{ fontFamily: MONO, fontSize: "0.48rem", color: entry.corpusVoiceScore >= 0.65 ? "#7ab898" : entry.corpusVoiceScore >= 0.55 ? C.accentText : "#c48282" }} title="corpusVoiceScore (Buchstreue)">
+                            <span style={{ fontFamily: MONO, fontSize: "0.48rem", color: entry.corpusVoiceScore >= 0.65 ? SEMANTIC.wachstum : entry.corpusVoiceScore >= 0.55 ? C.accentText : SEMANTIC.warnung }} title="corpusVoiceScore (Buchstreue)">
                               · BV {(entry.corpusVoiceScore * 100).toFixed(0)}%
                             </span>
                           )}
@@ -1089,7 +1090,7 @@ export default function AdminCurationPage() {
                           nicht Aktion) — visuell anders gewichtet als die Status-Aktionen. */}
                       <div style={{ display: "flex", gap: "0.3rem", flexWrap: "wrap", alignItems: "center" }}>
                         {entry.status !== "published" && (
-                          <ActionBtn label="✓ Publish" color="#7ab898" disabled={isLoading} onClick={() => curateEntry(entry.id, "published")} />
+                          <ActionBtn label="✓ Publish" color={SEMANTIC.wachstum} disabled={isLoading} onClick={() => curateEntry(entry.id, "published")} />
                         )}
                         {entry.status !== "approved" && entry.status !== "published" && (
                           <ActionBtn label="✓ Approve" color="#5aacb8" disabled={isLoading} onClick={() => curateEntry(entry.id, "approved")} />
@@ -1098,9 +1099,9 @@ export default function AdminCurationPage() {
                           <ActionBtn label="↺ Pending" color={C.accent} disabled={isLoading} onClick={() => curateEntry(entry.id, "pending")} />
                         )}
                         {entry.status !== "rejected" && (
-                          <ActionBtn label="✕ Reject" color="#c48282" disabled={isLoading} onClick={() => curateEntry(entry.id, "rejected")} />
+                          <ActionBtn label="✕ Reject" color={SEMANTIC.warnung} disabled={isLoading} onClick={() => curateEntry(entry.id, "rejected")} />
                         )}
-                        <ActionBtn label="🗑 Löschen" color="#c48282" disabled={isLoading} onClick={() => setConfirmDelete(entry)} variant="outline" />
+                        <ActionBtn label="🗑 Löschen" color={SEMANTIC.warnung} disabled={isLoading} onClick={() => setConfirmDelete(entry)} variant="outline" />
                         <a
                           href={`/resonanzen?id=${entry.id}`}
                           target="_blank" rel="noreferrer"
@@ -1110,7 +1111,7 @@ export default function AdminCurationPage() {
                       </div>
 
                       {fb && (
-                        <div style={{ marginTop: "0.4rem", fontFamily: MONO, fontSize: "0.55rem", color: fb.ok ? "#7ab898" : "#c48282" }}>
+                        <div style={{ marginTop: "0.4rem", fontFamily: MONO, fontSize: "0.55rem", color: fb.ok ? SEMANTIC.wachstum : SEMANTIC.warnung }}>
                           {fb.ok ? "✓" : "✕"} {fb.msg}
                         </div>
                       )}
@@ -1144,11 +1145,11 @@ export default function AdminCurationPage() {
           <div style={{ fontFamily: MONO, fontSize: "0.65rem", letterSpacing: "0.1em", textTransform: "uppercase", color: C.accentText, flexShrink: 0 }}>
             {selectedIds.size} ausgewählt
           </div>
-          <ActionBtn label="✓ Publish alle" color="#7ab898" onClick={() => void bulkCurate(Array.from(selectedIds), "published")} />
+          <ActionBtn label="✓ Publish alle" color={SEMANTIC.wachstum} onClick={() => void bulkCurate(Array.from(selectedIds), "published")} />
           <ActionBtn label="✓ Approve alle" color="#5aacb8" onClick={() => void bulkCurate(Array.from(selectedIds), "approved")} />
           <ActionBtn label="↺ Pending alle" color={C.accent} onClick={() => void bulkCurate(Array.from(selectedIds), "pending")} />
-          <ActionBtn label="✕ Reject alle" color="#c48282" onClick={() => void bulkCurate(Array.from(selectedIds), "rejected")} />
-          <ActionBtn label="🗑 Löschen alle" color="#c48282" variant="outline" onClick={() => setBulkConfirmDelete(true)} />
+          <ActionBtn label="✕ Reject alle" color={SEMANTIC.warnung} onClick={() => void bulkCurate(Array.from(selectedIds), "rejected")} />
+          <ActionBtn label="🗑 Löschen alle" color={SEMANTIC.warnung} variant="outline" onClick={() => setBulkConfirmDelete(true)} />
           <button
             onClick={() => setSelectedIds(new Set())}
             style={{ fontFamily: MONO, fontSize: "0.55rem", letterSpacing: "0.1em", textTransform: "uppercase", color: C.muted, background: "none", border: `1px solid ${C.border}`, padding: "0.45rem 0.6rem", cursor: "pointer", minHeight: 36, marginLeft: "auto" }}
@@ -1207,10 +1208,10 @@ export default function AdminCurationPage() {
           backdropFilter: "blur(4px)", padding: "1rem",
         }}>
           <div style={{
-            background: C.deep, border: `1px solid #c48282`,
+            background: C.deep, border: `1px solid ${SEMANTIC.warnung}`,
             padding: "1.4rem 1.6rem", borderRadius: 8, maxWidth: 440,
           }}>
-            <div style={{ fontFamily: MONO, fontSize: "0.65rem", letterSpacing: "0.15em", textTransform: "uppercase", color: "#c48282", marginBottom: "0.7rem" }}>
+            <div style={{ fontFamily: MONO, fontSize: "0.65rem", letterSpacing: "0.15em", textTransform: "uppercase", color: SEMANTIC.warnung, marginBottom: "0.7rem" }}>
               {selectedIds.size}× Löschen — irreversibel
             </div>
             <p style={{ fontFamily: SERIF, fontSize: "0.92rem", fontStyle: "italic", color: C.text, lineHeight: 1.5, marginTop: 0 }}>
@@ -1225,7 +1226,7 @@ export default function AdminCurationPage() {
               >Abbrechen</button>
               <button
                 onClick={() => void bulkDelete(Array.from(selectedIds))}
-                style={{ fontFamily: MONO, fontSize: "0.55rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "#080808", background: "#c48282", border: "1px solid #c48282", padding: "0.5rem 0.9rem", cursor: "pointer", minHeight: 36 }}
+                style={{ fontFamily: MONO, fontSize: "0.55rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "#080808", background: SEMANTIC.warnung, border: `1px solid ${SEMANTIC.warnung}`, padding: "0.5rem 0.9rem", cursor: "pointer", minHeight: 36 }}
               >🗑 Wirklich löschen</button>
             </div>
           </div>
@@ -1236,7 +1237,7 @@ export default function AdminCurationPage() {
       {actionFeedback?.id === "_bulk" && (
         <div style={{
           position: "fixed", bottom: "5rem", left: "50%", transform: "translateX(-50%)",
-          background: actionFeedback.ok ? "#7ab898" : "#c48282",
+          background: actionFeedback.ok ? SEMANTIC.wachstum : SEMANTIC.warnung,
           color: "#080808", padding: "0.6rem 1rem", borderRadius: 4, zIndex: 250,
           fontFamily: MONO, fontSize: "0.65rem", letterSpacing: "0.1em",
           boxShadow: "0 4px 16px rgba(0,0,0,0.4)",

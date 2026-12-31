@@ -6,7 +6,7 @@ import { loadNodeDensity, densityRatio, type NodeDensityFile } from "@/lib/nodeD
 import { groupLegendCount } from "@shared/prinzipDensity";
 import { track as trackTrajectory } from "@/lib/trajectory";
 // Zentrale Palette + Fonts — gleiche Sprache wie die Sub-Pages.
-import { SERIF, MONO, C_DARK as THEME_DARK, C_LIGHT as THEME_LIGHT, TRACKED, SERIF_BODY, TRANSITION, RADIUS } from "@/lib/theme";
+import { SEMANTIC, SERIF, MONO, C_DARK as THEME_DARK, C_LIGHT as THEME_LIGHT, TRACKED, SERIF_BODY, TRANSITION, RADIUS } from "@/lib/theme";
 import Ornament, { DropCap } from "@/components/Ornament";
 import FocusOverlay from "@/components/FocusOverlay";
 import SectionLabel from "@/components/SectionLabel";
@@ -1326,13 +1326,13 @@ export default function ConceptGraphPage({ onClose }: ConceptGraphPageProps) {
               style={{
                 fontFamily: C.mono, fontSize: "0.58rem", letterSpacing: "0.1em",
                 textTransform: "uppercase",
-                color: chatOpen ? "#7ab898" : C.muted,
+                color: chatOpen ? SEMANTIC.wachstum : C.muted,
                 background: chatOpen ? "rgba(122,184,152,0.08)" : "none",
                 border: `1px solid ${chatOpen ? "#4a9870" : C.border}`,
                 padding: "0.3rem 0.65rem", cursor: "pointer",
                 transition: TRANSITION, flexShrink: 0, borderRadius: RADIUS.card,
               }}
-              onMouseEnter={e => { if (!chatOpen) { e.currentTarget.style.color = "#7ab898"; e.currentTarget.style.borderColor = "#4a9870"; } }}
+              onMouseEnter={e => { if (!chatOpen) { e.currentTarget.style.color = SEMANTIC.wachstum; e.currentTarget.style.borderColor = "#4a9870"; } }}
               onMouseLeave={e => { if (!chatOpen) { e.currentTarget.style.color = C.muted; e.currentTarget.style.borderColor = C.border; } }}
             >
               {chatOpen ? "✕" : "◎"}<span className="concept-toolbar-label">{" "}Dialog</span>
@@ -3087,7 +3087,7 @@ export default function ConceptGraphPage({ onClose }: ConceptGraphPageProps) {
           }}>
             Klick einen Knoten, um Verbindungen zu sehen.<br />
             <span style={{ fontSize: "0.78rem" }}>
-              Oder wähle <span style={{ color: "#5aacb8" }}>⚡ Analyse</span> · <span style={{ color: "#7ab898" }}>◎ Dialog</span> · <span style={{ color: "#5aacb8" }}>◈ Pfad</span> oben.
+              Oder wähle <span style={{ color: "#5aacb8" }}>⚡ Analyse</span> · <span style={{ color: SEMANTIC.wachstum }}>◎ Dialog</span> · <span style={{ color: "#5aacb8" }}>◈ Pfad</span> oben.
             </span>
           </div>
         );
@@ -3110,7 +3110,7 @@ export default function ConceptGraphPage({ onClose }: ConceptGraphPageProps) {
           connect:  { color: "#f59e0b", emoji: "+",  title: "Eigene Verbindung",            sub: "Klick auf zwei Begriffe — sie werden mit einer User-Kante verbunden (max. 30).", hint: "Du kannst eine Notiz hinzufügen, warum diese Verbindung wichtig ist." },
           path:     { color: "#5aacb8", emoji: "◈",  title: "Pfad-Explorer",                sub: "Klick auf zwei Begriffe — der kürzeste und ein überraschender Pfad zwischen ihnen werden gezeigt.", hint: "Die KI analysiert die Bewegung beider Pfade philosophisch." },
           analyse:  { color: "#5aacb8", emoji: "⚡", title: "Spannungsfeld-Analyse",         sub: "Klick auf 2–4 Begriffe — sie formen einen Cluster.", hint: "Starte die KI-Analyse, sobald deine Auswahl steht." },
-          dialog:   { color: "#7ab898", emoji: "◎",  title: "Dialog mit dem Begriffsnetz", sub: "Frage frei zum Werk, zu den Konzepten oder ihren Beziehungen.", hint: "Die KI antwortet im Kontext des gesamten Begriffsnetzes." },
+          dialog:   { color: SEMANTIC.wachstum, emoji: "◎",  title: "Dialog mit dem Begriffsnetz", sub: "Frage frei zum Werk, zu den Konzepten oder ihren Beziehungen.", hint: "Die KI antwortet im Kontext des gesamten Begriffsnetzes." },
         }[activeTool]!;
         return (
           <FocusOverlay
@@ -3230,7 +3230,7 @@ export default function ConceptGraphPage({ onClose }: ConceptGraphPageProps) {
                 })()}
 
                 {pathAnalysisError && (
-                  <div style={{ fontFamily: C.mono, fontSize: "0.62rem", color: "#c48282" }}>
+                  <div style={{ fontFamily: C.mono, fontSize: "0.62rem", color: SEMANTIC.warnung }}>
                     {pathAnalysisError}
                   </div>
                 )}
@@ -3354,7 +3354,7 @@ export default function ConceptGraphPage({ onClose }: ConceptGraphPageProps) {
               </div>
 
               {analyseError && (
-                <div style={{ fontFamily: C.mono, fontSize: "0.62rem", color: "#c48282" }}>
+                <div style={{ fontFamily: C.mono, fontSize: "0.62rem", color: SEMANTIC.warnung }}>
                   {analyseError}
                 </div>
               )}
@@ -3393,7 +3393,7 @@ export default function ConceptGraphPage({ onClose }: ConceptGraphPageProps) {
       <ToolOutputPanel c={C} background={C.panelBg} visible={chatOpen} flavor="column" blur={10}>
           {/* Header */}
           <div style={{ padding: "0.65rem 0.9rem 0.5rem", borderBottom: `1px solid ${C.border}`, flexShrink: 0 }}>
-            <SectionLabel c={C} color="#7ab898" size="sm" tracking="tight" marginBottom="0">
+            <SectionLabel c={C} color={SEMANTIC.wachstum} size="sm" tracking="tight" marginBottom="0">
               ◎ Dialog — Begriffsnetz
             </SectionLabel>
           </div>
@@ -3435,7 +3435,7 @@ export default function ConceptGraphPage({ onClose }: ConceptGraphPageProps) {
                           disabled={persisted || loading}
                           style={{
                             fontFamily: C.serif, fontStyle: "italic", fontSize: "0.65rem",
-                            color: persisted ? "#7ab898" : C.muted,
+                            color: persisted ? SEMANTIC.wachstum : C.muted,
                             background: "none",
                             border: "none",
                             padding: "0 0 0 0.1rem",
@@ -3492,7 +3492,7 @@ export default function ConceptGraphPage({ onClose }: ConceptGraphPageProps) {
               disabled={chatLoading || !chatInput.trim()}
               style={{
                 background: "none", border: `1px solid ${chatInput.trim() && !chatLoading ? "#4a9870" : C.border}`,
-                color: chatInput.trim() && !chatLoading ? "#7ab898" : C.muted,
+                color: chatInput.trim() && !chatLoading ? SEMANTIC.wachstum : C.muted,
                 fontFamily: C.mono, fontSize: "0.6rem", padding: "0.4rem 0.65rem",
                 cursor: chatInput.trim() && !chatLoading ? "pointer" : "default",
                 transition: TRANSITION, flexShrink: 0, alignSelf: "flex-end",

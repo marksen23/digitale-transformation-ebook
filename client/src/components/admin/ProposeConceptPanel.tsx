@@ -10,7 +10,7 @@ import { NODES, CAT_LABEL, type NodeCategory } from "@/data/conceptGraph";
 import { callAdminAction } from "@/lib/adminAuth";
 import { invalidateDynamicNodes } from "@/lib/dynamicNodes";
 import { invalidatePromotedEdges } from "@/lib/promotedEdges";
-import { MONO, SERIF, type Palette } from "@/lib/theme";
+import { SEMANTIC, MONO, SERIF, type Palette } from "@/lib/theme";
 import SectionLabel from "@/components/SectionLabel";
 
 interface Verdict {
@@ -161,8 +161,8 @@ export default function ProposeConceptPanel({ C, prefill }: { C: Palette; prefil
       </div>
 
       {verdict && (
-        <div style={{ marginTop: "0.8rem", padding: "0.6rem 0.8rem", borderRadius: 4, background: verdict.pass ? "#7ab8981a" : "#c482821a", borderLeft: `3px solid ${verdict.pass ? "#7ab898" : "#c48282"}` }}>
-          <div style={{ fontFamily: MONO, fontSize: "0.55rem", letterSpacing: "0.08em", textTransform: "uppercase", color: verdict.pass ? "#7ab898" : "#c48282" }}>
+        <div style={{ marginTop: "0.8rem", padding: "0.6rem 0.8rem", borderRadius: 4, background: verdict.pass ? `${SEMANTIC.wachstum}1a` : `${SEMANTIC.warnung}1a`, borderLeft: `3px solid ${verdict.pass ? SEMANTIC.wachstum : SEMANTIC.warnung}` }}>
+          <div style={{ fontFamily: MONO, fontSize: "0.55rem", letterSpacing: "0.08em", textTransform: "uppercase", color: verdict.pass ? SEMANTIC.wachstum : SEMANTIC.warnung }}>
             {verdict.pass ? "✓ Gate bestanden" : "✕ Gate nicht bestanden"}
           </div>
           <div style={{ fontFamily: SERIF, fontSize: "0.82rem", color: C.text, marginTop: "0.3rem", lineHeight: 1.5 }}>

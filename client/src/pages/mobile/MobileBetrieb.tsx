@@ -8,7 +8,7 @@
  * keine simulierte In-Memory-Tab-Maschine.
  */
 import { useEffect, useState } from "react";
-import { DISPLAY, MONO, SERIF, type Palette, RADIUS } from "@/lib/theme";
+import { SEMANTIC, DISPLAY, MONO, SERIF, type Palette, RADIUS } from "@/lib/theme";
 import { loadResonanzenIndexLazy, broadcastIndexStale, ENDPOINT_LABEL, ENDPOINT_COLOR, type ResonanzEntry, type ResonanzIndex } from "@/lib/resonanzenIndex";
 import { callAdminAction } from "@/lib/adminAuth";
 import { recordAction } from "@/lib/adminActionLog";
@@ -200,7 +200,7 @@ function Kuration({ C, index, setIndex }: { C: Palette; index: ResonanzIndex | n
         >{autoCurating ? "läuft …" : "Automatisch kuratieren"}</button>
       </div>
       {autoCurateMsg && (
-        <div style={{ fontFamily: MONO, fontSize: 10, color: autoCurateMsg.startsWith("Fehler") ? "#c48282" : "#7ab898", marginBottom: 12 }}>
+        <div style={{ fontFamily: MONO, fontSize: 10, color: autoCurateMsg.startsWith("Fehler") ? SEMANTIC.warnung : SEMANTIC.wachstum, marginBottom: 12 }}>
           {autoCurateMsg}
         </div>
       )}
@@ -221,21 +221,21 @@ function Kuration({ C, index, setIndex }: { C: Palette; index: ResonanzIndex | n
                 style={{ flex: 1, minHeight: 42, background: "transparent", border: `1px solid ${C.accentText}`, borderRadius: RADIUS.button, color: C.accentText, fontFamily: MONO, fontSize: 10, letterSpacing: "0.1em", textTransform: "uppercase", cursor: isLoading ? "wait" : "pointer", opacity: isLoading ? 0.6 : 1 }}
               >Freigeben</button>
               <button type="button" disabled={isLoading} onClick={() => void curate(q.id, "published")}
-                style={{ flex: 1, minHeight: 42, background: "transparent", border: "1px solid #7ab898", borderRadius: RADIUS.button, color: "#7ab898", fontFamily: MONO, fontSize: 10, letterSpacing: "0.1em", textTransform: "uppercase", cursor: isLoading ? "wait" : "pointer", opacity: isLoading ? 0.6 : 1 }}
+                style={{ flex: 1, minHeight: 42, background: "transparent", border: `1px solid ${SEMANTIC.wachstum}`, borderRadius: RADIUS.button, color: SEMANTIC.wachstum, fontFamily: MONO, fontSize: 10, letterSpacing: "0.1em", textTransform: "uppercase", cursor: isLoading ? "wait" : "pointer", opacity: isLoading ? 0.6 : 1 }}
               >Veröffentl.</button>
               <button type="button" disabled={isLoading} onClick={() => void curate(q.id, "rejected")}
                 style={{ minHeight: 42, padding: "0 14px", background: "transparent", border: `1px solid ${C.border}`, borderRadius: RADIUS.button, color: C.textDim, fontFamily: MONO, fontSize: 10, letterSpacing: "0.1em", textTransform: "uppercase", cursor: isLoading ? "wait" : "pointer", opacity: isLoading ? 0.6 : 1 }}
               >Verwerfen</button>
               <button type="button" disabled={isLoading} onClick={() => setConfirmDeleteId(q.id)}
-                style={{ minHeight: 42, padding: "0 12px", background: "transparent", border: "1px solid #c48282", borderRadius: RADIUS.button, color: "#c48282", fontFamily: MONO, fontSize: 10, letterSpacing: "0.1em", textTransform: "uppercase", cursor: isLoading ? "wait" : "pointer", opacity: isLoading ? 0.6 : 1 }}
+                style={{ minHeight: 42, padding: "0 12px", background: "transparent", border: `1px solid ${SEMANTIC.warnung}`, borderRadius: RADIUS.button, color: SEMANTIC.warnung, fontFamily: MONO, fontSize: 10, letterSpacing: "0.1em", textTransform: "uppercase", cursor: isLoading ? "wait" : "pointer", opacity: isLoading ? 0.6 : 1 }}
               >✕</button>
             </div>
             <div inert={!confirmingDelete} style={{ display: "grid", gridTemplateRows: confirmingDelete ? "1fr" : "0fr", transition: "grid-template-rows 0.18s ease" }}>
               <div style={{ overflow: "hidden" }}>
                 <div style={{ display: "flex", gap: 8, alignItems: "center", paddingTop: 6 }}>
-                  <span style={{ fontFamily: MONO, fontSize: 9.5, color: "#c48282", flex: 1 }}>Eintrag wirklich löschen?</span>
+                  <span style={{ fontFamily: MONO, fontSize: 9.5, color: SEMANTIC.warnung, flex: 1 }}>Eintrag wirklich löschen?</span>
                   <button type="button" onClick={() => void deleteEntry(q.id)}
-                    style={{ minHeight: 34, padding: "0 12px", background: "#c48282", border: "1px solid #c48282", borderRadius: RADIUS.button, color: "#fff", fontFamily: MONO, fontSize: 9.5, letterSpacing: "0.08em", textTransform: "uppercase", cursor: "pointer" }}
+                    style={{ minHeight: 34, padding: "0 12px", background: SEMANTIC.warnung, border: `1px solid ${SEMANTIC.warnung}`, borderRadius: RADIUS.button, color: "#fff", fontFamily: MONO, fontSize: 9.5, letterSpacing: "0.08em", textTransform: "uppercase", cursor: "pointer" }}
                   >Löschen</button>
                   <button type="button" onClick={() => setConfirmDeleteId(null)}
                     style={{ minHeight: 34, padding: "0 12px", background: "transparent", border: `1px solid ${C.border}`, borderRadius: RADIUS.button, color: C.muted, fontFamily: MONO, fontSize: 9.5, letterSpacing: "0.08em", textTransform: "uppercase", cursor: "pointer" }}

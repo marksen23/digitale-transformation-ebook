@@ -13,7 +13,7 @@ import { callAdminAction } from "@/lib/adminAuth";
 import { recordAction } from "@/lib/adminActionLog";
 import { ripenessIndex, ripenessPairKey, type ConceptRipenessFile } from "@/lib/conceptRipeness";
 import { adoptEdgeLayer, edgePairKey, type EdgeLayer } from "@/lib/promotedEdges";
-import { MONO, SERIF, type Palette } from "@/lib/theme";
+import { SEMANTIC, MONO, SERIF, type Palette } from "@/lib/theme";
 
 const label = (id: string): string => {
   const n = NODES.find(x => x.id === id);
@@ -138,7 +138,7 @@ export default function ErhobeneKantenPanel({ C, layer, ripeness, onLayer }: {
       )}
 
       {msg && (
-        <p role="status" style={{ fontFamily: MONO, fontSize: "0.55rem", color: msg.ok ? "#7ab898" : "#c48282", marginTop: "0.6rem" }}>
+        <p role="status" style={{ fontFamily: MONO, fontSize: "0.55rem", color: msg.ok ? SEMANTIC.wachstum : SEMANTIC.warnung, marginTop: "0.6rem" }}>
           {msg.text}
         </p>
       )}

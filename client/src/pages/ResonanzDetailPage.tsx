@@ -13,7 +13,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useLocation, Link } from "wouter";
 import { useLocaleRouteParams } from "@/lib/localePath";
 import { useTheme } from "@/contexts/ThemeContext";
-import { MAX_WIDTH, SERIF, MONO, DISPLAY, RADIUS, C_DARK, C_LIGHT, type Palette } from "@/lib/theme";
+import { SEMANTIC, MAX_WIDTH, SERIF, MONO, DISPLAY, RADIUS, C_DARK, C_LIGHT, type Palette } from "@/lib/theme";
 import { loadResonanzenIndex, type ResonanzEntry, ENDPOINT_LABEL, ENDPOINT_COLOR } from "@/lib/resonanzenIndex";
 import { paragraphPermalink } from "@/lib/marginNotes";
 import { toBibtex, toJsonLd } from "@/lib/bibtex";
@@ -269,9 +269,9 @@ function BibtexDisclosure({ C, bib, onCopy, copied }: {
                 style={{
                   fontFamily: MONO, fontSize: "0.55rem", letterSpacing: "0.08em",
                   textTransform: "uppercase",
-                  color: copied ? "#7ab898" : C.muted,
+                  color: copied ? SEMANTIC.wachstum : C.muted,
                   background: "none",
-                  border: `1px solid ${copied ? "#7ab898" : C.border}`,
+                  border: `1px solid ${copied ? SEMANTIC.wachstum : C.border}`,
                   padding: "0.3rem 0.6rem", cursor: "pointer", minHeight: 30,
                 }}
               >

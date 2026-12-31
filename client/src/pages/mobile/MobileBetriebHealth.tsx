@@ -9,6 +9,7 @@
  * /api/admin/resonanz-health, die statischen Report-JSONs, und dem
  * echten Begriffsnetz (data/conceptGraph.ts).
  */
+import { SEMANTIC } from "@/lib/theme";
 import { useEffect, useState } from "react";
 import { NODES, EDGES, LEITMOTIV_EDGES } from "@/data/conceptGraph";
 import { loadOptionalJson, type ValidationReport, type DriftReport, type HoldoutReport, MONO, SERIF, type Palette } from "@/pages/admin/adminShared";
@@ -38,7 +39,7 @@ export default function MobileBetriebHealth({ C }: { C: Palette }) {
       const muted = C.muted;
       const green = "#7a9a82";
       const warn = C.accent;
-      const bad = "#c48282";
+      const bad = SEMANTIC.warnung;
 
       // Hosting
       const t0 = performance.now();
@@ -113,6 +114,6 @@ function driftLabel(status: string): string {
 function driftColor(status: string, C: Palette): string {
   if (status === "stable") return "#7a9a82";
   if (status === "drift-warning") return C.accent;
-  if (status === "drift-alarm") return "#c48282";
+  if (status === "drift-alarm") return SEMANTIC.warnung;
   return C.muted;
 }

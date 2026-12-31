@@ -8,7 +8,7 @@
  * ActionLogPanel.confirmClear, da destruktiv gegen den echten Korpus.
  */
 import { useState } from "react";
-import { MONO, SERIF, type Palette } from "@/lib/theme";
+import { SEMANTIC, MONO, SERIF, type Palette } from "@/lib/theme";
 import SectionLabel from "@/components/SectionLabel";
 import { callAdminAction } from "@/lib/adminAuth";
 import { recordAction } from "@/lib/adminActionLog";
@@ -95,7 +95,7 @@ export default function DedupCorpusPanel({ C }: { C: Palette }) {
         </button>
       </div>
 
-      {error && <p style={{ marginTop: "0.6rem", fontFamily: MONO, fontSize: "0.55rem", color: "#c48282" }}>{error}</p>}
+      {error && <p style={{ marginTop: "0.6rem", fontFamily: MONO, fontSize: "0.55rem", color: SEMANTIC.warnung }}>{error}</p>}
 
       {preview && (
         <>
@@ -114,7 +114,7 @@ export default function DedupCorpusPanel({ C }: { C: Palette }) {
             <div style={{ display: "grid", gap: "0.6rem", marginTop: "0.8rem" }}>
               {groupedByKeeper.map(([keeperId, dupes]) => (
                 <div key={keeperId} style={{ border: `1px solid ${C.border}`, borderRadius: 4, padding: "0.6rem 0.75rem", background: C.deep }}>
-                  <div style={{ fontFamily: MONO, fontSize: "0.55rem", color: "#7ab898", marginBottom: "0.35rem" }}>
+                  <div style={{ fontFamily: MONO, fontSize: "0.55rem", color: SEMANTIC.wachstum, marginBottom: "0.35rem" }}>
                     ✓ Keeper: {keeperId} · {dupes[0].endpoint} · {dupes[0].anchor}
                   </div>
                   {dupes.map(d => (
@@ -136,7 +136,7 @@ export default function DedupCorpusPanel({ C }: { C: Palette }) {
                     disabled={applying}
                     style={{
                       fontFamily: MONO, fontSize: "0.55rem", letterSpacing: "0.08em", textTransform: "uppercase",
-                      color: "#fff", background: "#c48282", border: "1px solid #c48282", borderRadius: 3,
+                      color: "#fff", background: SEMANTIC.warnung, border: `1px solid ${SEMANTIC.warnung}`, borderRadius: 3,
                       padding: "0.4rem 0.7rem", cursor: applying ? "default" : "pointer", minHeight: 34,
                     }}
                   >
@@ -159,7 +159,7 @@ export default function DedupCorpusPanel({ C }: { C: Palette }) {
                   onClick={() => setConfirmApply(true)}
                   style={{
                     fontFamily: MONO, fontSize: "0.55rem", letterSpacing: "0.08em", textTransform: "uppercase",
-                    color: C.void, background: "#c48282", border: "1px solid #c48282", borderRadius: 3,
+                    color: C.void, background: SEMANTIC.warnung, border: `1px solid ${SEMANTIC.warnung}`, borderRadius: 3,
                     padding: "0.4rem 0.7rem", cursor: "pointer", minHeight: 34,
                   }}
                 >
@@ -172,7 +172,7 @@ export default function DedupCorpusPanel({ C }: { C: Palette }) {
       )}
 
       {applyMsg && (
-        <p style={{ marginTop: "0.7rem", fontFamily: MONO, fontSize: "0.55rem", color: applyMsg.startsWith("Fehler") ? "#c48282" : "#7ab898" }}>
+        <p style={{ marginTop: "0.7rem", fontFamily: MONO, fontSize: "0.55rem", color: applyMsg.startsWith("Fehler") ? SEMANTIC.warnung : SEMANTIC.wachstum }}>
           {applyMsg}
         </p>
       )}

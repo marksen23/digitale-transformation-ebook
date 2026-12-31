@@ -10,7 +10,7 @@
  */
 import { useEffect } from "react";
 import { ENDPOINT_LABEL, type ResonanzEntry } from "@/lib/resonanzenIndex";
-import { SERIF, MONO } from "@/lib/theme";
+import { SEMANTIC, SERIF, MONO } from "@/lib/theme";
 
 interface DeleteConfirmProps {
   entry: ResonanzEntry;
@@ -57,14 +57,14 @@ export default function DeleteConfirm({ entry, loading, onCancel, onConfirm, the
         className="panel-appear"
         style={{
           background: theme.deep,
-          border: `1px solid #c48282`,
+          border: `1px solid ${SEMANTIC.warnung}`,
           padding: "1.5rem",
           maxWidth: 420, width: "100%",
         }}
       >
         <div
           id="delete-confirm-title"
-          style={{ fontFamily: MONO, fontSize: "0.58rem", letterSpacing: "0.18em", textTransform: "uppercase", color: "#c48282", marginBottom: "0.8rem" }}
+          style={{ fontFamily: MONO, fontSize: "0.58rem", letterSpacing: "0.18em", textTransform: "uppercase", color: SEMANTIC.warnung, marginBottom: "0.8rem" }}
         >
           Eintrag löschen
         </div>
@@ -91,8 +91,8 @@ export default function DeleteConfirm({ entry, loading, onCancel, onConfirm, the
             disabled={loading}
             style={{
               fontFamily: MONO, fontSize: "0.6rem", letterSpacing: "0.1em", textTransform: "uppercase",
-              color: "#080808", background: "#c48282",
-              border: "1px solid #c48282",
+              color: "#080808", background: SEMANTIC.warnung,
+              border: `1px solid ${SEMANTIC.warnung}`,
               padding: "0.6rem 1rem", cursor: loading ? "wait" : "pointer",
               minHeight: 44,
               opacity: loading ? 0.7 : 1,

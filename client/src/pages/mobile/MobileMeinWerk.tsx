@@ -4,7 +4,7 @@
  * Einstellungen. Alle Werte kommen aus MeinWerkPage's echten trajectory.ts/
  * threadStore.ts-Ableitungen (dort berechnet, hier nur neu gerahmt).
  */
-import { MONO, SERIF, RADIUS, type Palette } from "@/lib/theme";
+import { SEMANTIC, MONO, SERIF, RADIUS, type Palette } from "@/lib/theme";
 import type { Trajectory, getStats } from "@/lib/trajectory";
 import type { SavedThread } from "@/lib/threadStore";
 import WeiterdenkenThread from "@/components/WeiterdenkenThread";
@@ -104,7 +104,7 @@ export default function MobileMeinWerk({
                       </div>
                       <div style={{ display: "flex", gap: 5, flexShrink: 0 }}>
                         <button type="button" onClick={() => setExpandedThread(isOpen ? null : thread.id)} style={miniBtn(C.accentText)}>{isOpen ? "schließen" : "fortsetzen"}</button>
-                        <button type="button" onClick={() => onDeleteThread(thread.id)} style={miniBtn("#c48282")} title="Faden löschen">⌫</button>
+                        <button type="button" onClick={() => onDeleteThread(thread.id)} style={miniBtn(SEMANTIC.warnung)} title="Faden löschen">⌫</button>
                       </div>
                     </div>
                     {isOpen && (
@@ -214,12 +214,12 @@ export default function MobileMeinWerk({
           >↓ als JSON herunterladen</button>
           {!confirmReset ? (
             <button type="button" onClick={() => setConfirmReset(true)}
-              style={{ minHeight: 40, padding: "0 13px", background: "transparent", border: "1px solid #c48282", borderRadius: 4, color: "#c48282", fontFamily: MONO, fontSize: 10, letterSpacing: "0.06em", cursor: "pointer" }}
+              style={{ minHeight: 40, padding: "0 13px", background: "transparent", border: `1px solid ${SEMANTIC.warnung}`, borderRadius: 4, color: SEMANTIC.warnung, fontFamily: MONO, fontSize: 10, letterSpacing: "0.06em", cursor: "pointer" }}
             >⌫ zurücksetzen</button>
           ) : (
             <>
               <button type="button" onClick={onReset}
-                style={{ minHeight: 40, padding: "0 13px", background: "#c48282", border: "1px solid #c48282", borderRadius: 4, color: "#fff", fontFamily: MONO, fontSize: 10, letterSpacing: "0.06em", cursor: "pointer" }}
+                style={{ minHeight: 40, padding: "0 13px", background: SEMANTIC.warnung, border: `1px solid ${SEMANTIC.warnung}`, borderRadius: 4, color: "#fff", fontFamily: MONO, fontSize: 10, letterSpacing: "0.06em", cursor: "pointer" }}
               >Wirklich löschen?</button>
               <button type="button" onClick={() => setConfirmReset(false)}
                 style={{ minHeight: 40, padding: "0 13px", background: "transparent", border: `1px solid ${C.border}`, borderRadius: 4, color: C.muted, fontFamily: MONO, fontSize: 10, letterSpacing: "0.06em", cursor: "pointer" }}
