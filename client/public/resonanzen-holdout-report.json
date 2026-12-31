@@ -1,10 +1,24 @@
 {
-  "generatedAt": "2026-12-30T12:30:56.078Z",
-  "checked": 86,
+  "generatedAt": "2026-12-31T08:41:32.278Z",
+  "checked": 87,
   "stable": 21,
   "shifted": 35,
-  "drifted": 30,
+  "drifted": 31,
   "details": [
+    {
+      "id": "MYBB8GP2-C582A183",
+      "baseline": [
+        "MOQIGG2B-2F0C3F5D",
+        "MY61J6AX-E046E455",
+        "MWP83WJ0-89C4CB03"
+      ],
+      "current": [
+        "MOQIGG2B-2F0C3F5D",
+        "MY61J6AX-E046E455",
+        "MWP83WJ0-89C4CB03"
+      ],
+      "overlap": 3
+    },
     {
       "id": "MY61KJZT-13FDE911",
       "baseline": [
@@ -15,9 +29,9 @@
       "current": [
         "MY61KW0Z-238A97E8",
         "MOQIAGXM-397A1F22",
-        "MWP81YZO-24DCE87C"
+        "MYBBBEST-D03D5F81"
       ],
-      "overlap": 3
+      "overlap": 2
     },
     {
       "id": "MY61J6AX-E046E455",
@@ -41,11 +55,11 @@
         "MXOH81PV-D9BBD73D"
       ],
       "current": [
+        "MYBB7H7H-1F6F2F30",
         "MY8GVT01-001C3C9A",
-        "MOHM21Y5-A3B5F539",
-        "MP8OB1IU-F6C31DC7"
+        "MOHM21Y5-A3B5F539"
       ],
-      "overlap": 2
+      "overlap": 1
     },
     {
       "id": "MXUXC5D8-056F0F69",

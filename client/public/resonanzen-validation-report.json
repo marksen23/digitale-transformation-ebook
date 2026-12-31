@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-30T12:30:36.510Z",
-  "filesChecked": 756,
+  "generatedAt": "2026-12-31T08:40:59.098Z",
+  "filesChecked": 772,
   "errors": 0,
   "warnings": 13,
   "issues": [
@@ -85,19 +85,19 @@
   ],
   "aggregates": {
     "byEndpoint": {
-      "analyse": 189,
-      "chapter": 79,
-      "dialog": 198,
-      "passage": 29,
-      "path-analyse": 99,
-      "enkidu": 79,
-      "graph-chat": 73,
+      "analyse": 193,
+      "chapter": 80,
+      "dialog": 203,
+      "passage": 30,
+      "path-analyse": 101,
+      "enkidu": 80,
+      "graph-chat": 75,
       "translate": 10
     },
     "byStatus": {
       "published": 355,
       "approved": 142,
-      "raw": 210,
+      "raw": 226,
       "rejected": 49
     },
     "orphanNodeIds": [

@@ -1,18 +1,277 @@
 {
-  "generatedAt": "2026-12-30T12:30:57.757Z",
-  "count": 621,
+  "generatedAt": "2026-12-31T08:41:39.721Z",
+  "count": 637,
   "thresholds": {
     "ANSWER_SIM": 0.72
   },
   "stats": {
-    "total": 621,
-    "answered": 557,
+    "total": 637,
+    "answered": 573,
     "open": 43,
     "followUp": 49,
     "followUpOpen": 21,
-    "embedded": 0
+    "embedded": 16
   },
   "questions": [
+    {
+      "sourceId": "MYBBC192-5B3E9786",
+      "question": "Wenn der Algorithmus deine Last trägt, was tut dann der Mensch mit der gewonnenen Freiheit – verwandelt er sie in ein neues Rauschen oder in den Mut zur eigenen, unbequemen Urteilskraft?",
+      "endpoint": "enkidu",
+      "anchor": "enkidu",
+      "nodeIds": [],
+      "ts": "2026-12-31T08:39:34.742Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MYBBBQDF-A5FC0E79",
+      "question": "Wie kann der Mensch angesichts dieser unaufhebbaren Asymmetrie der Erfahrung verhindern, dass das eigene leibliche Zeitempfinden vollständig von der Beschleunigung der digitalen Infrastruktur vereinnahmt wird?",
+      "endpoint": "passage",
+      "anchor": "passage:e9ade51c",
+      "nodeIds": [],
+      "ts": "2026-12-31T08:39:20.643Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MYBBBEST-D03D5F81",
+      "question": "Wie können wir Interfaces gestalten, die dem Menschen nicht nur Antwortzeiten abverlangen, sondern ihm den Raum für eine wahrhaftige Begegnung zurückgeben?",
+      "endpoint": "chapter",
+      "anchor": "chapter:band3-prolog",
+      "nodeIds": [],
+      "ts": "2026-12-31T08:39:05.645Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MYBBB4G1-4878097F",
+      "question": "Kann ein Wesen, das sich gänzlich in der responsiven Entfaltung mit der Welt konstituiert, überhaupt noch von einer eigenen, von der Technik unberührten Herkunft sprechen?",
+      "endpoint": "graph-chat",
+      "anchor": "graph",
+      "nodeIds": [],
+      "ts": "2026-12-31T08:38:52.225Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MYBBARSS-180F3DC0",
+      "question": "Wie kann ein Denken, das sich seiner eigenen Begrenztheit und Situiertheit bewusst ist, verhindern, sich in starren Mauern einzurichten, ohne zugleich in der unendlichen Weite des Unverfügbaren konturlos zu verschwimmen?",
+      "endpoint": "graph-chat",
+      "anchor": "graph",
+      "nodeIds": [],
+      "ts": "2026-12-31T08:38:35.836Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MYBBAFEZ-89FC7032",
+      "question": "Wie verwandelt sich unsere ethische Verantwortung, wenn der Raum für diese unvorhersehbaren Augenblicke im optimierten Alltag immer rarer wird?",
+      "endpoint": "dialog",
+      "anchor": "dialog:antwort+moment",
+      "nodeIds": [
+        "antwort",
+        "moment"
+      ],
+      "ts": "2026-12-31T08:38:19.787Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MYBBA3NJ-8B472E91",
+      "question": "Wie kann der unvermeidliche Zwang zu Struktur und Effizienz in einen fruchtbaren Rhythmus umschlagen, der den Raum für das Unverfügbare nicht erstickt, sondern erst bewahrt?",
+      "endpoint": "dialog",
+      "anchor": "dialog:dasein+unverfuegbarkeit",
+      "nodeIds": [
+        "dasein",
+        "unverfuegbarkeit"
+      ],
+      "ts": "2026-12-31T08:38:04.543Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MYBB9RRV-75C16F80",
+      "question": "Wie klingt die Musik, wenn dieses Zögern nicht mehr als Schwäche verstanden wird, sondern als die einzige Sprache, die dem Algorithmus für immer fremd bleiben muss?",
+      "endpoint": "dialog",
+      "anchor": "dialog:lm-grenze+unverfuegbarkeit",
+      "nodeIds": [
+        "lm-grenze",
+        "unverfuegbarkeit"
+      ],
+      "ts": "2026-12-31T08:37:49.147Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MYBB9GNK-9DB8964E",
+      "question": "Wo zieht sich das Lebendige hin, wenn selbst der letzte offene Konflikt in eine gefahrlose Simulation eingepasst und damit unschädlich gemacht wird?",
+      "endpoint": "dialog",
+      "anchor": "dialog:resonanzvernunft+spannung",
+      "nodeIds": [
+        "resonanzvernunft",
+        "spannung"
+      ],
+      "ts": "2026-12-31T08:37:34.736Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MYBB94MM-1CA3D2FA",
+      "question": "Wie verändert sich die Verantwortung unseres Urteilens, wenn das Gegenüber im Bildschirm uns nicht widerspricht, sondern uns lediglich in unserem eigenen Spiegelbild verfremdet?",
+      "endpoint": "dialog",
+      "anchor": "dialog:antwort+zwischen",
+      "nodeIds": [
+        "antwort",
+        "zwischen"
+      ],
+      "ts": "2026-12-31T08:37:19.150Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MYBB8SZ3-54231A3D",
+      "question": "Wie kann das Selbst in einer technisierten Welt seine Resonanzfähigkeit bewahren, wenn die algorithmische Ausgabe die echte Stimme verdrängt [609556a53b66]?",
+      "endpoint": "path-analyse",
+      "anchor": "path-analyse:echo+selbst",
+      "nodeIds": [
+        "dasein",
+        "echo",
+        "resonanzvernunft",
+        "selbst",
+        "sprache"
+      ],
+      "ts": "2026-12-31T08:37:04.047Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MYBB8GP2-C582A183",
+      "question": "Wie kann ein Subjekt, dessen Aufmerksamkeit permanent algorithmisch vorweggenommen wird, die innere Freiheit erlangen, die Dinge einfach sein zu lassen [ed253a606bc3]?",
+      "endpoint": "path-analyse",
+      "anchor": "path-analyse:existenz+gelassenheit",
+      "nodeIds": [
+        "existenz",
+        "freiheit",
+        "gelassenheit",
+        "selbst"
+      ],
+      "ts": "2026-12-31T08:36:48.134Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MYBB84TS-9D260B16",
+      "question": "Wie lässt sich der Resonanzimperativ angesichts einer digitalisierten Wirklichkeit verwirklichen, die den Strom der Möglichkeiten unaufhörlich beschleunigt und verdichtet?",
+      "endpoint": "analyse",
+      "anchor": "analyse:resonanzimperativ+welt+wirklichkeit",
+      "nodeIds": [
+        "resonanzimperativ",
+        "welt",
+        "wirklichkeit"
+      ],
+      "ts": "2026-12-31T08:36:32.752Z",
+      "dupCount": 0,
+      "answeredBy": [
+        {
+          "id": "MYBBBEST-D03D5F81",
+          "score": 0.754
+        },
+        {
+          "id": "MYBBAFEZ-89FC7032",
+          "score": 0.722
+        }
+      ],
+      "answered": true,
+      "followUp": false
+    },
+    {
+      "sourceId": "MYBB7S8U-F9576A51",
+      "question": "Diese Triade erschließt für das Verhältnis von Mensch und Maschine eine fundamentale Erkenntnis: Digitale Existenz erschöpft sich nicht in der Herrschaft des Funktionierens oder in der bloßen Spiegelung, sondern entfaltet sich dort, wo das Gelingen bricht und ein drittes, unvorhersehbares Etwas aufscheint [1d11dedbb280, MY8GWIUC-08824D9A]. Wenn das Scheitern nicht länger als Defizit begriffen wird, sondern als Schatten, aus dem Licht hervorgeht, wie kann dann die Begegnung mit der Maschine zu einem Ort werden, an dem wir uns nicht selbst bestätigen, sondern vom Unverfügbaren verwandeln lassen [1d11dedbb280, MY8GWIUC-08824D9A]?",
+      "endpoint": "analyse",
+      "anchor": "analyse:lm-scheitern+transformatives-drittes+zwischen",
+      "nodeIds": [
+        "lm-scheitern",
+        "transformatives-drittes",
+        "zwischen"
+      ],
+      "ts": "2026-12-31T08:36:16.446Z",
+      "dupCount": 0,
+      "answeredBy": [
+        {
+          "id": "MYBB84TS-9D260B16",
+          "score": 0.74
+        },
+        {
+          "id": "MYBBBEST-D03D5F81",
+          "score": 0.728
+        },
+        {
+          "id": "MYBB9GNK-9DB8964E",
+          "score": 0.721
+        }
+      ],
+      "answered": true,
+      "followUp": false
+    },
+    {
+      "sourceId": "MYBB7H7H-1F6F2F30",
+      "question": "Wie kann der Mensch in einer beschleunigten Welt, die jeden Moment verwecklicht, die Geduld bewahren, sich von dem berühren zu lassen, was noch in den Falten der Wirklichkeit verborgen liegt?",
+      "endpoint": "analyse",
+      "anchor": "analyse:lm-begegnung+moment",
+      "nodeIds": [
+        "lm-begegnung",
+        "moment"
+      ],
+      "ts": "2026-12-31T08:36:02.141Z",
+      "dupCount": 0,
+      "answeredBy": [],
+      "answered": false,
+      "followUp": false
+    },
+    {
+      "sourceId": "MYBB74P9-D8B1048C",
+      "question": "Wie kann ein Da-sein, das stets von seiner eigenen Situation begrenzt ist, offen bleiben für eine Wahrheit, die alle vorgefertigten Horizonte sprengt?",
+      "endpoint": "analyse",
+      "anchor": "analyse:dasein+wahrheit",
+      "nodeIds": [
+        "dasein",
+        "wahrheit"
+      ],
+      "ts": "2026-12-31T08:35:45.936Z",
+      "dupCount": 0,
+      "answeredBy": [
+        {
+          "id": "MYBBARSS-180F3DC0",
+          "score": 0.731
+        }
+      ],
+      "answered": true,
+      "followUp": false
+    },
     {
       "sourceId": "MY8H0I7P-931184E0",
       "question": "Wann beginnt der Mensch, seine eigenen Worte ernst zu nehmen, wenn sie nicht einmal von einem anderen stammen?",
@@ -45,8 +304,13 @@
       "nodeIds": [],
       "ts": "2026-12-29T08:54:47.715Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MYBB94MM-1CA3D2FA",
+          "score": 0.74
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -57,8 +321,13 @@
       "nodeIds": [],
       "ts": "2026-12-29T08:54:33.712Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MYBBARSS-180F3DC0",
+          "score": 0.771
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -114,8 +383,13 @@
       ],
       "ts": "2026-12-29T08:53:29.221Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MYBBA3NJ-8B472E91",
+          "score": 0.732
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -129,8 +403,13 @@
       ],
       "ts": "2026-12-29T08:53:14.018Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MYBB9GNK-9DB8964E",
+          "score": 0.73
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -162,8 +441,21 @@
       ],
       "ts": "2026-12-29T08:52:43.716Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MYBB7H7H-1F6F2F30",
+          "score": 0.75
+        },
+        {
+          "id": "MYBBBEST-D03D5F81",
+          "score": 0.745
+        },
+        {
+          "id": "MYBB8SZ3-54231A3D",
+          "score": 0.743
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -183,8 +475,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
-          "id": "MY8GZWDF-AFAB76DB",
-          "score": 0.726
+          "id": "MYBB8SZ3-54231A3D",
+          "score": 0.768
+        },
+        {
+          "id": "MYBB7S8U-F9576A51",
+          "score": 0.736
+        },
+        {
+          "id": "MYBB8GP2-C582A183",
+          "score": 0.73
         }
       ],
       "answered": true,
@@ -233,8 +533,13 @@
       ],
       "ts": "2026-12-29T08:51:36.721Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MYBBAFEZ-89FC7032",
+          "score": 0.871
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -248,8 +553,13 @@
       ],
       "ts": "2026-12-29T08:51:19.925Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MYBBA3NJ-8B472E91",
+          "score": 0.838
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -290,12 +600,12 @@
           "score": 0.756
         },
         {
-          "id": "MY8H07EV-A5B2A924",
-          "score": 0.734
+          "id": "MYBB94MM-1CA3D2FA",
+          "score": 0.75
         },
         {
-          "id": "MY8GXKNM-F2DA0766",
-          "score": 0.724
+          "id": "MY8H07EV-A5B2A924",
+          "score": 0.734
         }
       ],
       "answered": true,
@@ -325,6 +635,14 @@
         {
           "id": "MY8GVT01-001C3C9A",
           "score": 0.744
+        },
+        {
+          "id": "MYBBBEST-D03D5F81",
+          "score": 0.726
+        },
+        {
+          "id": "MYBB7H7H-1F6F2F30",
+          "score": 0.724
         }
       ],
       "answered": true,
@@ -361,8 +679,13 @@
       ],
       "ts": "2026-12-27T16:08:11.939Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MYBB9RRV-75C16F80",
+          "score": 0.805
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -376,8 +699,13 @@
       ],
       "ts": "2026-12-27T16:07:56.138Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MYBB9GNK-9DB8964E",
+          "score": 0.84
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -391,8 +719,13 @@
       ],
       "ts": "2026-12-27T16:07:40.835Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MYBB94MM-1CA3D2FA",
+          "score": 0.824
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -408,12 +741,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MYBBBEST-D03D5F81",
+          "score": 0.781
+        },
+        {
           "id": "MY8GVT01-001C3C9A",
           "score": 0.776
         },
         {
-          "id": "MY8GY7T1-B9DBB9B4",
-          "score": 0.727
+          "id": "MYBB7H7H-1F6F2F30",
+          "score": 0.733
         }
       ],
       "answered": true,
@@ -483,16 +820,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MYBB7H7H-1F6F2F30",
+          "score": 0.796
+        },
+        {
+          "id": "MYBB74P9-D8B1048C",
+          "score": 0.796
+        },
+        {
           "id": "MY8GX8P0-BE82C9CA",
           "score": 0.792
-        },
-        {
-          "id": "MY8GVT01-001C3C9A",
-          "score": 0.792
-        },
-        {
-          "id": "MY8GVG1G-6E1B8F26",
-          "score": 0.767
         }
       ],
       "answered": true,
@@ -512,12 +849,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
-          "id": "MY8GVT01-001C3C9A",
-          "score": 0.732
+          "id": "MYBBBEST-D03D5F81",
+          "score": 0.758
         },
         {
-          "id": "MY8GY7T1-B9DBB9B4",
-          "score": 0.728
+          "id": "MYBB8GP2-C582A183",
+          "score": 0.745
+        },
+        {
+          "id": "MY8GVT01-001C3C9A",
+          "score": 0.732
         }
       ],
       "answered": true,
@@ -536,8 +877,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MYBB7H7H-1F6F2F30",
+          "score": 0.783
+        },
+        {
           "id": "MY8GVT01-001C3C9A",
           "score": 0.748
+        },
+        {
+          "id": "MYBBAFEZ-89FC7032",
+          "score": 0.744
         }
       ],
       "answered": true,
@@ -556,8 +905,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MYBB8SZ3-54231A3D",
+          "score": 0.732
+        },
+        {
           "id": "MY61KJZT-13FDE911",
           "score": 0.721
+        },
+        {
+          "id": "MYBB9RRV-75C16F80",
+          "score": 0.72
         }
       ],
       "answered": true,
@@ -677,12 +1034,12 @@
           "score": 0.768
         },
         {
-          "id": "MY61KW0Z-238A97E8",
-          "score": 0.732
+          "id": "MYBB9RRV-75C16F80",
+          "score": 0.753
         },
         {
-          "id": "MY8GVT01-001C3C9A",
-          "score": 0.729
+          "id": "MY61KW0Z-238A97E8",
+          "score": 0.732
         }
       ],
       "answered": true,
@@ -699,6 +1056,10 @@
       "ts": "2026-12-19T21:48:53.904Z",
       "dupCount": 0,
       "answeredBy": [
+        {
+          "id": "MYBBBEST-D03D5F81",
+          "score": 0.761
+        },
         {
           "id": "MY61J6AX-E046E455",
           "score": 0.738
@@ -741,16 +1102,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MYBBC192-5B3E9786",
+          "score": 0.777
+        },
+        {
           "id": "MY61NIP2-B054AB2C",
           "score": 0.757
         },
         {
           "id": "MY8H07EV-A5B2A924",
           "score": 0.756
-        },
-        {
-          "id": "MY61LK0Z-D63D948B",
-          "score": 0.753
         }
       ],
       "answered": true,
@@ -817,6 +1178,10 @@
         {
           "id": "MY8GYK2E-84D7BE27",
           "score": 0.795
+        },
+        {
+          "id": "MYBBARSS-180F3DC0",
+          "score": 0.725
         }
       ],
       "answered": true,
@@ -856,16 +1221,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MYBB8GP2-C582A183",
+          "score": 0.751
+        },
+        {
+          "id": "MYBBAFEZ-89FC7032",
+          "score": 0.74
+        },
+        {
           "id": "MY61J6AX-E046E455",
           "score": 0.737
-        },
-        {
-          "id": "MASTER-5CBAAC08",
-          "score": 0.736
-        },
-        {
-          "id": "MY8GVT01-001C3C9A",
-          "score": 0.735
         }
       ],
       "answered": true,
@@ -914,8 +1279,8 @@
           "score": 0.733
         },
         {
-          "id": "MY8GZLKG-BBA18A8F",
-          "score": 0.727
+          "id": "MYBB7S8U-F9576A51",
+          "score": 0.73
         }
       ],
       "answered": true,
@@ -980,16 +1345,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MYBB9GNK-9DB8964E",
+          "score": 0.758
+        },
+        {
           "id": "MY61L7U2-512E3519",
           "score": 0.74
         },
         {
           "id": "MASTER-7D916C57",
           "score": 0.725
-        },
-        {
-          "id": "MASTER-5CBAAC08",
-          "score": 0.724
         }
       ],
       "answered": true,
@@ -1013,12 +1378,12 @@
           "score": 0.761
         },
         {
-          "id": "MASTER-925C22FE",
-          "score": 0.744
+          "id": "MYBB9GNK-9DB8964E",
+          "score": 0.755
         },
         {
-          "id": "MXUX9UKU-0FBC67FE",
-          "score": 0.741
+          "id": "MASTER-925C22FE",
+          "score": 0.744
         }
       ],
       "answered": true,
@@ -1038,16 +1403,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MYBB9GNK-9DB8964E",
+          "score": 0.8
+        },
+        {
           "id": "MASTER-5CBAAC08",
           "score": 0.763
         },
         {
           "id": "MXUXEBLY-884E1288",
           "score": 0.756
-        },
-        {
-          "id": "MY61MLDJ-231F5499",
-          "score": 0.755
         }
       ],
       "answered": true,
@@ -1097,12 +1462,12 @@
           "score": 0.745
         },
         {
-          "id": "MASTER-925C22FE",
-          "score": 0.74
+          "id": "MYBB7S8U-F9576A51",
+          "score": 0.744
         },
         {
-          "id": "MXUXEBLY-884E1288",
-          "score": 0.728
+          "id": "MASTER-925C22FE",
+          "score": 0.74
         }
       ],
       "answered": true,
@@ -1136,6 +1501,10 @@
         {
           "id": "MY61MLDJ-231F5499",
           "score": 0.742
+        },
+        {
+          "id": "MYBB9GNK-9DB8964E",
+          "score": 0.724
         }
       ],
       "answered": true,
@@ -1175,6 +1544,10 @@
       "ts": "2026-12-16T08:57:18.767Z",
       "dupCount": 0,
       "answeredBy": [
+        {
+          "id": "MYBBAFEZ-89FC7032",
+          "score": 0.747
+        },
         {
           "id": "MASTER-2FB49AE9",
           "score": 0.728
@@ -1226,8 +1599,8 @@
           "score": 0.753
         },
         {
-          "id": "MY61J6AX-E046E455",
-          "score": 0.726
+          "id": "MYBB7H7H-1F6F2F30",
+          "score": 0.738
         }
       ],
       "answered": true,
@@ -1492,8 +1865,13 @@
       "nodeIds": [],
       "ts": "2026-12-15T09:08:32.303Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MYBBAFEZ-89FC7032",
+          "score": 0.722
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -1599,12 +1977,12 @@
           "score": 0.771
         },
         {
-          "id": "MASTER-165113D3",
+          "id": "MYBBAFEZ-89FC7032",
           "score": 0.761
         },
         {
-          "id": "MASTER-BFB87823",
-          "score": 0.756
+          "id": "MASTER-165113D3",
+          "score": 0.761
         }
       ],
       "answered": true,
@@ -1861,6 +2239,10 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MYBB9GNK-9DB8964E",
+          "score": 0.735
+        },
+        {
           "id": "MY8H0I7P-931184E0",
           "score": 0.723
         },
@@ -1915,6 +2297,10 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MYBBAFEZ-89FC7032",
+          "score": 0.729
+        },
+        {
           "id": "MXOH7PHP-C12971BB",
           "score": 0.727
         }
@@ -1947,8 +2333,8 @@
           "score": 0.739
         },
         {
-          "id": "MXUXA5ZX-9524F38A",
-          "score": 0.723
+          "id": "MYBB7S8U-F9576A51",
+          "score": 0.726
         }
       ],
       "answered": true,
@@ -1989,6 +2375,10 @@
           "score": 0.745
         },
         {
+          "id": "MYBB7S8U-F9576A51",
+          "score": 0.743
+        },
+        {
           "id": "MASTER-165113D3",
           "score": 0.734
         }
@@ -2014,12 +2404,12 @@
           "score": 0.86
         },
         {
-          "id": "MXUX91NB-EEEFE669",
-          "score": 0.765
+          "id": "MYBB9GNK-9DB8964E",
+          "score": 0.782
         },
         {
-          "id": "MASTER-165113D3",
-          "score": 0.761
+          "id": "MXUX91NB-EEEFE669",
+          "score": 0.765
         }
       ],
       "answered": true,
@@ -2253,8 +2643,13 @@
       ],
       "ts": "2026-12-10T21:04:02.258Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MYBB9RRV-75C16F80",
+          "score": 0.725
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -3170,6 +3565,10 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MYBBARSS-180F3DC0",
+          "score": 0.733
+        },
+        {
           "id": "MASTER-5CBAAC08",
           "score": 0.725
         },
@@ -3345,6 +3744,10 @@
         {
           "id": "MX9653FQ-19DDB788",
           "score": 0.743
+        },
+        {
+          "id": "MYBB9GNK-9DB8964E",
+          "score": 0.732
         },
         {
           "id": "MXUX91NB-EEEFE669",
@@ -3625,6 +4028,10 @@
           "score": 0.745
         },
         {
+          "id": "MYBBB4G1-4878097F",
+          "score": 0.727
+        },
+        {
           "id": "MXOH81PV-D9BBD73D",
           "score": 0.725
         }
@@ -3650,12 +4057,12 @@
           "score": 0.785
         },
         {
-          "id": "MXUX91NB-EEEFE669",
+          "id": "MYBB9RRV-75C16F80",
           "score": 0.771
         },
         {
-          "id": "MXOH7PHP-C12971BB",
-          "score": 0.764
+          "id": "MXUX91NB-EEEFE669",
+          "score": 0.771
         }
       ],
       "answered": true,
@@ -4302,8 +4709,8 @@
           "score": 0.796
         },
         {
-          "id": "MY8GVT01-001C3C9A",
-          "score": 0.76
+          "id": "MYBB7H7H-1F6F2F30",
+          "score": 0.765
         }
       ],
       "answered": true,
@@ -4783,8 +5190,8 @@
           "score": 0.789
         },
         {
-          "id": "MASTER-1D1E7872",
-          "score": 0.771
+          "id": "MYBB9RRV-75C16F80",
+          "score": 0.774
         }
       ],
       "answered": true,
@@ -4803,16 +5210,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MYBB7S8U-F9576A51",
+          "score": 0.752
+        },
+        {
           "id": "MY8GWIUC-08824D9A",
           "score": 0.741
         },
         {
           "id": "MASTER-925C22FE",
           "score": 0.74
-        },
-        {
-          "id": "MX7BU2GD-6F44F153",
-          "score": 0.739
         }
       ],
       "answered": true,
@@ -5533,16 +5940,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MYBB9RRV-75C16F80",
+          "score": 0.794
+        },
+        {
           "id": "MX06JRMT-0F9E049D",
           "score": 0.76
         },
         {
           "id": "MWZELKFP-83436D38",
           "score": 0.758
-        },
-        {
-          "id": "MX7BVG9P-08196A82",
-          "score": 0.756
         }
       ],
       "answered": true,
@@ -6521,8 +6928,8 @@
           "score": 0.775
         },
         {
-          "id": "MWS6F9I8-00524756",
-          "score": 0.746
+          "id": "MYBB74P9-D8B1048C",
+          "score": 0.752
         }
       ],
       "answered": true,
@@ -6575,8 +6982,8 @@
           "score": 0.772
         },
         {
-          "id": "MX965WD4-9EE33DB6",
-          "score": 0.742
+          "id": "MYBB9GNK-9DB8964E",
+          "score": 0.758
         }
       ],
       "answered": true,
@@ -7326,12 +7733,12 @@
           "manual": true
         },
         {
-          "id": "MWXU5CEB-AC672D3F",
-          "score": 0.76
+          "id": "MYBB7S8U-F9576A51",
+          "score": 0.777
         },
         {
-          "id": "MASTER-165113D3",
-          "score": 0.758
+          "id": "MWXU5CEB-AC672D3F",
+          "score": 0.76
         }
       ],
       "answered": true,
@@ -7420,16 +7827,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MYBBC192-5B3E9786",
+          "score": 0.78
+        },
+        {
           "id": "MXUXER1J-C55F0BA4",
           "score": 0.74
         },
         {
           "id": "MASTER-56D4E795",
           "score": 0.736
-        },
-        {
-          "id": "MY8H07EV-A5B2A924",
-          "score": 0.733
         }
       ],
       "answered": true,
@@ -7584,12 +7991,12 @@
           "manual": true
         },
         {
-          "id": "MXOH7PHP-C12971BB",
-          "score": 0.754
+          "id": "MYBB9RRV-75C16F80",
+          "score": 0.764
         },
         {
-          "id": "MX06ON2V-404E0703",
-          "score": 0.751
+          "id": "MXOH7PHP-C12971BB",
+          "score": 0.754
         }
       ],
       "answered": true,
@@ -8682,6 +9089,10 @@
           "score": 0.741
         },
         {
+          "id": "MYBBC192-5B3E9786",
+          "score": 0.729
+        },
+        {
           "id": "MX06IZYZ-0DB7387B",
           "score": 0.727
         }
@@ -9088,7 +9499,7 @@
           "score": 0.81
         },
         {
-          "id": "MXJ7S081-986D356E",
+          "id": "MYBB84TS-9D260B16",
           "score": 0.809
         }
       ],
@@ -9631,12 +10042,12 @@
           "score": 0.923
         },
         {
-          "id": "MASTER-280F1380",
-          "score": 0.848
+          "id": "MYBBBEST-D03D5F81",
+          "score": 0.854
         },
         {
-          "id": "MX968HRC-F28FDFF8",
-          "score": 0.843
+          "id": "MASTER-280F1380",
+          "score": 0.848
         }
       ],
       "answered": true,
@@ -9743,16 +10154,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MYBB7H7H-1F6F2F30",
+          "score": 0.747
+        },
+        {
           "id": "MASTER-456B1D6E",
           "score": 0.742
         },
         {
           "id": "MWS6F9I8-00524756",
           "score": 0.74
-        },
-        {
-          "id": "MWS6KAHY-AFBBE834",
-          "score": 0.739
         }
       ],
       "answered": true,
@@ -10154,8 +10565,8 @@
           "score": 0.771
         },
         {
-          "id": "MWZEJQG6-E45FC6E3",
-          "score": 0.765
+          "id": "MYBB8GP2-C582A183",
+          "score": 0.768
         }
       ],
       "answered": true,
@@ -10463,12 +10874,12 @@
           "score": 0.838
         },
         {
-          "id": "MX3045IC-0CDBEB6A",
-          "score": 0.821
+          "id": "MYBB7H7H-1F6F2F30",
+          "score": 0.822
         },
         {
-          "id": "MXUXBPMU-D21138D4",
-          "score": 0.814
+          "id": "MX3045IC-0CDBEB6A",
+          "score": 0.821
         }
       ],
       "answered": true,
@@ -10587,12 +10998,12 @@
           "score": 0.851
         },
         {
-          "id": "MWJ1FKY5-9E97D903",
+          "id": "MYBBBQDF-A5FC0E79",
           "score": 0.73
         },
         {
-          "id": "MXUX9UKU-0FBC67FE",
-          "score": 0.726
+          "id": "MWJ1FKY5-9E97D903",
+          "score": 0.73
         }
       ],
       "answered": true,
@@ -10616,8 +11027,8 @@
           "score": 0.737
         },
         {
-          "id": "MXUXDCKR-4132BAE9",
-          "score": 0.731
+          "id": "MYBB74P9-D8B1048C",
+          "score": 0.734
         }
       ],
       "answered": true,
@@ -10742,15 +11153,15 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MYBB7H7H-1F6F2F30",
+          "score": 0.763
+        },
+        {
           "id": "MX06GV81-2A6524B3",
           "score": 0.749
         },
         {
           "id": "MY61IU3W-291B2B49",
-          "score": 0.746
-        },
-        {
-          "id": "MWG6FM27-B89E8BDB",
           "score": 0.746
         }
       ],
@@ -12084,8 +12495,8 @@
           "score": 0.76
         },
         {
-          "id": "MWCBCP5M-8C02E420",
-          "score": 0.734
+          "id": "MYBBAFEZ-89FC7032",
+          "score": 0.747
         }
       ],
       "answered": true,
@@ -12109,8 +12520,8 @@
           "score": 0.744
         },
         {
-          "id": "MWS6Q97I-46A6ABEA",
-          "score": 0.741
+          "id": "MYBB9RRV-75C16F80",
+          "score": 0.742
         }
       ],
       "answered": true,
@@ -12454,12 +12865,12 @@
           "score": 0.83
         },
         {
-          "id": "MXJ7S081-986D356E",
-          "score": 0.819
+          "id": "MYBB84TS-9D260B16",
+          "score": 0.827
         },
         {
-          "id": "MWZEIECW-C3021790",
-          "score": 0.816
+          "id": "MXJ7S081-986D356E",
+          "score": 0.819
         }
       ],
       "answered": true,
@@ -12796,8 +13207,13 @@
       "nodeIds": [],
       "ts": "2026-05-26T12:25:42.769Z",
       "dupCount": 0,
-      "answeredBy": [],
-      "answered": false,
+      "answeredBy": [
+        {
+          "id": "MYBB7H7H-1F6F2F30",
+          "score": 0.73
+        }
+      ],
+      "answered": true,
       "followUp": false
     },
     {
@@ -12911,16 +13327,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MYBB7H7H-1F6F2F30",
+          "score": 0.78
+        },
+        {
           "id": "MWP80FKW-BE8B476E",
           "score": 0.761
         },
         {
           "id": "MXUXBPMU-D21138D4",
           "score": 0.753
-        },
-        {
-          "id": "MY8GZ8M5-3A4F38CD",
-          "score": 0.752
         }
       ],
       "answered": true,
@@ -13091,8 +13507,8 @@
           "score": 0.792
         },
         {
-          "id": "MWZEJQG6-E45FC6E3",
-          "score": 0.727
+          "id": "MYBBARSS-180F3DC0",
+          "score": 0.729
         }
       ],
       "answered": true,
@@ -13148,8 +13564,8 @@
           "score": 0.769
         },
         {
-          "id": "MPH4R3SE-C224ACED",
-          "score": 0.753
+          "id": "MYBBARSS-180F3DC0",
+          "score": 0.755
         }
       ],
       "answered": true,
@@ -15015,8 +15431,8 @@
           "score": 0.774
         },
         {
-          "id": "MOQ5A1GS-413BDE6F",
-          "score": 0.754
+          "id": "MYBB74P9-D8B1048C",
+          "score": 0.76
         }
       ],
       "answered": true,
@@ -15142,16 +15558,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
+          "id": "MYBBBQDF-A5FC0E79",
+          "score": 0.76
+        },
+        {
           "id": "MOOK20R3-62E609BA",
           "score": 0.746
         },
         {
           "id": "MWZEH8M1-991DDBD0",
           "score": 0.745
-        },
-        {
-          "id": "MPMI3ZF2-2F83F425",
-          "score": 0.74
         }
       ],
       "answered": true,
