@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T17:07:28.980Z",
+  "generatedAt": "2026-12-31T17:07:55.245Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1333,6 +1333,17 @@
       "masterAnchor": null,
       "distinctness": 0.218,
       "createdAt": "2026-12-31T17:07:28.498Z",
+      "actor": "admin"
+    },
+    {
+      "id": "ERK-1FWA5TL",
+      "kernsatz": "Erst in der Behausung des Schattens wandelt sich die Schwere der Vergangenheit von einer lähmenden Fixierung in jene lichte Erdung, die das Werden überhaupt erst tragfähig durchströmen lässt.",
+      "questionSourceId": "MXEUV7UZ-55667DAB",
+      "answerId": "MXEUX67A-9AD65D28",
+      "conceptAnchor": "schatten",
+      "masterAnchor": null,
+      "distinctness": 0.218,
+      "createdAt": "2026-12-31T17:07:55.031Z",
       "actor": "admin"
     }
   ]
