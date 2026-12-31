@@ -185,7 +185,11 @@
       "werkVoiceScore": 0.8144600293650637,
       "corpusVoiceScore": 0.744637790803129,
       "conceptVoiceScore": 0.6637250277473841,
-      "conceptAnchor": "moment"
+      "conceptAnchor": "moment",
+      "ai_score": 3,
+      "ai_score_reason": "Trotz gelungener Tonlage fehlt ein hergeleiteter eigener Gedanke; stattdessen werden vertraute Motive des Werks bloß stimmungsvoll wiederholt.",
+      "ai_score_at": "2026-12-31T11:43:37.141Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MYBBA3NJ-8B472E91",
