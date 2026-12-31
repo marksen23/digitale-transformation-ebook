@@ -76,7 +76,7 @@ interface AutoCurateResponse {
   scoreFailed?: Array<{ id: string; error: string }>;
   judgeModel?: string;
   approve: ClassifiedEntry[]; reject: ClassifiedEntry[]; review: ClassifiedEntry[];
-  applied?: Array<{ id: string; to: string; ok: boolean; error?: string }>;
+  applied?: Array<{ id: string; to: string; ok: boolean; unchanged?: boolean; error?: string }>;
   skipReject?: boolean;
   scoreOnly?: boolean;
 }
@@ -137,6 +137,8 @@ async function main() {
   if (mode === "apply") {
     const ok = (data.applied ?? []).filter(a => a.ok).length;
     const fail = (data.applied ?? []).length - ok;
+    const unchanged = (data.applied ?? []).filter(a => a.ok && a.unchanged).length;
+    if (unchanged > 0) console.log(`[auto-curate] ${unchanged} davon standen schon im Zielstatus: nichts geschrieben, nur der Index nachgezogen. Der Index war veraltet.`);
     console.log(`\n[auto-curate] FERTIG — ${ok} angewandt, ${fail} fehlgeschlagen (${data.scored} frisch bewertet${data.rescored ? `, ${data.rescored} neu bewertet [${data.judgeModel}]` : ""}).`);
     if (data.scoreOnly) console.log(`[auto-curate] score-only: NUR bewertet, KEIN Status geändert. ${data.counts.approve} würden bei echtem --apply approved. Verteilung oben prüfen, dann bewusst applyen.`);
     else if (data.skipReject) console.log(`[auto-curate] approve-only: ${data.counts.reject} Rejects NICHT angewandt — bleiben raw für manuelle Sichtung.`);

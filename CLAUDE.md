@@ -475,6 +475,18 @@ bzw. `scoreFailed[]`), `server/middleware/apiErrors.ts` macht aus jedem
 geworfenen `/api`-Fehler JSON plus Logzeile `[api] …` (Fehlertext nur mit
 Admin-Token), und der Lauf wird auch bei fehlgeschlagenen Pre-Scores rot.
 
+**Doppelte Freigaben und 409 (29./30.12.2026).** Der Lauf liest seine
+Kandidaten aus dem Index. Am 29.12. führte der Index 13 eben freigegebene
+Einträge wieder als `raw` (`generatedAt` zwei Minuten nach den Freigaben, das
+Markdown sagte `approved`), und der Lauf vom 30.12. gab sie ein zweites Mal frei:
+`approved → approved` im Prüfpfad. Seitdem schreibt `curateEntryStatus` nichts,
+wenn der Status schon im Markdown steht, und zieht nur den Index nach
+(`applied[].unchanged`, der Lauf nennt die Zahl). Rot waren beide Läufe wegen
+fünf Pre-Score-Schreibvorgängen, die GitHub mit 409 abwies; Freigabe und
+Pre-Score wiederholen jetzt mit frischem Stand, und der Pre-Score wartet seinen
+Index-Commit ab, statt ihn in den nächsten Schreibvorgang laufen zu lassen.
+**Offen:** warum der Rebuild alte Status in den Index zurückschreibt.
+
 **Auto-Curate entscheidet nicht über redaktionelle und Leser-Texte.** Redaktionelle Antworten
 (`context_meta.origin: editorial`) und Leser-Beiträge aus Duellen landen immer
 in `review` und bekommen keine KI-Note (`needsHumanDecision`). Anlass: vom 20. bis
