@@ -6,8 +6,8 @@ endpoint: dialog
 model: gemini-2.5-flash
 anchor: dialog:antwort+resonanz
 nodeIds: [ antwort, resonanz ]
-status: raw
-content_hash: d9b0d73ac119dabd
+status: published
+content_hash: "d9b0d73ac119dabd"
 copyright: "© 2026 Markus Oehring. Alle Rechte vorbehalten."
 license: personal-use-only
 license_url: https://github.com/marksen23/digitale-transformation-ebook/blob/main/LICENSE
@@ -15,7 +15,12 @@ audit_trail:
   - event: created
     ts: 2026-11-16T15:23:03.363Z
     actor: system
-    content_hash: d9b0d73ac119dabd
+    content_hash: "d9b0d73ac119dabd"
+  - event: status-changed
+    ts: 2026-12-31T17:02:32.377Z
+    actor: admin
+    from: raw
+    to: published
 context_meta:
   kind: weiterdenken
   streamed: true
@@ -29,9 +34,9 @@ context_meta:
       { "id": "MQ5JM1HD-9047C82F", "score": 0.818 }
     ]
 ai_score: 3
-ai_score_reason: Die Antwort bleibt trotz passendem Vokabular eine bloße Paraphrase bekannter
-  Motive ohne eigenständigen, tragfähigen Gedankenschritt jenseits gängiger
-  Netzwerkmetaphorik.
+ai_score_reason: Die Antwort bleibt trotz passendem Vokabular eine bloße
+  Paraphrase bekannter Motive ohne eigenständigen, tragfähigen Gedankenschritt
+  jenseits gängiger Netzwerkmetaphorik.
 ai_score_at: 2026-12-05T22:52:08.059Z
 ai_score_model: gemini-2.5-pro
 ---
