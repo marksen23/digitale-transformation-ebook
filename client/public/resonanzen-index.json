@@ -523,7 +523,11 @@
       "werkVoiceScore": 0.8834267697364373,
       "corpusVoiceScore": 0.818866754878548,
       "conceptVoiceScore": 0.8147420216545743,
-      "conceptAnchor": "moment"
+      "conceptAnchor": "moment",
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort paraphrasiert den Werk-Duktus souverän, verharrt jedoch im bloßen Benennen von Begriffen wie Resonanz oder Faltung ohne originäre gedankliche Weiterführung.",
+      "ai_score_at": "2026-12-31T11:44:46.592Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MYBB74P9-D8B1048C",
