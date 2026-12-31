@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T16:58:36.803Z",
+  "generatedAt": "2026-12-31T16:58:52.453Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1267,6 +1267,17 @@
       "masterAnchor": null,
       "distinctness": 0.242,
       "createdAt": "2026-12-31T16:58:36.565Z",
+      "actor": "admin"
+    },
+    {
+      "id": "ERK-1UHHJSB",
+      "kernsatz": "Das Unverfügbare bewohnt kein jenseitiges Refugium, sondern bedarf des starren Korsetts der Routinen als reibenden Widerstand, an dem die lebendige Erschütterung erst aufblitzen kann.",
+      "questionSourceId": "MY8GVG1G-6E1B8F26",
+      "answerId": "MYBBA3NJ-8B472E91",
+      "conceptAnchor": "öffnung",
+      "masterAnchor": null,
+      "distinctness": 0.242,
+      "createdAt": "2026-12-31T16:58:52.250Z",
       "actor": "admin"
     }
   ]
