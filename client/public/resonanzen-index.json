@@ -485,7 +485,11 @@
       "werkVoiceScore": 0.8563972705793995,
       "corpusVoiceScore": 0.8150875088259283,
       "conceptVoiceScore": 0.7846586404569108,
-      "conceptAnchor": "transformatives-drittes"
+      "conceptAnchor": "transformatives-drittes",
+      "ai_score": 3,
+      "ai_score_reason": "Die Prosa bleibt ein formal passendes, synthetisches Referat mit typischer KI-Schlussfrage, das das Begriffsnetz des Werks lediglich spiegelt, statt es weiterzudenken.",
+      "ai_score_at": "2026-12-31T11:44:38.772Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MYBB7H7H-1F6F2F30",
