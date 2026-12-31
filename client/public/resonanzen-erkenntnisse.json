@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T01:45:17.544Z",
+  "generatedAt": "2026-12-31T16:55:48.307Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1201,6 +1201,17 @@
       "masterAnchor": null,
       "distinctness": 0.222,
       "createdAt": "2026-12-20T01:45:17.299Z",
+      "actor": "admin"
+    },
+    {
+      "id": "ERK-MQ31PZ",
+      "kernsatz": "Erst im vorsätzlichen Abbrechen des Worts vor seiner instrumentellen Vollendung entzieht sich die Sprache der apparativen Verwertung und bewahrt die unhörbare Geste des Unverfügbaren.",
+      "questionSourceId": "MXEU7LJP-CD02711D",
+      "answerId": "MXEUA8VF-603754F5",
+      "conceptAnchor": "schweigen",
+      "masterAnchor": null,
+      "distinctness": 0.221,
+      "createdAt": "2026-12-31T16:55:48.092Z",
       "actor": "admin"
     }
   ]
