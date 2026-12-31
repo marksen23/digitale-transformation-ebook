@@ -1,3 +1,4 @@
+import { COVER_SERIF, MONO } from "@/lib/theme";
 import { fetchCorpus } from "@/lib/corpusFetch";
 /**
  * Erkenntnis des Tages auf der Startseite. Dieselbe Auswahl wie der Atom-Feed.
@@ -46,7 +47,7 @@ export default function DailyInsight({ compact = false }: { compact?: boolean })
       marginTop: compact ? 4 : 8,
     }}>
       <div style={{
-        fontFamily: "ui-monospace, monospace",
+        fontFamily: MONO,
         fontSize: compact ? 9 : 11,
         letterSpacing: "0.18em",
         textTransform: "uppercase",
@@ -61,7 +62,7 @@ export default function DailyInsight({ compact = false }: { compact?: boolean })
         )}
       </div>
       <p style={{
-        fontFamily: "Georgia, serif",
+        fontFamily: COVER_SERIF,
         fontStyle: "italic",
         fontSize: compact ? 13 : 15,
         lineHeight: 1.45,
@@ -71,7 +72,7 @@ export default function DailyInsight({ compact = false }: { compact?: boolean })
         {shown.text}
       </p>
       {shown.translated && (
-        <div style={{ fontFamily: "ui-monospace, monospace", fontSize: compact ? 9 : 10, letterSpacing: "0.08em", textTransform: "uppercase", color: "#a8a29e", marginBottom: 6 }}>
+        <div style={{ fontFamily: MONO, fontSize: compact ? 9 : 10, letterSpacing: "0.08em", textTransform: "uppercase", color: "#a8a29e", marginBottom: 6 }}>
           {tr("daily.translation")}
         </div>
       )}

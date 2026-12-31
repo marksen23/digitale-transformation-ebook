@@ -7,39 +7,13 @@ import {
   type Conversation,
 } from "@/lib/extractKeywords";
 import { useEbookTheme } from "@/hooks/useEbookTheme";
-import { SERIF, MONO } from "@/lib/theme";
+import { SERIF, MONO, C_DARK, C_LIGHT, type Palette } from "@/lib/theme";
 
 interface AnalyticsScreenProps {
   conversations: Conversation[];
 }
 
-const C_DARK = {
-  void: "#080808",
-  surface: "#161616",
-  border: "#2a2a2a",
-  muted: "#444",
-  textDim: "#888",
-  text: "#c8c2b4",
-  textBright: "#e8e2d4",
-  accent: "#f59e0b",
-  accentDim: "#b45309",
-} as const;
-
-type CPalette = { readonly [K in keyof typeof C_DARK]: string };
-
-const C_LIGHT: CPalette = {
-  void: "#fafaf9",
-  surface: "#ffffff",
-  border: "#d8d2c8",
-  muted: "#a8a29e",
-  textDim: "#78716c",
-  text: "#3a3530",
-  textBright: "#1c1917",
-  accent: "#f59e0b",
-  accentDim: "#b45309",
-};
-
-function Section({ c, title, children }: { c: CPalette; title: string; children: React.ReactNode }) {
+function Section({ c, title, children }: { c: Palette; title: string; children: React.ReactNode }) {
   return (
     <div style={{
       background: c.surface,
@@ -61,7 +35,7 @@ function Section({ c, title, children }: { c: CPalette; title: string; children:
 
 export default function AnalyticsScreen({ conversations }: AnalyticsScreenProps) {
   const isDark = useEbookTheme();
-  const C: CPalette = isDark ? C_DARK : C_LIGHT;
+  const C: Palette = isDark ? C_DARK : C_LIGHT;
   const keywords  = useMemo(() => extractKeywords(conversations, 55), [conversations]);
   const themen    = useMemo(() => buildThemenBalance(conversations), [conversations]);
 
@@ -111,7 +85,7 @@ export default function AnalyticsScreen({ conversations }: AnalyticsScreenProps)
             Fragebogen ist seit 2026-11-20 entfernt) */}
         <div style={{ gridColumn: "1 / -1" }}>
           <Section c={C} title="Themenbalance — Welche Begriffe dominieren">
-            <ThemenBalance data={themen} />
+            <ThemenBalance data={themen} c={C} />
           </Section>
         </div>
       </div>

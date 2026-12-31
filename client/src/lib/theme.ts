@@ -107,6 +107,13 @@ export const SERIF      = "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI
 export const MONO       = "'Courier Prime', 'Courier New', monospace";
 export const SERIF_BODY = "'Lora', Georgia, serif";
 export const DISPLAY    = "'Cormorant Garamond', Georgia, serif";
+/**
+ * COVER_SERIF — Georgia, nur für die dunkle Titelseite (Erkenntnis des Tages,
+ * Newsletter im Ton `cover`). Entscheidung Markus 28.12.2026 (#294): Georgia
+ * bleibt dort, aber als benannter Stack hier, nicht als Literal in den
+ * Komponenten. Lesetext und Formulare auf den Seiten bleiben SERIF_BODY.
+ */
+export const COVER_SERIF = "Georgia, serif";
 
 /**
  * Geometrie-Tokens — angeglichen an Home.tsx's Tailwind-Werte

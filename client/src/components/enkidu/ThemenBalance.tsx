@@ -1,21 +1,14 @@
 import type { ThemenEntry } from "@/lib/extractKeywords";
-import { SERIF, MONO } from "@/lib/theme";
+import { SERIF, MONO, type Palette } from "@/lib/theme";
 
 interface ThemenBalanceProps {
   data: ThemenEntry[];
+  /** Zentrale Palette (C_LIGHT | C_DARK) – vorher stand hier eine feste Dunkel-Palette,
+   *  die im hellen Theme 1.77:1 auf der weißen Karte ergab. */
+  c: Palette;
 }
 
-const C = {
-  surface: "#161616",
-  border: "#2a2a2a",
-  muted: "#444",
-  textDim: "#888",
-  text: "#c8c2b4",
-  accent: "#f59e0b",
-  accentDim: "#b45309",
-} as const;
-
-export default function ThemenBalance({ data }: ThemenBalanceProps) {
+export default function ThemenBalance({ data, c: C }: ThemenBalanceProps) {
   if (data.length === 0) {
     return (
       <div style={{ color: C.muted, fontFamily: MONO, fontSize: "0.7rem", letterSpacing: "0.1em", padding: "1.5rem 0" }}>

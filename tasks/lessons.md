@@ -497,3 +497,15 @@ und hätte dort CI und Code-Sync verhindert.
 
 Regel: **Steuerzeichen in Commit-Nachrichten und PR-Titeln umschreiben, nie
 zitieren.** Und `clean` ist kein Grün: vor dem Mergen die Checks zählen.
+
+## 28.12.2026 — Eine Kontrastzahl geschätzt und eine Tastenliste erfunden
+
+Beim Extrahieren des Design-Systems schrieb ich für `ThemenBalance` im hellen
+Theme „2.1:1". Gemessen waren es 1,77:1. Und die Karte der Tastenkürzel zeigte
+J, K und ⌘K, die in `readerShortcuts.ts` nicht stehen; die Liste war aus dem
+Gedächtnis plausibler Reader-Shortcuts, nicht aus der Datei. Beides fiel erst
+beim Gegenprüfen auf, nicht beim Schreiben.
+
+Regel: **Jede Zahl, die in einer Dokumentation steht, kommt aus einer Messung im
+selben Arbeitsgang, und jede Aufzählung aus der Datei, die sie beschreibt.** Eine
+Zahl, die „ungefähr stimmt", ist in einem Design-System eine falsche Zahl.

@@ -1194,6 +1194,38 @@ Prüfen, womit ein Rebuild gerechnet hat: Zeile `[base] … built-on=<sha>`, dan
 Wächter: `scripts/__tests__/korpusLiveBranch.test.ts` (Auslöser und gebauter Baum
 sind derselbe Branch, kein Job überspringt, jeder Code-Pfad kommt mit dem Sync an).
 
+### 28. „CI rot: `Test timed out in 5000ms` an einem Test, der lokal 4 ms braucht"
+
+Am 31.12.2026 fiel `ci.yml` an PR #296 mit zwei `TestTimeoutError` in
+`metawerkApparatReview` („springt nicht von raw nach aufgenommen", 5843 ms)
+und `metawerkApparatM6` („weist einen Befund ab", 6597 ms). Der PR änderte
+`index.html` und einen neuen Test; beide Dateien lagen daneben. Gemessen:
+
+| | lokal | `main` grün (30.12.) | PR rot (31.12.) |
+|---|---|---|---|
+| „springt nicht von raw nach aufgenommen" | 4 ms | Datei gesamt 2,2 s | **5843 ms** |
+| „weist einen Befund ab" | — | 531 ms | **6597 ms** |
+| Suite gesamt | 18 s | 20 s | 33 s |
+
+Ein synchroner 4-ms-Test, der 5,8 s dauert, ist kein langsamer Test, sondern
+ein Worker, der nicht drankam. **Der Mechanismus:** elf Testdateien starten
+echte CLI-Prozesse über `tsx`, und esbuild nimmt sich dabei alle Kerne;
+daneben kopieren zwei Tests den Apparat (131 Dateien, 169 Änderungen in zehn
+Tagen) nach `/tmp`. Auf dem 4-Kern-Runner laufen vier Worker plus diese
+Kinder; wer gerade `mkdtempSync` ruft, wartet. Der zweite Versuch desselben
+Laufs war grün. Das ist kein Modell- und kein Datenfehler, und es trifft
+**irgendeinen** Test, nicht die schweren — die schweren tragen ihre Grenze
+schon selbst (`}, 180000)` an den CLI-Tests, `20000` an Z3 und auto-curate).
+
+Seitdem steht `testTimeout: 20_000` in `vitest.config.ts`, mit der Messung
+als Kommentar daneben. Der Wert ist das Dreifache des gemessenen Stillstands
+und ein Bruchteil der Suite: ein wirklich hängender Test fällt weiterhin vor
+dem Job. **Nicht** getan: Worker begrenzen (verlangsamt jede Suite für einen
+Fall pro Woche) oder die zwei Tests einzeln markieren (der nächste Stillstand
+trifft einen anderen). Ein Neustart ist einmal erlaubt und keine Reparatur;
+wer die Meldung wieder sieht, vergleicht zuerst die lokale Dauer mit der im
+Log — ist sie um Größenordnungen kleiner, ist es dieser Fallstrick.
+
 ## Korpus-Datenfluss
 
 ```
