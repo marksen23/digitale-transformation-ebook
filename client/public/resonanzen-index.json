@@ -557,7 +557,11 @@
       "werkVoiceScore": 0.87264550442202,
       "corpusVoiceScore": 0.8127528475248088,
       "conceptVoiceScore": 0.747746254242996,
-      "conceptAnchor": "wahrheit"
+      "conceptAnchor": "wahrheit",
+      "ai_score": 3,
+      "ai_score_reason": "Die Ausführung bleibt ein thematisch passendes, aber rein behauptendes Referat bekannter Phänomenologie, dem der zwingende neue Denkschritt des Werks fehlt.",
+      "ai_score_at": "2026-12-31T11:44:55.514Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MY8H0I7P-931184E0",
