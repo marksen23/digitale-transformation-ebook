@@ -137,6 +137,21 @@ describe("Leser-Lauf: Auswahl", () => {
   it("schneidet eine Stelle nur an Satzenden", () => {
     expect(ersteSaetze("Eins ist kurz. Zwei auch! Drei ist deutlich länger.", 30)).toBe("Eins ist kurz. Zwei auch!");
   });
+
+  it("verliert kein Zeichen zwischen zwei Sätzen", () => {
+    // Der Fall aus Teil V: Satzende in der Klammer, der Punkt danach.
+    const text = "Von der Wahrheitsfrage („Was ist wahr?“) zur Antwortfrage („Was antwortet?“). Diese Verschiebung trägt. Mehr in Abschnitt 3.3: Responsivität.";
+    expect(ersteSaetze(text, 110)).toBe("Von der Wahrheitsfrage („Was ist wahr?“) zur Antwortfrage („Was antwortet?“). Diese Verschiebung trägt.");
+    // „3." mitten in „3.3" ist kein Satzende.
+    expect(ersteSaetze(text, 130)).toBe(ersteSaetze(text, 110));
+  });
+
+  it("markiert an jeder Stelle des Werks einen wörtlichen Anfang", () => {
+    // Zwanzig Pläne treffen eine Lücke nur mit Glück, also jede Stelle prüfen.
+    const abweichend = stellen.filter(s => !s.text.trim().startsWith(ersteSaetze(s.text, 480))).map(s => s.id.slice(0, 8));
+    expect(abweichend).toEqual([]);
+    expect(stellen.filter(s => ersteSaetze(s.text, 480).length >= 80).length).toBeGreaterThan(stellen.length / 2);
+  });
 });
 
 describe("Leser-Lauf: Lesertexte", () => {

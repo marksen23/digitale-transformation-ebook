@@ -107,15 +107,25 @@ export function pfadPaar(kanten: Kante[], von: string, nach: string): { shortest
   return passt(surprising) ? { shortest, surprising } : { shortest };
 }
 
-/** Ganze Sätze vom Anfang der Stelle, höchstens max Zeichen. */
+/**
+ * Ganze Sätze vom Anfang der Stelle, höchstens max Zeichen.
+ *
+ * Das Ergebnis ist immer ein wörtlicher Anfang des Textes: der Server nimmt
+ * eine Markierung nur an, wenn sie so im Kapitel steht. Bis zum 31.12.2026
+ * setzte die Funktion gefundene Sätze neu zusammen und verlor dabei, was
+ * zwischen zwei Treffern stand — bei „(„Was antwortet?“). Diese …" den Punkt
+ * nach der Klammer. Ein Satz endet erst, wo Leerraum oder das Textende folgt,
+ * also nicht mitten in „3.3".
+ */
 export function ersteSaetze(text: string, max: number): string {
-  const saetze = text.match(/[^.!?]+[.!?]+["“”»«)]*\s*/g) ?? [];
-  let aus = "";
-  for (const s of saetze) {
-    if ((aus + s).trim().length > max) break;
-    aus += s;
+  const ende = /[.!?]+["“”»«)]*[.!?]*(?=\s|$)/g;
+  let schnitt = 0;
+  for (let m = ende.exec(text); m; m = ende.exec(text)) {
+    const bis = m.index + m[0].length;
+    if (text.slice(0, bis).trim().length > max) break;
+    schnitt = bis;
   }
-  return aus.trim();
+  return text.slice(0, schnitt).trim();
 }
 
 /** Stellt den Lauf zusammen: zuerst, was im Korpus am wenigsten vorkommt. */
