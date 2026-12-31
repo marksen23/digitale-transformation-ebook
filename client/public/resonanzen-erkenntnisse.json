@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T17:42:54.176Z",
+  "generatedAt": "2026-12-31T17:43:09.451Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1531,6 +1531,17 @@
       "masterAnchor": null,
       "distinctness": 0.2,
       "createdAt": "2026-12-31T17:42:53.958Z",
+      "actor": "admin"
+    },
+    {
+      "id": "ERK-1UO3NXG",
+      "kernsatz": "Indem die Erschöpfung durch totale Kontrolle das Wagnis des Unvollkommenen erzwingt, wandelt sich die Angst vor dem Haltverlust in das Vertrauen auf ein tragfähiges, resonantes Geflecht gemeinsamen Werdens.",
+      "questionSourceId": "MXI1HT8Y-62E7EAF3",
+      "answerId": "MXI1J49O-D1BF5075",
+      "conceptAnchor": "öffnung",
+      "masterAnchor": null,
+      "distinctness": 0.219,
+      "createdAt": "2026-12-31T17:43:09.216Z",
       "actor": "admin"
     }
   ]
