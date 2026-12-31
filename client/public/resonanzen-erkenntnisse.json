@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T17:40:56.483Z",
+  "generatedAt": "2026-12-31T17:41:20.177Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1476,6 +1476,17 @@
       "masterAnchor": null,
       "distinctness": 0.203,
       "createdAt": "2026-12-31T17:40:56.171Z",
+      "actor": "admin"
+    },
+    {
+      "id": "ERK-19GMT87",
+      "kernsatz": "Indem die Praxis das ungelöste Rätsel gegen den Schließungszwang verteidigt, wird der Fehler zur heilsamen Reibung, die das Fremde der Maschine vor der totalen Zurichtung unseres Willens bewahrt.",
+      "questionSourceId": "MXJ7T77M-2C528A89",
+      "answerId": "MXOH7PHP-C12971BB",
+      "conceptAnchor": "spannung",
+      "masterAnchor": null,
+      "distinctness": 0.202,
+      "createdAt": "2026-12-31T17:41:19.946Z",
       "actor": "admin"
     }
   ]
