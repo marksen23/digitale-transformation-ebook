@@ -77,6 +77,11 @@ interface AutoCurateResponse {
   judgeModel?: string;
   approve: ClassifiedEntry[]; reject: ClassifiedEntry[]; review: ClassifiedEntry[];
   applied?: Array<{ id: string; to: string; ok: boolean; unchanged?: boolean; error?: string }>;
+  eingang?: {
+    error?: string; poolSize: number; counts: { approve: number; reject: number; review: number };
+    scored?: number; scoreFailed?: Array<{ id: string; error: string }>;
+    applied?: Array<{ id: string; to: string; ok: boolean; note?: string; error?: string }>;
+  };
   skipReject?: boolean;
   scoreOnly?: boolean;
 }
@@ -149,7 +154,20 @@ async function main() {
     if (fail > 0) {
       console.log("[auto-curate] Fehler:", (data.applied ?? []).filter(a => !a.ok).slice(0, 5));
     }
-    if (fail > 0 || scoreFailed.length > 0) process.exit(1);
+    // Eingang (docs/eingang.md): nur vorhanden, wenn der Server ihn eingeschaltet hat.
+    const eingang = data.eingang;
+    let eingangFail = 0;
+    if (eingang) {
+      const eApplied = eingang.applied ?? [];
+      const eScoreFailed = eingang.scoreFailed ?? [];
+      eingangFail = eApplied.filter(a => !a.ok).length + eScoreFailed.length + (eingang.error ? 1 : 0);
+      console.log(`[auto-curate] Eingang: ${eingang.poolSize} wartend · approve ${eingang.counts.approve} · reject ${eingang.counts.reject} · review ${eingang.counts.review} · ${eApplied.filter(a => a.ok).length} angewandt, ${eApplied.filter(a => !a.ok).length} fehlgeschlagen (${eingang.scored ?? 0} frisch bewertet).`);
+      if (eingang.error) console.log(`[auto-curate] Eingang nicht lesbar: ${eingang.error}`);
+      for (const a of eApplied.filter(x => x.note)) console.log(`[auto-curate] Eingang ${a.id}: ${a.note}`);
+      if (eScoreFailed.length > 0) console.log("[auto-curate] Eingang, Pre-Scores fehlgeschlagen:", eScoreFailed.slice(0, 5));
+      if (eApplied.some(a => !a.ok)) console.log("[auto-curate] Eingang, Fehler:", eApplied.filter(a => !a.ok).slice(0, 5));
+    }
+    if (fail > 0 || scoreFailed.length > 0 || eingangFail > 0) process.exit(1);
   } else {
     console.log("\n[auto-curate] PREVIEW — nichts geändert. Mit `--apply` (und ADMIN_TOKEN) ausführen.");
   }

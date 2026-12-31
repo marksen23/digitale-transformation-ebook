@@ -4,7 +4,7 @@
  */
 import type express from "express";
 import { isAdminRequest } from "../../lib/adminToken.js";
-import { type AutoCurateThresholds } from "../../lib/adminConfig.js";
+import { resolvePrescoreConfig, type AutoCurateThresholds } from "../../lib/adminConfig.js";
 import { getIndexUpdaterHealth, removeManyFromIndex, updateInIndex } from "../../lib/indexUpdater.js";
 import { invalidateResonanzRetrievalCache } from "../../lib/werkRetrieval.js";
 import { OUTPUT_VOICE_RULE } from "../../lib/promptSafety.js";
@@ -348,6 +348,50 @@ export async function callTextLLM(
   if (!isGeminiAvailable()) return { text: null, model: cfg.geminiModel, error: "Kein GEMINI_API_KEY[S]/FALLBACK gesetzt" };
   const text = await callGemini({ ...opts, model: cfg.geminiModel });
   return { text, model: cfg.geminiModel, error: text ? null : (getLastGeminiError() ?? "Gemini-Call fehlgeschlagen") };
+}
+
+export interface PreScoreVerdict { ok: true; score: number; reason: string; model: string; at: string }
+
+/**
+ * Lässt den Richter eine Antwort bewerten. Liest Frage und Antwort aus dem
+ * Markdown; wohin das Ergebnis geschrieben wird, entscheidet der Aufrufer
+ * (öffentliches Repository oder Eingang).
+ */
+export async function judgeMarkdown(content: string): Promise<PreScoreVerdict | { ok: false; error: string }> {
+  // Extrahiere Frage + Antwort aus dem Body. Pattern wie loadAnchorVariants.
+  const mBody = content.match(/^---\n[\s\S]*?\n---\n?([\s\S]*)$/);
+  const body = mBody?.[1] ?? "";
+  const sections = body.split(/^##\s+/m);
+  let prompt = "", response = "";
+  for (const s of sections) {
+    if (/^Frage\s*\n/.test(s)) prompt = s.replace(/^Frage\s*\n+/, "").trim();
+    else if (/^Antwort\s*\n/.test(s)) response = s.replace(/^Antwort\s*\n+/, "").trim();
+  }
+  if (!response) return { ok: false, error: "Kein Antwort-Section gefunden" };
+
+  const userPrompt = `**Frage:** ${prompt || "(keine Frage notiert)"}\n\n**KI-Antwort:** ${response}\n\nBewerte diese Antwort.`;
+  // maxTokens großzügig: gemini-2.5-pro ist ein Thinking-Modell — die
+  // Denk-Tokens zählen gegen maxOutputTokens; bei 200 bleibt kein Platz für
+  // die (kurze) Antwort → leere Response. 2048 gibt Headroom (die Antwort
+  // selbst sind nur 2 Zeilen). Claude braucht das nicht, schadet aber nicht.
+  const cfg = await resolvePrescoreConfig();
+  const { text: raw, model, error: llmError } = await callTextLLM(
+    { system: PRE_SCORE_SYSTEM, user: userPrompt, maxTokens: 2048, temperature: 0.2,
+      thinkingBudget: parseInt(process.env.PRESCORE_THINKING_BUDGET ?? "512", 10) },
+    { backend: cfg.backend, geminiModel: cfg.model },
+  );
+  if (!raw) return { ok: false, error: `Pre-Score-LLM fehlgeschlagen — ${llmError ?? "kein Detail"}` };
+  const parsed = parsePreScore(raw);
+  if (!parsed) return { ok: false, error: `Score-Format nicht erkannt: ${raw.slice(0, 120)}` };
+  return { ok: true, score: parsed.score, reason: parsed.reason, model, at: new Date().toISOString() };
+}
+
+/** Schreibt ein Urteil ins Frontmatter. Eine Stelle für öffentliche und Eingang-Einträge. */
+export function applyPreScore(doc: import("yaml").Document.Parsed, verdict: PreScoreVerdict): void {
+  doc.set("ai_score", verdict.score);
+  doc.set("ai_score_reason", verdict.reason);
+  doc.set("ai_score_at", verdict.at);
+  doc.set("ai_score_model", verdict.model);
 }
 
 export interface ScoredEntry {

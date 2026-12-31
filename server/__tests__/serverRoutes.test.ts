@@ -46,6 +46,8 @@ const ROUTES = [
   "POST /api/admin/restore-erkenntnis",
   "POST /api/admin/pre-score",
   "POST /api/admin/auto-curate",
+  "GET /api/admin/eingang",
+  "POST /api/admin/eingang/curate",
   "POST /api/admin/synthesize-master",
   "GET /api/admin/citation-stats",
   "GET /api/admin/action-log",
