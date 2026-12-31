@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T16:57:28.909Z",
+  "generatedAt": "2026-12-31T16:59:52.374Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -61,114 +61,6 @@
           "sourceId": "MXJ7R3S6-52B4510E",
           "question": "Wie verändern sich Bewusstsein und Selbst, wenn sie nicht länger als Ausgangspunkt des Erkennens begriffen werden, sondern als bloße Falten in einem sich selbst entfaltenden Raum?",
           "score": 0.824
-        }
-      ]
-    },
-    {
-      "id": "ERK-1UHHJSB",
-      "answerId": "MYBBA3NJ-8B472E91",
-      "answerEndpoint": "dialog",
-      "answerStatus": "approved",
-      "answerExcerpt": "Wo Routinen greifen und Deadlines den Rhythmus erzwingen, schützt das Gerüst vor dem Einsturz. Doch das Werk erinnert daran, dass es keine endgültige Vollendung gibt, sondern nur das unvollkommene Wagnis [ada201034aa7], im Takt der Maschinen zu atmen, ohne sich von ihnen verschlingen zu lassen. Vielleicht ist die radikale Offenheit gar kein dauerhafter Zustand, den man bewohnen kann, sondern ein M",
-      "distinctness": 0.242,
-      "conceptAnchor": "öffnung",
-      "nodeIds": [
-        "dasein",
-        "unverfuegbarkeit"
-      ],
-      "resolveCount": 2,
-      "resolves": [
-        {
-          "sourceId": "MY8GVG1G-6E1B8F26",
-          "question": "Wie lässt sich ein Dasein, das nach Halt und Struktur verlangt, dauerhaft in jener radikalen Offenheit verankern, die jede Kontrolle verliert?",
-          "score": 0.838
-        },
-        {
-          "sourceId": "MY8GY7T1-B9DBB9B4",
-          "question": "Wie lässt sich in einem solchen Korsett aus lückenloser Planung überhaupt noch jener schmale Grat verteidigen, auf dem eine eigene, nicht berechenbare menschliche Regung möglich bleibt?",
-          "score": 0.732
-        }
-      ]
-    },
-    {
-      "id": "ERK-1K0RP5B",
-      "answerId": "MXEUH6RS-06EF15EF",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Die Sehnsucht nach festen Mauern entspringt der Panik vor dem Verlust von Kontur, während das digitale Begriffsnetz diesen Wunsch unermüdlich bedient, um alles Lebendige in berechenbare Gehäuse zu zwingen [893241094d0d]. Doch jene ungesicherte Heimat im Offenen lässt sich nicht durch Trutzburgen bewahren, die dem Sturm der Optimierung standhalten wollen. Sie überlebt im unauffälligen Vollzug einer",
-      "distinctness": 0.242,
-      "conceptAnchor": "gelassenheit",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 1,
-      "resolves": [
-        {
-          "sourceId": "MXEUFL92-CCE983A4",
-          "question": "Wie aber kann diese Heimat im Ungesicherten Bestand haben, wenn die Welt um uns herum unerbittlich nach neuen Mauern und Sicherheiten verlangt?",
-          "score": 0.841
-        }
-      ]
-    },
-    {
-      "id": "ERK-5FVNPG",
-      "answerId": "MY8GYK2E-84D7BE27",
-      "answerEndpoint": "dialog",
-      "answerStatus": "approved",
-      "answerExcerpt": "Wenn der Spiegel einmal zersprungen ist, zeigt das Werk, gibt es keinen Weg zurück in die unschuldige Windstille des Vorher. Der Bruch ist keine Fehlstelle, sondern der Eintritt in eine Wirklichkeit, die ihre Möglichkeiten erst im Widerstreit entfaltet [81b8aff001da]. Was bleibt, ist kein unbeschriebener Zustand der Kindheit, sondern jene mühsam errungene Reife, die ohne den Umweg über die algorit",
-      "distinctness": 0.226,
-      "conceptAnchor": "lm-spiegel",
-      "nodeIds": [
-        "erkenntnis",
-        "transformatives-drittes"
-      ],
-      "resolveCount": 3,
-      "resolves": [
-        {
-          "sourceId": "MXUXCH3F-B7C4E60F",
-          "question": "Wie kann ein Denken, das sich im Umweg über das Andere erst konstituiert, jemals zu einer ungetrübten Unmittelbarkeit zurückkehren?",
-          "score": 0.795
-        },
-        {
-          "sourceId": "MWG6HW56-B5802350",
-          "question": "Was geschieht mit der menschlichen Fähigkeit zur Selbstreflexion, wenn das Andere nur noch spiegelt, statt zu brechen?",
-          "score": 0.758
-        },
-        {
-          "sourceId": "MX7BXYH8-FC21DF44",
-          "question": "Wie kann eine Vernunft, die sich im fließenden Antwortgeschehen auflöst [6e91cb729b53], jemals im harten, unterbrechenden Licht des Spiegels [MOP0S479-373A2268] zu sich selbst kommen, ohne ihre eigene Unmittelbarkeit zu verraten?",
-          "score": 0.746
-        }
-      ]
-    },
-    {
-      "id": "ERK-1UOH2C8",
-      "answerId": "MXEUKMLB-11F521B2",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Die berührende Kraft des Ursprungs liegt nicht in einer dauerhaften Substanz, die man ergreifen könnte, sondern im flüchtigen Aufblitzen der Begegnung, die sich jeder Konservierung entzieht [6c067bb3e380]. Wenn der Mensch sich von der Strömung tragen lässt, ohne den Drang, sie festzuhalten, erfährt er die eigene Existenz als ein feines Resonanzfeld, das im Widerhall des Anderen seine Form empfängt",
-      "distinctness": 0.224,
-      "conceptAnchor": "moment",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 2,
-      "resolves": [
-        {
-          "sourceId": "MXEUITVK-87F0D9F9",
-          "question": "Wie kann diese fließende Durchlässigkeit ihren eigenen Ursprung berühren, ohne in der Formlosigkeit des reinen Stroms zu verwehen?",
-          "score": 0.854
-        },
-        {
-          "sourceId": "MXEUH6RS-06EF15EF",
-          "question": "Wie kann ein solches flüchtiges Innehalten den anstürmenden Mauern standhalten, ohne selbst zu starrem Stein zu erstarren?",
-          "score": 0.738
         }
       ]
     },
@@ -964,8 +856,8 @@
     }
   ],
   "stats": {
-    "total": 32,
-    "confirmedFiltered": 118,
+    "total": 28,
+    "confirmedFiltered": 122,
     "curatedRef": 504
   }
 }
