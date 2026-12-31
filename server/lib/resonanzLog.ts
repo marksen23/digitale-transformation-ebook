@@ -12,9 +12,9 @@
  *     keine Exception, User sieht nichts.
  */
 import crypto from "crypto";
-import { resolveLogTarget } from "./eingang.js";
+import { ingestScoreLines, resolveLogTarget } from "./eingang.js";
 import { NODES } from "../../client/src/data/conceptGraph.js";
-import { detectEchoes, getEchoDetectorHealth } from "./echoDetector.js";
+import { ingestSignals, type IngestSignals, getEchoDetectorHealth } from "./echoDetector.js";
 import { appendToIndex, getIndexUpdaterHealth, loadIndex } from "./indexUpdater.js";
 import { prepareCorpusAnchor } from "./dialogAnchor.js";
 import { mitLeserLauf, mitRebuildVerzicht } from "./leserLauf.js";
@@ -89,7 +89,7 @@ function generateId(): string {
   return `${ts}-${rand}`;
 }
 
-function buildMarkdown(entry: ResonanzEntry, id: string, ts: string, hash: string, echoIds: string[] = []): string {
+function buildMarkdown(entry: ResonanzEntry, id: string, ts: string, hash: string, echoIds: string[] = [], ingestScores?: IngestSignals["scores"]): string {
   const frontmatter: string[] = [
     "---",
     `id: ${id}`,
@@ -108,6 +108,7 @@ function buildMarkdown(entry: ResonanzEntry, id: string, ts: string, hash: strin
   if (echoIds.length > 0) {
     frontmatter.push(`echoes_of: [${echoIds.map(yamlString).join(", ")}]`);
   }
+  if (ingestScores) frontmatter.push(...ingestScoreLines(ingestScores));
   frontmatter.push(
     `copyright: ${yamlString(COPYRIGHT_NOTICE)}`,
     `license: ${LICENSE_ID}`,
@@ -331,13 +332,15 @@ export async function logResonanz(entry: ResonanzEntry): Promise<void> {
   // At-Ingest-Echo-Detection: synchron mit Logging, aber fail-soft.
   // Findet bestehende Einträge mit Cosine ≥0.88 zu prompt+response.
   // Bei jedem Fehler (kein GitHub-Token, kein Index, Netzwerk) → [].
-  const echoes = await detectEchoes(entry.prompt, entry.response).catch(() => []);
-  const echoIds = echoes.map(e => e.id);
+  // Dasselbe Embedding liefert die Werte fürs Freigabe-Gate. Geschrieben werden
+  // sie nur im Eingang: für öffentliche Einträge rechnet sie der Rebuild.
+  const signals = await ingestSignals(entry.prompt, entry.response).catch((): IngestSignals => ({ echoes: [] }));
+  const echoIds = signals.echoes.map(e => e.id);
   if (echoIds.length > 0) {
     console.info(`[resonanzLog] ${id} echoes ${echoIds.length}: ${echoIds.slice(0, 3).join(", ")}${echoIds.length > 3 ? "…" : ""}`);
   }
 
-  const md = buildMarkdown(entry, id, ts, hash, echoIds);
+  const md = buildMarkdown(entry, id, ts, hash, echoIds, target.kind === "eingang" ? signals.scores : undefined);
   const repoPath = buildPath(id, entry.endpoint, entry.anchor, ts);
 
   const url = `${GITHUB_API}/repos/${target.owner}/${target.repo}/contents/${repoPath}`;
