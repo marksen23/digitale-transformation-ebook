@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T17:09:29.490Z",
+  "generatedAt": "2026-12-31T17:09:48.522Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1399,6 +1399,17 @@
       "masterAnchor": null,
       "distinctness": 0.211,
       "createdAt": "2026-12-31T17:09:29.238Z",
+      "actor": "admin"
+    },
+    {
+      "id": "ERK-13DS3EY",
+      "kernsatz": "Bedeutung entsteht erst im widerständigen Ausharren des brüchigen Wortes, das sich im Zwischenraum der Datenflut als reine, unbesetzte Präsenz behauptet, statt Halt in erstarrenden Systemen zu suchen.",
+      "questionSourceId": "MXEUA8VF-603754F5",
+      "answerId": "MXEUCBEY-066AAFA6",
+      "conceptAnchor": "schweigen",
+      "masterAnchor": null,
+      "distinctness": 0.211,
+      "createdAt": "2026-12-31T17:09:48.212Z",
       "actor": "admin"
     }
   ]
