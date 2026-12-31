@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T17:41:46.671Z",
+  "generatedAt": "2026-12-31T17:42:03.982Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1498,6 +1498,17 @@
       "masterAnchor": null,
       "distinctness": 0.202,
       "createdAt": "2026-12-31T17:41:46.177Z",
+      "actor": "admin"
+    },
+    {
+      "id": "ERK-1L245WD",
+      "kernsatz": "Weil das Digitale auf Dauer und Wiederholung zielt, gründet menschliche Verantwortung allein im flüchtigen, unberechenbaren Ereignis sterblicher Gegenwart, das sich jeder algorithmischen Konservierung radikal entzieht.",
+      "questionSourceId": "MY8GVT01-001C3C9A",
+      "answerId": "MYBBAFEZ-89FC7032",
+      "conceptAnchor": "moment",
+      "masterAnchor": null,
+      "distinctness": 0.201,
+      "createdAt": "2026-12-31T17:42:03.429Z",
       "actor": "admin"
     }
   ]
