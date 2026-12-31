@@ -150,7 +150,11 @@
       "werkVoiceScore": 0.8214177770868455,
       "corpusVoiceScore": 0.7378383544443922,
       "conceptVoiceScore": 0.7897608170087108,
-      "conceptAnchor": "lm-grenze"
+      "conceptAnchor": "lm-grenze",
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort arrangiert vertraute Werkbegriffe routiniert zu einer stimmigen Paraphrase, vollzieht jedoch keinen eigenen, über das bereits Gesetzte hinausgehenden Denkschritt.",
+      "ai_score_at": "2026-12-31T11:43:29.466Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MYBBAFEZ-89FC7032",
