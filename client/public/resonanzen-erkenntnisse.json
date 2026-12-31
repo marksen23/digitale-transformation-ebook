@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T17:11:36.145Z",
+  "generatedAt": "2026-12-31T17:11:50.770Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1454,6 +1454,17 @@
       "masterAnchor": null,
       "distinctness": 0.207,
       "createdAt": "2026-12-31T17:11:35.894Z",
+      "actor": "admin"
+    },
+    {
+      "id": "ERK-132G9VM",
+      "kernsatz": "Das Schweigen bricht als verdichtete Präsenz den Zwang zur Signalhaftigkeit und eröffnet jenen resonanten Gegenklang, in dem die Dinge jenseits greifbarer Beweise wieder zu sich selbst finden.",
+      "questionSourceId": "MXEUO1OJ-2D812EEC",
+      "answerId": "MXEUQGG1-716F8A85",
+      "conceptAnchor": "schweigen",
+      "masterAnchor": null,
+      "distinctness": 0.204,
+      "createdAt": "2026-12-31T17:11:50.484Z",
       "actor": "admin"
     }
   ]
