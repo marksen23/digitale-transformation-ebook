@@ -20,6 +20,7 @@
  *   - Anzahl orphaner nodeIds (in Anchor referenziert, nicht in NODES)
  */
 import fs from "node:fs";
+import { loadRemoteCorpus } from "./lib/corpus-remote.js";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseFrontmatter, extractFrageAntwort } from "../shared/frontmatter.js";
@@ -143,27 +144,14 @@ async function discoverFiles(): Promise<RepoFile[]> {
       return files;
     }
   }
-  // GitHub-API
-  console.log(`[validate-resonanzen] fetching from ${REPO_OWNER}/${REPO_NAME}@${REPO_BRANCH}`);
-  const treeUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/git/trees/${REPO_BRANCH}?recursive=1`;
-  const headers: Record<string, string> = { "Accept": "application/vnd.github+json", "User-Agent": "dt-validate" };
-  if (GITHUB_TOKEN) headers["Authorization"] = `Bearer ${GITHUB_TOKEN}`;
-  const treeRes = await fetch(treeUrl, { headers });
-  if (!treeRes.ok) throw new Error(`Tree API ${treeRes.status}`);
-  const treeData = await treeRes.json();
-  const paths: string[] = (treeData.tree ?? [])
-    .filter((e: { type: string; path: string }) =>
-      e.type === "blob" && e.path.startsWith("content/resonanzen/") &&
-      e.path.endsWith(".md") && !e.path.endsWith("README.md")
-    )
-    .map((e: { path: string }) => e.path);
-  const files: RepoFile[] = [];
-  for (const p of paths) {
-    const rawUrl = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${REPO_BRANCH}/${p}`;
-    const r = await fetch(rawUrl);
-    if (r.ok) files.push({ path: p, content: await r.text() });
-  }
-  return files;
+  // GitHub-API, festgemacht an einem Commit (scripts/lib/corpus-remote.ts):
+  // die Raw-Adresse mit Zweignamen kann minutenlang veraltet sein.
+  const remote = await loadRemoteCorpus({
+    owner: REPO_OWNER, repo: REPO_NAME, branch: REPO_BRANCH, token: GITHUB_TOKEN,
+    warn: m => console.warn(`[validate-resonanzen] ${m}`),
+  });
+  console.log(`[validate-resonanzen] fetched ${remote.files.length} files from ${REPO_OWNER}/${REPO_NAME}@${REPO_BRANCH} (commit ${remote.commit})`);
+  return remote.files.map(f => ({ path: f.path, content: f.md }));
 }
 
 function* walkLocal(dir: string): Generator<string> {
