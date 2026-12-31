@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T16:57:10.926Z",
+  "generatedAt": "2026-12-31T16:58:05.765Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1245,6 +1245,17 @@
       "masterAnchor": null,
       "distinctness": 0.224,
       "createdAt": "2026-12-31T16:57:10.484Z",
+      "actor": "admin"
+    },
+    {
+      "id": "ERK-5FVNPG",
+      "kernsatz": "Erst im unumkehrbaren Bruch mit naiver Unmittelbarkeit erwächst durch den Schmerz der Entfremdung eine responsive Mündigkeit, die das Eigene im Echo des Fremden erfährt.",
+      "questionSourceId": "MXUXCH3F-B7C4E60F",
+      "answerId": "MY8GYK2E-84D7BE27",
+      "conceptAnchor": "lm-spiegel",
+      "masterAnchor": null,
+      "distinctness": 0.226,
+      "createdAt": "2026-12-31T16:58:05.390Z",
       "actor": "admin"
     }
   ]
