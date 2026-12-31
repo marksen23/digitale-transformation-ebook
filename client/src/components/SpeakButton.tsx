@@ -1,6 +1,7 @@
 /**
  * Abspielen und Pause über die Web Speech API. Eine Stimme für die ganze Seite.
  */
+import { MONO } from "@/lib/theme";
 import { useEffect, useState } from "react";
 import { createSpeechController, type SpeechPhase, type SpeechState, type SpeechSynth } from "@/lib/speechControl";
 import { plainSpeechText } from "@/lib/speechText";
@@ -69,7 +70,7 @@ export default function SpeakButton({ id, text, light = false, color }: { id: st
       aria-pressed={phase === "playing"}
       onClick={() => shared()?.toggle(id, text)}
       style={{
-        fontFamily: "ui-monospace, monospace",
+        fontFamily: MONO,
         fontSize: 10,
         letterSpacing: "0.08em",
         textTransform: "uppercase",
