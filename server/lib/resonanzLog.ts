@@ -12,6 +12,7 @@
  *     keine Exception, User sieht nichts.
  */
 import crypto from "crypto";
+import { resolveLogTarget } from "./eingang.js";
 import { NODES } from "../../client/src/data/conceptGraph.js";
 import { detectEchoes, getEchoDetectorHealth } from "./echoDetector.js";
 import { appendToIndex, getIndexUpdaterHealth, loadIndex } from "./indexUpdater.js";
@@ -152,6 +153,7 @@ function buildMarkdown(entry: ResonanzEntry, id: string, ts: string, hash: strin
 // damit man im Render-Log das System "leben sieht" ohne Spam.
 let _resonanzLogSuccessCount = 0;
 let _resonanzLogFailureCount = 0;
+let _resonanzLogEingangCount = 0;
 let _resonanzLogSkippedNoToken = 0;
 let _resonanzLogSkippedSpam = 0;
 let _resonanzLogSkippedDuplicate = 0;
@@ -169,6 +171,9 @@ export function getResonanzLogHealth() {
     repoOwner: REPO_OWNER,
     repoName: REPO_NAME,
     repoBranch: REPO_BRANCH,
+    // Wohin neue Eingaben gehen. Nennt nur die Art, nie den Namen des privaten Repos.
+    eingang: resolveLogTarget().kind,
+    eingangCount: _resonanzLogEingangCount,
     successCount: _resonanzLogSuccessCount,
     failureCount: _resonanzLogFailureCount,
     skippedNoToken: _resonanzLogSkippedNoToken,
@@ -256,6 +261,15 @@ export async function logResonanz(entry: ResonanzEntry): Promise<void> {
     _resonanzLogSkippedSpam++;
     return;
   }
+  // Ziel je Aufruf bestimmen. Ein falsch gesetzter Eingang schreibt nirgends
+  // hin, auch nicht ersatzweise öffentlich (server/lib/eingang.ts).
+  const target = resolveLogTarget();
+  if (target.kind === "invalid") {
+    _resonanzLogFailureCount++;
+    _lastFailure = { ts: new Date().toISOString(), endpoint: entry.endpoint, reason: target.reason };
+    console.error(`[resonanzLog] FAILED ${entry.endpoint}: ${target.reason}`);
+    return;
+  }
 
   const prepared = prepareCorpusAnchor(entry.endpoint, entry.anchor, entry.nodeIds);
   if (!prepared) {
@@ -326,11 +340,11 @@ export async function logResonanz(entry: ResonanzEntry): Promise<void> {
   const md = buildMarkdown(entry, id, ts, hash, echoIds);
   const repoPath = buildPath(id, entry.endpoint, entry.anchor, ts);
 
-  const url = `${GITHUB_API}/repos/${REPO_OWNER}/${REPO_NAME}/contents/${repoPath}`;
+  const url = `${GITHUB_API}/repos/${target.owner}/${target.repo}/contents/${repoPath}`;
   const body = {
     message: mitRebuildVerzicht(`log(resonanz): ${entry.endpoint} ${entry.anchor} ${id}`),
     content: Buffer.from(md, "utf-8").toString("base64"),
-    branch: REPO_BRANCH,
+    branch: target.branch,
   };
 
   const committed = () => {
@@ -339,6 +353,8 @@ export async function logResonanz(entry: ResonanzEntry): Promise<void> {
     if (_resonanzLogSuccessCount % 100 === 0) {
       console.info(`[resonanzLog] ${_resonanzLogSuccessCount} entries logged total`);
     }
+    // Im Eingang liegt der Eintrag privat: kein Eintrag im öffentlichen Index.
+    if (target.kind === "eingang") { _resonanzLogEingangCount++; return; }
     // Inkrementelles Index-Update: damit der neue Eintrag sofort in
     // /resonanzen sichtbar ist, ohne auf den CI-Workflow zu warten.
     // Fire-and-forget — Fehler werden in indexUpdater intern getrackt.
