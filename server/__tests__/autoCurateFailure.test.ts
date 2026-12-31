@@ -46,8 +46,21 @@ function networkError(): TypeError {
 }
 
 /** GitHub-Attrappe. `failTreeCall` = welcher Tree-Abruf (1-basiert) abreißt. */
-function stubGithub(opts: { failTreeCall?: number; withoutScore?: boolean; masterOf?: string[] }): { written: string[] } {
+function stubGithub(opts: {
+  failTreeCall?: number; withoutScore?: boolean; masterOf?: string[];
+  /** Status, den das Markdown schon trägt, während der Index noch `raw` sagt. */
+  mdStatus?: string;
+  /** So viele Markdown-Schreibvorgänge weist GitHub zuerst mit 409 ab. */
+  conflicts?: number;
+  /** Antwort des Richters; ohne sie ist ein LLM-Abruf ein Fehler. */
+  judge?: string;
+}): { written: string[]; bodies: string[]; indexWrites: string[] } {
   const written: string[] = [];
+  const bodies: string[] = [];
+  const indexWrites: string[] = [];
+  let conflicts = opts.conflicts ?? 0;
+  const decode = (init?: RequestInit) =>
+    Buffer.from(String((JSON.parse(String(init?.body)) as { content: string }).content), "base64").toString("utf-8");
   let trees = 0;
   const b64 = (s: string) => Buffer.from(s, "utf-8").toString("base64");
   const reply = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
@@ -58,19 +71,25 @@ function stubGithub(opts: { failTreeCall?: number; withoutScore?: boolean; maste
       if (++trees === opts.failTreeCall) throw networkError();
       return reply({ tree: IDS.map(id => ({ type: "blob", path: `content/resonanzen/raw/${id}.md` })) });
     }
+    if (opts.judge && url.includes("generativelanguage.googleapis.com")) {
+      return reply({ candidates: [{ content: { parts: [{ text: opts.judge }] }, finishReason: "STOP" }] });
+    }
     if (url.includes("resonanzen-index.json")) {
-      if (init?.method === "PUT") return reply({});
+      if (init?.method === "PUT") { indexWrites.push(decode(init)); return reply({}); }
       const guete = opts.masterOf ? { ai_score: 5, corpusVoiceScore: 0.9 } : { ai_score: 1 };
       const entries: unknown[] = IDS.map(id => ({ id, status: "raw", prompt: "Frage", ...(opts.withoutScore ? {} : guete) }));
       if (opts.masterOf) entries.push({ id: "MASTER-1", status: "published", prompt: "Synthese", is_master: true, master_of: opts.masterOf });
       return reply({ sha: "index-sha", encoding: "base64", content: b64(JSON.stringify({ entries })) });
     }
     const id = IDS.find(i => url.includes(i));
-    if (id && init?.method === "PUT") { written.push(id); return reply({}); }
-    if (id) return reply({ sha: `${id}-sha`, content: b64(`---\nid: ${id}\nstatus: raw\n---\n\n## Antwort\n\nText\n`) });
+    if (id && init?.method === "PUT") {
+      if (conflicts-- > 0) return reply({ message: "is at 0714 but expected 1702" }, 409);
+      written.push(id); bodies.push(decode(init)); return reply({});
+    }
+    if (id) return reply({ sha: `${id}-sha`, content: b64(`---\nid: ${id}\nstatus: ${opts.mdStatus ?? "raw"}\n---\n\n## Antwort\n\nText\n`) });
     throw new Error(`unerwarteter Abruf: ${url}`);
   });
-  return { written };
+  return { written, bodies, indexWrites };
 }
 
 describe("auto-curate bei Netzwerkfehlern", () => {
@@ -123,6 +142,50 @@ describe("auto-curate bei Netzwerkfehlern", () => {
     expect(r.approve.map(a => a.id)).toEqual(["BBBB-2"]);
     expect(r.review.map(a => a.id)).toEqual(["AAAA-1", "CCCC-3"]);
     expect(written).toEqual(["BBBB-2"]);
+  });
+
+  // 29./30.12.2026: Der Index führte 13 freigegebene Einträge wieder als `raw`,
+  // der nächste Lauf gab sie ein zweites Mal frei („approved → approved“).
+  it("schreibt nichts, wenn der Status schon im Markdown steht, und zieht nur den Index nach", async () => {
+    const { written, indexWrites } = stubGithub({ mdStatus: "rejected" });
+    const hit = await post(port, "/api/admin/auto-curate", JSON.stringify({ mode: "apply" }), ADMIN);
+    expect(hit.status).toBe(200);
+    const { applied } = JSON.parse(hit.body) as { applied: Array<{ id: string; ok: boolean; unchanged?: boolean }> };
+    expect(applied.map(a => [a.id, a.ok, a.unchanged])).toEqual(IDS.map(id => [id, true, true]));
+    expect(written).toEqual([]);
+    expect(indexWrites).toHaveLength(IDS.length);
+    for (const body of indexWrites) expect(body).toContain('"rejected"');
+  });
+
+  it("trägt bei einem echten Wechsel genau ein Ereignis ein", async () => {
+    const { bodies } = stubGithub({});
+    await post(port, "/api/admin/auto-curate", JSON.stringify({ mode: "apply", limit: 1 }), ADMIN);
+    expect(bodies).toHaveLength(1);
+    expect(bodies[0].match(/event: status-changed/g)).toHaveLength(1);
+    expect(bodies[0]).toMatch(/from: raw\n\s+to: rejected/);
+  });
+
+  it("wiederholt einen von GitHub als veraltet abgewiesenen Schreibvorgang", async () => {
+    const { written } = stubGithub({ conflicts: 1 });
+    const hit = await post(port, "/api/admin/auto-curate", JSON.stringify({ mode: "apply", limit: 1 }), ADMIN);
+    const { applied } = JSON.parse(hit.body) as { applied: Array<{ id: string; ok: boolean }> };
+    expect(applied).toEqual([{ id: "AAAA-1", to: "rejected", ok: true }]);
+    expect(written).toEqual(["AAAA-1"]);
+  });
+
+  it("verliert keine KI-Note an einen solchen Konflikt", async () => {
+    const key = process.env.GEMINI_API_KEY;
+    process.env.GEMINI_API_KEY = "test-gemini-key";
+    try {
+      const { bodies } = stubGithub({ withoutScore: true, conflicts: 1, judge: "SCHWÄCHE: referiert nur.\nSCORE: 3\nBEGRÜNDUNG: Paraphrase ohne eigenen Schritt." });
+      const hit = await post(port, "/api/admin/auto-curate", JSON.stringify({ mode: "apply", limit: 1, scoreOnly: true }), ADMIN);
+      const r = JSON.parse(hit.body) as { scored: number; scoreFailed: unknown[] };
+      expect(r.scoreFailed).toEqual([]);
+      expect(r.scored).toBe(1);
+      expect(bodies[0]).toContain("ai_score: 3");
+    } finally {
+      if (key === undefined) delete process.env.GEMINI_API_KEY; else process.env.GEMINI_API_KEY = key;
+    }
   });
 
   it("ungültiges JSON bleibt ein 400er, jetzt mit JSON-Antwort", async () => {

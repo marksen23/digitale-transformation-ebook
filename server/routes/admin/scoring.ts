@@ -10,7 +10,8 @@ import { rateLimiter } from "../../middleware/rateLimit.js";
 import {
   checkAdminToken,
   findEntryFile,
-  writeOrDeleteFile,
+  getContentsByPath,
+  writeOrDeleteFileRetry,
   mutateFrontmatter,
   curateEntryStatus,
   PRE_SCORE_SYSTEM,
@@ -80,30 +81,42 @@ async function preScoreSingle(id: string): Promise<{ ok: boolean; score?: number
   if (!parsed) return { ok: false, error: `Score-Format nicht erkannt: ${raw.slice(0, 120)}` };
 
   const now = new Date().toISOString();
+  const mutate = (content: string) => mutateFrontmatter(content, doc => {
+    doc.set("ai_score", parsed.score);
+    doc.set("ai_score_reason", parsed.reason);
+    doc.set("ai_score_at", now);
+    doc.set("ai_score_model", model);
+  });
   let newContent: string;
   try {
-    newContent = await mutateFrontmatter(file.content, doc => {
-      doc.set("ai_score", parsed.score);
-      doc.set("ai_score_reason", parsed.reason);
-      doc.set("ai_score_at", now);
-      doc.set("ai_score_model", model);
-    });
+    newContent = await mutate(file.content);
   } catch (err) {
     return { ok: false, error: `Frontmatter-Update fehlgeschlagen: ${err instanceof Error ? err.message : err}` };
   }
 
-  const writeRes = await writeOrDeleteFile(
-    "update", file.path, file.sha, newContent,
-    `pre-score(${id}): ${parsed.score}/5`
+  // Mit Wiederholung: Am 29. und 30.12.2026 wies GitHub fünf dieser
+  // Schreibvorgänge mit 409 ab („is at … but expected …“), der Lauf wurde rot
+  // und die Einträge blieben unbewertet.
+  const writeRes = await writeOrDeleteFileRetry(
+    "update",
+    { path: file.path, sha: file.sha, content: newContent },
+    `pre-score(${id}): ${parsed.score}/5`,
+    async () => {
+      const fresh = await getContentsByPath(file.path);
+      return fresh ? { sha: fresh.sha, content: await mutate(fresh.content) } : null;
+    },
   );
   if (!writeRes.ok) return { ok: false, error: writeRes.error };
   // S1: live-Index synchronisieren — AI-Score sofort im Filter/Badge sichtbar.
-  void updateInIndex(id, {
+  // Abgewartet statt nebenher: sonst läuft dieser Index-Commit in den
+  // Schreibvorgang des nächsten Eintrags. Die Note steht im Markdown; ein
+  // verpasster Index holt der nächste Rebuild nach.
+  await updateInIndex(id, {
     ai_score: parsed.score,
     ai_score_reason: parsed.reason,
     ai_score_at: now,
     ai_score_model: model,
-  } as Record<string, unknown>);
+  } as Record<string, unknown>).catch(() => false);
   return { ok: true, score: parsed.score, reason: parsed.reason };
 }
 
@@ -238,14 +251,17 @@ router.post("/api/admin/auto-curate", rateLimiter('admin-auto-curate', 60, 60 * 
   const review = classified.filter(c => c.decision === "review");
   const unscored = classified.filter(c => c.ai_score === null).length;
 
-  const applied: Array<{ id: string; to: string; ok: boolean; error?: string }> = [];
+  // `unchanged`: der Status stand schon im Markdown, nur der Index hinkte nach.
+  const applied: Array<{ id: string; to: string; ok: boolean; unchanged?: true; error?: string }> = [];
+  const outcome = (r: { ok: boolean; unchanged?: true; error?: string }) =>
+    r.ok ? (r.unchanged ? { unchanged: true as const } : {}) : { error: r.error };
   // scoreOnly: Einträge wurden (oben) bewertet, aber KEIN Status wird geändert —
   // erlaubt, die Richter-Verteilung gefahrlos zu beobachten, bevor man bewusst
   // applyt. ai_score-Mutationen bleiben (sind harmlos + gewünscht).
   if (mode === "apply" && !scoreOnly) {
     for (const c of approve) {
       const r = await perEntry(c.id, "Freigabe", () => curateEntryStatus(c.id, "approved", "auto-curate"));
-      applied.push({ id: c.id, to: "approved", ok: r.ok, ...(r.ok ? {} : { error: r.error }) });
+      applied.push({ id: c.id, to: "approved", ok: r.ok, ...outcome(r) });
     }
     // skipReject (approve-only): die Reject-Klassifikation bleibt in der
     // Antwort sichtbar, wird aber NICHT angewandt — Borderline-Einträge (z. B.
@@ -253,7 +269,7 @@ router.post("/api/admin/auto-curate", rateLimiter('admin-auto-curate', 60, 60 * 
     if (!skipReject) {
       for (const c of reject) {
         const r = await perEntry(c.id, "Ablehnung", () => curateEntryStatus(c.id, "rejected", "auto-curate"));
-        applied.push({ id: c.id, to: "rejected", ok: r.ok, ...(r.ok ? {} : { error: r.error }) });
+        applied.push({ id: c.id, to: "rejected", ok: r.ok, ...outcome(r) });
       }
     }
   }

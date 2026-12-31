@@ -229,28 +229,43 @@ export async function mutateFrontmatter(content: string, mutator: (doc: import("
 // ins MD-Frontmatter + audit_trail, synct live-Index, invalidiert RAG-Cache.
 export async function curateEntryStatus(
   id: string, status: string, actor: string,
-): Promise<{ ok: true; oldStatus: string; path: string } | { ok: false; code: number; error: string }> {
+): Promise<{ ok: true; oldStatus: string; path: string; unchanged?: true } | { ok: false; code: number; error: string }> {
   const file = await findEntryFile(id);
   if (!file) return { ok: false, code: 404, error: `Eintrag ${id} nicht gefunden` };
   let oldStatus = "raw";
+  const mutate = (content: string) => mutateFrontmatter(content, doc => {
+    oldStatus = String(doc.get("status") ?? "raw");
+    if (oldStatus === status) return;
+    doc.set("status", status);
+    const trail = doc.get("audit_trail") as { add?: (item: unknown) => void } | undefined;
+    const newEvent = { event: "status-changed", ts: new Date().toISOString(), actor, from: oldStatus, to: status };
+    if (trail && typeof trail.add === "function") trail.add(newEvent);
+    else doc.set("audit_trail", [newEvent]);
+  });
   let newContent: string;
   try {
-    newContent = await mutateFrontmatter(file.content, doc => {
-      oldStatus = String(doc.get("status") ?? "raw");
-      doc.set("status", status);
-      const trail = doc.get("audit_trail") as { add?: (item: unknown) => void } | undefined;
-      const newEvent = { event: "status-changed", ts: new Date().toISOString(), actor, from: oldStatus, to: status };
-      if (trail && typeof trail.add === "function") trail.add(newEvent);
-      else doc.set("audit_trail", [newEvent]);
-    });
+    newContent = await mutate(file.content);
   } catch (err) {
     return { ok: false, code: 500, error: `Frontmatter-Update fehlgeschlagen: ${err instanceof Error ? err.message : err}` };
   }
-  const writeRes = await writeOrDeleteFile(
-    "update", file.path, file.sha, newContent,
-    `curate(${id}): ${oldStatus} → ${status}${actor === "admin" ? "" : ` [${actor}]`}`
-  );
-  if (!writeRes.ok) return { ok: false, code: 502, error: writeRes.error ?? "Schreibfehler" };
+  // Steht der Status schon im Markdown, wird nichts geschrieben: kein Commit,
+  // kein Ereignis „approved → approved“ im Prüfpfad. Der Index wird unten
+  // trotzdem nachgezogen. Er war der Grund für den Aufruf: am 29.12.2026 führte
+  // er 13 freigegebene Einträge wieder als `raw`, und der Lauf vom 30.12. gab
+  // sie ein zweites Mal frei.
+  const unchanged = oldStatus === status;
+  if (!unchanged) {
+    const writeRes = await writeOrDeleteFileRetry(
+      "update",
+      { path: file.path, sha: file.sha, content: newContent },
+      `curate(${id}): ${oldStatus} → ${status}${actor === "admin" ? "" : ` [${actor}]`}`,
+      async () => {
+        const fresh = await getContentsByPath(file.path);
+        return fresh ? { sha: fresh.sha, content: await mutate(fresh.content) } : null;
+      },
+    );
+    if (!writeRes.ok) return { ok: false, code: 502, error: writeRes.error ?? "Schreibfehler" };
+  }
   // S1: live-Index synchron — AWAIT (nicht fire-and-forget), damit der
   // Schreibvorgang abgeschlossen ist, bevor wir antworten. updateInIndex
   // hat jetzt Retry-on-conflict, verwirft also keine Updates mehr still.
@@ -269,7 +284,7 @@ export async function curateEntryStatus(
     };
   }
   invalidateResonanzRetrievalCache();         // R1: Retrieval-Pool invalidieren
-  return { ok: true, oldStatus, path: file.path };
+  return { ok: true, oldStatus, path: file.path, ...(unchanged ? { unchanged: true as const } : {}) };
 }
 
 export const PRE_SCORE_SYSTEM = `Du bist ein STRENGER Lektor und schützt das Niveau des deutschen Philosophiewerks „Resonanzvernunft — Digitale Transformation". Du beurteilst, ob eine KI-generierte Resonanz dem Werk wirklich ebenbürtig ist. Nenne in SCHWÄCHE und BEGRÜNDUNG keinen Autorennamen.

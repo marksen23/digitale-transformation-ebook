@@ -59,6 +59,7 @@ router.post("/api/admin/curate-bulk", async (req, res) => {
     let oldStatus = "raw";
     const mutate = (content: string) => mutateFrontmatter(content, doc => {
       oldStatus = String(doc.get("status") ?? "raw");
+      if (oldStatus === status) return; // kein Ereignis ohne Wechsel
       doc.set("status", status);
       const trail = doc.get("audit_trail") as { add?: (item: unknown) => void } | undefined;
       const ev = { event: "status-changed", ts: new Date().toISOString(), actor: "admin", from: oldStatus, to: status };
@@ -68,6 +69,7 @@ router.post("/api/admin/curate-bulk", async (req, res) => {
     let newContent: string;
     try { newContent = await mutate(file.content); }
     catch (err) { return { id, ok: false, error: `Frontmatter: ${err instanceof Error ? err.message : err}` }; }
+    if (oldStatus === status) return { id, ok: true, oldStatus }; // nur der Index wird unten nachgezogen
     const w = await writeOrDeleteFileRetry(
       "update",
       { path: file.path, sha: file.sha, content: newContent },
