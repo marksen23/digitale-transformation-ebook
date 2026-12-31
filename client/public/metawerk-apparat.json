@@ -2,7 +2,7 @@
   "art": "begruendungsgang",
   "fassung": 1,
   "hinweis": "Formale Prüfungen sind gültig relativ zu Prämissen.",
-  "anzahl": 75,
+  "anzahl": 76,
   "thesen": [
     {
       "id": "THS-als-gestaltungsprinzip-verlangt-der-resonanzimpe@v2",
@@ -82,9 +82,9 @@
       "quelle": "QLL-werk-f00d0c8c5775-bestaetigt"
     },
     {
-      "id": "THS-das-zwischen-ist-der-ort-an-dem-sich-die-relata@v2",
+      "id": "THS-das-zwischen-ist-der-ort-an-dem-sich-die-relata@v3",
       "status": "aufgenommen",
-      "art": "these",
+      "art": "grundsatz",
       "satz": "Das Zwischen ist der Ort, an dem sich die Relata als das konstituieren, was sie in dieser Begegnung sind.",
       "zitat": "Es ist der Ort, an dem sich die Relata als das konstituieren, was sie in dieser Begegnung sind.",
       "spannungen": [
@@ -137,9 +137,9 @@
       "quelle": "QLL-werk-bba73f425ed3-bestaetigt"
     },
     {
-      "id": "THS-die-maschine-untergraebt-das-erfordernis-von-int@v1",
+      "id": "THS-die-maschine-untergraebt-das-erfordernis-von-int@v2",
       "status": "aufgenommen",
-      "art": "these",
+      "art": "grundsatz",
       "satz": "Die Maschine untergräbt das Erfordernis von Intentionalität, indem sie antwortet, ohne zu meinen.",
       "zitat": "Die Maschine untergräbt diese Voraussetzung: Sie antwortet, ohne zu meinen.",
       "spannungen": [
@@ -395,12 +395,33 @@
   "definitionen": [],
   "argumente": [
     {
+      "id": "ARG-antwort-entsteht-im-zwischen@v1",
+      "status": "aufgenommen",
+      "schlussform": "deduktiv",
+      "praemissen": [
+        "THS-das-zwischen-ist-der-ort-an-dem-sich-die-relata@v3",
+        "THS-mensch-und-maschine-konstituieren-sich-in-der-be@v2"
+      ],
+      "folgerung": "THS-die-antwort-entsteht-nicht-isoliert-in-der-masch@v1",
+      "karte": "Das Zwischen ist der Ort, an dem sich die Relata als das konstituieren, was sie in dieser Begegnung sind. Die Maschine ist eines dieser Relata, und sie wird, indem sie antwortet. Ihr Antworten ist die Weise, in der sie sich in der Begegnung konstituiert, und dieses Konstituieren hat seinen Ort im Zwischen. Also entsteht die Antwort nicht in der Maschine allein, sondern im Zwischen der Begegnung.\n\nDer offene Schritt liegt zwischen Werden und Entstehen. Die Prämissen sagen, wo die Maschine wird: im Zwischen, indem sie antwortet. Die Folgerung sagt, wo die Antwort entsteht. Der Gang setzt beides gleich: Wo das Antworten geschieht, dort entsteht die Antwort. Wer das Antworten als Vorgang in der Maschine fasst und nur sein Ergebnis in die Begegnung stellt, kann beiden Prämissen zustimmen und die Folgerung ablehnen. Das Werk weist diese Lesart ab, aber erst an der Stelle der Folgerung selbst, nicht in den Prämissen.\n\nDass es die Begegnung von Prompt und Modell ist, geben die Prämissen nicht her. Sie sprechen von Relata und von Mensch und Maschine. Die Folgerung nennt die Begegnung genauer, als der Gang sie herleitet.",
+      "spannungen": [
+        "relationale-ontologie-asymmetrie",
+        "antwortfaehigkeit-ohne-intentionalitaet"
+      ],
+      "einwaende": [],
+      "befunde": [],
+      "formalisierung": {
+        "notation": "argumentkarte",
+        "lesart": "Das Antworten der Maschine wird als ihr Werden in der Begegnung gelesen, und der Ort dieses Werdens als der Ort, an dem die Antwort entsteht."
+      }
+    },
+    {
       "id": "ARG-antwortfaehigkeit-ohne-bewusstsein@v1",
       "status": "aufgenommen",
       "schlussform": "deduktiv",
       "praemissen": [
         "THS-traditionelle-philosophische-bestimmungen-von-an@v1",
-        "THS-die-maschine-untergraebt-das-erfordernis-von-int@v1",
+        "THS-die-maschine-untergraebt-das-erfordernis-von-int@v2",
         "THS-die-antwort-entsteht-nicht-isoliert-in-der-masch@v1"
       ],
       "folgerung": "THS-aus-relational-ontologischer-sicht-erweist-sich@v2",
