@@ -27,6 +27,7 @@
  *   GITHUB_TOKEN        (optional — anonyme API hat 60 calls/h Rate-Limit)
  */
 import fs from "node:fs";
+import { resolveCommit } from "./lib/corpus-remote.js";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawn } from "node:child_process";
@@ -49,8 +50,16 @@ const NO_INDEX = args.includes("--no-index");
 
 interface TreeEntry { path: string; type: string; sha: string; size?: number }
 
+/** Der Commit, an dem dieser Lauf liest. Baum und Dateien stammen so aus
+ *  demselben Stand, und die Raw-Adresse kann nicht veralten (Fallstrick #14). */
+let pinnedCommit: string | null = null;
+async function commitRef(): Promise<string> {
+  pinnedCommit ??= await resolveCommit({ owner: REPO_OWNER, repo: REPO_NAME, branch: REPO_BRANCH, token: GITHUB_TOKEN });
+  return pinnedCommit;
+}
+
 async function fetchTree(): Promise<TreeEntry[]> {
-  const url = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/git/trees/${REPO_BRANCH}?recursive=1`;
+  const url = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/git/trees/${await commitRef()}?recursive=1`;
   const headers: Record<string, string> = {
     "Accept": "application/vnd.github+json",
     "User-Agent": "dt-corpus-sync",
@@ -70,7 +79,7 @@ async function fetchTree(): Promise<TreeEntry[]> {
 }
 
 async function fetchRaw(repoPath: string): Promise<string> {
-  const url = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${REPO_BRANCH}/${repoPath}`;
+  const url = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${await commitRef()}/${repoPath}`;
   const res = await fetch(url);
   if (!res.ok) {
     throw new Error(`Raw fetch ${res.status} for ${repoPath}`);
