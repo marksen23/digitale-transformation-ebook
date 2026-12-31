@@ -81,7 +81,13 @@ unabhängige Belege.
       Intentionalität (#283). Sieben Sätze, fünf Quellen, drei Sätze berichtigt
 - [x] Teil VII: sieben Sätze freigeben, fünf Werkstellen bestätigen (Markus)
 - [x] Teil VII: `ARG-antwortfaehigkeit-ohne-bewusstsein` freigegeben, verbindet vier der sieben Sätze
-- [ ] Teil VII: drei Prämissen sind weder Grundsatz noch hergeleitet (Markus)
+- [x] Teil VII: drei Prämissen waren weder Grundsatz noch hergeleitet (31.12., Markus). „Die Maschine
+      antwortet, ohne zu meinen“ und der Satz über das Zwischen sind als Grundsatz gesetzt, „Die Antwort
+      entsteht im Zwischen“ ist hergeleitet (`ARG-antwort-entsteht-im-zwischen`). Der Satz über Levinas,
+      Habermas und die analytische Sprachphilosophie bleibt bewusst offen: Er sagt etwas über andere
+      Denker und ist weder Grundsatz noch herleitbar. 12 Warnungen → 11.
+- [ ] Teil VII: die zwei Grundsatz-Fassungen und die Herleitung stehen auf `raw`. Prüfen und
+      freigeben (Markus); erst danach stehen sie im öffentlichen Begründungsgang.
 - [x] „sein kann“ darf nicht zu „ist“ werden: Regel in beiden Extraktions-Prompts, Warnung
       `modalitaet` am Entwurf und im Entwurfs-PR
 - [x] Zweiter echter Lauf: Teil VII, relationale Ontologie (#290). Acht Sätze, acht Quellen,
