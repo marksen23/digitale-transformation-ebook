@@ -120,7 +120,11 @@
       "werkVoiceScore": 0.8364711030760603,
       "corpusVoiceScore": 0.7686534813207816,
       "conceptVoiceScore": 0.7772799127899489,
-      "conceptAnchor": "wesen"
+      "conceptAnchor": "wesen",
+      "ai_score": 3,
+      "ai_score_reason": "Sprachlich kompetent und werkgetreu formuliert, bleibt der Text jedoch rein referierend bei bekannten Bestimmungen stehen, ohne einen neuen denkerischen Schritt herzuleiten.",
+      "ai_score_at": "2026-12-31T11:43:22.386Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MYBBARSS-180F3DC0",
