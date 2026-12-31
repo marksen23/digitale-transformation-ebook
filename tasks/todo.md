@@ -36,7 +36,7 @@ unabhängige Belege.
 - [x] Erster echter Lauf am 27.12.2026: 16 von 16 Einträgen angekommen, gekennzeichnet
 - [x] Ein Rebuild am Ende statt einer je Eintrag; Frische-Alarm liest `korpus-live`
 - [ ] Grok-Bot abschalten (kann nur Markus)
-- [ ] Nach dem nächsten Leser-Lauf: genau ein Rebuild, Issue #188 geschlossen
+- [x] Lauf vom 29.12.2026: 16 von 16 angekommen, genau ein Rebuild, Issue #188 geschlossen
 - [x] Issue #202: kein Rückstand mehr. Eine fehlende Übersetzung wird jetzt
       gemeldet, statt den Sonntagslauf zu verwerfen; ein grüner Lauf schließt
       sein Issue selbst. Sichtbar bleibt sie am roten Sync-PR nach `main`.
@@ -49,10 +49,14 @@ unabhängige Belege.
       weist es ab; `restore` bleibt dem Menschen. Gebaut als Route
       `/api/admin/auto-promote-edges` plus täglichem Lauf, **ausgeliefert aus**
       (`AUTO_PROMOTE_EDGE_MAX` 0)
-- [ ] Automaten einschalten: `/admin/settings` → „Begriffsnetz" auf 1 (Markus).
-      Am 28.12.2026 wartet eine reife Verbindung: `gelassenheit ↔ schweigen`
-- [ ] Nach dem ersten Lauf mit Schalter 1: Kante steht als „automatisch erhoben"
-      unter `/admin/health`, der Rebuild danach bleibt grün
+- [x] Automat eingeschaltet am 31.12.2026 (`AUTO_PROMOTE_EDGE_MAX` 1). Das
+      Speichern über `/admin/settings` kam nicht an, Ursache ungeklärt; die
+      Datei `content/admin-config.json` wurde von Hand auf `korpus-live` angelegt
+- [x] Erster Lauf mit Schalter 1 (31.12.2026, von Hand gestartet):
+      `gelassenheit ↔ schweigen` steht als „automatisch erhoben" unter
+      `/admin/health`, der Rebuild danach war grün und führt das Paar nicht mehr als reif
+- [x] `/admin/settings` zeigt ungespeicherte Änderungen am Feld und in einer
+      Leiste am Fensterrand, Enter speichert, Verlassen fragt nach
 
 ## 5. Metawerk
 
