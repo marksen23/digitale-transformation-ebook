@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T17:43:09.451Z",
+  "generatedAt": "2026-12-31T17:43:33.897Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1542,6 +1542,17 @@
       "masterAnchor": null,
       "distinctness": 0.219,
       "createdAt": "2026-12-31T17:43:09.216Z",
+      "actor": "admin"
+    },
+    {
+      "id": "ERK-1BDEDP0",
+      "kernsatz": "Erst wenn die algorithmische Reibungslosigkeit abreißt, scheidet der Widerstand des Schweigens den eigenen Entschluss von der bloßen Spiegelung im Vorschlag.",
+      "questionSourceId": "MXOH64RJ-3FD405E8",
+      "answerId": "MXPW9O94-46B0E1C1",
+      "conceptAnchor": "gelassenheit",
+      "masterAnchor": null,
+      "distinctness": 0.22,
+      "createdAt": "2026-12-31T17:43:33.664Z",
       "actor": "admin"
     }
   ]
