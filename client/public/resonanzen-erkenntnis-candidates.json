@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T17:15:06.868Z",
+  "generatedAt": "2026-12-31T17:42:38.315Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -114,116 +114,6 @@
       ]
     },
     {
-      "id": "ERK-1KDB0V5",
-      "answerId": "MXOH4LKY-C4CE315B",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Wer das Innehalten von jeder Rechenschaft befreit und es dem Messen entzieht, entzieht es auch der Logik der Verwertung. Wenn eine Unterbrechung keinen Zweck mehr erfüllt, weil sie bedingungslos gilt, wird sie zu einem Fremdkörper im Getriebe der Optimierung, den selbst der effizienteste Algorithmus nicht mehr als Rohstoff verbuchen kann. So entsteht im Herzen des beschleunigten Betriebs eine unsi",
-      "distinctness": 0.203,
-      "conceptAnchor": "resonanzimperativ",
-      "nodeIds": [
-        "schweigen",
-        "gelassenheit",
-        "resonanz"
-      ],
-      "resolveCount": 5,
-      "resolves": [
-        {
-          "sourceId": "MXJ7Q059-6355C2AD",
-          "question": "Wie kann eine Gemeinschaft, deren ökonomischer Takt auf ständige Beschleunigung angewiesen ist, solche kollektiven Innehaltfristen institutionalisieren, ohne dass sie sofort wieder als Produktivitätsdoping vereinnahmt werden?",
-          "score": 0.896
-        },
-        {
-          "sourceId": "MXEU1PY8-678C0535",
-          "question": "Wie kann ein solches unverfügbares Verweilen in den harten Rhythmus des heutigen Alltags eingeschrieben werden, ohne sofort wieder als neue Methode der Entspannung funktionalisiert zu verfallen?",
-          "score": 0.794
-        },
-        {
-          "sourceId": "MASTER-280F1380",
-          "question": "Wie können Institutionen und Menschen die Zumutungen der totalen Verfügbarkeit so unterbrechen, dass jene unverfügbare Zeit verteidigt wird, ohne die der Resonanzimperativ im stummen Rauschen der Beschleunigung ungehört verhallt?",
-          "score": 0.789
-        },
-        {
-          "sourceId": "MX9653FQ-19DDB788",
-          "question": "Wie aber kann eine Kultur des bewussten Innehaltens im Netz verankert werden, wenn die Algorithmen nicht von Menschen gesteuert werden, die pädagogische Fürsorge im Sinn haben, sondern von Ökonomien, die von der Erschöpfung und der Betäubung des Augenblicks leben?",
-          "score": 0.763
-        },
-        {
-          "sourceId": "MWP942PY-5EF7032A",
-          "question": "Wenn gemeinsame Schonzeiten das Unverfügbare schützen, weil sie den Einzelnen vom Wettbewerb entlasten, wie verhindert eine Gemeinschaft, dass ihre Schonzeit zu einer Leistung wird, die man vorzeigt?",
-          "score": 0.731
-        }
-      ]
-    },
-    {
-      "id": "ERK-19GMT87",
-      "answerId": "MXOH7PHP-C12971BB",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Die Wartungsarbeit am eigenen Nichtwissen verlangt dem Ingenieur der Gegenwart ab, was der Technokrat als Ineffizienz verwerfen muss: die bewusste Instandhaltung von Sand im Getriebe. Wenn das Ticket nicht mehr reibungslos geschlossen, sondern als unlösbares Rätsel bewahrt wird, erhält das System seine Reibung zurück, weil der Mensch sich weigert, das Fremde sofort in die eigene Nomenklatur zu pre",
-      "distinctness": 0.202,
-      "conceptAnchor": "spannung",
-      "nodeIds": [
-        "wesen",
-        "antwort",
-        "andere"
-      ],
-      "resolveCount": 6,
-      "resolves": [
-        {
-          "sourceId": "MXJ7T77M-2C528A89",
-          "question": "Wie aber lässt sich diese treue Sorge für das Offene bewahren, wenn die algorithmische Welt genau jene Unvorhersehbarkeit beständig glättet und uns stets nur das antwortende Gegenüber spiegelt, das wir ins System hineingeschrieben haben?",
-          "score": 0.86
-        },
-        {
-          "sourceId": "MWP82B5U-9D2E9F77",
-          "question": "Doch wie bewahren wir diese Räume der Unschärfe und des Widerstands vor der Vereinnahmung durch Systeme, die selbst die Friktion zu einem optimierbaren Parameter machen wollen?",
-          "score": 0.773
-        },
-        {
-          "sourceId": "MWJ1CFX6-DB36677A",
-          "question": "Doch wie bewahren wir diese menschliche Unschärfe als Wert, wenn die Verlockung der maschinellen Präzision uns immer tiefer in die Illusion einer vollständig berechenbaren Welt zieht?",
-          "score": 0.754
-        },
-        {
-          "sourceId": "MXOH6MY4-956ED17C",
-          "question": "Wie kann eine algorithmische Kultur, die auf verlustfreie Signalübertragung optimiert ist, die verwandelnde Kraft des Echos bewahren, ohne das Unverfügbare zu berechnen?",
-          "score": 0.73
-        },
-        {
-          "sourceId": "MXJ7UUVB-A0A00010",
-          "question": "Wie lässt sich das unberechenbare Wesen des Menschen in einer Kultur bewahren, die jede Regung des Daseins in prognostizierbare Verhaltensdaten auflösen möchte?",
-          "score": 0.727
-        }
-      ]
-    },
-    {
-      "id": "ERK-NPFVIO",
-      "answerId": "MY8GXKNM-F2DA0766",
-      "answerEndpoint": "dialog",
-      "answerStatus": "approved",
-      "answerExcerpt": "Wenn das ungreifbare Zwischen den schwebenden Raum öffnet, zieht die harte Hand der Verantwortung die Grenze, an der Erkenntnis zur Gestalt wird. Die Maschine entlässt uns in diesen Freiraum, doch die Tinte auf dem Papier verlangt einen Namen, der einsteht für das, was der Schattenlicht-Dialog zutage gefördert hat. Subjektivität erweist sich hier nicht als autarker Quell, sondern als die Instanz, ",
-      "distinctness": 0.202,
-      "conceptAnchor": "dazwischenintelligenz",
-      "nodeIds": [
-        "bewusstsein",
-        "dazwischenintelligenz"
-      ],
-      "resolveCount": 2,
-      "resolves": [
-        {
-          "sourceId": "MXPWASBZ-B77C3229",
-          "question": "Wie verändert sich das Denken über Subjektivität, wenn nicht das bewusste Ich, sondern das ungreifbare Zwischen als der eigentliche Ort der Erkenntnis begriffen wird?",
-          "score": 0.805
-        },
-        {
-          "sourceId": "MPUSGXKN-78839F4E",
-          "question": "Welche neue Form der Verantwortung entsteht, wenn jeder einzelne Schritt der „Verarbeitung“ nun einem menschlichen Entscheidungsträger zugeordnet werden kann? Und welche unbequeme Wahrheit über die Natur von „News“ selbst könnte dann im Licht dieser Transparenz sichtbar werden – jenseits der Maschine, in unserem eigenen Wunsch nach einer *bestimmten* Realität?",
-          "score": 0.74
-        }
-      ]
-    },
-    {
       "id": "ERK-1L245WD",
       "answerId": "MYBBAFEZ-89FC7032",
       "answerEndpoint": "dialog",
@@ -327,8 +217,8 @@
     }
   ],
   "stats": {
-    "total": 10,
-    "confirmedFiltered": 139,
+    "total": 7,
+    "confirmedFiltered": 142,
     "curatedRef": 533
   }
 }
