@@ -485,7 +485,15 @@ wenn der Status schon im Markdown steht, und zieht nur den Index nach
 fünf Pre-Score-Schreibvorgängen, die GitHub mit 409 abwies; Freigabe und
 Pre-Score wiederholen jetzt mit frischem Stand, und der Pre-Score wartet seinen
 Index-Commit ab, statt ihn in den nächsten Schreibvorgang laufen zu lassen.
-**Offen:** warum der Rebuild alte Status in den Index zurückschreibt.
+**Warum der Index alte Status trug (31.12.2026):** der Rebuild las jede
+Markdown-Datei über `raw.githubusercontent.com/…/korpus-live/…`, und diese
+Adresse liefert GitHubs CDN minutenlang aus dem Zwischenspeicher. Beleg aus Lauf
+`52514444713`: die Validierung liest den Checkout und zählte 139 `approved`, der
+Index-Build im selben Lauf rechnete mit 477 kuratierten Einträgen — der Zahl des
+Laufs zwei Minuten davor. Seitdem löst der Build den Branch erst auf einen Commit
+auf und liest Baum und Dateien an dessen SHA (`scripts/lib/corpus-remote.ts`,
+Wächter `scripts/__tests__/corpusRemote.test.ts`); die Logzeile `Source:` nennt
+den Commit.
 
 **Auto-Curate entscheidet nicht über redaktionelle und Leser-Texte.** Redaktionelle Antworten
 (`context_meta.origin: editorial`) und Leser-Beiträge aus Duellen landen immer
