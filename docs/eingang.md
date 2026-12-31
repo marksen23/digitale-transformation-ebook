@@ -1,6 +1,6 @@
 # Eingang: Leser-Eingaben erst nach Freigabe öffentlich
 
-**Status:** Schritte 1 und 2 von 5 gebaut, Schalter aus. Ob der Umbau kommt, ist eine
+**Status:** Schritte 1 bis 3 von 5 gebaut, Schalter aus. Ob der Umbau kommt, ist eine
 offene Entscheidung (Markus, mit der rechtlichen Prüfung).
 **Datum:** 2026-12-31
 
@@ -24,7 +24,7 @@ gleicher Token (er braucht Schreibrecht auf beide Repositories).
 |---|---|---|
 | 1 | `EINGANG_REPO` leitet `logResonanz` um, kein Eintrag im öffentlichen Index (`server/lib/eingang.ts`) | gebaut, Schalter aus |
 | 2 | Bewerten ohne den öffentlichen Rebuild: der Server rechnet beim Schreiben `corpus_voice`, `concept_voice`, `werk_voice`, `novelty` und die Echos aus einem Embedding (`echoDetector.ts:ingestSignals`) und schreibt sie als `ingest_scores` ins Markdown des Eingangs. Die Rechnung liegt in `shared/voiceScores.ts` und wird vom Rebuild mitbenutzt | gebaut |
-| 3 | Auto-Kuratierung und `/admin` lesen Kandidaten aus dem Eingang; Freigabe verschiebt samt `audit_trail` | offen |
+| 3 | Kuratieren aus dem Eingang: `/api/admin/auto-curate` bewertet und entscheidet die Einträge im Eingang mit demselben Gate (`routes/admin/eingang.ts:runEingangAutoCurate`); eine Freigabe schreibt den Eintrag samt `audit_trail` ins öffentliche Repository und löscht ihn im Eingang, eine Ablehnung bleibt privat. Von Hand: `GET /api/admin/eingang`, `POST /api/admin/eingang/curate` | Server gebaut; **die Betriebs-Seite zeigt den Eingang noch nicht** |
 | 4 | Leser-Flächen (Wissen, Live, Landkarte, Fragen, Zählungen) und Texte (Hinweis am Feld, Datenschutz, Projektseite, LICENSE) | offen |
 | 5 | Altbestand: verschieben oder stehen lassen. Die Versionsgeschichte bleibt in jedem Fall | Entscheidung Markus |
 
@@ -42,10 +42,27 @@ gleicher Token (er braucht Schreibrecht auf beide Repositories).
 - **Nicht gemessen:** ob ein Embedding vom Server dem des Rebuilds gleicht
   (gleicher Text, gleiches Modell laut Code; kein Aufruf ohne Schlüssel möglich).
 
-## Was die Schritte 1 und 2 nicht können
+## Vor dem Einschalten
 
-- **Den Schalter vor Schritt 3 zu setzen, lässt jede Eingabe im Eingang liegen.**
-  Nichts liest ihn bisher.
+Der Schalter darf gesetzt werden, sobald diese drei Dinge an einem echten
+privaten Repository belegt sind. Bisher lief alles nur gegen eine Attrappe.
+
+1. Der `GITHUB_TOKEN` auf Render darf im Eingang lesen, schreiben und löschen.
+2. Ein Eintrag landet mit `ingest_scores` im Eingang (`/admin/health` zeigt
+   `eingang: eingang` und einen steigenden `eingangCount`).
+3. `pnpm tsx scripts/auto-curate.ts` (Vorschau) nennt den Eingang; ein Lauf mit
+   `--apply` verschiebt eine Freigabe, und der Rebuild danach nimmt sie auf.
+
+Bis die Betriebs-Seite den Eingang zeigt, sieht man Zurückgehaltenes nur über
+`GET /api/admin/eingang`.
+
+## Was die Schritte 1 bis 3 nicht können
+
+- Die Betriebs-Seite (`/admin`) liest den Eingang nicht. Was das Gate zurückhält,
+  wartet dort, bis jemand die Admin-Route ruft.
+- Die Vorschau von `scripts/auto-curate.ts` druckt den Eingang nicht, nur der Lauf mit `--apply`.
+- Freigabe heißt: erst öffentlich schreiben, dann im Eingang löschen. Scheitert das
+  Löschen, steht der Eintrag an beiden Orten; der nächste Lauf räumt auf und meldet es.
 - Die Dubletten-Prüfung beim Schreiben vergleicht weiter nur mit dem
   öffentlichen Index und dem Arbeitsspeicher. Zwei gleiche Fragen im Abstand
   von mehr als der Speicherfrist landen beide im Eingang.
