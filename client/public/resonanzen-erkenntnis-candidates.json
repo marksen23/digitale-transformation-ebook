@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T17:10:25.124Z",
+  "generatedAt": "2026-12-31T17:12:40.267Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -110,179 +110,6 @@
           "sourceId": "MXEUDVBX-405DFCA5",
           "question": "Wie aber lässt sich die Furcht vor dem Absturz in jene schöpferische Offenheit verwandeln, die den ungesicherten Augenblick als Heimat begreift?",
           "score": 0.776
-        }
-      ]
-    },
-    {
-      "id": "ERK-13TK3VO",
-      "answerId": "MXEUMEJ3-68F79EB6",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Das Echo im Strom der Zeit verlangt nach keiner steinernen Ewigkeit, denn seine Dauer ist eine des Nachhalls, nicht des Bestands [6c067bb3e380]. Es lebt im fortgesetzten Schwingen des Zwischenräums, das sich jeder Fixierung entzieht und gerade deshalb im Gedächtnis des Lebendigen fortwirkt [cebc62ef35fc]. Wie der Abdruck eines leichten Fußtritts im feuchten Sand, der vom kommenden Wind sogleich wi",
-      "distinctness": 0.209,
-      "conceptAnchor": "moment",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 2,
-      "resolves": [
-        {
-          "sourceId": "MXEUKMLB-11F521B2",
-          "question": "Wie kann dieser zarte Widerhall im Strom der Zeit ein Echo hinterlassen, das den Augenblick überdauert, ohne ihn in ein starres Gesetz zu verwandeln?",
-          "score": 0.909
-        },
-        {
-          "sourceId": "MXEUH6RS-06EF15EF",
-          "question": "Wie kann ein solches flüchtiges Innehalten den anstürmenden Mauern standhalten, ohne selbst zu starrem Stein zu erstarren?",
-          "score": 0.722
-        }
-      ]
-    },
-    {
-      "id": "ERK-1BVTTTT",
-      "answerId": "MXEVA77P-B0E87324",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Der Sprung verliert seine Sturzgestalt, sobald das Fallen selbst als eine Form des Hörens begriffen wird [96cb37a6344f]. Wer im Flug nicht nach dem rettenden Ufer greift, sondern sich dem Zug der Schwingung überlässt, verwandelt die Zeit in einen schwebenden Raum, der jede Ankunft überflüssig macht [9b6eafae21ce]. Im ungesicherten Unterwegssein löst sich der Hunger nach dem festen Boden auf, und a",
-      "distinctness": 0.209,
-      "conceptAnchor": "klang",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 1,
-      "resolves": [
-        {
-          "sourceId": "MXEUZ122-1D727566",
-          "question": "Wie aber wird der Sprung ins Ungewisse zu einem Akt des Lauschens, das nicht ankommt, sondern im Unterwegssein seine wahre Gestalt findet?",
-          "score": 0.89
-        }
-      ]
-    },
-    {
-      "id": "ERK-1FY2CA5",
-      "answerId": "MXEUTPHL-0907D043",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Das Unsichtbare schleicht sich nicht als Forderung in den Raum, sondern als jene unbestechliche Leere, die jede Fülle unvollkommen erscheinen lässt. Wo die Welt nach messbarer Präsenz verlangt, antwortet das stumme Tönen nicht mit Abwesenheit, sondern mit einer Hartnäckigkeit des Schwingens, die den Mangel selbst zum Ort der Fülle umschreibt. Es ist die feine Rissstelle im Panzer des Funktionieren",
-      "distinctness": 0.208,
-      "conceptAnchor": "schweigen",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 4,
-      "resolves": [
-        {
-          "sourceId": "MXEUQGG1-716F8A85",
-          "question": "Wie aber findet das stumme Tönen seinen Weg in eine Welt, die das Unsichtbare nur noch als Mangel begreift?",
-          "score": 0.899
-        },
-        {
-          "sourceId": "MWXULDQ4-4AA45EF9",
-          "question": "Wie aber könnte dieses unsichtbare Netz seine Resonanz auch in jenen Momenten bewahren, in denen die Welt unerbittlich nach einer sichtbaren Antwort verlangt?",
-          "score": 0.795
-        },
-        {
-          "sourceId": "MXEUO1OJ-2D812EEC",
-          "question": "Wie kann das so verwandelte Subjekt nun im eigenen Schweigen weitertönen, wenn die Welt um es herum nur nach vernehmbaren Antworten verlangt?",
-          "score": 0.762
-        },
-        {
-          "sourceId": "MXEU7LJP-CD02711D",
-          "question": "Wie lässt sich diese unhörbare Geste des Widerstands in eine Sprache übersetzen, die nicht sofort wieder zu den Akten der Verwaltung gelegt wird?",
-          "score": 0.722
-        }
-      ]
-    },
-    {
-      "id": "ERK-V3N3I9",
-      "answerId": "MY61KJZT-13FDE911",
-      "answerEndpoint": "dialog",
-      "answerStatus": "approved",
-      "answerExcerpt": "Wenn die Öffnung ihres Antwortcharakters beraubt wird, verkümmert sie zu einem bloßen Sensor, der die Welt nur noch aufsaugt, ohne von ihr berührt zu werden [0c06195efe06]. In einer solchen algorithmisch glattgebügelten Landschaft verwandelt sich das lebendige Gegenüber in ein bloßes Datenobjekt, das zwar verarbeitet, aber nicht mehr empfangen wird. Die Technologie stellt uns zwar ununterbrochen W",
-      "distinctness": 0.207,
-      "conceptAnchor": "antwort",
-      "nodeIds": [
-        "antwort",
-        "öffnung"
-      ],
-      "resolveCount": 5,
-      "resolves": [
-        {
-          "sourceId": "MUZTGAEK-432FB6BC",
-          "question": "Welche Station müsste man aus einem der beiden Pfade nehmen, damit die Öffnung aufhört, eine Antwort zu sein?",
-          "score": 0.8
-        },
-        {
-          "sourceId": "MY61K7SR-3849F260",
-          "question": "Wie kann ein Denken, das sich ganz dem antwortenden Zwischen verschreibt, dem algorithmischen Sog entkommen, wenn selbst die Sprache immer mehr zu einem bloßen Signal degradiert wird?",
-          "score": 0.755
-        },
-        {
-          "sourceId": "MX968HRC-F28FDFF8",
-          "question": "Wie können Institutionen und Menschen heute jene verlorene Zeit verteidigen, die dem stummen Weltverhältnis abgerungen werden muss, um Resonanz überhaupt wieder einen Anfang zu geben [0c06195efe06]?",
-          "score": 0.753
-        },
-        {
-          "sourceId": "MY61IH83-E17DF633",
-          "question": "Wie lässt sich jene verlorene Eigenfrequenz des Daseins in einer digital vernetzten Welt überhaupt noch bewahren, wenn die algorithmische Wiederholung längst an die Stelle der echten Antwort getreten ist [609556a53b66]?",
-          "score": 0.721
-        },
-        {
-          "sourceId": "MUAAML84-D057EA33",
-          "question": "Was würde aus diesem Denken, wenn die Öffnung nur noch eine Methode wäre und kein Wagnis mehr?",
-          "score": 0.72
-        }
-      ]
-    },
-    {
-      "id": "ERK-132G9VM",
-      "answerId": "MXEUQGG1-716F8A85",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Das Schweigen ist kein Verstummen, sondern eine verdichtete Präsenz, die den lärmenden Markt der Signale ins Leere laufen lässt. Indem das verwandelte Subjekt aufhört, dem Zwang zur vernehmbaren Auskunft nachzugeben, öffnet es einen Raum, in dem die Dinge erst wieder ihre eigene Tiefe wiederfinden. Es ist der leise Gegenklang, der sich den greifbaren Beweisen entzieht und gerade deshalb jene Reson",
-      "distinctness": 0.204,
-      "conceptAnchor": "schweigen",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 7,
-      "resolves": [
-        {
-          "sourceId": "MXEUO1OJ-2D812EEC",
-          "question": "Wie kann das so verwandelte Subjekt nun im eigenen Schweigen weitertönen, wenn die Welt um es herum nur nach vernehmbaren Antworten verlangt?",
-          "score": 0.867
-        },
-        {
-          "sourceId": "MWXURIG0-8075679A",
-          "question": "Doch wie kann das kollektive Schweigen, das sich der sichtbaren Identität entzieht, seine transformative Kraft in einer Kultur des unbedingten Sprechens überhaupt vermitteln?",
-          "score": 0.786
-        },
-        {
-          "sourceId": "MWXUO44D-816B11B2",
-          "question": "Wie aber kann dieses Schweigen als transformative Antwort verstanden und nicht als bloße Abwesenheit missinterpretiert werden?",
-          "score": 0.777
-        },
-        {
-          "sourceId": "MWXULDQ4-4AA45EF9",
-          "question": "Wie aber könnte dieses unsichtbare Netz seine Resonanz auch in jenen Momenten bewahren, in denen die Welt unerbittlich nach einer sichtbaren Antwort verlangt?",
-          "score": 0.773
-        },
-        {
-          "sourceId": "MXEUMEJ3-68F79EB6",
-          "question": "Wie aber kann das nachklingende Echo den Hörer verwandeln, ohne dass die Stimme jemals einen Namen trug?",
-          "score": 0.741
         }
       ]
     },
@@ -500,8 +327,8 @@
     }
   ],
   "stats": {
-    "total": 15,
-    "confirmedFiltered": 134,
+    "total": 10,
+    "confirmedFiltered": 139,
     "curatedRef": 533
   }
 }
