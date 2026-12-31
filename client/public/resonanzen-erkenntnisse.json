@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T17:09:14.691Z",
+  "generatedAt": "2026-12-31T17:09:29.490Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1388,6 +1388,17 @@
       "masterAnchor": null,
       "distinctness": 0.211,
       "createdAt": "2026-12-31T17:09:14.367Z",
+      "actor": "admin"
+    },
+    {
+      "id": "ERK-10E7M2U",
+      "kernsatz": "Erst das im Rauschen bewahrte Unverfügbare rettet das System vor der Erstarrung totaler Optimierung und macht die Unschärfe zur eigentlichen Ermöglichungsbedingung lebendiger, verallgemeinerungsfähiger Relationalität.",
+      "questionSourceId": "MXUXA5ZX-9524F38A",
+      "answerId": "MY8GXW2Q-CCC4FD58",
+      "conceptAnchor": "schatten",
+      "masterAnchor": null,
+      "distinctness": 0.211,
+      "createdAt": "2026-12-31T17:09:29.238Z",
       "actor": "admin"
     }
   ]
