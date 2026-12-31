@@ -5,6 +5,8 @@ import { type Router } from "express";
 import { recordAdminAction } from "../../lib/adminActionLog.js";
 import { describeError } from "../../lib/describeError.js";
 import { resolveAutoCurateConfig, resolvePrescoreConfig } from "../../lib/adminConfig.js";
+import { eingangTarget } from "../../lib/eingangStore.js";
+import { runEingangAutoCurate } from "./eingang.js";
 import { lastIndexLoadError, loadIndex, updateInIndex } from "../../lib/indexUpdater.js";
 import { rateLimiter } from "../../middleware/rateLimit.js";
 import {
@@ -14,9 +16,8 @@ import {
   writeOrDeleteFileRetry,
   mutateFrontmatter,
   curateEntryStatus,
-  PRE_SCORE_SYSTEM,
-  parsePreScore,
-  callTextLLM,
+  judgeMarkdown,
+  applyPreScore,
   ScoredEntry,
   classifyForAutoCurate,
   synthesizedVariants,
@@ -54,39 +55,11 @@ async function preScoreSingle(id: string): Promise<{ ok: boolean; score?: number
   const file = await findEntryFile(id);
   if (!file) return { ok: false, error: `Eintrag ${id} nicht gefunden` };
 
-  // Extrahiere Frage + Antwort aus dem Body. Pattern wie loadAnchorVariants.
-  const mBody = file.content.match(/^---\n[\s\S]*?\n---\n?([\s\S]*)$/);
-  const body = mBody?.[1] ?? "";
-  const sections = body.split(/^##\s+/m);
-  let prompt = "", response = "";
-  for (const s of sections) {
-    if (/^Frage\s*\n/.test(s)) prompt = s.replace(/^Frage\s*\n+/, "").trim();
-    else if (/^Antwort\s*\n/.test(s)) response = s.replace(/^Antwort\s*\n+/, "").trim();
-  }
-  if (!response) return { ok: false, error: "Kein Antwort-Section gefunden" };
-
-  const userPrompt = `**Frage:** ${prompt || "(keine Frage notiert)"}\n\n**KI-Antwort:** ${response}\n\nBewerte diese Antwort.`;
-  // maxTokens großzügig: gemini-2.5-pro ist ein Thinking-Modell — die
-  // Denk-Tokens zählen gegen maxOutputTokens; bei 200 bleibt kein Platz für
-  // die (kurze) Antwort → leere Response. 2048 gibt Headroom (die Antwort
-  // selbst sind nur 2 Zeilen). Claude braucht das nicht, schadet aber nicht.
-  const preScorePrescoreCfg = await resolvePrescoreConfig();
-  const { text: raw, model, error: llmError } = await callTextLLM(
-    { system: PRE_SCORE_SYSTEM, user: userPrompt, maxTokens: 2048, temperature: 0.2,
-      thinkingBudget: parseInt(process.env.PRESCORE_THINKING_BUDGET ?? "512", 10) },
-    { backend: preScorePrescoreCfg.backend, geminiModel: preScorePrescoreCfg.model },
-  );
-  if (!raw) return { ok: false, error: `Pre-Score-LLM fehlgeschlagen — ${llmError ?? "kein Detail"}` };
-  const parsed = parsePreScore(raw);
-  if (!parsed) return { ok: false, error: `Score-Format nicht erkannt: ${raw.slice(0, 120)}` };
-
-  const now = new Date().toISOString();
-  const mutate = (content: string) => mutateFrontmatter(content, doc => {
-    doc.set("ai_score", parsed.score);
-    doc.set("ai_score_reason", parsed.reason);
-    doc.set("ai_score_at", now);
-    doc.set("ai_score_model", model);
-  });
+  const judged = await judgeMarkdown(file.content);
+  if (!judged.ok) return { ok: false, error: judged.error };
+  const parsed = { score: judged.score, reason: judged.reason };
+  const { model, at: now } = judged;
+  const mutate = (content: string) => mutateFrontmatter(content, doc => applyPreScore(doc, judged));
   let newContent: string;
   try {
     newContent = await mutate(file.content);
@@ -283,8 +256,21 @@ router.post("/api/admin/auto-curate", rateLimiter('admin-auto-curate', 60, 60 * 
     });
   }
 
+  // Eingang (docs/eingang.md, Schritt 3): ist er eingeschaltet, liegen neue
+  // Leser-Eingaben dort und nicht im öffentlichen Index. Derselbe Lauf bewertet
+  // und entscheidet sie mit demselben Gate; eine Freigabe verschiebt den Eintrag
+  // ins öffentliche Repository. Der öffentliche Pool oben läuft weiter wie bisher.
+  const eingangZiel = eingangTarget();
+  const eingang = eingangZiel
+    ? await runEingangAutoCurate(eingangZiel, {
+        mode, cap, off, skipReject: skipReject === true, scoreOnly: scoreOnly === true, rescore: rescore === true,
+        thresholds: AUTO_CURATE, synthesized,
+      })
+    : undefined;
+
   return res.json({
     mode,
+    ...(eingang ? { eingang } : {}),
     thresholds: AUTO_CURATE,
     poolSize: pool.length,
     offset: off,
