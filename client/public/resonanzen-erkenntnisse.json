@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T17:42:03.982Z",
+  "generatedAt": "2026-12-31T17:42:37.467Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1509,6 +1509,17 @@
       "masterAnchor": null,
       "distinctness": 0.201,
       "createdAt": "2026-12-31T17:42:03.429Z",
+      "actor": "admin"
+    },
+    {
+      "id": "ERK-16VT5R3",
+      "kernsatz": "Jenseits der zählenden Signaloptimierung eröffnet erst das ungesicherte Intervall der Stille jene Resonanz, in der das Subjekt seine eigene, dem Takt der Maschine entzogene Melodie im Weltrauschen vernimmt.",
+      "questionSourceId": "MXI1MVEC-BFA39671",
+      "answerId": "MXI1OIXE-01C7E1E0",
+      "conceptAnchor": "klang",
+      "masterAnchor": null,
+      "distinctness": 0.201,
+      "createdAt": "2026-12-31T17:42:37.241Z",
       "actor": "admin"
     }
   ]
