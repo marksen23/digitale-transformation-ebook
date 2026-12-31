@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T17:11:02.057Z",
+  "generatedAt": "2026-12-31T17:11:36.145Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1443,6 +1443,17 @@
       "masterAnchor": null,
       "distinctness": 0.208,
       "createdAt": "2026-12-31T17:11:01.834Z",
+      "actor": "admin"
+    },
+    {
+      "id": "ERK-V3N3I9",
+      "kernsatz": "Erst das Einräumen von Langsamkeit verwandelt die bloß sensorische Datenaufnahme in echte Responsivität, die das Gegenüber wieder als berührbare Welt statt als verarbeitbares Objekt empfängt.",
+      "questionSourceId": "MUZTGAEK-432FB6BC",
+      "answerId": "MY61KJZT-13FDE911",
+      "conceptAnchor": "antwort",
+      "masterAnchor": null,
+      "distinctness": 0.207,
+      "createdAt": "2026-12-31T17:11:35.894Z",
       "actor": "admin"
     }
   ]
