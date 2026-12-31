@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T17:43:33.897Z",
+  "generatedAt": "2026-12-31T17:44:03.503Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1553,6 +1553,17 @@
       "masterAnchor": null,
       "distinctness": 0.22,
       "createdAt": "2026-12-31T17:43:33.664Z",
+      "actor": "admin"
+    },
+    {
+      "id": "ERK-14LYG7U",
+      "kernsatz": "Die digitale Metamorphose des Nervensystems verunmöglicht das Ideal souveräner Vernunft und zwingt jede Gestaltung dazu, die resonante Verstrickung von Mensch und Maschinerie als neue Bedingung von Urteilskraft zu begreifen.",
+      "questionSourceId": "MWCAYLHK-2C8B7B73",
+      "answerId": "MXJ7VROT-82C2D1E5",
+      "conceptAnchor": "gelassenheit",
+      "masterAnchor": null,
+      "distinctness": 0.22,
+      "createdAt": "2026-12-31T17:44:03.267Z",
       "actor": "admin"
     }
   ]
