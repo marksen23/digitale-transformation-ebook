@@ -409,7 +409,11 @@
       "werkVoiceScore": 0.8687708771464239,
       "corpusVoiceScore": 0.7871428574490145,
       "conceptVoiceScore": 0.7700665602606022,
-      "conceptAnchor": "gelassenheit"
+      "conceptAnchor": "gelassenheit",
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort paraphrasiert das Begriffsnetz kompetent, verharrt jedoch im bloßen Dozieren und bietet keinen hergeleiteten, eigenständigen Gedanken über den Korpus hinaus.",
+      "ai_score_at": "2026-12-31T11:44:23.111Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MYBB84TS-9D260B16",
