@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "updatedAt": "2026-12-31T16:05:48.000Z",
+  "updatedBy": "Markus (angelegt über Claude Code)",
+  "values": {
+    "AUTO_PROMOTE_EDGE_MAX": 1
+  }
+}
