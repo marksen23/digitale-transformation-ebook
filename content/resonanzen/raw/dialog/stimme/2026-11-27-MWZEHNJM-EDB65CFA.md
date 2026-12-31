@@ -6,8 +6,8 @@ endpoint: dialog
 model: gemini-2.5-flash
 anchor: dialog:stimme
 nodeIds: [ stimme, klang, "öffnung" ]
-status: raw
-content_hash: 2ce6b2204ecd3fc9
+status: published
+content_hash: "2ce6b2204ecd3fc9"
 copyright: "© 2026 Markus Oehring. Alle Rechte vorbehalten."
 license: personal-use-only
 license_url: https://github.com/marksen23/digitale-transformation-ebook/blob/main/LICENSE
@@ -15,7 +15,12 @@ audit_trail:
   - event: created
     ts: 2026-11-27T19:54:59.314Z
     actor: system
-    content_hash: 2ce6b2204ecd3fc9
+    content_hash: "2ce6b2204ecd3fc9"
+  - event: status-changed
+    ts: 2026-12-31T17:46:54.039Z
+    actor: admin
+    from: raw
+    to: published
 context_meta:
   kind: weiterdenken
   streamed: true
@@ -29,9 +34,9 @@ context_meta:
       { "id": "MASTER-456B1D6E", "score": 0.821 }
     ]
 ai_score: 3
-ai_score_reason: Sprachlich nah am Werk, erschöpft sich der Text jedoch im bloßen Bestätigen
-  und Benennen, statt den Gedanken über die Vorlage hinaus wirklich
-  weiterzuentwickeln.
+ai_score_reason: Sprachlich nah am Werk, erschöpft sich der Text jedoch im
+  bloßen Bestätigen und Benennen, statt den Gedanken über die Vorlage hinaus
+  wirklich weiterzuentwickeln.
 ai_score_at: 2026-12-05T22:28:33.986Z
 ai_score_model: gemini-2.5-pro
 ---
