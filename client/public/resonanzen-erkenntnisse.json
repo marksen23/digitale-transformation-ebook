@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T16:59:42.706Z",
+  "generatedAt": "2026-12-31T17:07:12.284Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1311,6 +1311,17 @@
       "masterAnchor": null,
       "distinctness": 0.256,
       "createdAt": "2026-12-31T16:59:42.478Z",
+      "actor": "admin"
+    },
+    {
+      "id": "ERK-1TKXHDA",
+      "kernsatz": "Erst das bewusste Innehalten und der mühsame Umweg gegen die friktionslose Bequemlichkeit des Vorhersehbaren entreißen die eigene Urteilskraft der algorithmischen Vorwegnahme und eröffnen unverfügbare Resonanz.",
+      "questionSourceId": "MXJ7RIB9-1F96470F",
+      "answerId": "MXOH64RJ-3FD405E8",
+      "conceptAnchor": "gelassenheit",
+      "masterAnchor": null,
+      "distinctness": 0.218,
+      "createdAt": "2026-12-31T17:07:12.041Z",
       "actor": "admin"
     }
   ]
