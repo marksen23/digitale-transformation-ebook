@@ -290,7 +290,11 @@
       "werkVoiceScore": 0.8172043697285246,
       "corpusVoiceScore": 0.7382986264390993,
       "conceptVoiceScore": 0.6629531952830332,
-      "conceptAnchor": "spannung"
+      "conceptAnchor": "spannung",
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort variiert das Küchentisch-Motiv treffend und formuliert elegant, vollzieht jedoch keinen eigenständigen gedanklichen Schritt über den bekannten Befund hinaus.",
+      "ai_score_at": "2026-12-31T11:43:58.543Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MYBB94MM-1CA3D2FA",
