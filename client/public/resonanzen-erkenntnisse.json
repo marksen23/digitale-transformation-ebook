@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T17:08:31.932Z",
+  "generatedAt": "2026-12-31T17:08:58.909Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1366,6 +1366,17 @@
       "masterAnchor": null,
       "distinctness": 0.213,
       "createdAt": "2026-12-31T17:08:31.697Z",
+      "actor": "admin"
+    },
+    {
+      "id": "ERK-1KWDXXC",
+      "kernsatz": "Indem die Gegenwart dem Diktat der Beschleunigung entsagt, weicht die Erstarrung instrumenteller Profile einer leisen Sedimentation, die das Unverfügbare als durchlässigen Resonanzgrund des Werdens freigibt.",
+      "questionSourceId": "MXI1L50W-C92E95C4",
+      "answerId": "MXI1MVEC-BFA39671",
+      "conceptAnchor": "zeit",
+      "masterAnchor": null,
+      "distinctness": 0.212,
+      "createdAt": "2026-12-31T17:08:58.693Z",
       "actor": "admin"
     }
   ]
