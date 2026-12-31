@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T17:09:48.522Z",
+  "generatedAt": "2026-12-31T17:10:26.500Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1410,6 +1410,17 @@
       "masterAnchor": null,
       "distinctness": 0.211,
       "createdAt": "2026-12-31T17:09:48.212Z",
+      "actor": "admin"
+    },
+    {
+      "id": "ERK-13TK3VO",
+      "kernsatz": "Wahre Dauer gründet nicht im steinernen Bestand, sondern im schwerelosen Nachhall, der als offene Resonanz das Werden weiterschwingen lässt, ohne sich je an einen Ursprung zu binden.",
+      "questionSourceId": "MXEUKMLB-11F521B2",
+      "answerId": "MXEUMEJ3-68F79EB6",
+      "conceptAnchor": "moment",
+      "masterAnchor": null,
+      "distinctness": 0.209,
+      "createdAt": "2026-12-31T17:10:26.238Z",
       "actor": "admin"
     }
   ]
