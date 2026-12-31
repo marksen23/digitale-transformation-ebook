@@ -1,6 +1,6 @@
 # Eingang: Leser-Eingaben erst nach Freigabe öffentlich
 
-**Status:** Schritt 1 von 5 gebaut, Schalter aus. Ob der Umbau kommt, ist eine
+**Status:** Schritte 1 und 2 von 5 gebaut, Schalter aus. Ob der Umbau kommt, ist eine
 offene Entscheidung (Markus, mit der rechtlichen Prüfung).
 **Datum:** 2026-12-31
 
@@ -23,12 +23,26 @@ gleicher Token (er braucht Schreibrecht auf beide Repositories).
 | | Inhalt | Stand |
 |---|---|---|
 | 1 | `EINGANG_REPO` leitet `logResonanz` um, kein Eintrag im öffentlichen Index (`server/lib/eingang.ts`) | gebaut, Schalter aus |
-| 2 | Bewerten ohne den öffentlichen Rebuild: `corpusVoiceScore`, `werkVoiceScore`, `conceptVoiceScore`, Echo und Dubletten rechnet heute `build-resonanzen-index.ts` für jeden Eintrag. Für den Eingang muss das beim Schreiben auf dem Server oder in einem Lauf im privaten Repository geschehen | offen |
+| 2 | Bewerten ohne den öffentlichen Rebuild: der Server rechnet beim Schreiben `corpus_voice`, `concept_voice`, `werk_voice`, `novelty` und die Echos aus einem Embedding (`echoDetector.ts:ingestSignals`) und schreibt sie als `ingest_scores` ins Markdown des Eingangs. Die Rechnung liegt in `shared/voiceScores.ts` und wird vom Rebuild mitbenutzt | gebaut |
 | 3 | Auto-Kuratierung und `/admin` lesen Kandidaten aus dem Eingang; Freigabe verschiebt samt `audit_trail` | offen |
 | 4 | Leser-Flächen (Wissen, Live, Landkarte, Fragen, Zählungen) und Texte (Hinweis am Feld, Datenschutz, Projektseite, LICENSE) | offen |
 | 5 | Altbestand: verschieben oder stehen lassen. Die Versionsgeschichte bleibt in jedem Fall | Entscheidung Markus |
 
-## Was Schritt 1 nicht kann
+## Messung zu Schritt 2 (31.12.2026, Index von korpus-live)
+
+- `shared/voiceScores.ts` gegen die gespeicherten Werte: 763 von 763 bitgleich,
+  `conceptAnchor` 763 von 763 gleich. Der Rebuild rechnet nach dem Umbau also
+  dasselbe wie davor.
+- Werk-Nähe beim Eingang (Referenz: was damals schon kuratiert war, aus dem
+  heutigen Status geschätzt): Median 0,004, höchstens 0,02 neben dem Rebuild-Wert.
+  Der niedrigste Wert im `raw`-Pool lag bei 0,67, die Schwelle bei 0,55.
+- Echo: beim Eingang kennt ein Eintrag spätere Echos nicht. 5 von 161 `raw`
+  würden deshalb freigegeben statt zurückgehalten, jeweils der frühere eines
+  ähnlichen Paars; der spätere bleibt zurückgehalten.
+- **Nicht gemessen:** ob ein Embedding vom Server dem des Rebuilds gleicht
+  (gleicher Text, gleiches Modell laut Code; kein Aufruf ohne Schlüssel möglich).
+
+## Was die Schritte 1 und 2 nicht können
 
 - **Den Schalter vor Schritt 3 zu setzen, lässt jede Eingabe im Eingang liegen.**
   Nichts liest ihn bisher.
@@ -42,4 +56,5 @@ gleicher Token (er braucht Schreibrecht auf beide Repositories).
 
 - Wie viele offene Fragen in `/fragen` stammen aus `raw`-Einträgen und fielen weg?
 - Was kosten Actions-Läufe in einem privaten Repository bei diesem Aufkommen?
-- Muss das Freigabe-Gate nach Schritt 2 neu vermessen werden (`pnpm verify:auto-curate`)?
+- Der geteilte Frontmatter-Parser liefert verschachtelte Werte als Zeichenketten. Schritt 3 muss `readIngestScores` (`server/lib/eingang.ts`) benutzen, nicht `fm.ingest_scores` direkt.
+- Echo und novelty prüfen nur gegen den öffentlichen Korpus, nicht gegen andere Einträge im Eingang.

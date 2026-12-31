@@ -20,6 +20,7 @@ import { fileURLToPath } from "node:url";
 import crypto from "node:crypto";
 import { fetchEmbedding, getKeys } from "../server/lib/embeddingClient.js";
 import { parseFrontmatter, extractFrageAntwort } from "../shared/frontmatter.js";
+import { centroidOf, NEAR_DUP_THRESHOLD, noveltyThreshold, voiceScores } from "../shared/voiceScores.js";
 import { autoPublishedFromFrontmatter } from "../shared/masterRemaster.js";
 import {
   applyAnswerOverrides, loadAnswerOverrides, collectQuestions, foldMasterQuestions,
@@ -99,9 +100,7 @@ const GEMINI_EMBED_MODEL = process.env.GEMINI_EMBED_MODEL?.trim() || "gemini-emb
 // auf gemini-embedding-001 + deutscher Philosophie-Korpus: Median max-Cosine
 // ist ~0.78, 0.70 isoliert die ~10-15% peripherst-gelegenen Einträge.
 // User's Vorschlag 0.65 zu aggressiv (würde fast nie greifen).
-const NOVELTY_THRESHOLD = parseFloat(
-  process.env.NOVELTY_THRESHOLD ?? "0.70"
-);
+const NOVELTY_THRESHOLD = noveltyThreshold();
 
 interface ResonanzEntry {
   id: string;
@@ -1214,10 +1213,9 @@ function computeCrossLinks(entries: ResonanzEntry[], embeddings: Record<string, 
   // Min-Score für "related" — konservativ, verhindert willkürliche Links
   // bei sehr disparatem Korpus.
   const MIN_SCORE = 0.5;
-  // Schwelle für "echtes Echo": die Aussagen wiederholen sich im Kern.
+  // Schwelle für "echtes Echo" (NEAR_DUP_THRESHOLD, shared/voiceScores.ts):
   // 0.88 ist empirisch aus dem Korpus kalibriert — bei 0.85 mehren sich
   // false-positives, bei 0.92 verpasst man oft Paraphrasen.
-  const NEAR_DUP_THRESHOLD = 0.88;
 
   // Zuerst Werk-Stimme berechnen: Centroid der kuratierten Einträge
   // (approved/published) als Referenz für die werkVoiceScore. Wir brauchen
@@ -1225,17 +1223,8 @@ function computeCrossLinks(entries: ResonanzEntry[], embeddings: Record<string, 
   const curated = entries.filter(e =>
     (e.status === "approved" || e.status === "published") && embeddings[e.id]
   );
-  let centroid: number[] | null = null;
-  if (curated.length >= 10) {
-    const v0 = embeddings[curated[0].id];
-    centroid = new Array(v0.length).fill(0);
-    for (const e of curated) {
-      const v = embeddings[e.id];
-      for (let i = 0; i < v.length; i++) centroid[i] += v[i];
-    }
-    // Normalisiere zum Mittelwert (Centroid). Cosine ist invariant zur
-    // Länge, also Normierung optional — aber explizit ist klarer.
-    for (let i = 0; i < centroid.length; i++) centroid[i] /= curated.length;
+  const centroid = centroidOf(curated.map(e => embeddings[e.id]));
+  if (centroid) {
     console.log(`[build-resonanzen-index] werkVoiceScore: ${curated.length} kuratierte Einträge als Referenz`);
   } else {
     console.log(`[build-resonanzen-index] werkVoiceScore übersprungen — nur ${curated.length} kuratierte Einträge (<10)`);
@@ -1269,6 +1258,7 @@ function computeCrossLinks(entries: ResonanzEntry[], embeddings: Record<string, 
     console.warn(`[build-resonanzen-index] concepts-embeddings nicht ladbar — conceptVoiceScore übersprungen: ${err instanceof Error ? err.message : err}`);
   }
 
+  const voiceRefs = { centroid, chapterVecs, conceptIds, conceptVecs };
   for (const entry of entries) {
     const v = embeddings[entry.id];
     if (!v) continue;
@@ -1312,30 +1302,9 @@ function computeCrossLinks(entries: ResonanzEntry[], embeddings: Record<string, 
     if (topScore < NOVELTY_THRESHOLD) {
       entry.novelty = true;
     }
-    // werkVoiceScore — Cosine zum Centroid der kuratierten Einträge
-    if (centroid) {
-      entry.werkVoiceScore = Math.max(0, Math.min(1, cosineSim(v, centroid)));
-    }
-    // corpusVoiceScore — max Cosine zu allen Kapitel-Embeddings (Buchstreue)
-    if (chapterVecs.length > 0) {
-      let maxCos = 0;
-      for (const cv of chapterVecs) {
-        const c = cosineSim(v, cv);
-        if (c > maxCos) maxCos = c;
-      }
-      entry.corpusVoiceScore = Math.max(0, Math.min(1, maxCos));
-    }
-    // conceptVoiceScore — max Cosine zu allen Begriffs-Embeddings
-    // (Begriffsstreue) + conceptAnchor = nächstliegender Begriff.
-    if (conceptVecs.length > 0) {
-      let maxCos = 0; let bestId: string | undefined;
-      for (let i = 0; i < conceptVecs.length; i++) {
-        const c = cosineSim(v, conceptVecs[i]);
-        if (c > maxCos) { maxCos = c; bestId = conceptIds[i]; }
-      }
-      entry.conceptVoiceScore = Math.max(0, Math.min(1, maxCos));
-      if (bestId) entry.conceptAnchor = bestId;
-    }
+    // werkVoiceScore, corpusVoiceScore, conceptVoiceScore + conceptAnchor:
+    // dieselbe Rechnung wie beim Eingang auf dem Server (shared/voiceScores.ts).
+    Object.assign(entry, voiceScores(v, voiceRefs));
   }
 
   // Diagnostik: wie viele Einträge mit Near-Duplikaten?
