@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T17:11:50.770Z",
+  "generatedAt": "2026-12-31T17:40:56.483Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1465,6 +1465,17 @@
       "masterAnchor": null,
       "distinctness": 0.204,
       "createdAt": "2026-12-31T17:11:50.484Z",
+      "actor": "admin"
+    },
+    {
+      "id": "ERK-1KDB0V5",
+      "kernsatz": "Das zweckfreie Innehalten bricht die Verwertungslogik des Betriebs, indem es als unmessbarer Fremdkörper die Beschleunigung unterbricht und Raum für eine nicht berechenbare Form des Zusammenlebens stiftet.",
+      "questionSourceId": "MXJ7Q059-6355C2AD",
+      "answerId": "MXOH4LKY-C4CE315B",
+      "conceptAnchor": "resonanzimperativ",
+      "masterAnchor": null,
+      "distinctness": 0.203,
+      "createdAt": "2026-12-31T17:40:56.171Z",
       "actor": "admin"
     }
   ]
