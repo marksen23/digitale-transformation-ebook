@@ -11,6 +11,9 @@
  * Georgia bleibt auf der dunklen Titelseite (Entscheidung Markus 28.12.2026),
  * aber als `COVER_SERIF` in theme.ts: DailyInsight nutzt ihn immer, der
  * Newsletter nur im Ton `cover`.
+ *
+ * `OfflineNotice` kam am 31.12.2026 dazu: fester Grund `#1c1917`, Text `#fafaf9`
+ * und Georgia in beiden Themes; jetzt Palette des eigenen Themes wie InstallBanner.
  */
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -25,6 +28,7 @@ const FONT_FILES = [
   "components/SpeakButton.tsx",
   "components/enkidu/ThemenBalance.tsx",
   "components/enkidu/AnalyticsScreen.tsx",
+  "components/OfflineNotice.tsx",
 ];
 
 const PALETTE_FILES = [
@@ -60,5 +64,13 @@ describe("theme.ts bleibt die einzige Quelle für Schrift und Palette (#294)", (
     expect(read("components/DailyInsight.tsx")).toMatch(/COVER_SERIF/);
     const news = read("components/NewsletterSignup.tsx");
     expect(news).toMatch(/cover \? COVER_SERIF : SERIF_BODY/);
+  });
+
+  it("OfflineNotice trägt keine Hex-Farbe mehr und liest das Theme", () => {
+    const src = read("components/OfflineNotice.tsx");
+    const code = src.replace(/\/\/.*$/gm, "");
+    expect(code).not.toMatch(/#[0-9a-f]{3,6}\b/i);
+    expect(code).toMatch(/useEbookTheme\(\)/);
+    expect(code).toMatch(/isDark \? C_DARK : C_LIGHT/);
   });
 });
