@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T17:42:37.467Z",
+  "generatedAt": "2026-12-31T17:42:54.176Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1520,6 +1520,17 @@
       "masterAnchor": null,
       "distinctness": 0.201,
       "createdAt": "2026-12-31T17:42:37.241Z",
+      "actor": "admin"
+    },
+    {
+      "id": "ERK-12DWOX0",
+      "kernsatz": "Freiheit erwächst nicht aus der Verordnung von Sicherheiten, sondern im Eröffnen von Zwischenräumen des Zögerns, deren Reibung die algorithmenhafte Berechenbarkeit zugunsten des unvorhersehbaren Werdens unterbricht.",
+      "questionSourceId": "MX2ZI6SO-0FA9EDC1",
+      "answerId": "MXI1HT8Y-62E7EAF3",
+      "conceptAnchor": "freiheit",
+      "masterAnchor": null,
+      "distinctness": 0.2,
+      "createdAt": "2026-12-31T17:42:53.958Z",
       "actor": "admin"
     }
   ]
