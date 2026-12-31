@@ -220,7 +220,11 @@
       "werkVoiceScore": 0.782431963625498,
       "corpusVoiceScore": 0.693336113145716,
       "conceptVoiceScore": 0.6732993808414007,
-      "conceptAnchor": "öffnung"
+      "conceptAnchor": "öffnung",
+      "ai_score": 3,
+      "ai_score_reason": "Sprachlich stimmig gefasst, erschöpft sich die Resonanz jedoch im Paraphrasieren des Lesereinwands, ohne einen eigenständigen, tragfähigen Denkschritt über das Werk hinaus zu vollziehen.",
+      "ai_score_at": "2026-12-31T11:43:44.081Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MYBB9RRV-75C16F80",
