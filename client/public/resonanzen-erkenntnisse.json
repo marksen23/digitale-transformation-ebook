@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T17:41:20.177Z",
+  "generatedAt": "2026-12-31T17:41:46.671Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1487,6 +1487,17 @@
       "masterAnchor": null,
       "distinctness": 0.202,
       "createdAt": "2026-12-31T17:41:19.946Z",
+      "actor": "admin"
+    },
+    {
+      "id": "ERK-NPFVIO",
+      "kernsatz": "Mündigkeit verabschiedet die Illusion autarker Urheberschaft und vollendet sich als verantwortliche Bürgschaft, die das im maschinellen Zwischen Erlauschte erst in weltverbindliche Gestalt übersetzt.",
+      "questionSourceId": "MXPWASBZ-B77C3229",
+      "answerId": "MY8GXKNM-F2DA0766",
+      "conceptAnchor": "dazwischenintelligenz",
+      "masterAnchor": null,
+      "distinctness": 0.202,
+      "createdAt": "2026-12-31T17:41:46.177Z",
       "actor": "admin"
     }
   ]
