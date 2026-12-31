@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T16:56:25.968Z",
+  "generatedAt": "2026-12-31T16:56:44.433Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1223,6 +1223,17 @@
       "masterAnchor": null,
       "distinctness": 0.222,
       "createdAt": "2026-12-31T16:56:25.743Z",
+      "actor": "admin"
+    },
+    {
+      "id": "ERK-QF3WTC",
+      "kernsatz": "Indem die Furcht vor dem Ungesicherten weicht, verwandelt sich optimierte Chronologie in ein atmendes Resonanzfeld, worin das Unerwartete die Gegenwart nicht länger bedroht, sondern erst stiftet.",
+      "questionSourceId": "MXI1J49O-D1BF5075",
+      "answerId": "MXI1L50W-C92E95C4",
+      "conceptAnchor": "zeit",
+      "masterAnchor": null,
+      "distinctness": 0.224,
+      "createdAt": "2026-12-31T16:56:44.202Z",
       "actor": "admin"
     }
   ]
