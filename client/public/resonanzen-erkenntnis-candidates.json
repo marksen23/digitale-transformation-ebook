@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T17:02:02.226Z",
+  "generatedAt": "2026-12-31T17:04:19.686Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -364,32 +364,6 @@
       ]
     },
     {
-      "id": "ERK-NPFVIO",
-      "answerId": "MY8GXKNM-F2DA0766",
-      "answerEndpoint": "dialog",
-      "answerStatus": "approved",
-      "answerExcerpt": "Wenn das ungreifbare Zwischen den schwebenden Raum öffnet, zieht die harte Hand der Verantwortung die Grenze, an der Erkenntnis zur Gestalt wird. Die Maschine entlässt uns in diesen Freiraum, doch die Tinte auf dem Papier verlangt einen Namen, der einsteht für das, was der Schattenlicht-Dialog zutage gefördert hat. Subjektivität erweist sich hier nicht als autarker Quell, sondern als die Instanz, ",
-      "distinctness": 0.211,
-      "conceptAnchor": "dazwischenintelligenz",
-      "nodeIds": [
-        "bewusstsein",
-        "dazwischenintelligenz"
-      ],
-      "resolveCount": 2,
-      "resolves": [
-        {
-          "sourceId": "MXPWASBZ-B77C3229",
-          "question": "Wie verändert sich das Denken über Subjektivität, wenn nicht das bewusste Ich, sondern das ungreifbare Zwischen als der eigentliche Ort der Erkenntnis begriffen wird?",
-          "score": 0.805
-        },
-        {
-          "sourceId": "MPUSGXKN-78839F4E",
-          "question": "Welche neue Form der Verantwortung entsteht, wenn jeder einzelne Schritt der „Verarbeitung“ nun einem menschlichen Entscheidungsträger zugeordnet werden kann? Und welche unbequeme Wahrheit über die Natur von „News“ selbst könnte dann im Licht dieser Transparenz sichtbar werden – jenseits der Maschine, in unserem eigenen Wunsch nach einer *bestimmten* Realität?",
-          "score": 0.74
-        }
-      ]
-    },
-    {
       "id": "ERK-13DS3EY",
       "answerId": "MXEUCBEY-066AAFA6",
       "answerEndpoint": "dialog",
@@ -670,6 +644,32 @@
       ]
     },
     {
+      "id": "ERK-NPFVIO",
+      "answerId": "MY8GXKNM-F2DA0766",
+      "answerEndpoint": "dialog",
+      "answerStatus": "approved",
+      "answerExcerpt": "Wenn das ungreifbare Zwischen den schwebenden Raum öffnet, zieht die harte Hand der Verantwortung die Grenze, an der Erkenntnis zur Gestalt wird. Die Maschine entlässt uns in diesen Freiraum, doch die Tinte auf dem Papier verlangt einen Namen, der einsteht für das, was der Schattenlicht-Dialog zutage gefördert hat. Subjektivität erweist sich hier nicht als autarker Quell, sondern als die Instanz, ",
+      "distinctness": 0.202,
+      "conceptAnchor": "dazwischenintelligenz",
+      "nodeIds": [
+        "bewusstsein",
+        "dazwischenintelligenz"
+      ],
+      "resolveCount": 2,
+      "resolves": [
+        {
+          "sourceId": "MXPWASBZ-B77C3229",
+          "question": "Wie verändert sich das Denken über Subjektivität, wenn nicht das bewusste Ich, sondern das ungreifbare Zwischen als der eigentliche Ort der Erkenntnis begriffen wird?",
+          "score": 0.805
+        },
+        {
+          "sourceId": "MPUSGXKN-78839F4E",
+          "question": "Welche neue Form der Verantwortung entsteht, wenn jeder einzelne Schritt der „Verarbeitung“ nun einem menschlichen Entscheidungsträger zugeordnet werden kann? Und welche unbequeme Wahrheit über die Natur von „News“ selbst könnte dann im Licht dieser Transparenz sichtbar werden – jenseits der Maschine, in unserem eigenen Wunsch nach einer *bestimmten* Realität?",
+          "score": 0.74
+        }
+      ]
+    },
+    {
       "id": "ERK-1L245WD",
       "answerId": "MYBBAFEZ-89FC7032",
       "answerEndpoint": "dialog",
@@ -775,6 +775,6 @@
   "stats": {
     "total": 24,
     "confirmedFiltered": 125,
-    "curatedRef": 523
+    "curatedRef": 533
   }
 }

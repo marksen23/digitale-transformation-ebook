@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T17:02:02.821Z",
+  "generatedAt": "2026-12-31T17:04:20.060Z",
   "buckets": [
     {
       "date": "2026-05-03",
@@ -1308,9 +1308,9 @@
       "date": "2026-12-31",
       "totalEntries": 763,
       "byStatus": {
-        "raw": 191,
+        "published": 381,
+        "raw": 181,
         "approved": 152,
-        "published": 371,
         "rejected": 49
       },
       "byEndpoint": {
@@ -1322,8 +1322,8 @@
         "dialog": 203,
         "analyse": 193
       },
-      "publishedRatio": 0.48623853211009177,
-      "medianWerkVoice": 0.844827168347124,
+      "publishedRatio": 0.49934469200524245,
+      "medianWerkVoice": 0.8450796677911888,
       "medianCorpusVoice": 0.8045702973287913,
       "echoRatio": 0.42463958060288337,
       "noveltyRatio": 0.001310615989515072
