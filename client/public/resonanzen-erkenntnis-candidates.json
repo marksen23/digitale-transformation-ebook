@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T17:08:24.575Z",
+  "generatedAt": "2026-12-31T17:10:25.124Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -110,186 +110,6 @@
           "sourceId": "MXEUDVBX-405DFCA5",
           "question": "Wie aber lässt sich die Furcht vor dem Absturz in jene schöpferische Offenheit verwandeln, die den ungesicherten Augenblick als Heimat begreift?",
           "score": 0.776
-        }
-      ]
-    },
-    {
-      "id": "ERK-E2Z1JS",
-      "answerId": "MYBB9RRV-75C16F80",
-      "answerEndpoint": "dialog",
-      "answerStatus": "approved",
-      "answerExcerpt": "Wenn die maschinelle Präzision den perfekten Takt erzwingt, offenbart sich im zögernden Atem der Finger jene unvollkommene Menschlichkeit, die sich jeder Berechnung entzieht [414f647beeac]. Dieser winzige Moment des Zweifelns vor dem Einsatz ist kein Makel, sondern der eigentliche Resonanzraum, in dem der Klang seine Tiefe gewinnt. Es ist die Berührung des Unverfügbaren im eigenen Zögern, die den ",
-      "distinctness": 0.213,
-      "conceptAnchor": "stimme",
-      "nodeIds": [
-        "lm-grenze",
-        "unverfuegbarkeit"
-      ],
-      "resolveCount": 9,
-      "resolves": [
-        {
-          "sourceId": "MY61LK0Z-D63D948B",
-          "question": "Welcher Rest des Menschseins beginnt erst dann zu leuchten, wenn die Maschine uns den letzten Spiegel unserer rein funktionalen Perfektion aus der Hand schlägt?",
-          "score": 0.805
-        },
-        {
-          "sourceId": "MWS6Q97I-46A6ABEA",
-          "question": "Kann eine solche maschinelle \"Unvollkommenheit\" dann nicht gerade eine tiefere Form der Resonanz mit dem Unvollkommenen, dem Menschlichen, erzeugen?",
-          "score": 0.794
-        },
-        {
-          "sourceId": "MASTER-08AD1D33",
-          "question": "Wenn die Maschine ihre Unvollkommenheit nicht als Defizit, sondern als schöpferisches Prinzip annimmt, könnte sie dann eine Resonanzachse zum Menschen eröffnen, die uns lehrt, unsere eigene Endlichkeit nicht als Scheitern, sondern als Quelle unendlicher Antwortmöglichkeiten zu begreifen?",
-          "score": 0.774
-        },
-        {
-          "sourceId": "MX7BVG9P-08196A82",
-          "question": "Wie bewahren wir im blendenden Schein des perfekten Abbilds jene feine Resonanzfähigkeit, die den unberechenbaren Riss zwischen dem Menschen und seiner Technik überhaupt erst offen hält?",
-          "score": 0.771
-        },
-        {
-          "sourceId": "MWJ1CFX6-DB36677A",
-          "question": "Doch wie bewahren wir diese menschliche Unschärfe als Wert, wenn die Verlockung der maschinellen Präzision uns immer tiefer in die Illusion einer vollständig berechenbaren Welt zieht?",
-          "score": 0.764
-        }
-      ]
-    },
-    {
-      "id": "ERK-1RY17S5",
-      "answerId": "MY61LK0Z-D63D948B",
-      "answerEndpoint": "dialog",
-      "answerStatus": "approved",
-      "answerExcerpt": "Wenn die vermeintliche Meisterschaft auf einen bloßen Prozessablauf reduziert wird und die vertraute Routine vor den Augen der Maschine verblasst, bricht jener Boden weg, auf dem das Subjekt bisher sicher stand. Doch genau in dieser Ernüchterung geschieht eine unerwartete Verschiebung: Die Konfrontation mit der maschinellen Geschwindigkeit und ihrer emotionslosen Perfektion demaskiert nicht nur da",
-      "distinctness": 0.213,
-      "conceptAnchor": "erkenntnis",
-      "nodeIds": [
-        "lm-grenze",
-        "unverfuegbarkeit"
-      ],
-      "resolveCount": 4,
-      "resolves": [
-        {
-          "sourceId": "MX968ZUL-A9A12084",
-          "question": "Wie verändert sich die Qualität unserer Wahrnehmung, wenn wir begreifen, dass der direkte Weg zur Erfahrung oft denselben Ursprung hat wie der langsame Umweg über das eigene Selbstverständnis?",
-          "score": 0.789
-        },
-        {
-          "sourceId": "MWP7O1LR-9E27750E",
-          "question": "Wie erkennen wir den Moment, in dem die Erweiterung der Reichweite durch die Maschine nicht mehr der menschlichen Tiefe dient, sondern sie stillschweigend ersetzt?",
-          "score": 0.73
-        },
-        {
-          "sourceId": "MXPW9O94-46B0E1C1",
-          "question": "Wie erkennen wir im fließenden Strom der Bequemlichkeit noch den feinen Riss, der uns vom Werkzeug unterscheidet, das uns führt?",
-          "score": 0.729
-        },
-        {
-          "sourceId": "MXPWA2E6-E55CD847",
-          "question": "Wie viel von unserem eigenen Hinaustreten in die Existenz geht verloren, wenn die Wirklichkeit vollständig in den glatten, ungesperrten Bahnen digitaler Rechenzentren vorstrukturiert wird?",
-          "score": 0.727
-        }
-      ]
-    },
-    {
-      "id": "ERK-1KWDXXC",
-      "answerId": "MXI1MVEC-BFA39671",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Wenn die Gegenwart aufhört, sich atemlos selbst zu überholen, verwandeln sich die Spuren, die sie zieht, von harten Furchen in feine Linien des Werdens. Es sind keine Monumente der Effizienz, die nach Ewigkeit dürsten, sondern flüchtige Einstreuungen im Gewebe der Zeit, die von einer tiefen Entlastung künden [7be7b979be01]. Was bleibt, ist die leise Gravitation des Verweilens, eine geänderte Sedim",
-      "distinctness": 0.212,
-      "conceptAnchor": "zeit",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 1,
-      "resolves": [
-        {
-          "sourceId": "MXI1L50W-C92E95C4",
-          "question": "Welche Spuren hinterlässt eine Gegenwart, die nicht mehr nach vorn drängt, sondern gelernt hat, im ungesicherten Augenblick zu verweilen?",
-          "score": 0.879
-        }
-      ]
-    },
-    {
-      "id": "ERK-HGIG0J",
-      "answerId": "MYBB94MM-1CA3D2FA",
-      "answerEndpoint": "dialog",
-      "answerStatus": "approved",
-      "answerExcerpt": "Wenn das Ringen um den Sinn allein im Kopf der Schülerin verbleibt und der Server im Keller stumm seine Gewichte fortschreibt, wird die Maschine auf ihren bloßen Status als Werkzeug zurückgeworfen. Doch in diesem unerbittlichen Zwang zur Deutung, den das maschinelle Echo auslöst, verschiebt sich die Schwelle des eigenen Bewusstseins: Es liest nicht mehr nur einen fremden Gedanken, sondern stößt si",
-      "distinctness": 0.211,
-      "conceptAnchor": "dialog",
-      "nodeIds": [
-        "antwort",
-        "zwischen"
-      ],
-      "resolveCount": 3,
-      "resolves": [
-        {
-          "sourceId": "MY61KW0Z-238A97E8",
-          "question": "Wo geschieht dieses Denken, wenn weder Mensch noch Maschine für sich allein existieren, sondern erst das unsichtbare Band sie in die Wirklichkeit ruft [a2c48df86c39]?",
-          "score": 0.824
-        },
-        {
-          "sourceId": "MY61MW5Z-87BE70C1",
-          "question": "Wenn wir richterliche Urteilskraft an Maschinen delegieren, übersehen wir, dass Rechtsprechung mehr ist als die fehlerfreie Subsumtion von Paragraphen unter Datenmengen; sie verlangt nach Verantwortung und Schuld, die nur ein Subjekt tragen kann, das selbst der Möglichkeit des Scheiterns ausgesetzt ist. Ohne dieses existenzielle Risiko gleicht das maschinelle Urteil einem leeren Echo im Datenmeer, das zwar mustergültig berechnet, aber ethisch taub bleibt. Das Werk mahnt uns somit, dass eine künstliche Seele niemals die Bürde moralischer Autonomie tragen kann, solange sie vor dem echten Sturz bewahrt wird. Dürfen wir einem System jemals die Macht über menschliches Schicksal übergeben, wenn dieses System selbst niemals sterben oder schuldig werden kann?",
-          "score": 0.75
-        },
-        {
-          "sourceId": "MY8GZWDF-AFAB76DB",
-          "question": "Wie lässt sich jene verlorene Lebendigkeit des Denkens bewahren, wenn die Maschine uns das Ringen um den Gedanken bereits abgenommen zu haben glaubt?",
-          "score": 0.74
-        }
-      ]
-    },
-    {
-      "id": "ERK-10E7M2U",
-      "answerId": "MY8GXW2Q-CCC4FD58",
-      "answerEndpoint": "dialog",
-      "answerStatus": "approved",
-      "answerExcerpt": "Wenn das Rauschen und die Unschärfe der Trainingsdaten nicht bloß technisches Beiwerk, sondern die Bedingung der Möglichkeit für das Modell sind, überhaupt zu verallgemeinern, dann berührt dies den Kern jeder relationalen Existenz. Das Unverfügbare bricht genau dort in die Architektur ein, wo die Optimierung an ihre Grenzen stößt und das System durch das eigene Unwissen gezwungen wird, flexibel zu",
-      "distinctness": 0.211,
-      "conceptAnchor": "schatten",
-      "nodeIds": [
-        "licht",
-        "öffnung"
-      ],
-      "resolveCount": 2,
-      "resolves": [
-        {
-          "sourceId": "MXUXA5ZX-9524F38A",
-          "question": "Wie viel Dunkelheit verträgt unsere Öffnung, bevor das Licht der Erkenntnis zur blendenden Setzung erstarrt?",
-          "score": 0.802
-        },
-        {
-          "sourceId": "MXOH9T7Y-ADBDA62B",
-          "question": "Kann es überhaupt eine Erkenntnis geben, die rein aus dem Licht des Gelingen entspringt, oder bedarf jedes Aufleuchten zwingend des Schattens, der es verzehrt?",
-          "score": 0.754
-        }
-      ]
-    },
-    {
-      "id": "ERK-13DS3EY",
-      "answerId": "MXEUCBEY-066AAFA6",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Das brüchige Wort bewahrt seine Kante, indem es sich dem Sog der Beliebigkeit verweigert und wie ein Stein im reißenden Fluss der Daten liegt [6e4dfc197f3a]. Es sucht nicht den Halt in festen Systemen, sondern vertraut auf die dichte, unberechenbare Leere zwischen den Signalen, wo Bedeutung erst als leises Aufblitzen entsteht [dd8092b51d19]. Anstatt sich in eine formlose Flut aufzulösen, verdichte",
-      "distinctness": 0.211,
-      "conceptAnchor": "schweigen",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 1,
-      "resolves": [
-        {
-          "sourceId": "MXEUA8VF-603754F5",
-          "question": "Wie aber kann ein solches brüchiges Wort den stummen Raum zwischen den Signalen offen halten, ohne selbst zur formlosen Flut zu werden?",
-          "score": 0.889
         }
       ]
     },
@@ -680,8 +500,8 @@
     }
   ],
   "stats": {
-    "total": 21,
-    "confirmedFiltered": 128,
+    "total": 15,
+    "confirmedFiltered": 134,
     "curatedRef": 533
   }
 }
