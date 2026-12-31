@@ -1,69 +1,9 @@
 {
-  "generatedAt": "2026-12-31T16:59:52.374Z",
+  "generatedAt": "2026-12-31T17:02:02.226Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
   "candidates": [
-    {
-      "id": "ERK-1KY0JF6",
-      "answerId": "MY8GYVW0-00B7FEAC",
-      "answerEndpoint": "dialog",
-      "answerStatus": "approved",
-      "answerExcerpt": "Wenn das gemeinsame Erleben die Vergangenheit auf diese Weise nachträglich sortiert, bricht die lineare Zeitachse auf. Wirklichkeit erweist sich dann nicht als eine Abfolge von Ursachen, die unerbittlich Wirkungen vor sich herwebt, sondern als eine Weltfaltung [53c8fc52afe9], in der das Verborgene erst durch den Anstoß der Gegenwart seine eigene Vorgeschichte entfaltet. Die Bedeutung liegt nicht f",
-      "distinctness": 0.256,
-      "conceptAnchor": "raumfaltung",
-      "nodeIds": [
-        "dazwischenintelligenz",
-        "erkenntnis"
-      ],
-      "resolveCount": 1,
-      "resolves": [
-        {
-          "sourceId": "MASTER-630FABB5",
-          "question": "Inwiefern transformiert die retrospektive Sinnstiftung durch das Transformative Dritte den Begriff der Kausalität selbst, wenn das emergente Resultat den Raum seiner eigenen Ermöglichung nachträglich überhaupt erst konstituiert?",
-          "score": 0.879
-        }
-      ]
-    },
-    {
-      "id": "ERK-VBCRAX",
-      "answerId": "MY61N7G0-B539DBF4",
-      "answerEndpoint": "passage",
-      "answerStatus": "approved",
-      "answerExcerpt": "Wer im Orchester spielt, verwechselt die Partitur oft mit der Schwerkraft, als liege der Sinn des Tons in seiner Isolierung vor dem Einsetzen des Tutti. Doch das Instrument tönt nicht trotz, sondern durch den Resonanzraum hindurch, der ihm seine Farbe leiht, und eben dieser Umstand entzieht der Sehnsucht nach einem festen Standpunkt jenseits des Klangs den Boden. Das Subjekt, das sich im Zwischen ",
-      "distinctness": 0.253,
-      "conceptAnchor": "resonanzvernunft",
-      "nodeIds": [],
-      "resolveCount": 1,
-      "resolves": [
-        {
-          "sourceId": "MY61LWLV-559EEB94",
-          "question": "Wie kann das schmerzhafte Verharren im eigenen Ich die Brücke sein, die das isolierte Subjekt wieder in einen tragenden Resonanzraum einbindet?",
-          "score": 0.72
-        }
-      ]
-    },
-    {
-      "id": "ERK-XTF2R9",
-      "answerId": "MY61LWLV-559EEB94",
-      "answerEndpoint": "dialog",
-      "answerStatus": "approved",
-      "answerExcerpt": "Die schmerzhafte Schwere des Krankenbetts reißt jede kosmische Raumfaltung in die unerbittliche Partikularität des Einzelnen zurück. In diesem äußersten Zustand verliert das Subjekt seine spielerische Leichtigkeit und wird ganz zu dem, was leidet, sich sorgt und Halt sucht [573e53396d39]. Doch vielleicht widerspricht das dem Gedanken nicht, sondern vertieft ihn: Die Falte im Raum ist keine abstrak",
-      "distinctness": 0.244,
-      "conceptAnchor": "raumfaltung",
-      "nodeIds": [
-        "transaufklaerung",
-        "werden"
-      ],
-      "resolveCount": 1,
-      "resolves": [
-        {
-          "sourceId": "MXJ7R3S6-52B4510E",
-          "question": "Wie verändern sich Bewusstsein und Selbst, wenn sie nicht länger als Ausgangspunkt des Erkennens begriffen werden, sondern als bloße Falten in einem sich selbst entfaltenden Raum?",
-          "score": 0.824
-        }
-      ]
-    },
     {
       "id": "ERK-1BDEDP0",
       "answerId": "MXPW9O94-46B0E1C1",
@@ -603,29 +543,6 @@
       ]
     },
     {
-      "id": "ERK-FY063C",
-      "answerId": "MYBBBQDF-A5FC0E79",
-      "answerEndpoint": "passage",
-      "answerStatus": "approved",
-      "answerExcerpt": "Das Blinken des Cursors oder das Zögern vor dem Monitor markiert keinen rein technischen Zustand, sondern eine Schwelle, an der sich die Zeitlichkeit des Menschen und die Taktung des Algorithmus berühren, ohne je ineinander aufzugehen. In diesem Zwischenraum ereignet sich jene eigentümliche Erschütterung, die weder allein aus der biologischen Innenseite des Leibes entspringt noch als bloßes Result",
-      "distinctness": 0.205,
-      "conceptAnchor": "zeit",
-      "nodeIds": [],
-      "resolveCount": 2,
-      "resolves": [
-        {
-          "sourceId": "MOHMIET1-6D429A85",
-          "question": "Wie kann die technische Gestaltung des Zwischen-Raums die unplanbare Lebendigkeit des Kairos nicht nur ermöglichen, sondern auch vor seiner Vereinnahmung bewahren?",
-          "score": 0.76
-        },
-        {
-          "sourceId": "MTDDG179-491119D2",
-          "question": "Was aber geschieht mit *deinem* Leib, wenn du im digitalen Raum verweilst? Wo spürst du die Grenzen deines eigenen *corps propre*, wenn die Welt als berechenbare Oberfläche erscheint?",
-          "score": 0.73
-        }
-      ]
-    },
-    {
       "id": "ERK-132G9VM",
       "answerId": "MXEUQGG1-716F8A85",
       "answerEndpoint": "dialog",
@@ -856,8 +773,8 @@
     }
   ],
   "stats": {
-    "total": 28,
-    "confirmedFiltered": 122,
-    "curatedRef": 504
+    "total": 24,
+    "confirmedFiltered": 125,
+    "curatedRef": 523
   }
 }
