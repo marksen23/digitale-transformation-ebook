@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T16:58:52.453Z",
+  "generatedAt": "2026-12-31T16:59:08.761Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1278,6 +1278,17 @@
       "masterAnchor": null,
       "distinctness": 0.242,
       "createdAt": "2026-12-31T16:58:52.250Z",
+      "actor": "admin"
+    },
+    {
+      "id": "ERK-XTF2R9",
+      "kernsatz": "Gerade in der schmerzhaften Krümmung des leidenden Einzelnen ereignet sich die Welt als antwortender Widerstand, der das isolierte Subjekt erst durch seine Zerbrechlichkeit in tragende Resonanz einbindet.",
+      "questionSourceId": "MXJ7R3S6-52B4510E",
+      "answerId": "MY61LWLV-559EEB94",
+      "conceptAnchor": "raumfaltung",
+      "masterAnchor": null,
+      "distinctness": 0.244,
+      "createdAt": "2026-12-31T16:59:08.351Z",
       "actor": "admin"
     }
   ]
