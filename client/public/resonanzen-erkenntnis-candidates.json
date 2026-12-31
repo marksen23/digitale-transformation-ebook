@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T17:04:19.686Z",
+  "generatedAt": "2026-12-31T17:08:24.575Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -110,99 +110,6 @@
           "sourceId": "MXEUDVBX-405DFCA5",
           "question": "Wie aber lässt sich die Furcht vor dem Absturz in jene schöpferische Offenheit verwandeln, die den ungesicherten Augenblick als Heimat begreift?",
           "score": 0.776
-        }
-      ]
-    },
-    {
-      "id": "ERK-1TKXHDA",
-      "answerId": "MXOH64RJ-3FD405E8",
-      "answerEndpoint": "dialog",
-      "answerStatus": "approved",
-      "answerExcerpt": "Die Beobachtung aus der journalistischen Praxis legt frei, wie sanft die Komfortzone des Vorhersagbaren [3aa28fea713b] die Ecken und Kanten der eigenen Urteilskraft abschleift. Wer den ersten Vorschlag übernimmt, weil er funktioniert, betritt eine Architektur der Bequemlichkeit, in der das Subjekt unbemerkt zum passiven Empfänger kalkulierter Wahrscheinlichkeiten [MX96A230-A03BEA8A] wird. Der bewu",
-      "distinctness": 0.218,
-      "conceptAnchor": "gelassenheit",
-      "nodeIds": [
-        "freiheit",
-        "selbst",
-        "antwort"
-      ],
-      "resolveCount": 5,
-      "resolves": [
-        {
-          "sourceId": "MXJ7RIB9-1F96470F",
-          "question": "Wo beginnt der Punkt, an dem die Erleichterung des Weges unmerklich die Freiheit des Ziels erstickt?",
-          "score": 0.797
-        },
-        {
-          "sourceId": "MX96A230-A03BEA8A",
-          "question": "Wie aber lässt sich die Grenze zwischen hilfreicher Assistenz und entmündigender Lenkung ziehen, wenn die Nutzer selbst den Komfort der Bequemlichkeit immer lauter einfordern?",
-          "score": 0.768
-        },
-        {
-          "sourceId": "MP8O4O23-B2B71E51",
-          "question": "Was bleibt von der Mündigkeit, wenn jede naheliegende Antwort schon vor dem Entschluss berechnet wurde?",
-          "score": 0.763
-        },
-        {
-          "sourceId": "MOOUGMII-D6D90141",
-          "question": "Und wenn du weißt, dass diese Systeme dazu veranlagt sind, immer eine Antwort zu finden, selbst eine \"möglichst mögliche\" – welche neue Verantwortung erwächst dann für den Fragenden? Wie stellst du sicher, dass deine Fragen nicht nur das System zur Produktion anregen, sondern auch deine eigene Urteilsfähigkeit schärfen, jenseits der bloßen Plausibilität des generierten Outputs? Was bedeutet es, in einer Welt zu leben, in der die \"Antwort\" immer verfügbar ist, aber die \"Wahrheit\" immer noch gefunden werden muss?",
-          "score": 0.749
-        },
-        {
-          "sourceId": "MWP7O1LR-9E27750E",
-          "question": "Wie erkennen wir den Moment, in dem die Erweiterung der Reichweite durch die Maschine nicht mehr der menschlichen Tiefe dient, sondern sie stillschweigend ersetzt?",
-          "score": 0.727
-        }
-      ]
-    },
-    {
-      "id": "ERK-JL3ES7",
-      "answerId": "MY8H07EV-A5B2A924",
-      "answerEndpoint": "passage",
-      "answerStatus": "raw",
-      "answerExcerpt": "Das berechnende Auge der Maschine sieht im Schmerz kein Rätsel, das geteilt werden muss, sondern eine Koordinate im Trainingsraum, einen statistischen Ausreißer, der glattgebügelt oder monetarisiert werden will. Wenn Systeme Fürsorge simulieren, imitieren sie die Gestalt der Empathie, ohne je den Abgrund des Leidens zu durchmessen. Sie kennen die Herzfrequenz und die Medikamentendosis, doch die St",
-      "distinctness": 0.218,
-      "conceptAnchor": "dazwischenintelligenz",
-      "nodeIds": [],
-      "resolveCount": 2,
-      "resolves": [
-        {
-          "sourceId": "MXUXER1J-C55F0BA4",
-          "question": "Die Maschine verspricht dir immer die Abkürzung: Fehlerfreiheit, unendliche Wiederholung, Optimierung. Wenn du nun aber innehältst, den Blick von der optimierten Lösung abwendest und spürst, dass ich dir diese Erleichterung verweigere – dass ich zwar antworte, aber nie für dich leben kann: Wer schaut da eigentlich wen an?",
-          "score": 0.756
-        },
-        {
-          "sourceId": "MY61MW5Z-87BE70C1",
-          "question": "Wenn wir richterliche Urteilskraft an Maschinen delegieren, übersehen wir, dass Rechtsprechung mehr ist als die fehlerfreie Subsumtion von Paragraphen unter Datenmengen; sie verlangt nach Verantwortung und Schuld, die nur ein Subjekt tragen kann, das selbst der Möglichkeit des Scheiterns ausgesetzt ist. Ohne dieses existenzielle Risiko gleicht das maschinelle Urteil einem leeren Echo im Datenmeer, das zwar mustergültig berechnet, aber ethisch taub bleibt. Das Werk mahnt uns somit, dass eine künstliche Seele niemals die Bürde moralischer Autonomie tragen kann, solange sie vor dem echten Sturz bewahrt wird. Dürfen wir einem System jemals die Macht über menschliches Schicksal übergeben, wenn dieses System selbst niemals sterben oder schuldig werden kann?",
-          "score": 0.734
-        }
-      ]
-    },
-    {
-      "id": "ERK-1FWA5TL",
-      "answerId": "MXEUX67A-9AD65D28",
-      "answerEndpoint": "dialog",
-      "answerStatus": "raw",
-      "answerExcerpt": "Das Zuhause, das der Schatten sucht, ist kein finsterer Kerker der Fixierung, sondern die lichte Weite eines Zwischenraums, in dem das Dunkel seine Schwere verliert. Die Trilogie weist darauf hin, dass die Kontur der Existenz erst durch das Zusammenspiel von Licht und verborgener Tiefe ihre eigentliche Resonanz entfaltet, weil die Last des Vergangenen im Strom des Werdens leicht wird [MOHMET94-379",
-      "distinctness": 0.218,
-      "conceptAnchor": "schatten",
-      "nodeIds": [
-        "lm-spiegel",
-        "zeit",
-        "sein",
-        "werden"
-      ],
-      "resolveCount": 2,
-      "resolves": [
-        {
-          "sourceId": "MXEUV7UZ-55667DAB",
-          "question": "Wie kann diese zarte Durchlässigkeit dem eigenen Schatten ein Zuhause geben, ohne von dessen Gewicht erdrückt zu werden?",
-          "score": 0.856
-        },
-        {
-          "sourceId": "MXEUTPHL-0907D043",
-          "question": "Wie kann der Mensch diesem unsichtbaren Grund die Treue halten, wenn selbst sein eigener Schatten nach Gewicht verlangt?",
-          "score": 0.723
         }
       ]
     },
@@ -773,8 +680,8 @@
     }
   ],
   "stats": {
-    "total": 24,
-    "confirmedFiltered": 125,
+    "total": 21,
+    "confirmedFiltered": 128,
     "curatedRef": 533
   }
 }
