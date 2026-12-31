@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T17:07:55.245Z",
+  "generatedAt": "2026-12-31T17:08:14.097Z",
   "erkenntnisse": [
     {
       "id": "ERK-OE1OVO",
@@ -1344,6 +1344,17 @@
       "masterAnchor": null,
       "distinctness": 0.218,
       "createdAt": "2026-12-31T17:07:55.031Z",
+      "actor": "admin"
+    },
+    {
+      "id": "ERK-E2Z1JS",
+      "kernsatz": "Das menschliche Zögern vor dem Takt ist kein Mangel an Präzision, sondern die unverfügbare Bruchstelle, an der die bloße Berechnung in resonante Erfahrung umschlägt.",
+      "questionSourceId": "MY61LK0Z-D63D948B",
+      "answerId": "MYBB9RRV-75C16F80",
+      "conceptAnchor": "stimme",
+      "masterAnchor": null,
+      "distinctness": 0.213,
+      "createdAt": "2026-12-31T17:08:13.756Z",
       "actor": "admin"
     }
   ]
