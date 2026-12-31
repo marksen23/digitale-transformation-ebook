@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-31T11:47:17.555Z",
+  "generatedAt": "2026-12-31T13:34:45.944Z",
   "checked": 87,
   "stable": 21,
-  "shifted": 35,
-  "drifted": 31,
+  "shifted": 34,
+  "drifted": 32,
   "details": [
     {
       "id": "MYBB8GP2-C582A183",
@@ -560,10 +560,10 @@
       ],
       "current": [
         "MWHLVPL2-B591DBEC",
-        "MX06KICB-81074BE1",
-        "MWG6GP84-8E9CA50E"
+        "MYBLTOV0-D9F1D187",
+        "MX06KICB-81074BE1"
       ],
-      "overlap": 2
+      "overlap": 1
     },
     {
       "id": "MWP81IWI-5311D00B",

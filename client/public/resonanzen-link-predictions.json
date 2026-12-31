@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T11:47:17.576Z",
+  "generatedAt": "2026-12-31T13:34:45.966Z",
   "minCooccurrence": 2,
   "candidates": [
     {
@@ -1265,6 +1265,54 @@
       ]
     },
     {
+      "source": "lm-begegnung",
+      "target": "raum",
+      "cooccurrence": 2,
+      "endpoints": {
+        "path-analyse": 2
+      },
+      "sampleEntryIds": [
+        "MYBLTOV0-D9F1D187",
+        "MWHLVPL2-B591DBEC"
+      ]
+    },
+    {
+      "source": "lm-begegnung",
+      "target": "resonanz",
+      "cooccurrence": 2,
+      "endpoints": {
+        "path-analyse": 2
+      },
+      "sampleEntryIds": [
+        "MYBLTOV0-D9F1D187",
+        "MWG6GP84-8E9CA50E"
+      ]
+    },
+    {
+      "source": "moment",
+      "target": "resonanzvernunft",
+      "cooccurrence": 2,
+      "endpoints": {
+        "path-analyse": 2
+      },
+      "sampleEntryIds": [
+        "MYBLTOV0-D9F1D187",
+        "MPUQSMLJ-1B726CC4"
+      ]
+    },
+    {
+      "source": "raum",
+      "target": "resonanz",
+      "cooccurrence": 2,
+      "endpoints": {
+        "path-analyse": 2
+      },
+      "sampleEntryIds": [
+        "MYBLTOV0-D9F1D187",
+        "MWP84DL5-F07ACB7E"
+      ]
+    },
+    {
       "source": "antwort",
       "target": "moment",
       "cooccurrence": 2,
@@ -2241,8 +2289,8 @@
     }
   ],
   "stats": {
-    "totalPairs": 562,
-    "candidatesCount": 165,
+    "totalPairs": 567,
+    "candidatesCount": 169,
     "existingEdges": 134,
     "maxCooccurrence": 33
   }

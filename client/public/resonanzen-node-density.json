@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-31T11:47:17.573Z",
+  "generatedAt": "2026-12-31T13:34:45.964Z",
   "perNode": {
     "resonanzvernunft": {
-      "count": 46,
+      "count": 47,
       "endpoints": {
+        "path-analyse": 30,
         "dialog": 10,
-        "path-analyse": 29,
         "analyse": 7
       }
     },
     "resonanz": {
-      "count": 37,
+      "count": 38,
       "endpoints": {
-        "path-analyse": 22,
+        "path-analyse": 23,
         "dialog": 9,
         "analyse": 6
       }
@@ -114,11 +114,11 @@
       }
     },
     "moment": {
-      "count": 21,
+      "count": 22,
       "endpoints": {
+        "path-analyse": 14,
         "dialog": 2,
-        "analyse": 6,
-        "path-analyse": 13
+        "analyse": 6
       }
     },
     "zeit": {
@@ -130,9 +130,9 @@
       }
     },
     "raum": {
-      "count": 18,
+      "count": 19,
       "endpoints": {
-        "path-analyse": 3,
+        "path-analyse": 4,
         "analyse": 7,
         "dialog": 8
       }
@@ -258,11 +258,11 @@
       }
     },
     "lm-begegnung": {
-      "count": 21,
+      "count": 22,
       "endpoints": {
+        "path-analyse": 10,
         "analyse": 7,
-        "dialog": 5,
-        "path-analyse": 9
+        "dialog": 5
       }
     },
     "lm-scheitern": {
@@ -378,8 +378,9 @@
       }
     },
     "raumfaltung": {
-      "count": 18,
+      "count": 19,
       "endpoints": {
+        "path-analyse": 1,
         "analyse": 7,
         "dialog": 11
       }

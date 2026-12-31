@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-31T11:47:00.375Z",
-  "filesChecked": 772,
+  "generatedAt": "2026-12-31T13:34:21.796Z",
+  "filesChecked": 773,
   "errors": 0,
   "warnings": 13,
   "issues": [
@@ -89,7 +89,7 @@
       "chapter": 80,
       "dialog": 203,
       "passage": 30,
-      "path-analyse": 101,
+      "path-analyse": 102,
       "enkidu": 80,
       "graph-chat": 75,
       "translate": 10
@@ -97,7 +97,7 @@
     "byStatus": {
       "published": 355,
       "approved": 153,
-      "raw": 215,
+      "raw": 216,
       "rejected": 49
     },
     "orphanNodeIds": [
