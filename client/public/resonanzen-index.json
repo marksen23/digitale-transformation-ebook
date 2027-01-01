@@ -425,7 +425,11 @@
       "werkVoiceScore": 0.8666223617468584,
       "corpusVoiceScore": 0.7931086011518355,
       "conceptVoiceScore": 0.7668519134138212,
-      "conceptAnchor": "resonanzimperativ"
+      "conceptAnchor": "resonanzimperativ",
+      "ai_score": 3,
+      "ai_score_reason": "Trotz gelungener Schlussfrage verharrt die Antwort im kompilierenden Paraphrasieren bekannter Topoi, ohne einen echten, eigenständig hergeleiteten Gedankenschritt über das Werk hinaus zu wagen.",
+      "ai_score_at": "2027-01-01T11:57:42.707Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MYCRDLH4-05D9E758",
