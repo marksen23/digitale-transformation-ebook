@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T09:01:42.591Z",
+  "generatedAt": "2027-01-01T12:00:55.802Z",
   "perNode": {
     "resonanzvernunft": {
       "count": 47,
@@ -10,9 +10,9 @@
       }
     },
     "resonanz": {
-      "count": 39,
+      "count": 38,
       "endpoints": {
-        "path-analyse": 24,
+        "path-analyse": 23,
         "dialog": 9,
         "analyse": 6
       }
@@ -26,11 +26,11 @@
       }
     },
     "zwischen": {
-      "count": 33,
+      "count": 32,
       "endpoints": {
         "dialog": 4,
-        "path-analyse": 19,
-        "analyse": 10
+        "analyse": 10,
+        "path-analyse": 18
       }
     },
     "sprache": {
@@ -114,10 +114,10 @@
       }
     },
     "moment": {
-      "count": 24,
+      "count": 23,
       "endpoints": {
-        "path-analyse": 15,
         "analyse": 7,
+        "path-analyse": 14,
         "dialog": 2
       }
     },
@@ -218,10 +218,10 @@
       }
     },
     "welt": {
-      "count": 22,
+      "count": 21,
       "endpoints": {
-        "path-analyse": 10,
         "analyse": 10,
+        "path-analyse": 9,
         "dialog": 2
       }
     },
@@ -346,19 +346,19 @@
       }
     },
     "unverfuegbarkeit": {
-      "count": 47,
+      "count": 46,
       "endpoints": {
-        "path-analyse": 12,
         "dialog": 21,
-        "analyse": 14
+        "analyse": 14,
+        "path-analyse": 11
       }
     },
     "weltfaltung": {
-      "count": 18,
+      "count": 17,
       "endpoints": {
-        "path-analyse": 3,
         "dialog": 6,
-        "analyse": 9
+        "analyse": 9,
+        "path-analyse": 2
       }
     },
     "schatten": {
@@ -386,11 +386,11 @@
       }
     },
     "wirklichkeit": {
-      "count": 19,
+      "count": 18,
       "endpoints": {
-        "path-analyse": 2,
         "analyse": 13,
-        "dialog": 4
+        "dialog": 4,
+        "path-analyse": 1
       }
     },
     "moeglichkeit": {
@@ -411,11 +411,11 @@
       "derived": true
     },
     "wirklichkeit-moeglichkeit": {
-      "count": 38,
+      "count": 37,
       "endpoints": {
-        "path-analyse": 3,
         "analyse": 24,
-        "dialog": 11
+        "dialog": 11,
+        "path-analyse": 2
       },
       "derived": true
     }
@@ -423,7 +423,7 @@
   "stats": {
     "minCount": 16,
     "maxCount": 58,
-    "median": 22,
+    "median": 21,
     "totalNodes": 50,
     "zeroResonanceNodes": []
   }

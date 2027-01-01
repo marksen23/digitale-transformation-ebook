@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T09:01:50.915Z",
+  "generatedAt": "2027-01-01T12:00:58.105Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
@@ -8,7 +8,7 @@
       "id": "ERK-ORKKKL",
       "answerId": "MYCRFWQ3-7A769D1C",
       "answerEndpoint": "dialog",
-      "answerStatus": "raw",
+      "answerStatus": "approved",
       "answerExcerpt": "Die Partitur liegt als steinerner Buchstabe auf dem Pult, doch der bloße Notentext bleibt taub, solange kein Bogen die Saite berührt. Erst im Vollzug des Ereignisses, das sich jeder Konservierung entzieht, verwandelt sich das starre Gesetz in einen klingenden Leib [6c067bb3e380]. Die historische Tatsächlichkeit bildet zwar den Rahmen, aber der Sinn des Anfangs entfaltet sich erst dort, wo das Gewe",
       "distinctness": 0.263,
       "conceptAnchor": "moment",
@@ -29,9 +29,9 @@
       "id": "ERK-XF3YIF",
       "answerId": "MYCRFL2X-5A57D2D9",
       "answerEndpoint": "dialog",
-      "answerStatus": "raw",
+      "answerStatus": "approved",
       "answerExcerpt": "Die gemeinsame Praxis verlangt den Mut, die eigene Verletzlichkeit nicht als Makel zu kaschieren, sondern als den eigentlichen Ort der Resonanz zu begreifen [02db45cddb3b]. Wenn das Eingeständnis des Scheiterns an die Stelle tritt, wo zuvor die glatte Fassade stand, öffnet sich ein Raum, der das Gegenüber nicht mehr abwehrt, sondern einlädt [MOHMIET1-6D429A85]. Diese Haltung verwandelt das digital",
-      "distinctness": 0.219,
+      "distinctness": 0.211,
       "conceptAnchor": "öffnung",
       "nodeIds": [
         "erkenntnis",
@@ -60,7 +60,7 @@
       "id": "ERK-1Y9XCAO",
       "answerId": "MYCRH6KC-E91DB175",
       "answerEndpoint": "passage",
-      "answerStatus": "raw",
+      "answerStatus": "approved",
       "answerExcerpt": "Wer das Rechnen vom Träumen trennt, missversteht das Begriffsnetz, das uns durchdringt, denn das algorithmische Kalkül und das seelische Echo sind keine Gegenspieler, sondern zwei Pole desselben Spannungsbogens in der digitalen Existenz. Im Klassenzimmer geschieht dieser Brückenschlag nicht durch die scheinbare Versöhnung zweier getrennter Welten, sondern durch das Begreifen, dass jede Rechenopera",
       "distinctness": 0.211,
       "conceptAnchor": "vernunft",
@@ -83,7 +83,7 @@
       "id": "ERK-76174I",
       "answerId": "MYCRF9CF-3BCA1769",
       "answerEndpoint": "dialog",
-      "answerStatus": "raw",
+      "answerStatus": "approved",
       "answerExcerpt": "Wo das schöpferische Ich nicht länger als einsamer Quell verstanden wird, wandelt sich die Autorschaft von der Erfindung zur Auslese. Das Werk wächst im Resonanzraum heran, genährt von algorithmischen Spiegelungen und den Echos unzähliger Textfragmente [89beb9ff9502]. Doch die nüchterne Unterschrift holt das schwebende Geflecht zurück in den Ernst des Lebens, wo der Mensch nicht der Herrscher über",
       "distinctness": 0.206,
       "conceptAnchor": "resonanzvernunft",
@@ -104,7 +104,7 @@
       "id": "ERK-DG69SE",
       "answerId": "MYCREY5N-F882E1B3",
       "answerEndpoint": "dialog",
-      "answerStatus": "raw",
+      "answerStatus": "approved",
       "answerExcerpt": "Das Beharren auf der verlässlichen Schleife und dem sauberen Neustart schützt das Gefüge vor dem Zerfall, doch es entbindet es auch von der Berührung [MWPU7YZH-2C9CBFE8]. Wo die Maschine den Fehler tilgt, um im nächsten Takt makellos zu funktionieren, verbleibt sie in der ewig gleichen Gegenwart eines Vorhandenseins, dem die Wunde fremd geblieben ist [MWPU7YZH-2C9CBFE8]. Doch das menschliche Gefüg",
       "distinctness": 0.201,
       "conceptAnchor": "lm-scheitern",
@@ -146,6 +146,6 @@
   "stats": {
     "total": 5,
     "confirmedFiltered": 149,
-    "curatedRef": 553
+    "curatedRef": 575
   }
 }

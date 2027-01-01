@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2027-01-01T09:01:50.271Z",
-  "count": 653,
+  "generatedAt": "2027-01-01T12:00:57.571Z",
+  "count": 652,
   "thresholds": {
     "ANSWER_SIM": 0.72
   },
   "stats": {
-    "total": 653,
-    "answered": 588,
+    "total": 652,
+    "answered": 587,
     "open": 44,
     "followUp": 49,
     "followUpOpen": 21,
-    "embedded": 15
+    "embedded": 0
   },
   "questions": [
     {
@@ -148,15 +148,7 @@
       "question": "Welcher der beiden Wege trägt uns weiter, wenn wir begreifen wollen, dass Wirklichkeit nicht als gegebene Struktur, sondern als ständige Weltfaltung geschieht [53c8fc52afe9]?",
       "endpoint": "path-analyse",
       "anchor": "path-analyse:weltfaltung+zwischen",
-      "nodeIds": [
-        "moment",
-        "resonanz",
-        "unverfuegbarkeit",
-        "welt",
-        "weltfaltung",
-        "wirklichkeit",
-        "zwischen"
-      ],
+      "nodeIds": [],
       "ts": "2027-01-01T08:56:59.639Z",
       "dupCount": 0,
       "answeredBy": [],
@@ -198,35 +190,6 @@
       "dupCount": 0,
       "answeredBy": [],
       "answered": false,
-      "followUp": false
-    },
-    {
-      "sourceId": "MYCRD98F-D7FAF221",
-      "question": "Diese Triade wirft ein scharfes Licht auf das gegenwärtige Mensch-Maschine-Verhältnis, indem sie den Unterschied zwischen echter Resonanz und bloßer algorithmischer Simulation unmissverständlich markiert: Stimmen antworten, während Signale sich lediglich wiederholen [609556a53b66]. Die digitale Existenz droht in der Schleife des Immergleichen zu erstarren, wenn sie auf die formhafte Wiederholung reduziert wird, anstatt sich dem unvorhersehbaren Widerhall des Anderen auszusetzen. Werden Maschinen jemals jene fundamentale Ansprechbarkeit aufbringen können, die nicht bloß Daten verarbeitet, sondern im echten Horizont der Welt berührbar ist?",
-      "endpoint": "analyse",
-      "anchor": "analyse:selbst+welt+wesen",
-      "nodeIds": [
-        "selbst",
-        "welt",
-        "wesen"
-      ],
-      "ts": "2027-01-01T08:56:11.775Z",
-      "dupCount": 0,
-      "answeredBy": [
-        {
-          "id": "MYCRDLH4-05D9E758",
-          "score": 0.79
-        },
-        {
-          "id": "MYCRDXQK-612DE17A",
-          "score": 0.777
-        },
-        {
-          "id": "MYCRHIAB-0709ABC2",
-          "score": 0.73
-        }
-      ],
-      "answered": true,
       "followUp": false
     },
     {
@@ -438,10 +401,6 @@
       "ts": "2026-12-31T08:37:04.047Z",
       "dupCount": 0,
       "answeredBy": [
-        {
-          "id": "MYCRD98F-D7FAF221",
-          "score": 0.765
-        },
         {
           "id": "MYCRDXQK-612DE17A",
           "score": 0.755
@@ -750,16 +709,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
-          "id": "MYCRD98F-D7FAF221",
-          "score": 0.791
-        },
-        {
           "id": "MYCRCKNX-13FEC7E7",
           "score": 0.774
         },
         {
           "id": "MYBB7H7H-1F6F2F30",
           "score": 0.75
+        },
+        {
+          "id": "MYBBBEST-D03D5F81",
+          "score": 0.745
         }
       ],
       "answered": true,
@@ -1231,16 +1190,16 @@
       "dupCount": 0,
       "answeredBy": [
         {
-          "id": "MYCRD98F-D7FAF221",
-          "score": 0.737
-        },
-        {
           "id": "MYBB8SZ3-54231A3D",
           "score": 0.732
         },
         {
           "id": "MY61KJZT-13FDE911",
           "score": 0.721
+        },
+        {
+          "id": "MYBB9RRV-75C16F80",
+          "score": 0.72
         }
       ],
       "answered": true,

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T09:01:42.834Z",
+  "generatedAt": "2027-01-01T12:00:56.035Z",
   "thresholds": {
     "distinctQ": 0.25,
     "distinctMin": null,
@@ -23,8 +23,8 @@
       "suggestedLabel": "enkidu",
       "belongsTo": null,
       "labelReason": null,
-      "docFrequency": 0.037,
-      "nounShare": 0.684,
+      "docFrequency": 0.038,
+      "nounShare": 0.683,
       "keywords": [
         {
           "word": "enkidu",
@@ -63,16 +63,55 @@
       "siblingClusters": 1
     },
     {
-      "suggestedLabel": "fähigkeit",
+      "suggestedLabel": "ängste",
       "belongsTo": null,
       "labelReason": null,
-      "docFrequency": 0.133,
-      "nounShare": 0.985,
+      "docFrequency": 0.003,
+      "nounShare": 1,
       "keywords": [
         {
-          "word": "fähigkeit",
+          "word": "alles",
           "count": 2
         },
+        {
+          "word": "frei",
+          "count": 2
+        },
+        {
+          "word": "also",
+          "count": 1
+        },
+        {
+          "word": "ängste",
+          "count": 1
+        },
+        {
+          "word": "aufregt",
+          "count": 1
+        },
+        {
+          "word": "betriebssystem",
+          "count": 1
+        }
+      ],
+      "evidence": 3,
+      "distinctness": 0.292,
+      "nearestConcept": "freiheit",
+      "nearestSim": 0.708,
+      "sampleEntryIds": [
+        "MPUTC3HP-C68436E5",
+        "MPUT10KT-E7C5E32F",
+        "MPMM2YAK-A7491D44"
+      ],
+      "siblingClusters": 0
+    },
+    {
+      "suggestedLabel": "urteilskraft",
+      "belongsTo": null,
+      "labelReason": null,
+      "docFrequency": 0.029,
+      "nounShare": 0.954,
+      "keywords": [
         {
           "word": "urteilskraft",
           "count": 2
@@ -82,27 +121,73 @@
           "count": 2
         },
         {
-          "word": "welt",
-          "count": 2
-        },
-        {
-          "word": "ausleuchtung",
+          "word": "berechenbaren",
           "count": 1
         },
         {
-          "word": "berechenbaren",
+          "word": "beschrieben",
+          "count": 1
+        },
+        {
+          "word": "bestimmender",
+          "count": 1
+        },
+        {
+          "word": "bewahren",
           "count": 1
         }
       ],
-      "evidence": 4,
-      "distinctness": 0.289,
+      "evidence": 3,
+      "distinctness": 0.29,
       "nearestConcept": "vernunft",
-      "nearestSim": 0.711,
+      "nearestSim": 0.71,
       "sampleEntryIds": [
         "MWP942Q4-D22CF61C",
-        "MWP942Q1-AC6D25E4",
         "MWP7PHM9-EC2123C1",
         "MWCAYXUQ-F0F3D68C"
+      ],
+      "siblingClusters": 0
+    },
+    {
+      "suggestedLabel": "leib",
+      "belongsTo": null,
+      "labelReason": null,
+      "docFrequency": 0.008,
+      "nounShare": 0.941,
+      "keywords": [
+        {
+          "word": "selbst",
+          "count": 11
+        },
+        {
+          "word": "leib",
+          "count": 7
+        },
+        {
+          "word": "oberfläche",
+          "count": 5
+        },
+        {
+          "word": "corps",
+          "count": 4
+        },
+        {
+          "word": "digitalen",
+          "count": 4
+        },
+        {
+          "word": "eigenen",
+          "count": 4
+        }
+      ],
+      "evidence": 3,
+      "distinctness": 0.277,
+      "nearestConcept": "selbst",
+      "nearestSim": 0.723,
+      "sampleEntryIds": [
+        "MTDDMUMA-CCA9033A",
+        "MPMM5NAF-D744437C",
+        "MPMLW8I0-8852B480"
       ],
       "siblingClusters": 0
     },
@@ -110,8 +195,8 @@
       "suggestedLabel": "gilgamesch",
       "belongsTo": null,
       "labelReason": null,
-      "docFrequency": 0.031,
-      "nounShare": 0.771,
+      "docFrequency": 0.032,
+      "nounShare": 0.784,
       "keywords": [
         {
           "word": "gilgamesch",
@@ -152,90 +237,47 @@
       "siblingClusters": 0
     },
     {
-      "suggestedLabel": "frage",
+      "suggestedLabel": "zufall",
       "belongsTo": null,
       "labelReason": null,
-      "docFrequency": 0.196,
-      "nounShare": 0.833,
+      "docFrequency": 0.012,
+      "nounShare": 0.63,
       "keywords": [
-        {
-          "word": "frage",
-          "count": 3
-        },
         {
           "word": "soll",
           "count": 3
         },
         {
-          "word": "meine",
+          "word": "zufall",
+          "count": 3
+        },
+        {
+          "word": "blackbox",
           "count": 2
         },
         {
-          "word": "mögen",
+          "word": "entscheidet",
           "count": 2
         },
         {
-          "word": "somit",
+          "word": "halt",
           "count": 2
         },
         {
-          "word": "algorthmisch",
-          "count": 1
+          "word": "hätte",
+          "count": 2
         }
       ],
       "evidence": 6,
-      "distinctness": 0.259,
+      "distinctness": 0.271,
       "nearestConcept": "dazwischenintelligenz",
-      "nearestSim": 0.741,
+      "nearestSim": 0.729,
       "sampleEntryIds": [
         "MPUU5523-0E325028",
         "MPUU3ASH-7093F1A3",
         "MPUTP1ZT-5D9ECB8B",
         "MPUTFPG6-02308248",
-        "MPUT5G5K-075966B7"
-      ],
-      "siblingClusters": 0
-    },
-    {
-      "suggestedLabel": "leib",
-      "belongsTo": null,
-      "labelReason": null,
-      "docFrequency": 0.007,
-      "nounShare": 0.938,
-      "keywords": [
-        {
-          "word": "leib",
-          "count": 7
-        },
-        {
-          "word": "oberfläche",
-          "count": 5
-        },
-        {
-          "word": "bleibt",
-          "count": 4
-        },
-        {
-          "word": "corps",
-          "count": 4
-        },
-        {
-          "word": "digitalen",
-          "count": 4
-        },
-        {
-          "word": "eigenen",
-          "count": 4
-        }
-      ],
-      "evidence": 3,
-      "distinctness": 0.252,
-      "nearestConcept": "antwort",
-      "nearestSim": 0.748,
-      "sampleEntryIds": [
-        "MWJ1FKY5-9E97D903",
-        "MTDDMUMA-CCA9033A",
-        "MQ5XLW2D-D3E90BBC"
+        "MPUT9PA8-5A0B4235"
       ],
       "siblingClusters": 0
     },
@@ -244,7 +286,7 @@
       "belongsTo": null,
       "labelReason": null,
       "docFrequency": 0.076,
-      "nounShare": 0.9,
+      "nounShare": 0.903,
       "keywords": [
         {
           "word": "verantwortung",
@@ -327,11 +369,145 @@
       "siblingClusters": 0
     },
     {
+      "suggestedLabel": "kapitel",
+      "belongsTo": null,
+      "labelReason": null,
+      "docFrequency": 0.046,
+      "nounShare": 0.986,
+      "keywords": [
+        {
+          "word": "kapitel",
+          "count": 5
+        },
+        {
+          "word": "kants",
+          "count": 4
+        },
+        {
+          "word": "urteilskraft",
+          "count": 3
+        },
+        {
+          "word": "vernunft",
+          "count": 3
+        },
+        {
+          "word": "algorithmische",
+          "count": 2
+        },
+        {
+          "word": "bleibt",
+          "count": 2
+        }
+      ],
+      "evidence": 11,
+      "distinctness": 0.239,
+      "nearestConcept": "vernunft",
+      "nearestSim": 0.761,
+      "sampleEntryIds": [
+        "MY8GZWDF-AFAB76DB",
+        "MASTER-5476DCEA",
+        "MXUXE4QN-AC701753",
+        "MXJ7VAKB-439D5A74",
+        "MX96A230-A03BEA8A"
+      ],
+      "siblingClusters": 0
+    },
+    {
+      "suggestedLabel": "abgrund",
+      "belongsTo": null,
+      "labelReason": null,
+      "docFrequency": 0.01,
+      "nounShare": 1,
+      "keywords": [
+        {
+          "word": "abgrund",
+          "count": 2
+        },
+        {
+          "word": "algorithmus",
+          "count": 2
+        },
+        {
+          "word": "anderen",
+          "count": 2
+        },
+        {
+          "word": "begegnen",
+          "count": 2
+        },
+        {
+          "word": "berechnet",
+          "count": 2
+        },
+        {
+          "word": "bloße",
+          "count": 2
+        }
+      ],
+      "evidence": 4,
+      "distinctness": 0.23,
+      "nearestConcept": "öffnung",
+      "nearestSim": 0.77,
+      "sampleEntryIds": [
+        "MY61MLDJ-231F5499",
+        "MASTER-1D1E7872",
+        "MPMTT6GB-1AF44EE4",
+        "MPMTQZIN-7863D6D2"
+      ],
+      "siblingClusters": 0
+    },
+    {
+      "suggestedLabel": "pausen",
+      "belongsTo": null,
+      "labelReason": null,
+      "docFrequency": 0.017,
+      "nounShare": 1,
+      "keywords": [
+        {
+          "word": "analyse",
+          "count": 2
+        },
+        {
+          "word": "digitale",
+          "count": 2
+        },
+        {
+          "word": "können",
+          "count": 2
+        },
+        {
+          "word": "pausen",
+          "count": 2
+        },
+        {
+          "word": "synthese",
+          "count": 2
+        },
+        {
+          "word": "unsere",
+          "count": 2
+        }
+      ],
+      "evidence": 6,
+      "distinctness": 0.228,
+      "nearestConcept": "schweigen",
+      "nearestSim": 0.772,
+      "sampleEntryIds": [
+        "MASTER-DB098542",
+        "MASTER-C2AEB5BF",
+        "MWP7PHMF-9C500DEA",
+        "MWP7PHLX-B52303F9",
+        "MW566TNX-A16A2897"
+      ],
+      "siblingClusters": 0
+    },
+    {
       "suggestedLabel": "zwischenraum",
       "belongsTo": null,
       "labelReason": null,
-      "docFrequency": 0.047,
-      "nounShare": 0.947,
+      "docFrequency": 0.046,
+      "nounShare": 0.948,
       "keywords": [
         {
           "word": "zwischenraum",
@@ -373,7 +549,7 @@
       "suggestedLabel": "dinge",
       "belongsTo": null,
       "labelReason": null,
-      "docFrequency": 0.025,
+      "docFrequency": 0.024,
       "nounShare": 0.882,
       "keywords": [
         {
@@ -413,92 +589,47 @@
       "siblingClusters": 0
     },
     {
-      "suggestedLabel": "kapitel",
+      "suggestedLabel": "pfad",
       "belongsTo": null,
       "labelReason": null,
-      "docFrequency": 0.042,
-      "nounShare": 0.983,
+      "docFrequency": 0.123,
+      "nounShare": 0.785,
       "keywords": [
         {
-          "word": "kapitel",
-          "count": 5
+          "word": "pfad",
+          "count": 47
         },
         {
-          "word": "kants",
-          "count": 4
+          "word": "vergleich",
+          "count": 45
         },
         {
-          "word": "vernunft",
-          "count": 4
+          "word": "resonanzvernunft",
+          "count": 40
         },
         {
-          "word": "band",
-          "count": 3
+          "word": "resonanz",
+          "count": 27
         },
         {
-          "word": "chapter",
-          "count": 3
+          "word": "einsicht",
+          "count": 21
         },
         {
-          "word": "synthese",
-          "count": 3
+          "word": "unverfügbarkeit",
+          "count": 18
         }
       ],
-      "evidence": 14,
-      "distinctness": 0.223,
-      "nearestConcept": "vernunft",
-      "nearestSim": 0.777,
+      "evidence": 57,
+      "distinctness": 0.217,
+      "nearestConcept": "resonanzvernunft",
+      "nearestSim": 0.783,
       "sampleEntryIds": [
-        "MY8GZWDF-AFAB76DB",
-        "MASTER-5476DCEA",
-        "MXUXE4QN-AC701753",
-        "MXPW98R6-3F88C590",
-        "MXJ7VAKB-439D5A74"
-      ],
-      "siblingClusters": 0
-    },
-    {
-      "suggestedLabel": "varianten",
-      "belongsTo": null,
-      "labelReason": null,
-      "docFrequency": 0.055,
-      "nounShare": 1,
-      "keywords": [
-        {
-          "word": "analyse",
-          "count": 4
-        },
-        {
-          "word": "synthese",
-          "count": 4
-        },
-        {
-          "word": "varianten",
-          "count": 4
-        },
-        {
-          "word": "digitale",
-          "count": 2
-        },
-        {
-          "word": "echo",
-          "count": 2
-        },
-        {
-          "word": "können",
-          "count": 2
-        }
-      ],
-      "evidence": 8,
-      "distinctness": 0.222,
-      "nearestConcept": "schweigen",
-      "nearestSim": 0.778,
-      "sampleEntryIds": [
-        "MASTER-DB098542",
-        "MASTER-0A1659B7",
-        "MASTER-C551F859",
-        "MASTER-C2AEB5BF",
-        "MWP7PHMF-9C500DEA"
+        "MYBLTOV0-D9F1D187",
+        "MY61K7SR-3849F260",
+        "MASTER-630FABB5",
+        "MXUXCH3F-B7C4E60F",
+        "MXPWCKO9-8F355F83"
       ],
       "siblingClusters": 0
     }
@@ -508,8 +639,8 @@
       "suggestedLabel": "erkenntnis",
       "belongsTo": "erkenntnis",
       "labelReason": null,
-      "docFrequency": 0.19,
-      "nounShare": 0.87,
+      "docFrequency": 0.183,
+      "nounShare": 0.871,
       "keywords": [
         {
           "word": "erkenntnis",
@@ -528,18 +659,18 @@
           "count": 3
         },
         {
-          "word": "allgemeine",
-          "count": 2
+          "word": "scheitern",
+          "count": 3
         },
         {
-          "word": "anstrengung",
+          "word": "allgemeine",
           "count": 2
         }
       ],
-      "evidence": 7,
-      "distinctness": 0.279,
-      "nearestConcept": "dazwischenintelligenz",
-      "nearestSim": 0.721,
+      "evidence": 8,
+      "distinctness": 0.275,
+      "nearestConcept": "lm-scheitern",
+      "nearestSim": 0.725,
       "sampleEntryIds": [
         "MTDCKR2Q-05DCEB69",
         "MPUU1101-EDF34032",
@@ -550,11 +681,56 @@
       "siblingClusters": 0
     },
     {
+      "suggestedLabel": "grenze",
+      "belongsTo": "lm-grenze",
+      "labelReason": null,
+      "docFrequency": 0.109,
+      "nounShare": 0.843,
+      "keywords": [
+        {
+          "word": "grenze",
+          "count": 5
+        },
+        {
+          "word": "mensch",
+          "count": 4
+        },
+        {
+          "word": "eigene",
+          "count": 3
+        },
+        {
+          "word": "verwandelt",
+          "count": 3
+        },
+        {
+          "word": "alchemie",
+          "count": 2
+        },
+        {
+          "word": "anders",
+          "count": 2
+        }
+      ],
+      "evidence": 6,
+      "distinctness": 0.228,
+      "nearestConcept": "lm-verwandlung",
+      "nearestSim": 0.772,
+      "sampleEntryIds": [
+        "MYCRGVIU-94A4E797",
+        "MYCRG9JC-3A115DE9",
+        "MY8GZLKG-BBA18A8F",
+        "MY61M8Y7-7A1F539B",
+        "MPMU7YZH-2C9CBFE8"
+      ],
+      "siblingClusters": 0
+    },
+    {
       "suggestedLabel": "scheitern",
       "belongsTo": "lm-scheitern",
       "labelReason": null,
-      "docFrequency": 0.09,
-      "nounShare": 0.803,
+      "docFrequency": 0.096,
+      "nounShare": 0.81,
       "keywords": [
         {
           "word": "analyse",
@@ -596,8 +772,8 @@
       "suggestedLabel": "antwort",
       "belongsTo": "antwort",
       "labelReason": null,
-      "docFrequency": 0.234,
-      "nounShare": 0.687,
+      "docFrequency": 0.233,
+      "nounShare": 0.678,
       "keywords": [
         {
           "word": "antwort",
@@ -616,31 +792,74 @@
           "count": 3
         },
         {
-          "word": "welt",
-          "count": 3
+          "word": "antwortet",
+          "count": 2
         },
         {
-          "word": "antwortet",
+          "word": "bequemlichkeit",
           "count": 2
         }
       ],
       "evidence": 3,
-      "distinctness": 0.245,
+      "distinctness": 0.253,
       "nearestConcept": "antwort",
-      "nearestSim": 0.755,
+      "nearestSim": 0.747,
       "sampleEntryIds": [
         "MX9653FQ-19DDB788",
         "MX06I5D0-9E6FDB2F",
-        "MWCASDSY-E712A809"
+        "MWHLYYWS-7B7C3E63"
       ],
       "siblingClusters": 6
+    },
+    {
+      "suggestedLabel": "logos",
+      "belongsTo": "sprache",
+      "labelReason": null,
+      "docFrequency": 0.054,
+      "nounShare": 0.74,
+      "keywords": [
+        {
+          "word": "digitalen",
+          "count": 2
+        },
+        {
+          "word": "können",
+          "count": 2
+        },
+        {
+          "word": "logos",
+          "count": 2
+        },
+        {
+          "word": "architekten",
+          "count": 1
+        },
+        {
+          "word": "architektur",
+          "count": 1
+        },
+        {
+          "word": "begreifen",
+          "count": 1
+        }
+      ],
+      "evidence": 3,
+      "distinctness": 0.241,
+      "nearestConcept": "resonanzimperativ",
+      "nearestSim": 0.759,
+      "sampleEntryIds": [
+        "MTNB85LB-7C1F15DE",
+        "MTNB77VP-6A85F255",
+        "MTNB6SUG-2922AE66"
+      ],
+      "siblingClusters": 0
     },
     {
       "suggestedLabel": "freiheit",
       "belongsTo": "freiheit",
       "labelReason": null,
       "docFrequency": 0.07,
-      "nounShare": 0.79,
+      "nounShare": 0.795,
       "keywords": [
         {
           "word": "freiheit",
@@ -682,8 +901,8 @@
       "suggestedLabel": "stimme",
       "belongsTo": "stimme",
       "labelReason": null,
-      "docFrequency": 0.057,
-      "nounShare": 0.75,
+      "docFrequency": 0.056,
+      "nounShare": 0.754,
       "keywords": [
         {
           "word": "stimme",
@@ -723,22 +942,22 @@
     }
   ],
   "stats": {
-    "curated": 553,
-    "uncovered": 413,
-    "clusters": 24,
-    "candidatesCount": 11,
-    "gravitationCount": 5,
+    "curated": 575,
+    "uncovered": 434,
+    "clusters": 29,
+    "candidatesCount": 14,
+    "gravitationCount": 7,
     "ohneLabel": 0,
     "keinNomen": 0,
     "keineKeywords": 0,
     "concepts": 50,
-    "maxEvidence": 14,
+    "maxEvidence": 57,
     "distinctness": {
       "min": 0.119,
       "p25": 0.217,
       "median": 0.252,
-      "p75": 0.286,
-      "p95": 0.338,
+      "p75": 0.288,
+      "p95": 0.339,
       "max": 0.386
     }
   }

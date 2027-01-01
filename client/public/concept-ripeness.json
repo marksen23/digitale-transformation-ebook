@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T09:01:42.609Z",
+  "generatedAt": "2027-01-01T12:00:55.820Z",
   "basis": "curated",
   "counting": "occasions",
   "thresholds": {
@@ -12,6 +12,40 @@
   },
   "edges": [
     {
+      "a": "denken",
+      "b": "echo",
+      "evidence": 3,
+      "entries": 5,
+      "degree": 4,
+      "spread": 1,
+      "endpointSpread": 0.918,
+      "persistence": 20,
+      "runs": 20,
+      "firstSeen": "2026-12-12",
+      "lastSeen": "2027-01-01",
+      "lift": 5.33,
+      "topNeighbours": [
+        {
+          "id": "dazwischenintelligenz",
+          "count": 1
+        },
+        {
+          "id": "echo-kammer",
+          "count": 1
+        },
+        {
+          "id": "entfremdung",
+          "count": 1
+        },
+        {
+          "id": "schweigen",
+          "count": 1
+        }
+      ],
+      "ripe": true,
+      "missing": []
+    },
+    {
       "a": "stimme",
       "b": "öffnung",
       "evidence": 4,
@@ -23,7 +57,7 @@
       "runs": 6,
       "firstSeen": "2026-12-27",
       "lastSeen": "2027-01-01",
-      "lift": 8.62,
+      "lift": 8.38,
       "topNeighbours": [
         {
           "id": "klang",
@@ -53,7 +87,7 @@
       "runs": 6,
       "firstSeen": "2026-12-27",
       "lastSeen": "2027-01-01",
-      "lift": 4.31,
+      "lift": 4.19,
       "topNeighbours": [
         {
           "id": "licht",
@@ -72,6 +106,40 @@
       "missing": []
     },
     {
+      "a": "lm-scheitern",
+      "b": "zwischen",
+      "evidence": 4,
+      "entries": 4,
+      "degree": 4,
+      "spread": 0.961,
+      "endpointSpread": 0.811,
+      "persistence": 3,
+      "runs": 3,
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2027-01-01",
+      "lift": 8.51,
+      "topNeighbours": [
+        {
+          "id": "lm-spiegel",
+          "count": 2
+        },
+        {
+          "id": "lm-grenze",
+          "count": 1
+        },
+        {
+          "id": "transformatives-drittes",
+          "count": 1
+        },
+        {
+          "id": "vernunft",
+          "count": 1
+        }
+      ],
+      "ripe": true,
+      "missing": []
+    },
+    {
       "a": "andere",
       "b": "bewusstsein",
       "evidence": 3,
@@ -83,7 +151,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 8.08,
+      "lift": 7.37,
       "topNeighbours": [
         {
           "id": "entfremdung",
@@ -119,7 +187,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 3.23,
+      "lift": 2.95,
       "topNeighbours": [
         {
           "id": "andere",
@@ -145,38 +213,6 @@
       ]
     },
     {
-      "a": "denken",
-      "b": "echo",
-      "evidence": 2,
-      "entries": 4,
-      "degree": 3,
-      "spread": 1,
-      "endpointSpread": 1,
-      "persistence": 20,
-      "runs": 20,
-      "firstSeen": "2026-12-12",
-      "lastSeen": "2027-01-01",
-      "lift": 3.98,
-      "topNeighbours": [
-        {
-          "id": "dazwischenintelligenz",
-          "count": 1
-        },
-        {
-          "id": "echo-kammer",
-          "count": 1
-        },
-        {
-          "id": "schweigen",
-          "count": 1
-        }
-      ],
-      "ripe": false,
-      "missing": [
-        "evidence 2 < 3"
-      ]
-    },
-    {
       "a": "existenz",
       "b": "wesen",
       "evidence": 2,
@@ -188,7 +224,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 7.92,
+      "lift": 8.12,
       "topNeighbours": [
         {
           "id": "stimme",
@@ -218,7 +254,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 4.62,
+      "lift": 4.74,
       "topNeighbours": [
         {
           "id": "vernunft",
@@ -248,7 +284,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 4.04,
+      "lift": 4.15,
       "topNeighbours": [
         {
           "id": "lm-scheitern",
@@ -278,7 +314,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 4.08,
+      "lift": 3.81,
       "topNeighbours": [
         {
           "id": "licht",
@@ -307,7 +343,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 7.39,
+      "lift": 7.58,
       "topNeighbours": [
         {
           "id": "bewusstsein",
@@ -337,7 +373,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 3.03,
+      "lift": 2.93,
       "topNeighbours": [
         {
           "id": "lm-grenze",
@@ -366,7 +402,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 6.47,
+      "lift": 6.63,
       "topNeighbours": [
         {
           "id": "lm-spiegel",
@@ -396,7 +432,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 1.36,
+      "lift": 1.31,
       "topNeighbours": [
         {
           "id": "denken",
@@ -412,7 +448,7 @@
         "degree 2 < 3",
         "endpointSpread 0.00 < 0.5",
         "evidence 1 < 3",
-        "lift 1.36 < 1.5"
+        "lift 1.31 < 1.5"
       ]
     },
     {
@@ -427,7 +463,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 4.26,
+      "lift": 4.37,
       "topNeighbours": [
         {
           "id": "bewusstsein",
@@ -457,7 +493,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 8.08,
+      "lift": 7.37,
       "topNeighbours": [
         {
           "id": "werden",
@@ -487,7 +523,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 4.04,
+      "lift": 3.69,
       "topNeighbours": [
         {
           "id": "sein",
@@ -517,7 +553,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 4.85,
+      "lift": 4.42,
       "topNeighbours": [
         {
           "id": "sein",
@@ -547,7 +583,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 6.47,
+      "lift": 6.63,
       "topNeighbours": [
         {
           "id": "lm-spiegel",
@@ -577,7 +613,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 8.62,
+      "lift": 8.29,
       "topNeighbours": [
         {
           "id": "zeit",
@@ -602,7 +638,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 7.46,
+      "lift": 7.65,
       "topNeighbours": [
         {
           "id": "schweigen",
@@ -627,7 +663,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 7.23,
+      "lift": 6.82,
       "topNeighbours": [
         {
           "id": "sprache",
@@ -652,7 +688,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 4.6,
+      "lift": 4.34,
       "topNeighbours": [
         {
           "id": "raum",
@@ -677,7 +713,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 5.94,
+      "lift": 6.09,
       "topNeighbours": [
         {
           "id": "sein",
@@ -702,7 +738,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 15.12,
+      "lift": 15.51,
       "topNeighbours": [
         {
           "id": "erkenntnis",
@@ -727,7 +763,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 3.7,
+      "lift": 3.32,
       "topNeighbours": [
         {
           "id": "antwort",
@@ -754,7 +790,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 8.08,
+      "lift": 7.37,
       "topNeighbours": [
         {
           "id": "lm-verwandlung",
@@ -780,7 +816,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 3.04,
+      "lift": 2.93,
       "topNeighbours": [
         {
           "id": "wirklichkeit",
@@ -807,7 +843,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 9.58,
+      "lift": 9.83,
       "topNeighbours": [
         {
           "id": "raumfaltung",
@@ -833,7 +869,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 7.84,
+      "lift": 7.37,
       "topNeighbours": [
         {
           "id": "moeglichkeit",
@@ -859,7 +895,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 2.2,
+      "lift": 2.01,
       "topNeighbours": [
         {
           "id": "resonanz",
@@ -886,7 +922,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 3.21,
+      "lift": 3.29,
       "topNeighbours": [
         {
           "id": "bewusstsein",
@@ -913,7 +949,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 2.16,
+      "lift": 2.21,
       "topNeighbours": [
         {
           "id": "lm-begegnung",
@@ -940,7 +976,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 2.31,
+      "lift": 2.37,
       "topNeighbours": [
         {
           "id": "gegenwart",
@@ -967,7 +1003,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 5.11,
+      "lift": 4.93,
       "topNeighbours": [],
       "ripe": false,
       "missing": [
@@ -987,7 +1023,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 6.16,
+      "lift": 6.32,
       "topNeighbours": [],
       "ripe": false,
       "missing": [
@@ -1007,7 +1043,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 4.97,
+      "lift": 5.1,
       "topNeighbours": [],
       "ripe": false,
       "missing": [
@@ -1027,7 +1063,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 2.25,
+      "lift": 1.99,
       "topNeighbours": [],
       "ripe": false,
       "missing": [
@@ -1049,7 +1085,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 5.39,
+      "lift": 4.91,
       "topNeighbours": [],
       "ripe": false,
       "missing": [
@@ -1070,7 +1106,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 5.54,
+      "lift": 5.69,
       "topNeighbours": [],
       "ripe": false,
       "missing": [
@@ -1092,7 +1128,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 1.13,
+      "lift": 1.16,
       "topNeighbours": [],
       "ripe": false,
       "missing": [
@@ -1100,7 +1136,7 @@
         "spread 0.00 < 0.5",
         "endpointSpread 0.00 < 0.5",
         "evidence 1 < 3",
-        "lift 1.13 < 1.5"
+        "lift 1.16 < 1.5"
       ]
     },
     {
@@ -1115,7 +1151,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 1.66,
+      "lift": 1.58,
       "topNeighbours": [],
       "ripe": false,
       "missing": [
@@ -1137,7 +1173,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 3.21,
+      "lift": 3.29,
       "topNeighbours": [],
       "ripe": false,
       "missing": [
@@ -1159,7 +1195,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 2.2,
+      "lift": 2.26,
       "topNeighbours": [],
       "ripe": false,
       "missing": [
@@ -1181,7 +1217,7 @@
       "runs": 20,
       "firstSeen": "2026-12-12",
       "lastSeen": "2027-01-01",
-      "lift": 1.44,
+      "lift": 1.47,
       "topNeighbours": [],
       "ripe": false,
       "missing": [
@@ -1189,7 +1225,7 @@
         "spread 0.00 < 0.5",
         "endpointSpread 0.00 < 0.5",
         "evidence 1 < 3",
-        "lift 1.44 < 1.5"
+        "lift 1.47 < 1.5"
       ]
     },
     {
@@ -1342,7 +1378,7 @@
       "runs": 18,
       "firstSeen": "2026-12-14",
       "lastSeen": "2027-01-01",
-      "lift": 4.55,
+      "lift": 3.9,
       "topNeighbours": [
         {
           "id": "andere",
@@ -1370,7 +1406,7 @@
       "runs": 18,
       "firstSeen": "2026-12-14",
       "lastSeen": "2027-01-01",
-      "lift": 4.31,
+      "lift": 4.02,
       "topNeighbours": [
         {
           "id": "moment",
@@ -1397,7 +1433,7 @@
       "runs": 18,
       "firstSeen": "2026-12-14",
       "lastSeen": "2027-01-01",
-      "lift": 2.43,
+      "lift": 2.34,
       "topNeighbours": [],
       "ripe": false,
       "missing": [
@@ -1419,7 +1455,7 @@
       "runs": 13,
       "firstSeen": "2026-12-20",
       "lastSeen": "2027-01-01",
-      "lift": 7.84,
+      "lift": 7.62,
       "topNeighbours": [
         {
           "id": "gegenwart",
@@ -1447,7 +1483,7 @@
       "runs": 13,
       "firstSeen": "2026-12-20",
       "lastSeen": "2027-01-01",
-      "lift": 4.08,
+      "lift": 4.19,
       "topNeighbours": [
         {
           "id": "gelassenheit",
@@ -1477,7 +1513,7 @@
       "runs": 6,
       "firstSeen": "2026-12-27",
       "lastSeen": "2027-01-01",
-      "lift": 5.11,
+      "lift": 5.24,
       "topNeighbours": [
         {
           "id": "selbst",
@@ -1506,7 +1542,7 @@
       "runs": 6,
       "firstSeen": "2026-12-27",
       "lastSeen": "2027-01-01",
-      "lift": 6.4,
+      "lift": 6.56,
       "topNeighbours": [
         {
           "id": "welt",
@@ -1534,7 +1570,7 @@
       "runs": 6,
       "firstSeen": "2026-12-27",
       "lastSeen": "2027-01-01",
-      "lift": 4.97,
+      "lift": 4.83,
       "topNeighbours": [
         {
           "id": "stimme",
@@ -1562,7 +1598,7 @@
       "runs": 6,
       "firstSeen": "2026-12-27",
       "lastSeen": "2027-01-01",
-      "lift": 2.72,
+      "lift": 2.79,
       "topNeighbours": [
         {
           "id": "dazwischenintelligenz",
@@ -1591,7 +1627,7 @@
       "runs": 6,
       "firstSeen": "2026-12-27",
       "lastSeen": "2027-01-01",
-      "lift": 3.98,
+      "lift": 3.83,
       "topNeighbours": [
         {
           "id": "existenz",
@@ -1620,7 +1656,7 @@
       "runs": 6,
       "firstSeen": "2026-12-27",
       "lastSeen": "2027-01-01",
-      "lift": 4.31,
+      "lift": 4.42,
       "topNeighbours": [
         {
           "id": "gelassenheit",
@@ -1649,7 +1685,7 @@
       "runs": 6,
       "firstSeen": "2026-12-27",
       "lastSeen": "2027-01-01",
-      "lift": 2.63,
+      "lift": 2.7,
       "topNeighbours": [
         {
           "id": "transformatives-drittes",
@@ -1674,7 +1710,7 @@
       "runs": 6,
       "firstSeen": "2026-12-27",
       "lastSeen": "2027-01-01",
-      "lift": 4.08,
+      "lift": 4.19,
       "topNeighbours": [
         {
           "id": "freiheit",
@@ -1701,7 +1737,7 @@
       "runs": 6,
       "firstSeen": "2026-12-27",
       "lastSeen": "2027-01-01",
-      "lift": 4.26,
+      "lift": 4.37,
       "topNeighbours": [
         {
           "id": "echo",
@@ -1727,7 +1763,7 @@
       "runs": 6,
       "firstSeen": "2026-12-27",
       "lastSeen": "2027-01-01",
-      "lift": 2.87,
+      "lift": 2.79,
       "topNeighbours": [
         {
           "id": "licht",
@@ -1754,7 +1790,7 @@
       "runs": 6,
       "firstSeen": "2026-12-27",
       "lastSeen": "2027-01-01",
-      "lift": 2.72,
+      "lift": 2.79,
       "topNeighbours": [
         {
           "id": "antwort",
@@ -1780,7 +1816,7 @@
       "runs": 6,
       "firstSeen": "2026-12-27",
       "lastSeen": "2027-01-01",
-      "lift": 2.54,
+      "lift": 2.6,
       "topNeighbours": [
         {
           "id": "vernunft",
@@ -1806,7 +1842,7 @@
       "runs": 6,
       "firstSeen": "2026-12-27",
       "lastSeen": "2027-01-01",
-      "lift": 2.85,
+      "lift": 2.75,
       "topNeighbours": [
         {
           "id": "unverfuegbarkeit",
@@ -1832,7 +1868,7 @@
       "runs": 6,
       "firstSeen": "2026-12-27",
       "lastSeen": "2027-01-01",
-      "lift": 1.85,
+      "lift": 1.9,
       "topNeighbours": [
         {
           "id": "ich-du",
@@ -1859,7 +1895,7 @@
       "runs": 6,
       "firstSeen": "2026-12-27",
       "lastSeen": "2027-01-01",
-      "lift": 8.62,
+      "lift": 8.84,
       "topNeighbours": [],
       "ripe": false,
       "missing": [
@@ -1903,7 +1939,7 @@
       "runs": 5,
       "firstSeen": "2026-12-28",
       "lastSeen": "2027-01-01",
-      "lift": 6.93,
+      "lift": 7.11,
       "topNeighbours": [
         {
           "id": "freiheit",
@@ -1931,7 +1967,7 @@
       "runs": 5,
       "firstSeen": "2026-12-28",
       "lastSeen": "2027-01-01",
-      "lift": 11.09,
+      "lift": 10.34,
       "topNeighbours": [
         {
           "id": "resonanzimperativ",
@@ -1957,7 +1993,7 @@
       "runs": 5,
       "firstSeen": "2026-12-28",
       "lastSeen": "2027-01-01",
-      "lift": 2.27,
+      "lift": 2.2,
       "topNeighbours": [],
       "ripe": false,
       "missing": [
@@ -2036,42 +2072,6 @@
       ]
     },
     {
-      "a": "lm-scheitern",
-      "b": "zwischen",
-      "evidence": 3,
-      "entries": 3,
-      "degree": 4,
-      "spread": 1,
-      "endpointSpread": 0,
-      "persistence": 3,
-      "runs": 3,
-      "firstSeen": "2026-12-30",
-      "lastSeen": "2027-01-01",
-      "lift": 7.28,
-      "topNeighbours": [
-        {
-          "id": "lm-grenze",
-          "count": 1
-        },
-        {
-          "id": "lm-spiegel",
-          "count": 1
-        },
-        {
-          "id": "transformatives-drittes",
-          "count": 1
-        },
-        {
-          "id": "vernunft",
-          "count": 1
-        }
-      ],
-      "ripe": false,
-      "missing": [
-        "endpointSpread 0.00 < 0.5"
-      ]
-    },
-    {
       "a": "andere",
       "b": "spannung",
       "evidence": 2,
@@ -2083,7 +2083,7 @@
       "runs": 3,
       "firstSeen": "2026-12-30",
       "lastSeen": "2027-01-01",
-      "lift": 6.16,
+      "lift": 6.32,
       "topNeighbours": [
         {
           "id": "klang",
@@ -2110,7 +2110,7 @@
       "runs": 3,
       "firstSeen": "2026-12-30",
       "lastSeen": "2027-01-01",
-      "lift": 3.46,
+      "lift": 3.16,
       "topNeighbours": [
         {
           "id": "ich-du",
@@ -2128,43 +2128,41 @@
     {
       "a": "bewusstsein",
       "b": "dazwischenintelligenz",
-      "evidence": 2,
-      "entries": 2,
+      "evidence": 3,
+      "entries": 3,
       "degree": 0,
       "spread": 0,
-      "endpointSpread": 1,
+      "endpointSpread": 0.918,
       "persistence": 3,
       "runs": 3,
       "firstSeen": "2026-12-30",
       "lastSeen": "2027-01-01",
-      "lift": 3.46,
+      "lift": 4.15,
       "topNeighbours": [],
       "ripe": false,
       "missing": [
         "degree 0 < 3",
-        "spread 0.00 < 0.5",
-        "evidence 2 < 3"
+        "spread 0.00 < 0.5"
       ]
     },
     {
       "a": "dazwischenintelligenz",
       "b": "erkenntnis",
-      "evidence": 2,
-      "entries": 2,
+      "evidence": 3,
+      "entries": 3,
       "degree": 0,
       "spread": 0,
-      "endpointSpread": 1,
+      "endpointSpread": 0.918,
       "persistence": 3,
       "runs": 3,
       "firstSeen": "2026-12-30",
       "lastSeen": "2027-01-01",
-      "lift": 2.41,
+      "lift": 2.99,
       "topNeighbours": [],
       "ripe": false,
       "missing": [
         "degree 0 < 3",
-        "spread 0.00 < 0.5",
-        "evidence 2 < 3"
+        "spread 0.00 < 0.5"
       ]
     },
     {
@@ -2179,7 +2177,7 @@
       "runs": 2,
       "firstSeen": "2026-12-31",
       "lastSeen": "2027-01-01",
-      "lift": 3.46,
+      "lift": 3.34,
       "topNeighbours": [
         {
           "id": "klang",
@@ -2210,7 +2208,7 @@
       "runs": 2,
       "firstSeen": "2026-12-31",
       "lastSeen": "2027-01-01",
-      "lift": 3.98,
+      "lift": 4.08,
       "topNeighbours": [
         {
           "id": "existenz",
@@ -2240,7 +2238,7 @@
       "runs": 2,
       "firstSeen": "2026-12-31",
       "lastSeen": "2027-01-01",
-      "lift": 1.57,
+      "lift": 1.5,
       "topNeighbours": [
         {
           "id": "echo",
@@ -2256,7 +2254,61 @@
         "degree 2 < 3",
         "endpointSpread 0.00 < 0.5",
         "persistence 2 < 3",
-        "evidence 1 < 3"
+        "evidence 1 < 3",
+        "lift 1.50 < 1.5"
+      ]
+    },
+    {
+      "a": "raumfaltung",
+      "b": "öffnung",
+      "evidence": 3,
+      "entries": 3,
+      "degree": 1,
+      "spread": 0,
+      "endpointSpread": 0.918,
+      "persistence": 2,
+      "runs": 2,
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
+      "lift": 5.24,
+      "topNeighbours": [
+        {
+          "id": "bewusstsein",
+          "count": 2
+        }
+      ],
+      "ripe": false,
+      "missing": [
+        "degree 1 < 3",
+        "spread 0.00 < 0.5",
+        "persistence 2 < 3"
+      ]
+    },
+    {
+      "a": "bewusstsein",
+      "b": "öffnung",
+      "evidence": 2,
+      "entries": 3,
+      "degree": 1,
+      "spread": 0,
+      "endpointSpread": 1,
+      "persistence": 2,
+      "runs": 2,
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2027-01-01",
+      "lift": 2.33,
+      "topNeighbours": [
+        {
+          "id": "raumfaltung",
+          "count": 2
+        }
+      ],
+      "ripe": false,
+      "missing": [
+        "degree 1 < 3",
+        "spread 0.00 < 0.5",
+        "persistence 2 < 3",
+        "evidence 2 < 3"
       ]
     },
     {
@@ -2271,7 +2323,7 @@
       "runs": 2,
       "firstSeen": "2026-12-31",
       "lastSeen": "2027-01-01",
-      "lift": 5.39,
+      "lift": 5.53,
       "topNeighbours": [
         {
           "id": "gelassenheit",
@@ -2287,10 +2339,10 @@
       ]
     },
     {
-      "a": "raumfaltung",
-      "b": "öffnung",
+      "a": "lm-scheitern",
+      "b": "lm-spiegel",
       "evidence": 2,
-      "entries": 2,
+      "entries": 3,
       "degree": 1,
       "spread": 0,
       "endpointSpread": 1,
@@ -2298,11 +2350,11 @@
       "runs": 2,
       "firstSeen": "2026-12-31",
       "lastSeen": "2027-01-01",
-      "lift": 3.92,
+      "lift": 8.04,
       "topNeighbours": [
         {
-          "id": "bewusstsein",
-          "count": 1
+          "id": "zwischen",
+          "count": 2
         }
       ],
       "ripe": false,
@@ -2325,67 +2377,10 @@
       "runs": 2,
       "firstSeen": "2026-12-31",
       "lastSeen": "2027-01-01",
-      "lift": 2.87,
+      "lift": 2.76,
       "topNeighbours": [
         {
           "id": "bewusstsein",
-          "count": 1
-        }
-      ],
-      "ripe": false,
-      "missing": [
-        "degree 1 < 3",
-        "spread 0.00 < 0.5",
-        "endpointSpread 0.00 < 0.5",
-        "persistence 2 < 3",
-        "evidence 1 < 3"
-      ]
-    },
-    {
-      "a": "bewusstsein",
-      "b": "öffnung",
-      "evidence": 1,
-      "entries": 2,
-      "degree": 1,
-      "spread": 0,
-      "endpointSpread": 0,
-      "persistence": 2,
-      "runs": 2,
-      "firstSeen": "2026-12-31",
-      "lastSeen": "2027-01-01",
-      "lift": 1.35,
-      "topNeighbours": [
-        {
-          "id": "raumfaltung",
-          "count": 1
-        }
-      ],
-      "ripe": false,
-      "missing": [
-        "degree 1 < 3",
-        "spread 0.00 < 0.5",
-        "endpointSpread 0.00 < 0.5",
-        "persistence 2 < 3",
-        "evidence 1 < 3",
-        "lift 1.35 < 1.5"
-      ]
-    },
-    {
-      "a": "lm-scheitern",
-      "b": "lm-spiegel",
-      "evidence": 1,
-      "entries": 2,
-      "degree": 1,
-      "spread": 0,
-      "endpointSpread": 0,
-      "persistence": 2,
-      "runs": 2,
-      "firstSeen": "2026-12-31",
-      "lastSeen": "2027-01-01",
-      "lift": 4.85,
-      "topNeighbours": [
-        {
-          "id": "zwischen",
           "count": 1
         }
       ],
@@ -2410,7 +2405,7 @@
       "runs": 2,
       "firstSeen": "2026-12-31",
       "lastSeen": "2027-01-01",
-      "lift": 1.44,
+      "lift": 1.47,
       "topNeighbours": [
         {
           "id": "wirklichkeit",
@@ -2424,7 +2419,7 @@
         "endpointSpread 0.00 < 0.5",
         "persistence 2 < 3",
         "evidence 1 < 3",
-        "lift 1.44 < 1.5"
+        "lift 1.47 < 1.5"
       ]
     },
     {
@@ -2439,7 +2434,7 @@
       "runs": 2,
       "firstSeen": "2026-12-31",
       "lastSeen": "2027-01-01",
-      "lift": 3.73,
+      "lift": 3.83,
       "topNeighbours": [],
       "ripe": false,
       "missing": [
@@ -2460,7 +2455,7 @@
       "runs": 2,
       "firstSeen": "2026-12-31",
       "lastSeen": "2027-01-01",
-      "lift": 5.83,
+      "lift": 5.98,
       "topNeighbours": [],
       "ripe": false,
       "missing": [
@@ -2482,7 +2477,7 @@
       "runs": 2,
       "firstSeen": "2026-12-31",
       "lastSeen": "2027-01-01",
-      "lift": 2.71,
+      "lift": 2.78,
       "topNeighbours": [],
       "ripe": false,
       "missing": [
@@ -2504,7 +2499,7 @@
       "runs": 2,
       "firstSeen": "2026-12-31",
       "lastSeen": "2027-01-01",
-      "lift": 1.46,
+      "lift": 1.31,
       "topNeighbours": [],
       "ripe": false,
       "missing": [
@@ -2513,7 +2508,7 @@
         "endpointSpread 0.00 < 0.5",
         "persistence 2 < 3",
         "evidence 1 < 3",
-        "lift 1.46 < 1.5"
+        "lift 1.31 < 1.5"
       ]
     },
     {
@@ -2528,7 +2523,7 @@
       "runs": 2,
       "firstSeen": "2026-12-31",
       "lastSeen": "2027-01-01",
-      "lift": 1.66,
+      "lift": 1.7,
       "topNeighbours": [],
       "ripe": false,
       "missing": [
@@ -2754,18 +2749,93 @@
         "evidence 0 < 3",
         "lift 0.00 < 1.5"
       ]
+    },
+    {
+      "a": "bewusstsein",
+      "b": "raumfaltung",
+      "evidence": 2,
+      "entries": 2,
+      "degree": 1,
+      "spread": 0,
+      "endpointSpread": 1,
+      "persistence": 1,
+      "runs": 1,
+      "firstSeen": "2027-01-01",
+      "lastSeen": "2027-01-01",
+      "lift": 3.69,
+      "topNeighbours": [
+        {
+          "id": "öffnung",
+          "count": 2
+        }
+      ],
+      "ripe": false,
+      "missing": [
+        "degree 1 < 3",
+        "spread 0.00 < 0.5",
+        "persistence 1 < 3",
+        "evidence 2 < 3"
+      ]
+    },
+    {
+      "a": "lm-spiegel",
+      "b": "zwischen",
+      "evidence": 2,
+      "entries": 2,
+      "degree": 1,
+      "spread": 0,
+      "endpointSpread": 1,
+      "persistence": 1,
+      "runs": 1,
+      "firstSeen": "2027-01-01",
+      "lastSeen": "2027-01-01",
+      "lift": 5.2,
+      "topNeighbours": [
+        {
+          "id": "lm-scheitern",
+          "count": 2
+        }
+      ],
+      "ripe": false,
+      "missing": [
+        "degree 1 < 3",
+        "spread 0.00 < 0.5",
+        "persistence 1 < 3",
+        "evidence 2 < 3"
+      ]
+    },
+    {
+      "a": "erkenntnis",
+      "b": "transformatives-drittes",
+      "evidence": 3,
+      "entries": 2,
+      "degree": 0,
+      "spread": 0,
+      "endpointSpread": 0.918,
+      "persistence": 1,
+      "runs": 1,
+      "firstSeen": "2027-01-01",
+      "lastSeen": "2027-01-01",
+      "lift": 2.81,
+      "topNeighbours": [],
+      "ripe": false,
+      "missing": [
+        "degree 0 < 3",
+        "spread 0.00 < 0.5",
+        "persistence 1 < 3"
+      ]
     }
   ],
   "stats": {
-    "curated": 553,
-    "occasions": 388,
+    "curated": 575,
+    "occasions": 398,
     "points": 20,
-    "pairs": 105,
-    "ripe": 2,
+    "pairs": 108,
+    "ripe": 4,
     "maxPersistence": 20,
     "maxDegree": 4,
     "medianDegree": 1,
     "medianSpread": 0,
-    "medianLift": 3.46
+    "medianLift": 3.51
   }
 }

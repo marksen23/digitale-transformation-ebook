@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T09:01:51.497Z",
+  "generatedAt": "2027-01-01T12:00:58.625Z",
   "buckets": [
     {
       "date": "2026-05-03",
@@ -1329,10 +1329,10 @@
       "date": "2027-01-01",
       "totalEntries": 779,
       "byStatus": {
-        "raw": 177,
-        "published": 401,
-        "approved": 152,
-        "rejected": 49
+        "approved": 174,
+        "raw": 154,
+        "rejected": 50,
+        "published": 401
       },
       "byEndpoint": {
         "enkidu": 81,
@@ -1344,7 +1344,7 @@
         "analyse": 197
       },
       "publishedRatio": 0.5147625160462131,
-      "medianWerkVoice": 0.8448377830649698,
+      "medianWerkVoice": 0.8451244901962612,
       "medianCorpusVoice": 0.8036684792364793,
       "echoRatio": 0.4249037227214377,
       "noveltyRatio": 0

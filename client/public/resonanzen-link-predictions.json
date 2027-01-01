@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T09:01:42.594Z",
+  "generatedAt": "2027-01-01T12:00:55.806Z",
   "minCooccurrence": 2,
   "candidates": [
     {
@@ -234,21 +234,6 @@
       ]
     },
     {
-      "source": "moment",
-      "target": "zwischen",
-      "cooccurrence": 6,
-      "endpoints": {
-        "path-analyse": 6
-      },
-      "sampleEntryIds": [
-        "MYCREA5Z-3BBC2A5A",
-        "MWG6GP84-8E9CA50E",
-        "MWAE3FJK-C7122206",
-        "MQARZJDV-82F077DD",
-        "MQ5B6CTT-AB0A3D97"
-      ]
-    },
-    {
       "source": "resonanzvernunft",
       "target": "spannung",
       "cooccurrence": 6,
@@ -278,37 +263,6 @@
         "MXOH4LKY-C4CE315B",
         "MXJ7Q059-6355C2AD",
         "MX966KKB-340AFE7D"
-      ]
-    },
-    {
-      "source": "moment",
-      "target": "welt",
-      "cooccurrence": 5,
-      "endpoints": {
-        "path-analyse": 3,
-        "analyse": 2
-      },
-      "sampleEntryIds": [
-        "MYCREA5Z-3BBC2A5A",
-        "MY61IU3W-291B2B49",
-        "MWP84DL5-F07ACB7E",
-        "MWHLVPL2-B591DBEC",
-        "MPCV5LR8-9AD1527C"
-      ]
-    },
-    {
-      "source": "resonanz",
-      "target": "unverfuegbarkeit",
-      "cooccurrence": 5,
-      "endpoints": {
-        "path-analyse": 5
-      },
-      "sampleEntryIds": [
-        "MYCREA5Z-3BBC2A5A",
-        "MWAE3FJK-C7122206",
-        "MQ5B6CTT-AB0A3D97",
-        "MPURYS56-11F5308C",
-        "MPUQSMLJ-1B726CC4"
       ]
     },
     {
@@ -457,6 +411,21 @@
       ]
     },
     {
+      "source": "moment",
+      "target": "zwischen",
+      "cooccurrence": 5,
+      "endpoints": {
+        "path-analyse": 5
+      },
+      "sampleEntryIds": [
+        "MWG6GP84-8E9CA50E",
+        "MWAE3FJK-C7122206",
+        "MQARZJDV-82F077DD",
+        "MQ5B6CTT-AB0A3D97",
+        "MPURYS56-11F5308C"
+      ]
+    },
+    {
       "source": "lm-scheitern",
       "target": "lm-spiegel",
       "cooccurrence": 4,
@@ -530,6 +499,21 @@
         "MASTER-5D8D2D31",
         "MX7BVXP5-0DD79817",
         "MPMSSG1X-8451DE38"
+      ]
+    },
+    {
+      "source": "moment",
+      "target": "welt",
+      "cooccurrence": 4,
+      "endpoints": {
+        "analyse": 2,
+        "path-analyse": 2
+      },
+      "sampleEntryIds": [
+        "MY61IU3W-291B2B49",
+        "MWP84DL5-F07ACB7E",
+        "MWHLVPL2-B591DBEC",
+        "MPCV5LR8-9AD1527C"
       ]
     },
     {
@@ -694,6 +678,20 @@
       ]
     },
     {
+      "source": "resonanz",
+      "target": "unverfuegbarkeit",
+      "cooccurrence": 4,
+      "endpoints": {
+        "path-analyse": 4
+      },
+      "sampleEntryIds": [
+        "MWAE3FJK-C7122206",
+        "MQ5B6CTT-AB0A3D97",
+        "MPURYS56-11F5308C",
+        "MPUQSMLJ-1B726CC4"
+      ]
+    },
+    {
       "source": "dazwischenintelligenz",
       "target": "erkenntnis",
       "cooccurrence": 3,
@@ -748,21 +746,6 @@
         "MYCRELW2-2AB0722F",
         "MY8GW6VV-D9842D79",
         "MWP82B5U-9D2E9F77"
-      ]
-    },
-    {
-      "source": "welt",
-      "target": "wirklichkeit",
-      "cooccurrence": 3,
-      "endpoints": {
-        "path-analyse": 1,
-        "analyse": 1,
-        "dialog": 1
-      },
-      "sampleEntryIds": [
-        "MYCREA5Z-3BBC2A5A",
-        "MYBB84TS-9D260B16",
-        "MX7BWMYZ-E0819B9E"
       ]
     },
     {
@@ -1424,19 +1407,6 @@
       ]
     },
     {
-      "source": "wirklichkeit",
-      "target": "zwischen",
-      "cooccurrence": 2,
-      "endpoints": {
-        "path-analyse": 1,
-        "analyse": 1
-      },
-      "sampleEntryIds": [
-        "MYCREA5Z-3BBC2A5A",
-        "MPH4R3SE-C224ACED"
-      ]
-    },
-    {
       "source": "lm-begegnung",
       "target": "raum",
       "cooccurrence": 2,
@@ -1508,6 +1478,19 @@
       "sampleEntryIds": [
         "MYBB84TS-9D260B16",
         "MWCB1U09-5D282206"
+      ]
+    },
+    {
+      "source": "welt",
+      "target": "wirklichkeit",
+      "cooccurrence": 2,
+      "endpoints": {
+        "analyse": 1,
+        "dialog": 1
+      },
+      "sampleEntryIds": [
+        "MYBB84TS-9D260B16",
+        "MX7BWMYZ-E0819B9E"
       ]
     },
     {
@@ -2359,8 +2342,8 @@
     }
   ],
   "stats": {
-    "totalPairs": 582,
-    "candidatesCount": 173,
+    "totalPairs": 572,
+    "candidatesCount": 172,
     "existingEdges": 134,
     "maxCooccurrence": 33
   }
