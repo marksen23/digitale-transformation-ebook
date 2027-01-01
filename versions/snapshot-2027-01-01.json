@@ -1,8 +1,8 @@
 {
   "date": "2027-01-01",
-  "generatedAt": "2027-01-01T12:01:07.458Z",
-  "commit": "f5ef0ef1501f701eba2665d3607ad301b196e369",
-  "triggeredBy": "c08faf0d3dd9f826f6aefb75c7af75460f1e3d46",
+  "generatedAt": "2027-01-01T12:03:41.440Z",
+  "commit": "b1174a74d5abb4d62187aad477dded89747bf489",
+  "triggeredBy": "296b7a61d578eb4ca688883ad77c09fa073d867c",
   "filesChecked": 789,
   "aggregates": {
     "byEndpoint": {
@@ -24,10 +24,10 @@
     "orphanNodeIds": [
       "809b3f92"
     ],
-    "danglingLinks": 5,
+    "danglingLinks": 0,
     "redundantDuplicates": 0
   },
   "errors": 0,
-  "warnings": 18,
+  "warnings": 13,
   "recovery": false
 }

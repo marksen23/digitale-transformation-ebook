@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2027-01-01T12:00:38.462Z",
+  "generatedAt": "2027-01-01T12:03:08.616Z",
   "filesChecked": 789,
   "errors": 0,
-  "warnings": 18,
+  "warnings": 13,
   "issues": [
     {
       "level": "warning",
@@ -81,36 +81,6 @@
       "file": "content/resonanzen/raw/enkidu/2026-08-28-MTDDMUMA-CCA9033A.md",
       "rule": "content-hash-mismatch",
       "detail": "expected 471d3055ca8a2ec9, computed 12f5dbb844451853 — Tampering oder nachträgliche Edit?"
-    },
-    {
-      "level": "warning",
-      "file": "index:MYBBB4G1-4878097F",
-      "rule": "rejected-link",
-      "detail": "related → 'MYCRD98F-D7FAF221' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MXOH6MY4-956ED17C",
-      "rule": "rejected-link",
-      "detail": "nearDuplicates → 'MYCRD98F-D7FAF221' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MX7BT179-B1CAB37B",
-      "rule": "rejected-link",
-      "detail": "related → 'MYCRD98F-D7FAF221' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MWZEIECW-C3021790",
-      "rule": "rejected-link",
-      "detail": "related → 'MYCRD98F-D7FAF221' zeigt auf rejected Eintrag"
-    },
-    {
-      "level": "warning",
-      "file": "index:MP2LIW43-E8ADC59E",
-      "rule": "rejected-link",
-      "detail": "nearDuplicates → 'MYCRD98F-D7FAF221' zeigt auf rejected Eintrag"
     }
   ],
   "aggregates": {
@@ -133,7 +103,7 @@
     "orphanNodeIds": [
       "809b3f92"
     ],
-    "danglingLinks": 5,
+    "danglingLinks": 0,
     "redundantDuplicates": 0
   }
 }
