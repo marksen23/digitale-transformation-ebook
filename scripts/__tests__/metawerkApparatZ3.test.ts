@@ -8,6 +8,7 @@ import { afterAll, describe, expect, it } from "vitest";
 import { istKripkeGegenmodell, parseFormel } from "../metawerk/apparat/logik";
 import { loadApparat } from "../metawerk/apparat/store";
 import {
+  ID_RE,
   doppelteBefunde,
   hashText,
   renderArgument,
@@ -215,6 +216,19 @@ describe("Ein Befund je Prüfung", () => {
     const neuer = (await lauf("z3-modus-ponens", SPAETER)).befunde;
     expect(trenneVorhandene(neuer, [{ ...b, status: "verworfen" }]).neu).toEqual([]);
     expect(trenneVorhandene(neuer, [{ ...b, pruefart: "extraktion" }]).neu).toEqual(neuer);
+  }, 20000);
+
+  it("gibt jedem Befund eine ID, die das ID-Format besteht, auch wenn der Schnitt auf einem Bindestrich endet", async () => {
+    // „arg-konstitution-ohne-symmetrie-“ ist genau 32 Zeichen: Am 01.01.2027
+    // schrieb das Kommando dafür eine ID mit „--“, die die Validierung abwies.
+    const bestand = loadApparat(path.join(FIX, "z3-modus-ponens"));
+    const argumente = bestand.dateien.flatMap(d =>
+      d.rec.kind === "argument" ? [{ ...(d.rec as ArgumentRecord), id: "ARG-konstitution-ohne-symmetrie", version: 3 }] : []
+    );
+    const r = await pruefeAuftrag({ argumente, thesen: [], jetzt: JETZT, prinzipienVersion: 1 });
+    expect(r.befunde.map(b => b.ziel)).toEqual(["ARG-konstitution-ohne-symmetrie@v3"]);
+    expect(r.befunde[0]!.id).toMatch(ID_RE.befund);
+    expect(r.befunde[0]!.id).not.toContain("--");
   }, 20000);
 
   it("meldet im Bestand den späteren von zwei gleichen Befunden, nicht den ersten", async () => {
