@@ -110,7 +110,12 @@ unabhängige Belege.
         eine zweite Fassung mit Formeln als Entwurf (01.01.2027). Der eine Satz kommt aus dem Werk
         (was symmetrisch heißt), der andere ist ein Grundsatz (Markus, Wortlaut nach Vorschlag).
         Z3 rechnet bei beiden gültig relativ zu den Prämissen; offen, bis die Lesart bestätigt ist.
-  - [ ] Lesart beider `@v2` bestätigen, Befunde schreiben, Brückensätze und neue Fassungen
+  - [x] Lesart beider Fassungen bestätigt (01.01.2027, Markus), je `@v3`, `raw`. Z3: beide gültig
+        relativ zu den Prämissen.
+  - [ ] `pruefen --schreiben` legt für JEDES formalisierte Argument einen Befund an, auch für die
+        zwei, die schon einen haben (die ID trägt den Zeitstempel). Vor dem nächsten Schreiben:
+        Befunde überspringen, deren Ziel und Eingabe-Hash schon im Bestand stehen.
+  - [ ] Befunde schreiben, Brückensätze und neue Fassungen
         freigeben (Markus). Die zweite Fassung hat eine Prämisse mehr und ist damit ein anderer
         Schluss: sie löst `@v1` nicht ab. Sollen nicht beide im Gang stehen, `@v1` verwerfen.
 - [ ] Ausgabe A2, wenn genug Neues geprüft ist
