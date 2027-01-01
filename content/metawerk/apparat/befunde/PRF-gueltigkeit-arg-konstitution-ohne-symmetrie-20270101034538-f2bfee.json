@@ -11,7 +11,7 @@
   "ts": "2027-01-01T03:45:38.494Z",
   "herkunft": "meta-rekonstruktion",
   "model": "keines",
-  "status": "raw",
+  "status": "aufgenommen",
   "apparatprinzipien_version": 1,
   "content_hash": "711c741fc0be6dbe",
   "audit_trail": [
@@ -21,6 +21,20 @@
       "actor": "metawerk-pipeline",
       "content_hash": "711c741fc0be6dbe",
       "notiz": "M3 Z3, gültig relativ zu Prämissen, keine bestätigte Wahrheit des Satzes"
+    },
+    {
+      "event": "status-changed",
+      "ts": "2027-01-01T14:37:39.765Z",
+      "actor": "Markus",
+      "from": "raw",
+      "to": "geprueft"
+    },
+    {
+      "event": "status-changed",
+      "ts": "2027-01-01T14:37:41.230Z",
+      "actor": "Markus",
+      "from": "geprueft",
+      "to": "aufgenommen"
     }
   ],
   "z3": {
