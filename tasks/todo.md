@@ -104,8 +104,8 @@ unabhängige Belege.
         Z3: beide gültig relativ zu den Prämissen.
   - [x] Befunde geschrieben (zwei `PRF-gueltigkeit-…`, `raw`) und beide `@v3` auf `aufgenommen`
         (01.01.2027, Markus). Im öffentlichen Gang stehen jetzt die formalisierten Fassungen.
-  - [ ] Die zwei Befunde freigeben (Markus). Erst dann zeigt die Seite am Argument
-        „gültig relativ zu Prämissen“: der Export lässt einen Befund nur mit `aufgenommen` durch.
+  - [x] Die zwei Befunde freigegeben (01.01.2027, Markus). Die Seite zeigt an beiden Argumenten
+        „gültig relativ zu Prämissen“. Die Formeln selbst zeigt die Seite nicht; sie stehen im Artefakt.
   - [ ] `konstitution-ohne-symmetrie` und `antwort-entsteht-im-zwischen`: in Aussagenlogik nicht
         gültig, solange der Satz fehlt, den die Karte als offenen Schritt nennt. Eine bestätigte
         Ungültigkeit macht die CI rot; erst die fehlende Prämisse, dann die Formel.

@@ -2,7 +2,7 @@
   "art": "begruendungsgang",
   "fassung": 1,
   "hinweis": "Formale Prüfungen sind gültig relativ zu Prämissen.",
-  "anzahl": 76,
+  "anzahl": 78,
   "thesen": [
     {
       "id": "THS-als-gestaltungsprinzip-verlangt-der-resonanzimpe@v2",
@@ -980,6 +980,52 @@
   ],
   "einwaende": [],
   "erwiderungen": [],
-  "befunde": [],
+  "befunde": [
+    {
+      "id": "PRF-gueltigkeit-arg-friktionslosigkeit-aus-den-d-20270101024732-2d0b74",
+      "status": "aufgenommen",
+      "pruefart": "formale-gueltigkeit",
+      "ergebnis": "gueltig-relativ-zu-praemissen",
+      "reproduzierbar": true,
+      "ziel": "ARG-friktionslosigkeit-aus-den-drei-bedingungen@v3",
+      "rahmen": "gültig relativ zu Prämissen",
+      "kennzeichnung": "gültig relativ zu Prämissen",
+      "z3": {
+        "lesart": "bestaetigt",
+        "notation": "aussagenlogik",
+        "hinweis": "Gültig relativ zu den Prämissen: Prämissen und die Negation der Folgerung sind gemeinsam unerfüllbar. Das ist kein Beweis, dass die Folgerung unabhängig von den Prämissen besteht.",
+        "formeln": {
+          "praemissen": [
+            "Res → W ∧ I ∧ O",
+            "Ant → W ∧ I ∧ O"
+          ],
+          "folgerung": "¬W → ¬Res"
+        }
+      }
+    },
+    {
+      "id": "PRF-gueltigkeit-arg-resonantes-handeln-aus-den-d-20270101024732-4afcf2",
+      "status": "aufgenommen",
+      "pruefart": "formale-gueltigkeit",
+      "ergebnis": "gueltig-relativ-zu-praemissen",
+      "reproduzierbar": true,
+      "ziel": "ARG-resonantes-handeln-aus-den-drei-bedingungen@v3",
+      "rahmen": "gültig relativ zu Prämissen",
+      "kennzeichnung": "gültig relativ zu Prämissen",
+      "z3": {
+        "lesart": "bestaetigt",
+        "notation": "aussagenlogik",
+        "hinweis": "Gültig relativ zu den Prämissen: Prämissen und die Negation der Folgerung sind gemeinsam unerfüllbar. Das ist kein Beweis, dass die Folgerung unabhängig von den Prämissen besteht.",
+        "formeln": {
+          "praemissen": [
+            "Res → W ∧ I ∧ O",
+            "Ant → W ∧ I ∧ O",
+            "H → Ant"
+          ],
+          "folgerung": "H → W ∧ I ∧ O"
+        }
+      }
+    }
+  ],
   "offen": []
 }
