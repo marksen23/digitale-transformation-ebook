@@ -538,7 +538,11 @@
       "werkVoiceScore": 0.8772285920378232,
       "corpusVoiceScore": 0.8357305665430202,
       "conceptVoiceScore": 0.8020214911537948,
-      "conceptAnchor": "schatten"
+      "conceptAnchor": "schatten",
+      "ai_score": 3,
+      "ai_score_reason": "Sprachlich zwar nah am Werkton, verbleibt die Ausführung jedoch im rein paraphrasierenden Referieren bekannter Versatzstücke ohne gedankliche Fortführung.",
+      "ai_score_at": "2027-01-01T11:58:04.885Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MYCRCKNX-13FEC7E7",
