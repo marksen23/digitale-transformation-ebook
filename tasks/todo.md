@@ -106,9 +106,13 @@ unabhängige Belege.
         (01.01.2027, Markus). Im öffentlichen Gang stehen jetzt die formalisierten Fassungen.
   - [x] Die zwei Befunde freigegeben (01.01.2027, Markus). Die Seite zeigt an beiden Argumenten
         „gültig relativ zu Prämissen“. Die Formeln selbst zeigt die Seite nicht; sie stehen im Artefakt.
-  - [ ] `konstitution-ohne-symmetrie` und `antwort-entsteht-im-zwischen`: in Aussagenlogik nicht
-        gültig, solange der Satz fehlt, den die Karte als offenen Schritt nennt. Eine bestätigte
-        Ungültigkeit macht die CI rot; erst die fehlende Prämisse, dann die Formel.
+  - [x] `konstitution-ohne-symmetrie` und `antwort-entsteht-im-zwischen`: je ein Brückensatz und
+        eine zweite Fassung mit Formeln als Entwurf (01.01.2027). Der eine Satz kommt aus dem Werk
+        (was symmetrisch heißt), der andere ist ein Grundsatz (Markus, Wortlaut nach Vorschlag).
+        Z3 rechnet bei beiden gültig relativ zu den Prämissen; offen, bis die Lesart bestätigt ist.
+  - [ ] Lesart beider `@v2` bestätigen, Befunde schreiben, Brückensätze und neue Fassungen
+        freigeben (Markus). Die zweite Fassung hat eine Prämisse mehr und ist damit ein anderer
+        Schluss: sie löst `@v1` nicht ab. Sollen nicht beide im Gang stehen, `@v1` verwerfen.
 - [ ] Ausgabe A2, wenn genug Neues geprüft ist
 
 ## Bewusst nicht jetzt
