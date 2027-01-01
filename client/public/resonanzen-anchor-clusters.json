@@ -1,6 +1,20 @@
 {
-  "generatedAt": "2026-12-31T21:11:41.628Z",
+  "generatedAt": "2027-01-01T09:01:50.916Z",
   "clusters": [
+    {
+      "anchor": "chapter:teil4",
+      "endpoint": "chapter",
+      "variantIds": [
+        "MYCRGVIU-94A4E797",
+        "MOPY7TLU-566F01C0",
+        "MOPY5F6J-9469E3BE",
+        "MOPL410P-D988678B"
+      ],
+      "lastVariantTs": "2027-01-01T08:59:00.630Z",
+      "masterId": "MASTER-12D94089",
+      "masterTs": "2026-11-06T22:28:40.902Z",
+      "masterStale": true
+    },
     {
       "anchor": "dialog:lm-spiegel+zeit+sein+werden",
       "endpoint": "dialog",
@@ -374,19 +388,6 @@
       "masterStale": false
     },
     {
-      "anchor": "chapter:teil4",
-      "endpoint": "chapter",
-      "variantIds": [
-        "MOPY7TLU-566F01C0",
-        "MOPY5F6J-9469E3BE",
-        "MOPL410P-D988678B"
-      ],
-      "lastVariantTs": "2026-05-03T15:51:52.482Z",
-      "masterId": "MASTER-12D94089",
-      "masterTs": "2026-11-06T22:28:40.902Z",
-      "masterStale": false
-    },
-    {
       "anchor": "chapter:band3-kap5",
       "endpoint": "chapter",
       "variantIds": [
@@ -397,6 +398,42 @@
       "lastVariantTs": "2026-04-27T15:14:21.282Z",
       "masterId": "MASTER-556F1581",
       "masterTs": "2026-11-11T16:41:48.453Z",
+      "masterStale": false
+    },
+    {
+      "anchor": "dialog:dazwischenintelligenz+erkenntnis",
+      "endpoint": "dialog",
+      "variantIds": [
+        "MYCRFWQ3-7A769D1C",
+        "MY8GYVW0-00B7FEAC"
+      ],
+      "lastVariantTs": "2027-01-01T08:58:15.531Z",
+      "masterId": null,
+      "masterTs": null,
+      "masterStale": false
+    },
+    {
+      "anchor": "dialog:erkenntnis+transformatives-drittes",
+      "endpoint": "dialog",
+      "variantIds": [
+        "MYCRFL2X-5A57D2D9",
+        "MY8GYK2E-84D7BE27"
+      ],
+      "lastVariantTs": "2027-01-01T08:58:00.441Z",
+      "masterId": null,
+      "masterTs": null,
+      "masterStale": false
+    },
+    {
+      "anchor": "dialog:bewusstsein+dazwischenintelligenz",
+      "endpoint": "dialog",
+      "variantIds": [
+        "MYCRF9CF-3BCA1769",
+        "MY8GXKNM-F2DA0766"
+      ],
+      "lastVariantTs": "2027-01-01T08:57:45.231Z",
+      "masterId": null,
+      "masterTs": null,
       "masterStale": false
     },
     {
@@ -845,9 +882,9 @@
     }
   ],
   "stats": {
-    "totalAnchors": 391,
-    "withMultipleVariants": 62,
+    "totalAnchors": 400,
+    "withMultipleVariants": 65,
     "withMaster": 57,
-    "staleMasters": 0
+    "staleMasters": 1
   }
 }

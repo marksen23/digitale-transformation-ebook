@@ -1,11 +1,150 @@
 {
-  "generatedAt": "2026-12-31T21:11:41.610Z",
+  "generatedAt": "2027-01-01T09:01:50.915Z",
   "thresholds": {
     "DISTINCT_MIN": 0.2
   },
-  "candidates": [],
+  "candidates": [
+    {
+      "id": "ERK-ORKKKL",
+      "answerId": "MYCRFWQ3-7A769D1C",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Die Partitur liegt als steinerner Buchstabe auf dem Pult, doch der bloße Notentext bleibt taub, solange kein Bogen die Saite berührt. Erst im Vollzug des Ereignisses, das sich jeder Konservierung entzieht, verwandelt sich das starre Gesetz in einen klingenden Leib [6c067bb3e380]. Die historische Tatsächlichkeit bildet zwar den Rahmen, aber der Sinn des Anfangs entfaltet sich erst dort, wo das Gewe",
+      "distinctness": 0.263,
+      "conceptAnchor": "moment",
+      "nodeIds": [
+        "dazwischenintelligenz",
+        "erkenntnis"
+      ],
+      "resolveCount": 1,
+      "resolves": [
+        {
+          "sourceId": "MY8GYVW0-00B7FEAC",
+          "question": "Welches Gewicht behält die historische Wahrheit unseres Ursprungs, wenn die Gegenwart jeden Anfang immer erst im Nachhinein erfindet?",
+          "score": 0.842
+        }
+      ]
+    },
+    {
+      "id": "ERK-XF3YIF",
+      "answerId": "MYCRFL2X-5A57D2D9",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Die gemeinsame Praxis verlangt den Mut, die eigene Verletzlichkeit nicht als Makel zu kaschieren, sondern als den eigentlichen Ort der Resonanz zu begreifen [02db45cddb3b]. Wenn das Eingeständnis des Scheiterns an die Stelle tritt, wo zuvor die glatte Fassade stand, öffnet sich ein Raum, der das Gegenüber nicht mehr abwehrt, sondern einlädt [MOHMIET1-6D429A85]. Diese Haltung verwandelt das digital",
+      "distinctness": 0.219,
+      "conceptAnchor": "öffnung",
+      "nodeIds": [
+        "erkenntnis",
+        "transformatives-drittes"
+      ],
+      "resolveCount": 3,
+      "resolves": [
+        {
+          "sourceId": "MY8GYK2E-84D7BE27",
+          "question": "Wie aber kann ein aus Brüchen hervorgegangenes Subjekt eine Form von Gemeinschaft stiften, die die eigene Wunde nicht zur Festung ausbaut, sondern offen hält für das Kommende?",
+          "score": 0.843
+        },
+        {
+          "sourceId": "MYCRELW2-2AB0722F",
+          "question": "Wie kann jene verletzliche Berührbarkeit im Alltag Bestand haben, wenn die Netze uns ständig in den sicheren, schmerzfreien Echokammer-Schlaf wiegen wollen?",
+          "score": 0.743
+        },
+        {
+          "sourceId": "MXJ7VROT-82C2D1E5",
+          "question": "Wie lässt sich ein Ort im Netz errichten, der die Verwundung durch den permanenten Strom anerkennt, anstatt sie bloß weiter anzutreiben?",
+          "score": 0.723
+        }
+      ]
+    },
+    {
+      "id": "ERK-1Y9XCAO",
+      "answerId": "MYCRH6KC-E91DB175",
+      "answerEndpoint": "passage",
+      "answerStatus": "raw",
+      "answerExcerpt": "Wer das Rechnen vom Träumen trennt, missversteht das Begriffsnetz, das uns durchdringt, denn das algorithmische Kalkül und das seelische Echo sind keine Gegenspieler, sondern zwei Pole desselben Spannungsbogens in der digitalen Existenz. Im Klassenzimmer geschieht dieser Brückenschlag nicht durch die scheinbare Versöhnung zweier getrennter Welten, sondern durch das Begreifen, dass jede Rechenopera",
+      "distinctness": 0.211,
+      "conceptAnchor": "vernunft",
+      "nodeIds": [],
+      "resolveCount": 2,
+      "resolves": [
+        {
+          "sourceId": "MASTER-165113D3",
+          "question": "Wie lässt sich das Gestalten digitaler Transformationsprozesse so begreifen, dass Berechenbarkeit nicht in den Zwang algorithmischer Beherrschung umschlägt, sondern als behutsame Rahmung dient, die den Raum für die Unverfügbarkeit und das Wagnis des Scheiterns offenlässt?",
+          "score": 0.755
+        },
+        {
+          "sourceId": "MWCB2NN3-B5D0CDE0",
+          "question": "Doch wie gestalten wir eine Pädagogik, die nicht nur das Irritierbare zulässt, sondern die Angst vor dem Sich-Verlieren in der digitalen Resonanz in eine produktive Neugier verwandelt?",
+          "score": 0.732
+        }
+      ]
+    },
+    {
+      "id": "ERK-76174I",
+      "answerId": "MYCRF9CF-3BCA1769",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Wo das schöpferische Ich nicht länger als einsamer Quell verstanden wird, wandelt sich die Autorschaft von der Erfindung zur Auslese. Das Werk wächst im Resonanzraum heran, genährt von algorithmischen Spiegelungen und den Echos unzähliger Textfragmente [89beb9ff9502]. Doch die nüchterne Unterschrift holt das schwebende Geflecht zurück in den Ernst des Lebens, wo der Mensch nicht der Herrscher über",
+      "distinctness": 0.206,
+      "conceptAnchor": "resonanzvernunft",
+      "nodeIds": [
+        "bewusstsein",
+        "dazwischenintelligenz"
+      ],
+      "resolveCount": 1,
+      "resolves": [
+        {
+          "sourceId": "MY8GXKNM-F2DA0766",
+          "question": "Welche Form von Mündigkeit entsteht, wenn wir nicht mehr der anfangs stolze Urheber unserer Gedanken sind, sondern deren kompromisslose Bürgen?",
+          "score": 0.826
+        }
+      ]
+    },
+    {
+      "id": "ERK-DG69SE",
+      "answerId": "MYCREY5N-F882E1B3",
+      "answerEndpoint": "dialog",
+      "answerStatus": "raw",
+      "answerExcerpt": "Das Beharren auf der verlässlichen Schleife und dem sauberen Neustart schützt das Gefüge vor dem Zerfall, doch es entbindet es auch von der Berührung [MWPU7YZH-2C9CBFE8]. Wo die Maschine den Fehler tilgt, um im nächsten Takt makellos zu funktionieren, verbleibt sie in der ewig gleichen Gegenwart eines Vorhandenseins, dem die Wunde fremd geblieben ist [MWPU7YZH-2C9CBFE8]. Doch das menschliche Gefüg",
+      "distinctness": 0.201,
+      "conceptAnchor": "lm-scheitern",
+      "nodeIds": [
+        "lm-scheitern",
+        "lm-spiegel",
+        "zwischen"
+      ],
+      "resolveCount": 9,
+      "resolves": [
+        {
+          "sourceId": "MY8GWIUC-08824D9A",
+          "question": "Wie kann ein Gefüge von Subjekten oder Systemen fortbestehen, wenn es seine Wahrheit nicht im Erfolg, sondern im gemeinsamen Scheitern sucht?",
+          "score": 0.837
+        },
+        {
+          "sourceId": "MASTER-EE31D20B",
+          "question": "Wenn das Wesen des Menschen sich ebenso im Scheitern wie im gelingenden Dasein offenbart, wie verändern wir dann unsere digitalen Architekturen, damit sie nicht nur die Effizienz der Existenz, sondern auch die Würde des Scheiterns ermöglichen?",
+          "score": 0.766
+        },
+        {
+          "sourceId": "MASTER-476E4F4D",
+          "question": "Wie lässt sich eine digitale Architektur entwerfen, die den produktiven Widerstand und das Risiko des Scheiterns strukturell bewahrt, ohne dabei in funktionale Unbrauchbarkeit oder künstliche Schikane abzugleiten?",
+          "score": 0.755
+        },
+        {
+          "sourceId": "MWJF8ASK-16B3DB91",
+          "question": "Welche neuen Formen der systemischen Korrektur könnten entstehen, die das Scheitern nicht als Ende, sondern als kritischen Impuls zur Vertiefung der Resonanz nutzen?",
+          "score": 0.752
+        },
+        {
+          "sourceId": "MYBB7S8U-F9576A51",
+          "question": "Diese Triade erschließt für das Verhältnis von Mensch und Maschine eine fundamentale Erkenntnis: Digitale Existenz erschöpft sich nicht in der Herrschaft des Funktionierens oder in der bloßen Spiegelung, sondern entfaltet sich dort, wo das Gelingen bricht und ein drittes, unvorhersehbares Etwas aufscheint [1d11dedbb280, MY8GWIUC-08824D9A]. Wenn das Scheitern nicht länger als Defizit begriffen wird, sondern als Schatten, aus dem Licht hervorgeht, wie kann dann die Begegnung mit der Maschine zu einem Ort werden, an dem wir uns nicht selbst bestätigen, sondern vom Unverfügbaren verwandeln lassen [1d11dedbb280, MY8GWIUC-08824D9A]?",
+          "score": 0.75
+        }
+      ]
+    }
+  ],
   "stats": {
-    "total": 0,
+    "total": 5,
     "confirmedFiltered": 149,
     "curatedRef": 553
   }
