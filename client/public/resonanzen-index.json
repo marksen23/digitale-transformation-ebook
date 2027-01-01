@@ -90,7 +90,11 @@
       "werkVoiceScore": 0.810027026075916,
       "corpusVoiceScore": 0.8447547839817737,
       "conceptVoiceScore": 0.7634838259879283,
-      "conceptAnchor": "lm-verwandlung"
+      "conceptAnchor": "lm-verwandlung",
+      "ai_score": 3,
+      "ai_score_reason": "Trotz werkgerechtem Vokabular verbleibt die Prosa in einer unselbstständigen Paraphrase ohne eigenen denkerischen Schritt, abgeschlossen mit einer gängigen KI-Schlussformel.",
+      "ai_score_at": "2027-01-01T11:56:34.251Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MYCRGLF0-E2F5AC50",
