@@ -255,7 +255,11 @@
       "werkVoiceScore": 0.8177628980519296,
       "corpusVoiceScore": 0.7576981791557881,
       "conceptVoiceScore": 0.6766213611930311,
-      "conceptAnchor": "resonanzvernunft"
+      "conceptAnchor": "resonanzvernunft",
+      "ai_score": 3,
+      "ai_score_reason": "Sprachlich werknah und fehlerfrei, fehlt dem Text der eigene neue Gedankenschritt; er erschöpft sich im bloßen Umschreiben der vorgegebenen Bürgschaft.",
+      "ai_score_at": "2027-01-01T11:57:12.517Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MYCREY5N-F882E1B3",
