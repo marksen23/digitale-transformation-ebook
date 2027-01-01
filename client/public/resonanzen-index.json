@@ -185,7 +185,11 @@
       "werkVoiceScore": 0.7468403825734186,
       "corpusVoiceScore": 0.6622670529785266,
       "conceptVoiceScore": 0.6684358121808327,
-      "conceptAnchor": "moment"
+      "conceptAnchor": "moment",
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort verharrt trotz klangvoller Bildsprache in der Paraphrase des Resonanzbegriffs und löst das Problem des Ursprungs nicht dialektisch ein.",
+      "ai_score_at": "2027-01-01T11:56:56.578Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MYCRFL2X-5A57D2D9",
