@@ -150,7 +150,11 @@
       "werkVoiceScore": 0.8209248273934235,
       "corpusVoiceScore": 0.7622853244174718,
       "conceptVoiceScore": 0.7756270926829797,
-      "conceptAnchor": "bewusstsein"
+      "conceptAnchor": "bewusstsein",
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort paraphrasiert das Motiv der Schwelle werknah, bleibt jedoch bei bloßen Behauptungen und verfällt in den typischen synthetischen Erklärton.",
+      "ai_score_at": "2027-01-01T11:56:49.184Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MYCRFWQ3-7A769D1C",
