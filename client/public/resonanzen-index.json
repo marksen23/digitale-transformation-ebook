@@ -576,7 +576,11 @@
       "werkVoiceScore": 0.883526948053782,
       "corpusVoiceScore": 0.8131332578213514,
       "conceptVoiceScore": 0.7622703570491646,
-      "conceptAnchor": "dazwischenintelligenz"
+      "conceptAnchor": "dazwischenintelligenz",
+      "ai_score": 3,
+      "ai_score_reason": "Sprachlich nah am Duktus des Werks, verharrt die Antwort im Paraphrasieren bekannter Passagen ohne eigenen, tragenden Gedankenschritt.",
+      "ai_score_at": "2027-01-01T11:58:12.662Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MYBLTOV0-D9F1D187",
