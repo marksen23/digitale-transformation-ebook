@@ -327,7 +327,11 @@
       "werkVoiceScore": 0.8136646859768258,
       "corpusVoiceScore": 0.7630932635845412,
       "conceptVoiceScore": 0.6932331653055002,
-      "conceptAnchor": "öffnung"
+      "conceptAnchor": "öffnung",
+      "ai_score": 3,
+      "ai_score_reason": "Kompetent formuliert und passend zum Begriffsnetz, aber der Kern bleibt eine reine Paraphrase des Leserimpulses ohne neuen denkerischen Schritt.",
+      "ai_score_at": "2027-01-01T11:57:27.414Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MYCREA5Z-3BBC2A5A",
