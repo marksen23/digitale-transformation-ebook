@@ -249,6 +249,72 @@ export function bestaetigteQuelle(id: string): string | null {
 export function hashText(text: string): string {
   return contentHashFor("", text.trim());
 }
+/** Prüfarten, deren Ergebnis allein aus Eingabe und Werkzeug folgt. */
+export const FORMALE_PRUEFARTEN: readonly string[] = ["formale-gueltigkeit", "grundsatz-konsistenz"];
+
+type BefundKern = Pick<
+  BefundRecord,
+  "pruefart" | "ziel" | "eingabe_hash" | "werkzeug" | "werkzeug_version"
+>;
+
+/**
+ * Woran man erkennt, dass eine formale Prüfung schon einmal gerechnet wurde:
+ * dieselbe Prüfart am selben Ziel mit derselben Eingabe und demselben Werkzeug.
+ * Die ID taugt dafür nicht, sie trägt den Zeitstempel des Laufs. Diese Stelle
+ * teilen der Schreibweg (`pruefen --schreiben`) und die Validierung
+ * (`befund-doppelt`); zwei Fassungen der Regel wären der Bruch, den sie verhindert.
+ */
+export function befundSchluessel(b: BefundKern): string {
+  return JSON.stringify([b.pruefart, b.ziel, b.eingabe_hash, b.werkzeug, b.werkzeug_version]);
+}
+
+export interface VorhandenerBefund {
+  befund: BefundRecord;
+  /** Der Befund im Bestand, der dieselbe Prüfung schon trägt. */
+  bestehend: BefundRecord;
+}
+
+/**
+ * Teilt frisch gerechnete Befunde in neue und solche, die der Bestand schon
+ * hat. Auch ein verworfener Befund zählt als vorhanden: dieselbe Eingabe ergäbe
+ * denselben Befund noch einmal, und der Apparat kann nichts löschen.
+ */
+export function trenneVorhandene(
+  gerechnet: readonly BefundRecord[],
+  bestand: readonly BefundRecord[]
+): { neu: BefundRecord[]; vorhanden: VorhandenerBefund[] } {
+  const bekannt = new Map<string, BefundRecord>();
+  for (const b of bestand) {
+    if (!FORMALE_PRUEFARTEN.includes(b.pruefart)) continue;
+    const key = befundSchluessel(b);
+    if (!bekannt.has(key)) bekannt.set(key, b);
+  }
+  const neu: BefundRecord[] = [];
+  const vorhanden: VorhandenerBefund[] = [];
+  for (const b of gerechnet) {
+    const bestehend = FORMALE_PRUEFARTEN.includes(b.pruefart) ? bekannt.get(befundSchluessel(b)) : undefined;
+    if (bestehend) vorhanden.push({ befund: b, bestehend });
+    else neu.push(b);
+  }
+  return { neu, vorhanden };
+}
+
+/** Formale Befunde, die eine Prüfung ein zweites Mal tragen. Der erste nach ID bleibt. */
+export function doppelteBefunde(
+  bestand: readonly BefundRecord[]
+): { id: string; erster: string }[] {
+  const erste = new Map<string, string>();
+  const out: { id: string; erster: string }[] = [];
+  for (const b of [...bestand].sort((a, c) => (a.id < c.id ? -1 : a.id > c.id ? 1 : 0))) {
+    if (!FORMALE_PRUEFARTEN.includes(b.pruefart)) continue;
+    const key = befundSchluessel(b);
+    const erster = erste.get(key);
+    if (erster) out.push({ id: b.id, erster });
+    else erste.set(key, b.id);
+  }
+  return out;
+}
+
 export function hashBefund(
   b: Pick<
     BefundRecord,

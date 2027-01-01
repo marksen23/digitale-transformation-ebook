@@ -8,13 +8,21 @@ import { afterAll, describe, expect, it } from "vitest";
 import { istKripkeGegenmodell, parseFormel } from "../metawerk/apparat/logik";
 import { loadApparat } from "../metawerk/apparat/store";
 import {
+  doppelteBefunde,
   hashText,
   renderArgument,
   renderBefund,
+  trenneVorhandene,
+  type ApparatDatei,
   type ArgumentRecord,
+  type BefundRecord,
   type TheseRecord,
 } from "../metawerk/apparat/schema";
-import { validateApparat } from "../metawerk/apparat/validate";
+import {
+  apparatKontextAusRepo,
+  validateApparat,
+  validateApparatBestand,
+} from "../metawerk/apparat/validate";
 import {
   pruefeAuftrag,
   z3Beenden,
@@ -28,13 +36,13 @@ afterAll(async () => {
   await z3Beenden();
 });
 
-async function lauf(name: string): Promise<PruefErgebnis> {
+async function lauf(name: string, jetzt = JETZT): Promise<PruefErgebnis> {
   const bestand = loadApparat(path.join(FIX, name));
   expect(bestand.probleme, bestand.probleme.map(p => p.detail).join("\n")).toEqual([]);
   return pruefeAuftrag({
     argumente: bestand.dateien.flatMap(d => (d.rec.kind === "argument" ? [d.rec as ArgumentRecord] : [])),
     thesen: bestand.dateien.flatMap(d => (d.rec.kind === "these" ? [d.rec as TheseRecord] : [])),
-    jetzt: JETZT,
+    jetzt,
     prinzipienVersion: 1,
   });
 }
@@ -165,5 +173,75 @@ describe("Z3", () => {
     if (!box.ok || !p.ok) throw new Error("Formel");
     expect(istKripkeGegenmodell([box.formel], p.formel, modell)).toBe(true);
     expect(modell.belegung.P?.[modell.auswertungswelt]).toBe(false);
+  }, 20000);
+});
+
+/**
+ * Die ID eines Befunds trägt den Zeitstempel des Laufs. Ein zweiter Lauf
+ * rechnet dasselbe und bekäme eine neue ID: ohne diese Regel legte
+ * `pruefen --schreiben` jeden Befund ein zweites Mal an (gemessen am
+ * 01.01.2027: vier formalisierte Argumente, zwei davon schon mit Befund, das
+ * Kommando wollte vier schreiben). Der Apparat kann nichts löschen.
+ */
+describe("Ein Befund je Prüfung", () => {
+  const SPAETER = "2026-12-19T09:30:00.000Z";
+
+  it("schreibt einen Befund nicht ein zweites Mal, auch unter neuer ID", async () => {
+    const erster = (await lauf("z3-modus-ponens")).befunde;
+    const zweiter = (await lauf("z3-modus-ponens", SPAETER)).befunde;
+    expect(zweiter[0]?.id).not.toBe(erster[0]?.id);
+    const { neu, vorhanden } = trenneVorhandene(zweiter, erster);
+    expect(neu).toEqual([]);
+    expect(vorhanden.map(v => v.bestehend.id)).toEqual([erster[0]!.id]);
+  }, 20000);
+
+  it("schreibt, was der Bestand noch nicht trägt", async () => {
+    const bestand = (await lauf("z3-modus-ponens")).befunde;
+    const andere = (await lauf("z3-bejahung-des-nachsatzes", SPAETER)).befunde;
+    expect(trenneVorhandene(andere, bestand).neu).toEqual(andere);
+    expect(trenneVorhandene(andere, []).neu).toEqual(andere);
+  }, 20000);
+
+  it("rechnet neu, wenn Eingabe oder Werkzeug sich ändern", async () => {
+    const b = (await lauf("z3-modus-ponens")).befunde[0]!;
+    const neuer = (await lauf("z3-modus-ponens", SPAETER)).befunde;
+    expect(trenneVorhandene(neuer, [{ ...b, eingabe_hash: "0".repeat(16) }]).neu).toEqual(neuer);
+    expect(trenneVorhandene(neuer, [{ ...b, werkzeug_version: "0.0.0" }]).neu).toEqual(neuer);
+    expect(trenneVorhandene(neuer, [{ ...b, ziel: "ARG-anderes@v1" }]).neu).toEqual(neuer);
+  }, 20000);
+
+  it("zählt auch einen verworfenen Befund als vorhanden, ein Protokoll nicht", async () => {
+    const b = (await lauf("z3-modus-ponens")).befunde[0]!;
+    const neuer = (await lauf("z3-modus-ponens", SPAETER)).befunde;
+    expect(trenneVorhandene(neuer, [{ ...b, status: "verworfen" }]).neu).toEqual([]);
+    expect(trenneVorhandene(neuer, [{ ...b, pruefart: "extraktion" }]).neu).toEqual(neuer);
+  }, 20000);
+
+  it("meldet im Bestand den späteren von zwei gleichen Befunden, nicht den ersten", async () => {
+    const a = (await lauf("z3-modus-ponens")).befunde[0]!;
+    const b = (await lauf("z3-modus-ponens", SPAETER)).befunde[0]!;
+    expect(doppelteBefunde([b, a])).toEqual([{ id: b.id, erster: a.id }]);
+    expect(doppelteBefunde([a])).toEqual([]);
+  }, 20000);
+
+  it("lässt die Validierung einen doppelten Befund nicht durch", async () => {
+    const a = (await lauf("z3-modus-ponens")).befunde[0]!;
+    const b = (await lauf("z3-modus-ponens", SPAETER)).befunde[0]!;
+    const datei = (r: BefundRecord): ApparatDatei => {
+      const text = renderBefund(r);
+      return {
+        file: `/nirgends/befunde/${r.id}.json`,
+        rel: `befunde/${r.id}.json`,
+        text,
+        fm: JSON.parse(text) as Record<string, unknown>,
+        rec: r,
+      };
+    };
+    const regeln = (recs: BefundRecord[]): string[] =>
+      validateApparatBestand({ dateien: recs.map(datei), probleme: [] }, apparatKontextAusRepo(), 1)
+        .filter(p => p.regel === "befund-doppelt")
+        .map(p => `${p.schwere}:${p.id}`);
+    expect(regeln([a, b])).toEqual([`fehler:${b.id}`]);
+    expect(regeln([a])).toEqual([]);
   }, 20000);
 });
