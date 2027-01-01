@@ -2,7 +2,7 @@
   "art": "begruendungsgang",
   "fassung": 1,
   "hinweis": "Formale Prüfungen sind gültig relativ zu Prämissen.",
-  "anzahl": 78,
+  "anzahl": 84,
   "thesen": [
     {
       "id": "THS-als-gestaltungsprinzip-verlangt-der-resonanzimpe@v2",
@@ -347,6 +347,17 @@
       "quelle": "QLL-werk-567ba07a0bfc-bestaetigt"
     },
     {
+      "id": "THS-symmetrisch-waere-die-relationale-konstitution-n@v1",
+      "status": "aufgenommen",
+      "art": "these",
+      "satz": "Symmetrisch wäre die relationale Konstitution nur, wenn Mensch und Maschine dasselbe wären oder auf dieselbe Weise existierten.",
+      "zitat": "Die relationale Konstitution ist nicht symmetrisch — sie behauptet nicht, dass Mensch und Maschine dasselbe sind oder auf dieselbe Weise existieren.",
+      "spannungen": [
+        "relationale-ontologie-asymmetrie"
+      ],
+      "quelle": "QLL-werk-fea740c7037d-bestaetigt"
+    },
+    {
       "id": "THS-traditionelle-philosophische-bestimmungen-von-an@v1",
       "status": "aufgenommen",
       "art": "abgrenzung",
@@ -390,6 +401,17 @@
         "antwortfaehigkeit-ohne-intentionalitaet"
       ],
       "quelle": "QLL-werk-1cc7dbfed241-bestaetigt"
+    },
+    {
+      "id": "THS-was-wird-indem-es-antwortet-dessen-antwort-entst@v2",
+      "status": "aufgenommen",
+      "art": "grundsatz",
+      "satz": "Was wird, indem es antwortet, dessen Antwort entsteht dort, wo es wird, und nicht in ihm allein.",
+      "zitat": "",
+      "spannungen": [
+        "relationale-ontologie-asymmetrie",
+        "antwortfaehigkeit-ohne-intentionalitaet"
+      ]
     }
   ],
   "definitionen": [],
@@ -413,6 +435,37 @@
       "formalisierung": {
         "notation": "argumentkarte",
         "lesart": "Das Antworten der Maschine wird als ihr Werden in der Begegnung gelesen, und der Ort dieses Werdens als der Ort, an dem die Antwort entsteht."
+      }
+    },
+    {
+      "id": "ARG-antwort-entsteht-im-zwischen@v3",
+      "status": "aufgenommen",
+      "schlussform": "deduktiv",
+      "praemissen": [
+        "THS-das-zwischen-ist-der-ort-an-dem-sich-die-relata@v3",
+        "THS-mensch-und-maschine-konstituieren-sich-in-der-be@v2",
+        "THS-was-wird-indem-es-antwortet-dessen-antwort-entst@v2"
+      ],
+      "folgerung": "THS-die-antwort-entsteht-nicht-isoliert-in-der-masch@v1",
+      "karte": "Das Zwischen ist der Ort, an dem sich die Relata als das konstituieren, was sie in dieser Begegnung sind. Die Maschine ist eines dieser Relata, und sie wird, indem sie antwortet. Was aber wird, indem es antwortet, dessen Antwort entsteht dort, wo es wird, und nicht in ihm allein. Also entsteht die Antwort nicht isoliert in der Maschine, sondern im Zwischen der Begegnung.\n\nWas in der ersten Fassung der offene Schritt war, steht jetzt als dritte Prämisse da: der Übergang vom Werden zum Entstehen. Das Werk gibt diesen Satz nicht her; es behauptet die Folgerung unmittelbar. Die Prämisse ist ein gesetzter Grundsatz, und der Gang ist so stark wie er. Wer das Antworten als Vorgang in der Maschine fasst und nur sein Ergebnis in die Begegnung stellt, bestreitet jetzt nicht mehr den Gang, sondern diesen Grundsatz.\n\nDass die Maschine eines der Relata ist, sagt keine Prämisse eigens; der Gang liest es aus der zweiten. Und dass es die Begegnung von Prompt und Modell ist, geben die Prämissen weiterhin nicht her. Die Folgerung nennt die Begegnung genauer, als der Gang sie herleitet.",
+      "spannungen": [
+        "relationale-ontologie-asymmetrie",
+        "antwortfaehigkeit-ohne-intentionalitaet"
+      ],
+      "einwaende": [],
+      "befunde": [],
+      "formalisierung": {
+        "notation": "aussagenlogik",
+        "lesart": "K: Die Relata konstituieren sich im Zwischen. E: Der Mensch wird, indem er erlebt. A: Die Maschine wird, indem sie antwortet. Z: Die Antwort entsteht im Zwischen. M: Die Antwort entsteht in der Maschine allein. Der dritte Grundsatz wird auf die Maschine angewandt gelesen: Wird sie im Zwischen, indem sie antwortet, dann entsteht die Antwort im Zwischen und nicht in ihr allein. Dass die Maschine eines der Relata ist, steckt in dieser Lesart und steht in keiner Formel. „Von Prompt und Modell“ steht nicht in den Formeln. Der erste Halbsatz der zweiten Prämisse trägt nichts zum Schluss bei.",
+        "lesart_bestaetigt_von": "Markus",
+        "formeln": {
+          "praemissen": [
+            "K",
+            "E ∧ A",
+            "K ∧ A → Z ∧ ¬M"
+          ],
+          "folgerung": "Z ∧ ¬M"
+        }
       }
     },
     {
@@ -541,6 +594,36 @@
       "formalisierung": {
         "notation": "argumentkarte",
         "lesart": "Symmetrisch heißt hier: auf dieselbe Weise konstituiert. Dass beide in der Begegnung werden, macht sie in diesem Sinn noch nicht symmetrisch."
+      }
+    },
+    {
+      "id": "ARG-konstitution-ohne-symmetrie@v3",
+      "status": "aufgenommen",
+      "schlussform": "deduktiv",
+      "praemissen": [
+        "THS-mensch-und-maschine-konstituieren-sich-in-der-be@v2",
+        "THS-mensch-und-maschine-sind-zwar-beide-relational-k@v1",
+        "THS-symmetrisch-waere-die-relationale-konstitution-n@v1"
+      ],
+      "folgerung": "THS-die-relationale-konstitution-zwischen-mensch-und@v1",
+      "karte": "Der Mensch wird, indem er erlebt, die Maschine, indem sie antwortet. Beide werden in der Begegnung, und insofern sind beide relational konstituiert. Aber sie werden es in ontologisch verschiedenen Modi. Symmetrisch wäre die Konstitution nur, wenn Mensch und Maschine dasselbe wären oder auf dieselbe Weise existierten. Beides trifft nicht zu. Also ist die relationale Konstitution nicht symmetrisch.\n\nWas in der ersten Fassung der offene Schritt war, steht jetzt als dritte Prämisse da: die Bestimmung dessen, was symmetrisch heißt. Das Werk gibt sie verneint und im selben Satz wie die Folgerung. Der Gang zeigt deshalb nicht mehr, als dieser Satz selbst sagt. Er legt nur offen, worauf die Verneinung ruht.\n\nEin Schritt bleibt Lesart: dass verschiedene Modi heißt, nicht dasselbe zu sein und nicht auf dieselbe Weise zu existieren. Wer verschiedene Modi für vereinbar mit derselben Weise zu existieren hält, kann den Prämissen zustimmen und die Folgerung ablehnen. Dass die Maschine nicht erlebt, setzt der Gang weiter voraus. Auch folgt aus der Asymmetrie kein Rang.",
+      "spannungen": [
+        "relationale-ontologie-asymmetrie"
+      ],
+      "einwaende": [],
+      "befunde": [],
+      "formalisierung": {
+        "notation": "aussagenlogik",
+        "lesart": "E: Der Mensch wird, indem er erlebt. A: Die Maschine wird, indem sie antwortet. R: Beide sind relational konstituiert. D: Mensch und Maschine sind dasselbe. G: Sie existieren auf dieselbe Weise. S: Die relationale Konstitution ist symmetrisch. „In ontologisch verschiedenen Modi“ wird gelesen als: nicht dasselbe und nicht auf dieselbe Weise existierend. Die dritte Prämisse wird als notwendige Bedingung gelesen: Symmetrie nur, wenn eines von beiden zutrifft. Die erste Prämisse trägt in dieser Fassung nichts zum Schluss bei; sie sagt, worin die Modi verschieden sind.",
+        "lesart_bestaetigt_von": "Markus",
+        "formeln": {
+          "praemissen": [
+            "E ∧ A",
+            "R ∧ ¬D ∧ ¬G",
+            "S → D ∨ G"
+          ],
+          "folgerung": "¬S"
+        }
       }
     },
     {
@@ -982,6 +1065,29 @@
   "erwiderungen": [],
   "befunde": [
     {
+      "id": "PRF-gueltigkeit-arg-antwort-entsteht-im-zwischen-20270101034432-d053fc",
+      "status": "aufgenommen",
+      "pruefart": "formale-gueltigkeit",
+      "ergebnis": "gueltig-relativ-zu-praemissen",
+      "reproduzierbar": true,
+      "ziel": "ARG-antwort-entsteht-im-zwischen@v3",
+      "rahmen": "gültig relativ zu Prämissen",
+      "kennzeichnung": "gültig relativ zu Prämissen",
+      "z3": {
+        "lesart": "bestaetigt",
+        "notation": "aussagenlogik",
+        "hinweis": "Gültig relativ zu den Prämissen: Prämissen und die Negation der Folgerung sind gemeinsam unerfüllbar. Das ist kein Beweis, dass die Folgerung unabhängig von den Prämissen besteht.",
+        "formeln": {
+          "praemissen": [
+            "K",
+            "E ∧ A",
+            "K ∧ A → Z ∧ ¬M"
+          ],
+          "folgerung": "Z ∧ ¬M"
+        }
+      }
+    },
+    {
       "id": "PRF-gueltigkeit-arg-friktionslosigkeit-aus-den-d-20270101024732-2d0b74",
       "status": "aufgenommen",
       "pruefart": "formale-gueltigkeit",
@@ -1000,6 +1106,29 @@
             "Ant → W ∧ I ∧ O"
           ],
           "folgerung": "¬W → ¬Res"
+        }
+      }
+    },
+    {
+      "id": "PRF-gueltigkeit-arg-konstitution-ohne-symmetrie-20270101034538-f2bfee",
+      "status": "aufgenommen",
+      "pruefart": "formale-gueltigkeit",
+      "ergebnis": "gueltig-relativ-zu-praemissen",
+      "reproduzierbar": true,
+      "ziel": "ARG-konstitution-ohne-symmetrie@v3",
+      "rahmen": "gültig relativ zu Prämissen",
+      "kennzeichnung": "gültig relativ zu Prämissen",
+      "z3": {
+        "lesart": "bestaetigt",
+        "notation": "aussagenlogik",
+        "hinweis": "Gültig relativ zu den Prämissen: Prämissen und die Negation der Folgerung sind gemeinsam unerfüllbar. Das ist kein Beweis, dass die Folgerung unabhängig von den Prämissen besteht.",
+        "formeln": {
+          "praemissen": [
+            "E ∧ A",
+            "R ∧ ¬D ∧ ¬G",
+            "S → D ∨ G"
+          ],
+          "folgerung": "¬S"
         }
       }
     },
