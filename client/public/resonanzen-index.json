@@ -460,7 +460,11 @@
       "werkVoiceScore": 0.8763164424341334,
       "corpusVoiceScore": 0.8439758466111202,
       "conceptVoiceScore": 0.7669004602916523,
-      "conceptAnchor": "entfremdung"
+      "conceptAnchor": "entfremdung",
+      "ai_score": 3,
+      "ai_score_reason": "Zwar stilistisch nah am Werkduktus, erschöpft sich der Text jedoch in einer ordnenden Paraphrase bekannter Motive ohne eigenständigen denkerischen Schritt.",
+      "ai_score_at": "2027-01-01T11:57:50.218Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MYCRD98F-D7FAF221",
