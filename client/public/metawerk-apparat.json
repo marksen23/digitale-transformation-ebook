@@ -437,7 +437,7 @@
       }
     },
     {
-      "id": "ARG-friktionslosigkeit-aus-den-drei-bedingungen@v1",
+      "id": "ARG-friktionslosigkeit-aus-den-drei-bedingungen@v3",
       "status": "aufgenommen",
       "schlussform": "deduktiv",
       "praemissen": [
@@ -452,8 +452,16 @@
       "einwaende": [],
       "befunde": [],
       "formalisierung": {
-        "notation": "argumentkarte",
-        "lesart": "Der Widerstand, den ein Interface beseitigt, wird als die Widerständigkeit gelesen, die Resonanz verlangt."
+        "notation": "aussagenlogik",
+        "lesart": "Res: Resonanz liegt vor. Ant: etwas ist Antwort und nicht Echo. W, I, O: Widerständigkeit, Irritierbarkeit, Offenheit liegen vor. Vom ersten Grundsatz ist nur „notwendig“ gefasst, „nicht hinreichend“ nicht. Resonante Erkenntnis und Resonanz werden gleich gelesen. Der Widerstand, den ein Interface beseitigt, wird als die Widerständigkeit gelesen, die Resonanz verlangt. „Zerstört die Ermöglichungsbedingung“ wird gelesen als: ohne Widerständigkeit keine Resonanz. Dass friktionsloses Design Widerständigkeit tatsächlich beseitigt, steht nicht in den Formeln. Die zweite Prämisse trägt in dieser Fassung nichts zum Schluss bei.",
+        "lesart_bestaetigt_von": "Markus",
+        "formeln": {
+          "praemissen": [
+            "Res → W ∧ I ∧ O",
+            "Ant → W ∧ I ∧ O"
+          ],
+          "folgerung": "¬W → ¬Res"
+        }
       }
     },
     {
@@ -577,7 +585,7 @@
       }
     },
     {
-      "id": "ARG-resonantes-handeln-aus-den-drei-bedingungen@v1",
+      "id": "ARG-resonantes-handeln-aus-den-drei-bedingungen@v3",
       "status": "aufgenommen",
       "schlussform": "deduktiv",
       "praemissen": [
@@ -593,8 +601,17 @@
       "einwaende": [],
       "befunde": [],
       "formalisierung": {
-        "notation": "argumentkarte",
-        "lesart": "Die drei Bedingungen der Erkenntniskritik gelten auch für das Handeln, weil das Handeln selbst als Antwort bestimmt ist."
+        "notation": "aussagenlogik",
+        "lesart": "Res: Resonanz liegt vor. Ant: etwas ist Antwort und nicht Echo. H: ein Handeln ist resonant. W, I, O: Widerständigkeit, Irritierbarkeit, Offenheit liegen vor. Der dritte Grundsatz wird gelesen als: Resonantes Handeln ist Antwort. Der zweite als: Antwort verlangt die Verbindung der drei Bedingungen. Die drei Bedingungen der Erkenntniskritik gelten damit auch für das Handeln, weil das Handeln selbst als Antwort bestimmt ist. „Im digitalen Kontext“ und „gegenüber der Technologie“ stehen nicht in den Formeln: Der Schluss gilt allgemein, das Digitale ist ein Fall davon. Die erste Prämisse trägt in dieser Fassung nichts zum Schluss bei.",
+        "lesart_bestaetigt_von": "Markus",
+        "formeln": {
+          "praemissen": [
+            "Res → W ∧ I ∧ O",
+            "Ant → W ∧ I ∧ O",
+            "H → Ant"
+          ],
+          "folgerung": "H → W ∧ I ∧ O"
+        }
       }
     },
     {

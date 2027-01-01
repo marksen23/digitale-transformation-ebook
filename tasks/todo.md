@@ -102,7 +102,10 @@ unabhängige Belege.
         gültig relativ zu den Prämissen; das Ergebnis bleibt offen, bis die Lesart bestätigt ist.
   - [x] Lesart der beiden Formalisierungen bestätigt (01.01.2027, Markus), je `@v3`, `raw`.
         Z3: beide gültig relativ zu den Prämissen.
-  - [ ] Befund schreiben (`pnpm metawerk apparat pruefen --schreiben`) und die beiden `@v3` freigeben (Markus)
+  - [x] Befunde geschrieben (zwei `PRF-gueltigkeit-…`, `raw`) und beide `@v3` auf `aufgenommen`
+        (01.01.2027, Markus). Im öffentlichen Gang stehen jetzt die formalisierten Fassungen.
+  - [ ] Die zwei Befunde freigeben (Markus). Erst dann zeigt die Seite am Argument
+        „gültig relativ zu Prämissen“: der Export lässt einen Befund nur mit `aufgenommen` durch.
   - [ ] `konstitution-ohne-symmetrie` und `antwort-entsteht-im-zwischen`: in Aussagenlogik nicht
         gültig, solange der Satz fehlt, den die Karte als offenen Schritt nennt. Eine bestätigte
         Ungültigkeit macht die CI rot; erst die fehlende Prämisse, dann die Formel.

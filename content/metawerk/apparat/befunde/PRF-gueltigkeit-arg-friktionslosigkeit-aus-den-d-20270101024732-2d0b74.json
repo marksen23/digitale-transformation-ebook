@@ -1,0 +1,39 @@
+{
+  "id": "PRF-gueltigkeit-arg-friktionslosigkeit-aus-den-d-20270101024732-2d0b74",
+  "pruefart": "formale-gueltigkeit",
+  "ergebnis": "gueltig-relativ-zu-praemissen",
+  "werkzeug": "z3",
+  "werkzeug_version": "5.5.0.0 a73b5d76aeb833b3e5a7cc4be0d5d4a300994b6c z3-5.5.0",
+  "eingabe_hash": "2d0b74afd31b8d4b",
+  "ziel": "ARG-friktionslosigkeit-aus-den-drei-bedingungen@v3",
+  "reproduzierbar": true,
+  "vorlaeufig": true,
+  "ts": "2027-01-01T02:47:32.613Z",
+  "herkunft": "meta-rekonstruktion",
+  "model": "keines",
+  "status": "raw",
+  "apparatprinzipien_version": 1,
+  "content_hash": "727e4d9ea9d648ee",
+  "audit_trail": [
+    {
+      "event": "created",
+      "ts": "2027-01-01T02:47:32.613Z",
+      "actor": "metawerk-pipeline",
+      "content_hash": "727e4d9ea9d648ee",
+      "notiz": "M3 Z3, gültig relativ zu Prämissen, keine bestätigte Wahrheit des Satzes"
+    }
+  ],
+  "z3": {
+    "lesart": "bestaetigt",
+    "rechnung": "gueltig-relativ-zu-praemissen",
+    "hinweis": "Gültig relativ zu den Prämissen: Prämissen und die Negation der Folgerung sind gemeinsam unerfüllbar. Das ist kein Beweis, dass die Folgerung unabhängig von den Prämissen besteht.",
+    "notation": "aussagenlogik",
+    "formeln": {
+      "praemissen": [
+        "Res → W ∧ I ∧ O",
+        "Ant → W ∧ I ∧ O"
+      ],
+      "folgerung": "¬W → ¬Res"
+    }
+  }
+}

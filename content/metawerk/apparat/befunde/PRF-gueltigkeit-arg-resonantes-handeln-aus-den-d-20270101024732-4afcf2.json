@@ -1,0 +1,40 @@
+{
+  "id": "PRF-gueltigkeit-arg-resonantes-handeln-aus-den-d-20270101024732-4afcf2",
+  "pruefart": "formale-gueltigkeit",
+  "ergebnis": "gueltig-relativ-zu-praemissen",
+  "werkzeug": "z3",
+  "werkzeug_version": "5.5.0.0 a73b5d76aeb833b3e5a7cc4be0d5d4a300994b6c z3-5.5.0",
+  "eingabe_hash": "4afcf206f7247e04",
+  "ziel": "ARG-resonantes-handeln-aus-den-drei-bedingungen@v3",
+  "reproduzierbar": true,
+  "vorlaeufig": true,
+  "ts": "2027-01-01T02:47:32.613Z",
+  "herkunft": "meta-rekonstruktion",
+  "model": "keines",
+  "status": "raw",
+  "apparatprinzipien_version": 1,
+  "content_hash": "5d73ce33805cf984",
+  "audit_trail": [
+    {
+      "event": "created",
+      "ts": "2027-01-01T02:47:32.613Z",
+      "actor": "metawerk-pipeline",
+      "content_hash": "5d73ce33805cf984",
+      "notiz": "M3 Z3, gültig relativ zu Prämissen, keine bestätigte Wahrheit des Satzes"
+    }
+  ],
+  "z3": {
+    "lesart": "bestaetigt",
+    "rechnung": "gueltig-relativ-zu-praemissen",
+    "hinweis": "Gültig relativ zu den Prämissen: Prämissen und die Negation der Folgerung sind gemeinsam unerfüllbar. Das ist kein Beweis, dass die Folgerung unabhängig von den Prämissen besteht.",
+    "notation": "aussagenlogik",
+    "formeln": {
+      "praemissen": [
+        "Res → W ∧ I ∧ O",
+        "Ant → W ∧ I ∧ O",
+        "H → Ant"
+      ],
+      "folgerung": "H → W ∧ I ∧ O"
+    }
+  }
+}
