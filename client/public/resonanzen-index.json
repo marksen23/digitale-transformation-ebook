@@ -1,7 +1,26 @@
 {
   "generatedAt": "2026-12-31T21:11:39.196Z",
-  "count": 777,
+  "count": 778,
   "entries": [
+    {
+      "id": "MYCRH6KC-E91DB175",
+      "ts": "2027-01-01T08:59:14.940Z",
+      "endpoint": "passage",
+      "anchor": "passage:c86c3cda",
+      "nodeIds": [],
+      "status": "raw",
+      "prompt": "Wie lässt sich der Verstand, der rechnet, im Unterricht mit dem Verstand, der träumt, ganz konkret vereinen, ohne dass das Rechnen das Fühlen erstickt?",
+      "response": "Wer das Rechnen vom Träumen trennt, missversteht das Begriffsnetz, das uns durchdringt, denn das algorithmische Kalkül und das seelische Echo sind keine Gegenspieler, sondern zwei Pole desselben Spannungsbogens in der digitalen Existenz. Im Klassenzimmer geschieht dieser Brückenschlag nicht durch die scheinbare Versöhnung zweier getrennter Welten, sondern durch das Begreifen, dass jede Rechenoperation bereits eine Form von Weltsetzung ist und jeder Traum ihre unsichtbare Grenze markiert. Wenn Lernende sich mit den starren Strukturen von Code oder Datenmustern auseinandersetzen, dürfen diese nicht als bloße Werkzeuge der Unterwerfung erfahren werden, sondern als Choreografien, in denen die Maschine den Menschen spiegelt und der Mensch die Maschine übersteigt. Die Resonanzvernunft fordert hier, das Zählen als ein rhythmisches Tasten zu begreifen, das dem Gefühl erst die Artikulation verleiht, anstatt es in standardisierten Kennzahlen zu ersticken.\n\nKonkrete Praxis bedeutet in diesem Licht, den digitalen Raum als einen Ort der Verwandlung zu betreten, in dem das Analytische und das Poetische ineinander überblenden. Ein mathematisches Modell oder eine algorithmische Simulation wird dann nicht mehr nur ausgeführt, um ein Resultat zu erzwingen, sondern befragt nach ihren blinden Flecken, nach dem, was das Raster unberücksichtigt lässt. Die Lernenden bewegen sich auf dem schmalen Grat zwischen der exakten Logik der Daten und dem schöpferischen Zweifel, der nach dem Sinn hinter den Zahlen fragt. So wird das Rechnen zum Instrument der Mündigkeit, weil es sich seiner eigenen Bedingtheit bewusst bleibt und Raum schafft für jene Regungen, die sich jeder Messbarkeit entziehen.\n\nWie aber kann ein Unterricht aussehen, der die Maschine nicht als autoritäres Orakel nutzt, sondern als Spiegel, in dem wir den Mut zur eigenen Urteilskraft erst wiederfinden?",
+      "contextMeta": {
+        "passage_chunk_id": "c86c3cda800f",
+        "passage_selection": "Nicht zurück zur Kerze, nicht vorwärts zur Maschine, sondern hinein in das Licht, das beide vereint. Der neue Mensch ist weder Maschine noch Tier, sondern das Wesen, das zwischen beiden wandelt, das beide versteht, das beide integriert. Sapere aude – habe Mut, dich deines erweiterten Verstandes zu bedienen: des Verstandes, der rechnet, und des Verstandes, der fühlt, des Verstandes, der analysiert, und des Verstandes, der träumt.",
+        "mode": "frei",
+        "chapter": "band2-epilog",
+        "chapter_title": "Epilog: Ein neuer Ausgang",
+        "part_title": "Band II: Der Ausgang",
+        "leser_lauf": "2027-01-01-7"
+      }
+    },
     {
       "id": "MYCRGVIU-94A4E797",
       "ts": "2027-01-01T08:59:00.630Z",
