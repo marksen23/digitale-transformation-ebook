@@ -25,7 +25,11 @@
       "werkVoiceScore": 0.8314489008072948,
       "corpusVoiceScore": 0.8014948237375671,
       "conceptVoiceScore": 0.7153016851069499,
-      "conceptAnchor": "dialog"
+      "conceptAnchor": "dialog",
+      "ai_score": 3,
+      "ai_score_reason": "Sprachlich nah am Werk, bleibt die Ausführung jedoch rein paraphrasierend und verfehlt mangels eigenständiger Gedankenherleitung die Schwelle zum Buchniveau.",
+      "ai_score_at": "2027-01-01T11:56:18.217Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MYCRH6KC-E91DB175",
