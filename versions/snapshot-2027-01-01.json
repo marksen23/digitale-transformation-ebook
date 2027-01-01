@@ -1,0 +1,33 @@
+{
+  "date": "2027-01-01",
+  "generatedAt": "2027-01-01T12:03:41.440Z",
+  "commit": "b1174a74d5abb4d62187aad477dded89747bf489",
+  "triggeredBy": "296b7a61d578eb4ca688883ad77c09fa073d867c",
+  "filesChecked": 789,
+  "aggregates": {
+    "byEndpoint": {
+      "analyse": 197,
+      "chapter": 81,
+      "dialog": 208,
+      "passage": 31,
+      "path-analyse": 104,
+      "enkidu": 81,
+      "graph-chat": 77,
+      "translate": 10
+    },
+    "byStatus": {
+      "published": 404,
+      "approved": 175,
+      "raw": 160,
+      "rejected": 50
+    },
+    "orphanNodeIds": [
+      "809b3f92"
+    ],
+    "danglingLinks": 0,
+    "redundantDuplicates": 0
+  },
+  "errors": 0,
+  "warnings": 13,
+  "recovery": false
+}

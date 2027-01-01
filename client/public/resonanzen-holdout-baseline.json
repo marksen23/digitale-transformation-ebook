@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T08:41:32.277Z",
+  "generatedAt": "2027-01-01T09:01:42.569Z",
   "baseline": {
     "MPF4FISZ-67000E01": {
       "neighbors": [
@@ -752,6 +752,14 @@
         "MWP83WJ0-89C4CB03"
       ],
       "computedAt": "2026-12-31T08:41:32.076Z"
+    },
+    "MYCRDXQK-612DE17A": {
+      "neighbors": [
+        "MYBB8SZ3-54231A3D",
+        "MWCB1U09-5D282206",
+        "MPNDAPRT-D64D197A"
+      ],
+      "computedAt": "2027-01-01T09:01:42.338Z"
     }
   }
 }

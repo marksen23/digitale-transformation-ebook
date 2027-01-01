@@ -120,9 +120,12 @@ unabhängige Belege.
         geschrieben (beide gültig relativ zu Prämissen, `raw`). Dabei fiel auf: der Kürzel-Schnitt
         der Befund-ID endete bei „konstitution-ohne-symmetrie“ auf einem Bindestrich, die ID trug
         „--“ und fiel durch das ID-Format. Behoben, und das Kommando prüft die ID vor dem Schreiben.
-  - [ ] Befunde, Brückensätze und neue Fassungen
-        freigeben (Markus). Die zweite Fassung hat eine Prämisse mehr und ist damit ein anderer
-        Schluss: sie löst `@v1` nicht ab. Sollen nicht beide im Gang stehen, `@v1` verwerfen.
+  - [x] Befunde, Brückensätze und neue Fassungen freigegeben (Markus, 01.01.2027): Symmetrie-Satz,
+        Grundsatz „Was wird, indem es antwortet …“, beide `@v3`, beide Befunde auf `aufgenommen`.
+        Artefakt 78 → 84 Einträge, 14 Argumente, 4 Befunde.
+  - [ ] Offen (Markus): `ARG-konstitution-ohne-symmetrie@v1` und `ARG-antwort-entsteht-im-zwischen@v1`
+        stehen weiter im Gang, neben `@v3`. Die neue Fassung hat eine Prämisse mehr und ist damit
+        ein anderer Schluss: sie löst `@v1` nicht ab. Sollen nicht beide stehen, `@v1` verwerfen.
 - [x] Erster Lauf zu Teil V, Schattenlicht und Weltfaltung (#319): acht Sätze, sechs Quellen, zwei berichtigt
 - [ ] Teil V, Schattenlicht: Sätze freigeben, sechs Werkstellen bestätigen, zwei Vorfassungen verwerfen (Markus)
 - [ ] Ausgabe A2, wenn genug Neues geprüft ist
