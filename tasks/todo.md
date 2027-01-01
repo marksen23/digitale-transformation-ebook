@@ -123,6 +123,8 @@ unabhängige Belege.
   - [ ] Befunde, Brückensätze und neue Fassungen
         freigeben (Markus). Die zweite Fassung hat eine Prämisse mehr und ist damit ein anderer
         Schluss: sie löst `@v1` nicht ab. Sollen nicht beide im Gang stehen, `@v1` verwerfen.
+- [x] Erster Lauf zu Teil V, Schattenlicht und Weltfaltung (#319): acht Sätze, sechs Quellen, zwei berichtigt
+- [ ] Teil V, Schattenlicht: Sätze freigeben, sechs Werkstellen bestätigen, zwei Vorfassungen verwerfen (Markus)
 - [ ] Ausgabe A2, wenn genug Neues geprüft ist
 
 ## Bewusst nicht jetzt
