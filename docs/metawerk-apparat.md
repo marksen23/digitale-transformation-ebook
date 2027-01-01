@@ -225,6 +225,7 @@ läuft bei einem Pull Request beides mit `--base HEAD^1`.
 | `zirkeldefinition` | Fehler | Kreis im Definitionsgraphen: Kante vom Definiens zu jedem `verwendete_termini`-Eintrag |
 | `modalitaet` | Warnung | Nur bei `raw`: Das Zitat hält eine Aussage offen („kann“, „muss nicht“, „scheint“), der Satz nicht. Verwirft nichts, steht aber im Entwurfs-PR. Wortliste in `modalitaet.ts` |
 | `unbegruendete-praemisse` | Warnung | Prämisse ist in ihrer geltenden Fassung weder `grundsatz` noch Folgerung eines nicht verworfenen Arguments |
+| `befund-doppelt` | Fehler | Zwei formale Befunde (`formale-gueltigkeit`, `grundsatz-konsistenz`) mit gleicher Prüfart, gleichem Ziel, gleichem `eingabe_hash` und gleichem Werkzeug. Der spätere nach ID fällt. Auch ein verworfener zählt. |
 | `doi` / `isbn` | Fehler | Format bzw. Prüfziffer, sobald das Feld gesetzt ist |
 | `literatur-kennung` | Fehler | `geprueft`/`aufgenommen` ohne gültige DOI oder ISBN, oder ohne `geprueft_von` |
 | `literatur-stelle` | Fehler | `geprueft`/`aufgenommen` ohne bestätigte `stelle` |
@@ -300,7 +301,7 @@ pnpm metawerk apparat argumente                # S3, schreibt raw (braucht einen
 pnpm -s metawerk apparat graph                 # JSON des Ableitungsgraphen, stdout
 pnpm metawerk apparat graph --aus tmp/graph.json
 pnpm metawerk apparat pruefen --dry-run        # Z3, nichts schreiben
-pnpm metawerk apparat pruefen --schreiben      # legt PRF-…json an
+pnpm metawerk apparat pruefen --schreiben      # legt PRF-…json an, jede Prüfung nur einmal
 pnpm metawerk apparat review <REF> --status geprueft --actor <Name> --dry-run
 pnpm metawerk apparat einwaende --ziel <ARG-…@vN> --dry-run
 pnpm metawerk apparat export --dry-run         # M5, prüft, schreibt nicht
@@ -633,7 +634,12 @@ trotzdem eingefroren.
 
 `pnpm metawerk apparat pruefen` schreibt nichts. `--dry-run` auch nicht;
 beides zusammen ist ein Fehler. `--schreiben` legt die `PRF-…json` unter
-`befunde/` an. CI ruft `--dry-run`. Der Pilot hat keine Formel, der Lauf
+`befunde/` an, aber nur für Prüfungen, die der Bestand noch nicht trägt:
+Die ID eines Befunds trägt den Zeitstempel des Laufs, ein zweiter Lauf legte
+sonst jeden Befund ein zweites Mal an, und der Apparat kann nichts löschen.
+Was schon da ist, nennt der Lauf mit ID und Status („Befund steht schon im
+Bestand“). Dieselbe Regel (`befundSchluessel` in `schema.ts`) hält die
+Validierung als `befund-doppelt`. CI ruft `--dry-run`. Der Pilot hat keine Formel, der Lauf
 meldet das und endet mit Exit 0, nachdem der Selbsttest Z3 wirklich
 aufgerufen hat.
 

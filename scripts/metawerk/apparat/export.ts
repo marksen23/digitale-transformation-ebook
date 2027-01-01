@@ -28,7 +28,7 @@ import type {
   Z3Anhang,
 } from "./schema.js";
 import { geltenderStand } from "./fassungen.js";
-import { bestaetigteQuelle, bestaetigungsId } from "./schema.js";
+import { FORMALE_PRUEFARTEN, bestaetigteQuelle, bestaetigungsId } from "./schema.js";
 
 export const EXPORT_FASSUNG = 1;
 export const EXPORT_REL = "client/public/metawerk-apparat.json";
@@ -38,7 +38,7 @@ export const KENNZEICHNUNG_NICHT = "nicht gültig";
 export const EXPORT_HINWEIS =
   "Formale Prüfungen sind gültig relativ zu Prämissen.";
 
-const FORMALE_PRUEFART = new Set(["formale-gueltigkeit", "grundsatz-konsistenz"]);
+const FORMALE_PRUEFART = new Set(FORMALE_PRUEFARTEN);
 const ID_MUSTER =
   /\b(?:THS|DEF|ARG|QLL|EIN|ERW|PRF|OPP)-[a-z0-9]+(?:-[a-z0-9]+)*(?:@v[1-9]\d*)?\b/g;
 
