@@ -98,7 +98,11 @@ describe("Karten dürfen eine abgelöste Fassung nennen", () => {
 });
 
 describe("Dieselbe Regel für Argumente (--lesart)", () => {
-  const arg = dateien.flatMap(d => (d.rec.kind === "argument" ? [d.rec] : []))[0]!;
+  // Ein Argument mit genau einer Fassung: Die Probe legt selbst eine zweite an.
+  // „Das erste im Bestand“ trug nur, solange es keine zweite Fassung hatte, und
+  // eine zweite mit anderen Prämissen ist ein anderer Schluss, der daneben steht.
+  const alle = dateien.flatMap(d => (d.rec.kind === "argument" ? [d.rec] : []));
+  const arg = alle.find(a => alle.filter(b => b.id === a.id).length === 1)!;
 
   it("zählt ein Argument mit bestätigter Lesart nicht doppelt", () => {
     const mit = dazu(neueFassung(arg, { status: "raw" }));
