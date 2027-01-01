@@ -120,7 +120,11 @@
       "werkVoiceScore": 0.8105435063873931,
       "corpusVoiceScore": 0.7646853604871906,
       "conceptVoiceScore": 0.8052238133995785,
-      "conceptAnchor": "transaufklaerung"
+      "conceptAnchor": "transaufklaerung",
+      "ai_score": 3,
+      "ai_score_reason": "Die Antwort reproduziert zwar stilsicher zentrale Termini, bleibt jedoch rein rekapitulierend und leitet keinen Gedanken jenseits des bereits Bekannten her.",
+      "ai_score_at": "2027-01-01T11:56:41.450Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MYCRG9JC-3A115DE9",
