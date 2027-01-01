@@ -1,0 +1,49 @@
+{
+  "id": "PRF-thesen-20270101084338424-22bd71",
+  "pruefart": "extraktion",
+  "ergebnis": "offen",
+  "werkzeug": "apparat-thesen",
+  "werkzeug_version": "3",
+  "eingabe_hash": "22bd71ed35a5f275",
+  "ziel": "THS-die-resonanzvernunft-operiert-nach-dem-schattenl@v1",
+  "reproduzierbar": false,
+  "vorlaeufig": true,
+  "ts": "2027-01-01T08:43:38.424Z",
+  "herkunft": "meta-rekonstruktion",
+  "model": "gemini-2.5-pro",
+  "status": "raw",
+  "apparatprinzipien_version": 1,
+  "content_hash": "7dd77af9f87c874d",
+  "audit_trail": [
+    {
+      "event": "created",
+      "ts": "2027-01-01T08:43:38.424Z",
+      "actor": "metawerk-pipeline",
+      "content_hash": "7dd77af9f87c874d",
+      "notiz": "M2 Extraktion, Vorschlag, ungeprüft"
+    }
+  ],
+  "protokoll": {
+    "dienst": "thesen",
+    "prompt_version": 3,
+    "modell": "gemini-2.5-pro",
+    "tokens_eingabe": 6767,
+    "tokens_ausgabe": 1032,
+    "tokens_quelle": "schaetzung",
+    "aufrufe": 1,
+    "angenommen": [
+      "THS-die-resonanzvernunft-operiert-nach-dem-schattenl@v1",
+      "THS-schattenlicht-kann-auch-projektion-sein-wenn-im@v1",
+      "THS-kohaerenzfelder-stellen-als-orientierungsmetaphe@v1",
+      "THS-kohaerenzfelder-zeichnen-sich-durch-sinnkontinui@v1",
+      "THS-die-resonanzvernunft-begreift-wirklichkeit-nicht@v1",
+      "THS-im-faltungsbegriff-liegen-moeglichkeiten-nicht-w@v1",
+      "THS-der-kern-des-faltungsbegriffs-besteht-nicht-in-d@v1",
+      "THS-die-weltfaltung-operiert-durch-vier-grundbewegun@v1"
+    ],
+    "verworfen": [],
+    "budget_max_aufrufe": 2,
+    "budget_max_tokens": 16000,
+    "budget_erreicht": false
+  }
+}
