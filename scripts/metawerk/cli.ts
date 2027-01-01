@@ -758,7 +758,7 @@ async function cmdApparatPruefen(): Promise<void> {
     die("Apparat-Bestand ist nicht lesbar");
   }
   const { pruefeAuftrag, z3Beenden } = await import("./apparat/z3pruefung.js");
-  const { renderBefund, trenneVorhandene } = await import("./apparat/schema.js");
+  const { ID_RE, renderBefund, trenneVorhandene } = await import("./apparat/schema.js");
   const { writeNew } = await import("./lib/store.js");
   try {
     const prinzipien = loadApparatPrinzipien();
@@ -786,6 +786,10 @@ async function cmdApparatPruefen(): Promise<void> {
     }
     if (has("schreiben") && !has("dry-run")) {
       const dir = apparatVerzeichnis();
+      // Erst prüfen, dann schreiben: eine Datei, die die Validierung danach
+      // abweist, ließe sich nach dem Merge nicht mehr entfernen.
+      const schief = neu.filter(b => !ID_RE.befund.test(b.id));
+      if (schief.length) die(`Befund-ID passt nicht zum ID-Format, nichts geschrieben: ${schief.map(b => b.id).join(", ")}`);
       for (const befund of neu) {
         const datei = path.join(dir, "befunde", `${befund.id}.json`);
         writeNew(datei, renderBefund(befund));

@@ -116,7 +116,11 @@ unabhängige Belege.
         zwei, die schon einen haben (die ID trägt den Zeitstempel). Jetzt schreibt es nur, was der
         Bestand noch nicht trägt, und die Validierung weist einen doppelten Befund ab
         (`befund-doppelt`).
-  - [ ] Befunde schreiben, Brückensätze und neue Fassungen
+  - [x] Befunde für `ARG-konstitution-ohne-symmetrie@v3` und `ARG-antwort-entsteht-im-zwischen@v3`
+        geschrieben (beide gültig relativ zu Prämissen, `raw`). Dabei fiel auf: der Kürzel-Schnitt
+        der Befund-ID endete bei „konstitution-ohne-symmetrie“ auf einem Bindestrich, die ID trug
+        „--“ und fiel durch das ID-Format. Behoben, und das Kommando prüft die ID vor dem Schreiben.
+  - [ ] Befunde, Brückensätze und neue Fassungen
         freigeben (Markus). Die zweite Fassung hat eine Prämisse mehr und ist damit ein anderer
         Schluss: sie löst `@v1` nicht ab. Sollen nicht beide im Gang stehen, `@v1` verwerfen.
 - [ ] Ausgabe A2, wenn genug Neues geprüft ist

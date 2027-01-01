@@ -1,0 +1,40 @@
+{
+  "id": "PRF-gueltigkeit-arg-antwort-entsteht-im-zwischen-20270101034432-d053fc",
+  "pruefart": "formale-gueltigkeit",
+  "ergebnis": "gueltig-relativ-zu-praemissen",
+  "werkzeug": "z3",
+  "werkzeug_version": "5.5.0.0 a73b5d76aeb833b3e5a7cc4be0d5d4a300994b6c z3-5.5.0",
+  "eingabe_hash": "d053fc0ae3d4c83d",
+  "ziel": "ARG-antwort-entsteht-im-zwischen@v3",
+  "reproduzierbar": true,
+  "vorlaeufig": true,
+  "ts": "2027-01-01T03:44:32.049Z",
+  "herkunft": "meta-rekonstruktion",
+  "model": "keines",
+  "status": "raw",
+  "apparatprinzipien_version": 1,
+  "content_hash": "cfd80c1c87ac316f",
+  "audit_trail": [
+    {
+      "event": "created",
+      "ts": "2027-01-01T03:44:32.049Z",
+      "actor": "metawerk-pipeline",
+      "content_hash": "cfd80c1c87ac316f",
+      "notiz": "M3 Z3, gültig relativ zu Prämissen, keine bestätigte Wahrheit des Satzes"
+    }
+  ],
+  "z3": {
+    "lesart": "bestaetigt",
+    "rechnung": "gueltig-relativ-zu-praemissen",
+    "hinweis": "Gültig relativ zu den Prämissen: Prämissen und die Negation der Folgerung sind gemeinsam unerfüllbar. Das ist kein Beweis, dass die Folgerung unabhängig von den Prämissen besteht.",
+    "notation": "aussagenlogik",
+    "formeln": {
+      "praemissen": [
+        "K",
+        "E ∧ A",
+        "K ∧ A → Z ∧ ¬M"
+      ],
+      "folgerung": "Z ∧ ¬M"
+    }
+  }
+}

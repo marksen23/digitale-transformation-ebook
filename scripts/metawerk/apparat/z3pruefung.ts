@@ -488,7 +488,11 @@ function idFuer(art: "gueltigkeit" | "konsistenz", ts: string, hash: string, ref
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "")
-    .slice(0, 32);
+    .slice(0, 32)
+    // Der Schnitt kann auf einem Bindestrich enden („arg-konstitution-ohne-symmetrie-“
+    // ist genau 32 Zeichen). Ohne das Nachputzen trägt die ID „--“ und fällt durch
+    // das ID-Format, das die Validierung verlangt.
+    .replace(/-+$/, "");
   return `PRF-${art}-${kurz}-${stempel}-${hash.slice(0, 6)}`;
 }
 
