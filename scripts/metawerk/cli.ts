@@ -758,7 +758,7 @@ async function cmdApparatPruefen(): Promise<void> {
     die("Apparat-Bestand ist nicht lesbar");
   }
   const { pruefeAuftrag, z3Beenden } = await import("./apparat/z3pruefung.js");
-  const { renderBefund } = await import("./apparat/schema.js");
+  const { renderBefund, trenneVorhandene } = await import("./apparat/schema.js");
   const { writeNew } = await import("./lib/store.js");
   try {
     const prinzipien = loadApparatPrinzipien();
@@ -774,15 +774,26 @@ async function cmdApparatPruefen(): Promise<void> {
     }
     for (const zeile of ergebnis.hinweise) console.log(`· ${zeile}`);
     for (const zeile of ergebnis.fehler) console.log(`✗ ${zeile}`);
+    // Geschrieben wird nur, was der Bestand noch nicht trägt: die ID eines
+    // Befunds trägt den Zeitstempel, ein zweiter Lauf legte sonst jeden Befund
+    // ein zweites Mal an, und der Apparat kann nichts löschen.
+    const { neu, vorhanden } = trenneVorhandene(
+      ergebnis.befunde,
+      bestand.dateien.flatMap(d => (d.rec.kind === "befund" ? [d.rec] : []))
+    );
+    for (const v of vorhanden) {
+      console.log(`· ${v.befund.ziel}: Befund steht schon im Bestand (${v.bestehend.id}, ${v.bestehend.status})`);
+    }
     if (has("schreiben") && !has("dry-run")) {
       const dir = apparatVerzeichnis();
-      for (const befund of ergebnis.befunde) {
+      for (const befund of neu) {
         const datei = path.join(dir, "befunde", `${befund.id}.json`);
         writeNew(datei, renderBefund(befund));
         console.log(`· ${rel(datei)}`);
       }
-    } else if (ergebnis.befunde.length) {
-      console.log(`· ${ergebnis.befunde.length} Befunde nicht geschrieben${has("dry-run") ? " (--dry-run)" : ""}. --schreiben legt die PRF-Dateien an.`);
+      if (!neu.length && vorhanden.length) console.log("· nichts zu schreiben");
+    } else if (neu.length) {
+      console.log(`· ${neu.length} Befunde nicht geschrieben${has("dry-run") ? " (--dry-run)" : ""}. --schreiben legt die PRF-Dateien an.`);
     }
     if (ergebnis.fehler.length) process.exitCode = 1;
   } finally {

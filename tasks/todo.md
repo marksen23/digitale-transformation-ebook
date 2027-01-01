@@ -112,9 +112,10 @@ unabhängige Belege.
         Z3 rechnet bei beiden gültig relativ zu den Prämissen; offen, bis die Lesart bestätigt ist.
   - [x] Lesart beider Fassungen bestätigt (01.01.2027, Markus), je `@v3`, `raw`. Z3: beide gültig
         relativ zu den Prämissen.
-  - [ ] `pruefen --schreiben` legt für JEDES formalisierte Argument einen Befund an, auch für die
-        zwei, die schon einen haben (die ID trägt den Zeitstempel). Vor dem nächsten Schreiben:
-        Befunde überspringen, deren Ziel und Eingabe-Hash schon im Bestand stehen.
+  - [x] `pruefen --schreiben` legte für JEDES formalisierte Argument einen Befund an, auch für die
+        zwei, die schon einen haben (die ID trägt den Zeitstempel). Jetzt schreibt es nur, was der
+        Bestand noch nicht trägt, und die Validierung weist einen doppelten Befund ab
+        (`befund-doppelt`).
   - [ ] Befunde schreiben, Brückensätze und neue Fassungen
         freigeben (Markus). Die zweite Fassung hat eine Prämisse mehr und ist damit ein anderer
         Schluss: sie löst `@v1` nicht ab. Sollen nicht beide im Gang stehen, `@v1` verwerfen.

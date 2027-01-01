@@ -32,6 +32,7 @@ import { parseFormel, type LogikNotation } from "./logik.js";
 import { verloreneEinschraenkung } from "./modalitaet.js";
 import { normZitat, zitatInChunk } from "./zitat.js";
 import {
+  doppelteBefunde,
   ARG_REF_RE,
   BEFUND_ERGEBNIS,
   FORMALISIERUNG_NOTATION,
@@ -1387,6 +1388,16 @@ function referenzen(out: Problem[], dateien: ApparatDatei[]): void {
     if (r.pruefart === "kohaerenz" && THESE_REF_RE.test(r.ziel) && !these.has(r.ziel)) {
       prob(out, id, "referenz", `These ${r.ziel} existiert nicht`);
     }
+  }
+  // Der Apparat kann nichts löschen. Ein zweiter Befund derselben Rechnung
+  // bliebe für immer stehen, also fällt er hier, bevor er gemergt ist.
+  for (const d of doppelteBefunde([...befunde.values()])) {
+    prob(
+      out,
+      d.id,
+      "befund-doppelt",
+      `dieselbe Prüfung steht schon im Bestand (${d.erster}): gleiches Ziel, gleiche Eingabe, gleiches Werkzeug`
+    );
   }
   for (const [id, r] of offen) {
     for (const t of r.thesen)
