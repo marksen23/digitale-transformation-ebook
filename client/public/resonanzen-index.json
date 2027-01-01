@@ -291,7 +291,11 @@
       "werkVoiceScore": 0.8051741521736165,
       "corpusVoiceScore": 0.7308450562761281,
       "conceptVoiceScore": 0.7303785653672561,
-      "conceptAnchor": "lm-scheitern"
+      "conceptAnchor": "lm-scheitern",
+      "ai_score": 3,
+      "ai_score_reason": "Sprachlich atmosphärisch geglückt, erschöpft sich die Antwort im Paraphrasieren bekannter Werk-Motive, ohne die Ausgangsfrage nach der Stabilität des Scheiterns philosophisch einzuholen.",
+      "ai_score_at": "2027-01-01T11:57:20.557Z",
+      "ai_score_model": "gemini-2.5-pro"
     },
     {
       "id": "MYCRELW2-2AB0722F",
