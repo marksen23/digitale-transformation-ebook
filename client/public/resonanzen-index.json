@@ -1,7 +1,59 @@
 {
   "generatedAt": "2026-12-31T21:11:39.196Z",
-  "count": 767,
+  "count": 768,
   "entries": [
+    {
+      "id": "MYCRDXQK-612DE17A",
+      "ts": "2027-01-01T08:56:43.532Z",
+      "endpoint": "path-analyse",
+      "anchor": "path-analyse:existenz+resonanzimperativ",
+      "nodeIds": [
+        "existenz",
+        "resonanzimperativ",
+        "selbst"
+      ],
+      "status": "raw",
+      "prompt": "Pfad-Analyse: Existenz → Selbst → Resonanzimperativ",
+      "response": "Die Bewegung dieses Pfades führt vom singulären Hervortreten der Existenz über die relationale Konstitution des Selbst bis hin zur ethischen Rahmung durch den Resonanzimperativ [932755646c82, 609556a53b66]. Der tragende Übergang liegt in der Wende von der bloßen Selbstbehauptung zur Einsicht, dass das Ich nicht am Anfang steht, sondern erst im Widerhall des Anderen entspringt – ein Zustand, in dem „das Selbst immer schon angesprochen [ist], bevor es sich selbst setzt“ [609556a53b66]. Kontingent hingegen erscheint die konkrete institutionelle Form, die dieser Widerhall annehmen kann, da der Resonanzraum selbst stets gefährdet und verhandelbar bleibt. Die eigentliche Verschiebung der Bedeutung ereignet sich in der Transformation des Subjekts: Es ist kein gegebener Ausgangspunkt mehr, sondern das Resultat einer relationalen Genese, die durch den Imperativ geschützt werden muss [932755646c82, 609556a53b66].\n\nDurch diese spezifische Reihenfolge wird sichtbar, dass Verantwortung und Ethik nicht nachträglich an ein fertiges Subjekt herangetragen werden, sondern aus der Grundverfassung des Menschseins selbst erwachsen. Wie bereits im Spannungsfeld zwischen Existenz und Selbst deutlich wird, bedingt das heraustretende Sein stets die Antwort des Echos [MPMROCH7-EB9E6A9A], und diese dialogische Verstrickung fordert nun im Resonanzimperativ ihre ethische Bewahrung [932755646c82]. Die hier anklingende philosophische These lautet, dass Freiheit keine Autonomie im leeren Raum ist, sondern in der Verpflichtung besteht, die Resonanzfähigkeit der Welt überhaupt erst zu garantieren. \n\nFür das Werk insgesamt bedeutet diese Bewegung eine scharfe Abgrenzung gegen die algorithmische Welt der bloßen Signalwiederholung [609556a53b66], in der das Subjekt auf eine datenbasierte Ausgabe reduziert wird. Die Trilogie entwirft stattdessen ein Verständnis des Menschen, dessen Existenz und Identität an die unvorhersehbare, lebendige Resonanz mit seiner Umwelt gekoppelt sind. Wenn aber das Selbst nicht autonom beginnt, sondern aus dem Echo antwortet, wie kann dann der Resonanzimperativ verbindlich sein, ohne jene Offenheit zu zerstören, die er zu schützen verspricht?",
+      "contextMeta": {
+        "from": "existenz",
+        "to": "resonanzimperativ",
+        "shortest_path": [
+          "existenz",
+          "selbst",
+          "resonanzimperativ"
+        ],
+        "surprising_path": null,
+        "shortest_length": 3,
+        "surprising_length": null,
+        "variant": "single",
+        "paths_identical": false,
+        "werk_passages": [
+          {
+            "id": "932755646c82",
+            "chapter": "glossar",
+            "score": 0.922
+          },
+          {
+            "id": "MPMROCH7-EB9E6A9A",
+            "score": 0.867
+          },
+          {
+            "id": "MPNDAPRT-D64D197A",
+            "score": 0.858
+          },
+          {
+            "id": "609556a53b66",
+            "chapter": "glossar",
+            "score": 0.848
+          }
+        ],
+        "leser_lauf": "2027-01-01-7"
+      },
+      "echoes_of": [
+        "MYBB8SZ3-54231A3D"
+      ]
+    },
     {
       "id": "MYCRDLH4-05D9E758",
       "ts": "2027-01-01T08:56:27.640Z",
