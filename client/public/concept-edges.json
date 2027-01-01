@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T14:24:53.125Z",
+  "generatedAt": "2026-12-31T16:14:04.291Z",
   "edges": [
     {
       "source": "bewusstsein",
@@ -44,6 +44,14 @@
       "evidence": 10,
       "createdAt": "2026-12-05T22:28:18.452Z",
       "actor": "admin"
+    },
+    {
+      "source": "gelassenheit",
+      "target": "schweigen",
+      "note": "Automatisch erhoben: 3 Gelegenheiten aus 4 Einträgen, 7,41-mal häufiger als erwartet, 17 Tagespunkte in Folge.",
+      "evidence": 3,
+      "createdAt": "2026-12-31T16:14:04.291Z",
+      "actor": "auto"
     }
   ],
   "removed": [
