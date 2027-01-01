@@ -95,7 +95,15 @@ unabhängige Belege.
 - [x] Teil VII, relationale Ontologie: acht Sätze freigegeben, acht Werkstellen bestätigt (Markus)
 - [x] Teil VII: `ARG-konstitution-ohne-symmetrie` freigegeben, verbindet drei der acht Sätze
 - [x] Werkstellen zu Grundsatz 3 und 4 bestätigt und veröffentlicht (Markus, 28.12.2026)
-- [ ] Lesarten bestätigen, danach formale Prüfung einzelner Argumente
+- [ ] Lesarten bestätigen, danach formale Prüfung einzelner Argumente. Reihenfolge seit 01.01.2027:
+      erst Formeln, dann eine Bestätigung, sonst wird jede Lesart zweimal bestätigt.
+  - [x] Formeln als Entwurf für `friktionslosigkeit-aus-den-drei-bedingungen` und
+        `resonantes-handeln-aus-den-drei-bedingungen` (je `@v2`, `raw`). Z3 rechnet bei beiden
+        gültig relativ zu den Prämissen; das Ergebnis bleibt offen, bis die Lesart bestätigt ist.
+  - [ ] Lesart der beiden Formalisierungen bestätigen (Markus), danach Befund schreiben und freigeben
+  - [ ] `konstitution-ohne-symmetrie` und `antwort-entsteht-im-zwischen`: in Aussagenlogik nicht
+        gültig, solange der Satz fehlt, den die Karte als offenen Schritt nennt. Eine bestätigte
+        Ungültigkeit macht die CI rot; erst die fehlende Prämisse, dann die Formel.
 - [ ] Ausgabe A2, wenn genug Neues geprüft ist
 
 ## Bewusst nicht jetzt
