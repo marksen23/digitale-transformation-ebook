@@ -211,7 +211,11 @@ describe("Pilot: Spannung 2, Teil V 1.3", () => {
 
     // Der geltende Stand: ein Grundsatz `@v2` löst die Prämisse `@v1` ab.
     const stand = geltenderStand(bestand.dateien.map(d => d.rec));
-    const argumente = stand.flatMap(r => (r.kind === "argument" ? [r] : []));
+    // Ein verworfenes Argument ohne Nachfassung bleibt in `stand` stehen, begründet
+    // aber nichts und wird nicht gewarnt (`unbegruendetePraemissen`).
+    const argumente = stand.flatMap(r =>
+      r.kind === "argument" && r.status !== "verworfen" ? [r] : []
+    );
     const grundsaetze = new Set(
       stand.flatMap(r => (r.kind === "these" && r.art === "grundsatz" ? [`${r.id}@v${r.version}`] : []))
     );
