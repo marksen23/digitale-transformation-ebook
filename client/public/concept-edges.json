@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T16:14:04.291Z",
+  "generatedAt": "2027-01-01T13:55:24.154Z",
   "edges": [
     {
       "source": "bewusstsein",
@@ -51,6 +51,14 @@
       "note": "Automatisch erhoben: 3 Gelegenheiten aus 4 Einträgen, 7,41-mal häufiger als erwartet, 17 Tagespunkte in Folge.",
       "evidence": 3,
       "createdAt": "2026-12-31T16:14:04.291Z",
+      "actor": "auto"
+    },
+    {
+      "source": "lm-scheitern",
+      "target": "zwischen",
+      "note": "Automatisch erhoben: 4 Gelegenheiten, 8,51-mal häufiger als erwartet, 3 Tagespunkte in Folge.",
+      "evidence": 4,
+      "createdAt": "2027-01-01T13:55:24.154Z",
       "actor": "auto"
     }
   ],
