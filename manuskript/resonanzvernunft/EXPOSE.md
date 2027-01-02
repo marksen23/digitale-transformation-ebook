@@ -4,7 +4,7 @@
 **Untertitel:** Erkennen, Handeln und Sein im Zwischen von Mensch und Maschine
 **Autor:** Markus Oehring
 **Gattung:** Philosophisches Sachbuch / Monografie (Technikphilosophie, Erkenntnistheorie, Ethik)
-**Umfang:** rund 74.400 Wörter einschließlich Glossar und Literaturverzeichnis
+**Umfang:** rund 79.300 Wörter einschließlich Glossar und Literaturverzeichnis
 **Stand:** Manuskript vollständig; Zitatnachweise und die Prüfliste des Autors stehen noch aus (siehe „Stand des Manuskripts“)
 
 ## Das Buch in drei Sätzen
@@ -21,7 +21,7 @@ Der tragende Gedanke sind drei formale Bedingungen resonanter Erkenntnis: die Wi
 
 ## Aufbau
 
-Vorwort und Einleitung stellen die Frage. Der erste Teil (Kapitel 1–3) klärt Herkunft und Ort: die Vorarbeit in einer literarisch-philosophischen Trilogie, das Verhältnis zu Rosa, die Vorgeschichte des „Dritten“ bei Peirce, Winnicott, Buber, Waldenfels, Nancy und im Relational Turn der Technikphilosophie. Der zweite Teil (Kapitel 4–9) ist die erste Kritik: Dazwischenintelligenz, Schattenlicht-Prinzip, die drei Bedingungen, Weltfaltung, der Übergang von der Wahrheits- zur Antwortfrage, drei Fälle aus Radiologie, Steuerrecht und literarischem Schreiben. Der dritte Teil (Kapitel 10–14) ist die zweite Kritik: Handeln als Antwort, resonanzverhindernde Strukturen, der Resonanzimperativ, die Erde als Resonanzachse, Gestaltung und Bildung. Der vierte Teil (Kapitel 15–18) ist die dritte Kritik: Kritik der Substanzontologie, das Zwischen als Ursprung, Antwortfähigkeit ohne Intentionalität, Unverfügbarkeit und Kairos. Der fünfte Teil (Kapitel 19–20) prüft: Er macht die Einwände stark und sagt, was offen bleibt. Schluss, Nachbemerkung zur Entstehung, Glossar und Literatur schließen den Band.
+Vorwort und Einleitung stellen die Frage. Der erste Teil (Kapitel 1–3) klärt Herkunft und Ort: die Vorarbeit in einer literarisch-philosophischen Trilogie, das Verhältnis zu Rosa, die Vorgeschichte des „Dritten“ bei Peirce, Winnicott, Buber, Waldenfels, Nancy und im Relational Turn der Technikphilosophie. Der zweite Teil (Kapitel 4–9) ist die erste Kritik: Dazwischenintelligenz, Schattenlicht-Prinzip, die drei Bedingungen, Weltfaltung, der Übergang von der Wahrheits- zur Antwortfrage, drei Fälle aus Radiologie, Steuerrecht und literarischem Schreiben. Der dritte Teil (Kapitel 10–14) ist die zweite Kritik: Handeln als Antwort, resonanzverhindernde Strukturen, der Resonanzimperativ, die Erde als Resonanzachse, Gestaltung und Bildung. Der vierte Teil (Kapitel 15–18) ist die dritte Kritik: Kritik der Substanzontologie, das Zwischen als Ursprung, Antwortfähigkeit ohne Intentionalität, Unverfügbarkeit und Kairos. Der fünfte Teil (Kapitel 19–21) prüft: Er legt die Begriffe nebeneinander und benennt, wo sie doppelt bestimmt sind, macht die Einwände stark und sagt, was offen bleibt. Schluss, Nachbemerkung zur Entstehung, Glossar und Literatur schließen den Band.
 
 ## Was das Buch von vorhandenen Titeln unterscheidet
 

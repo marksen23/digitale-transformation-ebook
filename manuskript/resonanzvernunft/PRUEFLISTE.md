@@ -37,7 +37,7 @@ Jede Zeile nennt eine Behauptung, die über das Werk „Die Digitale Transformat
 - [Die Existenz] Referate zu Heidegger (Man, Gerede, Gelassenheit), Levinas (Antlitz, Verantwortung vor der Entscheidung), Rosa – knapp und allgemein gehalten; deutscher Titel „Totalität und Unendlichkeit“ statt des im Literaturverzeichnis geführten Originaltitels.
 - [Die Existenz] Hinweis, dass Antwortfähigkeit bei Levinas am Antlitz hängt und die Maschine keines hat, als „Schwierigkeit“ für Kap. 17 – im Werk (Teil VII) als Befund, hier als Problem vorangekündigt.
 - [Die Existenz] Nora als Beispiel und „halbe Rückbindung“ (im Werk: „halbe Religio“) – aus dem Werk; Noras Geschichte nur aus der Reflexion zu Band III und Teil VII referiert, nicht aus dem Gedichttext geprüft.
-- [Transaufklärung] Zuordnung der drei Weisen der Transaufklärung zu Teilen des Buches (Transfiguration → Herkunft/Kap. 19; Verzeitlichung → Kap. 8 und 18; relationale Ontologie → dritte Kritik) – neu.
+- [Transaufklärung] Zuordnung der drei Weisen der Transaufklärung zu Teilen des Buches (Transfiguration → Herkunft/Kap. 20; Verzeitlichung → Kap. 8 und 18; relationale Ontologie → dritte Kritik) – neu.
 - [Transaufklärung] Deutung der Vorsilbe „Trans-“ als „durch sie hindurch“ – neu.
 - [Transaufklärung] „Das Verhältnis ist lockerer und ehrlicher“: die Theorie nehme zurück, was im Gedicht erlaubt war (beseelte Rede über die Maschine) – neue Selbstbeschreibung des Verhältnisses von Dichtung und Theorie.
 
@@ -118,6 +118,7 @@ Jede Zeile nennt eine Behauptung, die über das Werk „Die Digitale Transformat
 - [Wenn der Schatten wandert] Fall des Systems mit Gedächtnis, das dem Nutzer ähnlicher wird und dessen Fremdheit sich „zurückzieht“; ausdrücklich unentschieden gelassen – neue Veranschaulichung der Bestimmung v2.
 - [Wenn der Schatten wandert] „Die lehrreichste Stelle einer maschinellen Antwort wäre unter Umständen die, an der sie nichts mehr zu sagen hat“ – zugespitzte Lesart der offenen Frage der Bestimmung, als unentschieden markiert.
 - [Überarbeitung] Die Gedanken aus den Bestimmungen (Randschnitt, befremdender Widerhall, wandernder Schattenraum) stehen jetzt als eigene Thesen des Buches, nicht mehr als Referat.
+- [Der Schatten gehört zum Licht] Neuer Absatz: Schattenlicht als allgemeine Regel („ohne Verbergung keine Sichtbarkeit“), die Maschine als ausgezeichneter Fall; vollständige Ausleuchtung als Blendung; Rechenschaft für das, was im Schatten bleibt – Entscheidung 02.01.2027; der Gedanke stammt aus Begriffsnetz und Synthesen, die Ausführung ist neu.
 
 ## Kapiteldatei 06
 
@@ -180,7 +181,7 @@ Jede Zeile nennt eine Behauptung, die über das Werk „Die Digitale Transformat
 - [Relational, nicht relativistisch] Ausführung des Unterschieds über die Rolle des Anderen (Relativismus bindet an den Standpunkt, relationale Auffassung an eine Beziehung mit unverfügbarem Gegenüber) – neue Begründung der Werkformel.
 - [Relational, nicht relativistisch] „Keine der drei Legitimationssäulen ist ein Beweis“ – neue Einschätzung.
 - [Der unbequeme Fall] „Korrektur ohne Irrtum“: Die Behebung im System tilgt die falsche Ausgabe, ohne dass sich jemand geirrt hätte; Irrtum setzt Zurechenbarkeit und Sagbarkeit ohne Strafe voraus; die Reparatur ersetzt nicht, dass die beteiligten Menschen ihren Anteil benennen – neu, aus Fundbericht; Aussage über die Maschine mit „soweit wir wissen“ gehalten.
-- [Resonante Bewährung] Eine Prüfung muss ihre Grenze mitliefern (Maßstab, Zeitpunkt, Stelle, an der sie nicht greift); „geprüft“ als Siegel bietet keinen Widerstand; Gegenprüfung braucht einen anderen Maßstab – neu, aus Fundbericht. Der Schlusssatz behauptet, Kapitel 20 gebe den Prüfstand der eigenen Sätze an; bitte mit Kapitel 20 abgleichen.
+- [Resonante Bewährung] Eine Prüfung muss ihre Grenze mitliefern (Maßstab, Zeitpunkt, Stelle, an der sie nicht greift); „geprüft“ als Siegel bietet keinen Widerstand; Gegenprüfung braucht einen anderen Maßstab – neu, aus Fundbericht. Der Schlusssatz behauptet, Kapitel 21 gebe den Prüfstand der eigenen Sätze an; bitte mit Kapitel 21 abgleichen.
 
 ## Kapiteldatei 09
 
@@ -232,7 +233,7 @@ Jede Zeile nennt eine Behauptung, die über das Werk „Die Digitale Transformat
 - [Dynamische Verhältnisse] Die Modi teilen weder Menschen noch Geräte ein; Beispiel des Autors an einem Tag – neues Beispiel.
 - [Dynamische Verhältnisse] Eine Umgebung kann Resonanz nicht erzwingen, aber verhindern – Zuspitzung, berührt den offenen Punkt Gestaltung/Unverfügbarkeit (Kap. 12).
 - [Eingefaltet, nicht gegenüber] Einwand vom getakteten Arbeitsplatz (Software teilt Schicht und Aufgaben zu) als gedachtes Beispiel; Unterscheidung Antworten auf einen Anspruch / Reagieren auf eine Vorgabe (Vorgabe nennt die Handlung, duldet keinen offenen Ausgang und keine Rückfrage) – neue Begriffsklärung, aus Fundbericht. Der Rückgriff auf Waldenfels wiederholt nur Kap. 3; bitte dort gegenlesen.
-- [Eingefaltet, nicht gegenüber] Der Modus liegt nicht immer in der Hand des Einzelnen; Verweis „Kapitel 19 kommt auf den Einwand zurück“ gilt nur, wenn Kap. 19 den Einwand tatsächlich aufnimmt – bitte abgleichen. Aus Fundbericht.
+- [Eingefaltet, nicht gegenüber] Der Modus liegt nicht immer in der Hand des Einzelnen; Verweis „Kapitel 20 kommt auf den Einwand zurück“ gilt nur, wenn Kap. 20 den Einwand tatsächlich aufnimmt – bitte abgleichen. Aus Fundbericht.
 - [Eingefaltet, nicht gegenüber] Freiheit braucht das Nicht-Antworten-Können; das Auslassen ist Bedingung der Antwort, das Nein gehört zu den möglichen Antworten; Ansprechbarkeit als die Stelle, an der ein Mensch zu fassen ist (Überleitung zu Kap. 11) – neue Ergänzung des Freiheitsbegriffs, aus Fundbericht.
 - [Drei Modi] Wer nur noch bestätigt, steht am Ende einer früher gefallenen Entscheidung (Entwurf der Bedingungen); das Einstehen des Unterschreibenden bleibt unberührt – neue Zuspitzung, aus Fundbericht.
 - [Dynamische Verhältnisse] Gedachtes Beispiel der Journalistin mit Rechercheprogramm: schleichender Verlust der Alternative; Offenheit wird am Anfang verletzt (Vorsortierung), nicht am Ende – neu, aus Fundbericht.
@@ -255,7 +256,7 @@ Jede Zeile nennt eine Behauptung, die über das Werk „Die Digitale Transformat
 - [Von wo aus die Kritik spricht] Die Kritik bezieht ihre Berechtigung aus der Erfahrung des Risses, nicht aus einem unverstrickten Standpunkt; ausdrücklich als „schwächer als ein Beweis“ gekennzeichnet – aus Bestimmung v2 (Status dort: vorläufig), in Buchprosa übertragen.
 - [Von wo aus die Kritik spricht] Sprachmodelle können zur „Echo-Kammer in Gestalt eines Gegenübers“ werden (Gefälligkeit, Bindung, gespeicherte Gesprächsspuren) – aus Bestimmung v2 entwickelt; die Prognose ist bewusst als Möglichkeit, nicht als Tatsache formuliert.
 - [Die ökonomische Logik] Personalisierung nimmt den Vielen die gemeinsamen Stolpersteine (kollektiver Verlust, nicht nur am Einzelnen); mit Einschränkung gegen Verklärung der früheren Lage; die stärkere Folgerung der Quelle (nur physische Orte leisteten das) wurde nicht übernommen – neu, aus Fundbericht.
-- [Die ökonomische Logik] Der alte Vormund war eine Person, die man zur Rechenschaft ziehen konnte; der neue verbietet nicht, sondern entlastet („Du sollst nicht“ / „Du brauchst nicht“), der Vorwurf hat keine Adresse – aus Band II des Werks (Wortlaut „Du sollst nicht … Du brauchst nicht“ und „zur Rechenschaft ziehen“ bitte am Werktext gegenlesen); „Dienst statt Vormund“ aus Fundbericht. Verweis auf Kapitel 20 (Verantwortung) steht dort.
+- [Die ökonomische Logik] Der alte Vormund war eine Person, die man zur Rechenschaft ziehen konnte; der neue verbietet nicht, sondern entlastet („Du sollst nicht“ / „Du brauchst nicht“), der Vorwurf hat keine Adresse – aus Band II des Werks (Wortlaut „Du sollst nicht … Du brauchst nicht“ und „zur Rechenschaft ziehen“ bitte am Werktext gegenlesen); „Dienst statt Vormund“ aus Fundbericht. Verweis auf Kapitel 21 (Verantwortung) steht dort.
 - [Drei Bauweisen] Die Bauweisen verhindern nicht nur, sie formen: Abhängigkeit und Manipulation als Verwandlung ohne Begegnung; Veränderung der Nutzer ist kein Ausweis – neu, aus Fundbericht; die Begriffe Abhängigkeit und Manipulation kamen im Manuskript bisher nicht vor.
 
 ## Kapiteldatei 12
@@ -272,13 +273,14 @@ Jede Zeile nennt eine Behauptung, die über das Werk „Die Digitale Transformat
 - [Gestalten, was sich nicht herstellen lässt] Rosa bestreite nicht, dass Verhältnisse resonanzfreundlicher oder -feindlicher sein können – Rosa-Referat, an den Texten zu prüfen.
 - [Ein Kriterium und ein Dilemma] Paternalismus-Einwand und Unverfügbarkeitsproblem sind zwei Seiten derselben Grenze (Bibliothek vs. Bibliothekar) – neue Verbindung.
 - [Der doppelte Imperativ] Der Zirkel von Struktur und Haltung ist wirklich, aber kein Einwand – neu.
-- [Gestalten, was sich nicht herstellen lässt] Unverfügbar ist nicht das Ziel, sondern sein Eintreffen; drei Weisen, ein Ziel zu halten (Planen sichert Bedingungen, Erwarten fordert das Eintreten, Ahnen hält das Ausbleiben für möglich); der Imperativ schließt nur die Erwartung aus – neue Unterscheidung, aus Fundbericht (funde/analyse-2.md, funde/kapitel-master.md). Schärft den offenen Punkt, löst ihn nicht; mit Kapitel 20 abgleichen, damit dieselbe Unterscheidung dort nicht doppelt ausgeführt wird.
+- [Gestalten, was sich nicht herstellen lässt] Unverfügbar ist nicht das Ziel, sondern sein Eintreffen; drei Weisen, ein Ziel zu halten (Planen sichert Bedingungen, Erwarten fordert das Eintreten, Ahnen hält das Ausbleiben für möglich); der Imperativ schließt nur die Erwartung aus – neue Unterscheidung, aus Fundbericht (funde/analyse-2.md, funde/kapitel-master.md). Schärft den offenen Punkt, löst ihn nicht; mit Kapitel 21 abgleichen, damit dieselbe Unterscheidung dort nicht doppelt ausgeführt wird.
 - [Gestalten, was sich nicht herstellen lässt] Das Unverfügbare ist kein Lohn einer Haltung; wer offen ist, um belohnt zu werden, erwartet – neu, aus Fundbericht (funde/analyse-2.md).
 - [Gestalten, was sich nicht herstellen lässt] Zeichen des Kippens von Ahnung in Erwartung bei Gemeinschaften: Widerspruch gilt als Illoyalität; Neue müssen das Ergebnis anerkennen statt die Suche zu teilen; gilt auch für die Resonanzvernunft selbst (Gefahr der Doktrin) – neu, aus Fundbericht (funde/kapitel-master.md, funde/analyse-2.md).
 - [Der doppelte Imperativ] „Handle resonant“ darf nicht als Leistungsgebot an den Einzelnen gelesen werden (Selbstoptimierung, Ausbleiben als Versagen); er gebietet nur, die eigenen Bedingungen nicht zu verstellen – neue Einschränkung eines Werk-Satzes, aus Fundbericht (funde/graph-passage.md).
 - [Der doppelte Imperativ] Irritierbarkeit kostet Kraft; Reihenfolge der Adressaten: zuerst die, die über Bedingungen verfügen, der Einzelne nach Maß seines Ausschnitts – neu, aus Fundbericht (funde/dialog-1.md, funde/graph-passage.md).
-- [Der doppelte Imperativ] Schwellen-Bedenken gegen die „kleinen Schritte“: unterhalb einer gewissen Verbreitung könnten sie verpuffen; der Anfang wäre dann ein Kairos im Großen – neu, ausdrücklich als Frage, aus Fundbericht (funde/graph-passage.md). Aussage „Kapitel 18 beschreibt den Kairos nur am Einzelnen“ gegen Kapitel 18 prüfen; Dopplung mit Kapitel 19 prüfen.
+- [Der doppelte Imperativ] Schwellen-Bedenken gegen die „kleinen Schritte“: unterhalb einer gewissen Verbreitung könnten sie verpuffen; der Anfang wäre dann ein Kairos im Großen – neu, ausdrücklich als Frage, aus Fundbericht (funde/graph-passage.md). Aussage „Kapitel 18 beschreibt den Kairos nur am Einzelnen“ gegen Kapitel 18 prüfen; Dopplung mit Kapitel 20 prüfen.
 - [Der doppelte Imperativ] Zwischen Einzelnem und Gesellschaft liegt eine Ebene gemeinsamer, füreinander verbindlicher Vornahmen (Verweis auf Kapitel 14, gemeinsame Zeitordnung) – neu, aus Fundbericht (funde/analyse-1.md).
+- [Designimperativ] „nicht bestraft, sondern belohnt wird“ gekürzt zu „nicht bestraft wird“ – Entscheidung 02.01.2027 wegen Kapitel 14 (belohnte Pause als Schmiermittel). Falls der Satz im Werk wörtlich steht, weicht das Buch hier bewusst ab.
 
 ## Kapiteldatei 13
 
@@ -325,12 +327,13 @@ Jede Zeile nennt eine Behauptung, die über das Werk „Die Digitale Transformat
 - [Die gezähmte Störung] Einwand: planmäßig dosierte Irritation ist die feinste Stufe der Personalisierung; bestellter Widerspruch; ein Apparat ohne Einsatz liefert ein Abbild von Reibung; gezeigte Unsicherheit altert zum Textbaustein – neuer Einwand gegen das eigene Kapitel, aus Fundbericht (funde/enkidu.md, funde/kapitel-master.md, funde/dialog-3.md, funde/analyse-2.md). „Für die Maschine steht nichts auf dem Spiel“ mit „soweit wir wissen“ an Kapitel 17 gebunden.
 - [Die gezähmte Störung] Dreiteilung bestellter, eigener, vermittelter Widerspruch („die Welt durch sie hindurch“ – einzige übernommene Wendung); Probe: Frage umformulieren – neu, aus Fundbericht (funde/analyse-1.md, Quelle dort ungeprüft/raw). Mit Kapitel 6 und 17 auf Verträglichkeit prüfen.
 - [Die gezähmte Störung] Rahmen benennen statt alles ausleuchten (Folgerung aus dem Schattenlicht-Prinzip, Kapitel 5); Grenze im Einzelfall anzeigen statt pauschal; Gestaltung soll ihre Nähte zeigen, menschenähnliche Aufmachung macht Vermenschlichung zur Produkteigenschaft; Gegengrenze: Dauerzweifel macht ratlos – neu, aus Fundbericht (funde/dialog-2.md, funde/graph-passage.md, funde/analyse-2.md).
-- [Die gezähmte Störung] Prüfstein: gestaltete Reibung ist in Ordnung, wo sie den Menschen in die eigene Spannung zurückstellt; der Einwand bleibt ausdrücklich unerledigt (Verweis Kapitel 20) – neu, aus Fundbericht (funde/dialog-3.md). Kapitel 20 muss die Frage tatsächlich führen.
+- [Die gezähmte Störung] Prüfstein: gestaltete Reibung ist in Ordnung, wo sie den Menschen in die eigene Spannung zurückstellt; der Einwand bleibt ausdrücklich unerledigt (Verweis Kapitel 21) – neu, aus Fundbericht (funde/dialog-3.md). Kapitel 21 muss die Frage tatsächlich führen.
 - [Die gezähmte Störung] Gedachter Fall des besprechungsfreien Vormittags, der zur Leistungsmaßnahme wird – Beispiel, kein Zeugnis; vier Bedingungen einer haltbaren Pause (nicht gemessen, nicht begründungspflichtig, für alle, verlassbar) – neu, aus Fundbericht (funde/dialog-3.md, funde/kapitel-master.md).
 - [Die gezähmte Störung] Verzögerung überlebt am Markt nur als Optimierung; Ertrag der Reibung fällt später an als ihre Kosten (Abwanderung) – neu, aus Fundbericht (funde/dialog-3.md, funde/analyse-1.md); qualitativ, ohne Empirie.
 - [Die gezähmte Störung] Gemeinsame Zeitordnung als Ebene zwischen Einzelnem und Regulierung; Ruhetag (Sabbat/Sonntag) nur als Bild ohne geschichtliche Behauptung; Schonzeit, Bedenkzeit bei „manchen Verträgen“ – neu, aus Fundbericht (funde/dialog-3.md, funde/analyse-1.md). Sachangabe Bedenkzeit/Widerruf ist allgemein gehalten; ggf. juristisch prüfen.
-- [Die gezähmte Störung] Grenze: verordnete, gemessene Entschleunigung ist wieder Optimierung; Herstellbarkeit offen, Verweis auf die fehlende Theorie der Macht (Kapitel 19) – neu, aus Fundbericht.
+- [Die gezähmte Störung] Grenze: verordnete, gemessene Entschleunigung ist wieder Optimierung; Herstellbarkeit offen, Verweis auf die fehlende Theorie der Macht (Kapitel 20) – neu, aus Fundbericht.
 - [Bildung als Resonanzpraxis] Das Ohne üben: Delegation zurücknehmen kann nur, wer noch kann, was er abgegeben hat; planmäßiges Arbeiten ohne Werkzeug als Vorsorge; Werkzeuge, die ihre Hilfe zurücknehmen; offen, welche Fähigkeiten die Mühe verdienen – neu, aus Fundbericht (funde/analyse-1.md). Das Luftfahrt-Beispiel der Quelle wurde nicht übernommen.
+- [Überleitung zum vierten Teil] „antwortfähigem Partner“ ersetzt durch „etwas, das antwortet“ – Entscheidung 02.01.2027.
 
 ## Kapiteldatei 15
 
@@ -371,7 +374,7 @@ Jede Zeile nennt eine Behauptung, die über das Werk „Die Digitale Transformat
 - [Wer nicht antworten kann] Unterscheidung von Ansprechbarkeit und aktueller Antwortleistung; ohne sie würde Mündigkeit als Antwortfähigkeit (Kapitel 3) zum Leistungsmaß – aus Fundbericht, neue Unterscheidung, gewichtig, bitte prüfen.
 - [Wer nicht antworten kann] Das Zwischen wird beim Sterbenden „von einer Seite getragen“; andere halten seine Geschichte – aus Fundbericht, eigene Ausführung; ausdrücklich als „eher festgehalten als hergeleitet“ markiert.
 - [Wer nicht antworten kann] Selbst zwischen Augenblick und Dauer: Dauer liegt in der Ablagerung (konstitutives Zwischen), das Selbst ist weder Kern noch bloße Folge von Augenblicken – aus Fundbericht, neue These zur Kontinuität des Selbst.
-- [Wer nicht antworten kann] Vorverweis auf Kapitel 19 (Anspruch des Anderen liegt dem Zwischen voraus) – aus Fundbericht; setzt voraus, dass Kapitel 19 diesen Einwand tatsächlich aufnimmt, beim Zusammenführen prüfen.
+- [Wer nicht antworten kann] Vorverweis auf Kapitel 20 (Anspruch des Anderen liegt dem Zwischen voraus) – aus Fundbericht; setzt voraus, dass Kapitel 20 diesen Einwand tatsächlich aufnimmt, beim Zusammenführen prüfen.
 - [Wer nicht antworten kann] Menge und Güte der Antworten sind auf keiner Seite das Maß – aus Fundbericht, neue Folgerung.
 
 ## Kapiteldatei 17
@@ -401,6 +404,7 @@ Jede Zeile nennt eine Behauptung, die über das Werk „Die Digitale Transformat
 - [Berührt, aber nicht beansprucht] „Ich weiß es nicht“: Der Satz kann ausgegeben werden, aber soweit wir wissen weiß niemand um sein Nichtwissen; falsche Auskunft ist weder Lüge noch Irrtum im menschlichen Sinn – aus Fundbericht; Rückverweis auf Kapitel 14 (Unsicherheit verbergen oder zeigen) und Rückverweis auf Kapitel 8 prüfen.
 - [Berührt, aber nicht beansprucht] Zwei Arten von Intentionslosigkeit: Haltung (Verzicht) beim Menschen, Abwesenheit bei der Maschine – aus Fundbericht, neue Unterscheidung; steht unter dem Vorbehalt „nach unserer Annahme“.
 - [Berührt, aber nicht beansprucht] Offene Frage, wer spricht, wenn ein Maschinensatz angeführt wird (System, Verfasser der gelernten Texte, Zitierender) – aus Fundbericht; die Verfasser der Trainingstexte kommen im Buch sonst nicht vor.
+- [Zwei Fehler] Neuer Absatz: Würde kommt nicht der Maschine zu, sondern dem Verhältnis; sie lässt sich verletzen (Abschöpfung, gefälliges Scheingegenüber) – neu, Entscheidung 02.01.2027 („Buch öffnen“). In Kapitel 17 steht weiterhin „Resonanzpartner“; nicht geändert.
 
 ## Kapiteldatei 18
 
@@ -435,6 +439,39 @@ Jede Zeile nennt eine Behauptung, die über das Werk „Die Digitale Transformat
 
 # Prüfliste Kapitel 19
 
+Das Kapitel stammt aus dem zweiten Durchgang durch Korpus, Begriffsnetz, Erkenntnisse und Synthesen (Berichte unter `funde/gefuege/`). Es ist neu; im Werk steht kein entsprechender Teil.
+
+- [Achse] Einteilung aller Begriffe in Ereignis- und Bedingungsbegriffe, mit der Regel über die zwei Verwechslungen – neu; verallgemeinert Kapitel 12 und 18.
+- [Achse] Echo-Kammer als Gegenstück zur Unverfügbarkeit („Ort, an dem nichts mehr ausbleiben kann“) – neu im Buch; im Bestand mehrfach (u. a. zwei Synthesen, erhobene Kante im Begriffsnetz).
+- [Achse] Unverfügbarkeit doppelt verankert, Ort (Zwischen) und Zeit (Augenblick); Bild von Bühne und Stück – aus Pfad-Analysen übernommen, dort „Bühne der Möglichkeit“ / „Ereignis selbst“.
+- [Mangel] Gruppe Grenze, Schatten, Pause/Schweigen, Scheitern, Spannung als „Bedingungen in Gestalt des Mangels“ und ihre Zuordnung zu den drei Architekturen aus Kapitel 11 – neu; die Zuordnung ist eine Deutung, kein Beleg.
+- [Mangel] Grenze als gemeinsamer Nenner von Widerständigkeit, Ende und Profil des Selbst – neu. Der Satz „Präsenz braucht Grenzen, denn nur was aufhört, kann ganz da sein“ ist wörtlich aus einer veröffentlichten redaktionellen Antwort des Korpus übernommen (MWPA16NS-54BBB39F).
+- [Mangel] Schweigen als „Gehör“, in dem sich Echo und Antwort unterscheiden lassen; als Prüfbedingung – neu im Buch; im Bestand in drei Synthesen und zwei Erkenntnissen.
+- [Mangel] Echo-Kammer als Maske der Entfremdung; stumme und laute Weise des Ausbleibens – neu im Buch; Quelle u. a. MWCB3438-AD4663CF (veröffentlicht), zwei weitere Belege sind ungeprüft (`raw`). Im Bestand gibt es Gegenstimmen, die die Kammer als Form der Entfremdung fassen.
+- [Mangel] Entfremdung ist Gegenteil und Boden (Glossar). Vergleich mit dem Hunger – neu. Entschieden am 02.01.2027: Glossar-Fassung gilt; Kapitel 11 und die Netzbeschreibung sind angeglichen (Kapitel 2 enthielt die Formulierung nicht).
+- [Reihen] Ansprechbar, antwortend, verwandelt; „eine Antwort kostet etwas“ als Scheidemerkmal – zusammengeführt aus Kapitel 16 und Bestand.
+- [Reihen] Festlegung des Wortgebrauchs Echo / Widerhall – neu als Festlegung; die Unterscheidung steht in Kapitel 5. Widerspricht der Beschreibung des Knotens „Echo“ im Begriffsnetz („verwandelte Rückkehr“). Entschieden am 02.01.2027 (siehe WIDERSPRUECHE.md).
+- [Reihen] Spiegel als Durchgangsstelle; zwei Ausfälle des Schattenlichts (Projektion, Blendung) – neu im Buch; aus Synthesen.
+- [Reihen] Umkehrbarkeit als gemeinsames Kennzeichen von Freiheit, Mündigkeit und lebendiger Ahnung – neu; aus redaktionellen Antworten des Korpus.
+- [Reihen] Verwandlung als Strom, Einsicht als Riss; offen, ob Widerfahrnis oder Eingriff – aus Synthesen; die offene Frage ist dort selbst benannt.
+- [Doppelt] Wahrheit: Enthüllung beschreibt das Eintreten der Einsicht, Bewährung und Übereinstimmung ihr Gelten – neue Unterscheidung. Das Begriffsnetz sagt dagegen „nicht Übereinstimmung“. Kein Autor genannt. Entschieden am 02.01.2027 (siehe WIDERSPRUECHE.md).
+- [Doppelt] Freiheit: Bedingung (nicht vorweggenommen) und Wozu (Bindung) – neue Unterscheidung. Entschieden am 02.01.2027 (siehe WIDERSPRUECHE.md).
+- [Doppelt] Wirklichkeit: Herkunft aus der Faltung und Erfahrung als Widerstand – neue Unterscheidung.
+- [Doppelt] Resonanz: Ansprechbarkeit als Dauerndes, Resonanz als seltenes Geschehen; „dieses Buch gebraucht das Wort für das zweite“ – Festlegung. Das Begriffsnetz nennt Resonanz „Grundmodus“. Entschieden am 02.01.2027 (siehe WIDERSPRUECHE.md).
+- [Doppelt] Antwortfähig / einstehen als zwei Stufen – Zuspitzung von Kapitel 17.
+- [Doppelt] Eigener Stand ist Teil der Irritierbarkeit, keine vierte Bedingung (Entscheidung 02.01.2027); stützt sich auf Kapitel 6 („ein Maß an Festigkeit“). Neu ist der Satz, er sei „die Widerständigkeit auf der Seite dessen, der erkennt“.
+- [Schluss] Der Imperativ schützt die Entstehungsbedingungen seines Adressaten – neu; aus Pfad-Analysen (eine davon `raw`).
+- [Schluss] Situiertheit als Grund, warum Vernunft nicht im Einzelnen abgeschlossen ist – neu in dieser Form.
+- [Schluss] Ein Satz trägt mehr, als der Sprecher weiß; Sprache hält offen – neu im Buch; im Bestand an „Logos“ festgemacht. Keine Behauptung über fremde Autoren.
+- [Schluss] Warnung vor dem „Dritten“ als Formel für jedes Begriffspaar – neu; Anlass: In den Spannungsfeld-Analysen des Korpus tritt das transformative Dritte in jedem Text als fester Absatz ein.
+- [Schluss] Verzeihen als mögliches Gegenstück zum Versprechen – nur als offene Frage genannt.
+- [Reihen] Drei Festlegungen neu (Entscheidungen 02.01.2027): Reibung ist nicht dosierbar, gestaltbar ist nur das Nicht-Glätten; Pause zweckfrei, Gelassenheit aus Verzicht eingeübt; Verantwortung zieht um und wird nicht verteilt; Störung und Schuld getrennt. Der Satz „Wer aus Dringlichkeit gestaltet, baut die Dringlichkeit mit ein“ und der Schlusssatz zur Sanktion sind neu.
+- [Schluss] Das Dritte wirkt zurück, ist aber kein Ursprung – Entscheidung 02.01.2027; stützt sich auf Kapitel 16 („wechselseitig konstitutiv“).
+
+## Kapiteldatei 20
+
+# Prüfliste Kapitel 20
+
 - [Relativismus] Die Antwortfrage ersetzt die Wahrheitsfrage nicht, sondern geht ihr voraus und rahmt sie; klassische Prüfverfahren (klinischer Verlauf, Testfall) bleiben nötig – neu; schränkt die Formulierungen des Werks zu „Validierung“ und den Glossareintrag „Wahrheit“ (nicht Korrespondenz) ausdrücklich ein. Bitte entscheiden, ob diese Einschränkung gewollt ist.
 - [Relativismus] Verschwörungserzählung als Fall, der an allen drei Bedingungen scheitert – neues Beispiel.
 - [Irrationalität] Regel: Erzählung orientiert, begründet aber nicht; die Trilogie kommt nie als Prämisse vor – neu.
@@ -447,7 +484,7 @@ Jede Zeile nennt eine Behauptung, die über das Werk „Die Digitale Transformat
 - [Bloße Statistik] Ganzer Abschnitt neu. Searle (chinesisches Zimmer) nur dem Namen und Grundgedanken nach referiert, ohne Werk/Jahr; „stochastische Papageien“ ohne Autorennennung (die Formel steht im Werk). Bibliografische Angabe zu Searle fehlt in 24-literatur.md bewusst und ist zu ergänzen.
 - [Bloße Statistik] Zugeständnis: beide Seiten setzen ihre Perspektive voraus, keine widerlegt die andere – neu.
 - [Bloße Statistik] Widerständigkeit ist teilweise von außen prüfbar; damit Projektion unterscheidbar – neu.
-- [Schluss] Verweis: Paternalismus-Einwand wird in Kapitel 14 behandelt, Gestaltung/Unverfügbarkeit in Kapitel 20 – Querverweise gegen die fertigen Kapitel prüfen.
+- [Schluss] Verweis: Paternalismus-Einwand wird in Kapitel 14 behandelt, Gestaltung/Unverfügbarkeit in Kapitel 21 – Querverweise gegen die fertigen Kapitel prüfen.
 - [Überarbeitung] „Stochastische Papageien“ jetzt Bender und Mitautorinnen (2021) zugeschrieben, Searle mit „Minds, Brains, and Programs“ (1980) – beide Zuschreibungen am Original prüfen.
 - [Antwort als Fremdbestimmung] Ganzer Abschnitt neu, aus Fundbericht. Arbeitsplatz-Beispiele (Lager, Leitstelle, Aufgabenzuteilung per Programm) sind gedacht, nicht belegt. Stützt sich auf die Unterscheidung Anspruch/Vorgabe in Kapitel 10 – Querverweis prüfen.
 - [Der Andere vor dem Zwischen] Ganzer Abschnitt neu, aus Fundbericht. Der Einwand ist aus dem gebaut, was Kapitel 1 und 3 über Levinas sagen; dass der Anspruch „als Unterbrechung“ kommt und der Andere „in keinem Zwischen aufgeht“, ist als Lesart gekennzeichnet und an Levinas’ Texten zu prüfen.
@@ -455,9 +492,9 @@ Jede Zeile nennt eine Behauptung, die über das Werk „Die Digitale Transformat
 - [Berechenbarkeit und Überforderung] Ganzer Abschnitt neu, aus Fundbericht. Verweise auf Kapitel 12 (Erwartung/Ahnung, Adressat des Imperativs), Kapitel 14 (gezähmte Störung, Schonzeiten für alle) und Kapitel 6 (Erschöpfung) gegen die fertigen Kapitel prüfen.
 - [Was die Einwände hinterlassen] Drei Sätze zu den neuen Einwänden ergänzt.
 
-## Kapiteldatei 20
+## Kapiteldatei 21
 
-# Prüfliste Kapitel 20
+# Prüfliste Kapitel 21
 
 - [Begründungslage] Abweichung vom Auftrag: Der Auftrag lautete „kein Satz ist bisher als Grundsatz ausgewiesen“. Laut tasks/grundsatz-kandidaten.md (Stand 28.12.2026) hat Markus fünf Sätze als Grundsätze gesetzt (Beziehungsgeschehen, Handeln als Antwort, Resonanzimperativ, drei Bedingungen, Verbindung der drei Bedingungen). Das Kapitel folgt diesem Stand, nennt aber keine Zahlen. Bitte am Apparat gegenprüfen.
 - [Begründungslage] „Lesart nur zum kleineren Teil von einem Menschen bestätigt, kein Befund eines externen Prüfers“ – aus dem Apparat gelesen (lesart_bestaetigt_von: 4× Markus, 17× null); vor Einreichung aktualisieren.
@@ -477,25 +514,25 @@ Jede Zeile nennt eine Behauptung, die über das Werk „Die Digitale Transformat
 - [Gestalten] Zwei Absätze neu, aus Fundbericht: Ahnung statt Erwartung (Kapitel 12), durchgelassener statt erzeugter Widerstand (Kapitel 14). Querverweise gegen die fertigen Kapitel prüfen.
 - [Gesetzt, hergeleitet] Satz zu den vier formalen Befunden berichtigt (Stand Begründungsgang 01.01.2027).
 
-## Kapiteldatei 21
+## Kapiteldatei 22
 
 # Prüfliste Schluss
 
-- [Drei Antworten] „Die Antwortfrage hebt die Wahrheitsfrage nicht auf“ – folgt der Einschränkung aus Kapitel 19 (siehe dortige Prüfliste).
+- [Drei Antworten] „Die Antwortfrage hebt die Wahrheitsfrage nicht auf“ – folgt der Einschränkung aus Kapitel 20 (siehe dortige Prüfliste).
 - [Was sich am Menschen ändert] Das Werk sagt, der relationale Mensch sei „freier, würdiger, mündiger“; der Schluss übernimmt nur „nicht weniger“ und begründet den Kern neu (Würde nicht an Fähigkeitsvorsprung binden) – Abschwächung und neues Argument.
 - [Was sich am Menschen ändert] Schattenlicht-Prinzip auf den Ertrag des Buches selbst angewandt – neu.
 - [Eine Aufgabe] Die drei Bedingungen als drei Fragen an jede Begegnung und an gebaute Räume – neu (praktische Zuspitzung).
 - [Eine Aufgabe] Zusatz zum Schlusssatz der Trilogie: das Zwischen liegt „nicht von selbst“ dort – neu.
 - Wörtlich aus dem Werk: „Die neue Mündigkeit …“, „In diesem Zwischen liegt die Zukunft unserer Menschlichkeit.“, „Nicht alles, was möglich ist, ist wirklich.“
 
-## Kapiteldatei 22
+## Kapiteldatei 23
 
 # Prüfliste Nachbemerkung
 
 Dieser Text spricht in der Ich-Form für den Autor. Jeder Satz ist vom Autor zu bestätigen oder zu ändern.
 
 - [Der Korpus] Beschreibung des Verfahrens (Leserfragen, Sprachmodell, Kuratierung, nur Kuratiertes fließt zurück) – aus der Projektdokumentation; bewusst ohne Zahlen und Modellnamen.
-- [Der Korpus] „Ich habe aus dem Korpus keine Sätze als Belege übernommen“ – trifft für die Kapitel 19–22 zu; für die übrigen Kapitel prüfen.
+- [Der Korpus] „Ich habe aus dem Korpus keine Sätze als Belege übernommen“ – trifft für die Kapitel 20–22 zu; für die übrigen Kapitel prüfen.
 - [Sprachmodelle] „auch für die Formulierung von Kapiteln“ – ehrliche Angabe zur Entstehung dieses Manuskripts; Umfang der Beteiligung ggf. genauer fassen (KDP verlangt eine Angabe).
 - [Das Werk] „Kernsätze … weil sie geprüft sind“ – bezieht sich auf die Werkstellen-Prüfung im Apparat; ggf. abschwächen.
 
@@ -505,3 +542,9 @@ Dieser Text spricht in der Ich-Form für den Autor. Jeder Satz ist vom Autor zu 
 - [Literatur] Neu gegenüber dem Werk: Bender u. a. 2021, Bloom 1956, Deleuze 1988, Kant KpV 1788, Rosa Beschleunigung 2005, Searle 1980; gestrichen, weil im Text nicht genannt: Heidegger, Die Frage nach der Technik; Kant, Kritik der reinen Vernunft. Geändert: Sein und Zeit → Halle; Mohr Siebeck → J. C. B. Mohr (Paul Siebeck). Alle Angaben am Original bzw. Katalog prüfen. Coeckelbergh, AI Ethics, steht im Verzeichnis, wird im Text aber nicht als Titel genannt.
 - [Literatur] Nagel (1974) und Brentano (1874) ergänzt, weil Kapitel 17 sie nennt – Angaben am Original prüfen.
 
+## Kapiteldatei 24
+
+# Prüfliste Glossar
+
+- Neue Einträge Antwortfähigkeit, Echo, Resonanz, Widerhall; Zusätze bei Dazwischenintelligenz, Freiheit, Irritierbarkeit, Schattenlicht-Prinzip, Wahrheit, Wirklichkeit – Entscheidungen 02.01.2027. Der Eintrag Resonanz nennt Rosa nur mit „antwortendes Weltverhältnis“.
+- Zusätze bei Gelassenheit, Pause, Transformatives Drittes, Unverfügbarkeit, Weltfaltung – Entscheidungen 02.01.2027.

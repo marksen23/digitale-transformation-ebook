@@ -29,13 +29,14 @@ Ziel: 45–60 Tsd. Wörter, einreichbar bei Verlagen. Quelle: Teil V–VII des W
 | 16 | Das Zwischen als Ursprung | These der relationalen Konstitution; drei Seinsweisen |
 | 17 | Antwortfähigkeit ohne Intentionalität | Seinsweise der Maschine; gegen Vermenschlichung und Verdinglichung; Asymmetrie |
 | 18 | Unverfügbarkeit und Kairos | Unverfügbarkeit als ontologische Kategorie; Zeit des Zwischen |
-| 19 | Einwände | Relativismus, Irrationalität, Technikgläubigkeit, Mystifikation, Operationalisierbarkeit, Naivität, bloße Statistik (Searle/„stochastische Papageien“) |
-| 20 | Was offen bleibt | die vier offenen Fragen, vierte Kritik, ehrliche Begründungslage |
-| 21-schluss | Schluss: Sein als Zwischen | |
-| 22-nachbemerkung | Zur Entstehung dieses Buches | Werk, Korpus, Arbeit mit Sprachmodellen |
-| 23-glossar, 24-literatur | | |
+| 19 | Das Begriffsgefüge | Achse Ereignis/Bedingung; Familie der „Mängel“; Reihen und Kippstellen; doppelt bestimmte Begriffe; was offen bleibt (zweiter Durchgang durch Korpus und Begriffsnetz) |
+| 20 | Einwände | Relativismus, Irrationalität, Technikgläubigkeit, Mystifikation, Operationalisierbarkeit, Naivität, bloße Statistik (Searle/„stochastische Papageien“) |
+| 21 | Was offen bleibt | die vier offenen Fragen, vierte Kritik, ehrliche Begründungslage |
+| 22-schluss | Schluss: Sein als Zwischen | |
+| 23-nachbemerkung | Zur Entstehung dieses Buches | Werk, Korpus, Arbeit mit Sprachmodellen |
+| 24-glossar, 25-literatur | | |
 
-Umfang: Kapitel 01–20 je **2.400–2.800 Wörter**; Einleitung 2.500; Vorwort 1.000; Schluss 1.500; Nachbemerkung 700.
+Umfang: Kapitel 01–21 je **2.400–2.800 Wörter**; Einleitung 2.500; Vorwort 1.000; Schluss 1.500; Nachbemerkung 700.
 
 ## Stil
 

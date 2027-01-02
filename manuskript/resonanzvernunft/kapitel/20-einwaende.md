@@ -1,4 +1,4 @@
-# 19. Einwände
+# 20. Einwände
 
 Eine Theorie, die Widerständigkeit zur ersten Bedingung der Erkenntnis erklärt, kann sich nicht aussuchen, ob sie Widerspruch hören will. Sie hat sich die Prüfung selbst verordnet. Wenn gilt, was Kapitel 6 entwickelt hat – dass ein Gegenüber, das nur bestätigt, kein Gegenüber ist –, dann wäre ein Buch, das seine Thesen nur mit freundlichen Lesern durchspielt, nach seinem eigenen Maß eine Echo-Kammer zwischen zwei Buchdeckeln. Dieses Kapitel versammelt deshalb die Einwände, die der Resonanzvernunft am meisten zusetzen, und es versucht, sie so stark zu machen, wie ihre besten Vertreter sie machen würden.
 
@@ -70,7 +70,7 @@ Der folgende Einwand richtet sich gegen die dritte Kritik und kann sich auf eine
 
 Er trifft. Die Rede vom Zwischen hat einen Zug zur Symmetrie, auch wenn Kapitel 17 die Asymmetrie von Mensch und Maschine betont, und sie neigt dazu, den Anderen als Pol eines Geschehens zu fassen, an dem beide teilhaben. Wer am Bett eines Sterbenden sitzt, erfährt nicht ein Zwischen, sondern jemanden. Kapitel 16 hat versucht, dem mit der Unterscheidung von Ansprechbarkeit und Antwortleistung gerecht zu werden, und es hat dabei zugestanden, dass hier eher festgehalten als hergeleitet wird.
 
-Zwei Dinge lassen sich erwidern, und keines hebt den Einwand auf. Die erste Bedingung der Resonanz verlangt selbst, dass das Gegenüber nicht im Gemeinsamen aufgeht; ein Zwischen ohne Widerständigkeit wäre nach Kapitel 6 Echo. Die Theorie hat also ein Mittel, die Andersheit im Zwischen zu halten. Sie hat aber kein Mittel zu zeigen, dass die Andersheit aus dem Zwischen stammt und ihm nicht vorausliegt. Die zweite Erwiderung ist ein Zugeständnis: Für die Begegnung zwischen Menschen ist der Vorrang des Zwischen damit schwächer begründet als für die Begegnung mit der Maschine, an der ihn die dritte Kritik entwickelt hat. Kapitel 20 führt die Frage unter dem Titel von Ursprung und Umkehrung als offen.
+Zwei Dinge lassen sich erwidern, und keines hebt den Einwand auf. Die erste Bedingung der Resonanz verlangt selbst, dass das Gegenüber nicht im Gemeinsamen aufgeht; ein Zwischen ohne Widerständigkeit wäre nach Kapitel 6 Echo. Die Theorie hat also ein Mittel, die Andersheit im Zwischen zu halten. Sie hat aber kein Mittel zu zeigen, dass die Andersheit aus dem Zwischen stammt und ihm nicht vorausliegt. Die zweite Erwiderung ist ein Zugeständnis: Für die Begegnung zwischen Menschen ist der Vorrang des Zwischen damit schwächer begründet als für die Begegnung mit der Maschine, an der ihn die dritte Kritik entwickelt hat. Kapitel 21 führt die Frage unter dem Titel von Ursprung und Umkehrung als offen.
 
 ## Berechenbarkeit und Überforderung
 
