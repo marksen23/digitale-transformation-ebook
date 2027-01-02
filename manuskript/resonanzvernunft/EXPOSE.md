@@ -4,7 +4,7 @@
 **Untertitel:** Erkennen, Handeln und Sein im Zwischen von Mensch und Maschine
 **Autor:** Markus Oehring
 **Gattung:** Philosophisches Sachbuch / Monografie (Technikphilosophie, Erkenntnistheorie, Ethik)
-**Umfang:** rund 78.800 Wörter einschließlich Glossar und Literaturverzeichnis
+**Umfang:** rund 79.300 Wörter einschließlich Glossar und Literaturverzeichnis
 **Stand:** Manuskript vollständig; Zitatnachweise und die Prüfliste des Autors stehen noch aus (siehe „Stand des Manuskripts“)
 
 ## Das Buch in drei Sätzen

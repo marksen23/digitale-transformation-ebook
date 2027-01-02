@@ -465,6 +465,8 @@ Das Kapitel stammt aus dem zweiten Durchgang durch Korpus, Begriffsnetz, Erkennt
 - [Schluss] Ein Satz trägt mehr, als der Sprecher weiß; Sprache hält offen – neu im Buch; im Bestand an „Logos“ festgemacht. Keine Behauptung über fremde Autoren.
 - [Schluss] Warnung vor dem „Dritten“ als Formel für jedes Begriffspaar – neu; Anlass: In den Spannungsfeld-Analysen des Korpus tritt das transformative Dritte in jedem Text als fester Absatz ein.
 - [Schluss] Verzeihen als mögliches Gegenstück zum Versprechen – nur als offene Frage genannt.
+- [Reihen] Drei Festlegungen neu (Entscheidungen 02.01.2027): Reibung ist nicht dosierbar, gestaltbar ist nur das Nicht-Glätten; Pause zweckfrei, Gelassenheit aus Verzicht eingeübt; Verantwortung zieht um und wird nicht verteilt; Störung und Schuld getrennt. Der Satz „Wer aus Dringlichkeit gestaltet, baut die Dringlichkeit mit ein“ und der Schlusssatz zur Sanktion sind neu.
+- [Schluss] Das Dritte wirkt zurück, ist aber kein Ursprung – Entscheidung 02.01.2027; stützt sich auf Kapitel 16 („wechselseitig konstitutiv“).
 
 ## Kapiteldatei 20
 
@@ -545,3 +547,4 @@ Dieser Text spricht in der Ich-Form für den Autor. Jeder Satz ist vom Autor zu 
 # Prüfliste Glossar
 
 - Neue Einträge Antwortfähigkeit, Echo, Resonanz, Widerhall; Zusätze bei Dazwischenintelligenz, Freiheit, Irritierbarkeit, Schattenlicht-Prinzip, Wahrheit, Wirklichkeit – Entscheidungen 02.01.2027. Der Eintrag Resonanz nennt Rosa nur mit „antwortendes Weltverhältnis“.
+- Zusätze bei Gelassenheit, Pause, Transformatives Drittes, Unverfügbarkeit, Weltfaltung – Entscheidungen 02.01.2027.

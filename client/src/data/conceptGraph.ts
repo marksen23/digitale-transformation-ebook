@@ -453,7 +453,7 @@ export const NODES: ConceptNode[] = [
     label: "Trans-\nformatives\nDrittes",
     fullLabel: "Transformatives Drittes",
     description:
-      "Ergebnisbegriff: Das Emergente, das aus der Dazwischenintelligenz hervorgeht und keinem der Pole (Mensch/Maschine) zurechenbar ist. Vorläufer: Peirce (Thirdness), Winnicott, Nancy, Gunkel/Coeckelbergh. Weder Synthese noch Kompromiss.",
+      "Ergebnisbegriff: Das Emergente, das aus der Dazwischenintelligenz hervorgeht und keinem der Pole (Mensch/Maschine) zurechenbar ist. Vorläufer: Peirce (Thirdness), Winnicott, Nancy, Gunkel/Coeckelbergh. Weder Synthese noch Kompromiss. Es ist Ergebnis, nicht Ursprung: Es wirkt auf die Beteiligten zurück, tritt aber ein oder bleibt aus und ist erst im Rückblick zu erkennen.",
     category: "relational",
     x: 460, y: 195, r: 22,
   },
@@ -480,7 +480,7 @@ export const NODES: ConceptNode[] = [
     label: "Gelassen-\nheit",
     fullLabel: "Gelassenheit",
     description:
-      "Nach Martin Heidegger: Die Fähigkeit, die Dinge sein zu lassen, statt sie zu beherrschen. Im digitalen Kontext: Technologie nutzen, ohne von ihr besessen zu sein.",
+      "Nach Martin Heidegger: Die Fähigkeit, die Dinge sein zu lassen, statt sie zu beherrschen. Im digitalen Kontext: Technologie nutzen, ohne von ihr besessen zu sein. Sie wird eingeübt, im Verzicht auf den Zugriff, und geht dann dem einzelnen Hören voraus; sie ermöglicht Gestaltung, nicht umgekehrt.",
     category: "transformation",
     x: 855, y: 348, r: 20,
   },
@@ -507,7 +507,7 @@ export const NODES: ConceptNode[] = [
     label: "Unverfüg-\nbarkeit",
     fullLabel: "Unverfügbarkeit",
     description:
-      "Ontologische Kategorie des Zwischen: Das transformative Dritte kann nicht hergestellt, nicht reproduziert und nicht gespeichert werden. Es hat die Temporalität des Kairos, nicht die Dauer des Bestands.",
+      "Ontologische Kategorie des Zwischen: Das transformative Dritte kann nicht hergestellt, nicht reproduziert und nicht gespeichert werden. Es hat die Temporalität des Kairos, nicht die Dauer des Bestands. Der Kairos kommt dabei von der endlichen Seite in die Begegnung, nicht aus dem Zwischen als solchem.",
     category: "ontological",
     x: 110, y: 90, r: 20,
   },
@@ -516,7 +516,7 @@ export const NODES: ConceptNode[] = [
     label: "Welt-\nfaltung",
     fullLabel: "Weltfaltung",
     description:
-      "Erkenntnisprinzip: Wirklichkeit als dynamisches Entfalten von Möglichkeiten, die ineinander gefaltet (nicht nebeneinander gelegt) sind und durch Begegnung aktualisiert werden. Vier Grundbewegungen: Komplexion, Selektion, Stabilisierung, Variation.",
+      "Erkenntnisprinzip in der bescheidenen Lesart, als Orientierungsmetapher: Wirklichkeit als dynamisches Entfalten von Möglichkeiten, die ineinander gefaltet (nicht nebeneinander gelegt) sind und durch Begegnung aktualisiert werden. Vier Grundbewegungen: Komplexion, Selektion, Stabilisierung, Variation.",
     category: "prinzip",
     x: 360, y: 543, r: 18,
   },

@@ -1,6 +1,6 @@
 # Widersprüche: Liste zur gemeinsamen Entscheidung
 
-Ergebnis des zweiten Durchgangs (vier Berichte unter `funde/gefuege/`, dort jeweils mit Wortlaut und Quellen). Jeder Punkt nennt die beiden Fassungen, einen Vorschlag und den Stand. Am 02.01.2027 hat Markus zwölf Punkte entschieden; sie sind unten mit **Entschieden** markiert und in Buch und Begriffsnetz umgesetzt. Alle übrigen sind offen.
+Ergebnis des zweiten Durchgangs (vier Berichte unter `funde/gefuege/`, dort jeweils mit Wortlaut und Quellen). Jeder Punkt nennt die beiden Fassungen, einen Vorschlag und den Stand. Am 02.01.2027 hat Markus zwanzig Punkte entschieden; sie sind unten mit **Entschieden** markiert und in Buch und Begriffsnetz umgesetzt. Alle übrigen sind offen.
 
 Die Berichte stammen von vier lesenden Hilfsläufen. Ich habe ihre Zitate nicht einzeln nachgeprüft; die Läufe geben an, sie per Suche in den Quelldateien geprüft zu haben.
 
@@ -30,9 +30,9 @@ Die Berichte stammen von vier lesenden Hilfsläufen. Ich habe ihre Zitate nicht 
 
 **B8 Schattenlicht.** Buch: Kontrast zwischen menschlicher und maschineller Erkenntnis. Netz und Synthesen: allgemeiner Satz „ohne Verbergung keine Sichtbarkeit“, daraus eine Kritik der Transparenz. Vorschlag: der allgemeine Satz als Regel, der Kontrast an der Maschine als ihr ausgezeichneter Fall. Stand: Kapitel 19 nennt nur die zwei Ausfälle (Projektion, Blendung); Kapitel 5 ist unverändert. **Entschieden:** Allgemeine Regel, Maschine als Fall; neuer Absatz in Kapitel 5, Glossar und Netz angepasst.
 
-**B9 Zeit des Zwischen.** Netzbeschreibung und die Notiz der erhobenen Kante `moment ↔ zwischen` sagen, das Zwischen habe eine eigene Zeitlichkeit. Kapitel 18 hat das berichtigt: Der Kairos kommt von der endlichen Seite. Vorschlag: Netz und Kantennotiz angleichen. Stand: Kapitel 19 folgt Kapitel 18.
+**B9 Zeit des Zwischen.** Netzbeschreibung und die Notiz der erhobenen Kante `moment ↔ zwischen` sagen, das Zwischen habe eine eigene Zeitlichkeit. Kapitel 18 hat das berichtigt: Der Kairos kommt von der endlichen Seite. Vorschlag: Netz und Kantennotiz angleichen. Stand: Kapitel 19 folgt Kapitel 18. **Entschieden:** an Kapitel 18 angeglichen (Glossar, Netz). Die Kantennotiz liegt in den Korpus-Daten und ist nicht geändert; siehe `ABWEICHENDE-ERKENNTNISSE.md`.
 
-**B10 Weltfaltung.** Buch: Orientierungsmetapher, bescheidene Lesart. Glossar und Netz: „Erkenntnisprinzip“ ohne Vorbehalt; einzelne Texte: „ontologische Tiefenstruktur“, drei zusätzliche Faltungsbewegungen. Vorschlag: Vorbehalt in Glossar und Netz nachtragen.
+**B10 Weltfaltung.** Buch: Orientierungsmetapher, bescheidene Lesart. Glossar und Netz: „Erkenntnisprinzip“ ohne Vorbehalt; einzelne Texte: „ontologische Tiefenstruktur“, drei zusätzliche Faltungsbewegungen. Vorschlag: Vorbehalt in Glossar und Netz nachtragen. **Entschieden:** Vorbehalt in Glossar und Netz nachgetragen; die drei weiteren Bewegungen bleiben Vorschlag.
 
 **B11 Fehlende und überzählige Knoten.** Im Netz fehlen die drei Bedingungen, Mündigkeit, Kohärenzfeld, Kairos. Im Buch fehlen „Öffnung“ (der Sache nach Irritierbarkeit), „Raumfaltung“, „Eigenfrequenz“. Kein Widerspruch, aber Netz und Buch beschreiben nicht dasselbe Gefüge.
 
@@ -40,19 +40,19 @@ Die Berichte stammen von vier lesenden Hilfsläufen. Ich habe ihre Zitate nicht 
 
 **C1 Status der Maschine.** Drei unvereinbare Fassungen im veröffentlichten Bestand: „kann nur nachahmen“; „Du“, Partner, Würde, Verletzlichkeit (u. a. ERK-2TGPT2, ERK-J7ZKKI); Medium. Das Buch (Kapitel 17) hält Widerständigkeit ja, Erleben und Einstehen nein. Nach dem Eindruck der Leser wechselt die Fassung mit dem Begriffspaar im Titel, nicht mit dem Datum. Vorschlag: Linie des Buchs; die beiden Erkenntnisse zurücknehmen oder als zu weit gehend kennzeichnen. **Entschieden:** „Buch öffnen“: Kapitel 17 hat einen neuen Absatz zur Würde des Verhältnisses (nicht der Maschine); die Asymmetrie bleibt. Was mit ERK-2TGPT2 und ERK-J7ZKKI geschieht, ist damit nicht entschieden.
 
-**C2 Subjekt.** ERK-VAEZQP und andere lassen das Subjekt im „urheberlosen Resonanzfeld“ aufgehen. Buch: keine Verschmelzung; es muss jemand da sein, der sich verlieren könnte. Die auflösenden Sätze stammen überwiegend aus einem einzigen Gesprächsfaden. Vorschlag: Linie des Buchs.
+**C2 Subjekt.** ERK-VAEZQP und andere lassen das Subjekt im „urheberlosen Resonanzfeld“ aufgehen. Buch: keine Verschmelzung; es muss jemand da sein, der sich verlieren könnte. Die auflösenden Sätze stammen überwiegend aus einem einzigen Gesprächsfaden. Vorschlag: Linie des Buchs. Stand: folgt aus der Entscheidung zum eigenen Stand (B7); die Erkenntnisse stehen in `ABWEICHENDE-ERKENNTNISSE.md`.
 
-**C3 Verantwortung.** Synthesen: verlagert sich auf das Feld, „verteilte Mündigkeit“. Buch: bleibt ungeteilt bei benennbaren Menschen, zieht nur um (Architektur, Eingriff, Bürge). Vorschlag: Linie des Buchs.
+**C3 Verantwortung.** Synthesen: verlagert sich auf das Feld, „verteilte Mündigkeit“. Buch: bleibt ungeteilt bei benennbaren Menschen, zieht nur um (Architektur, Eingriff, Bürge). Vorschlag: Linie des Buchs. **Entschieden:** ungeteilt, zieht nur um; neuer Absatz in Kapitel 19.
 
 **C4 Resonanzimperativ.** Bestand mehrfach: Resonanz als „moralische Pflicht“. Buch: „Er gebietet nicht Resonanz“. Vorschlag: Linie des Buchs. Stand: Kapitel 19 wiederholt sie.
 
-**C5 Transformatives Drittes.** Buch: seltenes Ergebnis. Bestand: Brücke, Ursprung, oder fester zweiter Absatz jeder Spannungsfeld-Analyse; dazu Gleichsetzung mit der Dazwischenintelligenz, die im Bestand auch für Begegnungen zwischen Menschen steht. Vorschlag: Linie des Buchs; die Frageform der Spannungsfeld-Analyse ändern (siehe Neuheit). Stand: Kapitel 19 warnt am Ende vor dem Dritten als Formel. **Teilweise entschieden:** Dazwischenintelligenz bleibt auf Mensch und Maschine begrenzt (Glossar und Netz angepasst); der Rest ist offen.
+**C5 Transformatives Drittes.** Buch: seltenes Ergebnis. Bestand: Brücke, Ursprung, oder fester zweiter Absatz jeder Spannungsfeld-Analyse; dazu Gleichsetzung mit der Dazwischenintelligenz, die im Bestand auch für Begegnungen zwischen Menschen steht. Vorschlag: Linie des Buchs; die Frageform der Spannungsfeld-Analyse ändern (siehe Neuheit). Stand: Kapitel 19 warnt am Ende vor dem Dritten als Formel. **Teilweise entschieden:** Dazwischenintelligenz bleibt auf Mensch und Maschine begrenzt (Glossar und Netz angepasst); Entschieden ist auch der Rest: Das Dritte ist Ergebnis mit Rückwirkung, nicht Ursprung (Kapitel 19, Glossar, Netz); die Spannungsfeld-Frage in `server/routes/analyse.ts` fragt jetzt, ob etwas Drittes entsteht, und lässt „nein“ zu.
 
-**C6 Reibung.** Eine Erkenntnis nennt produktive Reibung ein „dosiertes“ Angebot, eine andere nennt den dosierten Zufall die subtilste Form der Kontrolle. Vorschlag: gestaltbar ist das Nicht-Glätten, nicht die Reibung (Kapitel 14).
+**C6 Reibung.** Eine Erkenntnis nennt produktive Reibung ein „dosiertes“ Angebot, eine andere nennt den dosierten Zufall die subtilste Form der Kontrolle. Vorschlag: gestaltbar ist das Nicht-Glätten, nicht die Reibung (Kapitel 14). **Entschieden:** nur das Nicht-Glätten ist gestaltbar; Kapitel 19.
 
-**C7 Pause und Gelassenheit.** „Produktqualität“, belohnt und messbar gegen „dem Messbaren entzogen“. Dazu: bedingt Gestaltung die Gelassenheit oder umgekehrt? Vorschlag: für die Messbarkeit Linie des Buchs; die Richtung ist offen.
+**C7 Pause und Gelassenheit.** „Produktqualität“, belohnt und messbar gegen „dem Messbaren entzogen“. Dazu: bedingt Gestaltung die Gelassenheit oder umgekehrt? Vorschlag: für die Messbarkeit Linie des Buchs; die Richtung ist offen. **Entschieden:** zweckfrei und nicht messbar; Gelassenheit wird aus Verzicht eingeübt und ermöglicht Gestaltung. Kapitel 19, Glossar, Netz.
 
-**C8 Schuld und Sanktion.** ERK-CVN0DU: Sanktion als Neu-Einstellung einer gestörten Relation. ERK-1UAT90N: genau das ist die Logik des Updates, die Umkehr unmöglich macht. Zwei bestätigte Kernsätze gegeneinander. Vorschlag: „Störung“ für den Schaden, „Schuld“ für zurechenbares Tun.
+**C8 Schuld und Sanktion.** ERK-CVN0DU: Sanktion als Neu-Einstellung einer gestörten Relation. ERK-1UAT90N: genau das ist die Logik des Updates, die Umkehr unmöglich macht. Zwei bestätigte Kernsätze gegeneinander. Vorschlag: „Störung“ für den Schaden, „Schuld“ für zurechenbares Tun. **Entschieden:** Störung und Schuld getrennt; Kapitel 19.
 
 **C9 Schweigen der Maschine.** Ladezeit als Stille gegen Kapitel 17 (die Maschine kann nicht schweigen). Vorschlag: die Stille liegt beim wartenden Menschen. Stand: Kapitel 19 sagt das.
 
@@ -68,3 +68,7 @@ Einsicht als Voraussetzung oder Ergebnis der Resonanzvernunft; Gelassenheit vor 
 
 - Gruppe A und B ändern Buchkapitel und die Beschreibungen in `client/src/data/conceptGraph.ts` (das wirkt auf die Seite und, über die Begriffs-Embeddings, auf die Bewertung neuer Einträge).
 - Gruppe C betrifft bestätigte Erkenntnisse und veröffentlichte Synthesen. Diese Einträge sind unveränderlich; zurücknehmen heißt Status ändern, nicht Text ändern.
+
+## Umgang mit abweichenden Einträgen
+
+Entschieden am 02.01.2027: Liste zur Prüfung durch den Autor. Sie steht in `ABWEICHENDE-ERKENNTNISSE.md`.

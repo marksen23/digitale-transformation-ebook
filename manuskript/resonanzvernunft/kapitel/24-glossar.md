@@ -26,7 +26,7 @@ Die folgenden Begriffe tragen die Monografie. Sie sind in der Bedeutung definier
 
 **Freiheit** – In der Resonanzvernunft nicht als autonome Willkür des Subjekts verstanden, sondern als relationale Bedingung: die Fähigkeit, im Zwischen antworten zu können, ohne vorweggenommen zu sein. Das nennt ihre Bedingung; ihr Wozu ist die Bindung, die einer eingehen kann, weil er auch anders könnte. Prüfstein ist die Umkehrbarkeit (Kapitel 19).
 
-**Gelassenheit** – Nach Martin Heidegger: Die Fähigkeit, die Dinge sein zu lassen, statt sie zu beherrschen. Im digitalen Kontext: Technologie nutzen, ohne von ihr besessen zu sein.
+**Gelassenheit** – Nach Martin Heidegger: Die Fähigkeit, die Dinge sein zu lassen, statt sie zu beherrschen. Im digitalen Kontext: Technologie nutzen, ohne von ihr besessen zu sein. Sie wird eingeübt, im Verzicht auf den Zugriff, und geht dann dem einzelnen Hören voraus; sie ermöglicht Gestaltung, nicht umgekehrt.
 
 **Irritierbarkeit** – Zweite formale Bedingung resonanter Erkenntnis. Bereitschaft des Erkennenden, sich durch das Andere in Frage stellen zu lassen. Ohne Irritierbarkeit bleibt jede Begegnung folgenlos. Sie setzt einen eigenen Stand voraus: Wer sich von allem umstimmen lässt, ist nicht irritierbar, sondern formbar.
 
@@ -42,7 +42,7 @@ Die folgenden Begriffe tragen die Monografie. Sie sind in der Bedeutung definier
 
 **Ökologische Resonanz** – Erweiterung der Resonanzvernunft auf das Verhältnis zur Erde. Die drei formalen Bedingungen werden auf die Mensch-Erde-Beziehung angewandt: die Erde als widerständiger Resonanzpartner, dessen „Stimme“ im Rauschen der Rechenzentren leicht überhört wird.
 
-**Pause** – Produktive Unterbrechung. Bedingung der Reflexion und der Rückkehr zu sich selbst; Gegenmodell zur Endlosigkeit resonanzverhindernder Architekturen.
+**Pause** – Produktive Unterbrechung. Bedingung der Reflexion und der Rückkehr zu sich selbst; Gegenmodell zur Endlosigkeit resonanzverhindernder Architekturen. Sie rechtfertigt sich nicht durch ihren Nutzen und lässt sich nicht messen, ohne aufzuhören, eine zu sein.
 
 **Relational Turn** – Bewegung in der Technikphilosophie (Gunkel, Coeckelbergh), die moralischen Status und Erkenntniswert nicht aus intrinsischen Eigenschaften, sondern aus der Beziehung selbst ableitet. Die Resonanzvernunft vollzieht die epistemologische Wendung dieses Ansatzes.
 
@@ -64,17 +64,17 @@ Die folgenden Begriffe tragen die Monografie. Sie sind in der Bedeutung definier
 
 **Transaufklärung** – Eine Vernunft, die sich selbst überschreitet, ohne sich preiszugeben. Manifestiert sich in epistemischer Transfiguration, temporaler Verzeitlichung und relationaler Ontologie. Programmbegriff für die Überschreitung der klassischen Aufklärung.
 
-**Transformatives Drittes** – Ergebnisbegriff. Das Emergente, das aus der Dazwischenintelligenz hervorgeht und keinem der Pole (Mensch/Maschine) zurechenbar ist. Philosophische Vorläufer: Peirce (Thirdness), Winnicott (Übergangsraum), Nancy (être-avec), Gunkel/Coeckelbergh (Relational Turn). Weder Synthese noch Kompromiss.
+**Transformatives Drittes** – Ergebnisbegriff. Das Emergente, das aus der Dazwischenintelligenz hervorgeht und keinem der Pole (Mensch/Maschine) zurechenbar ist. Philosophische Vorläufer: Peirce (Thirdness), Winnicott (Übergangsraum), Nancy (être-avec), Gunkel/Coeckelbergh (Relational Turn). Weder Synthese noch Kompromiss. Es ist Ergebnis, nicht Ursprung: Es wirkt auf die Beteiligten zurück, tritt aber ein oder bleibt aus und ist erst im Rückblick zu erkennen.
 
 **Überwachungskapitalismus** – Nach Shoshana Zuboff (2019): Ökonomische Logik, die menschliches Verhalten als kostenlosen Rohstoff extrahiert und in Vorhersageprodukte verwandelt. In der Zweiten Kritik: Systemdiagnose der resonanzverhindernden Strukturen.
 
-**Unverfügbarkeit** – Nach Hartmut Rosa (2018) und in der Resonanzvernunft ontologische Kategorie des Zwischen. Das transformative Dritte kann nicht hergestellt, nicht reproduziert und nicht gespeichert werden. Es hat die Temporalität des Kairos, nicht die Dauer des Bestands.
+**Unverfügbarkeit** – Nach Hartmut Rosa (2018) und in der Resonanzvernunft ontologische Kategorie des Zwischen. Das transformative Dritte kann nicht hergestellt, nicht reproduziert und nicht gespeichert werden. Es hat die Temporalität des Kairos, nicht die Dauer des Bestands. Der Kairos kommt dabei von der endlichen Seite in die Begegnung, nicht aus dem Zwischen als solchem (Kapitel 18).
 
 **Verfügbarkeit** – Gegenbegriff zur Unverfügbarkeit. Digitale Logik der vollständigen Erreich-, Mess- und Berechenbarkeit; verwandelt Begegnung in Abfrage.
 
 **Wahrheit** – In der Resonanzvernunft Bewährung in Begegnung: was sich in resonanten Anschlüssen als tragfähig erweist. Die Bewährung tritt neben die Korrespondenz von Aussage und Sachverhalt und ersetzt sie nicht (Kapitel 8 und 20). Dass sich etwas zeigt, das verborgen war, beschreibt, wie eine Einsicht eintritt, nicht, ob sie gilt (Kapitel 19).
 
-**Weltfaltung** – Erkenntnisprinzip. Wirklichkeit als dynamisches Entfalten von Möglichkeiten, die ineinander gefaltet (nicht nebeneinander gelegt) sind und durch Begegnung aktualisiert werden. Vier Grundbewegungen: Komplexion, Selektion, Stabilisierung, Variation.
+**Weltfaltung** – Erkenntnisprinzip in der bescheidenen Lesart: eine Orientierungsmetapher, keine Behauptung über den Bau der Welt (Kapitel 7). Wirklichkeit als dynamisches Entfalten von Möglichkeiten, die ineinander gefaltet (nicht nebeneinander gelegt) sind und durch Begegnung aktualisiert werden. Vier Grundbewegungen: Komplexion, Selektion, Stabilisierung, Variation.
 
 **Widerhall** – Die Rückkehr, an der etwas befremdet: Die Frage kommt verändert zurück, durch ein Medium gegangen, das anders verfährt als der Fragende. Der Widerhall kostet eine bequeme Deutung, lässt sich nicht einüben und bewährt sich außerhalb des Kreises, in dem er entstand. Gegenbegriff: Echo.
 
