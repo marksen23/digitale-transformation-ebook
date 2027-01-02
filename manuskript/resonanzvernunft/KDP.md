@@ -4,13 +4,21 @@ Bauen: `bash manuskript/resonanzvernunft/build-kdp.sh` (braucht pandoc und `pip 
 
 ## Dateien
 
-- `ausgabe/Resonanzvernunft.epub` – Kindle-eBook, Inhaltsverzeichnis auf Kapitelebene, Sprache Deutsch.
+- `ausgabe/Resonanzvernunft.epub` – Kindle-eBook mit eingebettetem Titelbild, Inhaltsverzeichnis auf Kapitelebene, Sprache Deutsch.
+- `ausgabe/Resonanzvernunft-Titelbild.jpg` – Titelbild für das eBook, 1600 × 2560 Pixel; wird bei KDP getrennt hochgeladen.
 - `ausgabe/Resonanzvernunft-Druck.pdf` – Buchblock für das Taschenbuch: 5,5 × 8,5 Zoll (13,97 × 21,59 cm), ohne Beschnitt, 259 Seiten, Schriften eingebettet, Innensteg 0,8 Zoll, Außensteg 0,6 Zoll.
+- `ausgabe/Resonanzvernunft-Umschlag-Taschenbuch.pdf` – Umschlag in einem Stück (Rückseite, Rücken, Vorderseite) mit 0,125 Zoll Beschnitt ringsum, 11,8355 × 8,75 Zoll.
+
+## Umschlag
+
+Gerechnet ist mit 260 Seiten (KDP rundet auf eine gerade Zahl) und weißem Papier: Rückenbreite 0,5855 Zoll. Für cremefarbenes Papier `PAPIER=creme` setzen, dann wird der Rücken 0,65 Zoll breit. Die Faktoren je Seite (0,002252 und 0,0025 Zoll) stammen aus meinem Gedächtnis und sind nicht nachgeschlagen: vor dem Hochladen die Rückenbreite im KDP-Umschlagrechner gegenprüfen. Ändert sich die Seitenzahl, rechnet das Skript den Rücken neu.
+
+Der Rückentext läuft von unten nach oben, wie bei deutschen Verlagen üblich. Unten rechts auf der Rückseite ist Platz für den Strichcode gelassen, den KDP selbst einsetzt. Das Motiv, zwei Kreise mit leuchtender Schnittfläche, ist gezeichnet und nutzt kein fremdes Bildmaterial; die Schrift ist Caladea (freie Lizenz).
 
 ## Vor dem Hochladen
 
-1. **Platzhalter ersetzen:** `[Autorenname]` in `titelei.md` (Titelseite, EPUB-Metadaten) und im Vorwort; `[Ort, Datum]` im Vorwort; `[Jahr]`, Impressum und ISBN in `kdp/druck.html.tpl`. Danach neu bauen. Die Impressumsseite fehlt im EPUB noch.
-2. **Umschlag fehlt.** KDP verlangt für das Taschenbuch ein eigenes Umschlag-PDF (Vorderseite, Rücken, Rückseite); die Rückenbreite hängt von Seitenzahl und Papier ab und wird im KDP-Umschlagrechner ermittelt. Für das eBook braucht es ein Titelbild.
+1. **Platzhalter ersetzen:** Autorenname auf dem Umschlag über `AUTOR="Vorname Nachname" bash build-kdp.sh`; `[Autorenname]` in `titelei.md` (Titelseite, EPUB-Metadaten) und im Vorwort; `[Ort, Datum]` im Vorwort; `[Jahr]`, Impressum und ISBN in `kdp/druck.html.tpl`. Die Impressumsseite fehlt im EPUB noch.
+2. **Rückenbreite gegenprüfen** (siehe oben).
 3. **Vorschau prüfen.** Die Stege sind großzügig über dem gewählt, was KDP nach meinem Kenntnisstand für diesen Umfang verlangt; maßgeblich ist die Prüfung im KDP-Vorschau-Werkzeug. Das EPUB ist nicht mit epubcheck geprüft (hier nicht installiert).
 4. **KI-Angabe.** KDP fragt beim Anlegen des Titels, ob Texte KI-generiert sind. Für dieses Manuskript ist das zu bejahen.
 5. **Inhaltlich** gilt weiter, was im Exposé unter „Stand des Manuskripts“ steht: Prüfliste und Nachweise.
