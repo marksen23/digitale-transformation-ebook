@@ -127,7 +127,8 @@ unabhängige Belege.
         stehen weiter im Gang, neben `@v3`. Die neue Fassung hat eine Prämisse mehr und ist damit
         ein anderer Schluss: sie löst `@v1` nicht ab. Sollen nicht beide stehen, `@v1` verwerfen.
 - [x] Erster Lauf zu Teil V, Schattenlicht und Weltfaltung (#319): acht Sätze, sechs Quellen, zwei berichtigt
-- [ ] Teil V, Schattenlicht: Sätze freigeben, sechs Werkstellen bestätigen, zwei Vorfassungen verwerfen (Markus)
+- [x] Teil V, Schattenlicht: acht Sätze freigegeben, sechs Werkstellen bestätigt, zwei Vorfassungen verworfen (Markus, 02.01.2027)
+- [ ] Teil V, Schattenlicht: erste Argumente entwerfen
 - [ ] Ausgabe A2, wenn genug Neues geprüft ist
 
 ## Bewusst nicht jetzt
