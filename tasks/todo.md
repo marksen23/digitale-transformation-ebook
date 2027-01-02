@@ -126,6 +126,8 @@ unabhängige Belege.
   - [x] `ARG-konstitution-ohne-symmetrie@v1` und `ARG-antwort-entsteht-im-zwischen@v1` verworfen
         (Markus, 01.01.2027): im Gang steht je Schluss nur noch `@v3`. Artefakt 84 → 82 Einträge,
         12 Argumente; Warnungen `unbegruendete-praemisse` 16 → 13.
+- [x] Erster Lauf zu Teil V, Schattenlicht und Weltfaltung (#319): acht Sätze, sechs Quellen, zwei berichtigt
+- [ ] Teil V, Schattenlicht: Sätze freigeben, sechs Werkstellen bestätigen, zwei Vorfassungen verwerfen (Markus)
 - [ ] Ausgabe A2, wenn genug Neues geprüft ist
 
 ## Bewusst nicht jetzt
