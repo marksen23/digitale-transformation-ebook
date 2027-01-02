@@ -66,7 +66,7 @@ Die folgenden Begriffe tragen die Monografie. Sie sind in der Bedeutung definier
 
 **Verfügbarkeit** – Gegenbegriff zur Unverfügbarkeit. Digitale Logik der vollständigen Erreich-, Mess- und Berechenbarkeit; verwandelt Begegnung in Abfrage.
 
-**Wahrheit** – In der Resonanzvernunft Bewährung in Begegnung: was sich in resonanten Anschlüssen als tragfähig erweist. Die Bewährung tritt neben die Korrespondenz von Aussage und Sachverhalt und ersetzt sie nicht (Kapitel 8 und 19).
+**Wahrheit** – In der Resonanzvernunft Bewährung in Begegnung: was sich in resonanten Anschlüssen als tragfähig erweist. Die Bewährung tritt neben die Korrespondenz von Aussage und Sachverhalt und ersetzt sie nicht (Kapitel 8 und 20).
 
 **Weltfaltung** – Erkenntnisprinzip. Wirklichkeit als dynamisches Entfalten von Möglichkeiten, die ineinander gefaltet (nicht nebeneinander gelegt) sind und durch Begegnung aktualisiert werden. Vier Grundbewegungen: Komplexion, Selektion, Stabilisierung, Variation.
 
