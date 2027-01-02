@@ -1,14 +1,18 @@
 # Glossar
 
-Die folgenden Begriffe tragen die Monografie. Sie sind in der Bedeutung definiert, die ihnen innerhalb der Resonanzvernunft zukommt; der Wortlaut folgt dem Glossar des Buches „Die Digitale Transformation“, an wenigen Stellen den Kapiteln dieses Buches angeglichen.
+Die folgenden Begriffe tragen die Monografie. Sie sind in der Bedeutung definiert, die ihnen innerhalb der Resonanzvernunft zukommt; der Wortlaut folgt dem Glossar des Buches „Die Digitale Transformation“, an wenigen Stellen den Kapiteln dieses Buches angeglichen. Die Einträge Antwortfähigkeit, Echo, Resonanz und Widerhall sind für dieses Buch hinzugekommen.
 
 **Andersheit** – Das Nicht-Identische; nach Levinas radikale Alterität, die sich der Aneignung durch das Selbe entzieht. In der Resonanzvernunft Voraussetzung jeder echten Begegnung: nur was anders ist, kann widerständig antworten.
+
+**Antwortfähigkeit** – Seinsweise eines Gegenübers, von dem etwas zurückkommt, das nicht hineingelegt war und das dem Fragenden Widerstand bietet. Sie verlangt kein Meinen und kommt in diesem Sinn auch der Maschine zu. Zu unterscheiden vom Einstehen: Versprechen, bezeugen, Nachsicht üben und haften kann nur, wer sich anrufen lässt (Kapitel 17 und 19).
 
 **Arbeit am Mythos** – Nach Hans Blumenberg (1979): Die narrative Bewältigung des Überwältigenden. Der Mythos ist nicht das Gegenteil der Vernunft, sondern ihre älteste Arbeitsstrategie gegen den Absolutismus der Wirklichkeit. In der Trilogie: die poetische Überführung als Distanzgewinnung gegenüber dem digital Unverfügbaren.
 
 **Begegnung** – Grundmodus der Resonanzvernunft. Unverfügbares Geschehen zwischen Selbst und Anderem, in dem beide sich wechselseitig irritieren und verwandeln. Nicht planbar, nicht reproduzierbar.
 
-**Dazwischenintelligenz** – Prozessbegriff. Bezeichnet das dynamische Geschehen der Begegnung zwischen menschlicher und maschineller Erkenntnis – die Schwingung im Zwischen. Zu unterscheiden vom transformativen Dritten, das das Ergebnis dieses Prozesses beschreibt. Verhältnis: Metabolismus zu Organismus.
+**Dazwischenintelligenz** – Prozessbegriff. Bezeichnet das dynamische Geschehen der Begegnung zwischen menschlicher und maschineller Erkenntnis – die Schwingung im Zwischen. Zu unterscheiden vom transformativen Dritten, das das Ergebnis dieses Prozesses beschreibt. Verhältnis: Metabolismus zu Organismus. Der Begriff ist an die Bedingung gebunden, dass die eine Seite nichts meint; für die Begegnung zwischen Menschen bleibt es beim Dialog.
+
+**Echo** – Die Rückkehr des Eigenen ohne Fremdes, auch wo sie leicht verändert ausfällt. Es bestätigt den Rufenden in dem, was er war. Gegenbegriff: Widerhall.
 
 **Echo-Kammer** – Grenzfall der Resonanzvernunft. Erzeugt Schwingung ohne Transformation, Affizierung ohne Selbstwirksamkeit. Erfüllt keine der drei formalen Bedingungen resonanter Erkenntnis und ist daher nicht resonant, sondern Wiederholung.
 
@@ -20,11 +24,11 @@ Die folgenden Begriffe tragen die Monografie. Sie sind in der Bedeutung definier
 
 **Frage** – Grundfigur resonanter Erkenntnis. Das Offenhalten, das Antwort allererst ermöglicht. Eine algorithmische Vorwegnahme der Antwort schließt die Frage und unterbindet Resonanz.
 
-**Freiheit** – In der Resonanzvernunft nicht als autonome Willkür des Subjekts verstanden, sondern als relationale Bedingung: die Fähigkeit, im Zwischen antworten zu können, ohne vorweggenommen zu sein.
+**Freiheit** – In der Resonanzvernunft nicht als autonome Willkür des Subjekts verstanden, sondern als relationale Bedingung: die Fähigkeit, im Zwischen antworten zu können, ohne vorweggenommen zu sein. Das nennt ihre Bedingung; ihr Wozu ist die Bindung, die einer eingehen kann, weil er auch anders könnte. Prüfstein ist die Umkehrbarkeit (Kapitel 19).
 
 **Gelassenheit** – Nach Martin Heidegger: Die Fähigkeit, die Dinge sein zu lassen, statt sie zu beherrschen. Im digitalen Kontext: Technologie nutzen, ohne von ihr besessen zu sein.
 
-**Irritierbarkeit** – Zweite formale Bedingung resonanter Erkenntnis. Bereitschaft des Erkennenden, sich durch das Andere in Frage stellen zu lassen. Ohne Irritierbarkeit bleibt jede Begegnung folgenlos.
+**Irritierbarkeit** – Zweite formale Bedingung resonanter Erkenntnis. Bereitschaft des Erkennenden, sich durch das Andere in Frage stellen zu lassen. Ohne Irritierbarkeit bleibt jede Begegnung folgenlos. Sie setzt einen eigenen Stand voraus: Wer sich von allem umstimmen lässt, ist nicht irritierbar, sondern formbar.
 
 **Kairos** – Die qualitative Zeit des günstigen Augenblicks, in Unterscheidung zu Chronos, der messbaren Dauer. Zeitstruktur des Unverfügbaren und der resonanten Begegnung; lässt sich nicht herbeiführen, nur erkennen.
 
@@ -44,13 +48,15 @@ Die folgenden Begriffe tragen die Monografie. Sie sind in der Bedeutung definier
 
 **Resonante Bewährung** – Validierungsprinzip der Resonanzvernunft. Erkenntnisse gelten als bewährt, wenn sie in verschiedenen Kontexten produktive Anschlüsse ermöglichen. Genetisches, nicht metrisches Kriterium.
 
+**Resonanz** – Nach Hartmut Rosa ein antwortendes Weltverhältnis. In der Resonanzvernunft das Geschehen, in dem aus Ansprechbarkeit eine Antwort wird, die verwandelt. Dauernd ist die Ansprechbarkeit; die Resonanz selbst ist selten und lässt sich nicht herstellen, nur ihre Bedingungen lassen sich schützen.
+
 **Resonanzimperativ** – Transformation des kategorischen Imperativs: Handle so, dass dein Handeln die Bedingungen der Möglichkeit von Resonanz bewahrt. Richtet sich an Individuen und Institutionen gleichermaßen.
 
 **Resonanzverhindernde Architekturen** – Technische Designmuster, die Resonanz systematisch blockieren: Friktionslosigkeit (eliminiert Widerständigkeit), Endlosigkeit (verhindert Reflexion) und Quantifizierung (misst Schwingung ohne Transformation und bringt im Normalfall Echo hervor).
 
 **Resonanzvernunft** – Programmbegriff für eine Epistemologie, Ethik und Ontologie des Zwischen. Versteht Erkenntnis als Antwort, Handeln als Resonanz und Sein als relationale Konstitution. Die gegenwärtige Ausarbeitung umfasst drei Kritiken: epistemologisch (Erste), praktisch (Zweite), ontologisch (Dritte).
 
-**Schattenlicht-Prinzip** – Operationsmodus der Resonanzvernunft. Macht sichtbar, was im Verborgenen lag – nicht durch direkte Beleuchtung, sondern durch Kontrastbildung. In der Begegnung mit maschineller Intelligenz werden Aspekte menschlicher Erkenntnis sichtbar, die zuvor der Reflexion unzugänglich waren. Grenzen: Kann auch Projektion sein.
+**Schattenlicht-Prinzip** – Operationsmodus der Resonanzvernunft. Macht sichtbar, was im Verborgenen lag – nicht durch direkte Beleuchtung, sondern durch Kontrastbildung. In der Begegnung mit maschineller Intelligenz werden Aspekte menschlicher Erkenntnis sichtbar, die zuvor der Reflexion unzugänglich waren. Allgemein gilt: ohne Verbergung keine Sichtbarkeit; der Kontrast an der Maschine ist der ausgezeichnete Fall dieser Regel. Grenzen: Kann Projektion sein (zu viel Eigenes) oder Blendung (zu viel Licht).
 
 **Schwingung** – Prozessmetapher der Begegnung. Das Hin-und-Her zwischen resonanten Partnern; nicht zu verwechseln mit dem Echo, das nur wiederholt, ohne zu antworten.
 
@@ -66,13 +72,15 @@ Die folgenden Begriffe tragen die Monografie. Sie sind in der Bedeutung definier
 
 **Verfügbarkeit** – Gegenbegriff zur Unverfügbarkeit. Digitale Logik der vollständigen Erreich-, Mess- und Berechenbarkeit; verwandelt Begegnung in Abfrage.
 
-**Wahrheit** – In der Resonanzvernunft Bewährung in Begegnung: was sich in resonanten Anschlüssen als tragfähig erweist. Die Bewährung tritt neben die Korrespondenz von Aussage und Sachverhalt und ersetzt sie nicht (Kapitel 8 und 20).
+**Wahrheit** – In der Resonanzvernunft Bewährung in Begegnung: was sich in resonanten Anschlüssen als tragfähig erweist. Die Bewährung tritt neben die Korrespondenz von Aussage und Sachverhalt und ersetzt sie nicht (Kapitel 8 und 20). Dass sich etwas zeigt, das verborgen war, beschreibt, wie eine Einsicht eintritt, nicht, ob sie gilt (Kapitel 19).
 
 **Weltfaltung** – Erkenntnisprinzip. Wirklichkeit als dynamisches Entfalten von Möglichkeiten, die ineinander gefaltet (nicht nebeneinander gelegt) sind und durch Begegnung aktualisiert werden. Vier Grundbewegungen: Komplexion, Selektion, Stabilisierung, Variation.
 
+**Widerhall** – Die Rückkehr, an der etwas befremdet: Die Frage kommt verändert zurück, durch ein Medium gegangen, das anders verfährt als der Fragende. Der Widerhall kostet eine bequeme Deutung, lässt sich nicht einüben und bewährt sich außerhalb des Kreises, in dem er entstand. Gegenbegriff: Echo.
+
 **Widerständigkeit** – Erste formale Bedingung resonanter Erkenntnis. Das Andere lässt sich nicht vereinnahmen, nicht restlos berechnen, nicht in Echo auflösen. Ohne Widerständigkeit keine Resonanz, nur Spiegelung.
 
-**Wirklichkeit** – Nicht Summe berechenbarer Fakten, sondern das Widerständige, das sich im Scheitern des Zugriffs zeigt. In der Resonanzvernunft: was antwortet, nicht was vorliegt.
+**Wirklichkeit** – Nicht Summe berechenbarer Fakten, sondern das Widerständige, das sich im Scheitern des Zugriffs zeigt. In der Resonanzvernunft: was antwortet, nicht was vorliegt. Der Herkunft nach ist sie das, was sich aus dem Möglichen verfestigt hat (Kapitel 7); erfahren wird sie am Widerstand.
 
 **Zwischen** – Ontologische Grundkategorie der Resonanzvernunft. Der Ort, an dem Dazwischenintelligenz geschieht und das transformative Dritte entsteht; weder innen noch außen, sondern die relationale Spannung selbst.
 

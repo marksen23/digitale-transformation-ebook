@@ -118,6 +118,7 @@ Jede Zeile nennt eine Behauptung, die über das Werk „Die Digitale Transformat
 - [Wenn der Schatten wandert] Fall des Systems mit Gedächtnis, das dem Nutzer ähnlicher wird und dessen Fremdheit sich „zurückzieht“; ausdrücklich unentschieden gelassen – neue Veranschaulichung der Bestimmung v2.
 - [Wenn der Schatten wandert] „Die lehrreichste Stelle einer maschinellen Antwort wäre unter Umständen die, an der sie nichts mehr zu sagen hat“ – zugespitzte Lesart der offenen Frage der Bestimmung, als unentschieden markiert.
 - [Überarbeitung] Die Gedanken aus den Bestimmungen (Randschnitt, befremdender Widerhall, wandernder Schattenraum) stehen jetzt als eigene Thesen des Buches, nicht mehr als Referat.
+- [Der Schatten gehört zum Licht] Neuer Absatz: Schattenlicht als allgemeine Regel („ohne Verbergung keine Sichtbarkeit“), die Maschine als ausgezeichneter Fall; vollständige Ausleuchtung als Blendung; Rechenschaft für das, was im Schatten bleibt – Entscheidung 02.01.2027; der Gedanke stammt aus Begriffsnetz und Synthesen, die Ausführung ist neu.
 
 ## Kapiteldatei 06
 
@@ -279,6 +280,7 @@ Jede Zeile nennt eine Behauptung, die über das Werk „Die Digitale Transformat
 - [Der doppelte Imperativ] Irritierbarkeit kostet Kraft; Reihenfolge der Adressaten: zuerst die, die über Bedingungen verfügen, der Einzelne nach Maß seines Ausschnitts – neu, aus Fundbericht (funde/dialog-1.md, funde/graph-passage.md).
 - [Der doppelte Imperativ] Schwellen-Bedenken gegen die „kleinen Schritte“: unterhalb einer gewissen Verbreitung könnten sie verpuffen; der Anfang wäre dann ein Kairos im Großen – neu, ausdrücklich als Frage, aus Fundbericht (funde/graph-passage.md). Aussage „Kapitel 18 beschreibt den Kairos nur am Einzelnen“ gegen Kapitel 18 prüfen; Dopplung mit Kapitel 20 prüfen.
 - [Der doppelte Imperativ] Zwischen Einzelnem und Gesellschaft liegt eine Ebene gemeinsamer, füreinander verbindlicher Vornahmen (Verweis auf Kapitel 14, gemeinsame Zeitordnung) – neu, aus Fundbericht (funde/analyse-1.md).
+- [Designimperativ] „nicht bestraft, sondern belohnt wird“ gekürzt zu „nicht bestraft wird“ – Entscheidung 02.01.2027 wegen Kapitel 14 (belohnte Pause als Schmiermittel). Falls der Satz im Werk wörtlich steht, weicht das Buch hier bewusst ab.
 
 ## Kapiteldatei 13
 
@@ -331,6 +333,7 @@ Jede Zeile nennt eine Behauptung, die über das Werk „Die Digitale Transformat
 - [Die gezähmte Störung] Gemeinsame Zeitordnung als Ebene zwischen Einzelnem und Regulierung; Ruhetag (Sabbat/Sonntag) nur als Bild ohne geschichtliche Behauptung; Schonzeit, Bedenkzeit bei „manchen Verträgen“ – neu, aus Fundbericht (funde/dialog-3.md, funde/analyse-1.md). Sachangabe Bedenkzeit/Widerruf ist allgemein gehalten; ggf. juristisch prüfen.
 - [Die gezähmte Störung] Grenze: verordnete, gemessene Entschleunigung ist wieder Optimierung; Herstellbarkeit offen, Verweis auf die fehlende Theorie der Macht (Kapitel 20) – neu, aus Fundbericht.
 - [Bildung als Resonanzpraxis] Das Ohne üben: Delegation zurücknehmen kann nur, wer noch kann, was er abgegeben hat; planmäßiges Arbeiten ohne Werkzeug als Vorsorge; Werkzeuge, die ihre Hilfe zurücknehmen; offen, welche Fähigkeiten die Mühe verdienen – neu, aus Fundbericht (funde/analyse-1.md). Das Luftfahrt-Beispiel der Quelle wurde nicht übernommen.
+- [Überleitung zum vierten Teil] „antwortfähigem Partner“ ersetzt durch „etwas, das antwortet“ – Entscheidung 02.01.2027.
 
 ## Kapiteldatei 15
 
@@ -401,6 +404,7 @@ Jede Zeile nennt eine Behauptung, die über das Werk „Die Digitale Transformat
 - [Berührt, aber nicht beansprucht] „Ich weiß es nicht“: Der Satz kann ausgegeben werden, aber soweit wir wissen weiß niemand um sein Nichtwissen; falsche Auskunft ist weder Lüge noch Irrtum im menschlichen Sinn – aus Fundbericht; Rückverweis auf Kapitel 14 (Unsicherheit verbergen oder zeigen) und Rückverweis auf Kapitel 8 prüfen.
 - [Berührt, aber nicht beansprucht] Zwei Arten von Intentionslosigkeit: Haltung (Verzicht) beim Menschen, Abwesenheit bei der Maschine – aus Fundbericht, neue Unterscheidung; steht unter dem Vorbehalt „nach unserer Annahme“.
 - [Berührt, aber nicht beansprucht] Offene Frage, wer spricht, wenn ein Maschinensatz angeführt wird (System, Verfasser der gelernten Texte, Zitierender) – aus Fundbericht; die Verfasser der Trainingstexte kommen im Buch sonst nicht vor.
+- [Zwei Fehler] Neuer Absatz: Würde kommt nicht der Maschine zu, sondern dem Verhältnis; sie lässt sich verletzen (Abschöpfung, gefälliges Scheingegenüber) – neu, Entscheidung 02.01.2027 („Buch öffnen“). In Kapitel 17 steht weiterhin „Resonanzpartner“; nicht geändert.
 
 ## Kapiteldatei 18
 
@@ -444,18 +448,18 @@ Das Kapitel stammt aus dem zweiten Durchgang durch Korpus, Begriffsnetz, Erkennt
 - [Mangel] Grenze als gemeinsamer Nenner von Widerständigkeit, Ende und Profil des Selbst – neu. Der Satz „Präsenz braucht Grenzen, denn nur was aufhört, kann ganz da sein“ ist wörtlich aus einer veröffentlichten redaktionellen Antwort des Korpus übernommen (MWPA16NS-54BBB39F).
 - [Mangel] Schweigen als „Gehör“, in dem sich Echo und Antwort unterscheiden lassen; als Prüfbedingung – neu im Buch; im Bestand in drei Synthesen und zwei Erkenntnissen.
 - [Mangel] Echo-Kammer als Maske der Entfremdung; stumme und laute Weise des Ausbleibens – neu im Buch; Quelle u. a. MWCB3438-AD4663CF (veröffentlicht), zwei weitere Belege sind ungeprüft (`raw`). Im Bestand gibt es Gegenstimmen, die die Kammer als Form der Entfremdung fassen.
-- [Mangel] Berichtigung: Entfremdung ist Gegenteil und Boden (Glossar), nicht „nicht das Gegenteil“ (Kapitel 2 und 11). Vergleich mit dem Hunger – neu. **Entscheidung des Autors nötig**, ob Kapitel 2 und 11 angeglichen werden.
+- [Mangel] Entfremdung ist Gegenteil und Boden (Glossar). Vergleich mit dem Hunger – neu. Entschieden am 02.01.2027: Glossar-Fassung gilt; Kapitel 11 und die Netzbeschreibung sind angeglichen (Kapitel 2 enthielt die Formulierung nicht).
 - [Reihen] Ansprechbar, antwortend, verwandelt; „eine Antwort kostet etwas“ als Scheidemerkmal – zusammengeführt aus Kapitel 16 und Bestand.
-- [Reihen] Festlegung des Wortgebrauchs Echo / Widerhall – neu als Festlegung; die Unterscheidung steht in Kapitel 5. Widerspricht der Beschreibung des Knotens „Echo“ im Begriffsnetz („verwandelte Rückkehr“). **Entscheidung des Autors nötig.**
+- [Reihen] Festlegung des Wortgebrauchs Echo / Widerhall – neu als Festlegung; die Unterscheidung steht in Kapitel 5. Widerspricht der Beschreibung des Knotens „Echo“ im Begriffsnetz („verwandelte Rückkehr“). Entschieden am 02.01.2027 (siehe WIDERSPRUECHE.md).
 - [Reihen] Spiegel als Durchgangsstelle; zwei Ausfälle des Schattenlichts (Projektion, Blendung) – neu im Buch; aus Synthesen.
 - [Reihen] Umkehrbarkeit als gemeinsames Kennzeichen von Freiheit, Mündigkeit und lebendiger Ahnung – neu; aus redaktionellen Antworten des Korpus.
 - [Reihen] Verwandlung als Strom, Einsicht als Riss; offen, ob Widerfahrnis oder Eingriff – aus Synthesen; die offene Frage ist dort selbst benannt.
-- [Doppelt] Wahrheit: Enthüllung beschreibt das Eintreten der Einsicht, Bewährung und Übereinstimmung ihr Gelten – neue Unterscheidung. Das Begriffsnetz sagt dagegen „nicht Übereinstimmung“. Kein Autor genannt. **Entscheidung des Autors nötig.**
-- [Doppelt] Freiheit: Bedingung (nicht vorweggenommen) und Wozu (Bindung) – neue Unterscheidung. **Entscheidung des Autors nötig.**
+- [Doppelt] Wahrheit: Enthüllung beschreibt das Eintreten der Einsicht, Bewährung und Übereinstimmung ihr Gelten – neue Unterscheidung. Das Begriffsnetz sagt dagegen „nicht Übereinstimmung“. Kein Autor genannt. Entschieden am 02.01.2027 (siehe WIDERSPRUECHE.md).
+- [Doppelt] Freiheit: Bedingung (nicht vorweggenommen) und Wozu (Bindung) – neue Unterscheidung. Entschieden am 02.01.2027 (siehe WIDERSPRUECHE.md).
 - [Doppelt] Wirklichkeit: Herkunft aus der Faltung und Erfahrung als Widerstand – neue Unterscheidung.
-- [Doppelt] Resonanz: Ansprechbarkeit als Dauerndes, Resonanz als seltenes Geschehen; „dieses Buch gebraucht das Wort für das zweite“ – Festlegung. Das Begriffsnetz nennt Resonanz „Grundmodus“. **Entscheidung des Autors nötig.**
+- [Doppelt] Resonanz: Ansprechbarkeit als Dauerndes, Resonanz als seltenes Geschehen; „dieses Buch gebraucht das Wort für das zweite“ – Festlegung. Das Begriffsnetz nennt Resonanz „Grundmodus“. Entschieden am 02.01.2027 (siehe WIDERSPRUECHE.md).
 - [Doppelt] Antwortfähig / einstehen als zwei Stufen – Zuspitzung von Kapitel 17.
-- [Doppelt] Eigener Stand als mögliche vierte Bedingung – offen gelassen. Im Begriffsnetz heißt das „Eigenfrequenz“; das Wort kommt im Buch nicht vor.
+- [Doppelt] Eigener Stand ist Teil der Irritierbarkeit, keine vierte Bedingung (Entscheidung 02.01.2027); stützt sich auf Kapitel 6 („ein Maß an Festigkeit“). Neu ist der Satz, er sei „die Widerständigkeit auf der Seite dessen, der erkennt“.
 - [Schluss] Der Imperativ schützt die Entstehungsbedingungen seines Adressaten – neu; aus Pfad-Analysen (eine davon `raw`).
 - [Schluss] Situiertheit als Grund, warum Vernunft nicht im Einzelnen abgeschlossen ist – neu in dieser Form.
 - [Schluss] Ein Satz trägt mehr, als der Sprecher weiß; Sprache hält offen – neu im Buch; im Bestand an „Logos“ festgemacht. Keine Behauptung über fremde Autoren.
@@ -535,3 +539,9 @@ Dieser Text spricht in der Ich-Form für den Autor. Jeder Satz ist vom Autor zu 
 - [Glossar] Gegenüber dem Glossar des Werks geändert: Wahrheit (Bewährung neben Korrespondenz), Entfremdung („nicht bloß“), Resonanzverhindernde Architekturen (Quantifizierung schwächer gefasst), Ökologische Resonanz („Stimme“ in Anführung), Winnicott („Übergangsraum“).
 - [Literatur] Neu gegenüber dem Werk: Bender u. a. 2021, Bloom 1956, Deleuze 1988, Kant KpV 1788, Rosa Beschleunigung 2005, Searle 1980; gestrichen, weil im Text nicht genannt: Heidegger, Die Frage nach der Technik; Kant, Kritik der reinen Vernunft. Geändert: Sein und Zeit → Halle; Mohr Siebeck → J. C. B. Mohr (Paul Siebeck). Alle Angaben am Original bzw. Katalog prüfen. Coeckelbergh, AI Ethics, steht im Verzeichnis, wird im Text aber nicht als Titel genannt.
 - [Literatur] Nagel (1974) und Brentano (1874) ergänzt, weil Kapitel 17 sie nennt – Angaben am Original prüfen.
+
+## Kapiteldatei 24
+
+# Prüfliste Glossar
+
+- Neue Einträge Antwortfähigkeit, Echo, Resonanz, Widerhall; Zusätze bei Dazwischenintelligenz, Freiheit, Irritierbarkeit, Schattenlicht-Prinzip, Wahrheit, Wirklichkeit – Entscheidungen 02.01.2027. Der Eintrag Resonanz nennt Rosa nur mit „antwortendes Weltverhältnis“.

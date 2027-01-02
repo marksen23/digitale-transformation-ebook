@@ -56,7 +56,7 @@ export const READING_PATHS: ReadingPath[] = [
     stations: [
       {
         conceptId: "echo",
-        passage: "Das Echo kehrt verwandelt zurück, bleibt aber an die eigene Stimme gebunden. Es zeigt, was wir ausgesandt haben.",
+        passage: "Das Echo kehrt zurück, vielleicht leicht verändert, bleibt aber an die eigene Stimme gebunden. Es zeigt, was wir ausgesandt haben.",
         question: "Welche deiner Formulierungen hörst du unverändert aus Maschinen wieder?",
       },
       {

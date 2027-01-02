@@ -107,7 +107,7 @@ export const NODES: ConceptNode[] = [
     label: "Resonanz",
     fullLabel: "Resonanz",
     description:
-      "Der Grundmodus des Lebendigen. Resonanz ist nicht Reaktion — sie setzt Eigenfrequenz voraus. Wer keine hat, kann nicht schwingen. Nur wer für etwas ansprechbar ist, kann in Resonanz geraten.",
+      "Das Geschehen, in dem aus Ansprechbarkeit eine Antwort wird, die verwandelt. Dauernd ist die Ansprechbarkeit; die Resonanz selbst ist selten und lässt sich nicht herstellen. Sie ist nicht Reaktion — sie setzt einen eigenen Stand voraus: Wer sich von allem umstimmen lässt, schwingt nicht, er wird geformt.",
     category: "core",
     x: 295, y: 165, r: 32,
   },
@@ -171,7 +171,7 @@ export const NODES: ConceptNode[] = [
     label: "Echo",
     fullLabel: "Echo",
     description:
-      "Das Echo ist mehr als Wiederholung — es ist verwandelte Rückkehr. Im Echo begegnet die Stimme der Welt und kehrt verändert zurück.",
+      "Die Rückkehr des Eigenen ohne Fremdes: Das Echo gibt zurück, was gerufen wurde, und bestätigt den Rufenden in dem, was er war. Sein Gegenbegriff ist der Widerhall — die Rückkehr, an der etwas befremdet. Im Widerhall begegnet die Stimme der Welt und kehrt verwandelt zurück.",
     category: "language",
     x: 772, y: 418, r: 20,
   },
@@ -200,7 +200,7 @@ export const NODES: ConceptNode[] = [
     label: "Wahrheit",
     fullLabel: "Wahrheit",
     description:
-      "Wahrheit als Unverborgenheit (Aletheia): nicht Übereinstimmung mit einem Sachverhalt, sondern das Geschehen des Enthüllens. Wahrheit ereignet sich — sie wird nicht gefunden.",
+      "Wahrheit als Bewährung in Begegnung: was sich in resonanten Anschlüssen als tragfähig erweist. Die Bewährung tritt neben die Übereinstimmung von Aussage und Sachverhalt und ersetzt sie nicht. Unverborgenheit (Aletheia) beschreibt, wie eine Einsicht eintritt — dass sich etwas zeigt, das verborgen war —, nicht, ob sie gilt.",
     category: "knowledge",
     x: 772, y: 102, r: 24,
   },
@@ -285,7 +285,7 @@ export const NODES: ConceptNode[] = [
     label: "Antwort",
     fullLabel: "Antwort / Responsivität",
     description:
-      "Antworten ist mehr als Reagieren: es setzt voraus, dass etwas gehört wurde — dass die Frage den Antwortenden berührt hat. Resonanzvernunft ist wesentlich responsiv.",
+      "Antworten ist mehr als Reagieren: Es kommt etwas zurück, das nicht hineingelegt war. Das kann ohne Meinen geschehen (Antwortfähigkeit). Für das Gesagte einstehen — versprechen, bezeugen, haften — kann nur, wen die Frage berührt hat. Resonanzvernunft ist wesentlich responsiv.",
     category: "relational",
     x: 238, y: 470, r: 20,
   },
@@ -334,7 +334,7 @@ export const NODES: ConceptNode[] = [
     label: "Selbst",
     fullLabel: "Selbst",
     description:
-      "Das Selbst ist keine vorgegebene Substanz, sondern ein Vollzug. Es entsteht im Widerhall des Anderen — kein Selbst ohne Echo, kein Ich ohne Du.",
+      "Das Selbst ist keine vorgegebene Substanz, sondern ein Vollzug. Es entsteht im Widerhall des Anderen — kein Selbst ohne Widerhall, kein Ich ohne Du.",
     category: "relational",
     x: 392, y: 428, r: 22,
   },
@@ -363,7 +363,7 @@ export const NODES: ConceptNode[] = [
     label: "Freiheit",
     fullLabel: "Freiheit",
     description:
-      "Freiheit nicht als Abwesenheit von Bindung, sondern als Fähigkeit zur Bindung. Wer wirklich frei ist, kann sich binden — ohne sich zu verlieren.",
+      "Freiheit als die Fähigkeit, antworten zu können, ohne vorweggenommen zu sein. Das ist ihre Bedingung; ihr Wozu ist die Bindung. Wer wirklich frei ist, kann sich binden — ohne sich zu verlieren — und könnte auch anders.",
     category: "transformation",
     x: 682, y: 358, r: 24,
   },
@@ -444,7 +444,7 @@ export const NODES: ConceptNode[] = [
     label: "Dazwischen-\nintelligenz",
     fullLabel: "Dazwischenintelligenz",
     description:
-      "Prozessbegriff: Das dynamische Geschehen der Begegnung zwischen menschlicher und maschineller Erkenntnis — die Schwingung im Zwischen. Verhältnis zum transformativen Dritten wie Metabolismus zum Organismus.",
+      "Prozessbegriff: Das dynamische Geschehen der Begegnung zwischen menschlicher und maschineller Erkenntnis — die Schwingung im Zwischen, unter der Bedingung, dass die eine Seite nichts meint. Verhältnis zum transformativen Dritten wie Metabolismus zum Organismus.",
     category: "relational",
     x: 115, y: 200, r: 22,
   },
@@ -462,7 +462,7 @@ export const NODES: ConceptNode[] = [
     label: "Entfremdung",
     fullLabel: "Entfremdung",
     description:
-      "Nach Hartmut Rosa: Ein stummes Weltverhältnis, in dem nichts mehr berührt und nichts mehr antwortet. In der Resonanzvernunft nicht das Gegenteil der Resonanz, sondern der Boden, auf dem Resonanz wachsen kann.",
+      "Nach Hartmut Rosa: Ein stummes Weltverhältnis, in dem nichts mehr berührt und nichts mehr antwortet. In der Resonanzvernunft nicht bloß das Gegenteil der Resonanz, sondern auch der Boden, auf dem Resonanz wachsen kann.",
     category: "relational",
     x: 60, y: 505, r: 20,
   },
@@ -530,7 +530,7 @@ export const NODES: ConceptNode[] = [
     label: "Schatten",
     fullLabel: "Schatten",
     description:
-      "Der Schatten ist nicht das Gegenteil des Lichts, sondern seine Bedingung. Ohne Verbergung keine Sichtbarkeit. Das Schattenlicht-Prinzip: Erkennen entsteht im Kontrast — was sich zeigt, zeigt sich nur, weil etwas zurückbleibt.",
+      "Der Schatten ist nicht das Gegenteil des Lichts, sondern seine Bedingung. Ohne Verbergung keine Sichtbarkeit. Das Schattenlicht-Prinzip: Erkennen entsteht im Kontrast — was sich zeigt, zeigt sich nur, weil etwas zurückbleibt. Der Kontrast zwischen menschlichem und maschinellem Erkennen ist der ausgezeichnete Fall dieser Regel.",
     category: "prinzip",
     x: 40, y: 140, r: 16,
   },
@@ -557,7 +557,7 @@ export const NODES: ConceptNode[] = [
     label: "Wirklichkeit",
     fullLabel: "Wirklichkeit",
     description:
-      "Wirklichkeit ist das, was wirkt — nicht bloßer Bestand, sondern Vollzug. Nur ein Bruchteil des Möglichen wird wirklich. Wirklichkeit ist die im Augenblick verdichtete Möglichkeit, nicht ihre Aufhebung.",
+      "Wirklichkeit ist das, was wirkt — nicht bloßer Bestand, sondern Vollzug. Nur ein Bruchteil des Möglichen wird wirklich. Wirklichkeit ist die im Augenblick verdichtete Möglichkeit, nicht ihre Aufhebung. Erfahren wird sie am Widerstand: als das, was sich im Scheitern des Zugriffs zeigt.",
     category: "prinzip",
     x: 40, y: 410, r: 16,
   },
@@ -763,6 +763,9 @@ export const LEITMOTIV_EDGES: ConceptEdge[] = [
   //  Raum, aus dem neues Licht entstehen kann."
   { source: "lm-scheitern", target: "schatten" },
   { source: "lm-scheitern", target: "licht" },
+  // Beleg (Glossar der Monografie, Wirklichkeit): „das Widerständige, das sich im
+  // Scheitern des Zugriffs zeigt“. Entscheidung Markus, 02.01.2027.
+  { source: "lm-scheitern", target: "wirklichkeit" },
 
   // GRENZE — Grenzen konstituieren; radiates archetypal connections
   // Also receives resonance arcs formerly in EDGES (moved here for visual consistency)
