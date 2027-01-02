@@ -2,7 +2,7 @@
   "art": "begruendungsgang",
   "fassung": 1,
   "hinweis": "Formale Prüfungen sind gültig relativ zu Prämissen.",
-  "anzahl": 82,
+  "anzahl": 96,
   "thesen": [
     {
       "id": "THS-als-gestaltungsprinzip-verlangt-der-resonanzimpe@v2",
@@ -93,6 +93,17 @@
       "quelle": "QLL-werk-a5e4c6fd90a6-bestaetigt"
     },
     {
+      "id": "THS-der-kern-des-faltungsbegriffs-besteht-nicht-in-d@v1",
+      "status": "aufgenommen",
+      "art": "these",
+      "satz": "Der Kern des Faltungsbegriffs besteht nicht in der Addition von Wissen, sondern in der Explikation von Latentem.",
+      "zitat": "Das ist der Kern des Faltungsbegriffs: nicht Addition von Wissen, sondern Explikation von Latentem.",
+      "spannungen": [
+        "schattenlicht-weltfaltung"
+      ],
+      "quelle": "QLL-werk-05db68205d94-bestaetigt"
+    },
+    {
       "id": "THS-der-resonanzimperativ-transformiert-kants-handlu@v2",
       "status": "aufgenommen",
       "art": "these",
@@ -181,6 +192,39 @@
       "quelle": "QLL-werk-79d6af94c889-bestaetigt"
     },
     {
+      "id": "THS-die-resonanzvernunft-begreift-wirklichkeit-nicht@v1",
+      "status": "aufgenommen",
+      "art": "these",
+      "satz": "Die Resonanzvernunft begreift Wirklichkeit nicht als gegebene Struktur, sondern als Weltfaltung im Sinne eines dynamischen Entfaltens von Möglichkeiten.",
+      "zitat": "Die Resonanzvernunft versteht Wirklichkeit nicht als gegebene Struktur, sondern als Weltfaltung – als dynamisches Entfalten von Möglichkeiten.",
+      "spannungen": [
+        "schattenlicht-weltfaltung"
+      ],
+      "quelle": "QLL-werk-53c8fc52afe9-bestaetigt"
+    },
+    {
+      "id": "THS-die-resonanzvernunft-operiert-nach-dem-schattenl@v1",
+      "status": "aufgenommen",
+      "art": "these",
+      "satz": "Die Resonanzvernunft operiert nach dem Schattenlicht-Prinzip, indem sie Verborgenes nicht durch direkte Beleuchtung, sondern durch Kontraste und Differenzen sichtbar macht.",
+      "zitat": "Die Resonanzvernunft operiert nach dem Schattenlicht-Prinzip: Sie macht sichtbar, was zuvor im Verborgenen lag, nicht durch direkte Beleuchtung, sondern durch die Erzeugung von Kontrasten und Differenzen.",
+      "spannungen": [
+        "schattenlicht-weltfaltung"
+      ],
+      "quelle": "QLL-werk-f09c6b2bc63f-bestaetigt"
+    },
+    {
+      "id": "THS-die-weltfaltung-operiert-durch-vier-grundbewegun@v1",
+      "status": "aufgenommen",
+      "art": "these",
+      "satz": "Die Weltfaltung operiert durch vier Grundbewegungen: Komplexion, Selektion, Stabilisierung und Variation.",
+      "zitat": "Die Weltfaltung operiert durch vier Grundbewegungen: Komplexion (die Vervielfältigung von Möglichkeiten durch digitale Simulation und Modellierung), Selektion (die Auswahl relevanter Möglichkeiten durch resonante Bewertung), Stabilisierung (die Verfestigung ausgewählter Möglichkeiten zu Wirklichkeitsstrukturen) und Variation (die kontinuierliche Modifikation stabilisierter Strukturen durch neue Begegnungen).",
+      "spannungen": [
+        "schattenlicht-weltfaltung"
+      ],
+      "quelle": "QLL-werk-05db68205d94-bestaetigt"
+    },
+    {
       "id": "THS-drei-formale-bedingungen@v2",
       "status": "aufgenommen",
       "art": "grundsatz",
@@ -226,6 +270,17 @@
       "quelle": "QLL-werk-1fd76095143f-bestaetigt"
     },
     {
+      "id": "THS-im-faltungsbegriff-liegen-moeglichkeiten-nicht-w@v1",
+      "status": "aufgenommen",
+      "art": "abgrenzung",
+      "satz": "Im Faltungsbegriff liegen Möglichkeiten nicht wie in einem Netzwerk nebeneinander und nicht horizontal verzweigt wie in einem Rhizom, sondern ineinander gefaltet.",
+      "zitat": "Er transportiert die Idee der Latenz – die Möglichkeiten liegen nicht nebeneinander (wie in einem Netzwerk) und nicht horizontal verzweigt (wie in einem Rhizom), sondern ineinander gefaltet.",
+      "spannungen": [
+        "schattenlicht-weltfaltung"
+      ],
+      "quelle": "QLL-werk-53c8fc52afe9-bestaetigt"
+    },
+    {
       "id": "THS-kants-imperativ-wird-transformiert@v1",
       "status": "aufgenommen",
       "art": "these",
@@ -235,6 +290,28 @@
         "resonanzimperativ-kritik"
       ],
       "quelle": "QLL-werk-2a59cd36a1a6-bestaetigt"
+    },
+    {
+      "id": "THS-kohaerenzfelder-stellen-als-orientierungsmetaphe@v2",
+      "status": "aufgenommen",
+      "art": "these",
+      "satz": "Der Begriff des Kohärenzfelds ist als Orientierungsmetapher zu verstehen, nicht als formaler Theoriebaustein: Er beschreibt semantische Räume, in denen Sinnzusammenhänge nicht durch logische Deduktion, sondern durch resonante Verbindungen entstehen.",
+      "zitat": "Der Begriff ist als Orientierungsmetapher zu verstehen, nicht als formaler Theoriebaustein: Er beschreibt semantische Räume, in denen Sinnzusammenhänge nicht durch logische Deduktion, sondern durch resonante Verbindungen entstehen.",
+      "spannungen": [
+        "schattenlicht-weltfaltung"
+      ],
+      "quelle": "QLL-werk-9c4eda3d1a25-bestaetigt"
+    },
+    {
+      "id": "THS-kohaerenzfelder-zeichnen-sich-durch-sinnkontinui@v1",
+      "status": "aufgenommen",
+      "art": "these",
+      "satz": "Kohärenzfelder zeichnen sich durch Sinnkontinuität ohne Totalität aus, indem sie kohärente Weltbilder bereitstellen, ohne totalitäre Geschlossenheit zu beanspruchen.",
+      "zitat": "Kohärenzfelder zeichnen sich durch Sinnkontinuität ohne Totalität aus: Sie stellen kohärente Weltbilder zur Verfügung, ohne totalitäre Geschlossenheit zu beanspruchen.",
+      "spannungen": [
+        "schattenlicht-weltfaltung"
+      ],
+      "quelle": "QLL-werk-953f259c45a2-bestaetigt"
     },
     {
       "id": "THS-maschinelles-antworten-reagiert-und-erzeugt-sinn@v2",
@@ -345,6 +422,17 @@
         "epistemologische-wendung-rosa"
       ],
       "quelle": "QLL-werk-567ba07a0bfc-bestaetigt"
+    },
+    {
+      "id": "THS-schattenlicht-kann-auch-projektion-sein-wenn-im@v2",
+      "status": "aufgenommen",
+      "art": "abgrenzung",
+      "satz": "Schattenlicht kann auch Projektion sein – die Tendenz, im maschinellen Verhalten Intentionalität, Verstehen oder Bewusstsein zu sehen, wo keines vorliegt.",
+      "zitat": "Schattenlicht kann auch Projektion sein – die Tendenz, im maschinellen Verhalten Intentionalität, Verstehen oder Bewusstsein zu sehen, wo keines vorliegt.",
+      "spannungen": [
+        "schattenlicht-weltfaltung"
+      ],
+      "quelle": "QLL-werk-cfd8a0a7cbfa-bestaetigt"
     },
     {
       "id": "THS-symmetrisch-waere-die-relationale-konstitution-n@v1",
@@ -701,6 +789,17 @@
   ],
   "quellen": [
     {
+      "id": "QLL-werk-05db68205d94-bestaetigt",
+      "status": "aufgenommen",
+      "typ": "werk",
+      "stelle": {
+        "angabe": "Teil V — Schattenlicht-Prinzip und Weltfaltung, Chunk 05db68205d94",
+        "bestaetigt_von": "Markus"
+      },
+      "nachweis": "Werkstelle Teil V — Schattenlicht-Prinzip und Weltfaltung, Chunk 05db68205d94. Das Zitat steht wörtlich in diesem Chunk. Die Stelle ist mechanisch geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil V — Schattenlicht-Prinzip und Weltfaltung, Chunk 05db68205d94, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
+      "werk_anker": "werk:05db68205d94"
+    },
+    {
       "id": "QLL-werk-0e68fcb7bc43-bestaetigt",
       "status": "aufgenommen",
       "typ": "werk",
@@ -798,6 +897,17 @@
       },
       "nachweis": "Werkstelle Teil V, Resonanzvernunft, Chunk 4a9c00c7f2bf. Das Zitat dieser Quelle ist wörtlich derselbe Chunk. Weitere Sätze aus derselben Stelle tragen die Thesen, die hierher zeigen. Die Stelle ist mechanisch am Chunk geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil V, Resonanzvernunft, Chunk 4a9c00c7f2bf, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
       "werk_anker": "werk:4a9c00c7f2bf"
+    },
+    {
+      "id": "QLL-werk-53c8fc52afe9-bestaetigt",
+      "status": "aufgenommen",
+      "typ": "werk",
+      "stelle": {
+        "angabe": "Teil V — Schattenlicht-Prinzip und Weltfaltung, Chunk 53c8fc52afe9",
+        "bestaetigt_von": "Markus"
+      },
+      "nachweis": "Werkstelle Teil V — Schattenlicht-Prinzip und Weltfaltung, Chunk 53c8fc52afe9. Das Zitat steht wörtlich in diesem Chunk. Die Stelle ist mechanisch geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil V — Schattenlicht-Prinzip und Weltfaltung, Chunk 53c8fc52afe9, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
+      "werk_anker": "werk:53c8fc52afe9"
     },
     {
       "id": "QLL-werk-567ba07a0bfc-bestaetigt",
@@ -921,6 +1031,28 @@
       "werk_anker": "werk:9445a26ea0db"
     },
     {
+      "id": "QLL-werk-953f259c45a2-bestaetigt",
+      "status": "aufgenommen",
+      "typ": "werk",
+      "stelle": {
+        "angabe": "Teil V — Schattenlicht-Prinzip und Weltfaltung, Chunk 953f259c45a2",
+        "bestaetigt_von": "Markus"
+      },
+      "nachweis": "Werkstelle Teil V — Schattenlicht-Prinzip und Weltfaltung, Chunk 953f259c45a2. Das Zitat steht wörtlich in diesem Chunk. Die Stelle ist mechanisch geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil V — Schattenlicht-Prinzip und Weltfaltung, Chunk 953f259c45a2, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
+      "werk_anker": "werk:953f259c45a2"
+    },
+    {
+      "id": "QLL-werk-9c4eda3d1a25-bestaetigt",
+      "status": "aufgenommen",
+      "typ": "werk",
+      "stelle": {
+        "angabe": "Teil V — Schattenlicht-Prinzip und Weltfaltung, Chunk 9c4eda3d1a25",
+        "bestaetigt_von": "Markus"
+      },
+      "nachweis": "Werkstelle Teil V — Schattenlicht-Prinzip und Weltfaltung, Chunk 9c4eda3d1a25. Das Zitat steht wörtlich in diesem Chunk. Die Stelle ist mechanisch geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil V — Schattenlicht-Prinzip und Weltfaltung, Chunk 9c4eda3d1a25, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
+      "werk_anker": "werk:9c4eda3d1a25"
+    },
+    {
       "id": "QLL-werk-9cdcdc228b2f-bestaetigt",
       "status": "aufgenommen",
       "typ": "werk",
@@ -976,6 +1108,17 @@
       "werk_anker": "werk:bdedb9900f35"
     },
     {
+      "id": "QLL-werk-cfd8a0a7cbfa-bestaetigt",
+      "status": "aufgenommen",
+      "typ": "werk",
+      "stelle": {
+        "angabe": "Teil V — Schattenlicht-Prinzip und Weltfaltung, Chunk cfd8a0a7cbfa",
+        "bestaetigt_von": "Markus"
+      },
+      "nachweis": "Werkstelle Teil V — Schattenlicht-Prinzip und Weltfaltung, Chunk cfd8a0a7cbfa. Das Zitat steht wörtlich in diesem Chunk. Die Stelle ist mechanisch geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil V — Schattenlicht-Prinzip und Weltfaltung, Chunk cfd8a0a7cbfa, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
+      "werk_anker": "werk:cfd8a0a7cbfa"
+    },
+    {
       "id": "QLL-werk-eaa7c351bc71-bestaetigt",
       "status": "aufgenommen",
       "typ": "werk",
@@ -996,6 +1139,17 @@
       },
       "nachweis": "Werkstelle Teil VII — Relationale Ontologie mit expliziter Asymmetrie, Chunk f00d0c8c5775. Das Zitat steht wörtlich in diesem Chunk. Die Stelle ist mechanisch geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil VII, Relationale Ontologie mit expliziter Asymmetrie, Chunk f00d0c8c5775, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
       "werk_anker": "werk:f00d0c8c5775"
+    },
+    {
+      "id": "QLL-werk-f09c6b2bc63f-bestaetigt",
+      "status": "aufgenommen",
+      "typ": "werk",
+      "stelle": {
+        "angabe": "Teil V — Schattenlicht-Prinzip und Weltfaltung, Chunk f09c6b2bc63f",
+        "bestaetigt_von": "Markus"
+      },
+      "nachweis": "Werkstelle Teil V — Schattenlicht-Prinzip und Weltfaltung, Chunk f09c6b2bc63f. Das Zitat steht wörtlich in diesem Chunk. Die Stelle ist mechanisch geprüft und menschlich noch nicht bestätigt.\n\nStelle Teil V — Schattenlicht-Prinzip und Weltfaltung, Chunk f09c6b2bc63f, bestätigt von Markus. Die Bestätigung nennt, wer die Stelle meint. Sie beweist den Satz nicht.",
+      "werk_anker": "werk:f09c6b2bc63f"
     },
     {
       "id": "QLL-werk-f558f7ee2e05-bestaetigt",
