@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T13:55:24.154Z",
+  "generatedAt": "2027-01-02T12:36:17.620Z",
   "edges": [
     {
       "source": "bewusstsein",
@@ -59,6 +59,14 @@
       "note": "Automatisch erhoben: 4 Gelegenheiten, 8,51-mal häufiger als erwartet, 3 Tagespunkte in Folge.",
       "evidence": 4,
       "createdAt": "2027-01-01T13:55:24.154Z",
+      "actor": "auto"
+    },
+    {
+      "source": "stimme",
+      "target": "öffnung",
+      "note": "Automatisch erhoben: 4 Gelegenheiten, 8,38-mal häufiger als erwartet, 6 Tagespunkte in Folge.",
+      "evidence": 4,
+      "createdAt": "2027-01-02T12:36:17.620Z",
       "actor": "auto"
     }
   ],
