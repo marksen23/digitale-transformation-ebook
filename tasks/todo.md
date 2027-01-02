@@ -126,6 +126,8 @@ unabhängige Belege.
   - [ ] Offen (Markus): `ARG-konstitution-ohne-symmetrie@v1` und `ARG-antwort-entsteht-im-zwischen@v1`
         stehen weiter im Gang, neben `@v3`. Die neue Fassung hat eine Prämisse mehr und ist damit
         ein anderer Schluss: sie löst `@v1` nicht ab. Sollen nicht beide stehen, `@v1` verwerfen.
+- [x] Erster Lauf zu Teil V, Schattenlicht und Weltfaltung (#319): acht Sätze, sechs Quellen, zwei berichtigt
+- [ ] Teil V, Schattenlicht: Sätze freigeben, sechs Werkstellen bestätigen, zwei Vorfassungen verwerfen (Markus)
 - [ ] Ausgabe A2, wenn genug Neues geprüft ist
 
 ## Bewusst nicht jetzt
