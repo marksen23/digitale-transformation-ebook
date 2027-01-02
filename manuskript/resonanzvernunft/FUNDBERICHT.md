@@ -4,10 +4,10 @@ Stand 02.01.2027, gelesen am Branch `korpus-live`. Zehn Leser haben den Bestand 
 
 ## Was gelesen wurde
 
-- 779 Resonanzen aus sieben Endpunkten (analyse, dialog, path-analyse, graph-chat, passage, enkidu, chapter) und die Master-Synthesen; 58 davon mit Status `rejected` übersprungen. Die zehn Übersetzungen (translate) sind nicht gelesen.
+- 779 Resonanzen aus sieben Endpunkten (analyse, dialog, path-analyse, graph-chat, passage, enkidu, chapter) und die Master-Synthesen; 50 davon mit Status `rejected` übersprungen. Die zehn Übersetzungen (translate) sind nicht gelesen.
 - Begriffsnetz (`conceptGraph.ts`, Lesepfade, Philosophie-Karte), die 149 bestätigten Erkenntnisse, das ganze Metawerk mit Begründungsgang, Band I bis III des eBooks.
 
-Ergebnis: 115 ausgeführte Funde, dazu rund 130 kurze.
+Ergebnis: 115 ausgeführte Funde, dazu über hundert kurze.
 
 ## Drei Vorbehalte, bevor etwas ins Buch wandert
 

@@ -6,7 +6,7 @@ Aufschlüsselung: `conceptGraph.ts`, `philosophyMap.ts`, `readingPaths.ts` (3); 
 
 Vorab, damit nichts doppelt gesucht wird: Die „offenen Schritte“ der Argumente des Begründungsgangs stehen bereits im Buch, zum Teil fast wörtlich (Widerstand der Bedienung gegen Widerständigkeit des Gegenübers: Kap. 6 Z. 13 und Kap. 11 Z. 25–27; „Antwort“ beim Übergang vom Erkennen zum Handeln: Kap. 10 Z. 53; Werden → Entstehen als gesetzter Grundsatz: Kap. 17 Z. 39; „kann“, nicht „ist“: Kap. 17 Z. 29; kein Rang aus der Asymmetrie: Kap. 17 Z. 61; der Imperativ wird eingeordnet, nicht begründet: Kap. 12 Z. 15; Quantifizierung als beste Erklärung: Kap. 11 Z. 33). Das sind keine Funde.
 
-Pfade: K = `/tmp/claude-0/s/739245883362/scratchpad/korpus`, R = `/home/user/digitale-transformation-ebook`.
+Pfade: K = `korpus`, R = `/home/user/digitale-transformation-ebook`.
 
 ## Stärkste Funde
 
