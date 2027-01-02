@@ -143,6 +143,9 @@ describe("geltenderStand", () => {
       ({
         ...dateien.flatMap(d => (d.rec.kind === "argument" ? [d.rec] : []))[0]!,
         id, slug: id.slice(4), version: 1, vorgaenger: null, praemissen: [p], folgerung: f,
+        // Ausdrücklich: Die Vorlage ist das erste Argument im Bestand, und seit
+        // 01.01.2027 ist das ein verworfenes. Ein verworfenes trägt keine Kante.
+        status: "raw",
       });
     const recs = [t1, t2, x, arg("ARG-hin", ref(t1), ref(x)), arg("ARG-her", ref(x), ref(t2))];
     const g = graphAusDateien(recs.map(rec => ({ file: "", rel: "", text: "", fm: {}, rec })));
