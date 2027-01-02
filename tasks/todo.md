@@ -128,7 +128,8 @@ unabhängige Belege.
         12 Argumente; Warnungen `unbegruendete-praemisse` 16 → 13.
 - [x] Erster Lauf zu Teil V, Schattenlicht und Weltfaltung (#319): acht Sätze, sechs Quellen, zwei berichtigt
 - [x] Teil V, Schattenlicht: acht Sätze freigegeben, sechs Werkstellen bestätigt, zwei Vorfassungen verworfen (Markus, 02.01.2027)
-- [ ] Teil V, Schattenlicht: erste Argumente entwerfen
+- [x] Teil V, Schattenlicht: erster Argument-Lauf (#331), ein Argument als `@v2` berichtigt
+- [ ] Teil V, Schattenlicht: `ARG-explikation-…@v2` freigeben, `@v1` und `ARG-kohaerenzfeld-…@v1` verwerfen (Markus)
 - [ ] Ausgabe A2, wenn genug Neues geprüft ist
 
 ## Bewusst nicht jetzt
