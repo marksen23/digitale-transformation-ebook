@@ -156,20 +156,28 @@ describe("Ableitungsgraph", () => {
     expect(new Set(g.knoten.filter(k => k.art === "argument").map(k => k.id))).toEqual(
       new Set(argumente.map(a => `${a.id}@v${a.version}`))
     );
+    // Ein verworfenes Argument bleibt als Knoten stehen, trägt aber keine Kante
+    // (seit 01.01.2027 gibt es im Bestand die ersten zwei).
+    const tragend = argumente.filter(a => a.status !== "verworfen");
     expect(g.kanten.filter(k => k.art === "praemisse")).toHaveLength(
-      argumente.reduce((n, a) => n + a.praemissen.length, 0)
+      tragend.reduce((n, a) => n + a.praemissen.length, 0)
     );
     expect(g.kanten.filter(k => k.art === "folgerung")).toHaveLength(
-      argumente.filter(a => a.folgerung).length
+      tragend.filter(a => a.folgerung).length
     );
+    for (const a of argumente.filter(x => x.status === "verworfen")) {
+      expect(g.knoten.find(k => k.id === `${a.id}@v${a.version}`)?.traegt).toBe(false);
+    }
 
-    const folgerungen = new Set(argumente.flatMap(a => (a.folgerung ? [a.folgerung] : [])));
+    // Auch hier zählt nur, was trägt: Ein verworfenes Argument begründet nichts
+    // und hat selbst keine Prämisse mehr zu begründen.
+    const folgerungen = new Set(tragend.flatMap(a => (a.folgerung ? [a.folgerung] : [])));
     const grundsaetze = new Set(
       stand.flatMap(r => (r.kind === "these" && r.art === "grundsatz" ? [`${r.id}@v${r.version}`] : []))
     );
     expect(new Set(g.unbegruendetePraemissen.map(u => `${u.arg} → ${u.praemisse}`))).toEqual(
       new Set(
-        argumente.flatMap(a =>
+        tragend.flatMap(a =>
           a.praemissen
             .filter(r => !folgerungen.has(r) && !grundsaetze.has(r))
             .map(r => `${a.id}@v${a.version} → ${r}`)
