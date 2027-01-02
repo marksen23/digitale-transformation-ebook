@@ -2,7 +2,7 @@
   "art": "begruendungsgang",
   "fassung": 1,
   "hinweis": "Formale Prüfungen sind gültig relativ zu Prämissen.",
-  "anzahl": 96,
+  "anzahl": 97,
   "thesen": [
     {
       "id": "THS-als-gestaltungsprinzip-verlangt-der-resonanzimpe@v2",
@@ -554,6 +554,26 @@
       "formalisierung": {
         "notation": "argumentkarte",
         "lesart": "Die Maschine wird als Gegenbeispiel gelesen: Sie antwortet im selben Sinn, in dem die Tradition von Antwort spricht, und doch ohne Intentionalität."
+      }
+    },
+    {
+      "id": "ARG-explikation-aus-ineinanderfaltung-und-wirklichkeitsbegriff@v2",
+      "status": "aufgenommen",
+      "schlussform": "abduktiv",
+      "praemissen": [
+        "THS-die-resonanzvernunft-begreift-wirklichkeit-nicht@v1",
+        "THS-im-faltungsbegriff-liegen-moeglichkeiten-nicht-w@v1"
+      ],
+      "folgerung": "THS-der-kern-des-faltungsbegriffs-besteht-nicht-in-d@v1",
+      "karte": "Der erste Satz fasst Wirklichkeit als Entfalten von Möglichkeiten. Der zweite sagt, wie diese Möglichkeiten vorliegen: nicht nebeneinander, sondern ineinander gefaltet, also verborgen. Was sich so entfaltet, kommt nicht von außen hinzu, es war schon angelegt. Der Kern des Faltungsbegriffs lässt sich deshalb am besten als Explikation von Latentem verstehen, nicht als Addition.\n\nDer offene Schritt ist der Übergang von der Wirklichkeit zum Wissen. Die Prämissen sprechen von Möglichkeiten, die Folgerung spricht von Wissen. Das Werk geht diesen Schritt an einem Beispiel: Die Antwort war in der Frage des Menschen gefaltet und wurde erst durch die maschinelle Begegnung entfaltet.",
+      "spannungen": [
+        "schattenlicht-weltfaltung"
+      ],
+      "einwaende": [],
+      "befunde": [],
+      "formalisierung": {
+        "notation": "argumentkarte",
+        "lesart": "Die Faltung als beste Deutung: Was ineinander gefaltet vorliegt, wird expliziert und nicht hinzugefügt"
       }
     },
     {

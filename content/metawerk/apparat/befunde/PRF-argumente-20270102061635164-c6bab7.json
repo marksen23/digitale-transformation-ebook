@@ -1,0 +1,43 @@
+{
+  "id": "PRF-argumente-20270102061635164-c6bab7",
+  "pruefart": "extraktion",
+  "ergebnis": "offen",
+  "werkzeug": "apparat-argumente",
+  "werkzeug_version": "2",
+  "eingabe_hash": "c6bab7ab1b802b6f",
+  "ziel": "ARG-explikation-aus-ineinanderfaltung-und-wirklichkeitsbegriff@v1",
+  "reproduzierbar": false,
+  "vorlaeufig": true,
+  "ts": "2027-01-02T06:16:35.164Z",
+  "herkunft": "meta-rekonstruktion",
+  "model": "gemini-2.5-pro",
+  "status": "raw",
+  "apparatprinzipien_version": 1,
+  "content_hash": "be175d850f22c21d",
+  "audit_trail": [
+    {
+      "event": "created",
+      "ts": "2027-01-02T06:16:35.164Z",
+      "actor": "metawerk-pipeline",
+      "content_hash": "be175d850f22c21d",
+      "notiz": "M2 Extraktion, Vorschlag, ungeprüft"
+    }
+  ],
+  "protokoll": {
+    "dienst": "argumente",
+    "prompt_version": 2,
+    "modell": "gemini-2.5-pro",
+    "tokens_eingabe": 4133,
+    "tokens_ausgabe": 388,
+    "tokens_quelle": "schaetzung",
+    "aufrufe": 1,
+    "angenommen": [
+      "ARG-explikation-aus-ineinanderfaltung-und-wirklichkeitsbegriff@v1",
+      "ARG-kohaerenzfeld-orientierung-und-sinnkontinuitaet@v1"
+    ],
+    "verworfen": [],
+    "budget_max_aufrufe": 2,
+    "budget_max_tokens": 8000,
+    "budget_erreicht": false
+  }
+}
