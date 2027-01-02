@@ -1,7 +1,7 @@
 ---
 title: "Resonanzvernunft"
 subtitle: "Erkennen, Handeln und Sein im Zwischen von Mensch und Maschine"
-author: "[Autorenname]"
+author: "Markus Oehring"
 ---
 
 
@@ -28,7 +28,7 @@ Geschrieben ist das Buch für Leserinnen und Leser, die in der Technik weder ein
 
 Wenn das Buch gelingt, dann nicht dadurch, dass es überzeugt. Es gelingt, wenn es widersteht: wenn es an einer Stelle etwas sagt, das die eigene Ansicht nicht einfach bestätigt, und wenn die Leserin, der Leser bereit ist, sich davon stören zu lassen. Das ist, in kleinem Maßstab, schon die Sache selbst.
 
-[Autorenname], [Ort, Datum]
+Markus Oehring, [Ort, Datum]
 
 
 # Einleitung: Jenseits der Dichotomie

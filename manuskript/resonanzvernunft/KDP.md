@@ -17,7 +17,7 @@ Der Rückentext läuft von unten nach oben, wie bei deutschen Verlagen üblich. 
 
 ## Vor dem Hochladen
 
-1. **Platzhalter ersetzen:** Autorenname auf dem Umschlag über `AUTOR="Vorname Nachname" bash build-kdp.sh`; `[Autorenname]` in `titelei.md` (Titelseite, EPUB-Metadaten) und im Vorwort; `[Ort, Datum]` im Vorwort; `[Jahr]`, Impressum und ISBN in `kdp/druck.html.tpl`. Die Impressumsseite fehlt im EPUB noch.
+1. **Platzhalter ersetzen:** `[Ort, Datum]` im Vorwort; `[Jahr]`, Impressum und ISBN in `kdp/druck.html.tpl`. Der Autorenname ist gesetzt (Markus Oehring, wie im README von resonanzvernunft.com); ein anderer Name geht über `AUTOR="…" bash build-kdp.sh` und `titelei.md`. Die Impressumsseite fehlt im EPUB noch.
 2. **Rückenbreite gegenprüfen** (siehe oben).
 3. **Vorschau prüfen.** Die Stege sind großzügig über dem gewählt, was KDP nach meinem Kenntnisstand für diesen Umfang verlangt; maßgeblich ist die Prüfung im KDP-Vorschau-Werkzeug. Das EPUB ist nicht mit epubcheck geprüft (hier nicht installiert).
 4. **KI-Angabe.** KDP fragt beim Anlegen des Titels, ob Texte KI-generiert sind. Für dieses Manuskript ist das zu bejahen.

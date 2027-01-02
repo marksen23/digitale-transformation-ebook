@@ -14,7 +14,7 @@
 <p class="unter">$subtitle$</p>
 </section>
 <section class="vorspann impressum">
-<p>© [Jahr] [Autorenname]</p>
+<p>© [Jahr] Markus Oehring</p>
 <p>Alle Rechte vorbehalten.</p>
 <p>[Impressum: Name und ladungsfähige Anschrift]</p>
 <p>ISBN: [wird von KDP vergeben oder eigene ISBN]</p>

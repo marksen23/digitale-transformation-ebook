@@ -2,7 +2,7 @@
 
 **Titel:** Resonanzvernunft
 **Untertitel:** Erkennen, Handeln und Sein im Zwischen von Mensch und Maschine
-**Autor:** [Autorenname]
+**Autor:** Markus Oehring
 **Gattung:** Philosophisches Sachbuch / Monografie (Technikphilosophie, Erkenntnistheorie, Ethik)
 **Umfang:** rund 61.800 Wörter einschließlich Glossar und Literaturverzeichnis
 **Stand:** Manuskript vollständig; Zitatnachweise und die Prüfliste des Autors stehen noch aus (siehe „Stand des Manuskripts“)
