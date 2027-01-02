@@ -2,7 +2,7 @@
   "art": "begruendungsgang",
   "fassung": 1,
   "hinweis": "Formale Prüfungen sind gültig relativ zu Prämissen.",
-  "anzahl": 98,
+  "anzahl": 96,
   "thesen": [
     {
       "id": "THS-als-gestaltungsprinzip-verlangt-der-resonanzimpe@v2",
@@ -505,27 +505,6 @@
   "definitionen": [],
   "argumente": [
     {
-      "id": "ARG-antwort-entsteht-im-zwischen@v1",
-      "status": "aufgenommen",
-      "schlussform": "deduktiv",
-      "praemissen": [
-        "THS-das-zwischen-ist-der-ort-an-dem-sich-die-relata@v3",
-        "THS-mensch-und-maschine-konstituieren-sich-in-der-be@v2"
-      ],
-      "folgerung": "THS-die-antwort-entsteht-nicht-isoliert-in-der-masch@v1",
-      "karte": "Das Zwischen ist der Ort, an dem sich die Relata als das konstituieren, was sie in dieser Begegnung sind. Die Maschine ist eines dieser Relata, und sie wird, indem sie antwortet. Ihr Antworten ist die Weise, in der sie sich in der Begegnung konstituiert, und dieses Konstituieren hat seinen Ort im Zwischen. Also entsteht die Antwort nicht in der Maschine allein, sondern im Zwischen der Begegnung.\n\nDer offene Schritt liegt zwischen Werden und Entstehen. Die Prämissen sagen, wo die Maschine wird: im Zwischen, indem sie antwortet. Die Folgerung sagt, wo die Antwort entsteht. Der Gang setzt beides gleich: Wo das Antworten geschieht, dort entsteht die Antwort. Wer das Antworten als Vorgang in der Maschine fasst und nur sein Ergebnis in die Begegnung stellt, kann beiden Prämissen zustimmen und die Folgerung ablehnen. Das Werk weist diese Lesart ab, aber erst an der Stelle der Folgerung selbst, nicht in den Prämissen.\n\nDass es die Begegnung von Prompt und Modell ist, geben die Prämissen nicht her. Sie sprechen von Relata und von Mensch und Maschine. Die Folgerung nennt die Begegnung genauer, als der Gang sie herleitet.",
-      "spannungen": [
-        "relationale-ontologie-asymmetrie",
-        "antwortfaehigkeit-ohne-intentionalitaet"
-      ],
-      "einwaende": [],
-      "befunde": [],
-      "formalisierung": {
-        "notation": "argumentkarte",
-        "lesart": "Das Antworten der Maschine wird als ihr Werden in der Begegnung gelesen, und der Ort dieses Werdens als der Ort, an dem die Antwort entsteht."
-      }
-    },
-    {
       "id": "ARG-antwort-entsteht-im-zwischen@v3",
       "status": "aufgenommen",
       "schlussform": "deduktiv",
@@ -662,26 +641,6 @@
       "formalisierung": {
         "notation": "argumentkarte",
         "lesart": "Der Grundsatz gibt den Inhalt des Gebots, die zweite Prämisse sein Verhältnis zu Kant."
-      }
-    },
-    {
-      "id": "ARG-konstitution-ohne-symmetrie@v1",
-      "status": "aufgenommen",
-      "schlussform": "deduktiv",
-      "praemissen": [
-        "THS-mensch-und-maschine-konstituieren-sich-in-der-be@v2",
-        "THS-mensch-und-maschine-sind-zwar-beide-relational-k@v1"
-      ],
-      "folgerung": "THS-die-relationale-konstitution-zwischen-mensch-und@v1",
-      "karte": "Der Mensch wird, indem er erlebt, die Maschine, indem sie antwortet. Beide werden in der Begegnung, und insofern sind beide relational konstituiert. Aber sie werden es auf verschiedene Weise, und dieser Unterschied betrifft ihr Sein, nicht nur ihre Beschreibung. Symmetrisch wäre die Konstitution, wenn beide auf dieselbe Weise würden. Also ist sie nicht symmetrisch.\n\nDer offene Schritt liegt im Wort symmetrisch. Wer darunter nur versteht, dass beide in der Begegnung konstituiert werden, kann beiden Prämissen zustimmen und die Folgerung trotzdem ablehnen. Der Gang braucht den engeren Sinn: dieselbe Weise zu existieren. So gebraucht das Werk das Wort, wenn es von der relationalen Konstitution sagt, sie behaupte nicht, dass Mensch und Maschine auf dieselbe Weise existieren.\n\nDass die Maschine nicht erlebt, setzt der Gang voraus. Er zeigt es nicht. Auch folgt aus der Asymmetrie kein Rang: Dass einer der beiden Modi mehr gilt als der andere, geben die Prämissen nicht her.",
-      "spannungen": [
-        "relationale-ontologie-asymmetrie"
-      ],
-      "einwaende": [],
-      "befunde": [],
-      "formalisierung": {
-        "notation": "argumentkarte",
-        "lesart": "Symmetrisch heißt hier: auf dieselbe Weise konstituiert. Dass beide in der Begegnung werden, macht sie in diesem Sinn noch nicht symmetrisch."
       }
     },
     {

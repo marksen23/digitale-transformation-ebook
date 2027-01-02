@@ -123,9 +123,9 @@ unabhängige Belege.
   - [x] Befunde, Brückensätze und neue Fassungen freigegeben (Markus, 01.01.2027): Symmetrie-Satz,
         Grundsatz „Was wird, indem es antwortet …“, beide `@v3`, beide Befunde auf `aufgenommen`.
         Artefakt 78 → 84 Einträge, 14 Argumente, 4 Befunde.
-  - [ ] Offen (Markus): `ARG-konstitution-ohne-symmetrie@v1` und `ARG-antwort-entsteht-im-zwischen@v1`
-        stehen weiter im Gang, neben `@v3`. Die neue Fassung hat eine Prämisse mehr und ist damit
-        ein anderer Schluss: sie löst `@v1` nicht ab. Sollen nicht beide stehen, `@v1` verwerfen.
+  - [x] `ARG-konstitution-ohne-symmetrie@v1` und `ARG-antwort-entsteht-im-zwischen@v1` verworfen
+        (Markus, 01.01.2027): im Gang steht je Schluss nur noch `@v3`. Artefakt 84 → 82 Einträge,
+        12 Argumente; Warnungen `unbegruendete-praemisse` 16 → 13.
 - [x] Erster Lauf zu Teil V, Schattenlicht und Weltfaltung (#319): acht Sätze, sechs Quellen, zwei berichtigt
 - [x] Teil V, Schattenlicht: acht Sätze freigegeben, sechs Werkstellen bestätigt, zwei Vorfassungen verworfen (Markus, 02.01.2027)
 - [ ] Teil V, Schattenlicht: erste Argumente entwerfen
