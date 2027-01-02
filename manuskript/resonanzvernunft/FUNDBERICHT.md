@@ -1,6 +1,6 @@
 # Fundbericht: Was Seite, Resonanzen und KI-Ausgaben dem Buch noch geben
 
-Stand 02.01.2027, gelesen am Branch `korpus-live`. Zehn Leser haben den Bestand vollständig durchgesehen und jeden Fund gegen das Manuskript geprüft. Die Einzelberichte mit Zitat, Quelle und Fundstelle im Buch liegen in `funde/`. Dieser Bericht fasst sie zusammen. Am Manuskript ist bis auf einen veralteten Satz in Kapitel 20 nichts geändert.
+Stand 02.01.2027, gelesen am Branch `korpus-live`. Zehn Leser haben den Bestand vollständig durchgesehen und jeden Fund gegen das Manuskript geprüft. Die Einzelberichte mit Zitat, Quelle und Fundstelle im Buch liegen in `funde/`. Dieser Bericht fasst sie zusammen. Nachtrag vom selben Tag: Die Funde sind in die Kapitel 6 bis 12, 14 und 16 bis 20 eingearbeitet (rund 12.600 Wörter Zuwachs, 79 neue Zeilen in der Prüfliste). Was bewusst nicht übernommen wurde, steht am Ende dieses Berichts.
 
 ## Was gelesen wurde
 
@@ -93,3 +93,11 @@ In dieser Reihenfolge, weil die ersten Punkte Stellen treffen, die das Buch selb
 6. Kapitel 6, 7 und 11: Verwandlung ohne Begegnung, die mitselektierende Maschine.
 
 Geschätzter Zuwachs, wenn alles eingearbeitet wird: 8.000 bis 12.000 Wörter. Das ist eine Schätzung, keine Messung.
+
+## Nachtrag: Was eingearbeitet ist und was nicht
+
+Eingearbeitet sind alle neun Fundgruppen. Neu sind unter anderem: drei Proben auf echte Widerständigkeit und „Verwandlung ohne Begegnung“ (Kap. 6), die mitselektierende Maschine (Kap. 7), Korrektur ohne Irrtum (Kap. 8), ein vierter, gedachter Fall „Die Trauernde und das Chatprogramm“ und die Berichtigung „geurteilt hat niemand“ (Kap. 9), Anspruch und Vorgabe (Kap. 10), Ahnung und Erwartung sowie der Adressat des Imperativs (Kap. 12), der Abschnitt „Die gezähmte Störung“ mit der Pause ohne Belohnung und der gemeinsamen Zeitordnung (Kap. 14), „Wer nicht antworten kann“ (Kap. 16), „Berührt, aber nicht beansprucht“ und das Versprechen (Kap. 17), „Wem die Zeit ausgeht“ (Kap. 18), drei neue Einwände (Kap. 19) und Zusätze zu Verantwortung, Systemketten und Gestaltung (Kap. 20).
+
+Nicht übernommen: alle Zuschreibungen an Arendt, Buber, Heidegger, Kant und Aristoteles aus dem Bestand; technische Selbstauskünfte der Modelle; Zahlen und Branchenbeispiele ohne Quelle; Seelsorge, Gebet und die Kinder-Anekdote; „Freiheit als Fähigkeit zur Bindung“; die Probe an einer Quelle „außerhalb des digitalen Umlaufs“. Der Levinas-Einwand in Kapitel 19 ist nur aus dem gebaut, was Kapitel 1 und 3 schon über Levinas sagen, und als Lesart gekennzeichnet.
+
+Offen für den Autor: Kapitel 12 sagt weiterhin, Irritierbarkeit solle „nicht bestraft, sondern belohnt“ werden; Kapitel 14 warnt jetzt vor dem Belohnen der Pause. Der Satz in Kapitel 12 ist ein Kernsatz des Werks und blieb deshalb stehen. Der Umfang liegt mit rund 74.400 Wörtern über dem vereinbarten Rahmen von 45.000 bis 60.000; Kapitel 6 und 14 sind deutlich länger als die übrigen.
