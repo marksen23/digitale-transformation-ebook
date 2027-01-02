@@ -11,7 +11,7 @@ prüfen; KDP weist einen Umschlag mit falscher Rückenbreite ab.
 import html, math, os, subprocess, sys
 from weasyprint import HTML
 
-AUTOR = os.environ.get("AUTOR", "[Autorenname]")
+AUTOR = os.environ.get("AUTOR", "Markus Oehring")
 PAPIER = os.environ.get("PAPIER", "weiss")
 FAKTOR = {"weiss": 0.002252, "creme": 0.0025}[PAPIER]
 seiten = int(sys.argv[1]); seiten += seiten % 2
